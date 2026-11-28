@@ -12,6 +12,7 @@ export const DAY_SUMMARY_COLUMNS = [
   "nurse",
   "attendedBy",
   "time",
+  // The column id stays «sealedVials» (saved preferences and the export engine use it); it shows `vials`.
   "sealedVials",
   "content",
 ] as const;
@@ -71,17 +72,17 @@ export function validEmailList(s: string): boolean {
   return parts.length > 0 && parts.length <= 20 && parts.every((p) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p));
 }
 
-export type DaySummaryGroup = { name: string | null; sessions: number; sealedVials: number; content: number };
+export type DaySummaryGroup = { name: string | null; sessions: number; vials: number; content: number };
 
 /** Sessions, vials and content per nurse or per who marked it attended (owner 18-nov-2026: «contabilizar
  *  por enfermera y por usuario»). Most sessions first, then by name; a missing name is its own group, last. */
-export function groupDaySummary<R extends { sealedVials: number; content: number }>(rows: readonly R[], key: (r: R) => string | null): DaySummaryGroup[] {
+export function groupDaySummary<R extends { vials: number; content: number }>(rows: readonly R[], key: (r: R) => string | null): DaySummaryGroup[] {
   const map = new Map<string | null, DaySummaryGroup>();
   for (const r of rows) {
     const name = key(r)?.trim() || null;
-    const g = map.get(name) ?? { name, sessions: 0, sealedVials: 0, content: 0 };
+    const g = map.get(name) ?? { name, sessions: 0, vials: 0, content: 0 };
     g.sessions += 1;
-    g.sealedVials = Math.round((g.sealedVials + r.sealedVials) * 100) / 100;
+    g.vials = Math.round((g.vials + r.vials) * 100) / 100;
     g.content = Math.round((g.content + r.content) * 100) / 100;
     map.set(name, g);
   }

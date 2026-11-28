@@ -14,11 +14,14 @@ export type DaySummaryRow = {
   nurse: string | null;
   attendedBy: string | null;
   attendedAt: string | null;
+  /** Vials APPLIED: content ÷ the vial's capacity (25 g of Vit C = 1), cmr-be #762. What the «Viales» column shows. */
+  vials: number;
+  /** Sealed vials opened for this session (inventory view); kept by the BE, not shown. */
   sealedVials: number;
   content: number;
 };
 
-export type DaySummaryGroupRow = { name: string | null; sessions: number; sealedVials: number; content: number };
+export type DaySummaryGroupRow = { name: string | null; sessions: number; vials: number; sealedVials: number; content: number };
 
 export type DaySummary = {
   service: { id: string; slug: string | null; name: string };
@@ -32,6 +35,7 @@ export type DaySummary = {
     sessions: number;
     patients: number;
     quantity: number;
+    vials: number;
     sealedVials: number;
     content: number;
     proportion: number | null;

@@ -91,7 +91,7 @@ export function DaySummaryDialog({
       case "time":
         return r.attendedAt ? format.dateTime(new Date(r.attendedAt), "time") : "—"
       case "sealedVials":
-        return num(r.sealedVials)
+        return num(r.vials)
       case "content":
         return num(r.content)
     }
@@ -103,8 +103,9 @@ export function DaySummaryDialog({
         return rowRecord(r) ?? "—"
       case "time":
         return r.attendedAt ? format.dateTime(new Date(r.attendedAt), "time") : "—"
-      case "quantity":
       case "sealedVials":
+        return num(r.vials)
+      case "quantity":
       case "content":
         return num(r[c])
       default:
@@ -150,7 +151,7 @@ export function DaySummaryDialog({
         const shown = filtering ? sumRows(rows) : data?.totals
         if (!shown) return null
         if (c === "quantity") return num(shown.quantity)
-        if (c === "sealedVials") return num(shown.sealedVials)
+        if (c === "sealedVials") return num(shown.vials)
         if (c === "content") return num(shown.content)
         return null
       }}
@@ -181,7 +182,7 @@ export function DaySummaryDialog({
           <>
             <div className="grid gap-3 sm:grid-cols-4">
               <Stat label={t("stat.patients")} value={num(shown.patients)} sub={t("stat.sessions", { n: shown.sessions })} />
-              <Stat label={t("stat.vials")} value={num(shown.sealedVials)} strong />
+              <Stat label={t("stat.vials")} value={num(shown.vials)} strong />
               <Stat label={t("stat.content")} value={num(shown.content)} />
               <Stat label={t("stat.proportion")} value={num(proportion, 2)} />
             </div>
@@ -220,7 +221,7 @@ function Breakdown({ title, groups }: { title: string; groups: DaySummaryGroup[]
             <TableRow key={g.name ?? "—"}>
               <TableCell>{g.name ?? t("group.unknown")}</TableCell>
               <TableCell className="text-right tabular-nums">{n(g.sessions)}</TableCell>
-              <TableCell className="text-right tabular-nums">{n(g.sealedVials)}</TableCell>
+              <TableCell className="text-right tabular-nums">{n(g.vials)}</TableCell>
               <TableCell className="text-right tabular-nums">{n(g.content)}</TableCell>
             </TableRow>
           ))}
