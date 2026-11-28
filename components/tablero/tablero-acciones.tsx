@@ -7,7 +7,7 @@ import { MoreHorizontalIcon } from "@hugeicons/core-free-icons";
 
 import { ejecutarAccion, type Transicion } from "@/lib/api/tablero";
 import type { EstadoCitaCatalogo } from "@/lib/api/citas";
-import { listPersonal, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import { boardActionMissing } from "@/lib/board/board-action-missing";
 import { availableTransitions } from "@/lib/board/available-transitions";
 import { refusalRefreshesRow } from "@/lib/lifecycle/board-action-rules";
@@ -182,7 +182,7 @@ function FieldInput({
   // enfermeraId → select of nurses.
   const isEnfermera = field === "enfermeraId";
   const enfRes = useResource<Personal[]>(
-    () => (isEnfermera ? listPersonal({ capacidad: "enfermera", limit: 100 }).then((p) => p.items) : Promise.resolve([])),
+    () => (isEnfermera ? listStaffByFunction("nurse") : Promise.resolve([])),
     [isEnfermera],
   );
   const enfermeras = enfRes.state.kind === "ok" ? enfRes.state.data : [];

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { getMedicos, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import { useResource } from "@/hooks/use-resource";
 import {
   Select,
@@ -34,7 +34,7 @@ export function MedicoSelectField({
   invalid?: boolean;
 }) {
   const t = useTranslations("patients.form");
-  const { state } = useResource<Personal[]>(() => getMedicos(centro), [centro]);
+  const { state } = useResource<Personal[]>(() => listStaffByFunction("doctor", centro), [centro]);
   const medicos = state.kind === "ok" ? state.data : [];
   const foraneo =
     value && !medicos.some((m) => m.id === value) ? { id: value, name: doctorName || value } : null;

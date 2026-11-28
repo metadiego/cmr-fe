@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { getActiveCentro } from "@/lib/tenant";
 import { getMyCentros, type Centro } from "@/lib/api/centers";
 import { getTiposCita, type TipoCita, type EstadoCitaCatalogo } from "@/lib/api/citas";
-import { getMedicos, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import { getDefinicion, type TableroDefinicion, type Transicion } from "@/lib/api/tablero";
 import { parseDayUTC } from "@/lib/format/fecha";
 import { useResource } from "@/hooks/use-resource";
@@ -96,7 +96,7 @@ export function DiaView({ fecha }: { fecha: string }) {
     ready: centrosListos,
     canSeeAllCenters: puedeCombinado,
   });
-  const medicosRes = useResource<Personal[]>(() => getMedicos());
+  const medicosRes = useResource<Personal[]>(() => listStaffByFunction("doctor"));
   const tipos = tiposRes.state.kind === "ok" ? tiposRes.state.data : [];
   const medicos = medicosRes.state.kind === "ok" ? medicosRes.state.data : [];
   // Call-center board definition: its own tablero (citas_cc) with just the CC

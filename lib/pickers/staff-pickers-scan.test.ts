@@ -18,7 +18,7 @@ const STAFF_LIST_TO_OPTION =
 
 /** Reads a source of staff options: the capacity rosters, or board options (`Opcion`, filled by `optionsSource`). */
 const STAFF_SOURCE =
-  /\b(getMedicos|listMedicos|listPersonalPorCapacidad)\(|capacidad:\s*"|\bgetOpciones\b|\btype Opcion\b|\bOpcion\[\]/;
+  /\b(listStaffByFunction|getMedicos|listMedicos|listPersonalPorCapacidad)\(|capacidad:\s*"|\bgetOpciones\b|\btype Opcion\b|\bOpcion\[\]/;
 const RENDERS_OPTIONS = /<(SelectItem|option)\b/;
 
 /**
@@ -74,4 +74,53 @@ test("the staff-list pattern catches the shapes it must", () => {
   assert.ok(STAFF_LIST_TO_OPTION.test(`{enfermeras.map((m) => (\n  <SelectItem key={m.id}`));
   assert.ok(STAFF_LIST_TO_OPTION.test(`{roster.map((p) => (\n <option key={p.id}`));
   assert.ok(!STAFF_LIST_TO_OPTION.test(`{centros.map((c) => <SelectItem key={c.id}`));
+});
+
+// Every staff picker lists ONE context's people (owner, 28-nov-2026): staff for a picker is read with
+// `listStaffByFunction(fn, …)` (lib/api/personal.ts), whose `fn` is a typed function slug. Reading staff
+// any other way from a screen needs a line here saying why; the list may only shrink.
+const RAW_STAFF_READ = /\b(listPersonal|listPersonalAll|listPersonalPorCapacidad|getMedicos|listMedicos)\(/;
+
+type Exemption = {
+  kind: "not-a-picker" | "all-staff" | "board-column" | "owner-decision";
+  reason: string;
+};
+const NOT_BY_FUNCTION: Readonly<Record<string, Exemption>> = {
+  "app/(app)/configuration/staff/page.tsx": { kind: "not-a-picker", reason: "the staff list screen itself" },
+  "components/change-log/change-log-screen.tsx": { kind: "all-staff", reason: "«who changed it» filter: anyone can change data" },
+  "components/change-log/change-log-list.tsx": { kind: "not-a-picker", reason: "names of the log's actors" },
+  "components/frontdesk/en-terapia-sin-asistir-banner.tsx": { kind: "not-a-picker", reason: "names of who left the sessions" },
+  "components/paneles/panel-secciones-admin.tsx": { kind: "not-a-picker", reason: "reads the capability words, lists no people" },
+  "components/configuracion/column-config-dialog.tsx": { kind: "not-a-picker", reason: "offers responsibilities for a column, not people" },
+  "components/admin/invite-dialog.tsx": { kind: "all-staff", reason: "links a login to ANY staff record without one" },
+  "components/configuracion/resources-config.tsx": {
+    kind: "all-staff",
+    reason: "a `person` resource can be anyone (doctor, nurse, technician); generic on purpose",
+  },
+  "components/agenda/tablero-dinamico.tsx": {
+    kind: "board-column",
+    reason: "the capacity comes from the board column (fd_enfermera → enfermera), resolved by the BE",
+  },
+  "components/facturacion/reassign-user-dialog.tsx": {
+    kind: "owner-decision",
+    reason: "the user of an invoice/refund/void: which function(s) (cashier, front_desk, billing?) is the owner's call",
+  },
+  "app/(app)/billing/invoices/[id]/page.tsx": {
+    kind: "owner-decision",
+    reason: "invoice seller (UsuarioDialog): which function(s) is the owner's call",
+  },
+  "app/(app)/billing/invoices/[id]/returns/[devId]/page.tsx": {
+    kind: "owner-decision",
+    reason: "refund «Atendido por»: which function(s) is the owner's call",
+  },
+};
+
+test("screens read staff for pickers only by function (listStaffByFunction), or carry a reasoned exemption", () => {
+  const offenders = FILES.filter((f) => RAW_STAFF_READ.test(src(f)) && !(f in NOT_BY_FUNCTION));
+  assert.deepEqual(offenders, []);
+});
+
+test("every by-function exemption still reads staff the raw way (else delete its line)", () => {
+  const stale = Object.keys(NOT_BY_FUNCTION).filter((f) => !existsSync(join(ROOT, f)) || !RAW_STAFF_READ.test(src(f)));
+  assert.deepEqual(stale, []);
 });

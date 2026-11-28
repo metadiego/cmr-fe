@@ -9,7 +9,7 @@ import { Add01Icon, Delete02Icon, Alert02Icon } from "@hugeicons/core-free-icons
 import { getPendientesEntrega, type PendienteEntrega } from "@/lib/api/frontdesk";
 import { aplicarCambioProtocolo, type CambioProtocaloNuevo } from "@/lib/api/protocol-change";
 import { getCatalogoFacturacion, type Producto } from "@/lib/api/facturas";
-import { listMedicos, type MedicoOpcion } from "@/lib/api/facturacion-config";
+import { listStaffByFunction, type PersonalEnAlcance } from "@/lib/api/personal";
 import { pendingAreas, toggleSealedUnits } from "@/lib/pacientes/protocol-change-origin";
 import { originPrices, priceInvalid, priceOf } from "@/lib/pacientes/protocol-change-simulation";
 import { ProtocolChangeSimulation } from "@/components/clientes/protocol-change-simulation";
@@ -66,7 +66,7 @@ export function CambioProtocoloForm({
 
   const catRes = useResource<Producto[]>(() => (centro ? getCatalogoFacturacion(centro) : Promise.resolve([])), [centro]);
   const catalogo = catRes.state.kind === "ok" ? catRes.state.data : [];
-  const medRes = useResource<MedicoOpcion[]>(() => listMedicos(centro ?? undefined), [centro]);
+  const medRes = useResource<PersonalEnAlcance[]>(() => listStaffByFunction("doctor", centro ?? undefined), [centro]);
   const medicos = medRes.state.kind === "ok" ? medRes.state.data : [];
 
   const [origenSel, setOrigenSel] = React.useState<Set<string>>(new Set());

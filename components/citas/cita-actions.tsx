@@ -20,7 +20,7 @@ import {
   type CitaEvento,
 } from "@/lib/api/citas";
 import { getMyCentros, type Centro } from "@/lib/api/centers";
-import { getMedicos, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import { getAgendaDia, type AgendaDia } from "@/lib/api/agenda-dia";
 import { todayPR } from "@/lib/format/fecha";
 import { slotAvailability } from "@/lib/agenda/slot-availability";
@@ -283,7 +283,7 @@ function RescheduleDialog({
   const centros = centrosRes.state.kind === "ok" ? centrosRes.state.data : [];
   const tiposRes = useResource<TipoCita[]>(() => getTiposCita());
   const tipos = tiposRes.state.kind === "ok" ? tiposRes.state.data : [];
-  const medicosRes = useResource<Personal[]>(() => getMedicos());
+  const medicosRes = useResource<Personal[]>(() => listStaffByFunction("doctor"));
   const medicos = medicosRes.state.kind === "ok" ? medicosRes.state.data : [];
 
   const [centro, setCentro] = React.useState(cita.clinicId ?? "");
@@ -478,7 +478,7 @@ export function HistorialDialog({ cita, onClose }: { cita: Cita; onClose: () => 
     getHistorial(cita.id, cita.clinicId ?? undefined),
   );
   const centrosRes = useResource<Centro[]>(() => getMyCentros());
-  const medicosRes = useResource<Personal[]>(() => getMedicos());
+  const medicosRes = useResource<Personal[]>(() => listStaffByFunction("doctor"));
   const centros = centrosRes.state.kind === "ok" ? centrosRes.state.data : [];
   const medicos = medicosRes.state.kind === "ok" ? medicosRes.state.data : [];
 

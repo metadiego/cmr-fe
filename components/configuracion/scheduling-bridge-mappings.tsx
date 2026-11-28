@@ -15,7 +15,10 @@ import {
   type DoctorMapping,
   type AgentMapping,
 } from "@/lib/api/scheduling-bridge";
-import { listPersonal, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
+import type { StaffFunction } from "@/lib/pickers/staff-functions";
+import { BOOKER_FUNCTIONS } from "@/lib/pacientes/portfolio-owner";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 import { useResource } from "@/hooks/use-resource";
 import { missingFields } from "@/lib/forms/missing";
 import { MetaCrud } from "@/components/configuracion/meta-crud";
@@ -25,7 +28,6 @@ import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
-  SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -35,39 +37,24 @@ function staffName(p: Personal): string {
 }
 
 const NO_STAFF: Personal[] = [];
-// El techo de paginación es SISTÉMICO (PaginationQueryDto, @Max(100)) — verificado en vivo,
-// limit:200 tira 400 "limit must not be greater than 100". Para no truncar el roster de un centro
-// con más de 100 personas, se recorren las páginas hasta agotar `pagination.total`.
-const STAFF_PAGE_LIMIT = 100;
 
-async function fetchAllStaff(centroId?: string): Promise<Personal[]> {
-  const out: Personal[] = [];
-  let page = 1;
-  for (;;) {
-    const { items, pagination } = await listPersonal({ page, limit: STAFF_PAGE_LIMIT }, centroId);
-    out.push(...items);
-    if (out.length >= pagination.total || items.length === 0) break;
-    page += 1;
-  }
-  return out;
-}
-
-// Roster GLOBAL: los mapeos del puente son únicos para todos los centros (una sola oficina de citas), así
-// que la persona mapeada puede ser de cualquier centro. Se junta el personal de TODOS los centros visibles
-// (más el del propio de la sesión, con centroId undefined) y se deduplica por id. `allSettled` para que un
-// centro que responda 403 no tumbe el roster entero. Handoff personal-el-centro-se-enciende-y-el-callcenter-es-uno.
-async function fetchRoster(centerIds: string[]): Promise<Personal[]> {
-  const grupos = await Promise.allSettled([fetchAllStaff(undefined), ...centerIds.map((id) => fetchAllStaff(id))]);
+// GLOBAL roster of one context: the mappings are the same for every center (one booking office), so the
+// mapped person may be from any center. Whoever holds the function in EVERY visible center (plus the
+// session's own, centroId undefined), deduplicated by id; `allSettled` so a center answering 403 does not
+// sink the roster. No center means no «here / others» sections, so the mark is dropped and the list goes
+// by name. Handoff personal-el-centro-se-enciende-y-el-callcenter-es-uno; functions: owner 28-nov-2026.
+async function fetchRoster(fn: StaffFunction | readonly StaffFunction[], centerIds: string[]): Promise<Personal[]> {
+  const grupos = await Promise.allSettled([undefined, ...centerIds].map((id) => listStaffByFunction(fn, id)));
   const byId = new Map<string, Personal>();
-  for (const g of grupos) if (g.status === "fulfilled") for (const p of g.value) byId.set(p.id, p);
+  for (const g of grupos) if (g.status === "fulfilled") for (const p of g.value) byId.set(p.id, { ...p, worksHere: undefined } as Personal);
   return [...byId.values()].sort((a, b) => staffName(a).localeCompare(staffName(b)));
 }
 
 // Fetched ONCE per table (not per row) and shared by the column display + the
 // add/edit dialog's picker, to avoid an N+1 fetch across mapping rows.
-function useStaffRoster(centerIds: string[]) {
+function useStaffRoster(fn: StaffFunction | readonly StaffFunction[], centerIds: string[]) {
   const key = centerIds.join(",");
-  const { state } = useResource(() => fetchRoster(centerIds), [key]);
+  const { state } = useResource(() => fetchRoster(fn, centerIds), [key]);
   const staff = state.kind === "ok" ? state.data : NO_STAFF;
   const byId = React.useMemo(() => new Map(staff.map((p) => [p.id, p])), [staff]);
   return { staff, byId };
@@ -84,7 +71,7 @@ function looksUnedited(row: { createdAt: string; updatedAt: string }): boolean {
 // centroId en las llamadas. `centerIds` es solo para armar el roster de personal de todos los centros.
 export function DoctorMappingsTable({ centerIds, puedeEscribir }: { centerIds: string[]; puedeEscribir: boolean }) {
   const t = useTranslations("schedulingBridge.doctorMappings");
-  const { staff, byId } = useStaffRoster(centerIds);
+  const { staff, byId } = useStaffRoster("doctor", centerIds);
 
   return (
     <MetaCrud<DoctorMapping>
@@ -112,9 +99,7 @@ export function DoctorMappingsTable({ centerIds, puedeEscribir }: { centerIds: s
             <Select value={(draft.staffId as string) ?? ""} onValueChange={(id) => patch({ staffId: id })}>
               <SelectTrigger id="doctor-mapping-staff" className="w-full"><SelectValue placeholder={t("selectDoctor")} /></SelectTrigger>
               <SelectContent>
-                {staff.map((p) => (
-                  <SelectItem key={p.id} value={p.id}>{staffName(p)}</SelectItem>
-                ))}
+                <StaffSelectItems items={staff} value={(p) => p.id} label={staffName} />
               </SelectContent>
             </Select>
           </Field>
@@ -126,7 +111,8 @@ export function DoctorMappingsTable({ centerIds, puedeEscribir }: { centerIds: s
 
 export function AgentMappingsTable({ centerIds, puedeEscribir }: { centerIds: string[]; puedeEscribir: boolean }) {
   const t = useTranslations("schedulingBridge.agentMappings");
-  const { staff, byId } = useStaffRoster(centerIds);
+  // The bridge's agents are the people who book: front desk and operators (as «Agendada por», owner 28-nov-2026).
+  const { staff, byId } = useStaffRoster(BOOKER_FUNCTIONS, centerIds);
 
   return (
     <MetaCrud<AgentMapping>
@@ -169,9 +155,7 @@ export function AgentMappingsTable({ centerIds, puedeEscribir }: { centerIds: st
             <Select value={(draft.staffId as string) ?? ""} onValueChange={(id) => patch({ staffId: id })}>
               <SelectTrigger id="agent-mapping-staff" className="w-full"><SelectValue placeholder={t("selectAgent")} /></SelectTrigger>
               <SelectContent>
-                {staff.map((p) => (
-                  <SelectItem key={p.id} value={p.id}>{staffName(p)}</SelectItem>
-                ))}
+                <StaffSelectItems items={staff} value={(p) => p.id} label={staffName} />
               </SelectContent>
             </Select>
           </Field>

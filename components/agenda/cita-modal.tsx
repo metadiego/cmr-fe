@@ -13,7 +13,7 @@ import {
   type TipoCita,
   type CitaConflicto,
 } from "@/lib/api/citas";
-import { getMedicos, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import { parseDayUTC, todayPR } from "@/lib/format/fecha";
 import type { Paciente } from "@/lib/api/pacientes";
 import { getMyCentros, type Centro } from "@/lib/api/centers";
@@ -127,7 +127,7 @@ export function CitaModal({
   // `medicos` are the clinic the caller opened it in; a clinic picked here lists its own doctors.
   const otherClinic = !!effectiveCentro && effectiveCentro !== centroId;
   const medicosRes = useResource<Personal[] | null>(
-    () => (otherClinic ? getMedicos(effectiveCentro) : Promise.resolve(null)),
+    () => (otherClinic ? listStaffByFunction("doctor", effectiveCentro) : Promise.resolve(null)),
     [otherClinic, effectiveCentro],
   );
   const medicos = otherClinic ? (medicosRes.state.kind === "ok" ? (medicosRes.state.data ?? []) : []) : medicosProp;

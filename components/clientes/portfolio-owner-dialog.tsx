@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { listPersonalAll } from "@/lib/api/personal";
+import { listStaffByFunction } from "@/lib/api/personal";
 import { setPatientOwner } from "@/lib/api/patient-portfolio";
 import { missingFields } from "@/lib/forms/missing";
 import { NO_OWNER, NOTE_MIN_LENGTH, OPERATOR_FUNCTION, ownerChangeCheck, ownerIdToSend } from "@/lib/pacientes/portfolio-owner";
@@ -14,6 +14,7 @@ import { Field } from "@/components/kit/field";
 import { useDialogForm } from "@/components/kit/use-dialog-form";
 import { useSubmit } from "@/components/kit/use-submit";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 import { Textarea } from "@/components/ui/textarea";
 
 // «Cambiar operadora» of ONE patient (patients.portfolio.transfer in the patient's center): an active
@@ -40,7 +41,7 @@ export function PortfolioOwnerDialog({
   const staffRes = useResource(
     () =>
       open
-        ? listPersonalAll({ capacidad: OPERATOR_FUNCTION }, centerId).then((list) => toStaffOptions([list]))
+        ? listStaffByFunction(OPERATOR_FUNCTION, centerId).then((list) => toStaffOptions([list]))
         : Promise.resolve([]),
     [open, centerId],
   );
@@ -88,11 +89,7 @@ export function PortfolioOwnerDialog({
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={NO_OWNER}>{t("noOwner")}</SelectItem>
-            {staff.map((s) => (
-              <SelectItem key={s.id} value={s.id}>
-                {s.name}
-              </SelectItem>
-            ))}
+            <StaffSelectItems items={staff} value={(s) => s.id} label={(s) => s.name} afterOtherItems />
           </SelectContent>
         </Select>
       </Field>

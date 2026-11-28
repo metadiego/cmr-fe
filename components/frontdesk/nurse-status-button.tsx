@@ -13,7 +13,7 @@ import {
   type NurseStatusTipo,
   type NurseStatusActual,
 } from "@/lib/api/frontdesk";
-import { listPersonalPorCapacidad } from "@/lib/api/personal";
+import { listStaffByFunction } from "@/lib/api/personal";
 import { useSubmit } from "@/components/kit/use-submit";
 import { StatusCountButton } from "@/components/frontdesk/status-count-button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -73,7 +73,7 @@ export function NurseStatusButton({
   React.useEffect(() => {
     if (!open || !centro) return;
     getNurseStatusTipos(centro).then(setTipos).catch(() => setTipos([]));
-    listPersonalPorCapacidad("enfermera", centro)
+    listStaffByFunction("nurse", centro)
       .then((list) =>
         setRoster(list.map((p) => ({ id: p.id, nombre: `${p.name} ${p.lastName ?? ""}`.trim(), worksHere: p.worksHere }))),
       )

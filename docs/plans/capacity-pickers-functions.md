@@ -75,3 +75,38 @@ o › Personal. La lógica de emparejar (línea ↔ aviso) va en `lib/resources/
   vacía. Correcto con la semántica nueva.
 - `updatePersonalCentros` no tiene llamadas; la ficha no ofrece casillas de centros.
 - `listHorarios` y el cupo no cambian de forma.
+
+## Ampliación (dueño, 28-nov): cada selector lista SU función
+
+Pedido del dueño: «scheduling medical shows doctors, nursing shows nurses, operators shows operators». Catálogo
+real (cmr-be `src/modules/staff-functions/function-aliases.ts` `TASK_FUNCTIONS`): `doctor`, `nurse`,
+`technician`, `front_desk`, `cashier`, `operator`, `billing`, `accounting` (las dos últimas y `operator` son
+«cualquier centro»), más una `service-<slug>` por servicio activo. `GET /staff?capacity=` resuelve slugs de
+función, palabras viejas y slugs de servicio (`staff-by-function.ts` `resolveFunction`).
+
+Pieza única: `listStaffByFunction(fn | fn[], centros)` en `lib/api/personal.ts` (`fn` tipado,
+`lib/pickers/staff-functions.ts`; varias funciones = una fila por persona, como `porCapacidades` del BE). Se
+retiran `getMedicos` y `listMedicos`. El test de escaneo falla si una pantalla lee personal de otra forma
+(`listPersonal*`, `listPersonalPorCapacidad`…) sin una excepción con motivo.
+
+| Selector (archivo) | Antes | Función | Estado |
+|---|---|---|---|
+| Médico de «Agregar cita»/reserva (`agenda/cita-modal.tsx` + booking-calendar, patient-rail, dia-view, acciones-paciente-sheet, board-appointment-modal) | `staff?capacity=medico` | `doctor` | hecho |
+| Reprogramar (`citas/cita-actions.tsx`) | `capacity=medico` | `doctor` | hecho |
+| Médico del paciente (`clientes/medico-select-field.tsx`) | `capacity=medico` | `doctor` | hecho |
+| Cambio de protocolo (`cambio-protocolo-form.tsx`, `ficha-cambio-protocolo.tsx`) | `capacity-by/medico` | `doctor` | hecho |
+| Médico del POS y de la cabecera de factura (`venta-general.tsx`, `invoice-header-dialog.tsx`) | `capacity-by/medico` | `doctor` | hecho |
+| Enfermera de acción de tablero (`tablero/tablero-acciones.tsx`) | `capacity=enfermera` | `nurse` | hecho |
+| Estatus de enfermera (`frontdesk/nurse-status-button.tsx`) | `capacity-by/enfermera` | `nurse` | hecho |
+| Enfermera que firma la hoja (`format-sheet/sheet-editor.tsx`) | TODO el personal | `nurse` | hecho |
+| Puente: médicos externos (`scheduling-bridge-mappings.tsx`) | TODO el personal | `doctor` | hecho |
+| Puente: agentes (mismo archivo) | TODO el personal | `front_desk` + `operator` (quien agenda) | hecho |
+| «Agendada por» / «Operadora» (`appointments-day/day-screen.tsx`) | ya por función | `front_desk`+`operator` / `operator` | hecho (ya estaba; pasa a la pieza) |
+| Dueño de cartera (`clientes/portfolio-owner-dialog.tsx`) | ya por función | `operator` | hecho (ya estaba) |
+| Columnas de tablero (`celda-select`, `fila-sesion`, `panel-notificar-modal`, `nueva-cita-modal`, roster de `tablero-dinamico`) | fuente de la columna | la dice la columna (`medicos`/`enfermeras`/`tecnicos`, `personal`+`render.capacidades`) | ya filtrado por el BE |
+| Usuario de la lista de facturas (`facturas-list-view`, fuente `usuarios_facturables`) | todos los logins | ¿`cashier`/`front_desk`/`billing`? | necesita BE + decisión |
+| Vendedor de la factura (`billing/invoices/[id]` UsuarioDialog), «Cambiar usuario» de factura/devolución/anulación (`reassign-user-dialog`), «Atendido por» de la devolución | TODO el personal | ¿`cashier`/`front_desk`/`billing`? | decisión del dueño |
+| Recurso persona (`resources-config.tsx`) | TODO el personal | cualquiera (genérico a propósito) | se queda |
+| Vincular login a ficha (`admin/invite-dialog.tsx`) | TODO el personal | — | se queda |
+| Filtro «quién cambió» (`change-log-screen.tsx`) | TODO el personal | — | se queda |
+| Sin selector (nombres): `change-log-list`, `en-terapia-sin-asistir-banner`, `panel-secciones-admin`, `column-config-dialog`, lista de Personal | — | — | no aplica |

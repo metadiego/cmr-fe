@@ -10,7 +10,8 @@ import { toast } from "sonner";
 
 import { buscarPaciente, crearFactura, type PacienteBusqueda } from "@/lib/api/facturas";
 import { listTiposPrecio, type TipoPrecio } from "@/lib/api/precios";
-import { listMedicos, listMedios, type MedicoOpcion, type MedioFacturacion } from "@/lib/api/facturacion-config";
+import { listMedios, type MedioFacturacion } from "@/lib/api/facturacion-config";
+import { listStaffByFunction, type PersonalEnAlcance } from "@/lib/api/personal";
 import { apiErrorMessage } from "@/lib/api/errors";
 import { useResource } from "@/hooks/use-resource";
 import { useCentroGate } from "@/hooks/use-centro-gate";
@@ -96,7 +97,7 @@ function Finder({ centro }: { centro?: string }) {
   const listas = (listasRes.state.kind === "ok" ? listasRes.state.data : []).filter((l) => l.active !== false);
   const defaultId = (listas.find((l) => l.isDefault) ?? listas.find((l) => l.slug === "regular"))?.id ?? "";
   const listaSel = tipoPrecioId || defaultId;
-  const medicosRes = useResource<MedicoOpcion[]>(() => listMedicos(centro), [centro]);
+  const medicosRes = useResource<PersonalEnAlcance[]>(() => listStaffByFunction("doctor", centro), [centro]);
   const medicos = medicosRes.state.kind === "ok" ? medicosRes.state.data : [];
   // The patient's doctor shows even when retired or from another center (not among the active ones).
   const doctorExtra = patientDoctorOption(medicos.map((m) => m.id), sel, centro);
