@@ -1340,10 +1340,10 @@
       "some": "{count} clinics"
     },
     "portfolio": {
-      "title": "Assigned agent",
+      "title": "Operator",
       "change": "Change",
-      "currentOwner": "Assigned agent",
-      "noOwner": "No assigned agent",
+      "currentOwner": "Operator",
+      "noOwner": "No operator",
       "history": "History",
       "noHistory": "No changes recorded.",
       "showAll": "Show all ({count})",
@@ -1351,28 +1351,28 @@
       "fromTo": "{from} → {to}",
       "by": "by {name}",
       "unknownStaff": "Staff not found",
-      "loadFailed": "Could not load the patient's assigned agent.",
-      "changeTitle": "Change assigned agent",
-      "currentOwnerLine": "Assigned agent: {name}",
-      "newOwner": "New assigned agent",
-      "chooseOwner": "Choose a person or “No assigned agent”",
+      "loadFailed": "Could not load the patient's operator.",
+      "changeTitle": "Change operator",
+      "currentOwnerLine": "Operator: {name}",
+      "newOwner": "New operator",
+      "chooseOwner": "Choose a person or “No operator”",
       "loadingStaff": "Loading staff…",
       "staffFailed": "Could not load the center's staff.",
       "note": "Reason",
       "noteHint": "It stays in the history. At least 10 characters.",
       "noteMinHint": "The reason needs at least {min} characters.",
       "sameOwnerHint": "That is already the case: choose someone else.",
-      "changed": "Assigned agent updated",
+      "changed": "Operator updated",
       "note_required": "Write a reason of at least 10 characters.",
-      "owner_inactive": "That person is not active and cannot be the assigned agent.",
-      "same_owner": "That person is already the assigned agent.",
-      "changed_meanwhile": "Someone changed the assigned agent meanwhile: reload and try again.",
+      "owner_inactive": "That person is not active and cannot be the operator.",
+      "same_owner": "That person is already the operator.",
+      "changed_meanwhile": "Someone changed the operator meanwhile: reload and try again.",
       "no_center": "You do not have permission to move portfolios in those centers.",
       "reason": {
         "first_booking": "First call-center booking",
         "manual": "Manual change",
         "bulk_manual": "Portfolio transfer",
-        "owner_deactivated": "Agent deactivated",
+        "owner_deactivated": "Operator deactivated",
         "merge": "Records merged",
         "legacy_link": "Legacy system link",
         "backfill": "Initial assignment",
@@ -2142,7 +2142,7 @@
     },
     "claimChannels": {
       "title": "Claim channels · {name}",
-      "description": "When a patient with no assigned agent is booked through one of these channels, the booker becomes the assigned agent.",
+      "description": "When a patient with no operator is booked through one of these channels, the booker becomes the operator.",
       "channel": {
         "callcenter": "Call center",
         "webhook": "Call-center sheet",
@@ -2153,8 +2153,8 @@
         "webhook": "Appointments coming from the call-center sheet.",
         "ia": "Appointments booked by the AI agent."
       },
-      "frontdeskNever": "Front desk never assigns an agent: it cannot be turned on.",
-      "noneHint": "With no channel, nobody becomes the assigned agent when booking in this center.",
+      "frontdeskNever": "Front desk never assigns an operator: it cannot be turned on.",
+      "noneHint": "With no channel, nobody becomes the operator when booking in this center.",
       "saved": "Channels saved",
       "edit": "Claim channels"
     }
@@ -6567,7 +6567,7 @@
       "apiKeyRevoke": "Revoke the API key “{name}”",
       "voidFormatSheet": "Void the saved sheet",
       "vialContentCorrection": "Correct the vial content",
-      "portfolioTransfer": "Change the patient's assigned agent"
+      "portfolioTransfer": "Change the patient's operator"
     },
     "effect": {
       "returnsPackageSession": "Returns the session to the package",
@@ -7143,8 +7143,8 @@
       "record": "Record {record}",
       "noRecord": "No record",
       "noPhone": "No phone",
-      "owner": "Assigned agent: {name}",
-      "noOwner": "No assigned agent"
+      "owner": "Operator: {name}",
+      "noOwner": "No operator"
     },
     "typePicker": {
       "title": "What are we booking?",
@@ -7198,8 +7198,8 @@
       "loadFailedService": "Could not load the service sessions.",
       "cancelTitle": "Cancel appointment",
       "moreActions": "More actions",
-      "owner": "Assigned agent: {name}",
-      "noOwner": "No assigned agent"
+      "owner": "Operator: {name}",
+      "noOwner": "No operator"
     },
     "toolbar": {
       "booking": "Booking",
@@ -7603,7 +7603,7 @@
       "all": "Everyone"
     },
     "owner": {
-      "label": "Assigned agent"
+      "label": "Operator"
     },
     "showCancelled": "Show cancelled",
     "kpi": {
@@ -7618,7 +7618,7 @@
       "clinic": "Clinic",
       "patient": "Patient",
       "type": "Type",
-      "bookedBy": "Assigned agent",
+      "bookedBy": "Operator",
       "status": "Status",
       "confirm": "Confirm",
       "actions": "Actions"
@@ -7645,7 +7645,7 @@
       "timeHint": "Optional. Leave empty to keep the current time.",
       "submit": "Move"
     },
-    "noPortfolio": "No assigned agent",
+    "noPortfolio": "No operator",
     "bookedByName": "Booked by: {name}"
   },
   "nurseStatusTypes": {
