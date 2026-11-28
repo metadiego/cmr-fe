@@ -18,6 +18,8 @@ import { useCitaStream } from "@/hooks/use-cita-stream"
 import { useBookedBy, usePortfolioOwner } from "@/hooks/use-booked-by"
 import { getAppointmentsDay, type DayListRow } from "@/lib/api/appointments-day"
 import { listPersonalAll } from "@/lib/api/personal"
+import { toStaffOptions } from "@/lib/appointments-day/day-list"
+import { OPERATOR_FUNCTION } from "@/lib/pacientes/portfolio-owner"
 import { getTiposCita } from "@/lib/api/citas"
 import { getServicios } from "@/lib/api/servicios"
 import { myStaffId } from "@/lib/auth/who-did-it"
@@ -88,32 +90,37 @@ export function AppointmentsDayScreen() {
   const staffRes = useResource<StaffOption[]>(
     () =>
       centerIds.length
-        ? Promise.all(centerIds.map((id) => listPersonalAll({}, id))).then(
-            (lists) =>
-              uniqueById(
-                lists
-                  .flat()
-                  .map((p) => ({
-                    id: p.id,
-                    name: [p.name, p.lastName].filter(Boolean).join(" "),
-                  }))
-                  .filter((p) => p.name)
-              ).sort((a, b) => a.name.localeCompare(b.name))
-          )
+        ? Promise.all(centerIds.map((id) => listPersonalAll({}, id))).then(toStaffOptions)
+        : Promise.resolve([]),
+    [centersKey]
+  )
+  // The "Operadora" filter offers only the people holding the operator function (owner, 28-nov-2026):
+  // the staff list's `capacity` filter reads Functions (cmr-be #764).
+  const operatorsRes = useResource<StaffOption[]>(
+    () =>
+      centerIds.length
+        ? Promise.all(
+            centerIds.map((id) => listPersonalAll({ capacidad: OPERATOR_FUNCTION }, id))
+          ).then(toStaffOptions)
         : Promise.resolve([]),
     [centersKey]
   )
   const staff = staffRes.state.kind === "ok" ? staffRes.state.data : null
+  const operators = operatorsRes.state.kind === "ok" ? operatorsRes.state.data : null
   // A failed staff list counts as no options (never null): a remembered person falls back to Me / All
   // and the day list still loads.
   const staffOptions =
     staffRes.state.kind === "fail" ? [] : (staff?.map((s) => s.id) ?? null)
+  const operatorOptions =
+    operatorsRes.state.kind === "fail" ? [] : (operators?.map((s) => s.id) ?? null)
+  const iAmOperator = !!staffId && !!operators?.some((o) => o.id === staffId)
   const [bookedBy, setBookedBy] = useBookedBy(staffId, staffOptions)
   const [owner, setOwner] = usePortfolioOwner(
     params.owner,
     (v) => setParams({ owner: v }),
-    staffId,
-    staffOptions
+    // "Me" in the Operadora filter only means something for an operator.
+    staffId === undefined || operators === null ? undefined : iAmOperator ? staffId : null,
+    operatorOptions
   )
 
   // The "Type" picker: the medical types and the services of the clinics shown. A failed read counts as no options
@@ -185,7 +192,9 @@ export function AppointmentsDayScreen() {
         owner={owner}
         onOwner={setOwner}
         staff={staff ?? []}
+        operators={operators ?? []}
         canBeMe={!!staffId}
+        canBeMeOperator={iAmOperator}
         includeCancelled={params.includeCancelled}
         onIncludeCancelled={(includeCancelled) =>
           setParams({ includeCancelled })

@@ -2,6 +2,9 @@
 // the label of each history reason. Spec docs/specs/patient-portfolio-owner.md. Tested in
 // portfolio-owner.test.ts.
 
+/** The function slug of the people who may be a patient's owner in the pickers («Operadora», owner 28-nov-2026). */
+export const OPERATOR_FUNCTION = "operator";
+
 /** The Select value that means «no owner» (sent as null). */
 export const NO_OWNER = "__none__";
 

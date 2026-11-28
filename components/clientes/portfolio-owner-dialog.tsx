@@ -6,7 +6,8 @@ import { toast } from "sonner";
 import { listPersonalAll } from "@/lib/api/personal";
 import { setPatientOwner } from "@/lib/api/patient-portfolio";
 import { missingFields } from "@/lib/forms/missing";
-import { NO_OWNER, NOTE_MIN_LENGTH, ownerChangeCheck, ownerIdToSend } from "@/lib/pacientes/portfolio-owner";
+import { NO_OWNER, NOTE_MIN_LENGTH, OPERATOR_FUNCTION, ownerChangeCheck, ownerIdToSend } from "@/lib/pacientes/portfolio-owner";
+import { toStaffOptions } from "@/lib/appointments-day/day-list";
 import { useResource } from "@/hooks/use-resource";
 import { FormDialog } from "@/components/kit/form-dialog";
 import { Field } from "@/components/kit/field";
@@ -15,8 +16,8 @@ import { useSubmit } from "@/components/kit/use-submit";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 
-// «Cambiar dueño» of ONE patient (patients.portfolio.transfer in the patient's center): an active staff
-// member of that center, or nobody, with a written note. Spec docs/specs/patient-portfolio-owner.md.
+// «Cambiar operadora» of ONE patient (patients.portfolio.transfer in the patient's center): an active
+// operator, or nobody, with a written note. Spec docs/specs/patient-portfolio-owner.md.
 export function PortfolioOwnerDialog({
   open,
   onOpenChange,
@@ -34,16 +35,12 @@ export function PortfolioOwnerDialog({
 }) {
   const t = useTranslations("patients.portfolio");
   const [f, set] = useDialogForm(() => ({ owner: "", note: "" }), open, patientId);
-  // The active staff of the patient's center (the list excludes inactive people: the BE refuses them).
+  // The active operators (holders of the operator function, owner 28-nov-2026) the caller may read; the
+  // list excludes inactive people, whom the BE refuses.
   const staffRes = useResource(
     () =>
       open
-        ? listPersonalAll({}, centerId).then((list) =>
-            list
-              .map((p) => ({ id: p.id, name: [p.name, p.lastName].filter(Boolean).join(" ") }))
-              .filter((p) => p.name)
-              .sort((a, b) => a.name.localeCompare(b.name)),
-          )
+        ? listPersonalAll({ capacidad: OPERATOR_FUNCTION }, centerId).then((list) => toStaffOptions([list]))
         : Promise.resolve([]),
     [open, centerId],
   );
