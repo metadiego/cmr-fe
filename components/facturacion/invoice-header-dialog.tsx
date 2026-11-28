@@ -10,6 +10,7 @@ import { useResource } from "@/hooks/use-resource";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 import { ControlSkeleton } from "@/components/kit/skeletons";
 import { FormDialog, Field } from "@/components/kit/form-dialog";
 import { useSubmit } from "@/components/kit/use-submit";
@@ -101,7 +102,7 @@ export function InvoiceHeaderDialog({
                 </Badge>
               </SelectItem>
             )}
-            {medicos.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
+            <StaffSelectItems items={medicos} value={(m) => m.id} label={(m) => m.name} afterOtherItems />
           </SelectContent>
         </Select>
         )}

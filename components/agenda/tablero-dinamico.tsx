@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { optionOfStaffRow } from "@/lib/pickers/works-here";
 import { cn } from "@/lib/utils";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useTranslations, useFormatter } from "next-intl";
@@ -223,7 +224,7 @@ export function NotificarCell({
     let active = true;
     listPersonalPorCapacidad(capacidad, centroId)
       .then((list) => {
-        if (active) setRoster(list.map((p) => ({ value: p.id, label: `${p.name} ${p.lastName ?? ""}`.trim() })));
+        if (active) setRoster(list.map(optionOfStaffRow));
       })
       .catch(() => {});
     return () => { active = false; };

@@ -6,7 +6,8 @@ import { notificarPanel } from "@/lib/api/paneles";
 import { useSubmit } from "@/components/kit/use-submit";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 
 // Bell modal (fd_notificar column). Sends the notice to the panel (data-driven: panel/section come from
 // the column render) and, optionally, assigns the nurse without notifying (reuses the fd_enfermera select).
@@ -68,7 +69,7 @@ export function PanelNotificarModal({
               <Select value={enfermeraActual ?? ""} onValueChange={(v) => onAsignarEnfermera(v)}>
                 <SelectTrigger className="w-full"><SelectValue placeholder={t("seleccionarEnfermera")} /></SelectTrigger>
                 <SelectContent>
-                  {enfermeras.map((e) => <SelectItem key={e.value} value={e.value}>{e.label}</SelectItem>)}
+                  <StaffSelectItems items={enfermeras} value={(e) => e.value} label={(e) => e.label} />
                 </SelectContent>
               </Select>
               <p className="text-[11px] text-muted-foreground">{t("asignarSinAvisar")}</p>

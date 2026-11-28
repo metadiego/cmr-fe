@@ -33,10 +33,10 @@ import { useSubmit } from "@/components/kit/use-submit";
 import {
   Select,
   SelectContent,
-  SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 
 // Declarative action menu for a board row: buttons come from the tablero's `transiciones`, drawn from
 // the row's `allowedActions` when it carries them (cmr-be 4a) and by state + permission otherwise
@@ -197,11 +197,11 @@ function FieldInput({
     <Select value={value || undefined} onValueChange={onChange}>
       <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
       <SelectContent>
-        {enfermeras.map((m) => (
-          <SelectItem key={m.id} value={m.id}>
-            {[m.name, m.lastName].filter(Boolean).join(" ")}
-          </SelectItem>
-        ))}
+        <StaffSelectItems
+          items={enfermeras}
+          value={(m) => m.id}
+          label={(m) => [m.name, m.lastName].filter(Boolean).join(" ")}
+        />
       </SelectContent>
     </Select>
   ) : (

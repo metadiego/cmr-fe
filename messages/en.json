@@ -284,7 +284,9 @@
       "patientsPerStaffHelp": "\"Handles at once\": 1 = one-on-one with the patient; more than 1 = several at once (like the chambers)",
       "laserWarning": "One-on-one with the patient: takes a whole technician; if it shares the role with laser, it steals stations.",
       "everyLineHelp": "Every line must fit at once: if any line lacks its station or its person, the time does not fit.",
-      "staffSuffix": "· staff"
+      "staffSuffix": "· staff",
+      "openFunctions": "Open Functions",
+      "openStaff": "Open Staff"
     },
     "add": "New resource",
     "colName": "Name",
@@ -349,7 +351,9 @@
         "sequential": "For the same patient they ADD UP: therapies run one after another (NPT room).",
         "simultaneous": "Several therapies AT ONCE: the station is busy for as long as the longest one (IV chair)."
       }
-    }
+    },
+    "noFunctionForService": "This service has no function yet: nobody can be marked as able to do it. Create it under Functions.",
+    "nobodyWithFunction": "Nobody scheduled at this center does this service: capacity has no staff limit. Give someone the function or schedule them here."
   },
   "therapies": {
     "full": "Full: no stations left at that time.",
@@ -1425,7 +1429,8 @@
     "forbidden": "You do not have access to this screen.",
     "saved": "Saved.",
     "deleteConfirmTitle": "Delete this item?",
-    "deleteConfirmBody": "This cannot be undone."
+    "deleteConfirmBody": "This cannot be undone.",
+    "othersWithFunction": "Others with this function"
   },
   "pending": {
     "title": "Access pending",

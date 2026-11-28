@@ -26,6 +26,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ControlSkeleton, LoadingRegion } from "@/components/kit/skeletons";
 
@@ -273,7 +274,7 @@ export function CambioProtocoloForm({
             <Select value={medicoId || undefined} onValueChange={setMedicoId}>
               <SelectTrigger className="h-9"><SelectValue placeholder={t("medicoPlaceholder")} /></SelectTrigger>
               <SelectContent>
-                {medicos.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
+                <StaffSelectItems items={medicos} value={(m) => m.id} label={(m) => m.name} />
               </SelectContent>
             </Select>
           )}

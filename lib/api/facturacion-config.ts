@@ -32,6 +32,8 @@ export function listMedios(centro?: string): Promise<MedioFacturacion[]> {
 export interface MedicoOpcion {
   id: string;
   name: string;
+  /** true = works in the center asked, listed first; false = «others with this function» (cmr-be PR 3). */
+  worksHere?: boolean;
 }
 export async function listMedicos(centro?: string): Promise<MedicoOpcion[]> {
   return apiFetch<MedicoOpcion[]>(await oneCenterPath(`/staff/capacity-by/medico`, centro), {}, centro);

@@ -37,6 +37,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 import { ReturnDatePicker } from "@/components/citas/return-date-picker";
 import { AvisoDisponibilidad } from "@/components/citas/aviso-disponibilidad";
 import { Textarea } from "@/components/ui/textarea";
@@ -382,9 +383,7 @@ export function NuevaCitaModal({
                   {doctorExtra && (
                     <SelectItem value={doctorExtra.id}>{doctorExtra.name}</SelectItem>
                   )}
-                  {medicos.map((m) => (
-                    <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>
-                  ))}
+                  <StaffSelectItems items={medicos} value={(m) => m.value} label={(m) => m.label} afterOtherItems />
                 </SelectContent>
               </Select>
             </label>

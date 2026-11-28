@@ -47,6 +47,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Tick02Icon, Notification03Icon, ShoppingCart01Icon } from "@hugeicons/core-free-icons";
 
@@ -369,9 +370,12 @@ export function FilaSesion({
                 )}
               </>
             ) : (
-              ops.map((o) => (
-                <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
-              ))
+              <StaffSelectItems
+                items={ops}
+                value={(o) => o.value}
+                label={(o) => o.label}
+                afterOtherItems={!!(c.render as { clearable?: boolean } | null)?.clearable}
+              />
             )}
           </SelectContent>
         </Select>

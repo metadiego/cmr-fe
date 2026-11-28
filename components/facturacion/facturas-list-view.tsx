@@ -49,6 +49,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 
 const ALL = "__all__";
 const ESTADOS = ["borrador", "emitida", "anulada", "devuelta_parcial", "devuelta_total"];
@@ -418,9 +419,7 @@ function SelectCelda({
           <SelectValue placeholder={display == null || display === "" ? "—" : String(display)} />
         </SelectTrigger>
         <SelectContent>
-          {opciones.map((o) => (
-            <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
-          ))}
+          <StaffSelectItems items={opciones} value={(o) => o.value} label={(o) => o.label} />
         </SelectContent>
       </Select>
     </div>

@@ -51,6 +51,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -424,11 +425,11 @@ function RescheduleDialog({
               <SelectValue placeholder={t("doctorPlaceholder")} />
             </SelectTrigger>
             <SelectContent>
-              {medicos.map((m) => (
-                <SelectItem key={m.id} value={m.id}>
-                  {[m.name, m.lastName].filter(Boolean).join(" ")}
-                </SelectItem>
-              ))}
+              <StaffSelectItems
+                items={medicos}
+                value={(m) => m.id}
+                label={(m) => [m.name, m.lastName].filter(Boolean).join(" ")}
+              />
             </SelectContent>
           </Select>
         </Field>

@@ -30,6 +30,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 
 // Owner, 14-oct-2026: the patient picker does not offer «facturar a terceros o empresa».
 const SHOW_BILL_TO_THIRD_PARTY = false;
@@ -216,7 +217,7 @@ function Finder({ centro }: { centro?: string }) {
                     </Badge>
                   </SelectItem>
                 )}
-                {medicos.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
+                <StaffSelectItems items={medicos} value={(m) => m.id} label={(m) => m.name} afterOtherItems />
               </SelectContent>
             </Select>
           </label>

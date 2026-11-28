@@ -12,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 
 const NONE = "__none__";
 
@@ -49,11 +50,12 @@ export function MedicoSelectField({
             {foraneo.name} · {t("otroCentro")}
           </SelectItem>
         )}
-        {medicos.map((m) => (
-          <SelectItem key={m.id} value={m.id}>
-            {[m.name, m.lastName].filter(Boolean).join(" ")}
-          </SelectItem>
-        ))}
+        <StaffSelectItems
+          items={medicos}
+          value={(m) => m.id}
+          label={(m) => [m.name, m.lastName].filter(Boolean).join(" ")}
+          afterOtherItems
+        />
       </SelectContent>
     </Select>
   );

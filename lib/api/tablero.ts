@@ -216,6 +216,9 @@ export async function editarCelda(
 export interface Opcion {
   value: string;
   label: string;
+  /** Staff sources only (cmr-be PR 3): 'here' = works in the board's center, listed first; 'others' = the
+   * rest who hold the function. Absent on other sources and on an older BE. */
+  group?: "here" | "others";
 }
 
 export function getOpciones(tablero: string, columna: string, centroId?: string): Promise<Opcion[]> {

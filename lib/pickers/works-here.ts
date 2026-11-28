@@ -1,0 +1,37 @@
+// «Others with this function» in staff pickers (cmr-be PR 3, docs/specs/capacity-reads-functions-handoff-be.md
+// §1.1). The BE lists whoever holds the function, those who WORK in the picker's center first (agenda there or
+// home center), then the rest. Board options mark it with `group`, REST staff rows with `worksHere`.
+// The order is the BE's: the FE never reorders, it only starts a second section at the first «others» row.
+
+/** The mark either source carries. Absent (an old BE) means no section. */
+export interface WorksHereMark {
+  group?: string | null;
+  worksHere?: boolean | null;
+}
+
+export function isOthers(x: WorksHereMark): boolean {
+  return x.group === "others" || x.worksHere === false;
+}
+
+/** Splits at the first «others» row without reordering; no mark at all → everything in `here`. */
+export function splitHereOthers<T extends WorksHereMark>(items: readonly T[]): { here: T[]; others: T[] } {
+  const first = items.findIndex(isOthers);
+  if (first < 0) return { here: [...items], others: [] };
+  return { here: items.slice(0, first), others: items.slice(first) };
+}
+
+/** A REST row's `worksHere` as a board option's `group`, so a row turned into an option keeps its section. */
+export function groupOfRow(worksHere: boolean | null | undefined): "here" | "others" | undefined {
+  if (worksHere == null) return undefined;
+  return worksHere ? "here" : "others";
+}
+
+/** A capacity roster row (GET /staff/capacity-by/:cap) as a board-style option, keeping its section. */
+export function optionOfStaffRow(p: { id: string; name: string; lastName?: string | null; worksHere?: boolean | null }): {
+  value: string;
+  label: string;
+  group?: "here" | "others";
+} {
+  const group = groupOfRow(p.worksHere);
+  return { value: p.id, label: `${p.name} ${p.lastName ?? ""}`.trim(), ...(group ? { group } : {}) };
+}
