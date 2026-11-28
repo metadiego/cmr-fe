@@ -76,10 +76,11 @@ export function DayToolbar({
   /** "Operadora" (the patient's portfolio owner); null while it cannot be told yet. */
   owner: string | null
   onOwner: (v: string) => void
+  /** The people who book (front desk and operator functions): the choices of "Agendada por". */
   staff: StaffOption[]
   /** The people holding the operator function: the only choices of the "Operadora" filter. */
   operators: StaffOption[]
-  /** The person has a staff record, so "Me" means something. */
+  /** The person books (front desk or operator), so "Me" means something in "Agendada por". */
   canBeMe: boolean
   /** The person is an operator, so "Me" means something in the "Operadora" filter. */
   canBeMeOperator: boolean

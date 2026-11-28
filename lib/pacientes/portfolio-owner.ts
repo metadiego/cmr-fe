@@ -5,6 +5,9 @@
 /** The function slug of the people who may be a patient's owner in the pickers («Operadora», owner 28-nov-2026). */
 export const OPERATOR_FUNCTION = "operator";
 
+/** The functions of the people who book appointments («Agendada por»: front desk and operators, owner 28-nov-2026). */
+export const BOOKER_FUNCTIONS = ["front_desk", OPERATOR_FUNCTION] as const;
+
 /** The Select value that means «no owner» (sent as null). */
 export const NO_OWNER = "__none__";
 

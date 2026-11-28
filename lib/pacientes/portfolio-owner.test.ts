@@ -38,3 +38,9 @@ test("every history reason has its label key; an unknown one falls back", () => 
   }
   assert.equal(reasonKey("something_new"), "portfolio.reason.other");
 });
+
+test("'Agendada por' offers front desk and operators; 'Operadora' only operators", async () => {
+  const { BOOKER_FUNCTIONS, OPERATOR_FUNCTION } = await import("./portfolio-owner.ts");
+  assert.equal(OPERATOR_FUNCTION, "operator");
+  assert.deepEqual([...BOOKER_FUNCTIONS], ["front_desk", "operator"]);
+});

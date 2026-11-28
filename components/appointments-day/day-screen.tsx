@@ -19,7 +19,7 @@ import { useBookedBy, usePortfolioOwner } from "@/hooks/use-booked-by"
 import { getAppointmentsDay, type DayListRow } from "@/lib/api/appointments-day"
 import { listPersonalAll } from "@/lib/api/personal"
 import { toStaffOptions } from "@/lib/appointments-day/day-list"
-import { OPERATOR_FUNCTION } from "@/lib/pacientes/portfolio-owner"
+import { BOOKER_FUNCTIONS, OPERATOR_FUNCTION } from "@/lib/pacientes/portfolio-owner"
 import { getTiposCita } from "@/lib/api/citas"
 import { getServicios } from "@/lib/api/servicios"
 import { myStaffId } from "@/lib/auth/who-did-it"
@@ -87,10 +87,16 @@ export function AppointmentsDayScreen() {
         ? myStaffId(me.me)
         : null
 
+  // "Agendada por" offers the people who book: front desk and operators (owner, 28-nov-2026), one
+  // option per person even when they hold both functions.
   const staffRes = useResource<StaffOption[]>(
     () =>
       centerIds.length
-        ? Promise.all(centerIds.map((id) => listPersonalAll({}, id))).then(toStaffOptions)
+        ? Promise.all(
+            centerIds.flatMap((id) =>
+              BOOKER_FUNCTIONS.map((fn) => listPersonalAll({ capacidad: fn }, id))
+            )
+          ).then(toStaffOptions)
         : Promise.resolve([]),
     [centersKey]
   )
@@ -114,7 +120,12 @@ export function AppointmentsDayScreen() {
   const operatorOptions =
     operatorsRes.state.kind === "fail" ? [] : (operators?.map((s) => s.id) ?? null)
   const iAmOperator = !!staffId && !!operators?.some((o) => o.id === staffId)
-  const [bookedBy, setBookedBy] = useBookedBy(staffId, staffOptions)
+  const iAmBooker = !!staffId && !!staff?.some((o) => o.id === staffId)
+  const [bookedBy, setBookedBy] = useBookedBy(
+    // "Me" in "Agendada por" only means something for someone who books.
+    staffId === undefined || staff === null ? undefined : iAmBooker ? staffId : null,
+    staffOptions
+  )
   const [owner, setOwner] = usePortfolioOwner(
     params.owner,
     (v) => setParams({ owner: v }),
@@ -193,7 +204,7 @@ export function AppointmentsDayScreen() {
         onOwner={setOwner}
         staff={staff ?? []}
         operators={operators ?? []}
-        canBeMe={!!staffId}
+        canBeMe={iAmBooker}
         canBeMeOperator={iAmOperator}
         includeCancelled={params.includeCancelled}
         onIncludeCancelled={(includeCancelled) =>
