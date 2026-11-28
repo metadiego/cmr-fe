@@ -8,7 +8,6 @@ import { DragDropIcon } from "@hugeicons/core-free-icons";
 
 import { getServicios, type Servicio } from "@/lib/api/servicios";
 import { getServiciosConSaldo, listSesionesRango, type ServicioConSaldo, type Sesion } from "@/lib/api/frontdesk";
-import type { BookingChannel } from "@/lib/api/types";
 import { bookTrain, listResources, planPatientTrain, type PatientTrain, type Resource } from "@/lib/api/resources";
 import { mostrarAvisos } from "@/lib/frontdesk/avisos";
 import { todayPR, inDaysPR } from "@/lib/format/fecha";
@@ -36,7 +35,7 @@ import { TherapyDaySummary } from "@/components/agenda/therapy-day-summary";
 // sus áreas. DERECHA: al elegir una tarjeta se abren las HORAS del día y PARPADEAN solo donde de verdad cabe
 // —puesto físico Y técnico (el BE lo resuelve: reasonKey full/noStaff/overMaxPerPatient)—; se arrastra la
 // tarjeta al hueco o se hace clic. ABAJO: el tiempo REAL en la clínica + avisos (bloqueo de la doctora) y
-// agendar. Una sola pieza: ruta aparte, modal del calendario de servicios y «Citar» del frontdesk.
+// agendar. Lo abre el «Citar» del frontdesk (la ruta aparte /scheduling/therapy-day se quitó el 28-nov-2026).
 // Reserva por el MISMO endpoint del frontdesk (book-multiple). Handoff HANDOFF-FE-agenda-de-terapias.
 
 export type PatientLite = { id: string; name: string; record?: string | null; phone?: string | null };
@@ -47,7 +46,6 @@ export function TherapyDayScheduler({
   lockedPatient,
   defaultServiceId,
   centro,
-  channel,
   onBooked,
 }: {
   defaultDate?: string;
@@ -58,9 +56,6 @@ export function TherapyDayScheduler({
   // Frontdesk, o el de la fila que disparó «Asistido»). Se ignora si no está en el catálogo del centro.
   defaultServiceId?: string;
   centro?: string;
-  // The booking channel: "callcenter" on the call center's screens (a booking claims a patient with no
-  // owner), absent on the front desk's. Only book-multiple takes it today; book-train does not yet (BE).
-  channel?: BookingChannel;
   // `close: true` = el botón «agendar y cerrar»; `close: false` = «agendar y seguir» (limpia la
   // selección y se queda abierto para agregar más terapias al mismo paciente/día).
   onBooked?: (opts: { close: boolean }) => void;
@@ -438,7 +433,6 @@ export function TherapyDayScheduler({
           defaultDate={date}
           defaultTime={time || undefined}
           existingDates={(upcomingByService.get(recurringFor) ?? []).map((s) => s.date)}
-          channel={channel}
           onOpenChange={(o) => !o && setRecurringFor(null)}
           onBooked={() => {
             upcomingRes.refresh();

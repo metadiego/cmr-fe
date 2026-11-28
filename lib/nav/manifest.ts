@@ -58,7 +58,6 @@ export const NAV_MANIFEST: NavEntry[] = [
   // BE #558: calendar events that read like an absence, to accept or dismiss (BE path /calendario/ausencias).
   { clave: "calendar-absence-review", route: "/scheduling/absences", group: "scheduling", order: 3.5 },
   { clave: "atencion", route: "/boards/atencion", group: "scheduling", order: 4 }, // board surfaced in scheduling
-  { clave: "therapy-day", route: "/scheduling/therapy-day", group: "scheduling", order: 5 },
   // Services: front desk, Patient Center (patient desk) above Patients (owner, 02-nov-2026), Nursing Panel;
   // then the services board and protocol change
   { clave: "frontdesk", route: "/boards/frontdesk", group: "services", order: 1 },

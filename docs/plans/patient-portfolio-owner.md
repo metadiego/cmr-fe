@@ -41,7 +41,6 @@ Todo va en **un solo PR** (dueño, 28-nov-2026).
 
 - **Mover una cartera entera** desde la pantalla de personal: no se hace por ahora (dueño, 28-nov-2026). El BE
   ya lo ofrece por API y MCP.
-- **Programar terapias** (menú Agendar → «Programar terapias», pantalla «Programar el día»): su reserva
-  principal va por `book-train`, que en el BE no acepta canal. Hasta que el BE lo acepte, esas reservas no
-  reclaman pacientes sin dueño. Cambio pequeño en el BE, luego una línea aquí.
+- **Programar terapias** (`/scheduling/therapy-day`): la página se quitó el 28-nov-2026 (dueño: «no debe
+  existir»). El planificador sigue vivo dentro del «Citar» del frontdesk, que nunca reclama.
 - Deshacer un traspaso masivo: pendiente del BE (dueño, 28-nov: más adelante).
