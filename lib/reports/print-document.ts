@@ -24,7 +24,7 @@ tfoot td{font-weight:700;background:#f7f7f7}
 /* Kardex monthly subtotal row (owner, 28-nov-2026): the whole row tinted edge to edge, not just
    the month label — Tailwind's own bg-muted/border classes have no effect here (this popup only
    loads this stylesheet, never Tailwind's), so the row needs its own rule. */
-.kardex-month-row td{background:#e8edf3;border-top:2px solid #0f3d5e}
+.kardex-month-row td{background:#e5e5e5;border-top:2px solid #333;border-bottom:2px solid #333;padding-top:6px;padding-bottom:6px}
 /* A section added to the print on request (e.g. the kardex «Resumen gerencial»): hidden on screen with
    Tailwind's \`hidden\`, shown here. print-keep keeps it in one piece: it stays on the same sheet when it
    fits and the browser moves the whole block to the next sheet when it does not. */
