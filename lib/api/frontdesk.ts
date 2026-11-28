@@ -18,7 +18,7 @@ export type EmbeddedPatient = { id: string; medicalRecordNumber: string | null; 
 export type Sesion = components["schemas"]["FrontdeskSesionEntity"] & { patient?: EmbeddedPatient | null; clinicName?: string | null };
 // `confirmed` (cmr-be 4a, typed by hand until gen:api runs against 4a): born booked and confirmed; needs
 // `appointments.confirm` in the target center. Ignored by the backend for a session born present.
-export type CreateSesionPayload = components["schemas"]["CreateSesionDto"] & { confirmed?: boolean; channel?: BookingChannel };
+export type CreateSesionPayload = components["schemas"]["CreateSesionDto"] & { confirmed?: boolean };
 
 function asArray<T>(res: unknown): T[] {
   if (Array.isArray(res)) return res as T[];
@@ -98,7 +98,7 @@ export async function crearSesion(
 // ——— AGENDAR (programar citas de servicio) — BE en prod 2026-07-23 ———
 
 // Agenda VARIAS fechas de un servicio (una cita por fecha); el BE avisa si excede disponibilidad (no bloquea).
-export type AgendarMultiplePayload = components["schemas"]["AgendarMultipleDto"] & { channel?: BookingChannel };
+export type AgendarMultiplePayload = components["schemas"]["AgendarMultipleDto"];
 export async function agendarMultiple(
   payload: AgendarMultiplePayload,
   centroId?: string,
