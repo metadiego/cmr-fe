@@ -20,6 +20,8 @@ export interface Centro {
   website?: string | null;
   invoiceFooter?: string | null;
   logoUrl?: string | null; // se dice igual (CAMPOS_IGUALES)
+  // Booking channels that claim a patient with no owner (cmr-be #744); default callcenter + webhook.
+  portfolioClaimChannels?: string[] | null;
   // Enganche facturación↔frontdesk: al saldar una factura del día, cada línea a_la_entrega
   // entra sola al frontdesk marcada "presente". Default true; se apaga por centro (PR #172).
   frontdeskAutoPresent?: boolean | null;
@@ -71,6 +73,8 @@ export interface UpdateCentroPayload {
   zonaHoraria?: string; // IANA, p. ej. America/Puerto_Rico
   logoUrl?: string;
   activo?: boolean;
+  // Born in English (cmr-be #744): channels that claim a patient with no owner. Never "frontdesk" (400).
+  portfolioClaimChannels?: ("callcenter" | "webhook" | "ia")[];
 }
 
 export function updateCenter(

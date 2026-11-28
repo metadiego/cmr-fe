@@ -39,6 +39,7 @@ import { todayPR } from "@/lib/format/fecha";
 import { normalizeTime, type DaySlots } from "@/lib/agenda/booking/availability";
 import type { RecurringPlanItem } from "@/lib/agenda/recurring-plan";
 import { agendarVariosServicios, crearSesion, type BookableService } from "@/lib/api/frontdesk";
+import type { BookingChannel } from "@/lib/api/types";
 import type { ApiWarning } from "@/lib/api/types";
 import type { Paciente } from "@/lib/api/pacientes";
 import type { Centro } from "@/lib/api/centers";
@@ -73,6 +74,10 @@ export interface ServiceBooked {
   /** What was created, skipped and warned about: the success dialog (spec §1). */
   result: BookingResult;
 }
+
+// The booking screen is the call center's: its appointments go as "callcenter" (booking-calendar), and so do
+// its service sessions, so a patient with no owner is claimed by the agent (cmr-be #744).
+const CHANNEL: BookingChannel = "callcenter";
 
 export function ServiceBookingForm({
   center,
@@ -289,7 +294,7 @@ export function ServiceBookingForm({
     const row = rows[0];
     try {
       const { warnings } = await crearSesion(
-        { patientId: p.id, serviceId, date: row.date, time: normalizeTime(row.time) },
+        { patientId: p.id, serviceId, date: row.date, time: normalizeTime(row.time), channel: CHANNEL },
         center,
       );
       const created = [{ date: row.date, time: row.time }];
@@ -309,7 +314,7 @@ export function ServiceBookingForm({
     for (const g of groups) {
       try {
         const res = await agendarVariosServicios(
-          { patientId: p.id, serviceIds: [serviceId], dates: g.dates, time: g.time },
+          { patientId: p.id, serviceIds: [serviceId], dates: g.dates, time: g.time, channel: CHANNEL },
           center,
         );
         const list = Array.isArray(res.data.creadas) ? res.data.creadas : [];

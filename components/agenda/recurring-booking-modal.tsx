@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { getAvailability, getRecurringBookingConfig, setRecurringBookingConfig } from "@/lib/api/resources";
 import { agendarMultiple } from "@/lib/api/frontdesk";
+import type { BookingChannel } from "@/lib/api/types";
 import { buildRecurringPlan, weekdayOf, type RecurringPlanItem, type RecurringPlanStatus } from "@/lib/agenda/recurring-plan";
 import type { ApiWarning } from "@/lib/api/types";
 import { formatFechaSolo, todayPR, nowTimePR } from "@/lib/format/fecha";
@@ -71,6 +72,7 @@ export function RecurringBookingModal({
   defaultDate,
   defaultTime,
   existingDates,
+  channel,
   onOpenChange,
   onBooked,
 }: {
@@ -86,6 +88,8 @@ export function RecurringBookingModal({
   // Dates this patient already has a pending session of this service on (the caller already has this —
   // it's the same data behind the "Already scheduled" badge) — kept off the table, see recurring-plan.ts.
   existingDates?: string[];
+  // The booking channel (absent = front desk). "callcenter" lets the booking claim a patient with no owner.
+  channel?: BookingChannel;
   onOpenChange: (open: boolean) => void;
   onBooked: () => void;
 }) {
@@ -223,7 +227,7 @@ export function RecurringBookingModal({
     const noSeat: string[] = []; // days the call-center sheet had no seat for (BE #521)
     for (const [groupTime, dates] of byTime) {
       try {
-        const { data, warnings, advertencias } = await agendarMultiple({ patientId, serviceId, dates, time: groupTime }, centro);
+        const { data, warnings, advertencias } = await agendarMultiple({ patientId, serviceId, dates, time: groupTime, channel }, centro);
         noSeat.push(...noSeatDays(data));
         booked += dates.length;
         allWarnings.push(...warnings, ...advertencias); // BE #547: regla no bloqueante avisada tras guardar

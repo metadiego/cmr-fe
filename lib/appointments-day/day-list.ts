@@ -403,3 +403,17 @@ export function toDayScreenSearch(p: DayScreenParams): string {
   if (p.clinic) parts.push(`clinic=${encodeURIComponent(p.clinic)}`)
   return parts.join("&")
 }
+
+// ---- staff picker options ----------------------------------------------------------------------------
+
+/** One option per person across the clinics' staff lists, «name lastName», sorted; nameless dropped. */
+export function toStaffOptions(
+  lists: readonly (readonly { id: string; name?: string | null; lastName?: string | null }[])[]
+): { id: string; name: string }[] {
+  const byId = new Map<string, { id: string; name: string }>()
+  for (const p of lists.flat()) {
+    const name = [p.name, p.lastName].filter(Boolean).join(" ")
+    if (name && !byId.has(p.id)) byId.set(p.id, { id: p.id, name })
+  }
+  return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name))
+}

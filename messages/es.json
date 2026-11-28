@@ -1338,6 +1338,46 @@
       "label": "Centros",
       "all": "Todos los centros",
       "some": "{count} centros"
+    },
+    "portfolio": {
+      "title": "Operadora",
+      "change": "Cambiar",
+      "currentOwner": "Operadora",
+      "noOwner": "Sin operadora",
+      "history": "Historial",
+      "noHistory": "Sin cambios registrados.",
+      "showAll": "Ver todo ({count})",
+      "showLess": "Ver menos",
+      "fromTo": "{from} → {to}",
+      "by": "por {name}",
+      "unknownStaff": "Personal no encontrado",
+      "loadFailed": "No se pudo cargar la operadora del paciente.",
+      "changeTitle": "Cambiar operadora",
+      "currentOwnerLine": "Operadora: {name}",
+      "newOwner": "Nueva operadora",
+      "chooseOwner": "Elegir persona o «Sin operadora»",
+      "loadingStaff": "Cargando personal…",
+      "staffFailed": "No se pudo cargar el personal del centro.",
+      "note": "Motivo",
+      "noteHint": "Queda en el historial. Mínimo 10 caracteres.",
+      "noteMinHint": "El motivo necesita al menos {min} caracteres.",
+      "sameOwnerHint": "Esa ya es la situación actual: elige otra persona.",
+      "changed": "Operadora actualizada",
+      "note_required": "Escribe un motivo de al menos 10 caracteres.",
+      "owner_inactive": "Esa persona no está activa: no puede ser la operadora.",
+      "same_owner": "Esa persona ya es la operadora.",
+      "changed_meanwhile": "Alguien cambió la operadora mientras tanto: recarga e inténtalo de nuevo.",
+      "no_center": "No tienes permiso para mover carteras en esos centros.",
+      "reason": {
+        "first_booking": "Primera cita del call center",
+        "manual": "Cambio manual",
+        "bulk_manual": "Traspaso de cartera",
+        "owner_deactivated": "Operadora dada de baja",
+        "merge": "Fusión de fichas",
+        "legacy_link": "Enlace del sistema anterior",
+        "backfill": "Asignación inicial",
+        "other": "Otro"
+      }
     }
   },
   "common": {
@@ -2099,6 +2139,24 @@
         "copied": "Copiada",
         "warning": "Guárdala en la configuración de la máquina o en un gestor de contraseñas, nunca en un chat ni en un correo."
       }
+    },
+    "claimChannels": {
+      "title": "Canales que reclaman · {name}",
+      "description": "Cuando se agenda a un paciente sin operadora por uno de estos canales, quien agenda pasa a ser su operadora.",
+      "channel": {
+        "callcenter": "Call center",
+        "webhook": "Hoja del call center",
+        "ia": "Agente IA"
+      },
+      "hint": {
+        "callcenter": "Las pantallas de Agendar del call center.",
+        "webhook": "Las citas que llegan de la hoja del call center.",
+        "ia": "Las citas que agenda el agente de IA."
+      },
+      "frontdeskNever": "El frontdesk nunca asigna operadora: no se puede activar.",
+      "noneHint": "Sin ningún canal, en este centro nadie queda como operadora al agendar.",
+      "saved": "Canales guardados",
+      "edit": "Canales que reclaman"
     }
   },
   "login": {
@@ -6508,7 +6566,8 @@
       "backdatedInventoryAdjustment": "Ajuste de inventario con fecha pasada",
       "apiKeyRevoke": "Revocar la API key «{name}»",
       "voidFormatSheet": "Dar de baja la hoja guardada",
-      "vialContentCorrection": "Corregir el contenido del vial"
+      "vialContentCorrection": "Corregir el contenido del vial",
+      "portfolioTransfer": "Cambiar la operadora del paciente"
     },
     "effect": {
       "returnsPackageSession": "Devuelve la sesión al paquete",
@@ -7083,7 +7142,9 @@
       "newPatient": "Paciente nuevo",
       "record": "Récord {record}",
       "noRecord": "Sin récord",
-      "noPhone": "Sin teléfono"
+      "noPhone": "Sin teléfono",
+      "owner": "Operadora: {name}",
+      "noOwner": "Sin operadora"
     },
     "typePicker": {
       "title": "¿Qué vamos a agendar?",
@@ -7136,7 +7197,9 @@
       "loadFailedMedical": "No se pudieron cargar las citas médicas.",
       "loadFailedService": "No se pudieron cargar las sesiones de servicio.",
       "cancelTitle": "Cancelar cita",
-      "moreActions": "Más acciones"
+      "moreActions": "Más acciones",
+      "owner": "Operadora: {name}",
+      "noOwner": "Sin operadora"
     },
     "toolbar": {
       "booking": "Agendando",
@@ -7540,7 +7603,7 @@
       "all": "Todos"
     },
     "owner": {
-      "label": "Cartera"
+      "label": "Operadora"
     },
     "showCancelled": "Ver canceladas",
     "kpi": {
@@ -7555,7 +7618,7 @@
       "clinic": "Clínica",
       "patient": "Paciente",
       "type": "Tipo",
-      "bookedBy": "Agendada por",
+      "bookedBy": "Operadora",
       "status": "Estado",
       "confirm": "Confirmar",
       "actions": "Acciones"
@@ -7582,7 +7645,7 @@
       "timeHint": "Opcional. Déjala vacía para conservar la hora actual.",
       "submit": "Mover"
     },
-    "noPortfolio": "Sin cartera",
+    "noPortfolio": "Sin operadora",
     "bookedByName": "Agendó: {name}"
   },
   "nurseStatusTypes": {

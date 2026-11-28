@@ -3277,6 +3277,992 @@ export interface paths {
         patch: operations["CorreccionDeEntregadasController_corregir[7]_v2"];
         trace?: never;
     };
+    "/api/v1/facturas/paquetes/legado/ventana": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A center's legacy package correction window: until when, and whether it is open today.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/paquetes/legado/ventana`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["LegacyPackageCorrectionController_window[0]_v1"];
+        /**
+         * Open, extend (at most 31 days ahead) or close (null) a center's window.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/paquetes/legado/ventana`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Data in the center preferences under `legacyPackages.correctionUntil`, merged on the server.
+         */
+        put: operations["LegacyPackageCorrectionController_setWindow[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/paquetes/legado/window": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A center's legacy package correction window: until when, and whether it is open today.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/paquetes/legado/window`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["LegacyPackageCorrectionController_window[1]_v1"];
+        /**
+         * Open, extend (at most 31 days ahead) or close (null) a center's window.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/paquetes/legado/window`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Data in the center preferences under `legacyPackages.correctionUntil`, merged on the server.
+         */
+        put: operations["LegacyPackageCorrectionController_setWindow[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/packages/legacy/ventana": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A center's legacy package correction window: until when, and whether it is open today.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/packages/legacy/ventana`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["LegacyPackageCorrectionController_window[2]_v1"];
+        /**
+         * Open, extend (at most 31 days ahead) or close (null) a center's window.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/packages/legacy/ventana`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Data in the center preferences under `legacyPackages.correctionUntil`, merged on the server.
+         */
+        put: operations["LegacyPackageCorrectionController_setWindow[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/packages/legacy/window": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A center's legacy package correction window: until when, and whether it is open today.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/packages/legacy/window`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["LegacyPackageCorrectionController_window[3]_v1"];
+        /**
+         * Open, extend (at most 31 days ahead) or close (null) a center's window.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/packages/legacy/window`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Data in the center preferences under `legacyPackages.correctionUntil`, merged on the server.
+         */
+        put: operations["LegacyPackageCorrectionController_setWindow[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/paquetes/legado/ventana": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A center's legacy package correction window: until when, and whether it is open today. */
+        get: operations["LegacyPackageCorrectionController_window[4]_v2"];
+        /**
+         * Open, extend (at most 31 days ahead) or close (null) a center's window.
+         * @description Data in the center preferences under `legacyPackages.correctionUntil`, merged on the server.
+         */
+        put: operations["LegacyPackageCorrectionController_setWindow[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/paquetes/legado/window": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A center's legacy package correction window: until when, and whether it is open today. */
+        get: operations["LegacyPackageCorrectionController_window[5]_v2"];
+        /**
+         * Open, extend (at most 31 days ahead) or close (null) a center's window.
+         * @description Data in the center preferences under `legacyPackages.correctionUntil`, merged on the server.
+         */
+        put: operations["LegacyPackageCorrectionController_setWindow[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/packages/legacy/ventana": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A center's legacy package correction window: until when, and whether it is open today. */
+        get: operations["LegacyPackageCorrectionController_window[6]_v2"];
+        /**
+         * Open, extend (at most 31 days ahead) or close (null) a center's window.
+         * @description Data in the center preferences under `legacyPackages.correctionUntil`, merged on the server.
+         */
+        put: operations["LegacyPackageCorrectionController_setWindow[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/packages/legacy/window": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A center's legacy package correction window: until when, and whether it is open today. */
+        get: operations["LegacyPackageCorrectionController_window[7]_v2"];
+        /**
+         * Open, extend (at most 31 days ahead) or close (null) a center's window.
+         * @description Data in the center preferences under `legacyPackages.correctionUntil`, merged on the server.
+         */
+        put: operations["LegacyPackageCorrectionController_setWindow[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/paquetes/legado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A patient's legacy packages: product, total, delivered, pending and whether it can be corrected now.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/paquetes/legado`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["LegacyPackageCorrectionController_list[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/packages/legacy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A patient's legacy packages: product, total, delivered, pending and whether it can be corrected now.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/packages/legacy`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["LegacyPackageCorrectionController_list[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/paquetes/legado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A patient's legacy packages: product, total, delivered, pending and whether it can be corrected now. */
+        get: operations["LegacyPackageCorrectionController_list[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/packages/legacy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A patient's legacy packages: product, total, delivered, pending and whether it can be corrected now. */
+        get: operations["LegacyPackageCorrectionController_list[3]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/paquetes/legado/{id}/compra": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Stamp the legacy invoice (number and date) behind a package loaded from the legacy.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/paquetes/legado/{id}/compra`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Metadata only, any status, no window: the replicated legacy invoice is never touched. A package billed here is a 400.
+         */
+        patch: operations["LegacyPackageCorrectionController_setPurchase[0]_v1"];
+        trace?: never;
+    };
+    "/api/v1/facturas/paquetes/legado/{id}/purchase": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Stamp the legacy invoice (number and date) behind a package loaded from the legacy.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/paquetes/legado/{id}/purchase`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Metadata only, any status, no window: the replicated legacy invoice is never touched. A package billed here is a 400.
+         */
+        patch: operations["LegacyPackageCorrectionController_setPurchase[1]_v1"];
+        trace?: never;
+    };
+    "/api/v1/invoices/packages/legacy/{id}/compra": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Stamp the legacy invoice (number and date) behind a package loaded from the legacy.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/packages/legacy/{id}/compra`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Metadata only, any status, no window: the replicated legacy invoice is never touched. A package billed here is a 400.
+         */
+        patch: operations["LegacyPackageCorrectionController_setPurchase[2]_v1"];
+        trace?: never;
+    };
+    "/api/v1/invoices/packages/legacy/{id}/purchase": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Stamp the legacy invoice (number and date) behind a package loaded from the legacy.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/packages/legacy/{id}/purchase`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Metadata only, any status, no window: the replicated legacy invoice is never touched. A package billed here is a 400.
+         */
+        patch: operations["LegacyPackageCorrectionController_setPurchase[3]_v1"];
+        trace?: never;
+    };
+    "/api/v2/facturas/paquetes/legado/{id}/compra": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Stamp the legacy invoice (number and date) behind a package loaded from the legacy.
+         * @description Metadata only, any status, no window: the replicated legacy invoice is never touched. A package billed here is a 400.
+         */
+        patch: operations["LegacyPackageCorrectionController_setPurchase[4]_v2"];
+        trace?: never;
+    };
+    "/api/v2/facturas/paquetes/legado/{id}/purchase": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Stamp the legacy invoice (number and date) behind a package loaded from the legacy.
+         * @description Metadata only, any status, no window: the replicated legacy invoice is never touched. A package billed here is a 400.
+         */
+        patch: operations["LegacyPackageCorrectionController_setPurchase[5]_v2"];
+        trace?: never;
+    };
+    "/api/v2/invoices/packages/legacy/{id}/compra": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Stamp the legacy invoice (number and date) behind a package loaded from the legacy.
+         * @description Metadata only, any status, no window: the replicated legacy invoice is never touched. A package billed here is a 400.
+         */
+        patch: operations["LegacyPackageCorrectionController_setPurchase[6]_v2"];
+        trace?: never;
+    };
+    "/api/v2/invoices/packages/legacy/{id}/purchase": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Stamp the legacy invoice (number and date) behind a package loaded from the legacy.
+         * @description Metadata only, any status, no window: the replicated legacy invoice is never touched. A package billed here is a 400.
+         */
+        patch: operations["LegacyPackageCorrectionController_setPurchase[7]_v2"];
+        trace?: never;
+    };
+    "/api/v1/facturas/paquetes/legado/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Correct total and/or delivered sessions of a legacy package (active or consumed), in one call, with a reason.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/paquetes/legado/{id}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Only while the package center's window is open (403 otherwise); a package billed here is a 400 (use the adjustment).
+         */
+        patch: operations["LegacyPackageCorrectionController_correct[0]_v1"];
+        trace?: never;
+    };
+    "/api/v1/invoices/packages/legacy/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Correct total and/or delivered sessions of a legacy package (active or consumed), in one call, with a reason.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/packages/legacy/{id}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Only while the package center's window is open (403 otherwise); a package billed here is a 400 (use the adjustment).
+         */
+        patch: operations["LegacyPackageCorrectionController_correct[1]_v1"];
+        trace?: never;
+    };
+    "/api/v2/facturas/paquetes/legado/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Correct total and/or delivered sessions of a legacy package (active or consumed), in one call, with a reason.
+         * @description Only while the package center's window is open (403 otherwise); a package billed here is a 400 (use the adjustment).
+         */
+        patch: operations["LegacyPackageCorrectionController_correct[2]_v2"];
+        trace?: never;
+    };
+    "/api/v2/invoices/packages/legacy/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Correct total and/or delivered sessions of a legacy package (active or consumed), in one call, with a reason.
+         * @description Only while the package center's window is open (403 otherwise); a package billed here is a 400 (use the adjustment).
+         */
+        patch: operations["LegacyPackageCorrectionController_correct[3]_v2"];
+        trace?: never;
+    };
+    "/api/v1/facturas/devoluciones-legado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lines of the legacy refunds (returndet): product or kit component, quantity, date, linked refund.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/devoluciones-legado`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["LegacyRefundLinesController_list[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/legacy-refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lines of the legacy refunds (returndet): product or kit component, quantity, date, linked refund.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/legacy-refunds`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["LegacyRefundLinesController_list[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/devoluciones-legado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lines of the legacy refunds (returndet): product or kit component, quantity, date, linked refund. */
+        get: operations["LegacyRefundLinesController_list[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/legacy-refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lines of the legacy refunds (returndet): product or kit component, quantity, date, linked refund. */
+        get: operations["LegacyRefundLinesController_list[3]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/devoluciones-legado/importar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Load returndet rows of ONE center (idempotent). Never touches refund amounts nor invoices.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/devoluciones-legado/importar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["LegacyRefundLinesController_import[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/devoluciones-legado/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Load returndet rows of ONE center (idempotent). Never touches refund amounts nor invoices.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/devoluciones-legado/import`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["LegacyRefundLinesController_import[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/legacy-refunds/importar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Load returndet rows of ONE center (idempotent). Never touches refund amounts nor invoices.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/legacy-refunds/importar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["LegacyRefundLinesController_import[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/legacy-refunds/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Load returndet rows of ONE center (idempotent). Never touches refund amounts nor invoices.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/legacy-refunds/import`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["LegacyRefundLinesController_import[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/devoluciones-legado/importar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Load returndet rows of ONE center (idempotent). Never touches refund amounts nor invoices. */
+        post: operations["LegacyRefundLinesController_import[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/devoluciones-legado/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Load returndet rows of ONE center (idempotent). Never touches refund amounts nor invoices. */
+        post: operations["LegacyRefundLinesController_import[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/legacy-refunds/importar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Load returndet rows of ONE center (idempotent). Never touches refund amounts nor invoices. */
+        post: operations["LegacyRefundLinesController_import[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/legacy-refunds/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Load returndet rows of ONE center (idempotent). Never touches refund amounts nor invoices. */
+        post: operations["LegacyRefundLinesController_import[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/componentes-legado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Real composition of legacy kit invoices (customizedultras): kit, component, quantity, date.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/componentes-legado`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["LegacyKitComponentsController_list[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/legacy-components": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Real composition of legacy kit invoices (customizedultras): kit, component, quantity, date.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/legacy-components`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["LegacyKitComponentsController_list[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/componentes-legado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Real composition of legacy kit invoices (customizedultras): kit, component, quantity, date. */
+        get: operations["LegacyKitComponentsController_list[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/legacy-components": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Real composition of legacy kit invoices (customizedultras): kit, component, quantity, date. */
+        get: operations["LegacyKitComponentsController_list[3]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/componentes-legado/importar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Load customizedultras rows of ONE center (idempotent). Never touches invoices nor amounts.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/componentes-legado/importar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["LegacyKitComponentsController_import[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/componentes-legado/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Load customizedultras rows of ONE center (idempotent). Never touches invoices nor amounts.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/componentes-legado/import`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["LegacyKitComponentsController_import[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/legacy-components/importar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Load customizedultras rows of ONE center (idempotent). Never touches invoices nor amounts.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/legacy-components/importar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["LegacyKitComponentsController_import[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/legacy-components/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Load customizedultras rows of ONE center (idempotent). Never touches invoices nor amounts.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/legacy-components/import`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["LegacyKitComponentsController_import[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/componentes-legado/importar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Load customizedultras rows of ONE center (idempotent). Never touches invoices nor amounts. */
+        post: operations["LegacyKitComponentsController_import[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/componentes-legado/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Load customizedultras rows of ONE center (idempotent). Never touches invoices nor amounts. */
+        post: operations["LegacyKitComponentsController_import[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/legacy-components/importar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Load customizedultras rows of ONE center (idempotent). Never touches invoices nor amounts. */
+        post: operations["LegacyKitComponentsController_import[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/legacy-components/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Load customizedultras rows of ONE center (idempotent). Never touches invoices nor amounts. */
+        post: operations["LegacyKitComponentsController_import[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/facturas/pendientes-entrega": {
         parameters: {
             query?: never;
@@ -15711,158 +16697,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/pacientes/cartera/traspasar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Traspasa la cartera ENTERA de un agente de call center que causó baja a otra persona.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/cartera/traspasar`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["PacientesController_traspasarCartera[0]_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/pacientes/portfolio/transfer": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Traspasa la cartera ENTERA de un agente de call center que causó baja a otra persona.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/portfolio/transfer`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["PacientesController_traspasarCartera[1]_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/patients/cartera/traspasar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Traspasa la cartera ENTERA de un agente de call center que causó baja a otra persona.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/cartera/traspasar`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["PacientesController_traspasarCartera[2]_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/patients/portfolio/transfer": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Traspasa la cartera ENTERA de un agente de call center que causó baja a otra persona.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/portfolio/transfer`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["PacientesController_traspasarCartera[3]_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/pacientes/cartera/traspasar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Traspasa la cartera ENTERA de un agente de call center que causó baja a otra persona. */
-        post: operations["PacientesController_traspasarCartera[4]_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/pacientes/portfolio/transfer": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Traspasa la cartera ENTERA de un agente de call center que causó baja a otra persona. */
-        post: operations["PacientesController_traspasarCartera[5]_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/patients/cartera/traspasar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Traspasa la cartera ENTERA de un agente de call center que causó baja a otra persona. */
-        post: operations["PacientesController_traspasarCartera[6]_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/patients/portfolio/transfer": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Traspasa la cartera ENTERA de un agente de call center que causó baja a otra persona. */
-        post: operations["PacientesController_traspasarCartera[7]_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/pacientes": {
         parameters: {
             query?: never;
@@ -18227,158 +19061,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/pacientes/{id}/cartera/traspasar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Traspasa UN paciente a otro agente. Solo si su dueño actual ya no trabaja aquí.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/cartera/traspasar`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["PacientesController_traspasarUno[0]_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/pacientes/{id}/portfolio/transfer": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Traspasa UN paciente a otro agente. Solo si su dueño actual ya no trabaja aquí.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/portfolio/transfer`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["PacientesController_traspasarUno[1]_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/patients/{id}/cartera/traspasar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Traspasa UN paciente a otro agente. Solo si su dueño actual ya no trabaja aquí.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/cartera/traspasar`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["PacientesController_traspasarUno[2]_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/patients/{id}/portfolio/transfer": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Traspasa UN paciente a otro agente. Solo si su dueño actual ya no trabaja aquí.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/portfolio/transfer`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["PacientesController_traspasarUno[3]_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/pacientes/{id}/cartera/traspasar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Traspasa UN paciente a otro agente. Solo si su dueño actual ya no trabaja aquí. */
-        post: operations["PacientesController_traspasarUno[4]_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/pacientes/{id}/portfolio/transfer": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Traspasa UN paciente a otro agente. Solo si su dueño actual ya no trabaja aquí. */
-        post: operations["PacientesController_traspasarUno[5]_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/patients/{id}/cartera/traspasar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Traspasa UN paciente a otro agente. Solo si su dueño actual ya no trabaja aquí. */
-        post: operations["PacientesController_traspasarUno[6]_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/patients/{id}/portfolio/transfer": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Traspasa UN paciente a otro agente. Solo si su dueño actual ya no trabaja aquí. */
-        post: operations["PacientesController_traspasarUno[7]_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/pacientes/{id}/priority-flags": {
         parameters: {
             query?: never;
@@ -19005,6 +19687,334 @@ export interface paths {
         put?: never;
         /** Fusiona la ficha duplicada en la real, en UNA transacción: solo cambia a qué paciente apunta cada fila (sin tocar montos, fechas, estados ni números) y desactiva la duplicada. Pide confirmación (patient.merge). / Merge a duplicate patient into the real one. */
         post: operations["PatientMergeController_merge[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/cartera": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The patient's owner today (an active staff member, or nobody) and every change, newest first: who, from whom, to whom, why and when.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/cartera`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["PatientPortfolioController_view[0]_v1"];
+        /**
+         * Sets, changes or clears the patient's owner by hand, at any time (the current owner need not have left). The new owner must be active; a written note is required; asks for confirmation (patients.portfolio.transfer). Checked in the patient's center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/cartera`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["PatientPortfolioController_setOwner[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/portfolio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The patient's owner today (an active staff member, or nobody) and every change, newest first: who, from whom, to whom, why and when.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/portfolio`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["PatientPortfolioController_view[1]_v1"];
+        /**
+         * Sets, changes or clears the patient's owner by hand, at any time (the current owner need not have left). The new owner must be active; a written note is required; asks for confirmation (patients.portfolio.transfer). Checked in the patient's center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/portfolio`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["PatientPortfolioController_setOwner[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/cartera": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The patient's owner today (an active staff member, or nobody) and every change, newest first: who, from whom, to whom, why and when.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/cartera`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["PatientPortfolioController_view[2]_v1"];
+        /**
+         * Sets, changes or clears the patient's owner by hand, at any time (the current owner need not have left). The new owner must be active; a written note is required; asks for confirmation (patients.portfolio.transfer). Checked in the patient's center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/cartera`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["PatientPortfolioController_setOwner[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/portfolio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The patient's owner today (an active staff member, or nobody) and every change, newest first: who, from whom, to whom, why and when.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/portfolio`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["PatientPortfolioController_view[3]_v1"];
+        /**
+         * Sets, changes or clears the patient's owner by hand, at any time (the current owner need not have left). The new owner must be active; a written note is required; asks for confirmation (patients.portfolio.transfer). Checked in the patient's center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/portfolio`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["PatientPortfolioController_setOwner[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/cartera": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The patient's owner today (an active staff member, or nobody) and every change, newest first: who, from whom, to whom, why and when. */
+        get: operations["PatientPortfolioController_view[4]_v2"];
+        /** Sets, changes or clears the patient's owner by hand, at any time (the current owner need not have left). The new owner must be active; a written note is required; asks for confirmation (patients.portfolio.transfer). Checked in the patient's center. */
+        put: operations["PatientPortfolioController_setOwner[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/portfolio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The patient's owner today (an active staff member, or nobody) and every change, newest first: who, from whom, to whom, why and when. */
+        get: operations["PatientPortfolioController_view[5]_v2"];
+        /** Sets, changes or clears the patient's owner by hand, at any time (the current owner need not have left). The new owner must be active; a written note is required; asks for confirmation (patients.portfolio.transfer). Checked in the patient's center. */
+        put: operations["PatientPortfolioController_setOwner[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/cartera": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The patient's owner today (an active staff member, or nobody) and every change, newest first: who, from whom, to whom, why and when. */
+        get: operations["PatientPortfolioController_view[6]_v2"];
+        /** Sets, changes or clears the patient's owner by hand, at any time (the current owner need not have left). The new owner must be active; a written note is required; asks for confirmation (patients.portfolio.transfer). Checked in the patient's center. */
+        put: operations["PatientPortfolioController_setOwner[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/portfolio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The patient's owner today (an active staff member, or nobody) and every change, newest first: who, from whom, to whom, why and when. */
+        get: operations["PatientPortfolioController_view[7]_v2"];
+        /** Sets, changes or clears the patient's owner by hand, at any time (the current owner need not have left). The new owner must be active; a written note is required; asks for confirmation (patients.portfolio.transfer). Checked in the patient's center. */
+        put: operations["PatientPortfolioController_setOwner[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/cartera/traspasar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Moves every patient of one person to another (or leaves them without an owner), within the centers where the caller holds patients.portfolio.transfer (narrowed by centerIds). A note is required; asks for confirmation.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/cartera/traspasar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientPortfolioController_transfer[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/portfolio/transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Moves every patient of one person to another (or leaves them without an owner), within the centers where the caller holds patients.portfolio.transfer (narrowed by centerIds). A note is required; asks for confirmation.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/portfolio/transfer`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientPortfolioController_transfer[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/cartera/traspasar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Moves every patient of one person to another (or leaves them without an owner), within the centers where the caller holds patients.portfolio.transfer (narrowed by centerIds). A note is required; asks for confirmation.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/cartera/traspasar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientPortfolioController_transfer[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/portfolio/transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Moves every patient of one person to another (or leaves them without an owner), within the centers where the caller holds patients.portfolio.transfer (narrowed by centerIds). A note is required; asks for confirmation.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/portfolio/transfer`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientPortfolioController_transfer[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/cartera/traspasar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Moves every patient of one person to another (or leaves them without an owner), within the centers where the caller holds patients.portfolio.transfer (narrowed by centerIds). A note is required; asks for confirmation. */
+        post: operations["PatientPortfolioController_transfer[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/portfolio/transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Moves every patient of one person to another (or leaves them without an owner), within the centers where the caller holds patients.portfolio.transfer (narrowed by centerIds). A note is required; asks for confirmation. */
+        post: operations["PatientPortfolioController_transfer[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/cartera/traspasar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Moves every patient of one person to another (or leaves them without an owner), within the centers where the caller holds patients.portfolio.transfer (narrowed by centerIds). A note is required; asks for confirmation. */
+        post: operations["PatientPortfolioController_transfer[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/portfolio/transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Moves every patient of one person to another (or leaves them without an owner), within the centers where the caller holds patients.portfolio.transfer (narrowed by centerIds). A note is required; asks for confirmation. */
+        post: operations["PatientPortfolioController_transfer[7]_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -34465,7 +35475,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/inventario/reportes/control-entregas": {
+    "/api/v1/inventario/reportes/compras-devoluciones": {
         parameters: {
             query?: never;
             header?: never;
@@ -34475,6 +35485,172 @@ export interface paths {
         /**
          * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
          *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/reportes/compras-devoluciones`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["ReportesController_comprasDevoluciones[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventario/reportes/purchases-refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
+         *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/reportes/purchases-refunds`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["ReportesController_comprasDevoluciones[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/reports/compras-devoluciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
+         *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/reports/compras-devoluciones`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["ReportesController_comprasDevoluciones[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/reports/purchases-refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
+         *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/reports/purchases-refunds`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["ReportesController_comprasDevoluciones[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventario/reportes/compras-devoluciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
+         *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
+         */
+        get: operations["ReportesController_comprasDevoluciones[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventario/reportes/purchases-refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
+         *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
+         */
+        get: operations["ReportesController_comprasDevoluciones[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventory/reports/compras-devoluciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
+         *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
+         */
+        get: operations["ReportesController_comprasDevoluciones[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventory/reports/purchases-refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
+         *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
+         */
+        get: operations["ReportesController_comprasDevoluciones[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventario/reportes/control-entregas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/reportes/control-entregas`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -34495,8 +35671,6 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
-         *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/reportes/delivery-control`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -34517,8 +35691,6 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
-         *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/reports/control-entregas`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -34539,8 +35711,6 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
-         *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/reports/delivery-control`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -34560,10 +35730,6 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /**
-         * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
-         *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
-         */
         get: operations["ReportesController_controlEntregas[4]_v2"];
         put?: never;
         post?: never;
@@ -34580,10 +35746,6 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /**
-         * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
-         *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
-         */
         get: operations["ReportesController_controlEntregas[5]_v2"];
         put?: never;
         post?: never;
@@ -34600,10 +35762,6 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /**
-         * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
-         *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
-         */
         get: operations["ReportesController_controlEntregas[6]_v2"];
         put?: never;
         post?: never;
@@ -34620,10 +35778,6 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /**
-         * Delivery control of one product: sold, delivered at patient-desk, pending per patient (older
-         *     months carried) and the warehouse box. docs/specs/control-de-entregas-por-producto.md
-         */
         get: operations["ReportesController_controlEntregas[7]_v2"];
         put?: never;
         post?: never;
@@ -44344,7 +45498,8 @@ export interface paths {
         put?: never;
         /**
          * In `centerId` or the session center: a person's row needs staff.update there, a center default
-         *     appointments.config there.
+         *     appointments.config there. Idempotent: an identical active row there is returned, not copied
+         *     (another range the same day is a split shift and is created). docs/specs/horario-sin-copias.md.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/medicos/horarios`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -44374,7 +45529,8 @@ export interface paths {
         put?: never;
         /**
          * In `centerId` or the session center: a person's row needs staff.update there, a center default
-         *     appointments.config there.
+         *     appointments.config there. Idempotent: an identical active row there is returned, not copied
+         *     (another range the same day is a split shift and is created). docs/specs/horario-sin-copias.md.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/doctors/schedules`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -44402,7 +45558,8 @@ export interface paths {
         put?: never;
         /**
          * In `centerId` or the session center: a person's row needs staff.update there, a center default
-         *     appointments.config there.
+         *     appointments.config there. Idempotent: an identical active row there is returned, not copied
+         *     (another range the same day is a split shift and is created). docs/specs/horario-sin-copias.md.
          */
         post: operations["HorariosController_create[2]_v2"];
         delete?: never;
@@ -44428,7 +45585,8 @@ export interface paths {
         put?: never;
         /**
          * In `centerId` or the session center: a person's row needs staff.update there, a center default
-         *     appointments.config there.
+         *     appointments.config there. Idempotent: an identical active row there is returned, not copied
+         *     (another range the same day is a split shift and is created). docs/specs/horario-sin-copias.md.
          */
         post: operations["HorariosController_create[3]_v2"];
         delete?: never;
@@ -70199,7 +71357,7 @@ export interface paths {
          */
         get: operations["StaffFunctionsController_get[0]_v1"];
         /**
-         * Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold; 409 when a no-permission position the person still holds backs a function being removed.
+         * Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold. Removing a function that a no-permission position the person holds backs (doctor, nurse, technician, cashier, accounting) also removes that position at every center where it is held, in the same transaction, with the rules of PUT /staff/:id/positions: staff.update in each of those centers (else 403), and for a person with a login, changing the set of centers where they hold a position needs an administrator (403 positions.accessChangeNeedsAdmin). Refused = nothing written. A removed primary position leaves the primary empty.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/personal/{id}/funciones`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -70225,7 +71383,7 @@ export interface paths {
          */
         get: operations["StaffFunctionsController_get[1]_v1"];
         /**
-         * Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold; 409 when a no-permission position the person still holds backs a function being removed.
+         * Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold. Removing a function that a no-permission position the person holds backs (doctor, nurse, technician, cashier, accounting) also removes that position at every center where it is held, in the same transaction, with the rules of PUT /staff/:id/positions: staff.update in each of those centers (else 403), and for a person with a login, changing the set of centers where they hold a position needs an administrator (403 positions.accessChangeNeedsAdmin). Refused = nothing written. A removed primary position leaves the primary empty.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/personal/{id}/functions`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -70251,7 +71409,7 @@ export interface paths {
          */
         get: operations["StaffFunctionsController_get[2]_v1"];
         /**
-         * Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold; 409 when a no-permission position the person still holds backs a function being removed.
+         * Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold. Removing a function that a no-permission position the person holds backs (doctor, nurse, technician, cashier, accounting) also removes that position at every center where it is held, in the same transaction, with the rules of PUT /staff/:id/positions: staff.update in each of those centers (else 403), and for a person with a login, changing the set of centers where they hold a position needs an administrator (403 positions.accessChangeNeedsAdmin). Refused = nothing written. A removed primary position leaves the primary empty.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/staff/{id}/funciones`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -70277,7 +71435,7 @@ export interface paths {
          */
         get: operations["StaffFunctionsController_get[3]_v1"];
         /**
-         * Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold; 409 when a no-permission position the person still holds backs a function being removed.
+         * Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold. Removing a function that a no-permission position the person holds backs (doctor, nurse, technician, cashier, accounting) also removes that position at every center where it is held, in the same transaction, with the rules of PUT /staff/:id/positions: staff.update in each of those centers (else 403), and for a person with a login, changing the set of centers where they hold a position needs an administrator (403 positions.accessChangeNeedsAdmin). Refused = nothing written. A removed primary position leaves the primary empty.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/staff/{id}/functions`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -70298,7 +71456,7 @@ export interface paths {
         };
         /** The functions the person holds, in picker order. */
         get: operations["StaffFunctionsController_get[4]_v2"];
-        /** Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold; 409 when a no-permission position the person still holds backs a function being removed. */
+        /** Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold. Removing a function that a no-permission position the person holds backs (doctor, nurse, technician, cashier, accounting) also removes that position at every center where it is held, in the same transaction, with the rules of PUT /staff/:id/positions: staff.update in each of those centers (else 403), and for a person with a login, changing the set of centers where they hold a position needs an administrator (403 positions.accessChangeNeedsAdmin). Refused = nothing written. A removed primary position leaves the primary empty. */
         put: operations["StaffFunctionsController_set[4]_v2"];
         post?: never;
         delete?: never;
@@ -70316,7 +71474,7 @@ export interface paths {
         };
         /** The functions the person holds, in picker order. */
         get: operations["StaffFunctionsController_get[5]_v2"];
-        /** Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold; 409 when a no-permission position the person still holds backs a function being removed. */
+        /** Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold. Removing a function that a no-permission position the person holds backs (doctor, nurse, technician, cashier, accounting) also removes that position at every center where it is held, in the same transaction, with the rules of PUT /staff/:id/positions: staff.update in each of those centers (else 403), and for a person with a login, changing the set of centers where they hold a position needs an administrator (403 positions.accessChangeNeedsAdmin). Refused = nothing written. A removed primary position leaves the primary empty. */
         put: operations["StaffFunctionsController_set[5]_v2"];
         post?: never;
         delete?: never;
@@ -70334,7 +71492,7 @@ export interface paths {
         };
         /** The functions the person holds, in picker order. */
         get: operations["StaffFunctionsController_get[6]_v2"];
-        /** Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold; 409 when a no-permission position the person still holds backs a function being removed. */
+        /** Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold. Removing a function that a no-permission position the person holds backs (doctor, nurse, technician, cashier, accounting) also removes that position at every center where it is held, in the same transaction, with the rules of PUT /staff/:id/positions: staff.update in each of those centers (else 403), and for a person with a login, changing the set of centers where they hold a position needs an administrator (403 positions.accessChangeNeedsAdmin). Refused = nothing written. A removed primary position leaves the primary empty. */
         put: operations["StaffFunctionsController_set[6]_v2"];
         post?: never;
         delete?: never;
@@ -70352,7 +71510,7 @@ export interface paths {
         };
         /** The functions the person holds, in picker order. */
         get: operations["StaffFunctionsController_get[7]_v2"];
-        /** Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold; 409 when a no-permission position the person still holds backs a function being removed. */
+        /** Sets the COMPLETE list of the person functions. 400 on an unknown slug, or an inactive one the person does not already hold. Removing a function that a no-permission position the person holds backs (doctor, nurse, technician, cashier, accounting) also removes that position at every center where it is held, in the same transaction, with the rules of PUT /staff/:id/positions: staff.update in each of those centers (else 403), and for a person with a login, changing the set of centers where they hold a position needs an administrator (403 positions.accessChangeNeedsAdmin). Refused = nothing written. A removed primary position leaves the primary empty. */
         put: operations["StaffFunctionsController_set[7]_v2"];
         post?: never;
         delete?: never;
@@ -70414,6 +71572,7 @@ export interface components {
             oldRecordSuggestionYears: number;
             invoiceReopenEnabled: boolean;
             invoiceReopenWindowDays: number | null;
+            portfolioClaimChannels: string[];
             warehouseMonitorDays: number[];
             warehouseMonitorStart: string;
             warehouseMonitorEnd: string;
@@ -70449,6 +71608,8 @@ export interface components {
              * @example 17:00
              */
             closesAt?: string | null;
+            /** @description Booking channels on which a booking claims an ownerless patient for the booker (the portfolio owner). Default callcenter + webhook; front desk never claims and is refused here (owner rule of 22-sep-2026). Empty = nobody claims here. See docs/specs/patient-portfolio-owner.md. */
+            portfolioClaimChannels?: ("callcenter" | "webhook" | "ia")[];
         };
         DatosFiscalesDto: {
             /** @description Razón social / nombre legal. */
@@ -70578,6 +71739,128 @@ export interface components {
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
+        };
+        SetLegacyWindowDto: {
+            /**
+             * @description Last day (inclusive, YYYY-MM-DD, center time zone) corrections are accepted, at most 31 days ahead; null closes the window.
+             * @example 2026-12-28
+             */
+            until: string | null;
+        };
+        SetLegacyPurchaseDto: {
+            /**
+             * @description Legacy invoice number (e.g. 040679).
+             * @example 040679
+             */
+            invoiceNumber: string;
+            /**
+             * @description Legacy invoice date (YYYY-MM-DD).
+             * @example 2026-11-02
+             */
+            invoiceDate: string;
+            /**
+             * @description Why (stays in the trace).
+             * @example Invoice from the legacy
+             */
+            reason: string;
+            /** @description Centers where to look for the package (optional). */
+            centerIds?: string[];
+        };
+        CorrectLegacyPackageDto: {
+            /**
+             * @description Correct total sessions of the package (e.g. 6 for "x/6").
+             * @example 6
+             */
+            totalSessions?: number;
+            /**
+             * @description Correct delivered sessions (e.g. 4 for "4/6").
+             * @example 4
+             */
+            deliveredSessions?: number;
+            /**
+             * @description Why it is corrected (stays in the trace).
+             * @example The legacy shows 4/6 on Vitamin C 60g
+             */
+            reason: string;
+            /** @description Centers where to look for the package (optional); by default, every center where the caller may correct. */
+            centerIds?: string[];
+        };
+        LegacyRefundLineEntity: {
+            clinicRef?: Record<string, never>;
+            refundId: string | null;
+            refundIdRef?: Record<string, never>;
+            creditNoteNumber: string;
+            legacyInvoiceNumber: string;
+            productCode: string;
+            productId: string | null;
+            productIdRef?: Record<string, never>;
+            kitCode: string;
+            quantity: number;
+            refundDate: string;
+            id: string;
+            clinicId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        LegacyRefundLineRowDto: {
+            /** @example 000189 */
+            creditNote: string;
+            /** @example 040401 */
+            invoiceNumber: string;
+            /** @example nanoaerplu */
+            productCode: string;
+            /** @example ULTRA223 */
+            kitCode?: string;
+            /** @example 1 */
+            quantity: number;
+            /** @example 2026-10-19 */
+            date: string;
+        };
+        ImportLegacyRefundLinesDto: {
+            /**
+             * Format: uuid
+             * @description Center the rows belong to.
+             */
+            centerId: string;
+            rows: components["schemas"]["LegacyRefundLineRowDto"][];
+        };
+        LegacyKitComponentEntity: {
+            clinicRef?: Record<string, never>;
+            legacyInvoiceNumber: string;
+            kitCode: string;
+            componentCode: string;
+            productId: string | null;
+            productIdRef?: Record<string, never>;
+            quantity: number;
+            invoiceDate: string;
+            id: string;
+            clinicId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        LegacyKitComponentRowDto: {
+            /** @example 040090 */
+            invoiceNumber: string;
+            /** @example ULTRA223 */
+            kitCode: string;
+            /** @example nanoaerplu */
+            componentCode: string;
+            /** @example 2 */
+            quantity: number;
+            /** @example 2026-10-03 */
+            date: string;
+        };
+        ImportLegacyKitComponentsDto: {
+            /**
+             * Format: uuid
+             * @description Center the rows belong to.
+             */
+            centerId: string;
+            rows: components["schemas"]["LegacyKitComponentRowDto"][];
         };
         ExceptionalAvailabilityDto: {
             /**
@@ -70993,7 +72276,7 @@ export interface components {
         EditarCabeceraDto: {
             /**
              * Format: uuid
-             * @description Usuario responsable de la venta. En borrador corrige `creadoPor`; en emitida, `emitidoPor` (el que cobró, a quien se le atribuye la venta). Mismo permiso que el resto de la edición de cabecera.
+             * @description Usuario responsable de la venta. En borrador corrige `creadoPor`; en emitida, `emitidoPor` (el que cobró, a quien se le atribuye la venta). Accepts the id of an ACTIVE staff member serving the invoice center (the staff list a manager can read), the profile id or its authUserId. Mismo permiso que el resto de la edición de cabecera.
              */
             userId?: string;
             /** Format: uuid */
@@ -72138,20 +73421,6 @@ export interface components {
             priority?: number;
             active?: boolean;
         };
-        TraspasarCarteraDto: {
-            /**
-             * Format: uuid
-             * @description El agente de call center que causó baja y cede su cartera.
-             */
-            dePersonalId: string;
-            /**
-             * Format: uuid
-             * @description Quién se queda con esa cartera. Debe estar activo.
-             */
-            aPersonalId: string;
-            /** @description Por qué se traspasa. Queda escrito. */
-            reason: string;
-        };
         UpdateAltaConfigDto: {
             /**
              * @description 'centro' (por defecto) aplica sólo al centro activo; 'todos' aplica a todos los centros y exige un principal admin. La respuesta dice siempre a cuántos centros se aplicó.
@@ -72305,8 +73574,6 @@ export interface components {
             sameShippingAddress?: boolean;
             /** Format: uuid */
             doctorId?: string;
-            /** Format: uuid */
-            attendedBy?: string;
             nationality?: string;
             medicalRecordNumber?: string;
             insurer?: string;
@@ -72315,15 +73582,12 @@ export interface components {
             createdBy?: string;
             /**
              * Format: uuid
-             * @description El agente de call center DUEÑO de este paciente, dicho por la pantalla que lo crea.
-             *
-             *     Regla del dueño: cada usuario de citas es propietario de la cuenta del cliente **desde el
-             *     nacimiento del registro**, y de esa cartera cobra. Se acepta explícito porque resolverlo por el
-             *     login depende de que ese usuario tenga su ficha de personal ligada, y cuando no la tiene el
-             *     campo quedaba en null en silencio — justo el hueco que reportó control de citas el 02-oct-2026.
-             *     Si no viene, se resuelve del login. Solo entra al CREAR: `update` no lo toca jamás.
+             * @description Who brought the patient in, as the screen that creates it says (staff id). Stamped once, when the
+             *     record is born, and never changed afterwards; if it does not come, it is resolved from the login.
+             *     Only CREATE reads it. It is NOT the owner: the owner (`portfolioOwnerId`) changes only through
+             *     `PatientOwnershipService` (docs/specs/patient-portfolio-owner.md), never through this DTO.
              */
-            createdByStaffId?: string;
+            acquiredByStaffId?: string;
             legacyCode?: string;
         };
         PacienteEntity: {
@@ -72365,25 +73629,22 @@ export interface components {
             envPaisIdRef?: Record<string, never>;
             shippingZipCode: string | null;
             sameShippingAddress: boolean;
-            attendedBy: string | null;
-            atendidoPorRef?: Record<string, never>;
+            portfolioOwnerId: string | null;
+            portfolioOwnerIdRef?: Record<string, never>;
             deceased: boolean;
             isTestimonial: boolean;
             /** Format: date-time */
             originalRegistration: string | null;
             createdBy: string | null;
             /**
-             * @description QUIÉN lo captó, como ficha de personal. Por un paciente pasan varias manos —el control de citas lo
-             *     trae por teléfono, atención le asigna el récord, luego enfermería, el médico, los técnicos— y el
-             *     PRIMERO prevalece: el paciente es de quien lo trajo mientras esa persona trabaje aquí.
-             *
-             *     Se escribe UNA VEZ, al crear, y no se sobrescribe. `creadoPor` guarda el login del legado en texto
-             *     y se conserva; este es el enlace a la persona, para poder nombrarla y contar su captación.
-             *     Nullable porque hay logins que son un PUESTO y no alguien (CCBAY1, ATENCION).
-             *     See docs/specs/quien-capto-al-paciente.md.
+             * @description WHO brought the patient in, as a staff record: stamped once at creation (or by the legacy linker
+             *     when it is still null) and NEVER changed afterwards, not even by a portfolio transfer. The current
+             *     owner is `portfolioOwnerId`; this is the origin. `creadoPor` keeps the legacy login as text, the
+             *     evidence. Nullable because some legacy logins are a desk and not a person.
+             *     See docs/specs/quien-capto-al-paciente.md and docs/specs/patient-portfolio-owner.md.
              */
-            createdByStaffId: string | null;
-            creadoPorPersonalIdRef?: Record<string, never>;
+            acquiredByStaffId: string | null;
+            acquiredByStaffIdRef?: Record<string, never>;
             legacyCode: string | null;
             /** Format: date-time */
             legacyFullImportAt: string | null;
@@ -72433,8 +73694,6 @@ export interface components {
             sameShippingAddress?: boolean;
             /** Format: uuid */
             doctorId?: string;
-            /** Format: uuid */
-            attendedBy?: string;
             nationality?: string;
             medicalRecordNumber?: string;
             insurer?: string;
@@ -72443,25 +73702,13 @@ export interface components {
             createdBy?: string;
             /**
              * Format: uuid
-             * @description El agente de call center DUEÑO de este paciente, dicho por la pantalla que lo crea.
-             *
-             *     Regla del dueño: cada usuario de citas es propietario de la cuenta del cliente **desde el
-             *     nacimiento del registro**, y de esa cartera cobra. Se acepta explícito porque resolverlo por el
-             *     login depende de que ese usuario tenga su ficha de personal ligada, y cuando no la tiene el
-             *     campo quedaba en null en silencio — justo el hueco que reportó control de citas el 02-oct-2026.
-             *     Si no viene, se resuelve del login. Solo entra al CREAR: `update` no lo toca jamás.
+             * @description Who brought the patient in, as the screen that creates it says (staff id). Stamped once, when the
+             *     record is born, and never changed afterwards; if it does not come, it is resolved from the login.
+             *     Only CREATE reads it. It is NOT the owner: the owner (`portfolioOwnerId`) changes only through
+             *     `PatientOwnershipService` (docs/specs/patient-portfolio-owner.md), never through this DTO.
              */
-            createdByStaffId?: string;
+            acquiredByStaffId?: string;
             legacyCode?: string;
-        };
-        TraspasarUnPacienteDto: {
-            /**
-             * Format: uuid
-             * @description Quién se queda con este paciente. Debe estar activo.
-             */
-            aPersonalId: string;
-            /** @description Por qué se traspasa. Queda escrito. */
-            reason: string;
         };
         AddPatientPriorityFlagDto: {
             flagTypeId: string;
@@ -72472,6 +73719,31 @@ export interface components {
             reason: string;
             /** @description true = se acepta que cambien los conteos de PERSONAS de periodos pasados (pacientes distintos, nuevo vs seguimiento) que la simulación avisa. El dinero no cambia nunca. / Accept the past patient-count changes the simulation reports; money never changes. */
             acceptPastReportImpact?: boolean;
+        };
+        SetPatientOwnerDto: {
+            /**
+             * Format: uuid
+             * @description The new owner (an ACTIVE staff member); null = the patient has no owner.
+             */
+            ownerId: string | null;
+            /** @description Why it changes (at least 10 characters). Recorded. */
+            note: string;
+        };
+        TransferPortfolioDto: {
+            /**
+             * Format: uuid
+             * @description Whose patients move (staff id), active or not.
+             */
+            fromStaffId: string;
+            /**
+             * Format: uuid
+             * @description Who takes them (an ACTIVE staff member); null = they are left without an owner.
+             */
+            toStaffId: string | null;
+            /** @description Why they move (at least 10 characters). Recorded. */
+            note: string;
+            /** @description Only the patients of these centers (each one must be a center where the caller holds patients.portfolio.transfer). Omitted = every such center. */
+            centerIds?: string[];
         };
         StaffPhoneExtensionDto: {
             /**
@@ -76580,6 +77852,16 @@ export interface components {
             /** @description True when the session is booked already confirmed (the patient confirmed it); needs appointments.confirm (403). A session booked present today is never confirmed. */
             confirmed?: boolean;
             /**
+             * @description Booking channel (v2: channel), as on appointments. On one of the center's portfolio claim channels (default callcenter, webhook) the booking claims an ownerless patient for the agent; absent = front desk, which never claims.
+             * @enum {string}
+             */
+            channel?: "frontdesk" | "callcenter" | "webhook" | "ia";
+            /**
+             * Format: uuid
+             * @description Call-center agent (staff id; v2: bookedByStaffId) who claims an ownerless patient on a claim channel; absent = the logged-in staff. Never makes anyone the owner on front desk.
+             */
+            bookedByStaffId?: string;
+            /**
              * Format: uuid
              * @deprecated
              * @description Ignored. Who did it is the authenticated principal (an API key may name a person with X-On-Behalf-Of).
@@ -76612,6 +77894,16 @@ export interface components {
             time?: string;
             /** @description True when the sessions are booked already confirmed (the patient confirmed them); needs appointments.confirm (403). */
             confirmed?: boolean;
+            /**
+             * @description Booking channel (v2: channel), as on appointments. On one of the center's portfolio claim channels (default callcenter, webhook) the booking claims an ownerless patient for the agent; absent = front desk, which never claims.
+             * @enum {string}
+             */
+            channel?: "frontdesk" | "callcenter" | "webhook" | "ia";
+            /**
+             * Format: uuid
+             * @description Call-center agent (staff id; v2: bookedByStaffId) who claims an ownerless patient on a claim channel; absent = the logged-in staff. Never makes anyone the owner on front desk.
+             */
+            bookedByStaffId?: string;
             /**
              * Format: uuid
              * @deprecated
@@ -83805,6 +85097,1322 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["PaqueteSesionEntity"];
                 };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_window[0]_v1": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setWindow[0]_v1": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_window[1]_v1": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setWindow[1]_v1": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_window[2]_v1": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setWindow[2]_v1": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_window[3]_v1": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setWindow[3]_v1": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_window[4]_v2": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setWindow[4]_v2": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_window[5]_v2": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setWindow[5]_v2": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_window[6]_v2": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setWindow[6]_v2": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_window[7]_v2": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setWindow[7]_v2": {
+        parameters: {
+            query: {
+                /** @description Center whose window is read or written. */
+                centerId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_list[0]_v1": {
+        parameters: {
+            query: {
+                /** @description Patient whose legacy packages are listed. */
+                patientId: string;
+                /** @description Centers to look in (optional); by default, every center where the caller may correct. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_list[1]_v1": {
+        parameters: {
+            query: {
+                /** @description Patient whose legacy packages are listed. */
+                patientId: string;
+                /** @description Centers to look in (optional); by default, every center where the caller may correct. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_list[2]_v2": {
+        parameters: {
+            query: {
+                /** @description Patient whose legacy packages are listed. */
+                patientId: string;
+                /** @description Centers to look in (optional); by default, every center where the caller may correct. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_list[3]_v2": {
+        parameters: {
+            query: {
+                /** @description Patient whose legacy packages are listed. */
+                patientId: string;
+                /** @description Centers to look in (optional); by default, every center where the caller may correct. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setPurchase[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyPurchaseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSesionEntity"];
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setPurchase[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyPurchaseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSesionEntity"];
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setPurchase[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyPurchaseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSesionEntity"];
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setPurchase[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyPurchaseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSesionEntity"];
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setPurchase[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyPurchaseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSesionEntity"];
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setPurchase[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyPurchaseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSesionEntity"];
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setPurchase[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyPurchaseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSesionEntity"];
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_setPurchase[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetLegacyPurchaseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSesionEntity"];
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_correct[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrectLegacyPackageDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSesionEntity"];
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_correct[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrectLegacyPackageDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSesionEntity"];
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_correct[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrectLegacyPackageDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSesionEntity"];
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_correct[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrectLegacyPackageDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSesionEntity"];
+                };
+            };
+        };
+    };
+    "LegacyRefundLinesController_list[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Legacy invoice number (e.g. 040401). */
+                legacyInvoiceNumber?: string;
+                /** @description Only lines of this product. */
+                productId?: string;
+                /** @description Centers to read (optional). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LegacyRefundLineEntity"][];
+                };
+            };
+        };
+    };
+    "LegacyRefundLinesController_list[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Legacy invoice number (e.g. 040401). */
+                legacyInvoiceNumber?: string;
+                /** @description Only lines of this product. */
+                productId?: string;
+                /** @description Centers to read (optional). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LegacyRefundLineEntity"][];
+                };
+            };
+        };
+    };
+    "LegacyRefundLinesController_list[2]_v2": {
+        parameters: {
+            query?: {
+                /** @description Legacy invoice number (e.g. 040401). */
+                legacyInvoiceNumber?: string;
+                /** @description Only lines of this product. */
+                productId?: string;
+                /** @description Centers to read (optional). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LegacyRefundLineEntity"][];
+                };
+            };
+        };
+    };
+    "LegacyRefundLinesController_list[3]_v2": {
+        parameters: {
+            query?: {
+                /** @description Legacy invoice number (e.g. 040401). */
+                legacyInvoiceNumber?: string;
+                /** @description Only lines of this product. */
+                productId?: string;
+                /** @description Centers to read (optional). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LegacyRefundLineEntity"][];
+                };
+            };
+        };
+    };
+    "LegacyRefundLinesController_import[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyRefundLinesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyRefundLinesController_import[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyRefundLinesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyRefundLinesController_import[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyRefundLinesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyRefundLinesController_import[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyRefundLinesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyRefundLinesController_import[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyRefundLinesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyRefundLinesController_import[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyRefundLinesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyRefundLinesController_import[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyRefundLinesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyRefundLinesController_import[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyRefundLinesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyKitComponentsController_list[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Legacy invoice number (e.g. 040090). */
+                legacyInvoiceNumber?: string;
+                /** @description Only components of this product. */
+                productId?: string;
+                /** @description Centers to read (optional). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LegacyKitComponentEntity"][];
+                };
+            };
+        };
+    };
+    "LegacyKitComponentsController_list[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Legacy invoice number (e.g. 040090). */
+                legacyInvoiceNumber?: string;
+                /** @description Only components of this product. */
+                productId?: string;
+                /** @description Centers to read (optional). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LegacyKitComponentEntity"][];
+                };
+            };
+        };
+    };
+    "LegacyKitComponentsController_list[2]_v2": {
+        parameters: {
+            query?: {
+                /** @description Legacy invoice number (e.g. 040090). */
+                legacyInvoiceNumber?: string;
+                /** @description Only components of this product. */
+                productId?: string;
+                /** @description Centers to read (optional). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LegacyKitComponentEntity"][];
+                };
+            };
+        };
+    };
+    "LegacyKitComponentsController_list[3]_v2": {
+        parameters: {
+            query?: {
+                /** @description Legacy invoice number (e.g. 040090). */
+                legacyInvoiceNumber?: string;
+                /** @description Only components of this product. */
+                productId?: string;
+                /** @description Centers to read (optional). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LegacyKitComponentEntity"][];
+                };
+            };
+        };
+    };
+    "LegacyKitComponentsController_import[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyKitComponentsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyKitComponentsController_import[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyKitComponentsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyKitComponentsController_import[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyKitComponentsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyKitComponentsController_import[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyKitComponentsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyKitComponentsController_import[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyKitComponentsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyKitComponentsController_import[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyKitComponentsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyKitComponentsController_import[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyKitComponentsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "LegacyKitComponentsController_import[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportLegacyKitComponentsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -101840,174 +104448,6 @@ export interface operations {
             };
         };
     };
-    "PacientesController_traspasarCartera[0]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarCarteraDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    "PacientesController_traspasarCartera[1]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarCarteraDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    "PacientesController_traspasarCartera[2]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarCarteraDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    "PacientesController_traspasarCartera[3]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarCarteraDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    "PacientesController_traspasarCartera[4]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarCarteraDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    "PacientesController_traspasarCartera[5]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarCarteraDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    "PacientesController_traspasarCartera[6]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarCarteraDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    "PacientesController_traspasarCartera[7]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarCarteraDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     "PacientesController_list[0]_v1": {
         parameters: {
             query: {
@@ -105348,206 +107788,6 @@ export interface operations {
             };
         };
     };
-    "PacientesController_traspasarUno[0]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarUnPacienteDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PacienteEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_traspasarUno[1]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarUnPacienteDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PacienteEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_traspasarUno[2]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarUnPacienteDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PacienteEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_traspasarUno[3]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarUnPacienteDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PacienteEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_traspasarUno[4]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarUnPacienteDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PacienteEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_traspasarUno[5]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarUnPacienteDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PacienteEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_traspasarUno[6]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarUnPacienteDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PacienteEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_traspasarUno[7]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraspasarUnPacienteDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PacienteEntity"];
-                };
-            };
-        };
-    };
     "PacientesController_listPatientPriorityFlags[0]_v1": {
         parameters: {
             query?: never;
@@ -106433,6 +108673,542 @@ export interface operations {
                 content: {
                     "application/json": Record<string, never>;
                 };
+            };
+        };
+    };
+    "PatientPortfolioController_view[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_setOwner[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPatientOwnerDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_view[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_setOwner[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPatientOwnerDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_view[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_setOwner[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPatientOwnerDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_view[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_setOwner[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPatientOwnerDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_view[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_setOwner[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPatientOwnerDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_view[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_setOwner[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPatientOwnerDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_view[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_setOwner[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPatientOwnerDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_view[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_setOwner[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPatientOwnerDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientPortfolioController_transfer[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferPortfolioDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientPortfolioController_transfer[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferPortfolioDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientPortfolioController_transfer[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferPortfolioDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientPortfolioController_transfer[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferPortfolioDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientPortfolioController_transfer[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferPortfolioDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientPortfolioController_transfer[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferPortfolioDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientPortfolioController_transfer[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferPortfolioDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientPortfolioController_transfer[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferPortfolioDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -129986,6 +132762,182 @@ export interface operations {
             };
         };
     };
+    "ReportesController_comprasDevoluciones[0]_v1": {
+        parameters: {
+            query: {
+                productId: string;
+                from: string;
+                to: string;
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ReportesController_comprasDevoluciones[1]_v1": {
+        parameters: {
+            query: {
+                productId: string;
+                from: string;
+                to: string;
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ReportesController_comprasDevoluciones[2]_v1": {
+        parameters: {
+            query: {
+                productId: string;
+                from: string;
+                to: string;
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ReportesController_comprasDevoluciones[3]_v1": {
+        parameters: {
+            query: {
+                productId: string;
+                from: string;
+                to: string;
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ReportesController_comprasDevoluciones[4]_v2": {
+        parameters: {
+            query: {
+                productId: string;
+                from: string;
+                to: string;
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ReportesController_comprasDevoluciones[5]_v2": {
+        parameters: {
+            query: {
+                productId: string;
+                from: string;
+                to: string;
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ReportesController_comprasDevoluciones[6]_v2": {
+        parameters: {
+            query: {
+                productId: string;
+                from: string;
+                to: string;
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ReportesController_comprasDevoluciones[7]_v2": {
+        parameters: {
+            query: {
+                productId: string;
+                from: string;
+                to: string;
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     "ReportesController_controlEntregas[0]_v1": {
         parameters: {
             query: {
@@ -143763,6 +146715,13 @@ export interface operations {
                     "application/json": components["schemas"]["StaffScheduleResponseDto"][];
                 };
             };
+            /** @description labelKey availability.schedule.duplicate: the result would be identical to another active row (same person or center default, center, day and hours); existingId names it when known. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     "HorariosController_bulk[1]_v1": {
@@ -143785,6 +146744,13 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["StaffScheduleResponseDto"][];
                 };
+            };
+            /** @description labelKey availability.schedule.duplicate: the result would be identical to another active row (same person or center default, center, day and hours); existingId names it when known. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -143809,6 +146775,13 @@ export interface operations {
                     "application/json": components["schemas"]["StaffScheduleResponseDto"][];
                 };
             };
+            /** @description labelKey availability.schedule.duplicate: the result would be identical to another active row (same person or center default, center, day and hours); existingId names it when known. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     "HorariosController_bulk[3]_v2": {
@@ -143831,6 +146804,13 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["StaffScheduleResponseDto"][];
                 };
+            };
+            /** @description labelKey availability.schedule.duplicate: the result would be identical to another active row (same person or center default, center, day and hours); existingId names it when known. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -143856,6 +146836,13 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["StaffScheduleResponseDto"];
                 };
+            };
+            /** @description labelKey availability.schedule.duplicate: the result would be identical to another active row (same person or center default, center, day and hours); existingId names it when known. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -143901,6 +146888,13 @@ export interface operations {
                     "application/json": components["schemas"]["StaffScheduleResponseDto"];
                 };
             };
+            /** @description labelKey availability.schedule.duplicate: the result would be identical to another active row (same person or center default, center, day and hours); existingId names it when known. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     "HorariosController_remove[1]_v1": {
@@ -143945,6 +146939,13 @@ export interface operations {
                     "application/json": components["schemas"]["StaffScheduleResponseDto"];
                 };
             };
+            /** @description labelKey availability.schedule.duplicate: the result would be identical to another active row (same person or center default, center, day and hours); existingId names it when known. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     "HorariosController_remove[2]_v2": {
@@ -143988,6 +146989,13 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["StaffScheduleResponseDto"];
                 };
+            };
+            /** @description labelKey availability.schedule.duplicate: the result would be identical to another active row (same person or center default, center, day and hours); existingId names it when known. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

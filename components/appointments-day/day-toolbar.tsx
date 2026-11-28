@@ -51,7 +51,9 @@ export function DayToolbar({
   owner,
   onOwner,
   staff,
+  operators,
   canBeMe,
+  canBeMeOperator,
   includeCancelled,
   onIncludeCancelled,
   kpis,
@@ -71,12 +73,17 @@ export function DayToolbar({
   /** null while it cannot be told yet (the person or the staff list still loading). */
   bookedBy: string | null
   onBookedBy: (v: string) => void
-  /** "Cartera" (the patient's portfolio owner); null while it cannot be told yet. */
+  /** "Operadora" (the patient's portfolio owner); null while it cannot be told yet. */
   owner: string | null
   onOwner: (v: string) => void
+  /** The people who book (front desk and operator functions): the choices of "Agendada por". */
   staff: StaffOption[]
-  /** The person has a staff record, so "Me" means something. */
+  /** The people holding the operator function: the only choices of the "Operadora" filter. */
+  operators: StaffOption[]
+  /** The person books (front desk or operator), so "Me" means something in "Agendada por". */
   canBeMe: boolean
+  /** The person is an operator, so "Me" means something in the "Operadora" filter. */
+  canBeMeOperator: boolean
   includeCancelled: boolean
   onIncludeCancelled: (v: boolean) => void
   /** The numbers row: a full-width line between the date bar and the filters. */
@@ -163,8 +170,8 @@ export function DayToolbar({
         label={t("owner.label")}
         value={owner}
         onChange={onOwner}
-        staff={staff}
-        canBeMe={canBeMe}
+        staff={operators}
+        canBeMe={canBeMeOperator}
       />
 
       <div className="flex items-center gap-2">
@@ -181,7 +188,7 @@ export function DayToolbar({
   )
 }
 
-/** A "me / everyone / a staff member" select ("Booked by", "Cartera"). */
+/** A "me / everyone / a staff member" select ("Booked by", "Operadora"). */
 function StaffSelect({
   label,
   value,

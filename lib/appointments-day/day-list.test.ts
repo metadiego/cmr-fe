@@ -2,6 +2,7 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 
 import {
+  toStaffOptions,
   BOOKED_BY_ALL,
   BOOKED_BY_ME,
   bookedByChoice,
@@ -561,4 +562,19 @@ test("a service both clinics have is one entry; picking it sends every clinic's 
     picked,
   })
   assert.equal(q.get("serviceIds"), "sL1,sL2")
+})
+
+// ---- staff picker options (owner request 28-nov: the Operadora filter lists operators only) ----
+test("staff options: one per person across clinics, named, sorted, nameless dropped", () => {
+  const bay = [
+    { id: "b", name: "Vanessa", lastName: "Cladio" },
+    { id: "a", name: "Karola", lastName: "Blasini" },
+    { id: "x", name: "", lastName: null },
+  ]
+  const cag = [{ id: "a", name: "Karola", lastName: "Blasini" }]
+  assert.deepEqual(toStaffOptions([bay, cag]), [
+    { id: "a", name: "Karola Blasini" },
+    { id: "b", name: "Vanessa Cladio" },
+  ])
+  assert.deepEqual(toStaffOptions([]), [])
 })

@@ -1,5 +1,5 @@
 import type { components } from "./schema";
-import type { ApiWarning } from "./types";
+import type { ApiWarning, BookingChannel } from "./types";
 import { apiFetch, apiFetchEnvelope, oneCenterPath, tenantOf } from "./client";
 import type { CenterChoice } from "@/lib/clinic-read-scope";
 import { bookableServicesPath } from "@/lib/frontdesk/bookable-services-path";
@@ -117,7 +117,7 @@ export async function agendarMultiple(
 export type BookMultipleResult = { creadas: Sesion[]; omitidas: number; aviso: unknown | null };
 export async function agendarVariosServicios(
   // Handoff citar-varios-servicios / citar-marcar-los-servicios-con-saldo.
-  payload: { patientId: string; serviceIds: string[]; dates: string[]; time?: string; confirmed?: boolean },
+  payload: { patientId: string; serviceIds: string[]; dates: string[]; time?: string; confirmed?: boolean; channel?: BookingChannel },
   centroId?: string,
 ): Promise<ConWarnings<BookMultipleResult> & { advertencias: ApiWarning[] }> {
   const env = await apiFetchEnvelope<BookMultipleResultRaw<Sesion>>(`/frontdesk/sessions/book-multiple`, {
