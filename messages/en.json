@@ -7603,7 +7603,7 @@
       "all": "Everyone"
     },
     "owner": {
-      "label": "Portfolio"
+      "label": "Assigned agent"
     },
     "showCancelled": "Show cancelled",
     "kpi": {
@@ -7618,7 +7618,7 @@
       "clinic": "Clinic",
       "patient": "Patient",
       "type": "Type",
-      "bookedBy": "Booked by",
+      "bookedBy": "Assigned agent",
       "status": "Status",
       "confirm": "Confirm",
       "actions": "Actions"
@@ -7645,7 +7645,7 @@
       "timeHint": "Optional. Leave empty to keep the current time.",
       "submit": "Move"
     },
-    "noPortfolio": "No portfolio",
+    "noPortfolio": "No assigned agent",
     "bookedByName": "Booked by: {name}"
   },
   "nurseStatusTypes": {

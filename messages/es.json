@@ -7603,7 +7603,7 @@
       "all": "Todos"
     },
     "owner": {
-      "label": "Cartera"
+      "label": "Agente asignado"
     },
     "showCancelled": "Ver canceladas",
     "kpi": {
@@ -7618,7 +7618,7 @@
       "clinic": "Clínica",
       "patient": "Paciente",
       "type": "Tipo",
-      "bookedBy": "Agendada por",
+      "bookedBy": "Agente asignado",
       "status": "Estado",
       "confirm": "Confirmar",
       "actions": "Acciones"
@@ -7645,7 +7645,7 @@
       "timeHint": "Opcional. Déjala vacía para conservar la hora actual.",
       "submit": "Mover"
     },
-    "noPortfolio": "Sin cartera",
+    "noPortfolio": "Sin agente asignado",
     "bookedByName": "Agendó: {name}"
   },
   "nurseStatusTypes": {
