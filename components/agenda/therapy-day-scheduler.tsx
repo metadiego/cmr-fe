@@ -8,6 +8,7 @@ import { DragDropIcon } from "@hugeicons/core-free-icons";
 
 import { getServicios, type Servicio } from "@/lib/api/servicios";
 import { getServiciosConSaldo, listSesionesRango, type ServicioConSaldo, type Sesion } from "@/lib/api/frontdesk";
+import type { BookingChannel } from "@/lib/api/types";
 import { bookTrain, listResources, planPatientTrain, type PatientTrain, type Resource } from "@/lib/api/resources";
 import { mostrarAvisos } from "@/lib/frontdesk/avisos";
 import { todayPR, inDaysPR } from "@/lib/format/fecha";
@@ -46,6 +47,7 @@ export function TherapyDayScheduler({
   lockedPatient,
   defaultServiceId,
   centro,
+  channel,
   onBooked,
 }: {
   defaultDate?: string;
@@ -56,6 +58,9 @@ export function TherapyDayScheduler({
   // Frontdesk, o el de la fila que disparó «Asistido»). Se ignora si no está en el catálogo del centro.
   defaultServiceId?: string;
   centro?: string;
+  // The booking channel: "callcenter" on the call center's screens (a booking claims a patient with no
+  // owner), absent on the front desk's. Only book-multiple takes it today; book-train does not yet (BE).
+  channel?: BookingChannel;
   // `close: true` = el botón «agendar y cerrar»; `close: false` = «agendar y seguir» (limpia la
   // selección y se queda abierto para agregar más terapias al mismo paciente/día).
   onBooked?: (opts: { close: boolean }) => void;
@@ -433,6 +438,7 @@ export function TherapyDayScheduler({
           defaultDate={date}
           defaultTime={time || undefined}
           existingDates={(upcomingByService.get(recurringFor) ?? []).map((s) => s.date)}
+          channel={channel}
           onOpenChange={(o) => !o && setRecurringFor(null)}
           onBooked={() => {
             upcomingRes.refresh();

@@ -1338,6 +1338,46 @@
       "label": "Centros",
       "all": "Todos los centros",
       "some": "{count} centros"
+    },
+    "portfolio": {
+      "title": "Dueño",
+      "change": "Cambiar",
+      "currentOwner": "Dueño actual",
+      "noOwner": "Sin dueño",
+      "history": "Historial",
+      "noHistory": "Sin cambios registrados.",
+      "showAll": "Ver todo ({count})",
+      "showLess": "Ver menos",
+      "fromTo": "{from} → {to}",
+      "by": "por {name}",
+      "unknownStaff": "Personal no encontrado",
+      "loadFailed": "No se pudo cargar el dueño del paciente.",
+      "changeTitle": "Cambiar dueño",
+      "currentOwnerLine": "Dueño actual: {name}",
+      "newOwner": "Nuevo dueño",
+      "chooseOwner": "Elegir persona o «Sin dueño»",
+      "loadingStaff": "Cargando personal…",
+      "staffFailed": "No se pudo cargar el personal del centro.",
+      "note": "Motivo",
+      "noteHint": "Queda en el historial. Mínimo 10 caracteres.",
+      "noteMinHint": "El motivo necesita al menos {min} caracteres.",
+      "sameOwnerHint": "Esa ya es la situación actual: elige otra persona.",
+      "changed": "Dueño actualizado",
+      "note_required": "Escribe un motivo de al menos 10 caracteres.",
+      "owner_inactive": "Esa persona no está activa: no puede ser dueña.",
+      "same_owner": "Esa persona ya es la dueña.",
+      "changed_meanwhile": "Alguien cambió el dueño mientras tanto: recarga e inténtalo de nuevo.",
+      "no_center": "No tienes permiso para mover carteras en esos centros.",
+      "reason": {
+        "first_booking": "Primera cita del call center",
+        "manual": "Cambio manual",
+        "bulk_manual": "Traspaso de cartera",
+        "owner_deactivated": "Dueño dado de baja",
+        "merge": "Fusión de fichas",
+        "legacy_link": "Enlace del sistema anterior",
+        "backfill": "Asignación inicial",
+        "other": "Otro"
+      }
     }
   },
   "common": {
@@ -6508,7 +6548,8 @@
       "backdatedInventoryAdjustment": "Ajuste de inventario con fecha pasada",
       "apiKeyRevoke": "Revocar la API key «{name}»",
       "voidFormatSheet": "Dar de baja la hoja guardada",
-      "vialContentCorrection": "Corregir el contenido del vial"
+      "vialContentCorrection": "Corregir el contenido del vial",
+      "portfolioTransfer": "Cambiar el dueño del paciente"
     },
     "effect": {
       "returnsPackageSession": "Devuelve la sesión al paquete",

@@ -111,3 +111,8 @@ export class ApiError extends Error {
     this.data = data;
   }
 }
+
+// Where a booking comes from. On one of the center's claim channels (default callcenter and the sheet) a
+// booking claims a patient with no owner; absent = front desk, which never claims (cmr-be #744, spec
+// docs/specs/patient-portfolio-owner.md). The same values as the appointment `channel`.
+export type BookingChannel = "frontdesk" | "callcenter";

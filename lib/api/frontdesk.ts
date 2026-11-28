@@ -1,5 +1,5 @@
 import type { components } from "./schema";
-import type { ApiWarning } from "./types";
+import type { ApiWarning, BookingChannel } from "./types";
 import { apiFetch, apiFetchEnvelope, oneCenterPath, tenantOf } from "./client";
 import type { CenterChoice } from "@/lib/clinic-read-scope";
 import { bookableServicesPath } from "@/lib/frontdesk/bookable-services-path";
@@ -18,7 +18,7 @@ export type EmbeddedPatient = { id: string; medicalRecordNumber: string | null; 
 export type Sesion = components["schemas"]["FrontdeskSesionEntity"] & { patient?: EmbeddedPatient | null; clinicName?: string | null };
 // `confirmed` (cmr-be 4a, typed by hand until gen:api runs against 4a): born booked and confirmed; needs
 // `appointments.confirm` in the target center. Ignored by the backend for a session born present.
-export type CreateSesionPayload = components["schemas"]["CreateSesionDto"] & { confirmed?: boolean };
+export type CreateSesionPayload = components["schemas"]["CreateSesionDto"] & { confirmed?: boolean; channel?: BookingChannel };
 
 function asArray<T>(res: unknown): T[] {
   if (Array.isArray(res)) return res as T[];
@@ -98,7 +98,7 @@ export async function crearSesion(
 // ——— AGENDAR (programar citas de servicio) — BE en prod 2026-07-23 ———
 
 // Agenda VARIAS fechas de un servicio (una cita por fecha); el BE avisa si excede disponibilidad (no bloquea).
-export type AgendarMultiplePayload = components["schemas"]["AgendarMultipleDto"];
+export type AgendarMultiplePayload = components["schemas"]["AgendarMultipleDto"] & { channel?: BookingChannel };
 export async function agendarMultiple(
   payload: AgendarMultiplePayload,
   centroId?: string,
@@ -117,7 +117,7 @@ export async function agendarMultiple(
 export type BookMultipleResult = { creadas: Sesion[]; omitidas: number; aviso: unknown | null };
 export async function agendarVariosServicios(
   // Handoff citar-varios-servicios / citar-marcar-los-servicios-con-saldo.
-  payload: { patientId: string; serviceIds: string[]; dates: string[]; time?: string; confirmed?: boolean },
+  payload: { patientId: string; serviceIds: string[]; dates: string[]; time?: string; confirmed?: boolean; channel?: BookingChannel },
   centroId?: string,
 ): Promise<ConWarnings<BookMultipleResult> & { advertencias: ApiWarning[] }> {
   const env = await apiFetchEnvelope<BookMultipleResultRaw<Sesion>>(`/frontdesk/sessions/book-multiple`, {
