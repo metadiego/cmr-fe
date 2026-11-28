@@ -1,16 +1,19 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import {
   listResources,
   getServiceResources,
   setServiceResources,
+  getResourcesConfiguration,
   type Resource,
   type ServiceResourceLine,
 } from "@/lib/api/resources";
 import { getServicios, type Servicio } from "@/lib/api/servicios";
+import { staffWarningOfLine, type ConfigurationRow, type StaffWarning } from "@/lib/resources/line-staff-warning";
 import { useResource } from "@/hooks/use-resource";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,6 +31,10 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
   const recRes = useResource<Resource[]>(() => listResources(centroId), [centroId]);
   const servicios = servRes.state.kind === "ok" ? servRes.state.data : [];
   const recursos = (recRes.state.kind === "ok" ? recRes.state.data : []).filter((r) => r.active);
+  // Read only for the staff warnings of the SAVED lines (handoff capacity-reads-functions §1.2); a failure
+  // just means no warnings, the editor keeps working.
+  const boardRes = useResource<ConfigurationRow[]>(() => getResourcesConfiguration(centroId).catch(() => []), [centroId]);
+  const board = boardRes.state.kind === "ok" ? boardRes.state.data : [];
 
   const [serviceId, setServiceId] = React.useState<string>("");
   const [lines, setLines] = React.useState<ServiceResourceLine[]>([]);
@@ -68,6 +75,7 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
   // The save button is only shown once a service is picked (see the render below).
   const { submitting, submit } = useSubmit(() => setServiceResources(serviceId, lines, centroId), {
     successMessage: t("saved"),
+    onSuccess: () => boardRes.refresh(),
   });
 
   return (
@@ -101,7 +109,7 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
           ) : (
             <ul className="space-y-2">
               {lines.map((l, i) => (
-                <li key={i} className="flex flex-wrap items-end gap-3 rounded-md bg-card p-3 ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)]">
+                <li key={i} className="flex flex-wrap items-end gap-3 rounded-xl border bg-card p-3 shadow-xs">
                   <div className="min-w-[12rem] flex-1">
                     <Field label={t("resource")}>
                       <Select value={l.resourceId || undefined} onValueChange={(v) => patch(i, { resourceId: v })} disabled={!puedeEscribir}>
@@ -171,6 +179,7 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
                       {t("laserWarning")}
                     </p>
                   )}
+                  <LineStaffWarning warning={staffWarningOfLine(board, serviceId, l)} />
                 </li>
               ))}
             </ul>
@@ -186,5 +195,25 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
         </div>
       )}
     </section>
+  );
+}
+
+// Why a saved line has no staff ceiling (nobody can attend it here), with the screen where it gets fixed:
+// the function catalog, or the staff (their functions and agenda). Text by the BE's `labelKey`.
+function LineStaffWarning({ warning }: { warning: StaffWarning | null }) {
+  const tRoot = useTranslations();
+  const t = useTranslations("resources.consumo");
+  if (!warning) return null;
+  const noFunction = warning.labelKey === "resources.noFunctionForService";
+  return (
+    <p role="status" className="w-full rounded-md border border-warning/40 bg-warning/10 px-3 py-1.5 text-xs text-warning-foreground">
+      {tRoot.has(warning.labelKey) ? tRoot(warning.labelKey) : warning.code}{" "}
+      <Link
+        href={noFunction ? "/configuration/functions" : "/configuration/staff"}
+        className="font-medium whitespace-nowrap underline underline-offset-2"
+      >
+        {noFunction ? t("openFunctions") : t("openStaff")}
+      </Link>
+    </p>
   );
 }
