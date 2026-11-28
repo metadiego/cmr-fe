@@ -2,7 +2,7 @@
 
 Spec: `docs/specs/patient-portfolio-owner.md` (handoff del BE). El BE está en producción desde el 28-nov-2026.
 
-## PR 1 (este): lo que cambia el comportamiento + la ficha
+## El PR
 
 1. **Las sesiones agendadas desde el call center reclaman al paciente sin dueño.** El BE solo reclama si la
    reserva llega por un canal de reclamo del centro (por defecto `callcenter` y `webhook`); una sesión sin
@@ -28,8 +28,20 @@ Spec: `docs/specs/patient-portfolio-owner.md` (handoff del BE). El BE está en p
 4. i18n en `messages/es.json` y `messages/en.json`: errores (`note_required`, `owner_inactive`, `same_owner`,
    `changed_meanwhile`, `no_center`), motivos, textos del panel y del diálogo.
 
-## PR 2 (después)
+5. **Agendar cita → «¿Quién llama?» y la tarjeta del paciente**: cada paciente muestra su dueño («Dueño:
+   nombre apellido» o «Sin dueño»), de `portfolioOwnerName`, que el BE calcula en la búsqueda y en la ficha
+   (nulo si el dueño está inactivo). Pedido del dueño, 28-nov-2026.
+6. **Ajuste del centro** (Administración → Centros, botón «Canales que reclaman», `centers.update`): call
+   center, hoja del call center, agente IA. Frontdesk no se ofrece (el BE lo rechaza). Lógica en
+   `lib/centers/claim-channels.ts` con test.
 
-- **Mover una cartera entera** (pantalla de personal): de / a (o nadie) / nota / centros.
-- **Ajuste del centro**: canales que reclaman (callcenter, sheet, IA; frontdesk no se ofrece: el BE lo rechaza).
-- Deshacer un traspaso masivo: pendiente del BE (decisión del dueño, 28-nov: más adelante).
+Todo va en **un solo PR** (dueño, 28-nov-2026).
+
+## Fuera de este PR
+
+- **Mover una cartera entera** desde la pantalla de personal: no se hace por ahora (dueño, 28-nov-2026). El BE
+  ya lo ofrece por API y MCP.
+- **Programar terapias** (menú Agendar → «Programar terapias», pantalla «Programar el día»): su reserva
+  principal va por `book-train`, que en el BE no acepta canal. Hasta que el BE lo acepte, esas reservas no
+  reclaman pacientes sin dueño. Cambio pequeño en el BE, luego una línea aquí.
+- Deshacer un traspaso masivo: pendiente del BE (dueño, 28-nov: más adelante).

@@ -8,6 +8,7 @@ import { getCenters, createCenter, type Centro } from "@/lib/api/centers";
 import { apiErrorMessage } from "@/lib/api/errors";
 import { useCan } from "@/hooks/use-can";
 import { DatosFiscalesDialog } from "@/components/admin/datos-fiscales-dialog";
+import { ClaimChannelsDialog } from "@/components/admin/claim-channels-dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -33,9 +34,12 @@ export function CentersList() {
   const t = useTranslations("admin");
   const { can } = useCan();
   const canFiscal = can("centro.fiscal.write");
+  const canClaim = can("centers.update");
+  const hasActions = canFiscal || canClaim;
   const [state, setState] = React.useState<State>({ kind: "loading" });
   const [createOpen, setCreateOpen] = React.useState(false);
   const [fiscalCentro, setFiscalCentro] = React.useState<Centro | null>(null);
+  const [claimCentro, setClaimCentro] = React.useState<Centro | null>(null);
 
   const load = React.useCallback(async () => {
     try {
@@ -87,7 +91,7 @@ export function CentersList() {
                 <TableHead>{t("centers.code")}</TableHead>
                 <TableHead>{t("centers.address")}</TableHead>
                 <TableHead>{t("centers.active")}</TableHead>
-                {canFiscal && <TableHead />}
+                {hasActions && <TableHead />}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -101,11 +105,18 @@ export function CentersList() {
                       {String(c.active ?? true)}
                     </Badge>
                   </TableCell>
-                  {canFiscal && (
-                    <TableCell className="text-right">
-                      <Button variant="outline" size="sm" onClick={() => setFiscalCentro(c)}>
-                        {t("fiscal.edit")}
-                      </Button>
+                  {hasActions && (
+                    <TableCell className="space-x-2 text-right whitespace-nowrap">
+                      {canClaim && (
+                        <Button variant="ghost" size="sm" onClick={() => setClaimCentro(c)}>
+                          {t("claimChannels.edit")}
+                        </Button>
+                      )}
+                      {canFiscal && (
+                        <Button variant="outline" size="sm" onClick={() => setFiscalCentro(c)}>
+                          {t("fiscal.edit")}
+                        </Button>
+                      )}
                     </TableCell>
                   )}
                 </TableRow>
@@ -118,6 +129,13 @@ export function CentersList() {
         open={createOpen}
         onOpenChange={setCreateOpen}
         onCreated={load}
+      />
+
+      <ClaimChannelsDialog
+        centro={claimCentro}
+        open={!!claimCentro}
+        onOpenChange={(o) => !o && setClaimCentro(null)}
+        onSaved={load}
       />
 
       <DatosFiscalesDialog

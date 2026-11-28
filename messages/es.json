@@ -2139,6 +2139,24 @@
         "copied": "Copiada",
         "warning": "Guárdala en la configuración de la máquina o en un gestor de contraseñas, nunca en un chat ni en un correo."
       }
+    },
+    "claimChannels": {
+      "title": "Canales que reclaman · {name}",
+      "description": "Cuando se agenda a un paciente sin dueño por uno de estos canales, pasa a ser de quien agenda.",
+      "channel": {
+        "callcenter": "Call center",
+        "webhook": "Hoja del call center",
+        "ia": "Agente IA"
+      },
+      "hint": {
+        "callcenter": "Las pantallas de Agendar del call center.",
+        "webhook": "Las citas que llegan de la hoja del call center.",
+        "ia": "Las citas que agenda el agente de IA."
+      },
+      "frontdeskNever": "El frontdesk nunca reclama pacientes: no se puede activar.",
+      "noneHint": "Sin ningún canal, en este centro nadie reclama pacientes sin dueño.",
+      "saved": "Canales guardados",
+      "edit": "Canales que reclaman"
     }
   },
   "login": {
@@ -7124,7 +7142,9 @@
       "newPatient": "Paciente nuevo",
       "record": "Récord {record}",
       "noRecord": "Sin récord",
-      "noPhone": "Sin teléfono"
+      "noPhone": "Sin teléfono",
+      "owner": "Dueño: {name}",
+      "noOwner": "Sin dueño"
     },
     "typePicker": {
       "title": "¿Qué vamos a agendar?",
@@ -7177,7 +7197,9 @@
       "loadFailedMedical": "No se pudieron cargar las citas médicas.",
       "loadFailedService": "No se pudieron cargar las sesiones de servicio.",
       "cancelTitle": "Cancelar cita",
-      "moreActions": "Más acciones"
+      "moreActions": "Más acciones",
+      "owner": "Dueño: {name}",
+      "noOwner": "Sin dueño"
     },
     "toolbar": {
       "booking": "Agendando",

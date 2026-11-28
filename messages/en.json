@@ -2139,6 +2139,24 @@
         "copied": "Copied",
         "warning": "Store it in the machine's settings or a password manager, never in a chat or an email."
       }
+    },
+    "claimChannels": {
+      "title": "Claim channels · {name}",
+      "description": "When a patient with no owner is booked through one of these channels, they become the booker's patient.",
+      "channel": {
+        "callcenter": "Call center",
+        "webhook": "Call-center sheet",
+        "ia": "AI agent"
+      },
+      "hint": {
+        "callcenter": "The call center's booking screens.",
+        "webhook": "Appointments coming from the call-center sheet.",
+        "ia": "Appointments booked by the AI agent."
+      },
+      "frontdeskNever": "Front desk never claims patients: it cannot be turned on.",
+      "noneHint": "With no channel, nobody claims patients with no owner in this center.",
+      "saved": "Channels saved",
+      "edit": "Claim channels"
     }
   },
   "login": {
@@ -7124,7 +7142,9 @@
       "newPatient": "New patient",
       "record": "Record {record}",
       "noRecord": "No record",
-      "noPhone": "No phone"
+      "noPhone": "No phone",
+      "owner": "Owner: {name}",
+      "noOwner": "No owner"
     },
     "typePicker": {
       "title": "What are we booking?",
@@ -7177,7 +7197,9 @@
       "loadFailedMedical": "Could not load the medical appointments.",
       "loadFailedService": "Could not load the service sessions.",
       "cancelTitle": "Cancel appointment",
-      "moreActions": "More actions"
+      "moreActions": "More actions",
+      "owner": "Owner: {name}",
+      "noOwner": "No owner"
     },
     "toolbar": {
       "booking": "Booking",

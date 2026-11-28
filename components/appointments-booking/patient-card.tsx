@@ -11,7 +11,7 @@ import type { Paciente } from "@/lib/api/pacientes";
 import type { Centro } from "@/lib/api/centers";
 import { Panel } from "@/components/kit/panel";
 
-// The chosen patient at the top of the rail: who is on the phone (name, record, phone, center), a link
+// The chosen patient at the top of the rail: who is on the phone (name, record, phone, center, owner), a link
 // to the record, and ✕ back to the start panels. `patient` is null while it loads from the URL
 // (`?patient=<id>`); `failed` when that load failed, so ✕ is still there to get out.
 export function PatientCard({
@@ -44,6 +44,9 @@ export function PatientCard({
               ]
                 .filter(Boolean)
                 .join(" · ")}
+            </p>
+            <p className="truncate text-xs text-muted-foreground">
+              {patient.portfolioOwnerName ? t("patient.owner", { name: patient.portfolioOwnerName }) : t("patient.noOwner")}
             </p>
             <Link href={`/patients/${patientId}`} className="mt-1 inline-block text-xs font-medium text-primary hover:underline">
               {t("patient.openRecord")}

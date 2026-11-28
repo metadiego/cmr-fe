@@ -8,6 +8,8 @@ import type { Paginated } from "./types"
 export type Paciente = components["schemas"]["PacienteEntity"] & {
   displayName?: string | null
   clinicName?: string | null
+  /** The owner's name, computed by the BE on the list and the record; null = no owner (or an inactive one). */
+  portfolioOwnerName?: string | null
 }
 export type CreatePacientePayload = components["schemas"]["CreatePacienteDto"]
 export type UpdatePacientePayload = components["schemas"]["UpdatePacienteDto"]
