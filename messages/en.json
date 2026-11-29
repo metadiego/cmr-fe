@@ -7885,6 +7885,7 @@
     "operator": "Operator",
     "billing": "Billing",
     "accounting": "Accounting",
+    "manager": "Manager",
     "unknown": "That function does not exist or is hidden: it cannot be added.",
     "backedByPosition": "A position the person still holds backs that function: remove the position first.",
     "duplicate": "A function with that identifier already exists.",

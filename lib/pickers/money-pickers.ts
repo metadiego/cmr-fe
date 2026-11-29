@@ -10,8 +10,8 @@ const SELLER_FUNCTIONS = ["front_desk", "billing", "cashier"] as const satisfies
 export const MONEY_PICKERS = {
   /** Invoice seller and payment cashier («Cambiar usuario»). */
   seller: { functions: SELLER_FUNCTIONS },
-  /** Refund «Atendido por» / its user, and who voided it. */
-  refund: { functions: SELLER_FUNCTIONS },
+  /** Refund «Atendido por» / its user, and who voided it: the sellers plus the managers (Gerente function). */
+  refund: { functions: [...SELLER_FUNCTIONS, "manager"] as const satisfies readonly StaffFunction[] },
 } as const;
 
 export type MoneyPicker = keyof typeof MONEY_PICKERS;

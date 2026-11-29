@@ -7885,6 +7885,7 @@
     "operator": "Operadora",
     "billing": "Facturación",
     "accounting": "Contabilidad",
+    "manager": "Gerente",
     "unknown": "Esa función no existe o está oculta: no se puede añadir.",
     "backedByPosition": "Esa función la respalda un puesto que la persona todavía tiene: quita antes el puesto.",
     "duplicate": "Ya hay una función con ese identificador.",

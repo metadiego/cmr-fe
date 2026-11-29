@@ -13,6 +13,7 @@ export const STAFF_FUNCTIONS = [
   "operator",
   "billing",
   "accounting",
+  "manager",
 ] as const;
 
 /** A task function, or a service function (`service-<service slug>`, one per active service). */

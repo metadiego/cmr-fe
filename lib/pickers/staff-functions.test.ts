@@ -8,7 +8,7 @@ const row = (id: string, name: string, worksHere?: boolean) => ({ id, name, last
 test("the task functions mirror cmr-be TASK_FUNCTIONS", () => {
   assert.deepEqual(
     [...STAFF_FUNCTIONS],
-    ["doctor", "nurse", "technician", "front_desk", "cashier", "operator", "billing", "accounting"],
+    ["doctor", "nurse", "technician", "front_desk", "cashier", "operator", "billing", "accounting", "manager"],
   );
 });
 
