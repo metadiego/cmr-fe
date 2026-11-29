@@ -2,6 +2,7 @@ import { apiFetch, apiFetchEnvelope } from "./client";
 import type { SheetCheck } from "@/lib/agenda/sheet";
 import type { ConWarnings, Sesion } from "./frontdesk";
 import type { ApiWarning } from "./types";
+import type { ConfigurationRow } from "@/lib/resources/line-staff-warning";
 
 // Agenda de terapias por RECURSOS (cuarto/silla/persona), no por servicio. El cuello es el recurso:
 // APEX ocupa un room de láser; las sillas de suero admiten varias terapias a la vez. Contrato:
@@ -87,6 +88,12 @@ export async function getServiceResources(serviceId: string, centroId?: string):
     centroId,
   );
   return Array.isArray(r) ? r : (r?.resources ?? []);
+}
+// The configuration board (GET /resources/configuration): every active service of the center with its lines,
+// each line with `staffWarning` (cmr-be PR 3, handoff capacity-reads-functions §1.2). The consumption editor
+// reads it only for the warnings; the lines it edits still come from GET /resources/services/:id.
+export async function getResourcesConfiguration(centroId?: string): Promise<ConfigurationRow[]> {
+  return asArray<ConfigurationRow>(await apiFetch(`/resources/configuration`, {}, centroId));
 }
 export function setServiceResources(serviceId: string, resources: ServiceResourceLine[], centroId?: string): Promise<unknown> {
   return apiFetch(`/resources/services/${serviceId}`, { method: "PUT", body: JSON.stringify({ resources }) }, centroId);

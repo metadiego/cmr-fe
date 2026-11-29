@@ -151,6 +151,7 @@ export function PagosFactura({
 
       {reasignar?.id && (
         <ReassignUserDialog
+          picker="seller"
           open={!!reasignar}
           onOpenChange={(v) => !v && setReasignar(null)}
           recordId={reasignar.id}

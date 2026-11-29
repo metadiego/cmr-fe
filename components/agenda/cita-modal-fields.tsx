@@ -14,6 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 
 // Centinela "Sin médico" para que el Select nunca quede en vacío (Radix no admite value="").
 const NONE_MEDICO = "__sin_medico__";
@@ -40,11 +41,12 @@ export function DoctorField({
         </SelectTrigger>
         <SelectContent>
           <SelectItem value={NONE_MEDICO}>{t("noDoctor")}</SelectItem>
-          {medicos.map((m) => (
-            <SelectItem key={m.id} value={m.id}>
-              {[m.name, m.lastName].filter(Boolean).join(" ")}
-            </SelectItem>
-          ))}
+          <StaffSelectItems
+            items={medicos}
+            value={(m) => m.id}
+            label={(m) => [m.name, m.lastName].filter(Boolean).join(" ")}
+            afterOtherItems
+          />
         </SelectContent>
       </Select>
     </Field>

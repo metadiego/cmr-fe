@@ -2,6 +2,8 @@ import type { components } from "./schema";
 import { apiFetch, apiFetchPaged, oneCenterPath, tenantOf } from "./client";
 import type { CenterChoice } from "@/lib/clinic-read-scope";
 import type { Paginated } from "./types";
+import { mergeFunctionLists, type StaffFunction } from "@/lib/pickers/staff-functions";
+import { MONEY_PICKERS, type MoneyPicker } from "@/lib/pickers/money-pickers";
 
 // Staff member. `capacidades` includes role-like tags (e.g. "medico") used to
 // filter who can be assigned to an appointment.
@@ -16,6 +18,9 @@ export type PersonalEnAlcance = Personal & {
   servesInCenters?: { clinicId: string; clinicName: string | null }[];
   /** The id (in `GET /positions`) of the position shown as the person's label. Not in schema.d.ts yet. */
   primaryPositionId?: string | null;
+  /** Only with `capacity=`: true = works in the centers asked (agenda or home center), listed first; false =
+   * «others with this function» (cmr-be PR 3). Absent on other reads. Not in schema.d.ts (untyped response). */
+  worksHere?: boolean;
 };
 
 // `frontdeskStartsOnConsultation` (BE PR #386, EN REVISIÓN — sin desplegar a esta fecha): dato de la
@@ -129,8 +134,8 @@ export function setStaffExtensions(id: string, extensions: StaffExtension[], cen
   );
 }
 
-// Alta de personal (POST /staff). `name` es lo único obligatorio; los centros se asignan aparte con
-// updatePersonalCentros (regla del BE: sin centros no aparece en selects). Handoff personal-crud-completo.
+// Create a staff record (POST /staff). `name` is the only required field; where the person works is said by
+// their agenda (Horario) and home center, not by a centers list (cmr-be PR 3). Handoff personal-crud-completo.
 export function createPersonal(payload: StaffEditable, centroId?: string): Promise<Personal> {
   return apiFetch<Personal>(`/staff`, { method: "POST", body: JSON.stringify(payload) }, centroId);
 }
@@ -211,18 +216,38 @@ export interface PersonalPorCapacidad {
   id: string;
   name: string;
   lastName?: string | null;
+  /** true = works in the center asked, listed first; false = «others with this function» (cmr-be PR 3). */
+  worksHere?: boolean;
 }
 export async function listPersonalPorCapacidad(capacidad: string, centro?: string): Promise<PersonalPorCapacidad[]> {
   const path = await oneCenterPath(`/staff/capacity-by/${encodeURIComponent(capacidad)}`, centro);
   return apiFetch<PersonalPorCapacidad[]>(path, {}, centro);
 }
 
-// Doctors available to be assigned to appointments (capacidad = "medico"). `centroId` recarga la lista
-// con los médicos del centro que se está mirando (selector de centro EN la pantalla); a list of centers
-// (or `null`, every readable one) is the doctors of the clinics a calendar shows.
-export async function getMedicos(centroId?: CenterChoice): Promise<Personal[]> {
-  const { items } = await listPersonal({ capacidad: "medico", limit: 100 }, centroId);
-  return items;
+// THE way a picker reads staff: whoever holds `fn` (a function slug, typed), from GET /staff?capacity=<fn>
+// (cmr-be #764 resolves function slugs). Each row has `worksHere` (works in the centers asked), those first,
+// then «others with this function». Several functions = one row per person (mergeFunctionLists).
+// `centers` as in listPersonal; `includeInactive` keeps people on leave (to show a current pick).
+// lib/pickers/staff-pickers-scan.test.ts keeps screens on this.
+export async function listStaffByFunction(
+  fn: StaffFunction | readonly StaffFunction[],
+  centers?: CenterChoice,
+  opts: { includeInactive?: boolean } = {},
+): Promise<PersonalEnAlcance[]> {
+  const fns: readonly StaffFunction[] = typeof fn === "string" ? [fn] : fn;
+  const lists = await Promise.all(
+    fns.map((f) => listPersonalAll({ capacidad: f, includeInactive: opts.includeInactive }, centers)),
+  );
+  return mergeFunctionLists(lists);
+}
+
+// The staff of a money picker (seller / cashier / refund), lib/pickers/money-pickers.ts.
+export function listMoneyPickerStaff(
+  picker: MoneyPicker,
+  centers?: CenterChoice,
+  opts: { includeInactive?: boolean } = {},
+): Promise<PersonalEnAlcance[]> {
+  return listStaffByFunction(MONEY_PICKERS[picker].functions, centers, opts);
 }
 
 // Home center of a staff record (cmr-be docs/specs/staff-home-center.md): `staff.update` at the current

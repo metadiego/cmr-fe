@@ -17,7 +17,7 @@ import { useResource } from "@/hooks/use-resource"
 import { useCitaStream } from "@/hooks/use-cita-stream"
 import { useBookedBy, usePortfolioOwner } from "@/hooks/use-booked-by"
 import { getAppointmentsDay, type DayListRow } from "@/lib/api/appointments-day"
-import { listPersonalAll } from "@/lib/api/personal"
+import { listStaffByFunction } from "@/lib/api/personal"
 import { toStaffOptions } from "@/lib/appointments-day/day-list"
 import { BOOKER_FUNCTIONS, OPERATOR_FUNCTION } from "@/lib/pacientes/portfolio-owner"
 import { getTiposCita } from "@/lib/api/citas"
@@ -93,9 +93,7 @@ export function AppointmentsDayScreen() {
     () =>
       centerIds.length
         ? Promise.all(
-            centerIds.flatMap((id) =>
-              BOOKER_FUNCTIONS.map((fn) => listPersonalAll({ capacidad: fn }, id))
-            )
+            centerIds.map((id) => listStaffByFunction(BOOKER_FUNCTIONS, id))
           ).then(toStaffOptions)
         : Promise.resolve([]),
     [centersKey]
@@ -106,7 +104,7 @@ export function AppointmentsDayScreen() {
     () =>
       centerIds.length
         ? Promise.all(
-            centerIds.map((id) => listPersonalAll({ capacidad: OPERATOR_FUNCTION }, id))
+            centerIds.map((id) => listStaffByFunction(OPERATOR_FUNCTION, id))
           ).then(toStaffOptions)
         : Promise.resolve([]),
     [centersKey]

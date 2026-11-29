@@ -10,7 +10,8 @@ import { toast } from "sonner";
 
 import { buscarPaciente, crearFactura, type PacienteBusqueda } from "@/lib/api/facturas";
 import { listTiposPrecio, type TipoPrecio } from "@/lib/api/precios";
-import { listMedicos, listMedios, type MedicoOpcion, type MedioFacturacion } from "@/lib/api/facturacion-config";
+import { listMedios, type MedioFacturacion } from "@/lib/api/facturacion-config";
+import { listStaffByFunction, type PersonalEnAlcance } from "@/lib/api/personal";
 import { apiErrorMessage } from "@/lib/api/errors";
 import { useResource } from "@/hooks/use-resource";
 import { useCentroGate } from "@/hooks/use-centro-gate";
@@ -30,6 +31,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 
 // Owner, 14-oct-2026: the patient picker does not offer «facturar a terceros o empresa».
 const SHOW_BILL_TO_THIRD_PARTY = false;
@@ -95,7 +97,7 @@ function Finder({ centro }: { centro?: string }) {
   const listas = (listasRes.state.kind === "ok" ? listasRes.state.data : []).filter((l) => l.active !== false);
   const defaultId = (listas.find((l) => l.isDefault) ?? listas.find((l) => l.slug === "regular"))?.id ?? "";
   const listaSel = tipoPrecioId || defaultId;
-  const medicosRes = useResource<MedicoOpcion[]>(() => listMedicos(centro), [centro]);
+  const medicosRes = useResource<PersonalEnAlcance[]>(() => listStaffByFunction("doctor", centro), [centro]);
   const medicos = medicosRes.state.kind === "ok" ? medicosRes.state.data : [];
   // The patient's doctor shows even when retired or from another center (not among the active ones).
   const doctorExtra = patientDoctorOption(medicos.map((m) => m.id), sel, centro);
@@ -216,7 +218,7 @@ function Finder({ centro }: { centro?: string }) {
                     </Badge>
                   </SelectItem>
                 )}
-                {medicos.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
+                <StaffSelectItems items={medicos} value={(m) => m.id} label={(m) => m.name} afterOtherItems />
               </SelectContent>
             </Select>
           </label>

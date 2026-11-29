@@ -58013,7 +58013,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo.
+         * La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo. Each line of `resources[]` carries `staffWarning`: null, or `{ code, labelKey }` when the line needs a person and nobody in this center can attend it — `RESOURCES_NO_FUNCTION_FOR_SERVICE` / `resources.noFunctionForService` (the service has no usable function: none in the catalog, inactive or «for any center») or `RESOURCES_NOBODY_WITH_FUNCTION` / `resources.nobodyWithFunction` (nobody with agenda in this center holds it). Such a line has no staff ceiling.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/configuracion`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -58034,7 +58034,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo.
+         * La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo. Each line of `resources[]` carries `staffWarning`: null, or `{ code, labelKey }` when the line needs a person and nobody in this center can attend it — `RESOURCES_NO_FUNCTION_FOR_SERVICE` / `resources.noFunctionForService` (the service has no usable function: none in the catalog, inactive or «for any center») or `RESOURCES_NOBODY_WITH_FUNCTION` / `resources.nobodyWithFunction` (nobody with agenda in this center holds it). Such a line has no staff ceiling.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/configuration`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -58055,7 +58055,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo.
+         * La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo. Each line of `resources[]` carries `staffWarning`: null, or `{ code, labelKey }` when the line needs a person and nobody in this center can attend it — `RESOURCES_NO_FUNCTION_FOR_SERVICE` / `resources.noFunctionForService` (the service has no usable function: none in the catalog, inactive or «for any center») or `RESOURCES_NOBODY_WITH_FUNCTION` / `resources.nobodyWithFunction` (nobody with agenda in this center holds it). Such a line has no staff ceiling.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/configuracion`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -58076,7 +58076,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo.
+         * La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo. Each line of `resources[]` carries `staffWarning`: null, or `{ code, labelKey }` when the line needs a person and nobody in this center can attend it — `RESOURCES_NO_FUNCTION_FOR_SERVICE` / `resources.noFunctionForService` (the service has no usable function: none in the catalog, inactive or «for any center») or `RESOURCES_NOBODY_WITH_FUNCTION` / `resources.nobodyWithFunction` (nobody with agenda in this center holds it). Such a line has no staff ceiling.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/configuration`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -58096,7 +58096,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo. */
+        /** La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo. Each line of `resources[]` carries `staffWarning`: null, or `{ code, labelKey }` when the line needs a person and nobody in this center can attend it — `RESOURCES_NO_FUNCTION_FOR_SERVICE` / `resources.noFunctionForService` (the service has no usable function: none in the catalog, inactive or «for any center») or `RESOURCES_NOBODY_WITH_FUNCTION` / `resources.nobodyWithFunction` (nobody with agenda in this center holds it). Such a line has no staff ceiling. */
         get: operations["ResourcesController_configuration[4]_v2"];
         put?: never;
         post?: never;
@@ -58113,7 +58113,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo. */
+        /** La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo. Each line of `resources[]` carries `staffWarning`: null, or `{ code, labelKey }` when the line needs a person and nobody in this center can attend it — `RESOURCES_NO_FUNCTION_FOR_SERVICE` / `resources.noFunctionForService` (the service has no usable function: none in the catalog, inactive or «for any center») or `RESOURCES_NOBODY_WITH_FUNCTION` / `resources.nobodyWithFunction` (nobody with agenda in this center holds it). Such a line has no staff ceiling. */
         get: operations["ResourcesController_configuration[5]_v2"];
         put?: never;
         post?: never;
@@ -58130,7 +58130,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo. */
+        /** La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo. Each line of `resources[]` carries `staffWarning`: null, or `{ code, labelKey }` when the line needs a person and nobody in this center can attend it — `RESOURCES_NO_FUNCTION_FOR_SERVICE` / `resources.noFunctionForService` (the service has no usable function: none in the catalog, inactive or «for any center») or `RESOURCES_NOBODY_WITH_FUNCTION` / `resources.nobodyWithFunction` (nobody with agenda in this center holds it). Such a line has no staff ceiling. */
         get: operations["ResourcesController_configuration[6]_v2"];
         put?: never;
         post?: never;
@@ -58147,7 +58147,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo. */
+        /** La pantalla de configuración: TODOS los servicios activos del centro con lo que consumen. Un servicio nuevo aparece aquí solo, marcado `configured: false`, para poder ajustarlo. Each line of `resources[]` carries `staffWarning`: null, or `{ code, labelKey }` when the line needs a person and nobody in this center can attend it — `RESOURCES_NO_FUNCTION_FOR_SERVICE` / `resources.noFunctionForService` (the service has no usable function: none in the catalog, inactive or «for any center») or `RESOURCES_NOBODY_WITH_FUNCTION` / `resources.nobodyWithFunction` (nobody with agenda in this center holds it). Such a line has no staff ceiling. */
         get: operations["ResourcesController_configuration[7]_v2"];
         put?: never;
         post?: never;
@@ -78694,7 +78694,7 @@ export interface components {
              * @enum {string}
              */
             assignsTo?: "sesion.enfermeraId" | "sesion.tecnicoId" | "sesion.medicoId";
-            /** @description Capacidad del personal que puede tomar la sección. Se valida contra las capacidades que EXISTEN en el personal del centro (histórico: enfermera, tecnico, medico). */
+            /** @description Capacidad del personal que puede tomar la sección: a picker word that must name an ACTIVE function of the catalog (the job words enfermera, tecnico, medico, a function slug or a service slug). Whoever holds that function gets a card. */
             capacity?: string;
             /** @description Nombre lógico del sonido de alarma (el FE resuelve el archivo). */
             audio?: string;

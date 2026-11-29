@@ -15,6 +15,16 @@ test("reassignOptions keeps active staff, sorted by full name", () => {
   assert.deepEqual(reassignOptions([{ id: "2", name: "Ana", active: false }], "2").map((s) => s.id), ["2"]);
 });
 
+test("reassignOptions keeps the picker sections: who works here first, then the others, each by name", () => {
+  const out = reassignOptions([
+    { id: "o", name: "Beto", worksHere: false },
+    { id: "h2", name: "Zoe", worksHere: true },
+    { id: "h1", name: "Ana", worksHere: true },
+    { id: "o2", name: "Abel", worksHere: false },
+  ]);
+  assert.deepEqual(out.map((s) => s.id), ["h1", "h2", "o2", "o"]);
+});
+
 test("reassignCheck: nothing picked is missing; the same person is not a change", () => {
   assert.deepEqual(reassignCheck("", "a"), { filled: false, same: false });
   assert.deepEqual(reassignCheck("a", "a"), { filled: true, same: true });

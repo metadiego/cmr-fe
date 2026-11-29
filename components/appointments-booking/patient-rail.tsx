@@ -20,7 +20,7 @@ import { labelText } from "@/lib/lifecycle/stage-labels";
 import { cancelarCita, type Cita, type TipoCita } from "@/lib/api/citas";
 import { cancelarSesion } from "@/lib/api/frontdesk";
 import { apiErrorLabel } from "@/lib/api/errors";
-import { getMedicos, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import type { Paciente } from "@/lib/api/pacientes";
 import { nowTimePR, parseDayUTC, todayPR } from "@/lib/format/fecha";
 import { cn } from "@/lib/utils";
@@ -271,7 +271,7 @@ export function EditAppointmentModal({
   onSaved: (saved?: Cita) => void;
 }) {
   const doctorsCenter = cita.clinicId ?? center;
-  const medicosRes = useResource<Personal[]>(() => getMedicos(doctorsCenter), [doctorsCenter]);
+  const medicosRes = useResource<Personal[]>(() => listStaffByFunction("doctor", doctorsCenter), [doctorsCenter]);
   const medicos = medicosRes.state.kind === "ok" ? medicosRes.state.data : [];
   return (
     <CitaModal

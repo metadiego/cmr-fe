@@ -284,7 +284,9 @@
       "patientsPerStaffHelp": "«Lleva a la vez»: 1 = se queda con el paciente; más de 1 = atiende a varios (como en las cámaras)",
       "laserWarning": "1-a-1 con el paciente: ocupa un técnico completo; si comparte cargo con el láser, le resta puestos.",
       "everyLineHelp": "Cada línea tiene que caber a la vez: si falta el puesto o la persona de cualquiera, la hora no cabe.",
-      "staffSuffix": "· personal"
+      "staffSuffix": "· personal",
+      "openFunctions": "Abrir Funciones",
+      "openStaff": "Abrir Personal"
     },
     "add": "Nuevo recurso",
     "colName": "Nombre",
@@ -349,7 +351,9 @@
         "sequential": "Del mismo paciente se SUMAN: las terapias van una tras otra (room de NPT).",
         "simultaneous": "Varias terapias A LA VEZ: el puesto se ocupa lo que dure la más larga (silla de suero)."
       }
-    }
+    },
+    "noFunctionForService": "Este servicio no tiene función: nadie puede marcarse como capaz de hacerlo. Créala en Funciones.",
+    "nobodyWithFunction": "Nadie con horario en este centro hace este servicio: el cupo no tiene techo de personal. Dale la función a alguien o ponle horario aquí."
   },
   "therapies": {
     "full": "Lleno: no quedan puestos a esa hora.",
@@ -1425,7 +1429,8 @@
     "forbidden": "No tienes acceso a esta pantalla.",
     "saved": "Guardado.",
     "deleteConfirmTitle": "¿Eliminar este elemento?",
-    "deleteConfirmBody": "Esta acción no se puede deshacer."
+    "deleteConfirmBody": "Esta acción no se puede deshacer.",
+    "othersWithFunction": "Otros con esta función"
   },
   "pending": {
     "title": "Acceso pendiente",
@@ -7879,6 +7884,7 @@
     "operator": "Operadora",
     "billing": "Facturación",
     "accounting": "Contabilidad",
+    "manager": "Gerente",
     "unknown": "Esa función no existe o está oculta: no se puede añadir.",
     "backedByPosition": "Esa función la respalda un puesto que la persona todavía tiene: quita antes el puesto.",
     "duplicate": "Ya hay una función con ese identificador.",

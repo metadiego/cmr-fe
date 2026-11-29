@@ -12,7 +12,7 @@ import { listFacturas, type Factura } from "@/lib/api/facturas";
 import { listCitasEveryCenter, getTiposCita, type Cita, type TipoCita } from "@/lib/api/citas";
 import { listSesionesRango, type Sesion } from "@/lib/api/frontdesk";
 import { getServicios, type Servicio } from "@/lib/api/servicios";
-import { getMedicos, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import { stageLabel } from "@/lib/lifecycle/stage-labels";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
@@ -198,7 +198,7 @@ function Citas({ pid }: { pid: string }) {
 // Crea la cita médica reusando el CitaModal (mismo motor que la agenda). Carga tipos + médicos al abrir.
 function CrearCitaLazy({ paciente, centro, onClose }: { paciente: Paciente; centro?: string; onClose: () => void }) {
   const tiposRes = useResource<TipoCita[]>(() => getTiposCita());
-  const medicosRes = useResource<Personal[]>(() => getMedicos(centro), [centro]);
+  const medicosRes = useResource<Personal[]>(() => listStaffByFunction("doctor", centro), [centro]);
   const hoy = `${AÑO}-01-01`;
   const tipos = tiposRes.state.kind === "ok" ? tiposRes.state.data : [];
   const medicos = medicosRes.state.kind === "ok" ? medicosRes.state.data : [];

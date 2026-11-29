@@ -4,7 +4,7 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { getTiposCita, type TipoCita } from "@/lib/api/citas";
-import { getMedicos, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import { getPaciente, type Paciente } from "@/lib/api/pacientes";
 import { toastError } from "@/lib/api/errors";
 import { nowTimePR, todayPR } from "@/lib/format/fecha";
@@ -37,7 +37,7 @@ export function BoardAppointmentModal({
 }) {
   const tRoot = useTranslations();
   const tiposRes = useResource<TipoCita[]>(() => getTiposCita());
-  const medicosRes = useResource<Personal[]>(() => getMedicos(centroId), [centroId]);
+  const medicosRes = useResource<Personal[]>(() => listStaffByFunction("doctor", centroId), [centroId]);
   // The dialog reads its patient once, when it mounts: it waits for the locked one to load. A failed
   // load is shown and the form opens without a patient, to be picked by hand.
   const pacienteRes = useResource<Paciente | null>(

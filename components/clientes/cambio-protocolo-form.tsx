@@ -9,7 +9,7 @@ import { Add01Icon, Delete02Icon, Alert02Icon } from "@hugeicons/core-free-icons
 import { getPendientesEntrega, type PendienteEntrega } from "@/lib/api/frontdesk";
 import { aplicarCambioProtocolo, type CambioProtocaloNuevo } from "@/lib/api/protocol-change";
 import { getCatalogoFacturacion, type Producto } from "@/lib/api/facturas";
-import { listMedicos, type MedicoOpcion } from "@/lib/api/facturacion-config";
+import { listStaffByFunction, type PersonalEnAlcance } from "@/lib/api/personal";
 import { pendingAreas, toggleSealedUnits } from "@/lib/pacientes/protocol-change-origin";
 import { originPrices, priceInvalid, priceOf } from "@/lib/pacientes/protocol-change-simulation";
 import { ProtocolChangeSimulation } from "@/components/clientes/protocol-change-simulation";
@@ -26,6 +26,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ControlSkeleton, LoadingRegion } from "@/components/kit/skeletons";
 
@@ -65,7 +66,7 @@ export function CambioProtocoloForm({
 
   const catRes = useResource<Producto[]>(() => (centro ? getCatalogoFacturacion(centro) : Promise.resolve([])), [centro]);
   const catalogo = catRes.state.kind === "ok" ? catRes.state.data : [];
-  const medRes = useResource<MedicoOpcion[]>(() => listMedicos(centro ?? undefined), [centro]);
+  const medRes = useResource<PersonalEnAlcance[]>(() => listStaffByFunction("doctor", centro ?? undefined), [centro]);
   const medicos = medRes.state.kind === "ok" ? medRes.state.data : [];
 
   const [origenSel, setOrigenSel] = React.useState<Set<string>>(new Set());
@@ -273,7 +274,7 @@ export function CambioProtocoloForm({
             <Select value={medicoId || undefined} onValueChange={setMedicoId}>
               <SelectTrigger className="h-9"><SelectValue placeholder={t("medicoPlaceholder")} /></SelectTrigger>
               <SelectContent>
-                {medicos.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
+                <StaffSelectItems items={medicos} value={(m) => m.id} label={(m) => m.name} />
               </SelectContent>
             </Select>
           )}

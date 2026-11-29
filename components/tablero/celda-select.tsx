@@ -13,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 
 const SIN_ASIGNAR = "__none__"; // Radix no admite value="" — handoff vaciar-recurso-asignado.
 
@@ -83,11 +84,7 @@ export function CeldaSelect({
       </SelectTrigger>
       <SelectContent>
         {clearable && <SelectItem value={SIN_ASIGNAR}>{tRoot("frontdesk.sinAsignar")}</SelectItem>}
-        {options.map((o) => (
-          <SelectItem key={o.value} value={o.value}>
-            {o.label}
-          </SelectItem>
-        ))}
+        <StaffSelectItems items={options} value={(o) => o.value} label={(o) => o.label} afterOtherItems={clearable} />
       </SelectContent>
     </Select>
   );

@@ -4,12 +4,14 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { editarCabeceraFactura, type EditarCabeceraPayload, type FacturaConItems } from "@/lib/api/facturas";
-import { listMedicos, listMedios, type MedicoOpcion, type MedioFacturacion } from "@/lib/api/facturacion-config";
+import { listMedios, type MedioFacturacion } from "@/lib/api/facturacion-config";
+import { listStaffByFunction, type PersonalEnAlcance } from "@/lib/api/personal";
 import { patientDoctorOption } from "@/lib/medicos/patient-doctor-option";
 import { useResource } from "@/hooks/use-resource";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 import { ControlSkeleton } from "@/components/kit/skeletons";
 import { FormDialog, Field } from "@/components/kit/form-dialog";
 import { useSubmit } from "@/components/kit/use-submit";
@@ -17,7 +19,7 @@ import { useSubmit } from "@/components/kit/use-submit";
 // Extracted from app/(app)/billing/invoices/[id]/page.tsx (its line ceiling only goes down).
 
 // Editar la CABECERA de un borrador sin descartar (médico / referido / tercero) → PUT /facturas/:id/cabecera.
-// Reusa los mismos catálogos que el alta (listMedicos/listMedios). El paciente se cambia aparte (tiene buscador).
+// Reusa los mismos catálogos que el alta (the doctors by function / listMedios). El paciente se cambia aparte (tiene buscador).
 // Every field is optional (empty = clear it), so nothing is ever missing.
 const NONE = "__none__";
 export function InvoiceHeaderDialog({
@@ -39,7 +41,7 @@ export function InvoiceHeaderDialog({
     doctorClinicId?: string | null; doctorClinicName?: string | null;
     billToName?: string | null; billToDocumentId?: string | null; billToType?: string | null;
   };
-  const medicosRes = useResource<MedicoOpcion[]>(() => listMedicos(centro), [centro]);
+  const medicosRes = useResource<PersonalEnAlcance[]>(() => listStaffByFunction("doctor", centro), [centro]);
   const mediosRes = useResource<MedioFacturacion[]>(() => listMedios(centro), [centro]);
   const medicos = medicosRes.state.kind === "ok" ? medicosRes.state.data : [];
   const medios = mediosRes.state.kind === "ok" ? mediosRes.state.data : [];
@@ -101,7 +103,7 @@ export function InvoiceHeaderDialog({
                 </Badge>
               </SelectItem>
             )}
-            {medicos.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
+            <StaffSelectItems items={medicos} value={(m) => m.id} label={(m) => m.name} afterOtherItems />
           </SelectContent>
         </Select>
         )}

@@ -97,7 +97,6 @@ export const LEGACY_CARD_FILES = [
   "components/configuracion/scheduling-bridge-config-form.tsx",
   "components/configuracion/scheduling-bridge-runs-log.tsx",
   "components/configuracion/scheduling-bridge-status-cards.tsx",
-  "components/configuracion/service-resources-editor.tsx",
   "components/configuracion/servicio-columnas-editor.tsx",
   "components/configuracion/tablero-editor-admin.tsx",
   "components/facturacion/centro-picker.tsx",
