@@ -21,7 +21,6 @@ import {
   setExento,
   descartarFactura,
   cambiarPacienteFactura,
-  editarCabeceraFactura,
   getItemOpcionales,
   setItemOpcionales,
   type ItemOpcional,
@@ -32,7 +31,6 @@ import {
   type Producto,
   type FormaPago,
   type PacienteBusqueda,
-  type EditarCabeceraPayload,
 } from "@/lib/api/facturas";
 import { listTiposPrecio, listImpuestos, type TipoPrecio, type Impuesto } from "@/lib/api/precios";
 import { PersonalizarKitDialog } from "@/components/facturacion/personalizar-kit-dialog";
@@ -40,8 +38,6 @@ import { AddKitComponent } from "@/components/facturacion/add-kit-component";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
 import { getPaciente, type Paciente } from "@/lib/api/pacientes";
-import { listPersonalAll } from "@/lib/api/personal";
-import { currentStaffId, reassignOptions, staffName } from "@/lib/facturacion/reassign-user-missing";
 import { PatientTodaySummaryButton } from "@/components/facturacion/resumen-paciente-panel";
 import { toastError } from "@/lib/api/errors";
 import { buildRecibo } from "@/lib/factura/build-recibo";
@@ -66,6 +62,7 @@ import { ReciboTermico } from "@/components/facturacion/recibo-termico";
 import { EDITOR_GRID, INVOICE_PAGE_FILL, CardSection } from "@/components/facturacion/receipt-preview-card";
 import { ReceiptPreviewSheet } from "@/components/facturacion/receipt-preview-sheet";
 import { PagosFactura } from "@/components/facturacion/pagos-factura";
+import { InvoiceSellerDialog } from "@/components/facturacion/invoice-seller-dialog";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { PrinterIcon, MoreHorizontalIcon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import {
@@ -99,8 +96,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { FormDialog, Field } from "@/components/kit/form-dialog";
 import { useConfirm } from "@/components/kit/confirm-host";
 import { useSubmit } from "@/components/kit/use-submit";
-import { invoiceUserMissing } from "@/lib/facturacion/invoice-user-missing";
-import { ControlSkeleton } from "@/components/kit/skeletons";
 import { InvoiceDetailSkeleton, DialogRowsSkeleton } from "@/components/facturacion/invoice-detail-skeleton";
 
 const n = (v: unknown) => Number(v ?? 0);
@@ -404,7 +399,7 @@ export default function FacturacionPage() {
         }}
       />
 
-      <UsuarioDialog
+      <InvoiceSellerDialog
         key={`usr-${usuarioOpen}`}
         open={usuarioOpen}
         onOpenChange={setUsuarioOpen}
@@ -1159,54 +1154,6 @@ function UsuarioResponsable({
         </button>
       )}
     </div>
-  );
-}
-
-// Invoice seller → PUT /invoices/:id/header { userId: STAFF id } (cmr-be #749), from the center's active staff
-// like «Cambiar usuario» (/profiles was admin-only). Spec vendedor-de-la-factura-desde-el-personal.md.
-function UsuarioDialog({ open, onOpenChange, centro, factura, onSaved }: {
-  open: boolean;
-  onOpenChange: (v: boolean) => void;
-  centro?: string;
-  factura: FacturaConItems;
-  onSaved: () => void;
-}) {
-  const t = useTranslations("facturacion");
-  const home = (factura as { clinicId?: string }).clinicId ?? centro; // the staff must serve the INVOICE's center (#749)
-  const staffRes = useResource(() => (open ? listPersonalAll({}, home) : Promise.resolve([])), [open, home]);
-  const staff = staffRes.state.kind === "ok" ? staffRes.state.data : [];
-  const person = (String(factura.status ?? "") === "borrador" ? factura.createdBy : factura.issuedBy) ?? factura.emisor;
-  const actual = currentStaffId(staff, person);
-  const options = reassignOptions(staff, actual);
-  const [picked, setSel] = React.useState<string>(""), sel = picked || actual || "";
-  const missing = invoiceUserMissing({ userId: sel }).map(() => t("usuarioResponsable"));
-  const { submitting, submit } = useSubmit(
-    () => editarCabeceraFactura(String(factura.id), { userId: sel } as EditarCabeceraPayload, centro),
-    { onSuccess: () => onSaved() },
-  );
-
-  return (
-    <FormDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      size="md"
-      title={t("corregirUsuarioTitle")}
-      onSubmit={() => submit()}
-      submitting={submitting}
-      missing={missing}
-    >
-      <Field label={t("usuarioResponsable")} htmlFor="invoice-user" required>
-        {staffRes.state.kind === "loading" ? <ControlSkeleton /> : (
-        <Select value={sel} onValueChange={setSel}>
-          <SelectTrigger id="invoice-user"><SelectValue placeholder={t("elegirUsuario")} /></SelectTrigger>
-          <SelectContent>
-            {options.map((p) => <SelectItem key={p.id} value={p.id}>{staffName(p)}</SelectItem>)}
-          </SelectContent>
-        </Select>
-        )}
-      </Field>
-      <p className="rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground">{t("corregirUsuarioAyuda")}</p>
-    </FormDialog>
   );
 }
 

@@ -104,9 +104,19 @@ retiran `getMedicos` y `listMedicos`. El test de escaneo falla si una pantalla l
 | «Agendada por» / «Operadora» (`appointments-day/day-screen.tsx`) | ya por función | `front_desk`+`operator` / `operator` | hecho (ya estaba; pasa a la pieza) |
 | Dueño de cartera (`clientes/portfolio-owner-dialog.tsx`) | ya por función | `operator` | hecho (ya estaba) |
 | Columnas de tablero (`celda-select`, `fila-sesion`, `panel-notificar-modal`, `nueva-cita-modal`, roster de `tablero-dinamico`) | fuente de la columna | la dice la columna (`medicos`/`enfermeras`/`tecnicos`, `personal`+`render.capacidades`) | ya filtrado por el BE |
-| Usuario de la lista de facturas (`facturas-list-view`, fuente `usuarios_facturables`) | todos los logins | ¿`cashier`/`front_desk`/`billing`? | necesita BE + decisión |
-| Vendedor de la factura (`billing/invoices/[id]` UsuarioDialog), «Cambiar usuario» de factura/devolución/anulación (`reassign-user-dialog`), «Atendido por» de la devolución | TODO el personal | ¿`cashier`/`front_desk`/`billing`? | decisión del dueño |
+| Usuario de la lista de facturas (`facturas-list-view`, fuente `usuarios_facturables`) | todos los logins | `front_desk`+`billing`+`cashier` (id de personal) | BE `feat/money-pickers-functions` (spec cmr-be `docs/specs/money-pickers-functions.md`) |
+| Vendedor de la factura (`components/facturacion/invoice-seller-dialog.tsx`), cajero de un pago («Cambiar usuario», `reassign-user-dialog` `picker="seller"`) | TODO el personal | `front_desk`+`billing`+`cashier` | hecho (dueño 28-nov) |
+| «Atendido por» de la devolución, «Cambiar usuario» de la devolución y de quien la anuló (`picker="refund"`) | TODO el personal | `front_desk`+`billing`+`cashier` + rol de acceso **Gerente** (`GET /staff?accessRole=manager`, necesita el BE) | hecho (dueño 28-nov) |
 | Recurso persona (`resources-config.tsx`) | TODO el personal | cualquiera (genérico a propósito) | se queda |
 | Vincular login a ficha (`admin/invite-dialog.tsx`) | TODO el personal | — | se queda |
 | Filtro «quién cambió» (`change-log-screen.tsx`) | TODO el personal | — | se queda |
 | Sin selector (nombres): `change-log-list`, `en-terapia-sin-asistir-banner`, `panel-secciones-admin`, `column-config-dialog`, lista de Personal | — | — | no aplica |
+
+### Selectores de dinero (dueño, 28-nov)
+
+Listas en `lib/pickers/money-pickers.ts` (`MONEY_PICKERS`), leídas con `listMoneyPickerStaff` (`lib/api/personal.ts`).
+Quien tiene hoy el registro sigue en la lista aunque no tenga esas funciones (`withCurrent`, bajo «Otros»), para
+que el selector no salga en blanco en una venta antigua. `reassignOptions` respeta las secciones «aquí / otros».
+
+**Orden de despliegue:** el BE (`GET /staff?accessRole=`) va primero. Un BE sin él rechaza el parámetro
+desconocido (400, `forbidNonWhitelisted`) y los selectores de la devolución fallarían.
