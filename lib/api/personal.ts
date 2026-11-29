@@ -42,8 +42,6 @@ export interface ListPersonalParams {
   limit?: number;
   q?: string;
   capacidad?: string;
-  /** An access role slug (e.g. `manager`): whoever holds it as their position, with `worksHere` (cmr-be money-pickers-functions). */
-  accessRole?: string;
   // Bajas lógicas: `onlyInactive` solo los dados de baja (para verlos/reactivarlos), `includeInactive` los
   // mezcla con los activos. Verificado en vivo contra /api/v2/staff. Handoff personal-crud-completo.
   onlyInactive?: boolean;
@@ -59,11 +57,10 @@ export async function listPersonal(
   params: ListPersonalParams = {},
   centroId?: CenterChoice,
 ): Promise<Paginated<PersonalEnAlcance>> {
-  const { page = 1, limit = 50, q, capacidad, accessRole, onlyInactive, includeInactive } = params;
+  const { page = 1, limit = 50, q, capacidad, onlyInactive, includeInactive } = params;
   const sp = new URLSearchParams({ page: String(page), limit: String(limit) });
   if (q?.trim()) sp.set("q", q.trim());
   if (capacidad) sp.set("capacity", capacidad);
-  if (accessRole) sp.set("accessRole", accessRole);
   if (onlyInactive) sp.set("onlyInactive", "true");
   if (includeInactive) sp.set("includeInactive", "true");
   return apiFetchPaged<PersonalEnAlcance>(
@@ -235,14 +232,12 @@ export async function listPersonalPorCapacidad(capacidad: string, centro?: strin
 export async function listStaffByFunction(
   fn: StaffFunction | readonly StaffFunction[],
   centers?: CenterChoice,
-  opts: { includeInactive?: boolean; accessRoles?: readonly string[] } = {},
+  opts: { includeInactive?: boolean } = {},
 ): Promise<PersonalEnAlcance[]> {
   const fns: readonly StaffFunction[] = typeof fn === "string" ? [fn] : fn;
-  const lists = await Promise.all([
-    ...fns.map((f) => listPersonalAll({ capacidad: f, includeInactive: opts.includeInactive }, centers)),
-    // An access role is a separate list (cmr-be refuses capacity + accessRole together), merged the same way.
-    ...(opts.accessRoles ?? []).map((r) => listPersonalAll({ accessRole: r, includeInactive: opts.includeInactive }, centers)),
-  ]);
+  const lists = await Promise.all(
+    fns.map((f) => listPersonalAll({ capacidad: f, includeInactive: opts.includeInactive }, centers)),
+  );
   return mergeFunctionLists(lists);
 }
 
@@ -252,8 +247,7 @@ export function listMoneyPickerStaff(
   centers?: CenterChoice,
   opts: { includeInactive?: boolean } = {},
 ): Promise<PersonalEnAlcance[]> {
-  const { functions, accessRoles } = MONEY_PICKERS[picker];
-  return listStaffByFunction(functions, centers, { ...opts, accessRoles });
+  return listStaffByFunction(MONEY_PICKERS[picker].functions, centers, opts);
 }
 
 // Home center of a staff record (cmr-be docs/specs/staff-home-center.md): `staff.update` at the current

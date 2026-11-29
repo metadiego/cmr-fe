@@ -1,7 +1,7 @@
 // The money pickers (owner, 28-nov-2026; cmr-be docs/specs/money-pickers-functions.md): who may be named as
-// the seller of an invoice, the cashier of a payment, or who served / voided a refund. A function list
-// (lib/pickers/staff-functions.ts) plus, for refunds, the «Gerente» ACCESS ROLE (a position, not a function).
-// cmr-be lists the same functions in the invoice list «Usuario» column (`usuarios_facturables`).
+// the seller of an invoice, the cashier of a payment, or who served / voided a refund. Pickers list by
+// FUNCTION only, never by access role (owner rule). cmr-be lists the seller functions in the invoice list
+// «Usuario» column (`usuarios_facturables`).
 
 import type { StaffFunction } from "./staff-functions.ts";
 
@@ -9,9 +9,9 @@ const SELLER_FUNCTIONS = ["front_desk", "billing", "cashier"] as const satisfies
 
 export const MONEY_PICKERS = {
   /** Invoice seller and payment cashier («Cambiar usuario»). */
-  seller: { functions: SELLER_FUNCTIONS, accessRoles: [] as readonly string[] },
+  seller: { functions: SELLER_FUNCTIONS },
   /** Refund «Atendido por» / its user, and who voided it. */
-  refund: { functions: SELLER_FUNCTIONS, accessRoles: ["manager"] as readonly string[] },
+  refund: { functions: SELLER_FUNCTIONS },
 } as const;
 
 export type MoneyPicker = keyof typeof MONEY_PICKERS;

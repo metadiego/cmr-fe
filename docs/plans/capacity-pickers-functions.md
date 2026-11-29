@@ -106,7 +106,7 @@ retiran `getMedicos` y `listMedicos`. El test de escaneo falla si una pantalla l
 | Columnas de tablero (`celda-select`, `fila-sesion`, `panel-notificar-modal`, `nueva-cita-modal`, roster de `tablero-dinamico`) | fuente de la columna | la dice la columna (`medicos`/`enfermeras`/`tecnicos`, `personal`+`render.capacidades`) | ya filtrado por el BE |
 | Usuario de la lista de facturas (`facturas-list-view`, fuente `usuarios_facturables`) | todos los logins | `front_desk`+`billing`+`cashier` (id de personal) | BE `feat/money-pickers-functions` (spec cmr-be `docs/specs/money-pickers-functions.md`) |
 | Vendedor de la factura (`components/facturacion/invoice-seller-dialog.tsx`), cajero de un pago («Cambiar usuario», `reassign-user-dialog` `picker="seller"`) | TODO el personal | `front_desk`+`billing`+`cashier` | hecho (dueño 28-nov) |
-| «Atendido por» de la devolución, «Cambiar usuario» de la devolución y de quien la anuló (`picker="refund"`) | TODO el personal | `front_desk`+`billing`+`cashier` + rol de acceso **Gerente** (`GET /staff?accessRole=manager`, necesita el BE) | hecho (dueño 28-nov) |
+| «Atendido por» de la devolución, «Cambiar usuario» de la devolución y de quien la anuló (`picker="refund"`) | TODO el personal | `front_desk`+`billing`+`cashier` (Gerente: solo cuando sea una función; los selectores nunca leen roles de acceso) | hecho (dueño 28-nov) |
 | Recurso persona (`resources-config.tsx`) | TODO el personal | cualquiera (genérico a propósito) | se queda |
 | Vincular login a ficha (`admin/invite-dialog.tsx`) | TODO el personal | — | se queda |
 | Filtro «quién cambió» (`change-log-screen.tsx`) | TODO el personal | — | se queda |
@@ -118,5 +118,5 @@ Listas en `lib/pickers/money-pickers.ts` (`MONEY_PICKERS`), leídas con `listMon
 Quien tiene hoy el registro sigue en la lista aunque no tenga esas funciones (`withCurrent`, bajo «Otros»), para
 que el selector no salga en blanco en una venta antigua. `reassignOptions` respeta las secciones «aquí / otros».
 
-**Orden de despliegue:** el BE (`GET /staff?accessRole=`) va primero. Un BE sin él rechaza el parámetro
-desconocido (400, `forbidNonWhitelisted`) y los selectores de la devolución fallarían.
+**Regla del dueño:** los selectores listan por función, nunca por rol de acceso. El FE no depende de cmr-be #765
+(solo cambia la columna «Usuario» de la lista de facturas); el orden de despliegue da igual.

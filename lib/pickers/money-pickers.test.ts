@@ -4,11 +4,10 @@ import assert from "node:assert/strict";
 import { MONEY_PICKERS, withCurrent } from "./money-pickers.ts";
 
 // Owner, 28-nov-2026 (cmr-be docs/specs/money-pickers-functions.md).
-test("seller and cashier list Front desk + Billing + Cashier; refunds add the Gerente access role", () => {
+test("seller, cashier and refund pickers list Front desk + Billing + Cashier, by function only", () => {
   assert.deepEqual([...MONEY_PICKERS.seller.functions], ["front_desk", "billing", "cashier"]);
-  assert.deepEqual([...MONEY_PICKERS.seller.accessRoles], []);
   assert.deepEqual([...MONEY_PICKERS.refund.functions], ["front_desk", "billing", "cashier"]);
-  assert.deepEqual([...MONEY_PICKERS.refund.accessRoles], ["manager"]);
+  for (const p of Object.values(MONEY_PICKERS)) assert.deepEqual(Object.keys(p), ["functions"]);
 });
 
 test("withCurrent keeps whoever the record has now, even without the functions, under «others», so the picker shows them", () => {
