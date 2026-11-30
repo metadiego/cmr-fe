@@ -30,6 +30,10 @@ export type DaySummary = {
   total: number;
   attended: number;
   complete: boolean;
+  /** Vit C, per the column's own data (cmr-be #773): vials IS the quantity (rows[].vials ===
+   * rows[].quantity, totals too) — the VIALES column would just repeat CANTIDAD, so the FE hides
+   * it instead of showing the same number twice under two names. Absent/false everywhere else. */
+  quantityIsVials?: boolean;
   rows: DaySummaryRow[];
   totals: {
     sessions: number;
