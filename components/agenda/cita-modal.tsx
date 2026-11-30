@@ -412,28 +412,27 @@ export function CitaModal({
     />
   );
 
+  // The patient comes first: choosing them picks the type (Nueva/Seguimiento, from their history)
+  // and their doctor, and the type decides which hours are free.
   const patientField = (
-    <>
-      {/* The patient comes first: choosing them picks the type (Nueva/Seguimiento, from their history)
-          and their doctor, and the type decides which hours are free. */}
-      <Field label={t("patient")} required>
-        {isEdit ? (
-          // Locked in edit mode: the update cannot move an appointment to another patient.
-          <div className="flex h-9 items-center truncate rounded-md border border-input bg-muted/40 px-3 text-sm font-medium">
-            {paciente ? paciente.displayName || [paciente.firstName, paciente.lastName].filter(Boolean).join(" ") : "—"}
-          </div>
-        ) : (
-          <PatientPickerWithCreate
-            value={paciente}
-            onChange={(p) => {
-              setPaciente(p);
-              // Preselect the patient's doctor unless one was already chosen (never overrides a manual pick).
-              if (!medicoId && medicoDelPaciente(p)) setMedicoId(medicoDelPaciente(p));
-            }}
-          />
-        )}
-      </Field>
-    </>
+    <Field label={t("patient")} required>
+      {isEdit ? (
+        // Locked in edit mode: the update cannot move an appointment to another patient.
+        <div className="flex h-9 items-center truncate rounded-md border border-input bg-muted/40 px-3 text-sm font-medium">
+          {paciente ? paciente.displayName || [paciente.firstName, paciente.lastName].filter(Boolean).join(" ") : "—"}
+        </div>
+      ) : (
+        <PatientPickerWithCreate
+          value={paciente}
+          defaultCentro={effectiveCentro || undefined}
+          onChange={(p) => {
+            setPaciente(p);
+            // Preselect the patient's doctor unless one was already chosen (never overrides a manual pick).
+            if (!medicoId && medicoDelPaciente(p)) setMedicoId(medicoDelPaciente(p));
+          }}
+        />
+      )}
+    </Field>
   );
   const notesFields = (
     <>
