@@ -73,12 +73,15 @@ export function DaySummaryDialog({
   // exacto (viales + content/capacidad); solo la pantalla redondea — CSV/email exportan lo que manda
   // el BE, sin tocar.
   const wholeVials = (v: number | null | undefined) => (v == null ? "—" : num(Math.ceil(v)))
-  // Vit C (cmr-be #773): la columna VIALES repetiría la misma CANTIDAD bajo otro nombre — se oculta
-  // entera (tabla, filtros, pie, columnas exportadas y los bloques por enfermera/usuario). El contador
-  // «Viales aplicados» sigue mostrando totals.vials tal cual, que el BE ya resuelve = totals.quantity.
-  const hideVialsColumn = !!data?.quantityIsVials
-  const allColumns = hideVialsColumn ? DAY_SUMMARY_COLUMNS.filter((c) => c !== "sealedVials") : DAY_SUMMARY_COLUMNS
-  const shownCols = hideVialsColumn ? cols.filter((c) => c !== "sealedVials") : cols
+  // Vit C (cmr-be #773/#774): en Vitamina C solo existen Cantidad y «Viales aplicados» = su total —
+  // VIALES repetiría la misma CANTIDAD bajo otro nombre, y CONTENIDO (gramos) no significa nada ahí
+  // (el dueño preguntó qué era "125"). Las dos se ocultan enteras: tabla, filtros, pie, columnas
+  // exportadas y los bloques por enfermera/usuario. «Viales aplicados» sigue mostrando totals.vials
+  // tal cual, que el BE ya resuelve = totals.quantity.
+  const simplifiedVitC = !!data?.quantityIsVials
+  const HIDDEN_IN_VITC: readonly DaySummaryColumn[] = ["sealedVials", "content"]
+  const allColumns = simplifiedVitC ? DAY_SUMMARY_COLUMNS.filter((c) => !HIDDEN_IN_VITC.includes(c)) : DAY_SUMMARY_COLUMNS
+  const shownCols = simplifiedVitC ? cols.filter((c) => !HIDDEN_IN_VITC.includes(c)) : cols
   const day = parseDayUTC(date)
   const dayText = day ? format.dateTime(day, "dayLong") : date
   const center = data?.centers.map((c) => c.name).join(", ") || centerName
@@ -187,15 +190,15 @@ export function DaySummaryDialog({
         if (!shown) return null
         return (
           <>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className={`grid gap-3 ${simplifiedVitC ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
               <Stat label={t("stat.patients")} value={num(shown.patients)} sub={t("stat.sessions", { n: shown.sessions })} />
               <Stat label={t("stat.vials")} value={wholeVials(shown.vials)} strong />
-              <Stat label={t("stat.content")} value={num(shown.content)} />
+              {!simplifiedVitC && <Stat label={t("stat.content")} value={num(shown.content)} />}
             </div>
             {rows.length > 0 && (
               <div className="grid gap-3 md:grid-cols-2">
-                <Breakdown title={t("byNurse")} groups={(!filtering && data?.totals.byNurse) || groupDaySummary(rows, (r) => r.nurse)} hideVials={hideVialsColumn} />
-                <Breakdown title={t("byUser")} groups={(!filtering && data?.totals.byUser) || groupDaySummary(rows, (r) => r.attendedBy)} hideVials={hideVialsColumn} />
+                <Breakdown title={t("byNurse")} groups={(!filtering && data?.totals.byNurse) || groupDaySummary(rows, (r) => r.nurse)} simplifiedVitC={simplifiedVitC} />
+                <Breakdown title={t("byUser")} groups={(!filtering && data?.totals.byUser) || groupDaySummary(rows, (r) => r.attendedBy)} simplifiedVitC={simplifiedVitC} />
               </div>
             )}
           </>
@@ -207,7 +210,7 @@ export function DaySummaryDialog({
 
 // Per nurse / per user (owner 18-nov-2026), from the BE's totals (cmr-be #634); the local grouping is only
 // the fallback while an older BE answers without them. Inside the printed block, so the print carries it.
-function Breakdown({ title, groups, hideVials }: { title: string; groups: DaySummaryGroup[]; hideVials?: boolean }) {
+function Breakdown({ title, groups, simplifiedVitC }: { title: string; groups: DaySummaryGroup[]; simplifiedVitC?: boolean }) {
   const t = useTranslations("patientDesk.daySummary")
   const format = useFormatter()
   const n = (v: number) => format.number(v, { maximumFractionDigits: 2 })
@@ -221,8 +224,8 @@ function Breakdown({ title, groups, hideVials }: { title: string; groups: DaySum
           <TableRow>
             <TableHead>{title}</TableHead>
             <TableHead className="w-24 text-right">{t("group.sessions")}</TableHead>
-            {!hideVials && <TableHead className="w-24 text-right">{t("col.sealedVials")}</TableHead>}
-            <TableHead className="w-24 text-right">{t("col.content")}</TableHead>
+            {!simplifiedVitC && <TableHead className="w-24 text-right">{t("col.sealedVials")}</TableHead>}
+            {!simplifiedVitC && <TableHead className="w-24 text-right">{t("col.content")}</TableHead>}
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -230,8 +233,8 @@ function Breakdown({ title, groups, hideVials }: { title: string; groups: DaySum
             <TableRow key={g.name ?? "—"}>
               <TableCell>{g.name ?? t("group.unknown")}</TableCell>
               <TableCell className="text-right tabular-nums">{n(g.sessions)}</TableCell>
-              {!hideVials && <TableCell className="text-right tabular-nums">{vials(g.vials)}</TableCell>}
-              <TableCell className="text-right tabular-nums">{n(g.content)}</TableCell>
+              {!simplifiedVitC && <TableCell className="text-right tabular-nums">{vials(g.vials)}</TableCell>}
+              {!simplifiedVitC && <TableCell className="text-right tabular-nums">{n(g.content)}</TableCell>}
             </TableRow>
           ))}
         </TableBody>
