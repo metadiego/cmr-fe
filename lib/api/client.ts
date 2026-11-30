@@ -3,8 +3,7 @@ import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import { env } from "@/lib/env";
 import { getActiveCentro, isClinicViewAll } from "@/lib/tenant";
-import { handleSessionExpired, handleClockSkew } from "@/lib/auth/session-expired";
-import { isClockSkewed } from "@/lib/auth/clock-skew";
+import { handleSessionExpired } from "@/lib/auth/session-expired";
 import { oneCenterIds, type CenterChoice } from "@/lib/clinic-read-scope";
 import {
   askConfirmation,
@@ -78,22 +77,14 @@ async function authHeaders(
     session = await refreshDeduped(supabase);
     if (!session) {
       // getSession() Y el refresh de recuperación volvieron null los dos: la sesión está de verdad
-      // muerta (incidente Vanesa Claudio, 30-nov-2026 — causa real: el reloj de su equipo, ver más
-      // abajo). Sin esto, la petición sale SIN Authorization, el BE la rechaza con 401 "Missing
-      // authorization header", pero como `teniaToken` abajo queda en false el chequeo
-      // `401 && teniaToken` de rawRequest() nunca entra — handleSessionExpired() jamás se disparaba
-      // y cada pantalla/polling seguía reintentando el refresh en silencio para siempre (de ahí
-      // también el aluvión de refresh tokens). Avisar aquí mismo y cortar con el login.
+      // muerta (refresh token revocado/rotado en otra pestaña — carrera de dos tabs, incidente Vanesa
+      // Claudio 30-nov-2026, cmr-be-76). Sin esto, la petición sale SIN Authorization, el BE la
+      // rechaza con 401 "Missing authorization header", pero como `teniaToken` abajo queda en false
+      // el chequeo `401 && teniaToken` de rawRequest() nunca entra — handleSessionExpired() jamás se
+      // disparaba y cada pantalla/polling seguía reintentando el refresh en silencio para siempre
+      // (de ahí también el aluvión de refresh tokens). Avisar aquí mismo y cortar con el login.
       handleSessionExpired();
     }
-  }
-
-  // Reloj local lejos del reloj del servidor (visto en `iat` del JWT vs Date.now(), sin red extra):
-  // causa real confirmada del incidente — un reloj adelantado hace que un token recién emitido ya
-  // «parezca» vencido, así que la app lo refresca de inmediato, agota el refresh token (que rota de
-  // un solo uso) y Supabase mata la sesión por reuse-detection — en segundos, en loop, sin aviso.
-  if (session?.access_token && isClockSkewed(session.access_token)) {
-    handleClockSkew();
   }
 
   const headers: Record<string, string> = {};
