@@ -6164,8 +6164,7 @@
         "patients": "Pacientes",
         "sessions": "{n, plural, one {# sesión} other {# sesiones}}",
         "vials": "Viales aplicados",
-        "content": "Contenido",
-        "proportion": "Proporción"
+        "content": "Contenido"
       },
       "byNurse": "Por enfermera",
       "byUser": "Por usuario (asistido por)",

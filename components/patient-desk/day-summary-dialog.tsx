@@ -68,6 +68,11 @@ export function DaySummaryDialog({
   const data = res.state.kind === "ok" ? res.state.data : null
   const num = (v: number | null | undefined, d = 0) =>
     v == null ? "—" : format.number(v, { minimumFractionDigits: d, maximumFractionDigits: 2 })
+  // Viales en pantalla, SIEMPRE enteros, redondeados HACIA ARRIBA (owner, 30-nov-2026: "2,4 viales"
+  // no se entiende — nadie abre un vial a medias y lo vuelve a sellar). El BE sigue mandando el valor
+  // exacto (viales + content/capacidad); solo la pantalla redondea — CSV/email exportan lo que manda
+  // el BE, sin tocar.
+  const wholeVials = (v: number | null | undefined) => (v == null ? "—" : num(Math.ceil(v)))
   const day = parseDayUTC(date)
   const dayText = day ? format.dateTime(day, "dayLong") : date
   const center = data?.centers.map((c) => c.name).join(", ") || centerName
@@ -91,7 +96,7 @@ export function DaySummaryDialog({
       case "time":
         return r.attendedAt ? format.dateTime(new Date(r.attendedAt), "time") : "—"
       case "sealedVials":
-        return num(r.vials)
+        return wholeVials(r.vials)
       case "content":
         return num(r.content)
     }
@@ -104,7 +109,7 @@ export function DaySummaryDialog({
       case "time":
         return r.attendedAt ? format.dateTime(new Date(r.attendedAt), "time") : "—"
       case "sealedVials":
-        return num(r.vials)
+        return wholeVials(r.vials)
       case "quantity":
       case "content":
         return num(r[c])
@@ -151,7 +156,7 @@ export function DaySummaryDialog({
         const shown = filtering ? sumRows(rows) : data?.totals
         if (!shown) return null
         if (c === "quantity") return num(shown.quantity)
-        if (c === "sealedVials") return num(shown.vials)
+        if (c === "sealedVials") return wholeVials(shown.vials)
         if (c === "content") return num(shown.content)
         return null
       }}
@@ -173,18 +178,13 @@ export function DaySummaryDialog({
     >
       {({ rows, filtering }) => {
         const shown = filtering ? sumRows(rows) : data?.totals
-        const proportion =
-          filtering
-            ? data?.totals.proportion != null && data?.totals.content ? (shown!.content * data.totals.proportion) / data.totals.content : null
-            : data?.totals.proportion
         if (!shown) return null
         return (
           <>
-            <div className="grid gap-3 sm:grid-cols-4">
+            <div className="grid gap-3 sm:grid-cols-3">
               <Stat label={t("stat.patients")} value={num(shown.patients)} sub={t("stat.sessions", { n: shown.sessions })} />
-              <Stat label={t("stat.vials")} value={num(shown.vials)} strong />
+              <Stat label={t("stat.vials")} value={wholeVials(shown.vials)} strong />
               <Stat label={t("stat.content")} value={num(shown.content)} />
-              <Stat label={t("stat.proportion")} value={num(proportion, 2)} />
             </div>
             {rows.length > 0 && (
               <div className="grid gap-3 md:grid-cols-2">
@@ -205,6 +205,9 @@ function Breakdown({ title, groups }: { title: string; groups: DaySummaryGroup[]
   const t = useTranslations("patientDesk.daySummary")
   const format = useFormatter()
   const n = (v: number) => format.number(v, { maximumFractionDigits: 2 })
+  // Mismo redondeo hacia arriba que la tabla y los totales (owner, 30-nov-2026): viales enteros en
+  // toda la pantalla, nunca "2,4".
+  const vials = (v: number) => format.number(Math.ceil(v))
   return (
     <div className="overflow-hidden rounded-lg border">
       <Table>
@@ -221,7 +224,7 @@ function Breakdown({ title, groups }: { title: string; groups: DaySummaryGroup[]
             <TableRow key={g.name ?? "—"}>
               <TableCell>{g.name ?? t("group.unknown")}</TableCell>
               <TableCell className="text-right tabular-nums">{n(g.sessions)}</TableCell>
-              <TableCell className="text-right tabular-nums">{n(g.vials)}</TableCell>
+              <TableCell className="text-right tabular-nums">{vials(g.vials)}</TableCell>
               <TableCell className="text-right tabular-nums">{n(g.content)}</TableCell>
             </TableRow>
           ))}
