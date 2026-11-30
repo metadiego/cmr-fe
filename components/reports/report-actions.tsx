@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { useFormatter, useTranslations } from "next-intl"
+import { toast } from "sonner"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Download04Icon, Mail01Icon, PrinterIcon } from "@hugeicons/core-free-icons"
 
@@ -51,7 +52,12 @@ export function ReportActions({
     const el = target.current
     if (!el) return
     const w = window.open("", "_blank", "width=1000,height=1200")
-    if (!w) return // popup blocked
+    // Popup blocked: `window.open` returns null with NO error of its own, and until now this just
+    // silently did nothing — the exact "Imprimir no sirve" report (owner, 30-nov-2026). Say why.
+    if (!w) {
+      toast.error(t("printBlocked"))
+      return
+    }
     const footer = t("printedBy", {
       who: who || "—",
       when: format.dateTime(new Date(), "dateAndTime"),
