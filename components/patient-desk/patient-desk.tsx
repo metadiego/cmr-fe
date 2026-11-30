@@ -374,6 +374,7 @@ export function PatientDesk() {
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onFocus={(e) => e.currentTarget.select()}
             placeholder={t("searchPlaceholder")}
             className="pr-8 pl-9"
             aria-label={t("searchPlaceholder")}
