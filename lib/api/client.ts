@@ -75,16 +75,6 @@ async function authHeaders(
     // (nav vacío + "Iniciar sesión"). En su lugar intentamos recuperar la sesión con un refresh
     // deduplicado; si de verdad no hay sesión, `refreshSession` devuelve null y seguimos sin token.
     session = await refreshDeduped(supabase);
-    if (!session) {
-      // getSession() Y el refresh de recuperación volvieron null los dos: la sesión está de verdad
-      // muerta (refresh token revocado/rotado en otra pestaña — carrera de dos tabs, incidente Vanesa
-      // Claudio 30-nov-2026, cmr-be-76). Sin esto, la petición sale SIN Authorization, el BE la
-      // rechaza con 401 "Missing authorization header", pero como `teniaToken` abajo queda en false
-      // el chequeo `401 && teniaToken` de rawRequest() nunca entra — handleSessionExpired() jamás se
-      // disparaba y cada pantalla/polling seguía reintentando el refresh en silencio para siempre
-      // (de ahí también el aluvión de refresh tokens). Avisar aquí mismo y cortar con el login.
-      handleSessionExpired();
-    }
   }
 
   const headers: Record<string, string> = {};
