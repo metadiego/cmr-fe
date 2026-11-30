@@ -16,6 +16,7 @@ import {
 
 import {
   pendingArrivals,
+  pillPresentAt,
   patientSections,
   visibleSections,
   serviceCancelledOnly,
@@ -93,6 +94,10 @@ export function PatientDetail({
       : data.consultationTab.name
     : t("consultation")
   const [presenceBusy, setPresenceBusy] = React.useState(false)
+  // The pill ONLY ever represents what THIS view can undo (handoff
+  // pastilla-presente-solo-si-se-puede-deshacer, 30-nov-2026): never `patient.presentAt` (the list's
+  // broad "who's in the building" signal — a finished consultation still counts there, on purpose).
+  const pillAt = pillPresentAt(kind, patient)
   // Board's service filter → only that therapy, «ver todas» opens the rest (resets per patient: keyed by parent).
   const [showAll, setShowAll] = React.useState(false)
   const shown = visibleSections(patientSections(patient), kind === "services" ? serviceFilter : null, showAll)
@@ -300,7 +305,7 @@ export function PatientDetail({
               aquí salvo por su propia fila — justo la fila que acabamos de ocultar. */}
           {(patient.services.length > 0 ||
             patient.consultationIds.length > 0) &&
-            (patient.presentAt ? (
+            (pillAt ? (
               // Present = the word and the time in strong green, as the staff are used to (owner, 14-oct-2026).
               // Not the `success` token: it is a pale tint (oklch 0.95) that barely showed. Only the STATE
               // is green; its actions sit beside it as ordinary quiet buttons (a yellow button inside the
@@ -314,13 +319,13 @@ export function PatientDetail({
                   disabled={presenceBusy}
                   onClick={confirmUndoPresent}
                   title={t("undoPresent")}
-                  aria-label={`${t("presentAt", { time: fmtHora(patient.presentAt) })} · ${t("undoPresent")}`}
+                  aria-label={`${t("presentAt", { time: fmtHora(pillAt) })} · ${t("undoPresent")}`}
                   className="group inline-flex h-6 items-center gap-1 rounded-full bg-emerald-600 px-2 text-[11px] font-semibold text-white tabular-nums transition-colors hover:bg-destructive focus-visible:bg-destructive focus-visible:outline-none disabled:opacity-60"
                 >
                   <span className="grid">
                     <span className="col-start-1 row-start-1 inline-flex items-center gap-1 group-hover:invisible group-focus-visible:invisible">
                       <HugeiconsIcon icon={Tick02Icon} className="size-3" />
-                      {t("presentAt", { time: fmtHora(patient.presentAt) })}
+                      {t("presentAt", { time: fmtHora(pillAt) })}
                     </span>
                     <span className="invisible col-start-1 row-start-1 inline-flex items-center justify-center gap-1 group-hover:visible group-focus-visible:visible">
                       {t("undoPresent")}

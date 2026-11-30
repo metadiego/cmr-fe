@@ -15,6 +15,7 @@ import {
   type StageGroup,
 } from "../lifecycle/stage-groups.ts"
 import { consultationRowStaged } from "./row-stages.ts"
+import { undoPresentConsultAction } from "../lifecycle/board-action-rules.ts"
 
 // A therapy session of the day (FrontdeskSesionEntity): old status, its stamps and stage columns.
 // `presentAt` is narrowed to a string: it is compared as an ISO instant.
@@ -89,15 +90,33 @@ export interface PatientDay {
   // Absent = the configured order (services, then the consultation).
   sections?: PatientSection[]
   earliestTime: string | null // HH:MM of the first booking of the day
-  presentAt: string | null // first arrival stamp (any service or the consultation)
+  presentAt: string | null // first arrival stamp (any service or the consultation) — "is anyone here",
+  // for the list's own sort/row display. NEVER the undo pill: an attended consultation or a session
+  // already in therapy/done still counts as "present" here, on purpose.
   consultationPresentAt: string | null // the consultation's own arrival (Consulta view: services do not count)
+  // The pill's OWN arrival stamps (handoff pastilla-presente-solo-si-se-puede-deshacer, 30-nov-2026):
+  // only an arrival this view can actually UNDO counts — a done consultation or a session already in
+  // therapy never does, even though both still count toward `presentAt`/`consultationPresentAt` above.
+  therapiesUndoAt: string | null // earliest session still in the therapy `waiting` group (covers "called" too)
+  consultUndoAt: string | null // the consultation's arrival, only while undoPresentConsultAction allows it
   allCancelled: boolean
 }
 
 export const text = (v: unknown) =>
   typeof v === "string" ? v : v == null ? "" : String(v)
-const minIso = (a: string | null, b: string | null | undefined) =>
+export const minIso = (a: string | null, b: string | null | undefined) =>
   !b ? a : !a || b < a ? b : a
+
+/** What the «Presente ↺» pill shows, by view: ONLY what that view can actually undo — never the
+ * broad `presentAt`/`consultationPresentAt` the list sorts by. `services`/`consultation` read their
+ * own; `all` is the earliest of whichever is genuinely undoable (handoff
+ * pastilla-presente-solo-si-se-puede-deshacer, 30-nov-2026 — an attended consultation used to make
+ * the services view show a pill with nothing behind it to undo). */
+export function pillPresentAt(kind: PatientKind, p: Pick<PatientDay, "therapiesUndoAt" | "consultUndoAt">): string | null {
+  if (kind === "consultation") return p.consultUndoAt
+  if (kind === "services") return p.therapiesUndoAt
+  return minIso(p.therapiesUndoAt, p.consultUndoAt)
+}
 
 // Groups readers here share (lib/lifecycle/stage-groups.ts): a cancelled or not-served row is not live.
 const DONE: readonly StageGroup[] = ["done"]
@@ -132,6 +151,8 @@ export function groupByPatient(
         earliestTime: null,
         presentAt: null,
         consultationPresentAt: null,
+        therapiesUndoAt: null,
+        consultUndoAt: null,
         allCancelled: true,
       }
       map.set(id, p)
@@ -174,6 +195,7 @@ export function groupByPatient(
     // look arrived forever — found live 10-oct-2026 while building the header's "Presente": cancel a
     // walk-in session and its leftover presentAt kept outranking a genuinely pending one.
     if (!cancelled) p.presentAt = minIso(p.presentAt, s.presentAt)
+    if (!cancelled && group === "waiting") p.therapiesUndoAt = minIso(p.therapiesUndoAt, s.presentAt)
   }
 
   for (const c of consultations) {
@@ -193,6 +215,8 @@ export function groupByPatient(
     // Only a consultation that actually arrived (waiting or beyond) counts as arrived to see the doctor.
     if (!cancelled && !groupIn("medical", group, BEFORE_ARRIVAL.medical))
       p.consultationPresentAt = minIso(p.consultationPresentAt, text(c.presente) || null)
+    if (!cancelled && undoPresentConsultAction(group) !== null)
+      p.consultUndoAt = minIso(p.consultUndoAt, text(c.presente) || null)
   }
 
   // A cancelled session is not a session (handoff patient-desk-cancelada-no-es-sesion, 14-oct-2026):
