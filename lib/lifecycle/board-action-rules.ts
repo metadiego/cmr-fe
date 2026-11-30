@@ -114,3 +114,15 @@ export function refusalRefreshesRow(err: unknown): boolean {
   const code = (err as { code?: unknown } | null)?.code
   return code === "LIFECYCLE_ACTION_NOT_ALLOWED" || code === "LIFECYCLE_STALE"
 }
+
+/** What «Deshacer presente» does to a CONSULTATION, by the group it is in right now — null past
+ * `triage` (in consultation or done: never touched). `waiting` keeps its own action; `triage` (the
+ * vitals nurse already notified) uses the BE's action that keeps the vitals instead of losing them
+ * (handoff quitar-presente-consulta-en-triage, 30-nov-2026 — a triage consultation used to be
+ * silently skipped, and the click went mute). The ONE place every screen that undoes a consultation's
+ * presence computes this from, so the viewer gets the fix too without its own copy. */
+export function undoPresentConsultAction(group: StageGroup | null): "volver_confirmada" | "quitar_presente_conservar_vitales" | null {
+  if (group === "waiting") return "volver_confirmada"
+  if (group === "triage") return "quitar_presente_conservar_vitales"
+  return null
+}

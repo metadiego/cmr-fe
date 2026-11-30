@@ -9,6 +9,7 @@ import {
   noShowAllowed,
   NOT_SERVE_LABEL_KEY,
   refusalRefreshesRow,
+  undoPresentConsultAction,
 } from "./board-action-rules.ts"
 
 const TODAY = "2026-11-25"
@@ -109,4 +110,12 @@ test("Cancel all is offered only on a row whose own session can still be cancell
   assert.equal(cancelAllOffered(cancelMeaningFromList(["unattend", "undo_attendance"]), false), false)
   // Already cancelled.
   assert.equal(cancelAllOffered("cancel", true), false)
+})
+
+test("undo-present consultation action: waiting keeps its own, triage keeps the vitals, past that nothing", () => {
+  assert.equal(undoPresentConsultAction("waiting"), "volver_confirmada")
+  assert.equal(undoPresentConsultAction("triage"), "quitar_presente_conservar_vitales")
+  assert.equal(undoPresentConsultAction("in_consultation"), null)
+  assert.equal(undoPresentConsultAction("done"), null)
+  assert.equal(undoPresentConsultAction("booked"), null)
 })

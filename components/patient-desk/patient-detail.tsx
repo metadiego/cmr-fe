@@ -49,6 +49,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { CONSULTATION_BOARD } from "@/lib/frontdesk/consultation-board"
 import { BEFORE_ARRIVAL, groupIn } from "@/lib/lifecycle/stage-groups"
+import { undoPresentConsultAction } from "@/lib/lifecycle/board-action-rules"
 
 export type ScheduleRequest = {
   pacienteId: string
@@ -203,28 +204,31 @@ export function PatientDetail({
   async function handleUndoPresent() {
     setPresenceBusy(true)
     try {
+      let didSomething = false
       // Consulta view: undo only the consultation's arrival; the therapies keep theirs.
-      if (kind !== "consultation")
+      if (kind !== "consultation") {
         await undoPresentPatient(patient.patientId, centerId)
-      // Symmetric: only the consultation the present above could have marked (still exactly waiting),
-      // never one that moved on to triage / in consultation / done on its own.
-      const presentConsultIds = patient.consultationIds.filter((_, i) =>
-        groupIn("medical", patient.consultationGroups[i], ["waiting"])
-      )
-      if (presentConsultIds.length > 0) {
-        await Promise.allSettled(
-          presentConsultIds.map((id) =>
-            ejecutarAccion(
-              {
-                boardSlug: CONSULTATION_BOARD,
-                entityId: id,
-                action: "volver_confirmada",
-              },
-              centerId
-            )
+        didSomething = true
+      }
+      // Symmetric: only the consultation the present above could have marked — `waiting` or `triage`
+      // (vitals nurse already notified), never one that moved on to in consultation / done on its
+      // own. undoPresentConsultAction (lib/lifecycle/board-action-rules.ts) is the ONE place every
+      // screen computes this from, so a triage consultation is never silently skipped again (handoff
+      // quitar-presente-consulta-en-triage, 30-nov-2026 — Promise.allSettled used to swallow the
+      // filtered-out, mute-click case with no toast at all).
+      const consultActions = patient.consultationIds
+        .map((id, i) => ({ id, action: undoPresentConsultAction(patient.consultationGroups[i]) }))
+        .filter((x): x is { id: string; action: "volver_confirmada" | "quitar_presente_conservar_vitales" } => x.action !== null)
+      if (consultActions.length > 0) {
+        didSomething = true
+        const results = await Promise.allSettled(
+          consultActions.map((x) =>
+            ejecutarAccion({ boardSlug: CONSULTATION_BOARD, entityId: x.id, action: x.action }, centerId)
           )
         )
+        for (const r of results) if (r.status === "rejected") toastError(r.reason, tRoot)
       }
+      if (!didSomething) toast.message(t("undoPresentNothing"))
       data.refresh()
     } catch (err) {
       toastError(err, tRoot)
