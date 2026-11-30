@@ -2415,6 +2415,7 @@
     "queue": {
       "nobody_free": "No one is free for this therapy right now — pick a technician even if busy, or try again shortly."
     },
+    "staff_needs_presence": "Mark the patient present before assigning a technician or nurse.",
     "fecha": "Date",
     "citar": "Book",
     "todosTab": "All",
@@ -7464,6 +7465,9 @@
     "removeFromDay": "Remove {therapy} from this day",
     "restoreToDay": "Put {therapy} back on this day",
     "left": "{n} left",
+    "remaining": "{n} left",
+    "balance": "{purchased} purchased · {used} used · {booked} booked · {toBook} to book",
+    "balanceNoBooked": "{purchased} purchased · {used} used · {toBook} to book",
     "orderAuto": "Automatic order: scarcest rooms first.",
     "orderKept": "Your order.",
     "alreadyBooked": "{n} already booked",

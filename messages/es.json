@@ -2415,6 +2415,7 @@
     "queue": {
       "nobody_free": "Nadie está libre para esta terapia ahora — elige un técnico aunque esté ocupado, o inténtalo de nuevo en un momento."
     },
+    "staff_needs_presence": "Marca al paciente presente antes de asignar técnico o enfermera.",
     "fecha": "Fecha",
     "citar": "Citar",
     "todosTab": "Todos",
@@ -7464,6 +7465,9 @@
     "removeFromDay": "Quitar {therapy} de este día",
     "restoreToDay": "Volver a poner {therapy} este día",
     "left": "quedan {n}",
+    "remaining": "quedan {n}",
+    "balance": "{purchased} compradas · {used} usadas · {booked} agendadas · {toBook} por agendar",
+    "balanceNoBooked": "{purchased} compradas · {used} usadas · {toBook} por agendar",
     "orderAuto": "Orden automático: salas más escasas primero.",
     "orderKept": "Tu orden.",
     "alreadyBooked": "{n, plural, one {# ya agendada} other {# ya agendadas}}",

@@ -57,6 +57,7 @@ import { getCentrosDondePuedo, getMyCentros, type Centro } from "@/lib/api/cente
 import { getTiposCita, type TipoCita } from "@/lib/api/citas";
 import { ApiError, type ApiWarning } from "@/lib/api/types";
 import { warningText } from "@/lib/frontdesk/avisos";
+import { bookableBalanceParts } from "@/lib/agenda/service-balance";
 import { patientName } from "@/lib/pacientes/display-name";
 import type { Paciente } from "@/lib/api/pacientes";
 import { CONFIRM_PERMISSION, confirmToggleShown, createConfirmed } from "@/lib/lifecycle/confirm-on-create";
@@ -357,13 +358,15 @@ export function TherapyBookingForm({
   if (balanceState === "ok" && rules.bookable) {
     const legs = new Map((firstTrain?.legs ?? []).map((l) => [l.serviceId, l]));
     for (const s of [...servById.values()].sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name))) {
-      const left = rules.bookable.get(s.id)?.bookable ?? 0;
+      const row = rules.bookable.get(s.id);
+      const left = row?.bookable ?? 0;
       if (left <= 0) continue;
       const perArea = perAreaIds.has(s.id);
       const leg = legs.get(s.id);
       // The BE gives a duration only for a planned leg; per-area therapies show it per area.
       const minutes = !leg ? null : perArea && leg.areas > 0 ? Math.round(leg.minutes / leg.areas) : leg.minutes;
-      pickable.push({ id: s.id, name: s.name, bookable: left, perArea, minutes });
+      const balance = row ? bookableBalanceParts(row.bought, row.booked, row.bookable) : null;
+      pickable.push({ id: s.id, name: s.name, bookable: left, balance, perArea, minutes });
     }
   }
   const toggle = (id: string) => {

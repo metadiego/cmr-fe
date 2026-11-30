@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 
-import { bookedCount, toBookCount } from "./service-balance.ts"
+import { bookableBalanceParts, bookedCount, serviceBalanceLabel, toBookCount } from "./service-balance.ts"
 import type { Sesion } from "../api/frontdesk.ts"
 
 function sesion(over: Record<string, unknown>): Sesion {
@@ -49,4 +49,42 @@ test("toBookCount: pending minus booked", () => {
 test("toBookCount: never negative", () => {
   assert.equal(toBookCount(1, 3), 0)
   assert.equal(toBookCount(0, 0), 0)
+})
+
+test("bookableBalanceParts: recovers 'used' from bought/booked/bookable (owner's ESWT case)", () => {
+  // Bought 3, 1 already booked (today's pending visit), 2 still bookable — nothing used yet.
+  assert.deepEqual(bookableBalanceParts(3, 1, 2), { purchased: 3, used: 0, booked: 1, toBook: 2 })
+})
+
+test("bookableBalanceParts: used shows once sessions have actually been attended", () => {
+  assert.deepEqual(bookableBalanceParts(5, 1, 1), { purchased: 5, used: 3, booked: 1, toBook: 1 })
+})
+
+test("bookableBalanceParts: used never negative even if the source numbers are inconsistent", () => {
+  assert.deepEqual(bookableBalanceParts(2, 1, 3), { purchased: 2, used: 0, booked: 1, toBook: 3 })
+})
+
+const t = (key: string, values?: Record<string, number>) =>
+  key === "remaining"
+    ? `quedan ${values?.n}`
+    : key === "balance"
+      ? `${values?.purchased} compradas · ${values?.used} usadas · ${values?.booked} agendadas · ${values?.toBook} por agendar`
+      : `${values?.purchased} compradas · ${values?.used} usadas · ${values?.toBook} por agendar`
+
+test("serviceBalanceLabel: no parts yet (source hasn't sent purchased/used) falls back to the bare count", () => {
+  assert.equal(serviceBalanceLabel(t, null, 2), "quedan 2")
+})
+
+test("serviceBalanceLabel: the owner's ESWT case — never a bare 'quedan 2' once parts are known", () => {
+  assert.equal(
+    serviceBalanceLabel(t, { purchased: 3, used: 0, booked: 1, toBook: 2 }, 2),
+    "3 compradas · 0 usadas · 1 agendadas · 2 por agendar",
+  )
+})
+
+test("serviceBalanceLabel: nothing booked yet drops the 'agendadas' segment", () => {
+  assert.equal(
+    serviceBalanceLabel(t, { purchased: 3, used: 1, booked: 0, toBook: 2 }, 2),
+    "3 compradas · 1 usadas · 2 por agendar",
+  )
 })
