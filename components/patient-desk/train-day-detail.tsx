@@ -132,7 +132,7 @@ export function TrainDayDetail({
                   {left?.[leg.serviceId] !== undefined && (
                     <span className={cn("font-normal", left[leg.serviceId] > 0 ? "text-success-foreground" : "text-warning-foreground")}>
                       {" · "}
-                      {left[leg.serviceId] > 0 ? t("left", { n: left[leg.serviceId] }) : t("lastOne")}
+                      {left[leg.serviceId] > 0 ? t("leftAfterVisit", { n: left[leg.serviceId] }) : t("lastOne")}
                     </span>
                   )}
                 </span>
