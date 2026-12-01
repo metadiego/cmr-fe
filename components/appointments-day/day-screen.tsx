@@ -31,6 +31,7 @@ import { getServicios } from "@/lib/api/servicios"
 import { myStaffId } from "@/lib/auth/who-did-it"
 import {
   dayListSearch,
+  filterDayListBySearch,
   nowInZone,
   parseDayScreenParams,
   pickedTypes,
@@ -194,10 +195,18 @@ export function AppointmentsDayScreen() {
   )
 
   // Until the screen's center is known, the list is loading (never an empty day that is not one).
-  const state =
+  const loadedState =
     (centro.cargando && !centerId) || (centerId && search === null)
       ? { kind: "loading" as const }
       : res.state
+
+  // The finder (owner, 01-dic-2026): name, phone or record, over the rows already loaded. Not in the
+  // URL — a per-viewer convenience, like the date stepper's "today" default.
+  const [query, setQuery] = React.useState("")
+  const state =
+    loadedState.kind === "ok"
+      ? { ...loadedState, data: filterDayListBySearch(loadedState.data, query) }
+      : loadedState
 
   const clinicNames =
     !clinic && clinics.length > 1
@@ -259,6 +268,8 @@ export function AppointmentsDayScreen() {
         onIncludeCancelled={(includeCancelled) =>
           setParams({ includeCancelled })
         }
+        search={query}
+        onSearch={setQuery}
         kpis={
           <DayKpis
             rows={

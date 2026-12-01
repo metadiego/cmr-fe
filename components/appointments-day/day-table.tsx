@@ -70,6 +70,16 @@ export function DayTable({
       ),
     },
     {
+      key: "phone",
+      header: t("col.phone"),
+      className: "w-36",
+      cell: (r) => (
+        <span className="whitespace-nowrap tabular-nums">
+          {r.patient.phone || "—"}
+        </span>
+      ),
+    },
+    {
       key: "type",
       header: t("col.type"),
       cell: (r) => {

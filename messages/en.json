@@ -7562,12 +7562,14 @@
       "clinic": "Clinic",
       "record": "Record",
       "patient": "Patient",
+      "phone": "Phone",
       "type": "Type",
       "bookedBy": "Operator",
       "status": "Status",
       "confirm": "Confirm",
       "actions": "Actions"
     },
+    "search": "Search by name, phone or record…",
     "csv": {
       "confirmation": "Confirmation"
     },

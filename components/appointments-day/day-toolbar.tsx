@@ -13,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { TypeFilter } from "@/components/appointments-day/type-filter"
 import {
@@ -52,6 +53,8 @@ export function DayToolbar({
   canBeMeOperator,
   includeCancelled,
   onIncludeCancelled,
+  search,
+  onSearch,
   kpis,
   actions,
 }: {
@@ -83,6 +86,9 @@ export function DayToolbar({
   canBeMeOperator: boolean
   includeCancelled: boolean
   onIncludeCancelled: (v: boolean) => void
+  /** The finder over the rows already loaded: name, phone (digits only) or record. */
+  search: string
+  onSearch: (v: string) => void
   /** The numbers row: a full-width line between the date bar and the filters. */
   kpis?: React.ReactNode
   /** Right end of the date bar (the Exportar menu). */
@@ -97,6 +103,14 @@ export function DayToolbar({
       {actions && <div className="ml-auto">{actions}</div>}
 
       {kpis && <div className="w-full">{kpis}</div>}
+
+      <Input
+        value={search}
+        onChange={(e) => onSearch(e.target.value)}
+        placeholder={t("search")}
+        className="w-64"
+        aria-label={t("search")}
+      />
 
       {clinics.length > 1 && (
         <div className="flex items-center gap-2">

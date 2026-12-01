@@ -25,9 +25,10 @@ export interface DayListRow {
   kind: DayKind
   /**
    * `recordNumber`: the patient's record number (cmr-be docs/specs/day-list-record-number.md); null when
-   * the patient has none. Optional: a backend before that change does not send it.
+   * the patient has none. `phone`: the patient's preferred phone, else the main one (cmr-be #784).
+   * Both optional: a backend before each change does not send it.
    */
-  patient: { id: string; name: string | null; recordNumber?: string | null }
+  patient: { id: string; name: string | null; recordNumber?: string | null; phone?: string | null }
   /** "HH:mm", or null for a row with no time (sessions can lack one). */
   time: string | null
   typeLabel: string | null
@@ -262,6 +263,38 @@ export function typeBadge(
 ): { kind: "new" | "followUp" | "therapy"; label: string | null } {
   if (r.kind === "service") return { kind: "therapy", label: r.serviceName }
   return { kind: r.isNewPatientType ? "new" : "followUp", label: r.typeLabel }
+}
+
+// ---- search -----------------------------------------------------------------------------------------
+
+const onlyDigits = (s: string) => s.replace(/\D/g, "")
+
+/**
+ * Owner, 01-dic-2026: a finder over the rows already loaded (name, phone, record), because filtering a
+ * day's list by staff/type alone was too slow to work with. Case-insensitive on name; phone compares
+ * digits only (787-697-8867 matches 7876978867). An empty query keeps everything.
+ */
+export function matchesDaySearch(
+  row: Pick<DayListRow, "patient">,
+  query: string
+): boolean {
+  const q = query.trim()
+  if (!q) return true
+  const qLower = q.toLocaleLowerCase()
+  if (row.patient.name?.toLocaleLowerCase().includes(qLower)) return true
+  if (row.patient.recordNumber?.toLocaleLowerCase().includes(qLower)) return true
+  const qDigits = onlyDigits(q)
+  if (qDigits && row.patient.phone && onlyDigits(row.patient.phone).includes(qDigits))
+    return true
+  return false
+}
+
+/** The rows a search query keeps, in their original order. */
+export function filterDayListBySearch(
+  rows: readonly DayListRow[],
+  query: string
+): DayListRow[] {
+  return rows.filter((r) => matchesDaySearch(r, query))
 }
 
 // ---- status ---------------------------------------------------------------------------------------

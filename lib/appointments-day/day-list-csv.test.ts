@@ -8,7 +8,7 @@ function row(over: Partial<DayListRow> = {}): DayListRow {
   return {
     id: "r1",
     kind: "medical",
-    patient: { id: "p1", name: "Ana Pérez", recordNumber: "R-100" },
+    patient: { id: "p1", name: "Ana Pérez", recordNumber: "R-100", phone: "787-697-8867" },
     time: "09:00",
     typeLabel: "Seguimiento",
     isNewPatientType: false,
@@ -35,8 +35,8 @@ const stage = (s: string | null) => (s ? `stage:${s}` : "")
 test("header first, one line per row, the same columns as the screen", () => {
   const rows = dayListCsv([row()], { t, stage, nowHHmm: null })
   assert.deepEqual(rows, [
-    ["col.time", "col.record", "col.patient", "col.type", "col.bookedBy", "bookedBy.label", "col.status", "csv.confirmation"],
-    ["09:00", "R-100", "Ana Pérez", "Seguimiento", "Olga", "Carla", "stage:booked", ""],
+    ["col.time", "col.record", "col.patient", "col.phone", "col.type", "col.bookedBy", "bookedBy.label", "col.status", "csv.confirmation"],
+    ["09:00", "R-100", "Ana Pérez", "787-697-8867", "Seguimiento", "Olga", "Carla", "stage:booked", ""],
   ])
 })
 
@@ -61,20 +61,20 @@ test("empty values: no time, no record, no owner, no type label", () => {
     ],
     { t, stage, nowHHmm: null }
   )
-  assert.deepEqual(line, ["", "", "", "type.therapy", "noPortfolio", "", "stage:booked", ""])
+  assert.deepEqual(line, ["", "", "", "", "type.therapy", "noPortfolio", "", "stage:booked", ""])
 })
 
 test("late rows say so; confirmation says how", () => {
   const [, late] = dayListCsv([row({ time: "08:00" })], { t, stage, nowHHmm: "08:30" })
-  assert.equal(late[6], "stage:booked · status.late")
+  assert.equal(late[7], "stage:booked · status.late")
   const [, byPerson] = dayListCsv(
     [row({ bookingStatus: "confirmed", confirmedVia: "person", confirmedBy: { id: "k", name: "Kim" } })],
     { t, stage, nowHHmm: null }
   )
-  assert.equal(byPerson[7], "status.confirmedBy(Kim)")
+  assert.equal(byPerson[8], "status.confirmedBy(Kim)")
   const [, bySheet] = dayListCsv(
     [row({ bookingStatus: "confirmed", confirmedVia: "bridge" })],
     { t, stage, nowHHmm: null }
   )
-  assert.equal(bySheet[7], "status.confirmedSheet")
+  assert.equal(bySheet[8], "status.confirmedSheet")
 })
