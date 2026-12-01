@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { useTranslations } from "next-intl"
+import { useFormatter, useTranslations } from "next-intl"
 
 import { Badge } from "@/components/ui/badge"
 import { DataTable, type Column } from "@/components/kit/data-table"
@@ -37,6 +37,7 @@ export function DayTable({
   onChanged: () => void
 }) {
   const t = useTranslations("appointmentsDay")
+  const format = useFormatter()
 
   const columns: Column<DayListRow>[] = [
     {
@@ -91,6 +92,11 @@ export function DayTable({
         )
       },
     },
+    {
+      key: "doctor",
+      header: t("col.doctor"),
+      cell: (r) => <span className="whitespace-nowrap">{r.doctor?.name ?? "—"}</span>,
+    },
     ...(clinicNames
       ? [
           {
@@ -126,6 +132,16 @@ export function DayTable({
             </div>
           )}
         </div>
+      ),
+    },
+    {
+      key: "bookedAt",
+      header: t("col.bookedAt"),
+      className: "w-36",
+      cell: (r) => (
+        <span className="whitespace-nowrap tabular-nums text-xs text-muted-foreground">
+          {r.bookedAt ? format.dateTime(new Date(r.bookedAt), "dateAndTime") : "—"}
+        </span>
       ),
     },
     {

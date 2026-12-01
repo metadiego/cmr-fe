@@ -18,6 +18,8 @@ function row(over: Partial<DayListRow> = {}): DayListRow {
     bookingStatus: "booked",
     careStatus: null,
     createdBy: null,
+    bookedAt: null,
+    doctor: null,
     confirmedAt: null,
     confirmedBy: null,
     confirmedVia: null,

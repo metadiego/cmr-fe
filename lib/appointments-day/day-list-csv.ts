@@ -17,9 +17,11 @@ export function dayListCsv(
     nowHHmm: string | null
     /** Present when the list covers several clinics: adds the Clinic column, as the screen does. */
     clinicNames?: Map<string, string> | null
+    /** `bookedAt` (ISO, never null: the caller is only given one when a row has it). */
+    formatBookedAt: (iso: string) => string
   }
 ): Row[] {
-  const { t, stage, nowHHmm, clinicNames } = o
+  const { t, stage, nowHHmm, clinicNames, formatBookedAt } = o
   const head = [
     t("col.time"),
     ...(clinicNames ? [t("col.clinic")] : []),
@@ -27,8 +29,10 @@ export function dayListCsv(
     t("col.patient"),
     t("col.phone"),
     t("col.type"),
+    t("col.doctor"),
     t("col.bookedBy"),
     t("bookedBy.label"),
+    t("col.bookedAt"),
     t("col.status"),
     t("csv.confirmation"),
   ]
@@ -45,8 +49,10 @@ export function dayListCsv(
         r.patient.name ?? "",
         r.patient.phone ?? "",
         b.label ?? t(`type.${b.kind}`),
+        r.doctor?.name ?? "",
         r.portfolioOwner ? (r.portfolioOwner.name ?? "") : t("noPortfolio"),
         r.createdBy?.name ?? "",
+        r.bookedAt ? formatBookedAt(r.bookedAt) : "",
         [stage(s), late ? t("status.late") : ""].filter(Boolean).join(" · "),
         !c
           ? ""

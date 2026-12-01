@@ -243,6 +243,7 @@ export function AppointmentsDayScreen() {
                 stage: (s) => (s ? tRoot(`lifecycle.stage.${s}`) : ""),
                 nowHHmm: isToday ? zoneNow.hhmm : null,
                 clinicNames,
+                formatBookedAt: (iso: string) => format.dateTime(new Date(iso), "dateAndTime"),
               })
             }
           />

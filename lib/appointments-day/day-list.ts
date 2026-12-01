@@ -37,6 +37,11 @@ export interface DayListRow {
   bookingStatus: BookingStatus | null
   careStatus: CareStatus | null
   createdBy: DayPerson | null
+  /** When the appointment was booked (cmr-be #786); null when it came from the legacy import — that
+   *  date does not exist. */
+  bookedAt: string | null
+  /** The appointment's doctor (cmr-be #786); null when it has none. */
+  doctor: DayPerson | null
   confirmedAt: string | null
   confirmedBy: DayPerson | null
   confirmedVia: ConfirmedVia | null

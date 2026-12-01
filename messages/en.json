@@ -7493,12 +7493,12 @@
       "cancelled": "Cancelled",
       "no_show": "No-show",
       "rescheduled": "Rescheduled",
-      "waiting": "Waiting",
+      "waiting": "Present",
       "triage": "Triage",
       "in_consultation": "In consultation",
       "called": "Called",
       "in_therapy": "In therapy",
-      "done": "Done",
+      "done": "Attended",
       "not_served": "Left without being served"
     },
     "label": {
@@ -7576,7 +7576,9 @@
       "patient": "Patient",
       "phone": "Phone",
       "type": "Type",
+      "doctor": "Doctor",
       "bookedBy": "Operator",
+      "bookedAt": "Booked on",
       "status": "Status",
       "confirm": "Confirm",
       "actions": "Actions"
