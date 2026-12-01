@@ -53,8 +53,10 @@ export interface InvitePayload {
   // Where the Supabase invite magic link should land (the FE set-password page).
   // Sent per-request so it works in any environment (dev :8080 / prod Vercel).
   redirectTo?: string;
-  // No center (cmr-be PR 4 retired the center assignments): a new person's staff record is created at
-  // the inviter's home center, and their positions are saved right after (`setStaffPositions`).
+  // The new person's home center: cmr-be creates their staff record there. Their positions are saved
+  // right after (`setStaffPositions`). PR 4 retired only the assignment fields (tipoAsignacion,
+  // validUntil), which fed the dropped `assignments` table.
+  centerId?: string;
   // Enlace a una PERSONA ya dada de alta (personal sin cuenta): la invitación engancha la cuenta nueva a
   // ese staffId y conserva su historial (sellos/participaciones cuelgan de staffId, no del login).
   // Sin este campo, la cuenta nace sin ficha, como antes (BE PR #241). Ver HANDOFF-invitar-vinculando-persona.

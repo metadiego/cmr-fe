@@ -23173,7 +23173,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Invita un usuario (email o password). Opcional: rolClave/vigenteHasta para dejarlo operativo en un paso.
+         * Invita un usuario (email o password). Opcional: centroId/rolClave para dejarlo operativo en un paso.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/profiles/invite`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -23193,7 +23193,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Invita un usuario (email o password). Opcional: rolClave/vigenteHasta para dejarlo operativo en un paso. */
+        /** Invita un usuario (email o password). Opcional: centroId/rolClave para dejarlo operativo en un paso. */
         post: operations["ProfilesController_invite_v2"];
         delete?: never;
         options?: never;
@@ -73684,8 +73684,9 @@ export interface components {
             /** @enum {string} */
             accessMode?: "operativo" | "gerencial";
             password?: string;
+            /** Format: uuid */
+            centerId?: string;
             rolClave?: string;
-            validUntil?: string;
             /**
              * Format: uri
              * @description Where the invite magic link should land (the FE set-password page). The FE

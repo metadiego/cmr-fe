@@ -143,19 +143,21 @@ export function InviteDialog({
   ]);
 
   const { submitting, submit } = useSubmit(async () => {
+    const inviteCenterId = inviteCenterFor(draft.grid, !!linked);
     const res = await inviteUser({
       email: email.trim(),
       name: nombre.trim(),
       lastName: apellido.trim() || undefined,
+      // The new person's home center (cmr-be creates their staff record there).
+      centerId: inviteCenterId,
       // Enganchar a la persona ya dada de alta (conserva su historial). Sin esto, cuenta sin ficha.
       staffId: personalId || undefined,
       redirectTo: `${window.location.origin}/auth/set-password`,
     });
     toast.success(t("success", { email: res.email }));
     // The account exists: now its positions. The invite response carries no staff id, so a new
-    // person's record is found by its login; the invite carries no center (cmr-be PR 4), so the BE
-    // creates it at the inviter's home center and the positions are written in the record's own
-    // center. A failure here does not undo the account: the admin is told, and can assign them from
+    // person's record is found by its login, across every readable center, and the positions are
+    // written in the record's own center. A failure here does not undo the account: the admin is told, and can assign them from
     // the record (onRequestAssign).
     const warnings: string[] = [];
     try {
@@ -164,7 +166,7 @@ export function InviteDialog({
       await setStaffPositions(
         record.id,
         buildPositionsBody(draft.grid, draft.primary, draft.catalog),
-        record.clinicId ?? inviteCenterFor(draft.grid, false),
+        record.clinicId ?? inviteCenterId,
       );
     } catch (e) {
       toastError(e, tRoot);
