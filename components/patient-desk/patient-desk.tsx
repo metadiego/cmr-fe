@@ -38,6 +38,7 @@ import { BoardAppointmentModal } from "@/components/tablero/board-appointment-mo
 import { CentroPicker as CenterPicker } from "@/components/facturacion/centro-picker"
 import { PatientListView } from "@/components/patient-desk/patient-list-view"
 import { TherapyQueueStrip } from "@/components/patient-desk/therapy-queue-strip"
+import { useTherapyQueue } from "@/hooks/use-therapy-queue"
 import { PatientDeskSkeleton } from "@/components/patient-desk/patient-desk-skeleton"
 import { ServiceFilterDropdown, consultSubtypeLabel, type ServiceOfTheDay } from "@/components/patient-desk/service-filter-dropdown"
 import { DaySummaryDialog } from "@/components/patient-desk/day-summary-dialog"
@@ -95,6 +96,8 @@ export function PatientDesk() {
   >({ open: false })
 
   const day = usePatientDay(gate.centro, date)
+  // One queue subscription for the strip and the doctors dropdown («En consulta ahora»).
+  const therapyQueue = useTherapyQueue(gate.centro, date)
   // Services / consultation / all. Starts on consultation for whoever has «lands on Consulta» in their
   // staff record (the reception people, set per person in the staff screen — not a role list here).
   const preference = useMyFrontdeskPreference(gate.centro)
@@ -398,7 +401,15 @@ export function PatientDesk() {
             nombreServicio={serviceName}
             iconOnly
           />
-          <MedicosLibresWidget rows={data.consultations?.rows ?? []} date={date} centroId={gate.centro} centroNombre={gate.centroNombre} iconOnly />
+          <MedicosLibresWidget
+            rows={data.consultations?.rows ?? []}
+            date={date}
+            centroId={gate.centro}
+            centroNombre={gate.centroNombre}
+            inConsultation={therapyQueue.queue?.consultation?.inConsultation}
+            onSelectPatient={selectFromConsultationQueue}
+            iconOnly
+          />
           <NurseStatusButton
             centro={gate.centro}
             fecha={date}
@@ -441,6 +452,7 @@ export function PatientDesk() {
           (no queue today) adds no gap, so no empty band is left behind. */}
       <TherapyQueueStrip
         centerId={gate.centro}
+        therapyQueue={therapyQueue}
         date={date}
         onSelectPatient={selectFromQueue}
         onSelectConsultationPatient={selectFromConsultationQueue}

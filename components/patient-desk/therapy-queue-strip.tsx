@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useTranslations } from "next-intl"
 
-import { useTherapyQueue } from "@/hooks/use-therapy-queue"
+import type { useTherapyQueue } from "@/hooks/use-therapy-queue"
 import {
   callQueueSession,
   uncallQueueSession,
@@ -41,6 +41,8 @@ import {
 
 interface Props {
   centerId: string | undefined
+  /** The desk's ONE queue subscription (also read by the doctors dropdown), not a second fetch + SSE. */
+  therapyQueue: Pick<ReturnType<typeof useTherapyQueue>, "queue" | "refresh">
   date: string
   className?: string
   // Owner, 23-nov-2026: clicking a patient's name/record in the queue brings them up in patient-desk
@@ -65,10 +67,10 @@ function serviceName(queue: FrontdeskQueue, serviceId: string): string {
 // está en terapia, y quién está libre para tomarla ahora. Desde el 1-dic-2026 la abre la burbuja de
 // CONSULTAS (cmr-be #782), que también se ve en la vista "Consulta". Verificado en navegador real
 // contra Bayamón (10-oct-2026, commit dd31008).
-export function TherapyQueueStrip({ centerId, date, className, onSelectPatient, onSelectConsultationPatient, onOpenConsultations }: Props) {
+export function TherapyQueueStrip({ centerId, therapyQueue, date, className, onSelectPatient, onSelectConsultationPatient, onOpenConsultations }: Props) {
   const t = useTranslations("patientDesk.queue")
   const tRoot = useTranslations()
-  const { queue, refresh } = useTherapyQueue(centerId, date)
+  const { queue, refresh } = therapyQueue
   const [openServiceId, setOpenServiceId] = React.useState<string | null>(null)
   // Clic sobre el NOMBRE de la terapia (pedido del dueño, 17-nov-2026, inspirado en el legado): abre
   // el visor general (ServiceBoardViewer), aparte del clic sobre el resto de la pastilla (que sigue

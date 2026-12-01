@@ -44,3 +44,18 @@ export function consultationEntryMinutes(
 ): number | null {
   return stage === "waiting" ? e.waitMinutes : e.minutes
 }
+
+/** «En consulta ahora» of the doctors dropdown (owner 1-dec-2026): one row per patient with a doctor,
+ *  grouped by doctor name (no doctor last), the longest in the room first within each doctor. */
+export function inConsultationByDoctor(
+  entries: readonly QueueConsultationEntry[]
+): QueueConsultationEntry[] {
+  return [...entries].sort((a, b) => {
+    if (a.doctorName !== b.doctorName) {
+      if (a.doctorName == null) return 1
+      if (b.doctorName == null) return -1
+      return a.doctorName.localeCompare(b.doctorName)
+    }
+    return (b.minutes ?? 0) - (a.minutes ?? 0)
+  })
+}

@@ -2671,7 +2671,9 @@
     },
     "medicosLibres": {
       "titulo": "Free doctors",
-      "vacio": "No doctor is free right now."
+      "vacio": "No doctor is free right now.",
+      "inConsultationNow": "In consultation now",
+      "minutes": "{n} min"
     },
     "patientNotFound": "That patient does not exist in this center.",
     "serviceNotFound": "One of the chosen services does not exist in this center.",

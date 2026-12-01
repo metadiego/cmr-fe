@@ -7,6 +7,7 @@ import {
   consultationEntryName,
   consultationEntryRecord,
   consultationTotal,
+  inConsultationByDoctor,
 } from "./consultation-queue.ts"
 import type { QueueConsultationEntry } from "../api/frontdesk-queue.ts"
 
@@ -81,4 +82,22 @@ test("CONSULTATION_STAGES lists the three buckets in screen order", () => {
   )
   assert.equal(CONSULTATION_STAGES[0], "waiting")
   assert.equal(CONSULTATION_STAGES[2], "inConsultation")
+})
+
+test("inConsultationByDoctor groups by doctor (none last), longest first, and keeps two patients of one doctor", () => {
+  const e = (
+    doctorName: string | null,
+    minutes: number,
+    patientName: string
+  ) => ({ ...base, doctorName, minutes, patientName })
+  const out = inConsultationByDoctor([
+    e(null, 9, "X"),
+    e("Idamys Herrera", 3, "A"),
+    e("Emmanuel Martinez", 5, "B"),
+    e("Idamys Herrera", 12, "C"),
+  ])
+  assert.deepEqual(
+    out.map((r) => r.patientName),
+    ["B", "C", "A", "X"]
+  )
 })

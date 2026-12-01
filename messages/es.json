@@ -2671,7 +2671,9 @@
     },
     "medicosLibres": {
       "titulo": "Médicos libres",
-      "vacio": "Ningún médico libre ahora mismo."
+      "vacio": "Ningún médico libre ahora mismo.",
+      "inConsultationNow": "En consulta ahora",
+      "minutes": "{n} min"
     },
     "patientNotFound": "Ese paciente no existe en este centro.",
     "serviceNotFound": "Algún servicio elegido no existe en este centro.",
