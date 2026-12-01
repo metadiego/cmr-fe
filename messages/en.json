@@ -7566,6 +7566,7 @@
       "booked": "Booked",
       "confirmed": "Confirmed",
       "arrived": "Arrived",
+      "attended": "Attended",
       "late": "Not arrived (late)",
       "upcoming": "Upcoming"
     },

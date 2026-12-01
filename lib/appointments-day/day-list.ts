@@ -385,22 +385,31 @@ export function todaySummary(
 export interface DayKpis {
   /** Not cancelled and not rescheduled (no-show and arrived included). */
   booked: number
-  /** Of those: confirmed now, or confirmed before arriving (`confirmedAt`). */
+  /**
+   * Owner, 01-dic-2026: confirmed now, confirmed before arriving (`confirmedAt`), OR already at the
+   * clinic — arriving is a stronger signal than a confirmation call, so a patient who walked in without
+   * ever being confirmed still counts here.
+   */
   confirmed: number
-  /** Of those: booking stage arrived (not served included: it is a care stage on an arrived row). */
+  /** Of those: arrived, still in the clinic's flow (not served included); done is `attended`, not this. */
   arrived: number
+  /** Of those: care stage `done` — already attended and gone. */
+  attended: number
 }
 
 const NOT_BOOKED = new Set<BookingStatus | null>(["cancelled", "rescheduled"])
 
-/** The Citados / Confirmados / Presentes counts of the rows on screen (they follow every filter). */
+/** The Citados / Confirmados / Presentes / Asistidos counts of the rows on screen (they follow every filter). */
 export function dayKpis(rows: readonly DayListRow[]): DayKpis {
-  const out: DayKpis = { booked: 0, confirmed: 0, arrived: 0 }
+  const out: DayKpis = { booked: 0, confirmed: 0, arrived: 0, attended: 0 }
   for (const r of rows) {
     if (NOT_BOOKED.has(r.bookingStatus)) continue
     out.booked++
-    if (r.bookingStatus === "confirmed" || r.confirmedAt) out.confirmed++
-    if (r.bookingStatus === "arrived") out.arrived++
+    const hasArrived = r.bookingStatus === "arrived" || r.careStatus !== null
+    const attended = r.careStatus === "done"
+    if (r.bookingStatus === "confirmed" || r.confirmedAt || hasArrived) out.confirmed++
+    if (attended) out.attended++
+    else if (hasArrived) out.arrived++
   }
   return out
 }

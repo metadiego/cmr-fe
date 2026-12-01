@@ -7566,6 +7566,7 @@
       "booked": "Citados",
       "confirmed": "Confirmados",
       "arrived": "Presentes",
+      "attended": "Asistidos",
       "late": "No han llegado (tarde)",
       "upcoming": "Por venir"
     },

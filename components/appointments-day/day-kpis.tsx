@@ -6,6 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import {
   Alert02Icon,
   Calendar03Icon,
+  CheckmarkBadge01Icon,
   CheckmarkCircle02Icon,
   Time04Icon,
   UserCheck01Icon,
@@ -19,7 +20,8 @@ import {
   type DayListRow,
 } from "@/lib/appointments-day/day-list"
 
-// The Citas screen's one row of numbers (owner, 25-nov): Citados / Confirmados / Presentes from the rows
+// The Citas screen's one row of numbers (owner, 25-nov; Asistidos split out from Presentes and
+// Confirmados counting arrivals, 01-dic): Citados / Confirmados / Presentes / Asistidos from the rows
 // on screen (they follow every filter), plus Late / Upcoming only for today. Logic in
 // lib/appointments-day/day-list.ts (`dayKpis`, `todaySummary`).
 export function DayKpis({
@@ -51,7 +53,7 @@ export function DayKpis({
 
   return (
     <div aria-busy={loading || undefined}>
-      <StatGrid variant="cards" cols={nowHHmm ? 5 : 3}>
+      <StatGrid variant="cards" cols={nowHHmm ? 6 : 4}>
         <Stat
           label={t("booked")}
           value={value(kpis?.booked)}
@@ -67,6 +69,11 @@ export function DayKpis({
           value={value(kpis?.arrived)}
           tone="primary"
           icon={icon(UserCheck01Icon)}
+        />
+        <Stat
+          label={t("attended")}
+          value={value(kpis?.attended)}
+          icon={icon(CheckmarkBadge01Icon)}
         />
         {nowHHmm && (
           <>

@@ -89,7 +89,7 @@ export function StatGrid({
   variant = "cells",
 }: {
   children: React.ReactNode;
-  cols?: 3 | 4 | 5;
+  cols?: 3 | 4 | 5 | 6;
   variant?: "cells" | "cards";
 }) {
   return (
@@ -98,7 +98,13 @@ export function StatGrid({
         className={cn(
           "grid grid-cols-2",
           variant === "cards" ? "gap-3 lg:gap-4" : "-mr-px -mb-px",
-          cols === 4 ? "sm:grid-cols-4" : cols === 5 ? "sm:grid-cols-3 lg:grid-cols-5" : "sm:grid-cols-3",
+          cols === 4
+            ? "sm:grid-cols-4"
+            : cols === 5
+              ? "sm:grid-cols-3 lg:grid-cols-5"
+              : cols === 6
+                ? "sm:grid-cols-3 lg:grid-cols-6"
+                : "sm:grid-cols-3",
         )}
       >
         {children}
