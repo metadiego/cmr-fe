@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { citaBlockingCode } from "./cita-errors.ts"
+import { citaBlockingCode, staffAbsentLabel } from "./cita-errors.ts"
 import { ApiError } from "./types.ts"
 
 test("VISIT_IN_PROGRESS: returns its own code", () => {
@@ -23,4 +23,24 @@ test("a non-ApiError value (network failure, plain Error): null, never throws", 
   assert.equal(citaBlockingCode("boom"), null)
   assert.equal(citaBlockingCode(null), null)
   assert.equal(citaBlockingCode(undefined), null)
+})
+
+// A translator that answers its key and values, so the test reads exactly what reached ICU —
+// never the real intl-messageformat engine, which these fixtures don't exercise.
+const t = (key: string, values?: Record<string, string | number>) =>
+  values ? `${key}(${JSON.stringify(values)})` : key
+
+test("staffAbsentLabel: a partial-day absence uses the bounded key with the real hours", () => {
+  assert.equal(
+    staffAbsentLabel({ from: "12:00", to: "17:00" }, t),
+    'citas.staffAbsent({"from":"12:00","to":"17:00"})',
+  )
+})
+
+test("staffAbsentLabel: both hours null (whole day) uses the all-day key, with no params — never interpolates a literal null", () => {
+  assert.equal(staffAbsentLabel({ from: null, to: null }, t), "citas.staffAbsentAllDay")
+})
+
+test("staffAbsentLabel: missing from/to (BE omits them) behaves the same as null", () => {
+  assert.equal(staffAbsentLabel({}, t), "citas.staffAbsentAllDay")
 })

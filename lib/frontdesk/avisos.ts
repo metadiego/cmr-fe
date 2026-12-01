@@ -3,6 +3,7 @@ import type { useFormatter, useTranslations } from "next-intl";
 
 import type { ApiWarning } from "@/lib/api/types";
 import { parseDayUTC } from "@/lib/format/fecha";
+import { staffAbsentLabel } from "@/lib/api/cita-errors";
 
 type RootT = ReturnType<typeof useTranslations>;
 type RootFormat = ReturnType<typeof useFormatter>;
@@ -31,6 +32,7 @@ export function warningText(w: ApiWarning, t: RootT, format?: RootFormat): strin
       reason: t.has(`citas.quickDateReason.${reason}`) ? t(`citas.quickDateReason.${reason}`) : reason,
     });
   }
+  if (w.code === "APPOINTMENT_STAFF_ABSENT") return staffAbsentLabel(w, t);
   const labelKey = w.labelKey;
   return labelKey && t.has(labelKey)
     ? t(labelKey, w as unknown as Record<string, string | number>)

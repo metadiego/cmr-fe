@@ -478,6 +478,8 @@
     "calendario": {
       "sinTipo": "Sin tipo"
     },
+    "staffAbsent": "El médico tiene una ausencia en ese horario ({from}–{to}).",
+    "staffAbsentAllDay": "El médico tiene una ausencia todo el día.",
     "medico_requerido": "Este tipo de cita requiere médico (salvo en primera vez).",
     "hora_fin_invalida": "La hora de fin debe ser posterior a la hora de inicio.",
     "conflicto_horario": "Ese horario choca con otra cita del médico.",
@@ -1000,6 +1002,7 @@
       "startStep": "Fuera del paso de inicio del servicio",
       "maxPerPatient": "Pasa el tope de minutos por paciente",
       "holiday": "Día feriado",
+      "staffAbsence": "Ausencia del médico",
       "unknown": "Otra regla de la agenda"
     },
     "showOffStepStarts": "Enseñar horas fuera del paso"

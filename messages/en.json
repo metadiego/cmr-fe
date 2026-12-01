@@ -478,6 +478,8 @@
     "calendario": {
       "sinTipo": "No type"
     },
+    "staffAbsent": "The doctor has an absence during that time ({from}–{to}).",
+    "staffAbsentAllDay": "The doctor has an absence all day.",
     "medico_requerido": "This appointment type requires a doctor (except for first visits).",
     "hora_fin_invalida": "End time must be after the start time.",
     "conflicto_horario": "That time slot clashes with another appointment for the doctor.",
@@ -1000,6 +1002,7 @@
       "startStep": "Outside the service's start step",
       "maxPerPatient": "Exceeds the per-patient minute cap",
       "holiday": "Holiday",
+      "staffAbsence": "Doctor's absence",
       "unknown": "Another schedule rule"
     },
     "showOffStepStarts": "Show times off the start step"
