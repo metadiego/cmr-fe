@@ -7407,6 +7407,11 @@
         "taken": "Ese día ya está ocupado."
       }
     },
+    "history": {
+      "open": "Quién dio la cita",
+      "title": "Quién dio la cita",
+      "empty": "Sin historial."
+    },
     "title": "Programar terapias",
     "therapies": "Terapias",
     "noneBookable": "No tiene terapias con sesiones disponibles. Pásalo por facturación para añadirlo.",

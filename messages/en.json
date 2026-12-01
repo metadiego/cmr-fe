@@ -7407,6 +7407,11 @@
         "taken": "That day is already taken."
       }
     },
+    "history": {
+      "open": "Who booked it",
+      "title": "Who booked it",
+      "empty": "No history."
+    },
     "title": "Book therapies",
     "therapies": "Therapies",
     "noneBookable": "No therapies with sessions left. Send them to billing to add one.",

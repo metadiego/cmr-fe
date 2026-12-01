@@ -12,6 +12,7 @@ import { centersWhere } from "@/hooks/use-can-in-center";
 import { useResource } from "@/hooks/use-resource";
 import { nowTimePR, todayPR } from "@/lib/format/fecha";
 import { BookedRowMover } from "@/components/patient-desk/booked-row-mover";
+import { BookedRowInfo } from "@/components/patient-desk/booked-row-info";
 import { cn } from "@/lib/utils";
 
 // «Ya agendadas» in the patient desk's therapy form: the patient's upcoming appointments (therapies and
@@ -68,7 +69,7 @@ export function PatientBookedList({
               <li
                 key={a.id}
                 className={cn(
-                  "grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)_auto] items-center gap-x-3 border-b px-3 py-1.5 last:border-b-0",
+                  "grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)_auto_auto] items-center gap-x-3 border-b px-3 py-1.5 last:border-b-0",
                   clash && "bg-warning/40 text-warning-foreground",
                 )}
               >
@@ -87,6 +88,7 @@ export function PatientBookedList({
                 <span className={cn("shrink-0", !clash && "text-muted-foreground")}>
                   {clash ? t("sameDateAsVisit") : status}
                 </span>
+                <BookedRowInfo appointment={a} center={center} />
               </li>
             );
           })}
