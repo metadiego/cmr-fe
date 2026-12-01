@@ -4,7 +4,7 @@ import { apiFetch } from "./client";
 // §5): por centro. Por defecto solo el feriado bloquea; todo lo demás (capacidad, cierre, paso de
 // inicio, tope por paciente) se guarda igual y avisa (meta.advertencias). `[]` = nada bloquea, ni el
 // feriado. GET exige preferences.read, PUT exige preferences.update.
-export type BookingRuleKey = "capacity" | "closing" | "startStep" | "maxPerPatient" | "holiday";
+export type BookingRuleKey = "capacity" | "closing" | "startStep" | "maxPerPatient" | "holiday" | "staffAbsence";
 export interface BookingRule {
   key: BookingRuleKey;
   labelKey: string;
