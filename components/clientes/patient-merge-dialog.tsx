@@ -207,7 +207,7 @@ function PatientMergeDialog({
               {plan.moves.length > 0 && (
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
+                    <tr className="border-b text-left text-[13px] font-semibold text-foreground">
                       <th className="py-1">{t("colTable")}</th>
                       <th className="py-1 text-right">{t("colRows")}</th>
                     </tr>

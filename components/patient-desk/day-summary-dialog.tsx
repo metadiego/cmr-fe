@@ -246,7 +246,7 @@ function Breakdown({ title, groups, simplifiedVitC }: { title: string; groups: D
 function Stat({ label, value, sub, strong }: { label: string; value: string; sub?: string; strong?: boolean }) {
   return (
     <div className={`rounded-lg border p-3 ${strong ? "border-primary bg-primary/5" : ""}`}>
-      <div className="text-xs text-muted-foreground uppercase">{label}</div>
+      <div className="text-xs font-medium text-muted-foreground">{label}</div>
       <div className={`tabular-nums ${strong ? "text-2xl font-bold text-primary" : "text-xl font-semibold"}`}>{value}</div>
       {sub && <div className="text-xs text-muted-foreground">{sub}</div>}
     </div>

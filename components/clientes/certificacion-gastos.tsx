@@ -189,7 +189,7 @@ export function CertificacionGastos({ pacienteId, centro }: { pacienteId: string
         <Panel title={tRoot("patients.hub.breakdownTitle")}>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-muted/40 text-[11px] tracking-wide text-muted-foreground uppercase">
+            <thead className="border-b text-[13px] font-semibold text-foreground">
               <tr>
                 <th className="py-2.5 pr-4 pl-5 text-left font-medium">{t("concept")}</th>
                 <th className="px-4 py-2.5 text-right font-medium">{t("invoices")}</th>

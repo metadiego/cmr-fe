@@ -30,7 +30,7 @@ export function PatientBookedList({
 
   return (
     <section className="flex flex-col gap-2" aria-label={t("bookedTitle")}>
-      <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+      <h3 className="text-xs font-medium text-muted-foreground">
         {t("bookedTitle")}
         {data.upcoming.length > 0 && <span className="tabular-nums"> · {data.upcoming.length}</span>}
       </h3>

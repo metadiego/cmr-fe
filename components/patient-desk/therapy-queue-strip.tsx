@@ -216,7 +216,7 @@ export function TherapyQueueStrip({ centerId, date, className, onSelectPatient }
               {active.inTherapy.length > 0 ? (
                 <div>
                   <div className="mb-2 flex items-center justify-between">
-                    <h3 className="text-xs font-semibold text-muted-foreground uppercase">
+                    <h3 className="text-xs font-medium text-muted-foreground">
                       {t("sectionInTherapy")}
                     </h3>
                     {countOverdueInTherapy(active.inTherapy, nowIso) > 0 ? (
@@ -306,7 +306,7 @@ export function TherapyQueueStrip({ centerId, date, className, onSelectPatient }
               ) : null}
               {active.waiting.length > 0 && !overdueOnly ? (
                 <div>
-                  <h3 className="mb-2 text-xs font-semibold text-muted-foreground uppercase">
+                  <h3 className="mb-2 text-xs font-medium text-muted-foreground">
                     {t("sectionWaiting")}
                   </h3>
                   <ul className="space-y-1.5">
@@ -343,7 +343,7 @@ export function TherapyQueueStrip({ centerId, date, className, onSelectPatient }
                       return (
                         <li
                           key={e.sessionId}
-                          className="rounded-md px-3 py-2 text-sm ring-1 ring-foreground/10"
+                          className="rounded-md border px-3 py-2 text-sm"
                         >
                           <div className="flex items-center justify-between">
                             <div

@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Add01Icon } from "@hugeicons/core-free-icons";
+import { Add01Icon, MoreHorizontalIcon } from "@hugeicons/core-free-icons";
 
 import { listPacientes, type Paciente } from "@/lib/api/pacientes";
 import { patientRecordHref } from "@/lib/pacientes/center-scope";
@@ -61,34 +61,34 @@ export default function ClientesPage() {
   // Total table columns: index, record, name, docId, phone, email, status, [clinic], actions — drives
   // the colSpan of the loading/empty/error rows.
   const colCount = 8 + (scope.showColumn ? 1 : 0);
-  const loadingShapes: CellShape[] = ["short", "short", "long", "text", "text", "long", "badge", ...(scope.showColumn ? (["badge"] as const) : []), "button"];
+  const loadingShapes: CellShape[] = ["short", "short", "long", "text", "text", "long", "badge", ...(scope.showColumn ? (["text"] as const) : []), "short"];
 
   return (
     <PageContainer>
       <PageHeader title={t("title")} />
 
-      {/* The total sits under the search box, small: it is context for the search, not a heading. */}
-      <div className="flex flex-col gap-1.5">
-        <ListToolbar
-          search={q}
-          onSearchChange={onSearch}
-          searchPlaceholder={t("searchPlaceholder")}
-        >
-          <Can permiso="pacientes.create">
-            <Button onClick={() => setCreateOpen(true)}>
-              <HugeiconsIcon icon={Add01Icon} data-icon="inline-start" />
-              {t("new")}
-            </Button>
-          </Can>
-        </ListToolbar>
-        <div className="text-xs text-muted-foreground tabular-nums">
-          {state.kind === "ok" ? (
-            t("total", { count: state.data.pagination.total })
-          ) : state.kind === "loading" ? (
-            <Skeleton aria-hidden className="inline-block h-3 w-20 align-middle" />
-          ) : null}
-        </div>
-      </div>
+      {/* The total sits beside the search box, small: it is context for the search, not a heading. */}
+      <ListToolbar
+        search={q}
+        onSearchChange={onSearch}
+        searchPlaceholder={t("searchPlaceholder")}
+        filters={
+          <span className="text-sm text-muted-foreground tabular-nums">
+            {state.kind === "ok" ? (
+              t("total", { count: state.data.pagination.total })
+            ) : state.kind === "loading" ? (
+              <Skeleton aria-hidden className="inline-block h-3.5 w-24 align-middle" />
+            ) : null}
+          </span>
+        }
+      >
+        <Can permiso="pacientes.create">
+          <Button onClick={() => setCreateOpen(true)}>
+            <HugeiconsIcon icon={Add01Icon} data-icon="inline-start" />
+            {t("new")}
+          </Button>
+        </Can>
+      </ListToolbar>
 
       <DataTable
         fill
@@ -145,7 +145,7 @@ export default function ClientesPage() {
                 </TableCell>
                 <TableCell className="tabular-nums">{p.medicalRecordNumber ?? "—"}</TableCell>
                 <TableCell>
-                  <span className="font-medium">
+                  <span>
                     {(p.displayName || [p.firstName, p.lastName].filter(Boolean).join(" "))}
                   </span>
                 </TableCell>
@@ -161,7 +161,7 @@ export default function ClientesPage() {
                 </TableCell>
                 {scope.showColumn && (
                   <TableCell>
-                    <Badge variant="outline">{p.clinicName || (p.clinicId && centroName.get(p.clinicId)) || "—"}</Badge>
+                    <span className="whitespace-nowrap">{p.clinicName || (p.clinicId && centroName.get(p.clinicId)) || "—"}</span>
                   </TableCell>
                 )}
                 <TableCell className="text-right">
@@ -169,14 +169,16 @@ export default function ClientesPage() {
                       crear cita, sin salir de la lista. stopPropagation para no navegar a la ficha
                       al pulsarlo. Handoff acciones-del-paciente-historiales. */}
                   <Button
-                    variant="outline"
-                    size="sm"
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={t("acciones")}
+                    title={t("acciones")}
                     onClick={(e) => {
                       e.stopPropagation();
                       setAccionesFor(p);
                     }}
                   >
-                    {t("acciones")}
+                    <HugeiconsIcon icon={MoreHorizontalIcon} />
                   </Button>
                 </TableCell>
               </TableRow>

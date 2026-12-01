@@ -26,7 +26,7 @@ function Slot({ label, date, time, next = false }: { label: string; date: string
     >
       <span
         className={cn(
-          "text-[11px] font-medium tracking-wide uppercase",
+          "text-xs font-medium",
           next ? "text-primary" : "text-muted-foreground",
         )}
       >
