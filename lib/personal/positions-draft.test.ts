@@ -5,7 +5,7 @@ import { draftOnLoad, draftOnSave, isDraftDirty, withoutPermissionPositions } fr
 import type { Position, StaffPositions } from "../api/positions.ts";
 
 const pos = (slug: string, permissions: number, fullAccess = false): Position => ({
-  id: `id-${slug}`, slug, name: slug, labelKey: null, allCenters: fullAccess, permissions, fullAccess,
+  id: `id-${slug}`, slug, name: slug, labelKey: null, permissions, fullAccess,
 });
 const CATALOG = [pos("admin", 999, true), pos("manager", 40), pos("doctor", 0), pos("nurse", 0)];
 const CENTERS = ["BAY", "CAG"];

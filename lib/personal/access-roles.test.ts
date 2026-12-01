@@ -5,7 +5,7 @@ import { RETIRED_ACCESS_ROLES, accessRoleCatalog, hiddenHeldPositions, primaryIs
 import type { Position, StaffPositionsBody } from "../api/positions.ts";
 
 const pos = (slug: string, permissions: number, fullAccess = false): Position => ({
-  id: `id-${slug}`, slug, name: slug, labelKey: null, allCenters: fullAccess, permissions, fullAccess,
+  id: `id-${slug}`, slug, name: slug, labelKey: null, permissions, fullAccess,
 });
 const catalog = [
   pos("admin", 99, true), pos("manager", 40), pos("clinical", 0), pos("technician", 0), pos("doctor", 0),

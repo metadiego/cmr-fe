@@ -10,7 +10,6 @@ export interface Position {
   slug: string;
   name: string;
   labelKey: string | null;
-  allCenters: boolean;
   /** Permissions it carries; 0 = it only says what the person does (pickers, label). */
   permissions: number;
   /** It grants full access ('*'): held everywhere, admin only. */
