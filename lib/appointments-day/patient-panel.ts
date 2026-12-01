@@ -3,9 +3,6 @@
 // POST appointments|frontdesk/sessions/:id/notes), the notes on the patient's other appointments, and
 // their upcoming / recent visits. The backend has no patient-level notes: notes live on each visit.
 
-/** The backend's limit for one appended note (cmr-be AddNoteDto: trimmed, 1-500 characters). */
-export const NOTE_MAX = 500
-
 /** One of the patient's visits, either kind, as the dialog shows it. */
 export interface PanelVisit {
   id: string
@@ -28,12 +25,6 @@ export function noteLines(text: string | null | undefined): string[] {
     .split("\n")
     .map((l) => l.trim())
     .filter(Boolean)
-}
-
-/** Why a typed note cannot be added yet: nothing typed (missing) or over the limit (reason). */
-export function noteCheck(text: string): { empty: boolean; tooLong: boolean } {
-  const t = text.trim()
-  return { empty: t.length === 0, tooLong: t.length > NOTE_MAX }
 }
 
 const at = (v: PanelVisit) => `${v.date} ${v.time ?? "99:99"}`

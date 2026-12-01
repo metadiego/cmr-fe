@@ -7607,7 +7607,7 @@
       "thisVisit": "Esta cita",
       "otherVisits": "Otras citas",
       "noNotes": "Sin notas todavía.",
-      "placeholder": "Escribe una nota para esta cita…",
+      "placeholder": "Escribe una nota sobre el paciente…",
       "hint": "{n}/{max} · ⌘/Ctrl + Enter para agregar",
       "tooLong": "Máximo {max} caracteres.",
       "add": "Agregar nota",
@@ -7618,7 +7618,12 @@
       "upcoming": "Próximas",
       "recent": "Recientes",
       "noVisits": "Ninguna.",
-      "partial": "Algunas citas no se pudieron cargar; se muestran las demás."
+      "partial": "Algunas citas no se pudieron cargar; se muestran las demás.",
+      "aboutThisVisit": "Sobre esta cita",
+      "system": "Sistema",
+      "visitOf": "Cita del {date}",
+      "otherVisit": "Otra cita",
+      "olderNotes": "Notas anteriores de las citas ({n})"
     },
     "kpi": {
       "booked": "Citados",
