@@ -3,6 +3,7 @@ import type { SheetCheck } from "@/lib/agenda/sheet";
 import type { ConWarnings, Sesion } from "./frontdesk";
 import type { ApiWarning } from "./types";
 import type { ConfigurationRow } from "@/lib/resources/line-staff-warning";
+import { toServiceResourceLineBody } from "@/lib/resources/service-line-body";
 
 // Agenda de terapias por RECURSOS (cuarto/silla/persona), no por servicio. El cuello es el recurso:
 // APEX ocupa un room de láser; las sillas de suero admiten varias terapias a la vez. Contrato:
@@ -98,7 +99,11 @@ export async function getResourcesConfiguration(centroId?: string): Promise<Conf
   return asArray<ConfigurationRow>(await apiFetch(`/resources/configuration`, {}, centroId));
 }
 export function setServiceResources(serviceId: string, resources: ServiceResourceLine[], centroId?: string): Promise<unknown> {
-  return apiFetch(`/resources/services/${serviceId}`, { method: "PUT", body: JSON.stringify({ resources }) }, centroId);
+  return apiFetch(
+    `/resources/services/${serviceId}`,
+    { method: "PUT", body: JSON.stringify({ resources: resources.map(toServiceResourceLineBody) }) },
+    centroId,
+  );
 }
 
 // --- Huecos de un servicio en un día (para la pantalla de programar) ---

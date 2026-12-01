@@ -11,7 +11,7 @@ import {
   type Perfil,
 } from "@/lib/api/profiles";
 import { getCenters } from "@/lib/api/centers";
-import { clonarAccesoDe } from "@/lib/api/rbac";
+import { clonarAccesoDe, clonedPermissions } from "@/lib/api/rbac";
 import { setStaffPositions } from "@/lib/api/positions";
 import { listPersonal, listPersonalAll, type Personal } from "@/lib/api/personal";
 import { toastError } from "@/lib/api/errors";
@@ -180,7 +180,7 @@ export function InviteDialog({
         const origen = origenSel ? nombreDe(origenSel) : t("clone.origenGenerico");
         const partes = [
           t("clone.roles", { n: c.roles.copiados, ya: c.roles.yaTenia }),
-          t("clone.permisos", { n: c.permisos.copiados, ya: c.permisos.yaTenia }),
+          t("clone.permisos", { n: clonedPermissions(c).copiados, ya: clonedPermissions(c).yaTenia }),
         ].join(" · ");
         update({ cloneMsg: t("clone.resumen", { origen }) + " " + partes });
         toast.success(t("clone.ok", { origen }));

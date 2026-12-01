@@ -58,8 +58,16 @@ export interface ClonarAccesoResultado {
   origenPerfilId: string
   destinoPerfilId: string
   roles: { copiados: number; yaTenia: number }
-  permisos: { copiados: number; yaTenia: number }
+  // v2 DOES translate this key (`permisos` → `permissions`, cmr-be campos.ts): the old v1 name is kept
+  // optional for safety. Read it with `clonedPermissions`.
+  permissions?: { copiados: number; yaTenia: number }
+  permisos?: { copiados: number; yaTenia: number }
   accessMode: { antes: string; ahora: string }
+}
+
+/** The permissions counter of a clone result, whichever key the API used. */
+export function clonedPermissions(c: ClonarAccesoResultado): { copiados: number; yaTenia: number } {
+  return c.permissions ?? c.permisos ?? { copiados: 0, yaTenia: 0 }
 }
 export function clonarAccesoDe(destinoPerfilId: string, origenPerfilId: string): Promise<ClonarAccesoResultado> {
   // Ruta REAL verificada en prod: POST /profiles/:id/clone-of (v1: /clonar-de). Handoff clonar-acceso-de-usuario.
