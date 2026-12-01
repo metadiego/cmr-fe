@@ -778,7 +778,8 @@
       "agenda_blocking_rules": "What blocks booking",
       "cash_count_mode": "How cash is counted",
       "cash_close_enabled": "Show «Process close»",
-      "inventory_backdate": "Backdated inventory adjustments"
+      "inventory_backdate": "Backdated inventory adjustments",
+      "desk_unconfirmed_lookahead_days": "Days ahead of unconfirmed appointments in the desk finder (0 = today only)"
     },
     "agendaRules": {
       "title": "What blocks booking",
@@ -6147,6 +6148,18 @@
         "amount": "Amount",
         "paymentMethod": "Payment method"
       }
+    },
+    "unconfirmed": {
+      "title": "Unconfirmed",
+      "hint": "Today's booked appointments nobody confirmed: they stay off the desk until confirmed.",
+      "new": "New",
+      "followUp": "Follow-up",
+      "noDoctor": "No doctor",
+      "confirmAndPresent": "Confirm and check in",
+      "confirm": "Confirm",
+      "working": "Working…",
+      "donePresent": "Appointment confirmed and patient checked in",
+      "doneConfirm": "Appointment confirmed"
     }
   },
   "salesPackages": {

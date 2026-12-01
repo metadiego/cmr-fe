@@ -778,7 +778,8 @@
       "agenda_blocking_rules": "Qué bloquea al agendar",
       "cash_count_mode": "Cómo se cuenta el efectivo",
       "cash_close_enabled": "Mostrar «Procesar cierre»",
-      "inventory_backdate": "Ajustes de inventario con fecha pasada"
+      "inventory_backdate": "Ajustes de inventario con fecha pasada",
+      "desk_unconfirmed_lookahead_days": "Días hacia delante de citas sin confirmar en el buscador del mostrador (0 = solo hoy)"
     },
     "agendaRules": {
       "title": "Qué bloquea al agendar",
@@ -6147,6 +6148,18 @@
         "amount": "Monto",
         "paymentMethod": "Método de pago"
       }
+    },
+    "unconfirmed": {
+      "title": "Sin confirmar",
+      "hint": "Citas de hoy agendadas que nadie confirmó: no salen en el mostrador hasta confirmarlas.",
+      "new": "Nuevo",
+      "followUp": "Seguimiento",
+      "noDoctor": "Sin médico",
+      "confirmAndPresent": "Confirmar y presente",
+      "confirm": "Confirmar",
+      "working": "Procesando…",
+      "donePresent": "Cita confirmada y paciente presente",
+      "doneConfirm": "Cita confirmada"
     }
   },
   "salesPackages": {

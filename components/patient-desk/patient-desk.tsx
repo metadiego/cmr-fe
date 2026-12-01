@@ -38,6 +38,7 @@ import { BoardAppointmentModal } from "@/components/tablero/board-appointment-mo
 import { CentroPicker as CenterPicker } from "@/components/facturacion/centro-picker"
 import { PatientListView } from "@/components/patient-desk/patient-list-view"
 import { TherapyQueueStrip } from "@/components/patient-desk/therapy-queue-strip"
+import { UnconfirmedMatches } from "@/components/patient-desk/unconfirmed-matches"
 import { useTherapyQueue } from "@/hooks/use-therapy-queue"
 import { PatientDeskSkeleton } from "@/components/patient-desk/patient-desk-skeleton"
 import { ServiceFilterDropdown, consultSubtypeLabel, type ServiceOfTheDay } from "@/components/patient-desk/service-filter-dropdown"
@@ -457,6 +458,14 @@ export function PatientDesk() {
         onSelectPatient={selectFromQueue}
         onSelectConsultationPatient={selectFromConsultationQueue}
         onOpenConsultations={() => pickKind("consultation")}
+      />
+      {/* Booked but unconfirmed appointments matching the finder, with «Confirmar y presente». */}
+      <UnconfirmedMatches
+        query={query}
+        centerId={gate.centro}
+        date={date}
+        today={todayISO()}
+        onDone={selectFromConsultationQueue}
       />
       {summaryOf && gate.centro && (
         <DaySummaryDialog
