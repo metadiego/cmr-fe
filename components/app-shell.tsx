@@ -247,7 +247,8 @@ function ShellBody({
           apariencia-personal-restaurar-y-bloqueo-de-centro-handoff.md. */}
       <main
         className={cn(
-          "flex-1 p-6",
+          // min-w-0: a wide table scrolls inside its card instead of widening the page.
+          "min-w-0 flex-1 p-6",
           hasCustomBackground ? "bg-muted/75 backdrop-blur-sm" : "bg-background",
         )}
         onPointerDownCapture={colapsarAlInteractuar}
