@@ -43,8 +43,10 @@ instalaciones nuevas.
 
 ## 4. Qué cambia sin tocar el FE
 
-- Al cierre del día (corte del centro), toda terapia `pendiente`/confirmada que no llegó pasa a
-  `no_show` (antes se quedaba «Agendada»).
-- Una sesión `no_show` libera su cupo, sale de los paneles de trabajo, cuenta como «perdida» en el
-  número de sesión (x/N) y como no-show en estadísticas.
+- Al cierre del día (corte del centro), toda cita o terapia que no llegó pasa a `no_show` **si el
+  paciente no vino**. Si el paciente vino (tiene visita ese día) pero no recibió ese servicio, la fila
+  queda **no atendida** («Se fue sin ser atendido», ya existe), con su hora de llegada.
+- Una sesión `no_show` no descuenta del paquete y vuelve a estar disponible para agendar; sale de los
+  paneles de trabajo, cuenta como «perdida» en el número de sesión (x/N) y como no-show en
+  estadísticas. Su cupo no cambia (es de hoy o del pasado).
 - Los días ya cerrados (30-nov y anteriores) **no** se reescriben.
