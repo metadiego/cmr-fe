@@ -314,17 +314,19 @@ export default function DailyKardexPage() {
         <p className="text-sm text-destructive">{overviewRes.state.message}</p>
       )}
       {mode === "overview" && overview && (
-        <KardexOverviewView
-          data={overview}
-          onOpenProduct={(id) => {
-            setMode("product")
-            setProductId(id)
-            setDay(null)
-          }}
-          onVisibleGroupsChange={(groups) => {
-            overviewGroupsRef.current = groups
-          }}
-        />
+        <div ref={printRef}>
+          <KardexOverviewView
+            data={overview}
+            onOpenProduct={(id) => {
+              setMode("product")
+              setProductId(id)
+              setDay(null)
+            }}
+            onVisibleGroupsChange={(groups) => {
+              overviewGroupsRef.current = groups
+            }}
+          />
+        </div>
       )}
 
       {mode === "product" && daily && (

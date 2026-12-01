@@ -177,7 +177,8 @@
       "empty": "Sin visitas registradas."
     },
     "print": "Imprimir",
-    "printBlocked": "El navegador bloqueó la ventana de impresión. Permite las ventanas emergentes para este sitio e inténtalo de nuevo.",
+    "printNothingToPrint": "Todavía no hay nada que imprimir. Espera a que cargue el reporte e inténtalo de nuevo.",
+    "printFailed": "No se pudo preparar la impresión. Inténtalo de nuevo.",
     "csv": "CSV",
     "printedBy": "Impreso por {who} · {when}",
     "email": "Email",

@@ -50,12 +50,18 @@ export function ReportActions({
 
   function print() {
     const el = target.current
-    if (!el) return
+    // `target` can be unmounted for a screen the caller renders conditionally (Kardex "resumen
+    // general" had no element wrapped in its print target at all — owner report, 30-nov-2026): say
+    // so instead of a silent no-op, the same bug class the popup fix was shipped to stop repeating.
+    if (!el) {
+      toast.error(t("printNothingToPrint"))
+      return
+    }
     // A popup (`window.open`) used to carry the report: modern browsers silently open it as an
     // unfocused background tab (no error, `.focus()` ignored), so "Imprimir" looked dead in every
-    // browser (owner, 30-nov-2026) — not a blocker dialog, a tab the user never noticed. A hidden
-    // iframe in THIS tab removes the popup entirely: `iframe.contentWindow.print()` prints only the
-    // iframe's own document, so the print dialog appears right here, every time.
+    // browser — not a blocker dialog, a tab the user never noticed. A hidden iframe in THIS tab
+    // removes the popup entirely: `iframe.contentWindow.print()` prints only the iframe's own
+    // document, so the print dialog appears right here, every time.
     const iframe = document.createElement("iframe")
     iframe.style.position = "fixed"
     iframe.style.width = "0"
@@ -67,7 +73,7 @@ export function ReportActions({
     const doc = iframe.contentDocument
     if (!doc) {
       cleanup()
-      toast.error(t("printBlocked"))
+      toast.error(t("printFailed"))
       return
     }
     const footer = t("printedBy", {

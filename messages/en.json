@@ -177,7 +177,8 @@
       "empty": "No recorded visits."
     },
     "print": "Print",
-    "printBlocked": "The browser blocked the print window. Allow pop-ups for this site and try again.",
+    "printNothingToPrint": "There is nothing to print yet. Wait for the report to load and try again.",
+    "printFailed": "Could not prepare the print. Try again.",
     "csv": "CSV",
     "printedBy": "Printed by {who} · {when}",
     "email": "Email",
