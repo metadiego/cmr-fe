@@ -7585,11 +7585,14 @@
       "se_retiro": "Se retiró"
     }
   },
-  "appointmentsDay": {
-    "title": "Citas",
+  "dayStepper": {
     "prevDay": "Día anterior",
     "nextDay": "Día siguiente",
     "today": "Hoy",
+    "date": "Día"
+  },
+  "appointmentsDay": {
+    "title": "Citas",
     "type": {
       "new": "Nueva",
       "followUp": "Seguimiento",

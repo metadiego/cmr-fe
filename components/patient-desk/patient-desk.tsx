@@ -47,7 +47,7 @@ import type { OverdueVisit } from "@/lib/frontdesk/overdue-visits"
 import { PageContainer, PageHeader } from "@/components/ui/page"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { DatePicker } from "@/components/ui/date-picker"
+import { DayStepper } from "@/components/kit/day-stepper"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -360,12 +360,7 @@ export function PatientDesk() {
             <HugeiconsIcon icon={Cancel01Icon} className="size-3" />
           </button>
         )}
-        <DatePicker
-          className="w-40"
-          value={date}
-          onChange={setDate}
-          aria-label={t("date")}
-        />
+        <DayStepper size="default" date={date} today={todayISO()} onDate={setDate} />
         <div className="relative min-w-48 flex-1 sm:max-w-md">
           <HugeiconsIcon
             icon={Search01Icon}

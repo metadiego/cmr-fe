@@ -2,11 +2,8 @@
 
 import * as React from "react"
 import { useTranslations } from "next-intl"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
 
-import { Button } from "@/components/ui/button"
-import { DatePicker } from "@/components/ui/date-picker"
+import { DayStepper } from "@/components/kit/day-stepper"
 import { Label } from "@/components/ui/label"
 import {
   Select,
@@ -23,15 +20,9 @@ import {
   BOOKED_BY_ME,
   type TypeOption,
 } from "@/lib/appointments-day/day-list"
-import { shiftDay } from "@/lib/agenda/appointment-form"
 import type { Centro } from "@/lib/api/centers"
-import { cn } from "@/lib/utils"
 
 const ALL_CLINICS = "__all__"
-
-/** A part of the joined day control: square inside, full height, a soft inset focus ring. */
-const SEGMENT =
-  "h-full rounded-none hover:bg-muted aria-expanded:bg-muted focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40"
 
 export interface StaffOption {
   id: string
@@ -101,49 +92,7 @@ export function DayToolbar({
   const cancelledId = React.useId()
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-      <div className="flex items-center gap-2">
-        {/* One joined control: previous · day · next, one height, hairlines between, an inset focus
-            ring (the button's default 3px ring looked like a heavy frame once the calendar closed). */}
-        <div className="inline-flex h-8 items-stretch overflow-hidden rounded-md border bg-card shadow-xs">
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className={SEGMENT}
-            onClick={() => onDate(shiftDay(date, -1))}
-            aria-label={t("prevDay")}
-          >
-            <HugeiconsIcon icon={ArrowLeft01Icon} strokeWidth={2} />
-          </Button>
-          <DatePicker
-            value={date}
-            onChange={(d) => d && onDate(d)}
-            variant="button"
-            displayFormat="dayWeekdayShort"
-            className={cn(
-              SEGMENT,
-              "border-y-0 border-x-border bg-transparent px-3 font-medium"
-            )}
-          />
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className={SEGMENT}
-            onClick={() => onDate(shiftDay(date, 1))}
-            aria-label={t("nextDay")}
-          >
-            <HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} />
-          </Button>
-        </div>
-        <Button
-          variant="outline"
-          size="sm"
-          className="bg-card shadow-xs"
-          onClick={() => onDate(today)}
-          disabled={date === today}
-        >
-          {t("today")}
-        </Button>
-      </div>
+      <DayStepper date={date} today={today} onDate={onDate} />
 
       {actions && <div className="ml-auto">{actions}</div>}
 

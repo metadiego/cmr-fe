@@ -7585,11 +7585,14 @@
       "se_retiro": "Left"
     }
   },
-  "appointmentsDay": {
-    "title": "Appointments",
+  "dayStepper": {
     "prevDay": "Previous day",
     "nextDay": "Next day",
     "today": "Today",
+    "date": "Day"
+  },
+  "appointmentsDay": {
+    "title": "Appointments",
     "type": {
       "new": "New",
       "followUp": "Follow-up",
