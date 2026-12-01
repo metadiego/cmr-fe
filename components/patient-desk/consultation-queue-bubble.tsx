@@ -25,7 +25,7 @@ import {
 } from "@/components/ui/sheet"
 
 // The CONSULTAS bubble of the patient-desk queue strip (owner 1-dec-2026, cmr-be #782, handoff
-// docs/specs/burbuja-de-consultas.md): «N en sala · T en triaje · M en consulta», styled like the therapy
+// docs/specs/burbuja-de-consultas.md): «N en sala · T en triaje» plus a badge with who is with the doctor, styled like the therapy
 // pills next to it. The pill opens a side panel (in the room by arrival, triage, with the doctor) where a
 // patient's name brings them up in the desk; the NAME «Consultas» switches the desk to the Consulta view.
 export function ConsultationQueueBubble({
@@ -82,11 +82,21 @@ export function ConsultationQueueBubble({
           {[
             t("waiting", { n: totals.waiting }),
             totals.triage > 0 ? t("inTriage", { n: totals.triage }) : null,
-            t("inConsultation", { n: totals.inConsultation }),
           ]
             .filter(Boolean)
             .join(" · ")}
         </span>
+        {/* With the doctor right now: ONCE, in the badge (owner 1-dec-2026), not also in the text. A count,
+            not an alarm, so primary — red on the service pills means overdue. */}
+        {totals.inConsultation > 0 ? (
+          <span
+            title={t("inConsultationBadge", { n: totals.inConsultation })}
+            aria-label={t("inConsultationBadge", { n: totals.inConsultation })}
+            className="inline-flex h-4 min-w-4 shrink-0 items-center justify-center rounded-sm bg-primary px-1 text-[10px] font-semibold text-primary-foreground tabular-nums"
+          >
+            {totals.inConsultation}
+          </span>
+        ) : null}
       </div>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent className="flex w-full flex-col gap-4 overflow-y-auto sm:max-w-md">

@@ -6047,7 +6047,6 @@
         "openView": "Ver la vista Consulta",
         "waiting": "{n} en sala",
         "inTriage": "{n} en triaje",
-        "inConsultation": "{n} en consulta",
         "panelTitle": "Consultas",
         "panelDescription": "En sala por orden de llegada, en triaje y con el médico ahora.",
         "section": {
@@ -6055,7 +6054,8 @@
           "triage": "Triaje",
           "inConsultation": "En consulta"
         },
-        "noDoctor": "Sin médico asignado"
+        "noDoctor": "Sin médico asignado",
+        "inConsultationBadge": "{n} en consulta ahora"
       }
     },
     "bookService": "Citar servicio",

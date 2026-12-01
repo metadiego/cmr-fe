@@ -6047,7 +6047,6 @@
         "openView": "Open the Consultation view",
         "waiting": "{n} in the room",
         "inTriage": "{n} in triage",
-        "inConsultation": "{n} with the doctor",
         "panelTitle": "Consultations",
         "panelDescription": "In the room by arrival, in triage, and with the doctor now.",
         "section": {
@@ -6055,7 +6054,8 @@
           "triage": "Triage",
           "inConsultation": "With the doctor"
         },
-        "noDoctor": "No doctor assigned"
+        "noDoctor": "No doctor assigned",
+        "inConsultationBadge": "{n} with the doctor now"
       }
     },
     "bookService": "Book a service",
