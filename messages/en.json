@@ -7580,7 +7580,7 @@
       "patient": "Patient",
       "phone": "Phone",
       "type": "Type",
-      "doctor": "Doctor",
+      "attendedBy": "Attended by",
       "bookedBy": "Operator",
       "bookedAt": "Booked on",
       "status": "Status",

@@ -93,9 +93,9 @@ export function DayTable({
       },
     },
     {
-      key: "doctor",
-      header: t("col.doctor"),
-      cell: (r) => <span className="whitespace-nowrap">{r.doctor?.name ?? "—"}</span>,
+      key: "attendedBy",
+      header: t("col.attendedBy"),
+      cell: (r) => <span className="whitespace-nowrap">{r.attendedBy?.name ?? "—"}</span>,
     },
     ...(clinicNames
       ? [

@@ -42,6 +42,12 @@ export interface DayListRow {
   bookedAt: string | null
   /** The appointment's doctor (cmr-be #786); null when it has none. */
   doctor: DayPerson | null
+  /**
+   * Who attended this row (cmr-be #791): the doctor on a consultation; on a therapy session, its
+   * technician, or its nurse when there is no technician. Column "Asistido por" (owner, 01-dic-2026:
+   * a row with no doctor is a technician's or nurse's, not nobody's).
+   */
+  attendedBy: DayPerson | null
   confirmedAt: string | null
   confirmedBy: DayPerson | null
   confirmedVia: ConfirmedVia | null

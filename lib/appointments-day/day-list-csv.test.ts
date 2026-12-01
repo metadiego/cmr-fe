@@ -18,6 +18,7 @@ function row(over: Partial<DayListRow> = {}): DayListRow {
     createdBy: { id: "s1", name: "Carla" },
     bookedAt: "2026-11-20T14:30:00Z",
     doctor: { id: "d1", name: "Dr. Diaz" },
+    attendedBy: { id: "t1", name: "Tec. Ruiz" },
     confirmedAt: null,
     confirmedBy: null,
     confirmedVia: null,
@@ -44,7 +45,7 @@ test("header first, one line per row, the same columns as the screen", () => {
       "col.patient",
       "col.phone",
       "col.type",
-      "col.doctor",
+      "col.attendedBy",
       "col.bookedBy",
       "bookedBy.label",
       "col.bookedAt",
@@ -57,7 +58,7 @@ test("header first, one line per row, the same columns as the screen", () => {
       "Ana Pérez",
       "787-697-8867",
       "Seguimiento",
-      "Dr. Diaz",
+      "Tec. Ruiz",
       "Olga",
       "Carla",
       "fmt:2026-11-20T14:30:00Z",
@@ -74,7 +75,7 @@ test("a clinic column only when the list covers several clinics", () => {
   assert.equal(line[1], "CMR Caguas")
 })
 
-test("empty values: no time, no record, no owner, no type label, no doctor, never agendada", () => {
+test("empty values: no time, no record, no owner, no type label, no attendedBy, never agendada", () => {
   const [, line] = dayListCsv(
     [
       row({
@@ -82,7 +83,7 @@ test("empty values: no time, no record, no owner, no type label, no doctor, neve
         patient: { id: "p2", name: null },
         portfolioOwner: null,
         createdBy: null,
-        doctor: null,
+        attendedBy: null,
         bookedAt: null,
         kind: "service",
         serviceName: null,

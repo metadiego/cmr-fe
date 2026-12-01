@@ -37,6 +37,7 @@ function row(over: Partial<DayListRow> = {}): DayListRow {
     createdBy: { id: "s1", name: "Carla" },
     bookedAt: null,
     doctor: null,
+    attendedBy: null,
     confirmedAt: null,
     confirmedBy: null,
     confirmedVia: null,
