@@ -7634,6 +7634,9 @@
       "confirm": "Confirm",
       "actions": "Actions"
     },
+    "csv": {
+      "confirmation": "Confirmation"
+    },
     "empty": "No appointments for this day with these filters.",
     "loadFailed": "Could not open the appointment: {message}",
     "status": {

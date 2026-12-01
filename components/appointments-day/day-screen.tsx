@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { useTranslations } from "next-intl"
+import { useFormatter, useTranslations } from "next-intl"
 
 import { PageContainer, PageHeader } from "@/components/ui/page"
 import {
@@ -11,6 +11,9 @@ import {
 } from "@/components/appointments-day/day-toolbar"
 import { DayTable } from "@/components/appointments-day/day-table"
 import { DayKpis } from "@/components/appointments-day/day-kpis"
+import { ReportActions } from "@/components/reports/report-actions"
+import { dayListCsv } from "@/lib/appointments-day/day-list-csv"
+import { parseDayUTC } from "@/lib/format/fecha"
 import { useCentroPantalla } from "@/hooks/use-centro-pantalla"
 import { useMe } from "@/hooks/use-me"
 import { useResource } from "@/hooks/use-resource"
@@ -19,7 +22,10 @@ import { useBookedBy, usePortfolioOwner } from "@/hooks/use-booked-by"
 import { getAppointmentsDay, type DayListRow } from "@/lib/api/appointments-day"
 import { listStaffByFunction } from "@/lib/api/personal"
 import { toStaffOptions } from "@/lib/appointments-day/day-list"
-import { BOOKER_FUNCTIONS, OPERATOR_FUNCTION } from "@/lib/pacientes/portfolio-owner"
+import {
+  BOOKER_FUNCTIONS,
+  OPERATOR_FUNCTION,
+} from "@/lib/pacientes/portfolio-owner"
 import { getTiposCita } from "@/lib/api/citas"
 import { getServicios } from "@/lib/api/servicios"
 import { myStaffId } from "@/lib/auth/who-did-it"
@@ -45,6 +51,9 @@ const MINUTE = 60_000
 // (America/Puerto_Rico), the same default the backend uses for a center without one.
 export function AppointmentsDayScreen() {
   const t = useTranslations("appointmentsDay")
+  const tRoot = useTranslations()
+  const format = useFormatter()
+  const printRef = React.useRef<HTMLDivElement>(null)
   const router = useRouter()
   const pathname = usePathname()
   const sp = useSearchParams()
@@ -110,25 +119,36 @@ export function AppointmentsDayScreen() {
     [centersKey]
   )
   const staff = staffRes.state.kind === "ok" ? staffRes.state.data : null
-  const operators = operatorsRes.state.kind === "ok" ? operatorsRes.state.data : null
+  const operators =
+    operatorsRes.state.kind === "ok" ? operatorsRes.state.data : null
   // A failed staff list counts as no options (never null): a remembered person falls back to Me / All
   // and the day list still loads.
   const staffOptions =
     staffRes.state.kind === "fail" ? [] : (staff?.map((s) => s.id) ?? null)
   const operatorOptions =
-    operatorsRes.state.kind === "fail" ? [] : (operators?.map((s) => s.id) ?? null)
+    operatorsRes.state.kind === "fail"
+      ? []
+      : (operators?.map((s) => s.id) ?? null)
   const iAmOperator = !!staffId && !!operators?.some((o) => o.id === staffId)
   const iAmBooker = !!staffId && !!staff?.some((o) => o.id === staffId)
   const [bookedBy, setBookedBy] = useBookedBy(
     // "Me" in "Agendada por" only means something for someone who books.
-    staffId === undefined || staff === null ? undefined : iAmBooker ? staffId : null,
+    staffId === undefined || staff === null
+      ? undefined
+      : iAmBooker
+        ? staffId
+        : null,
     staffOptions
   )
   const [owner, setOwner] = usePortfolioOwner(
     params.owner,
     (v) => setParams({ owner: v }),
     // "Me" in the Operadora filter only means something for an operator.
-    staffId === undefined || operators === null ? undefined : iAmOperator ? staffId : null,
+    staffId === undefined || operators === null
+      ? undefined
+      : iAmOperator
+        ? staffId
+        : null,
     operatorOptions
   )
 
@@ -179,9 +199,41 @@ export function AppointmentsDayScreen() {
       ? { kind: "loading" as const }
       : res.state
 
+  const clinicNames =
+    !clinic && clinics.length > 1
+      ? new Map(clinics.map((c) => [c.id, c.name]))
+      : null
+  const rows = state.kind === "ok" ? state.data : []
+  const day = parseDayUTC(params.date)
+  const dayText = day ? format.dateTime(day, "dayLong") : params.date
+  const where = clinic
+    ? (clinics.find((c) => c.id === clinic)?.name ?? "")
+    : clinics.map((c) => c.name).join(", ")
+
   return (
     <PageContainer>
-      <PageHeader title={t("title")} />
+      <PageHeader
+        title={t("title")}
+        actions={
+          // Print (its own page with the letterhead) and CSV: the shared report bar, same as the
+          // reports. The table is the print target; its button columns are no-print.
+          <ReportActions
+            target={printRef}
+            title={t("title")}
+            subtitle={[where, dayText].filter(Boolean).join(" · ")}
+            fileParts={[t("title"), where, params.date]}
+            disabled={rows.length === 0}
+            csv={() =>
+              dayListCsv(rows, {
+                t,
+                stage: (s) => (s ? tRoot(`lifecycle.stage.${s}`) : ""),
+                nowHHmm: isToday ? zoneNow.hhmm : null,
+                clinicNames,
+              })
+            }
+          />
+        }
+      />
       {centerIds.map((id) => (
         <DayStream key={id} centerId={id} onInvalidate={res.refresh} />
       ))}
@@ -222,17 +274,15 @@ export function AppointmentsDayScreen() {
         }
       />
 
-      <DayTable
-        clinicNames={
-          !clinic && clinics.length > 1
-            ? new Map(clinics.map((c) => [c.id, c.name]))
-            : null
-        }
-        state={state}
-        nowHHmm={isToday ? zoneNow.hhmm : null}
-        onReload={res.reload}
-        onChanged={res.refresh}
-      />
+      <div ref={printRef}>
+        <DayTable
+          clinicNames={clinicNames}
+          state={state}
+          nowHHmm={isToday ? zoneNow.hhmm : null}
+          onReload={res.reload}
+          onChanged={res.refresh}
+        />
+      </div>
     </PageContainer>
   )
 }

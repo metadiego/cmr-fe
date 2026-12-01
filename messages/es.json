@@ -7634,6 +7634,9 @@
       "confirm": "Confirmar",
       "actions": "Acciones"
     },
+    "csv": {
+      "confirmation": "Confirmación"
+    },
     "empty": "No hay citas para este día con estos filtros.",
     "loadFailed": "No se pudo abrir la cita: {message}",
     "status": {
