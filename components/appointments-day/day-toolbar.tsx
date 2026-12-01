@@ -57,6 +57,7 @@ export function DayToolbar({
   includeCancelled,
   onIncludeCancelled,
   kpis,
+  actions,
 }: {
   date: string
   today: string
@@ -88,6 +89,8 @@ export function DayToolbar({
   onIncludeCancelled: (v: boolean) => void
   /** The numbers row: a full-width line between the date bar and the filters. */
   kpis?: React.ReactNode
+  /** Right end of the date bar (the Exportar menu). */
+  actions?: React.ReactNode
 }) {
   const t = useTranslations("appointmentsDay")
   const cancelledId = React.useId()
@@ -125,6 +128,8 @@ export function DayToolbar({
           {t("today")}
         </Button>
       </div>
+
+      {actions && <div className="ml-auto">{actions}</div>}
 
       {kpis && <div className="w-full">{kpis}</div>}
 

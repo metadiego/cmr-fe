@@ -212,11 +212,15 @@ export function AppointmentsDayScreen() {
 
   return (
     <PageContainer>
-      <PageHeader
-        title={t("title")}
+      <PageHeader title={t("title")} />
+      {centerIds.map((id) => (
+        <DayStream key={id} centerId={id} onInvalidate={res.refresh} />
+      ))}
+
+      <DayToolbar
         actions={
-          // Print (its own page with the letterhead) and CSV: the shared report bar, same as the
-          // reports. The table is the print target; its button columns are no-print.
+          // Print (its own page with the letterhead) and CSV under one Exportar menu, at the right
+          // end of the date bar: the shared report bar. The table is the print target.
           <ReportActions
             target={printRef}
             title={t("title")}
@@ -234,12 +238,6 @@ export function AppointmentsDayScreen() {
             }
           />
         }
-      />
-      {centerIds.map((id) => (
-        <DayStream key={id} centerId={id} onInvalidate={res.refresh} />
-      ))}
-
-      <DayToolbar
         date={params.date}
         today={zoneNow.day}
         onDate={(date) => setParams({ date })}
