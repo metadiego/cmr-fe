@@ -149,7 +149,7 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
       <LocaleSync />
       <SidebarProvider open={pinnedOpen || peeking} onOpenChange={togglePinned}>
         <AppSidebar onHoverChange={setPeeking} />
-        <ShellBody sectionTitle={sectionTitle} sectionHref={sectionHref} crumb={crumb?.label} session={session} sinPerfil={sinPerfil} onCollapseRequest={collapseNow}>
+        <ShellBody sectionTitle={sectionTitle} sectionHref={sectionHref} crumb={crumb?.label} crumbParents={crumb?.parents} session={session} sinPerfil={sinPerfil} onCollapseRequest={collapseNow}>
           <ShellCrumbProvider onChange={setCrumb}>
             <PageTitleInShellContext.Provider value={titleInShell}>
               <CenterAccessGate>{children}</CenterAccessGate>
@@ -170,6 +170,7 @@ function ShellBody({
   sectionTitle,
   sectionHref,
   crumb,
+  crumbParents,
   session,
   sinPerfil,
   onCollapseRequest,
@@ -178,6 +179,7 @@ function ShellBody({
   sectionTitle: string;
   sectionHref?: string;
   crumb?: string | null;
+  crumbParents?: { label: string; href: string }[];
   session: unknown;
   sinPerfil?: boolean;
   onCollapseRequest: () => void;
@@ -208,6 +210,18 @@ function ShellBody({
             >
               {sectionTitle}
             </Link>
+            {crumb &&
+              crumbParents?.map((p) => (
+                <React.Fragment key={p.href}>
+                  <HugeiconsIcon icon={ArrowRight01Icon} className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                  <Link
+                    href={p.href}
+                    className="shrink-0 font-medium text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
+                  >
+                    {p.label}
+                  </Link>
+                </React.Fragment>
+              ))}
             {crumb && (
               <>
                 <HugeiconsIcon icon={ArrowRight01Icon} className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
@@ -234,7 +248,7 @@ function ShellBody({
       <main
         className={cn(
           "flex-1 p-6",
-          hasCustomBackground ? "bg-muted/75 backdrop-blur-sm" : "bg-muted",
+          hasCustomBackground ? "bg-muted/75 backdrop-blur-sm" : "bg-background",
         )}
         onPointerDownCapture={colapsarAlInteractuar}
       >
