@@ -41,8 +41,17 @@ test("staffAbsentLabel: both hours null (whole day) uses the all-day key, with n
   assert.equal(staffAbsentLabel({ from: null, to: null }, t), "citas.staffAbsentAllDay")
 })
 
-test("staffAbsentLabel: missing from/to (BE omits them) behaves the same as null", () => {
-  assert.equal(staffAbsentLabel({}, t), "citas.staffAbsentAllDay")
+// Live-verified 01-dic-2026 (booking Dr. Caraballo past his noon absence): the BE's actual body is
+// {code: "VALIDATION_ERROR", message, labelKey: "citas.staffAbsent"} — no from/to/fecha/reason at
+// all, NOT null ones. That is a different case from "BE explicitly sent null" (a real whole-day
+// absence): without the keys at all, the generic citas.staffAbsentRule is the honest fallback —
+// never a guess at "todo el día" when the real hours are simply missing from the payload.
+test("staffAbsentLabel: from/to keys absent entirely (today's actual BE body) — the generic rule key, not staffAbsentAllDay", () => {
+  assert.equal(
+    staffAbsentLabel({ code: "VALIDATION_ERROR", message: "...", labelKey: "citas.staffAbsent" }, t),
+    "citas.staffAbsentRule",
+  )
+  assert.equal(staffAbsentLabel({}, t), "citas.staffAbsentRule")
 })
 
 // cmr-be-76 (01-dic-2026): from can carry an hour while to is null — "from noon to close" — and

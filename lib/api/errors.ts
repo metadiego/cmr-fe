@@ -52,9 +52,10 @@ function baseErrorLabel(err: unknown, t?: Translate): string {
   if (err instanceof ApiError && err.labelKey && t) {
     let translated: string;
     try {
-      // From/to come as HH:mm or both null (whole day); `staffAbsentLabel` picks the ICU branch
-      // so a null hour never gets interpolated literally (see lib/api/cita-errors.ts).
-      translated = err.code === "APPOINTMENT_STAFF_ABSENT" ? staffAbsentLabel(err.data ?? {}, t) : t(err.labelKey, errorValues(err));
+      // Dispatched by labelKey, not code: the BE's actual staff-absence rejection carries the
+      // generic VALIDATION_ERROR code (verified live 01-dic-2026), so code-matching never fires.
+      // staffAbsentLabel also copes with from/to missing from the body entirely (see its comment).
+      translated = err.labelKey === "citas.staffAbsent" ? staffAbsentLabel(err.data ?? {}, t) : t(err.labelKey, errorValues(err));
     } catch {
       translated = err.labelKey;
     }

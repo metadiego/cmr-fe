@@ -32,7 +32,10 @@ export function warningText(w: ApiWarning, t: RootT, format?: RootFormat): strin
       reason: t.has(`citas.quickDateReason.${reason}`) ? t(`citas.quickDateReason.${reason}`) : reason,
     });
   }
-  if (w.code === "APPOINTMENT_STAFF_ABSENT") return staffAbsentLabel(w, t);
+  // Dispatched by labelKey, not code (see lib/api/cita-errors.ts): the BE's blocking rejection for
+  // this rule carries the generic VALIDATION_ERROR code, verified live 01-dic-2026 — the advisory
+  // path is assumed to follow the same labelKey-only convention until one is seen in production.
+  if (w.labelKey === "citas.staffAbsent") return staffAbsentLabel(w, t);
   const labelKey = w.labelKey;
   return labelKey && t.has(labelKey)
     ? t(labelKey, w as unknown as Record<string, string | number>)
