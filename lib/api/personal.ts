@@ -5,8 +5,7 @@ import type { Paginated } from "./types";
 import { mergeFunctionLists, type StaffFunction } from "@/lib/pickers/staff-functions";
 import { MONEY_PICKERS, type MoneyPicker } from "@/lib/pickers/money-pickers";
 
-// Staff member. `capacidades` includes role-like tags (e.g. "medico") used to
-// filter who can be assigned to an appointment.
+// Staff member. What the person does is their Functions (`GET staff/:id/functions`), not a field here.
 export type Personal = components["schemas"]["PersonalEntity"];
 
 // A staff row of a list over clinics (cmr-be clinic-read-scope, `withServiceCenters`): one row per person,
@@ -92,12 +91,11 @@ export function getStaff(id: string, centroId?: string): Promise<Personal> {
 // Campos editables de la ficha (PUT /staff/:id). Se escriben a mano porque el schema generado va DETRÁS del
 // BE (p. ej. `color`/`sex` se añadieron al DTO el 3-oct y gen:api no corrió en esta sesión — necesita el BE
 // local). Verificado en vivo que /staff/:id acepta name/lastName/specialty/phone/email/sex/color/active +
-// jobTitle/capabilities/profileId. `initials` NO va: el BE las recalcula solas. Handoff personal-crud-completo.
+// profileId. What the person does is their Functions (job title and capabilities were retired in cmr-be
+// PR 4). `initials` NO va: el BE las recalcula solas. Handoff personal-crud-completo.
 export type StaffEditable = {
   name?: string;
   lastName?: string | null;
-  jobTitle?: string | null;
-  capabilities?: string[];
   specialty?: string | null;
   phone?: string | null;
   // PBX extension (max 20, UNIQUE: 409 when someone else has it) — names calls in «Ahora mismo».
@@ -144,37 +142,6 @@ export function createPersonal(payload: StaffEditable, centroId?: string): Promi
 // reactiva con updatePersonal(active:true). Handoff personal-crud-completo.
 export function deletePersonal(id: string, centroId?: string): Promise<unknown> {
   return apiFetch(`/staff/${id}`, { method: "DELETE" }, centroId);
-}
-
-// Catálogo de cargos (GET /personal/cargos) → [{ clave, labelKey }]. Ruta arreglada por el BE (antes
-// colisionaba con /personal/:id). Handoff huecos-lectura-personal.
-export interface CargoCatalogo {
-  slug: string;
-  labelKey?: string | null; // se dice igual (CAMPOS_IGUALES)
-  name?: string | null;
-}
-export function getCargos(centroId?: string): Promise<CargoCatalogo[]> {
-  return apiFetch<CargoCatalogo[]>(`/staff/job-titles`, {}, centroId);
-}
-
-// Centros de SERVICIO de una persona (LECTURA, GET /personal/:id/centros): devuelve TODOS los centros del
-// sistema con un `activo` por cada uno, YA RESUELTO por el BE (incluye el caso de la ficha sin lista, que
-// aparece activa en su centro de origen). El FE NO replica esa regla — pinta lo que llega. Handoff
-// huecos-lectura-personal.
-export interface CentroDePersonal {
-  id: string;
-  name: string;
-  active: boolean;
-}
-export function getPersonalCentros(id: string, centroId?: string): Promise<CentroDePersonal[]> {
-  return apiFetch<CentroDePersonal[]>(`/staff/${id}/centers`, {}, centroId);
-}
-
-// Guardar los centros ACTIVOS de la persona (PUT /personal/:id/centros { centroIds }). Se manda la lista
-// de los que quedan ENCENDIDOS; el BE deja el set exactamente así.
-// `centroIds` NO está en el mapa de campos → el body va tal cual (el middleware lo deja pasar al DTO).
-export function updatePersonalCentros(id: string, centroIds: string[], centroId?: string): Promise<Personal> {
-  return apiFetch<Personal>(`/staff/${id}/centers`, { method: "PUT", body: JSON.stringify({ centroIds }) }, centroId);
 }
 
 // Guardado APARTE del de cargo/capacidades (updatePersonal) a propósito: si el BE de hoy todavía no
