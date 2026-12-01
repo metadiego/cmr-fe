@@ -6055,7 +6055,7 @@
           "inConsultation": "With the doctor"
         },
         "noDoctor": "No doctor assigned",
-        "inConsultationBadge": "{n} with the doctor now"
+        "inConsultationBadge": "{n} in consultation: still to be marked attended"
       }
     },
     "bookService": "Book a service",

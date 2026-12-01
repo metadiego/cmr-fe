@@ -6055,7 +6055,7 @@
           "inConsultation": "En consulta"
         },
         "noDoctor": "Sin médico asignado",
-        "inConsultationBadge": "{n} en consulta ahora"
+        "inConsultationBadge": "{n} en consulta: pendientes de marcar atendido"
       }
     },
     "bookService": "Citar servicio",

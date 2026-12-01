@@ -86,7 +86,8 @@ export function ConsultationQueueBubble({
             .filter(Boolean)
             .join(" · ")}
         </span>
-        {/* With the doctor right now: ONCE, in the badge (owner 1-dec-2026), not also in the text. A count,
+        {/* With the doctor right now and still to be marked attended (a reminder so nobody is left open at
+            day's end): ONCE, in the badge (owner 1-dec-2026), not also in the text. A count,
             not an alarm, so primary — red on the service pills means overdue. */}
         {totals.inConsultation > 0 ? (
           <span
