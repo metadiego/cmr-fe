@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { useTranslations } from "next-intl";
-import { positionLabel } from "@/lib/personal/positions";
 import { toast } from "sonner";
 
 import {
@@ -144,28 +143,28 @@ export function InviteDialog({
   ]);
 
   const { submitting, submit } = useSubmit(async () => {
-    const inviteCenterId = inviteCenterFor(draft.grid, !!linked);
     const res = await inviteUser({
       email: email.trim(),
       name: nombre.trim(),
       lastName: apellido.trim() || undefined,
-      centerId: inviteCenterId,
       // Enganchar a la persona ya dada de alta (conserva su historial). Sin esto, cuenta sin ficha.
       staffId: personalId || undefined,
       redirectTo: `${window.location.origin}/auth/set-password`,
     });
     toast.success(t("success", { email: res.email }));
     // The account exists: now its positions. The invite response carries no staff id, so a new
-    // person's record is found by its login. A failure here does not undo the account: the admin is
-    // told, and can assign them from the record (onRequestAssign).
+    // person's record is found by its login; the invite carries no center (cmr-be PR 4), so the BE
+    // creates it at the inviter's home center and the positions are written in the record's own
+    // center. A failure here does not undo the account: the admin is told, and can assign them from
+    // the record (onRequestAssign).
     const warnings: string[] = [];
     try {
-      const staffId = personalId || (await listPersonalAll()).find((p) => p.profileId === res.id)?.id;
-      if (!staffId) throw new Error("staff record of the new login not found");
+      const record = linked ?? (await listPersonalAll(undefined, null)).find((p) => p.profileId === res.id);
+      if (!record) throw new Error("staff record of the new login not found");
       await setStaffPositions(
-        staffId,
+        record.id,
         buildPositionsBody(draft.grid, draft.primary, draft.catalog),
-        linked?.clinicId ?? inviteCenterId,
+        record.clinicId ?? inviteCenterFor(draft.grid, false),
       );
     } catch (e) {
       toastError(e, tRoot);
@@ -180,7 +179,6 @@ export function InviteDialog({
         const partes = [
           t("clone.roles", { n: c.roles.copiados, ya: c.roles.yaTenia }),
           t("clone.permisos", { n: c.permisos.copiados, ya: c.permisos.yaTenia }),
-          t("clone.centros", { n: c.asignaciones.copiados, ya: c.asignaciones.yaTenia }),
         ].join(" · ");
         update({ cloneMsg: t("clone.resumen", { origen }) + " " + partes });
         toast.success(t("clone.ok", { origen }));
@@ -300,7 +298,6 @@ export function InviteDialog({
             {sinCuenta.map((p) => (
               <SelectItem key={p.id} value={p.id}>
                 {p.name} {p.lastName ?? ""}
-                {p.jobTitle ? ` · ${positionLabel(p.jobTitle, tRoot)}` : ""}
               </SelectItem>
             ))}
           </SelectContent>

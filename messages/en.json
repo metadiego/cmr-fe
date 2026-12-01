@@ -669,8 +669,8 @@
       "cfgOptionsSource": "Options source",
       "cfgWriteBinding": "Writes to (FK)",
       "cfgWriteBindingHint": "Field saved on select, e.g. cita.medicoId.",
-      "cfgCapacidades": "Capabilities",
-      "cfgCapacidadesHelp": "Who can fill this select: the union of staff with any of these capabilities. None checked, the list comes out empty, on purpose.",
+      "cfgCapacidades": "Functions",
+      "cfgCapacidadesHelp": "Who can fill this select: the union of staff with any of these functions. None checked, the list comes out empty, on purpose.",
       "cfgTransition": "Transition",
       "cfgEstampa": "Stamps time in",
       "cfgEstampaHint": "Sealed-time field, e.g. llegadaEn.",
@@ -1741,8 +1741,6 @@
       "editTitle": "Edit role",
       "updated": "Role updated.",
       "confirmDelete": "Delete role {role}? Users holding it will lose it.",
-      "todosLosCentros": "Operates in all centers",
-      "todosLosCentrosAyuda": "Whoever gets this role inherits it; the role is assigned globally (not to a center).",
       "adminRoleFixed": "The Administrator role has full access and cannot be edited."
     },
     "access": {
@@ -1978,7 +1976,6 @@
         "resumen": "Copied from {origen}:",
         "roles": "{n} roles ({ya} already had)",
         "permisos": "{n} exceptions ({ya} already had)",
-        "centros": "{n} centers ({ya} already had)",
         "ok": "Access copied from {origen}.",
         "falloAviso": "The user was created, but access could not be copied. Retry from their access sheet."
       }
@@ -4099,8 +4096,8 @@
     "color": "Color",
     "audio": "Sound",
     "audioHint": "Logical alarm sound name; the FE resolves the file.",
-    "capacidad": "Capability",
-    "capacidadHint": "Who can take the section. Sourced from the center's staff.",
+    "capacidad": "Function",
+    "capacidadHint": "Who can take the section: the staff with this function.",
     "capacidadPlaceholder": "Pick a capability",
     "asignaA": "Assign to",
     "asignaAHint": "Which patient-session field is written on accept. Fixed list (security).",
@@ -5874,8 +5871,6 @@
       "production": "Production"
     },
     "profile": "Profile",
-    "jobTitle": "Job title",
-    "capabilities": "Capabilities",
     "centers": "Centers",
     "date": "Date",
     "type": "Type",
@@ -6114,7 +6109,7 @@
       "busyIn": "Busy in {service}",
       "free": "Free: {names}",
       "noneFree": "No one free right now",
-      "skillsNotConfigured": "No one is set up for this therapy — go to Staff → capabilities",
+      "skillsNotConfigured": "No one is set up for this therapy — go to Staff → Functions",
       "chipFull": "{service} {turn} · {min} min",
       "overdueBadge": "{n} overdue in therapy — past the estimated time without being marked attended",
       "overdueFilterToggle": "Overdue ({n})"
@@ -7853,7 +7848,6 @@
     "nursing": "Nursing",
     "nursing_panel": "Nursing panel",
     "facturacion-inventario": "Billing and inventory",
-    "read_only": "Read only",
     "accessChangeNeedsAdmin": "Only an administrator can change positions that carry permissions, or the centers of someone with system access.",
     "centersRequired": "Each position needs at least one center.",
     "primaryNotHeld": "The primary position must be one the person holds.",

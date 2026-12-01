@@ -1,5 +1,5 @@
 // The two center pickers (handoff selector-de-centro-en-la-pantalla): the TOP BAR's answers "which
-// center do I work in?" (it moves the whole session, and only people with `centros.cambiar` see it);
+// center do I work in?" (it moves the whole session, and shows only with more than one operative center);
 // a SCREEN's own picker answers "which center am I looking at?" (only that screen, for anyone with the
 // screen's permission in more than one center). For staff who cannot switch the session, the screen
 // picker is the only way to look at another center, so it stays. For someone who CAN, the screen picker

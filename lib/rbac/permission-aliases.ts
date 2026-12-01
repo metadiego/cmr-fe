@@ -37,7 +37,6 @@ const OLD_TO_NEW: Readonly<Record<string, string>> = {
   "cash.write": "billing.update",
   "cash_attachment.delete": "billing.attachment.delete",
   "centro.fiscal.write": "centers.fiscal.write",
-  "centros.cambiar": "centers.switch",
   "centros.create": "centers.create",
   "centros.read": "centers.read",
   "centros.update": "centers.update",

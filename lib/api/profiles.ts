@@ -45,18 +45,6 @@ export interface Perfil {
   centers?: PerfilCentroResumen[];
 }
 
-export interface Asignacion {
-  id: string;
-  profileId: string;
-  centerId: string;
-  type?: string;
-  validFrom?: string;
-  validUntil?: string | null;
-  forced?: boolean;
-  active?: boolean;
-  center?: { id: string; name: string } | null;
-}
-
 export interface InvitePayload {
   email: string;
   name: string;
@@ -65,13 +53,8 @@ export interface InvitePayload {
   // Where the Supabase invite magic link should land (the FE set-password page).
   // Sent per-request so it works in any environment (dev :8080 / prod Vercel).
   redirectTo?: string;
-  // Invite ampliado: centro + rol en el mismo paso (el invitado no nace sin accesos).
-  centerId?: string;
-  // `rolClave` y `tipoAsignacion` NO están en CAMPOS_EN_INGLES: el traductor de entrada de v2 los
-  // deja tal cual, y el DTO del BE los espera en español, así que se envían en español a propósito.
-  rolClave?: string;
-  tipoAsignacion?: "base" | "temporal" | "fijo";
-  validUntil?: string;
+  // No center (cmr-be PR 4 retired the center assignments): a new person's staff record is created at
+  // the inviter's home center, and their positions are saved right after (`setStaffPositions`).
   // Enlace a una PERSONA ya dada de alta (personal sin cuenta): la invitación engancha la cuenta nueva a
   // ese staffId y conserva su historial (sellos/participaciones cuelgan de staffId, no del login).
   // Sin este campo, la cuenta nace sin ficha, como antes (BE PR #241). Ver HANDOFF-invitar-vinculando-persona.
@@ -88,14 +71,6 @@ export interface InviteResponse extends Perfil {
   // Avisos no-bloqueantes tras crear la cuenta (centro/rol/enlace de personal que quedó pendiente).
   // `avisos` NO está en CAMPOS_EN_INGLES → el BE lo devuelve en español bajo v2 (hueco del mapa).
   avisos?: string[];
-}
-
-export interface AssignCenterPayload {
-  centerId: string;
-  type?: string;
-  validFrom?: string;
-  validUntil?: string;
-  forced?: boolean;
 }
 
 const qs = (page?: number, limit?: number) => {
@@ -185,51 +160,5 @@ export function cambiarEmailPerfil(id: string, email: string): Promise<Perfil> {
   return apiFetch<Perfil>(`/profiles/${id}/email`, {
     method: "PUT",
     body: JSON.stringify({ email }),
-  });
-}
-
-// GET /profiles/:id/assignments — centros del perfil con type/vigencia/active.
-export function getAsignaciones(perfilId: string): Promise<Asignacion[]> {
-  return apiFetch<Asignacion[]>(`/profiles/${perfilId}/assignments`).then(
-    (r) => asList<Asignacion>(r),
-  );
-}
-
-export interface UpdateAsignacionPayload {
-  type?: "base" | "temporal" | "fijo";
-  validFrom?: string;
-  validUntil?: string;
-  active?: boolean;
-}
-
-export function updateAsignacion(
-  perfilId: string,
-  asignacionId: string,
-  payload: UpdateAsignacionPayload,
-): Promise<Asignacion> {
-  return apiFetch<Asignacion>(
-    `/profiles/${perfilId}/assignments/${asignacionId}`,
-    { method: "PUT", body: JSON.stringify(payload) },
-  );
-}
-
-// Revoca (soft: active=false) — el perfil pierde el centro sin borrar historial.
-export function revokeAsignacion(
-  perfilId: string,
-  asignacionId: string,
-): Promise<Asignacion> {
-  return apiFetch<Asignacion>(
-    `/profiles/${perfilId}/assignments/${asignacionId}`,
-    { method: "DELETE" },
-  );
-}
-
-export function assignCenter(
-  profileId: string,
-  payload: AssignCenterPayload,
-): Promise<Asignacion> {
-  return apiFetch<Asignacion>(`/profiles/${profileId}/assignments`, {
-    method: "POST",
-    body: JSON.stringify(payload),
   });
 }
