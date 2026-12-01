@@ -15,7 +15,6 @@ import {
   type StageGroup,
 } from "../lifecycle/stage-groups.ts"
 import { consultationRowStaged } from "./row-stages.ts"
-import { undoPresentConsultAction } from "../lifecycle/board-action-rules.ts"
 
 // A therapy session of the day (FrontdeskSesionEntity): old status, its stamps and stage columns.
 // `presentAt` is narrowed to a string: it is compared as an ISO instant.
@@ -94,11 +93,13 @@ export interface PatientDay {
   // for the list's own sort/row display. NEVER the undo pill: an attended consultation or a session
   // already in therapy/done still counts as "present" here, on purpose.
   consultationPresentAt: string | null // the consultation's own arrival (Consulta view: services do not count)
-  // The pill's OWN arrival stamps (handoff pastilla-presente-solo-si-se-puede-deshacer, 30-nov-2026):
-  // only an arrival this view can actually UNDO counts — a done consultation or a session already in
-  // therapy never does, even though both still count toward `presentAt`/`consultationPresentAt` above.
-  therapiesUndoAt: string | null // earliest session still in the therapy `waiting` group (covers "called" too)
-  consultUndoAt: string | null // the consultation's arrival, only while undoPresentConsultAction allows it
+  // Services-only arrival, parallel to consultationPresentAt above (handoff
+  // presente-verde-aunque-no-se-pueda-deshacer, 01-dic-2026 — Bayamón #103043, reverting e39a726a's
+  // "only if this view can undo it" per the owner's own correction: the pill is always the green
+  // «Presente ↺», exactly like before, gated on each VIEW'S OWN entity — services by its sessions,
+  // consultation by its cita — never by the single cross-entity `presentAt` (that cross-contamination
+  // was #103390's bug, from before e39a726a; this keeps that part fixed).
+  therapiesPresentAt: string | null
   allCancelled: boolean
 }
 
@@ -107,15 +108,17 @@ export const text = (v: unknown) =>
 export const minIso = (a: string | null, b: string | null | undefined) =>
   !b ? a : !a || b < a ? b : a
 
-/** What the «Presente ↺» pill shows, by view: ONLY what that view can actually undo — never the
- * broad `presentAt`/`consultationPresentAt` the list sorts by. `services`/`consultation` read their
- * own; `all` is the earliest of whichever is genuinely undoable (handoff
- * pastilla-presente-solo-si-se-puede-deshacer, 30-nov-2026 — an attended consultation used to make
- * the services view show a pill with nothing behind it to undo). */
-export function pillPresentAt(kind: PatientKind, p: Pick<PatientDay, "therapiesUndoAt" | "consultUndoAt">): string | null {
-  if (kind === "consultation") return p.consultUndoAt
-  if (kind === "services") return p.therapiesUndoAt
-  return minIso(p.therapiesUndoAt, p.consultUndoAt)
+/** What the «Presente ↺» pill shows, by view: each view's OWN entity — `services` reads
+ * `therapiesPresentAt` (its sessions only), `consultation` reads `consultationPresentAt` (its cita
+ * only), `all` is the earliest of whichever is present. Never the single cross-entity `presentAt`
+ * the list sorts by (#103390's bug, before e39a726a): a consultation attended with no service ever
+ * arrived must not light up the services view. The owner's own correction, 01-dic-2026, reverted
+ * e39a726a's further narrowing to "only if this view can still undo it" — the pill is always the
+ * green «Presente ↺», exactly as it was, just kept per-entity. */
+export function pillPresentAt(kind: PatientKind, p: Pick<PatientDay, "therapiesPresentAt" | "consultationPresentAt">): string | null {
+  if (kind === "consultation") return p.consultationPresentAt
+  if (kind === "services") return p.therapiesPresentAt
+  return minIso(p.therapiesPresentAt, p.consultationPresentAt)
 }
 
 // Groups readers here share (lib/lifecycle/stage-groups.ts): a cancelled or not-served row is not live.
@@ -151,8 +154,7 @@ export function groupByPatient(
         earliestTime: null,
         presentAt: null,
         consultationPresentAt: null,
-        therapiesUndoAt: null,
-        consultUndoAt: null,
+        therapiesPresentAt: null,
         allCancelled: true,
       }
       map.set(id, p)
@@ -195,7 +197,11 @@ export function groupByPatient(
     // look arrived forever — found live 10-oct-2026 while building the header's "Presente": cancel a
     // walk-in session and its leftover presentAt kept outranking a genuinely pending one.
     if (!cancelled) p.presentAt = minIso(p.presentAt, s.presentAt)
-    if (!cancelled && group === "waiting") p.therapiesUndoAt = minIso(p.therapiesUndoAt, s.presentAt)
+    // Only a session that actually arrived (waiting or beyond) counts as present FOR SERVICES —
+    // mirrors consultationPresentAt below; a session already in therapy or done still counts (Bayamón
+    // #103043, 01-dic-2026): the pill tracks presence, not "can this still be undone".
+    if (!cancelled && !groupIn("therapy", group, BEFORE_ARRIVAL.therapy))
+      p.therapiesPresentAt = minIso(p.therapiesPresentAt, s.presentAt)
   }
 
   for (const c of consultations) {
@@ -215,8 +221,6 @@ export function groupByPatient(
     // Only a consultation that actually arrived (waiting or beyond) counts as arrived to see the doctor.
     if (!cancelled && !groupIn("medical", group, BEFORE_ARRIVAL.medical))
       p.consultationPresentAt = minIso(p.consultationPresentAt, text(c.presente) || null)
-    if (!cancelled && undoPresentConsultAction(group) !== null)
-      p.consultUndoAt = minIso(p.consultUndoAt, text(c.presente) || null)
   }
 
   // A cancelled session is not a session (handoff patient-desk-cancelada-no-es-sesion, 14-oct-2026):
@@ -253,6 +257,13 @@ export function serviceCancelledOnly(s: PatientService): boolean {
 export function serviceConcluded(s: PatientService): boolean {
   const live = s.groups.filter((g) => !groupIn("therapy", g, CANCELLED))
   return live.length > 0 && live.every((g) => groupIn("therapy", g, DONE))
+}
+
+// Mirrors serviceConcluded above, for the consultation chip (owner, 01-dic-2026 — Bayamón #91611:
+// EMTT and LÁSER got the green ✓ when attended, the consultation never did).
+export function consultationConcluded(p: PatientDay): boolean {
+  const live = p.consultationGroups.filter((g) => !groupIn("medical", g, CANCELLED))
+  return live.length > 0 && live.every((g) => groupIn("medical", g, DONE))
 }
 
 // Terminal comes from the board's status catalog (isTerminal); NEVER_SEEN only tells "finished" from

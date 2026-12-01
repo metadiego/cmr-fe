@@ -63,7 +63,10 @@ export function KardexOverviewView({
   const format = useFormatter()
   const [view, setView] = React.useState<OverviewView>("together")
   const [query, setQuery] = React.useState("")
-  const [sort, setSort] = React.useState<{ key: OverviewSortKey; dir: "asc" | "desc" }>({ key: "sku", dir: "asc" })
+  // Alphabetical by name, not SKU (owner, 01-dic-2026, Caguas) — cmr-be #781 also made this view
+  // list every product with history in the center even at zero stock (hongosf300, admod300 used to
+  // vanish), already sorted by name; the column header still lets anyone re-sort by any column.
+  const [sort, setSort] = React.useState<{ key: OverviewSortKey; dir: "asc" | "desc" }>({ key: "name", dir: "asc" })
   React.useEffect(() => onViewChange?.(view), [view, onViewChange])
 
   const num = (v: number) => format.number(v, { maximumFractionDigits: 2 })

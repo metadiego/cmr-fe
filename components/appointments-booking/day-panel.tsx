@@ -183,7 +183,7 @@ function TimeGroup({
 
   return (
     <section className="flex flex-col gap-1.5">
-      <h4 className="text-xs font-medium text-muted-foreground uppercase">{title}</h4>
+      <h4 className="text-xs font-medium text-muted-foreground">{title}</h4>
       <div
         className={cn(
           "grid",

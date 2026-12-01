@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { useTranslations } from "next-intl";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowDown01Icon, ArrowUp01Icon, UnfoldMoreIcon } from "@hugeicons/core-free-icons";
 
 import type { ResourceState } from "@/hooks/use-resource";
 import type { ApiMeta } from "@/lib/api/types";
@@ -27,13 +29,21 @@ export interface Column<T> {
   className?: string;
   /** What the column holds, so its loading bar looks like the loaded cell (default "text"). */
   loadingShape?: CellShape;
+  /** The header is a button that sorts by this column (the page sorts the rows; see `sort`). */
+  sortable?: boolean;
+}
+
+/** The column the rows are sorted by; the page owns the order, DataTable only shows it. */
+export interface TableSort {
+  key: string;
+  dir: "asc" | "desc";
 }
 
 type Pagination = NonNullable<ApiMeta["pagination"]>;
 
 // Generic list table over a useResource state — renders the loading / empty /
 // fail visual states (extracted from the original users-list.tsx) plus an
-// optional pagination footer. The page owns data fetching (useResource +
+// optional pagination footer. Columns marked `sortable` get a clickable header when `onSort` is passed. The page owns data fetching (useResource +
 // apiFetch/apiFetchPaged); DataTable only renders.
 //
 //   const { state, reload } = useResource(() => getPacientes());
@@ -47,6 +57,8 @@ export function DataTable<T>({
   pagination,
   labels,
   fill = false,
+  sort,
+  onSort,
 }: {
   columns: Column<T>[];
   state: ResourceState<T[]>;
@@ -58,6 +70,10 @@ export function DataTable<T>({
   labels?: { loading?: string; empty?: string; retry?: string };
   /** The card stops at the bottom of the window and the rows scroll under a pinned header. */
   fill?: boolean;
+  /** The sorted column (null = the data's own order); shown on its header. */
+  sort?: TableSort | null;
+  /** A sortable header was clicked: the page decides the next order. */
+  onSort?: (key: string) => void;
 }) {
   const t = useTranslations("common");
   const emptyLabel = labels?.empty ?? t("empty");
@@ -70,6 +86,30 @@ export function DataTable<T>({
         ? "text-center"
         : undefined;
 
+  const ariaSort = (key: string) =>
+    sort?.key === key ? (sort.dir === "asc" ? "ascending" : "descending") : undefined;
+
+  // A sortable header is a button; the arrow shows the order (a muted up/down when not sorted by it).
+  const headerContent = (col: Column<T>) => {
+    if (!col.sortable || !onSort) return col.header;
+    const dir = sort?.key === col.key ? sort.dir : null;
+    return (
+      <button
+        type="button"
+        onClick={() => onSort(col.key)}
+        className="-mx-1 inline-flex items-center gap-1 rounded px-1 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        title={t("sort")}
+      >
+        {col.header}
+        <HugeiconsIcon
+          icon={dir === "asc" ? ArrowUp01Icon : dir === "desc" ? ArrowDown01Icon : UnfoldMoreIcon}
+          strokeWidth={2}
+          className={cn("no-print size-3.5", dir ? "text-foreground" : "text-muted-foreground/60")}
+        />
+      </button>
+    );
+  };
+
   // The real headers render at once; skeleton rows stand in for the body (shapes from `loadingShape`).
   if (state.kind === "loading") {
     return (
@@ -77,8 +117,12 @@ export function DataTable<T>({
         <TableHeader>
           <TableRow>
             {columns.map((col) => (
-              <TableHead key={col.key} className={cn(alignClass(col.align), col.className)}>
-                {col.header}
+              <TableHead
+                key={col.key}
+                className={cn(alignClass(col.align), col.className)}
+                aria-sort={ariaSort(col.key)}
+              >
+                {headerContent(col)}
               </TableHead>
             ))}
           </TableRow>
@@ -113,8 +157,12 @@ export function DataTable<T>({
         <TableHeader>
           <TableRow>
             {columns.map((col) => (
-              <TableHead key={col.key} className={cn(alignClass(col.align), col.className)}>
-                {col.header}
+              <TableHead
+                key={col.key}
+                className={cn(alignClass(col.align), col.className)}
+                aria-sort={ariaSort(col.key)}
+              >
+                {headerContent(col)}
               </TableHead>
             ))}
           </TableRow>

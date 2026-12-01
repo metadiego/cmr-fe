@@ -15,7 +15,7 @@ const TONE: Record<string, Tone> = {
   booked: "info",
   upcoming: "secondary",
   triage: "info",
-  no_show: "warning",
+  no_show: "destructive",
   confirmed: "info",
   arrived: "info",
   waiting: "info",

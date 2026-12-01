@@ -56,6 +56,18 @@ export function updateDatosFiscales(
   );
 }
 
+// How many days AHEAD the patient-desk finder also looks for unconfirmed appointments (cmr-be #785; 0 =
+// today only, the default; max 30). Read from GET /centers/:id/tax-details, same name in v1 and v2
+// (verified live 1-dec-2026, Bayamón and Caguas). Any failure reads as 0: the finder then works as before.
+export async function getDeskUnconfirmedLookahead(centroId: string): Promise<number> {
+  const d = await apiFetch<{ deskUnconfirmedLookaheadDays?: number | null }>(
+    `/centers/${centroId}/tax-details`,
+    {},
+    centroId,
+  ).catch(() => null);
+  return d?.deskUnconfirmedLookaheadDays ?? 0;
+}
+
 export interface CreateCenterPayload {
   name: string;
   code: string;

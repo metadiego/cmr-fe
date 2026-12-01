@@ -120,6 +120,48 @@ test("quantityBreakdown (BE #619) pasa de largo, en el item y en sus componentes
   assert.deepEqual(linea.componentes?.[0].quantityBreakdown, qb);
 });
 
+// Owner, 01-dic-2026 (URGENT, cmr-be #788, invoice.kit_prices.view): a facturadora without the
+// permission must never see what a kit's own components are worth. The kit's own price (unitPrice/
+// total) is untouched either way — only each component's reference price is at stake.
+test("un componente sin el permiso invoice.kit_prices.view sale sin precio; el kit y el total no cambian", () => {
+  const f = {
+    ...(facturaBase as object),
+    items: [
+      {
+        description: "KIT GLP-1",
+        quantity: 1,
+        unitPrice: 100,
+        discount: 0,
+        total: 100,
+        content: [
+          { name: "Semaglutida", quantity: 1, price: 60 },
+          { name: "Jeringuillas", quantity: 4, price: 10 },
+        ],
+      },
+    ],
+  } as never;
+  const conPermiso = buildRecibo(f, {}, {}, null, true).items[0];
+  assert.equal(conPermiso.componentes?.[0].precio, 60);
+  assert.equal(conPermiso.componentes?.[1].precio, 10);
+  assert.equal(conPermiso.total, 100);
+
+  const sinPermiso = buildRecibo(f, {}, {}, null, false).items[0];
+  assert.equal(sinPermiso.componentes?.[0].precio, undefined);
+  assert.equal(sinPermiso.componentes?.[1].precio, undefined);
+  // El nombre y la cantidad de cada componente se siguen viendo; solo el precio desaparece.
+  assert.equal(sinPermiso.componentes?.[0].descripcion, "Semaglutida");
+  assert.equal(sinPermiso.precioUnitario, 100);
+  assert.equal(sinPermiso.total, 100);
+});
+
+test("sin pasar el permiso, buildRecibo sigue mostrando los precios (compatibilidad hacia atrás)", () => {
+  const f = {
+    ...(facturaBase as object),
+    items: [{ description: "KIT", quantity: 1, unitPrice: 100, discount: 0, total: 100, content: [{ name: "Componente", quantity: 1, price: 25 }] }],
+  } as never;
+  assert.equal(buildRecibo(f).items[0].componentes?.[0].precio, 25);
+});
+
 // ── El recibo de la DEVOLUCIÓN ────────────────────────────────────────────────────────────────
 const devolucionBase = {
   displayNumber: "D-000016",

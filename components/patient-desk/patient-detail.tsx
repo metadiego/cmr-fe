@@ -94,9 +94,10 @@ export function PatientDetail({
       : data.consultationTab.name
     : t("consultation")
   const [presenceBusy, setPresenceBusy] = React.useState(false)
-  // The pill ONLY ever represents what THIS view can undo (handoff
-  // pastilla-presente-solo-si-se-puede-deshacer, 30-nov-2026): never `patient.presentAt` (the list's
-  // broad "who's in the building" signal — a finished consultation still counts there, on purpose).
+  // Always the green «Presente ↺», gated on THIS view's own entity — services by its sessions,
+  // consultation by its cita (handoff presente-verde-aunque-no-se-pueda-deshacer, 01-dic-2026,
+  // reverting e39a726a's further "only if undoable" narrowing per the owner's own correction). Never
+  // `patient.presentAt`: that is the list's cross-entity "who's in the building" signal (#103390's bug).
   const pillAt = pillPresentAt(kind, patient)
   // Board's service filter → only that therapy, «ver todas» opens the rest (resets per patient: keyed by parent).
   const [showAll, setShowAll] = React.useState(false)

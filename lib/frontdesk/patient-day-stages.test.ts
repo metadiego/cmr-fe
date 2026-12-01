@@ -4,6 +4,7 @@ import assert from "node:assert/strict"
 import {
   filterByServiceArrivedPending,
   groupByPatient,
+  consultationConcluded,
   patientConcluded,
   pendingArrivals,
   serviceCancelledOnly,
@@ -115,4 +116,15 @@ test("a waiting consultation (presente) arrived; a confirmed one is still a pend
   assert.equal(p.consultationPresentAt, AT)
   assert.equal(pendingArrivals(p), 1)
   assert.deepEqual(p.consultationGroups, ["waiting", "confirmed"])
+})
+
+// Owner, 01-dic-2026 (Bayamón #91611): EMTT/LÁSER got the green ✓ when attended; the consultation
+// chip never did. Mirrors serviceConcluded above, for the consultation.
+test("consultationConcluded: attended (done) is concluded; in progress or cancelled-only is not", () => {
+  const attended = groupByPatient([], [consult("c", "p1", { estado: "atendida", presente: AT })], services)[0]
+  assert.equal(consultationConcluded(attended), true)
+  const inConsult = groupByPatient([], [consult("c", "p1", { estado: "en_consulta", presente: AT })], services)[0]
+  assert.equal(consultationConcluded(inConsult), false)
+  const cancelledOnly = groupByPatient([], [consult("c", "p1", { estado: "cancelada", presente: AT })], services)[0]
+  assert.equal(consultationConcluded(cancelledOnly), false)
 })

@@ -87,7 +87,7 @@ function ClinicBadges({ person, selected }: { person: PersonalEnAlcance; selecte
   return (
     <span className="mt-1 flex flex-wrap gap-1" aria-label={t("centrosColumna")}>
       {names.map((n) => (
-        <Badge key={n} variant="outline" className={cn("px-1.5 py-0 text-[10px]", selected && "border-primary-foreground/40 text-primary-foreground")}>
+        <Badge key={n} variant="outline" className={cn("px-1.5 py-0 text-[10px]", selected && "border-primary-foreground/40 bg-transparent text-primary-foreground")}>
           {n}
         </Badge>
       ))}

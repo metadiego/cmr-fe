@@ -38,6 +38,8 @@ import { BoardAppointmentModal } from "@/components/tablero/board-appointment-mo
 import { CentroPicker as CenterPicker } from "@/components/facturacion/centro-picker"
 import { PatientListView } from "@/components/patient-desk/patient-list-view"
 import { TherapyQueueStrip } from "@/components/patient-desk/therapy-queue-strip"
+import { UnconfirmedMatches } from "@/components/patient-desk/unconfirmed-matches"
+import { useTherapyQueue } from "@/hooks/use-therapy-queue"
 import { PatientDeskSkeleton } from "@/components/patient-desk/patient-desk-skeleton"
 import { ServiceFilterDropdown, consultSubtypeLabel, type ServiceOfTheDay } from "@/components/patient-desk/service-filter-dropdown"
 import { DaySummaryDialog } from "@/components/patient-desk/day-summary-dialog"
@@ -54,7 +56,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { tinteFila } from "@/lib/agenda/tinte-tipo"
 
 // Patient desk — the frontdesk turned around (alternative to /boards/frontdesk, which stays as is):
 // the day's patients first, services and consultation together; pick one to see and work all their
@@ -96,6 +97,8 @@ export function PatientDesk() {
   >({ open: false })
 
   const day = usePatientDay(gate.centro, date)
+  // One queue subscription for the strip and the doctors dropdown («En consulta ahora»).
+  const therapyQueue = useTherapyQueue(gate.centro, date)
   // Services / consultation / all. Starts on consultation for whoever has «lands on Consulta» in their
   // staff record (the reception people, set per person in the staff screen — not a role list here).
   const preference = useMyFrontdeskPreference(gate.centro)
@@ -139,7 +142,13 @@ export function PatientDesk() {
     pickKind("services")
     setQuery("")
     setSelectedId(patientId)
+  }  // Same, from the CONSULTAS bubble (cmr-be #782): a consultation patient shows in the Consulta view.
+  const selectFromConsultationQueue = (patientId: string) => {
+    pickKind("consultation")
+    setQuery("")
+    setSelectedId(patientId)
   }
+
   // A visit left open on a past day, clicked in the banner (owner, 24-nov-2026): its day, its kind (and
   // service), that patient selected — so it is closed with the desk's own cells, nothing parallel.
   const openOverdueVisit = (v: OverdueVisit) => {
@@ -267,7 +276,7 @@ export function PatientDesk() {
           list («En sala») and «En vivo» (a dot) head the list itself. */}
       <div className="flex flex-wrap items-center gap-2">
         <div
-          className="inline-flex rounded-md border p-0.5"
+          className="inline-flex h-9 items-stretch gap-0.5 rounded-lg bg-muted p-1"
           role="group"
           aria-label={t("kindLabel")}
         >
@@ -289,20 +298,17 @@ export function PatientDesk() {
                 type="button"
                 onClick={hasMenu ? undefined : () => pickKind(k)}
                 aria-pressed={active}
-                style={
-                  active && consultColor
-                    ? { backgroundColor: tinteFila(consultColor), color: consultColor }
-                    : undefined
-                }
+                style={active && consultColor ? { color: consultColor } : undefined}
                 className={cn(
-                  "inline-flex items-center gap-1 rounded px-3 py-1 text-xs font-medium",
+                  // Segmented control: the active tab is a raised white chip; Consulta keeps its own
+                  // color as the chip's text (the BE color, else the warning tone), the others primary.
+                  "inline-flex items-center gap-1 rounded-md px-3 text-sm font-medium transition-colors",
                   active
-                    ? consultColor
-                      ? "font-semibold"
-                      : k === "consultation"
-                        ? "bg-warning text-warning-foreground font-semibold"
-                        : "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-muted"
+                    ? cn(
+                        "bg-card shadow-sm",
+                        consultColor ? "" : k === "consultation" ? "text-warning-foreground" : "text-primary"
+                      )
+                    : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {t(`kind.${k}`)}
@@ -360,7 +366,7 @@ export function PatientDesk() {
             <HugeiconsIcon icon={Cancel01Icon} className="size-3" />
           </button>
         )}
-        <DayStepper size="default" date={date} today={todayISO()} onDate={setDate} />
+        <DayStepper size="default" date={date} today={todayISO()} onDate={setDate} showToday={false} />
         <div className="relative min-w-48 flex-1 sm:max-w-md">
           <HugeiconsIcon
             icon={Search01Icon}
@@ -396,7 +402,15 @@ export function PatientDesk() {
             nombreServicio={serviceName}
             iconOnly
           />
-          <MedicosLibresWidget rows={data.consultations?.rows ?? []} date={date} centroId={gate.centro} centroNombre={gate.centroNombre} iconOnly />
+          <MedicosLibresWidget
+            rows={data.consultations?.rows ?? []}
+            date={date}
+            centroId={gate.centro}
+            centroNombre={gate.centroNombre}
+            inConsultation={therapyQueue.queue?.consultation?.inConsultation}
+            onSelectPatient={selectFromConsultationQueue}
+            iconOnly
+          />
           <NurseStatusButton
             centro={gate.centro}
             fecha={date}
@@ -408,7 +422,7 @@ export function PatientDesk() {
           {can("citas.create") && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button size="sm">
+                <Button>
                   <HugeiconsIcon icon={Calendar03Icon} className="size-4" />
                   {t("book")}
                   <HugeiconsIcon icon={ArrowDown01Icon} className="size-3.5" />
@@ -437,7 +451,22 @@ export function PatientDesk() {
 
       {/* No margins here: PageContainer's gap spaces the rows, and a strip that renders nothing
           (no queue today) adds no gap, so no empty band is left behind. */}
-      <TherapyQueueStrip centerId={gate.centro} date={date} onSelectPatient={selectFromQueue} />
+      <TherapyQueueStrip
+        centerId={gate.centro}
+        therapyQueue={therapyQueue}
+        date={date}
+        onSelectPatient={selectFromQueue}
+        onSelectConsultationPatient={selectFromConsultationQueue}
+        onOpenConsultations={() => pickKind("consultation")}
+      />
+      {/* Booked but unconfirmed appointments matching the finder, with «Confirmar y presente». */}
+      <UnconfirmedMatches
+        query={query}
+        centerId={gate.centro}
+        date={date}
+        today={todayISO()}
+        onDone={(id, hasMedical) => (hasMedical ? selectFromConsultationQueue(id) : selectFromQueue(id))}
+      />
       {summaryOf && gate.centro && (
         <DaySummaryDialog
           open
@@ -464,7 +493,7 @@ export function PatientDesk() {
       ) : loadingDay ? (
         <PatientDeskSkeleton />
       ) : patients.length === 0 ? (
-        <p className="rounded-lg bg-card px-4 py-16 text-center text-sm text-muted-foreground ring-1 ring-foreground/10">
+        <p className="rounded-xl border bg-card shadow-xs px-4 py-16 text-center text-sm text-muted-foreground">
           {query ? t("noMatches") : t("empty")}
         </p>
       ) : (

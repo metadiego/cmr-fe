@@ -273,7 +273,7 @@ function PacienteDetail({
 
       {/* The record as a hub. Each tab calls ONLY its own endpoint; tabs are shown by permission. */}
       <Tabs value={tab} onValueChange={selectTab}>
-        <TabsList variant="line" className="mb-5 overflow-x-auto">
+        <TabsList className="mb-5 overflow-x-auto">
           <TabsTrigger value="summary">{t("tabs.summary")}</TabsTrigger>
           {puedeCitas && <TabsTrigger value="appointments">{t("tabs.appointments")}</TabsTrigger>}
           {puedeFrontdesk && <TabsTrigger value="therapies">{t("tabs.therapies")}</TabsTrigger>}
@@ -398,7 +398,7 @@ function Field({
     <div className="flex min-w-0 items-start gap-3 border-b px-5 py-3.5">
       {icon && <HugeiconsIcon icon={icon} className="mt-0.5 size-4 shrink-0 text-muted-foreground" />}
       <div className="min-w-0">
-        <dt className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{label}</dt>
+        <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
         <dd className={cn("mt-1 truncate text-sm", !shown && "text-muted-foreground")}>{shown || "—"}</dd>
       </div>
     </div>

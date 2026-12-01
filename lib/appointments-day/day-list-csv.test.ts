@@ -8,7 +8,7 @@ function row(over: Partial<DayListRow> = {}): DayListRow {
   return {
     id: "r1",
     kind: "medical",
-    patient: { id: "p1", name: "Ana Pérez", recordNumber: "R-100" },
+    patient: { id: "p1", name: "Ana Pérez", recordNumber: "R-100", phone: "787-697-8867" },
     time: "09:00",
     typeLabel: "Seguimiento",
     isNewPatientType: false,
@@ -16,6 +16,9 @@ function row(over: Partial<DayListRow> = {}): DayListRow {
     bookingStatus: "booked",
     careStatus: null,
     createdBy: { id: "s1", name: "Carla" },
+    bookedAt: "2026-11-20T14:30:00Z",
+    doctor: { id: "d1", name: "Dr. Diaz" },
+    attendedBy: { id: "t1", name: "Tec. Ruiz" },
     confirmedAt: null,
     confirmedBy: null,
     confirmedVia: null,
@@ -31,23 +34,48 @@ function row(over: Partial<DayListRow> = {}): DayListRow {
 const t = (key: string, values?: Record<string, string | number>) =>
   values ? `${key}(${Object.values(values).join(",")})` : key
 const stage = (s: string | null) => (s ? `stage:${s}` : "")
+const formatBookedAt = (iso: string) => `fmt:${iso}`
 
 test("header first, one line per row, the same columns as the screen", () => {
-  const rows = dayListCsv([row()], { t, stage, nowHHmm: null })
+  const rows = dayListCsv([row()], { t, stage, nowHHmm: null, formatBookedAt })
   assert.deepEqual(rows, [
-    ["col.time", "col.record", "col.patient", "col.type", "col.bookedBy", "bookedBy.label", "col.status", "csv.confirmation"],
-    ["09:00", "R-100", "Ana Pérez", "Seguimiento", "Olga", "Carla", "stage:booked", ""],
+    [
+      "col.time",
+      "col.record",
+      "col.patient",
+      "col.phone",
+      "col.type",
+      "col.attendedBy",
+      "col.bookedBy",
+      "bookedBy.label",
+      "col.bookedAt",
+      "col.status",
+      "csv.confirmation",
+    ],
+    [
+      "09:00",
+      "R-100",
+      "Ana Pérez",
+      "787-697-8867",
+      "Seguimiento",
+      "Tec. Ruiz",
+      "Olga",
+      "Carla",
+      "fmt:2026-11-20T14:30:00Z",
+      "stage:booked",
+      "",
+    ],
   ])
 })
 
 test("a clinic column only when the list covers several clinics", () => {
   const names = new Map([["c1", "CMR Caguas"]])
-  const [head, line] = dayListCsv([row()], { t, stage, nowHHmm: null, clinicNames: names })
+  const [head, line] = dayListCsv([row()], { t, stage, nowHHmm: null, clinicNames: names, formatBookedAt })
   assert.equal(head[1], "col.clinic")
   assert.equal(line[1], "CMR Caguas")
 })
 
-test("empty values: no time, no record, no owner, no type label", () => {
+test("empty values: no time, no record, no owner, no type label, no attendedBy, never agendada", () => {
   const [, line] = dayListCsv(
     [
       row({
@@ -55,26 +83,28 @@ test("empty values: no time, no record, no owner, no type label", () => {
         patient: { id: "p2", name: null },
         portfolioOwner: null,
         createdBy: null,
+        attendedBy: null,
+        bookedAt: null,
         kind: "service",
         serviceName: null,
       }),
     ],
-    { t, stage, nowHHmm: null }
+    { t, stage, nowHHmm: null, formatBookedAt }
   )
-  assert.deepEqual(line, ["", "", "", "type.therapy", "noPortfolio", "", "stage:booked", ""])
+  assert.deepEqual(line, ["", "", "", "", "type.therapy", "", "noPortfolio", "", "", "stage:booked", ""])
 })
 
 test("late rows say so; confirmation says how", () => {
-  const [, late] = dayListCsv([row({ time: "08:00" })], { t, stage, nowHHmm: "08:30" })
-  assert.equal(late[6], "stage:booked · status.late")
+  const [, late] = dayListCsv([row({ time: "08:00" })], { t, stage, nowHHmm: "08:30", formatBookedAt })
+  assert.equal(late[9], "stage:booked · status.late")
   const [, byPerson] = dayListCsv(
     [row({ bookingStatus: "confirmed", confirmedVia: "person", confirmedBy: { id: "k", name: "Kim" } })],
-    { t, stage, nowHHmm: null }
+    { t, stage, nowHHmm: null, formatBookedAt }
   )
-  assert.equal(byPerson[7], "status.confirmedBy(Kim)")
+  assert.equal(byPerson[10], "status.confirmedBy(Kim)")
   const [, bySheet] = dayListCsv(
     [row({ bookingStatus: "confirmed", confirmedVia: "bridge" })],
-    { t, stage, nowHHmm: null }
+    { t, stage, nowHHmm: null, formatBookedAt }
   )
-  assert.equal(bySheet[7], "status.confirmedSheet")
+  assert.equal(bySheet[10], "status.confirmedSheet")
 })

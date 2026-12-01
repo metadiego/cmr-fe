@@ -2,6 +2,7 @@ import { toast } from "sonner";
 
 import { ApiError } from "./types";
 import { CONFIRMATION_DECLINED } from "./confirm-action";
+import { staffAbsentLabel } from "./cita-errors";
 
 // Minimal shape of a next-intl translator: t(key) → string. Kept loose so any
 // namespace's `useTranslations(...)` result can be passed.
@@ -51,7 +52,9 @@ function baseErrorLabel(err: unknown, t?: Translate): string {
   if (err instanceof ApiError && err.labelKey && t) {
     let translated: string;
     try {
-      translated = t(err.labelKey, errorValues(err));
+      // From/to come as HH:mm or both null (whole day); `staffAbsentLabel` picks the ICU branch
+      // so a null hour never gets interpolated literally (see lib/api/cita-errors.ts).
+      translated = err.code === "APPOINTMENT_STAFF_ABSENT" ? staffAbsentLabel(err.data ?? {}, t) : t(err.labelKey, errorValues(err));
     } catch {
       translated = err.labelKey;
     }

@@ -206,11 +206,11 @@ export function ServiceSessionsTable({
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-lg ring-1 ring-foreground/10",
+        "overflow-hidden rounded-xl border bg-card shadow-xs",
         // Concluded keeps its own colors (owner, 12-nov: gray read as disabled or cancelled); a green
         // ring and the «Atendido» badge say it is done. Only a cancelled-only service goes gray.
         cancelledOnly && "bg-muted/50 grayscale",
-        concluded && !cancelledOnly && "ring-2 ring-success/60"
+        concluded && !cancelledOnly && "border-success/60 ring-1 ring-success/60"
       )}
     >
       <header className="flex h-10 items-center gap-2 border-b bg-muted/40 px-3">
@@ -261,7 +261,7 @@ export function ServiceSessionsTable({
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b text-left text-[11px] tracking-wide text-muted-foreground uppercase">
+              <tr className="border-b text-left text-[13px] font-semibold text-foreground">
                 {render.map((item, i) =>
                   // Fixed widths for the leading columns (staff, flow, session) so they line up across
                   // the patient's services.

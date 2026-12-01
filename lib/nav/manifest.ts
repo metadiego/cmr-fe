@@ -146,7 +146,6 @@ export const NAV_MANIFEST: NavEntry[] = [
   { clave: "configuracion-apariencia", route: "/configuration/appearance", group: "configuration", order: 8 },
   { clave: "auditoria", route: "/configuration/audit", group: "configuration", order: 9 },
   { clave: "personal", route: "/configuration/staff", group: "configuration", order: 10 },
-  { clave: "scheduling-bridge", route: "/configuration/scheduling-bridge", group: "configuration", order: 11 },
   { clave: "ehr-integration", route: "/configuration/ehr-integration", group: "configuration", order: 12 },
   // clave real del BE confirmada en cmr-be/src/scripts/menu-items.ts: "config-panel".
   { clave: "config-panel", route: "/configuration/panel", group: "configuration", order: 13 },

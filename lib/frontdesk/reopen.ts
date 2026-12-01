@@ -41,7 +41,6 @@ export const REOPEN_ERROR_KEYS: Readonly<Record<string, string>> = {
   FRONTDESK_REOPEN_PACKAGE_CLOSED: "frontdesk.error.reopenPackageClosed",
   FRONTDESK_REOPEN_NOT_CANCELLED: "frontdesk.error.reopenNotCancelled",
   FRONTDESK_SESSION_SAME_DAY: "frontdesk.error.sessionSameDay",
-  SHEET_SLOT_TAKEN: "frontdesk.error.sheetSlotTaken",
 };
 
 export interface SkippedReopen {

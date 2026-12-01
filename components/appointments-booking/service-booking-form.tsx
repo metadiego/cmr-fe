@@ -50,6 +50,7 @@ import {
   type BookingResult,
 } from "@/lib/agenda/booking/booking-result";
 import { apiErrorLabel } from "@/lib/api/errors";
+import { bookableBalanceParts, leftCount } from "@/lib/agenda/service-balance";
 import { warningText } from "@/lib/frontdesk/avisos";
 
 // The service booking dialog, opened by picking a time in the day panel (spec "Booking form", Service),
@@ -159,6 +160,8 @@ export function ServiceBookingForm({
   const balance = bookableState === "ok" ? bookableMap?.get(serviceId) : undefined;
   const bookableLeft = bookableState === "ok" && bookableMap ? (balance?.bookable ?? 0) : undefined;
   const cap = capFor(bookableLeft);
+  // What is LEFT to show (bought − used), never minus bookings (owner 1-dec-2026); the cap above stays bookable.
+  const left = balance ? leftCount(bookableBalanceParts(balance.bought, balance.booked, balance.bookable)) : 0;
   const total = Math.max(1, Math.min(cap.max, totalChoice ?? cap.defaultTotal));
   const boughtElsewhere = balance && center ? otherCenters(balance.sources, center) : [];
 
@@ -388,9 +391,13 @@ export function ServiceBookingForm({
         ) : (
           <PatientPickerWithCreate value={localPatient} onChange={setLocalPatient} centerIds={patientCenterIds} />
         )}
-        {!!bookableLeft && (
+        {/* What is LEFT (bought − used) with what is booked beside it, never subtracted (owner 1-dec-2026);
+            bookableLeft stays the internal cap. */}
+        {!!left && (
           <span className="block text-xs text-muted-foreground tabular-nums">
-            {t("typePicker.sessionsLeft", { n: bookableLeft })}
+            {balance && balance.booked > 0
+              ? t("typePicker.sessionsLeftBooked", { n: left, booked: balance.booked })
+              : t("typePicker.sessionsLeft", { n: left })}
           </span>
         )}
         {boughtElsewhere.length > 0 && (

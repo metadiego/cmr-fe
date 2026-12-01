@@ -24,17 +24,17 @@ function Tabs({
   )
 }
 
-// "segmented" (the default) is a segmented control: a bordered grey tray with the active tab raised
-// as a white chip. The tray uses `secondary`, not `muted`: `muted` is the page background here, so a
-// muted tray vanished and left loose floating pills. "line" is an underlined strip, kept for spots
-// that need a full-width rule.
+// "segmented" (the default) is a segmented control, the same as the patient desk's kind switch: a
+// borderless `muted` tray with the active tab raised as a white chip in primary text (the page canvas is
+// `background` since the 01-dec-2026 refresh, so a muted tray reads on it and on cards). "line" is an
+// underlined strip, kept for spots that need a full-width rule.
 const tabsListVariants = cva(
   "group/tabs-list inline-flex items-center text-muted-foreground group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col",
   {
     variants: {
       variant: {
         segmented:
-          "w-fit gap-0.5 rounded-lg border bg-secondary p-1 group-data-vertical/tabs:items-stretch",
+          "w-fit max-w-full gap-0.5 rounded-lg bg-muted p-1 group-data-vertical/tabs:items-stretch dark:bg-secondary",
         line: "w-full justify-start gap-1 border-b border-border group-data-vertical/tabs:w-fit group-data-vertical/tabs:border-r group-data-vertical/tabs:border-b-0",
       },
     },
@@ -70,7 +70,7 @@ function TabsTrigger({
       className={cn(
         "relative inline-flex items-center justify-center gap-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-all outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-foreground group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         // segmented: raised white chip inside the tray
-        "group-data-[variant=segmented]/tabs-list:h-8 group-data-[variant=segmented]/tabs-list:rounded-md group-data-[variant=segmented]/tabs-list:px-3.5 group-data-[variant=segmented]/tabs-list:hover:bg-background/60 group-data-[variant=segmented]/tabs-list:data-[state=active]:bg-background group-data-[variant=segmented]/tabs-list:data-[state=active]:shadow-sm dark:group-data-[variant=segmented]/tabs-list:data-[state=active]:bg-input/40",
+        "group-data-[variant=segmented]/tabs-list:h-7 group-data-[variant=segmented]/tabs-list:rounded-md group-data-[variant=segmented]/tabs-list:px-3 group-data-[variant=segmented]/tabs-list:data-[state=active]:bg-card group-data-[variant=segmented]/tabs-list:data-[state=active]:text-primary group-data-[variant=segmented]/tabs-list:data-[state=active]:shadow-sm dark:group-data-[variant=segmented]/tabs-list:data-[state=active]:bg-input/40 dark:group-data-[variant=segmented]/tabs-list:data-[state=active]:text-foreground",
         // line: underline bar overlapping the list's bottom rule
         "group-data-[variant=line]/tabs-list:rounded-md group-data-[variant=line]/tabs-list:px-3 group-data-[variant=line]/tabs-list:pt-1.5 group-data-[variant=line]/tabs-list:pb-2.5",
         "after:absolute after:rounded-full after:bg-primary after:opacity-0 after:transition-opacity group-data-[variant=line]/tabs-list:data-[state=active]:after:opacity-100",

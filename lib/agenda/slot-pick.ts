@@ -4,7 +4,7 @@
 // #533, agenda.fullSlotPolicy 'warn'); se deja como RESPALDO solo para una respuesta vieja sin
 // `selectable` (nunca debería pasar hoy, pero una hora sin la regla nueva no debe quedar deshabilitada
 // por error).
-export const WARN_ONLY_REASONS: readonly string[] = ["therapies.full", "therapies.noStaff", "therapies.sheetFull"];
+export const WARN_ONLY_REASONS: readonly string[] = ["therapies.full", "therapies.noStaff"];
 
 type Slot = { fits: boolean; reasonKey?: string | null; selectable?: boolean };
 

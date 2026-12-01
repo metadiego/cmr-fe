@@ -2,7 +2,6 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 
 import {
-  toStaffOptions,
   BOOKED_BY_ALL,
   BOOKED_BY_ME,
   bookedByChoice,
@@ -35,6 +34,9 @@ function row(over: Partial<DayListRow> = {}): DayListRow {
     bookingStatus: "booked",
     careStatus: null,
     createdBy: { id: "s1", name: "Carla" },
+    bookedAt: null,
+    doctor: null,
+    attendedBy: null,
     confirmedAt: null,
     confirmedBy: null,
     confirmedVia: null,
@@ -132,6 +134,8 @@ test("the URL keeps the cartera (?owner=), All is left out", () => {
     date: "2026-11-24",
     includeCancelled: false,
     types: [],
+    statuses: [],
+    confirmed: null,
     clinic: null,
   }
   assert.equal(
@@ -295,6 +299,8 @@ test("the URL keeps the day and show-cancelled; a bad day falls back", () => {
     date: "2026-11-24",
     includeCancelled: true,
     types: [],
+    statuses: [],
+    confirmed: null,
     owner: null,
     clinic: null,
   })
@@ -306,6 +312,8 @@ test("the URL keeps the day and show-cancelled; a bad day falls back", () => {
     date: "2026-11-25",
     includeCancelled: false,
     types: [],
+    statuses: [],
+    confirmed: null,
     owner: null,
     clinic: null,
   })
@@ -314,6 +322,8 @@ test("the URL keeps the day and show-cancelled; a bad day falls back", () => {
       date: "2026-11-24",
       includeCancelled: false,
       types: [],
+      statuses: [],
+      confirmed: null,
       owner: null,
       clinic: null,
     }),
@@ -324,6 +334,8 @@ test("the URL keeps the day and show-cancelled; a bad day falls back", () => {
       date: "2026-11-24",
       includeCancelled: true,
       types: [],
+      statuses: [],
+      confirmed: null,
       owner: null,
       clinic: null,
     }),
@@ -422,6 +434,8 @@ test("the URL keeps the picked types (?types=a,b), deduplicated", () => {
       date: "2026-11-24",
       includeCancelled: false,
       types: ["tS", "sV"],
+      statuses: [],
+      confirmed: null,
       owner: null,
       clinic: null,
     }),
@@ -444,7 +458,7 @@ test("KPIs: booked leaves out cancelled and rescheduled (no-show and arrived cou
   assert.equal(dayKpis(rows).booked, 5)
 })
 
-test("KPIs: confirmed = confirmed now, or confirmed before arriving (confirmedAt); cancelled never counts", () => {
+test("KPIs: confirmed = confirmed now, confirmed before arriving (confirmedAt), OR arrived at all — owner, 01-dic: arriving is stronger proof than a confirm call, so a walk-in nobody ever confirmed still counts; cancelled never counts", () => {
   const rows = [
     row({ bookingStatus: "confirmed" }),
     row({ bookingStatus: "arrived", confirmedAt: "2026-11-25T12:00:00Z" }),
@@ -452,18 +466,26 @@ test("KPIs: confirmed = confirmed now, or confirmed before arriving (confirmedAt
     row({ bookingStatus: "booked" }),
     row({ bookingStatus: "cancelled", confirmedAt: "2026-11-25T12:00:00Z" }),
   ]
-  assert.equal(dayKpis(rows).confirmed, 2)
+  assert.equal(dayKpis(rows).confirmed, 3)
 })
 
-test("KPIs: arrived = booking stage arrived (not served included); cancelled and no-show do not", () => {
+test("KPIs: arrived = booking stage arrived, still short of done (not served included); cancelled and no-show do not", () => {
   const rows = [
     row({ bookingStatus: "arrived", careStatus: "waiting" }),
     row({ bookingStatus: "arrived", careStatus: "not_served" }),
     row({ bookingStatus: "no_show" }),
     row({ bookingStatus: "confirmed" }),
   ]
-  assert.deepEqual(dayKpis(rows), { booked: 4, confirmed: 1, arrived: 2 })
-  assert.deepEqual(dayKpis([]), { booked: 0, confirmed: 0, arrived: 0 })
+  assert.deepEqual(dayKpis(rows), { booked: 4, confirmed: 3, arrived: 2, attended: 0 })
+  assert.deepEqual(dayKpis([]), { booked: 0, confirmed: 0, arrived: 0, attended: 0 })
+})
+
+test("KPIs: attended = care stage done; it still counts as confirmed, but no longer as arrived", () => {
+  const rows = [
+    row({ bookingStatus: "arrived", careStatus: "done" }),
+    row({ bookingStatus: "arrived", careStatus: "in_therapy" }),
+  ]
+  assert.deepEqual(dayKpis(rows), { booked: 2, confirmed: 2, arrived: 1, attended: 1 })
 })
 
 // ---- clinic and type badge -------------------------------------------------------------------------
@@ -485,6 +507,8 @@ test("the URL keeps one clinic (?clinic=, or ?centro= from older links); none = 
     date: "2026-11-24",
     includeCancelled: false,
     types: [],
+    statuses: [],
+    confirmed: null,
     owner: null,
   }
   assert.equal(
@@ -562,19 +586,4 @@ test("a service both clinics have is one entry; picking it sends every clinic's 
     picked,
   })
   assert.equal(q.get("serviceIds"), "sL1,sL2")
-})
-
-// ---- staff picker options (owner request 28-nov: the Operadora filter lists operators only) ----
-test("staff options: one per person across clinics, named, sorted, nameless dropped", () => {
-  const bay = [
-    { id: "b", name: "Vanessa", lastName: "Cladio" },
-    { id: "a", name: "Karola", lastName: "Blasini" },
-    { id: "x", name: "", lastName: null },
-  ]
-  const cag = [{ id: "a", name: "Karola", lastName: "Blasini" }]
-  assert.deepEqual(toStaffOptions([bay, cag]), [
-    { id: "a", name: "Karola Blasini" },
-    { id: "b", name: "Vanessa Cladio" },
-  ])
-  assert.deepEqual(toStaffOptions([]), [])
 })

@@ -71,7 +71,7 @@ export function PatientListView({
     >
       {/* The count heads the list it counts: it follows the tab, filters and search, so it is "patients
           in this list", not the day's bookings (owner, 17-nov-2026). */}
-      <div className="flex max-h-[70vh] min-h-0 flex-col rounded-lg bg-card ring-1 ring-foreground/10 lg:max-h-none">
+      <div className="flex max-h-[70vh] min-h-0 flex-col rounded-xl border bg-card shadow-xs lg:max-h-none">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b px-3 py-2 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-2">
             {live && (
@@ -145,7 +145,7 @@ export function PatientListView({
         ))}
         </ul>
       </div>
-      <div className="min-w-0 overflow-y-auto rounded-lg bg-card p-4 ring-1 ring-foreground/10">
+      <div className="min-w-0 overflow-y-auto rounded-xl border bg-card shadow-xs p-4">
         {selected ? (
           <PatientDetail
             key={selected.patientId}

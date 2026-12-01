@@ -7,30 +7,51 @@ import { useAppointmentLabel } from "@/components/appointments-booking/patient-r
 import type { PatientAppointments } from "@/hooks/use-patient-appointments";
 import type { PatientAppointment } from "@/lib/agenda/booking/patient-appointments";
 import { labelText } from "@/lib/lifecycle/stage-labels";
+import { canMoveBooked, MOVE_PERMISSIONS, type HeldCenters } from "@/lib/agenda/booking/booked-move";
+import { centersWhere } from "@/hooks/use-can-in-center";
+import { useResource } from "@/hooks/use-resource";
+import { nowTimePR, todayPR } from "@/lib/format/fecha";
+import { BookedRowMover } from "@/components/patient-desk/booked-row-mover";
+import { BookedRowInfo } from "@/components/patient-desk/booked-row-info";
 import { cn } from "@/lib/utils";
 
 // «Ya agendadas» in the patient desk's therapy form: the patient's upcoming appointments (therapies and
 // medical, the Citas rail's own list via usePatientAppointments), read-only, so a new visit is not put on
-// top of one already booked. Those on a date the form is booking are highlighted.
+// top of one already booked. Those on a date the form is booking are highlighted. A row that can still be
+// moved (not started, not past, permission in ITS center) carries its date as a one-click mover
+// (owner 1-dec-2026, docs/specs/cambiar-fecha-desde-ya-agendadas.md).
 
 export function PatientBookedList({
   data,
   nameOf,
   visitDates,
+  center,
 }: {
-  data: Pick<PatientAppointments, "upcoming" | "loading" | "failed">;
+  data: Pick<PatientAppointments, "upcoming" | "loading" | "failed" | "reload">;
   nameOf: (a: PatientAppointment) => string;
   /** The dates the form is booking: their appointments are marked. */
   visitDates: ReadonlySet<string>;
+  /** The form's center: a row with no center of its own is moved there. */
+  center?: string;
 }) {
   const t = useTranslations("therapyBooking");
   const tPatient = useTranslations("appointmentsBooking.patient");
   const tRoot = useTranslations();
   const label = useAppointmentLabel();
+  const held = useResource<HeldCenters>(
+    () =>
+      Promise.all(MOVE_PERMISSIONS.map((p) => centersWhere(p))).then((lists) =>
+        Object.fromEntries(MOVE_PERMISSIONS.map((p, i) => [p, lists[i]?.map((c) => c.id) ?? null])),
+      ),
+    [],
+  );
+  const heldCenters = held.state.kind === "ok" ? held.state.data : {};
+  const todayIso = todayPR();
+  const nowTime = nowTimePR();
 
   return (
     <section className="flex flex-col gap-2" aria-label={t("bookedTitle")}>
-      <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+      <h3 className="text-xs font-medium text-muted-foreground">
         {t("bookedTitle")}
         {data.upcoming.length > 0 && <span className="tabular-nums"> · {data.upcoming.length}</span>}
       </h3>
@@ -48,15 +69,26 @@ export function PatientBookedList({
               <li
                 key={a.id}
                 className={cn(
-                  "grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)_auto] items-center gap-x-3 border-b px-3 py-1.5 last:border-b-0",
+                  "grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)_auto_auto] items-center gap-x-3 border-b px-3 py-1.5 last:border-b-0",
                   clash && "bg-warning/40 text-warning-foreground",
                 )}
               >
-                <span className="truncate font-medium first-letter:uppercase">{label(a.date, a.time)}</span>
+                {canMoveBooked(a, heldCenters, center, todayIso, nowTime) ? (
+                  <BookedRowMover
+                    appointment={a}
+                    label={label(a.date, a.time)}
+                    center={center}
+                    todayIso={todayIso}
+                    onMoved={data.reload}
+                  />
+                ) : (
+                  <span className="truncate font-medium first-letter:uppercase">{label(a.date, a.time)}</span>
+                )}
                 <span className="truncate">{nameOf(a)}</span>
                 <span className={cn("shrink-0", !clash && "text-muted-foreground")}>
                   {clash ? t("sameDateAsVisit") : status}
                 </span>
+                <BookedRowInfo appointment={a} center={center} />
               </li>
             );
           })}
