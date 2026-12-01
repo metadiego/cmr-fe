@@ -465,7 +465,7 @@ export function PatientDesk() {
         centerId={gate.centro}
         date={date}
         today={todayISO()}
-        onDone={selectFromConsultationQueue}
+        onDone={(id, hasMedical) => (hasMedical ? selectFromConsultationQueue(id) : selectFromQueue(id))}
       />
       {summaryOf && gate.centro && (
         <DaySummaryDialog

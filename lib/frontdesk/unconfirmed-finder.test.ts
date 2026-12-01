@@ -5,57 +5,94 @@ import {
   canPresentNow,
   matchUnconfirmed,
   presentOutcome,
-  type UnconfirmedAppointment,
+  type UnconfirmedRow,
 } from "./unconfirmed-finder.ts"
 
-const row = (o: Partial<UnconfirmedAppointment>): UnconfirmedAppointment => ({
+// Shapes taken from the real v2 GET /appointments/day, Bayamón, 1-dec-2026.
+const row = (o: Partial<UnconfirmedRow>): UnconfirmedRow => ({
   id: "a",
-  clinicId: "c",
-  patientId: "p",
-  date: "2026-12-01",
-  time: "09:00",
-  doctorName: "Edwin Perez",
-  isFirstVisit: true,
+  kind: "medical",
   patient: {
     id: "p",
     name: "PADILLA ORTIZ, MARIA MILAGROS",
-    medicalRecordNumber: "103401",
+    recordNumber: "103401",
   },
+  time: "09:00",
+  typeLabel: "CONSULTA NUEVA",
+  serviceName: null,
+  isNewPatientType: true,
+  bookingStatus: "booked",
+  centerId: "c",
+  allowedActions: ["confirm", "check_in", "cancel"],
   ...o,
 })
+const carlos = { id: "q", name: "CARLOS A DIAZ OSORIO", recordNumber: "91038" }
 
-test("matchUnconfirmed: nothing on an empty box; name (accents/case ignored) or record; earliest first", () => {
+test("matchUnconfirmed: nothing on an empty box; name (accents/case ignored) or record; booked only", () => {
   const rows = [
-    row({ id: "late", time: "11:00" }),
-    row({ id: "early", time: "07:00" }),
+    row({ id: "m" }),
+    row({ id: "done", bookingStatus: "confirmed" }),
     row({
-      id: "other",
-      patient: { id: "q", name: "CYNTHIA MARCANO", medicalRecordNumber: null },
+      id: "l",
+      kind: "service",
+      patient: carlos,
+      time: "07:00",
+      serviceName: "LÁSER",
+      isNewPatientType: false,
     }),
   ]
   assert.deepEqual(matchUnconfirmed(rows, "  "), [])
   assert.deepEqual(
-    matchUnconfirmed(rows, "pádilla").map((r) => r.id),
-    ["early", "late"]
+    matchUnconfirmed(rows, "pádilla").map((p) => p.rows.map((r) => r.id)),
+    [["m"]]
   )
   assert.deepEqual(
-    matchUnconfirmed(rows, "103401").map((r) => r.id),
-    ["early", "late"]
+    matchUnconfirmed(rows, "91038").map((p) => p.patientId),
+    ["q"]
   )
+  assert.deepEqual(matchUnconfirmed(rows, "zzzz"), [])
+})
+
+test("matchUnconfirmed groups a patient's services into ONE entry, earliest first, with the BE's actions", () => {
+  const rows = [
+    row({
+      id: "pemf",
+      kind: "service",
+      patient: carlos,
+      time: "08:00",
+      serviceName: "PEMF",
+      allowedActions: ["confirm", "check_in"],
+    }),
+    row({
+      id: "laser",
+      kind: "service",
+      patient: carlos,
+      time: "07:00",
+      serviceName: "LÁSER",
+      allowedActions: ["confirm"],
+    }),
+    row({ id: "m", time: "06:30" }),
+  ]
+  const [first, second] = matchUnconfirmed(rows, "o")
+  assert.equal(first.patientId, "p")
+  assert.equal(first.hasMedical, true)
   assert.deepEqual(
-    matchUnconfirmed(rows, "marcano").map((r) => r.id),
-    ["other"]
+    second.rows.map((r) => r.id),
+    ["laser", "pemf"]
   )
-  assert.deepEqual(matchUnconfirmed([row({ patient: null })], "padilla"), [])
+  assert.equal(second.time, "07:00")
+  assert.equal(second.hasMedical, false)
+  assert.equal(second.canConfirm, true)
+  assert.equal(second.canCheckIn, false)
 })
 
 test("canPresentNow only for today", () => {
-  assert.equal(canPresentNow(row({}), "2026-12-01"), true)
-  assert.equal(canPresentNow(row({ date: "2026-12-02" }), "2026-12-01"), false)
+  assert.equal(canPresentNow("2026-12-01", "2026-12-01"), true)
+  assert.equal(canPresentNow("2026-12-02", "2026-12-01"), false)
 })
 
-test("presentOutcome: arrived, needs data (with the fields), or failed — only this appointment's rows", () => {
-  assert.deepEqual(presentOutcome({ failed: [] }, "a"), { kind: "arrived" })
+test("presentOutcome: arrived, needs data (with the fields), or failed — only these rows", () => {
+  assert.deepEqual(presentOutcome({ failed: [] }, ["a"]), { kind: "arrived" })
   const fields = [{ key: "docId" }] as never
   assert.deepEqual(
     presentOutcome(
@@ -69,20 +106,21 @@ test("presentOutcome: arrived, needs data (with the fields), or failed — only 
           },
         ],
       },
-      "a"
+      ["a", "b"]
     ),
     { kind: "needsData", fields }
   )
   assert.equal(
-    presentOutcome({ failed: [{ id: "a", kind: "medical", code: "X" }] }, "a")
-      .kind,
+    presentOutcome({ failed: [{ id: "b", kind: "service", code: "X" }] }, [
+      "a",
+      "b",
+    ]).kind,
     "failed"
   )
   assert.deepEqual(
-    presentOutcome(
-      { failed: [{ id: "other", kind: "medical", code: "X" }] },
-      "a"
-    ),
+    presentOutcome({ failed: [{ id: "other", kind: "medical", code: "X" }] }, [
+      "a",
+    ]),
     { kind: "arrived" }
   )
 })

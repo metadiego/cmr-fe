@@ -6151,10 +6151,9 @@
     },
     "unconfirmed": {
       "title": "Sin confirmar",
-      "hint": "Citas de hoy agendadas que nadie confirmó: no salen en el mostrador hasta confirmarlas.",
+      "hint": "Citas y servicios de hoy agendados que nadie confirmó: no salen en el mostrador hasta confirmarlos.",
       "new": "Nuevo",
       "followUp": "Seguimiento",
-      "noDoctor": "Sin médico",
       "confirmAndPresent": "Confirmar y presente",
       "confirm": "Confirmar",
       "working": "Procesando…",
