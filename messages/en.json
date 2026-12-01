@@ -478,6 +478,7 @@
     "calendario": {
       "sinTipo": "No type"
     },
+    "staffAbsentRule": "The doctor has an absence registered at that time",
     "staffAbsent": "The doctor has an absence during that time ({from}–{to}).",
     "staffAbsentFrom": "The doctor has an absence starting at {from}.",
     "staffAbsentUntil": "The doctor has an absence until {to}.",

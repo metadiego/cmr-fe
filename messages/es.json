@@ -478,6 +478,7 @@
     "calendario": {
       "sinTipo": "Sin tipo"
     },
+    "staffAbsentRule": "El médico tiene una ausencia registrada en ese horario",
     "staffAbsent": "El médico tiene una ausencia en ese horario ({from}–{to}).",
     "staffAbsentFrom": "El médico tiene una ausencia desde las {from}.",
     "staffAbsentUntil": "El médico tiene una ausencia hasta las {to}.",
