@@ -7,13 +7,11 @@ import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { Field } from "@/components/kit/form-dialog";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
-import { SheetNotice } from "@/components/agenda/sheet-notice";
 import { SlotPicker, type Slot } from "@/components/agenda/slot-picker";
 import { useWeekFree } from "@/hooks/use-week-free";
 import { dayParts, shiftWeek, weekStrip } from "@/lib/agenda/appointment-when";
 import { parseDayUTC, todayPR } from "@/lib/format/fecha";
 import { cn } from "@/lib/utils";
-import type { SheetCheck } from "@/lib/agenda/sheet";
 
 type Holiday = { name: string; blocksSchedule: boolean };
 
@@ -30,7 +28,6 @@ export function AppointmentWhenFields({
   time,
   onTimeChange,
   holiday,
-  sheet,
   clinicId,
   typeId,
 }: {
@@ -44,7 +41,6 @@ export function AppointmentWhenFields({
   time: string;
   onTimeChange: (time: string) => void;
   holiday?: Holiday | null;
-  sheet?: SheetCheck | null;
   /** For the strip's per-day free places. */
   clinicId: string;
   typeId: string;
@@ -157,7 +153,6 @@ export function AppointmentWhenFields({
             {holiday.blocksSchedule ? t("holidayClosed", { name: holiday.name }) : t("holidayInfo", { name: holiday.name })}
           </p>
         )}
-        <SheetNotice sheet={sheet ?? null} className="mb-2" />
         {slots.length === 0 ? (
           <SlotPicker slots={slots} value={time} onChange={onTimeChange} variant="chips" />
         ) : (

@@ -374,7 +374,6 @@
     "seriesStartInThePast": "La serie empieza hoy o después.",
     "seriesDayDoesNotFit": "El tren del {date} ya no cabe a su hora. No se agendó nada.",
     "seriesDaysInvalid": "Días de la serie no válidos.",
-    "sheetFull": "Lleno en la hoja del call center",
     "notAStartTime": "Este servicio solo empieza en punto: elige una hora entera",
     "outsideHours": "Fuera del horario del centro",
     "pastClosing": "Termina después del cierre del centro",
@@ -753,7 +752,6 @@
         "centro": "Centro",
         "personal": "Personal",
         "ehrIntegration": "Integración con el EHR",
-        "schedulingBridge": "Puente con Google Sheets",
         "pacientes": "Pacientes",
         "numeracion": "Numeración",
         "caja": "Caja",
@@ -769,8 +767,6 @@
       "ehr_habilitado_consultas": "Integración con el EHR en Consultas",
       "ehr_habilitado_servicios": "Integración con el EHR en Servicios",
       "ehr_bloquear_solo_nuevos": "Bloquear Presente solo a pacientes nuevos",
-      "scheduling_bridge_enabled": "Sincronización con Google Sheets encendida",
-      "scheduling_bridge_reverse_sync": "Sincronización inversa (escribir de vuelta)",
       "pacientes_sincronizacion_legado": "Sincronización con el legado",
       "pacientes_campos_obligatorios": "Campos obligatorios al dar de alta",
       "old_record_suggestion_enabled": "Sugerir récord nuevo por inactividad",
@@ -995,8 +991,7 @@
     "slot": {
       "free": "{n, plural, one {# libre} other {# libres}}",
       "full": "lleno",
-      "placeholder": "Elige una hora disponible",
-      "fullInSheet": "lleno en la hoja"
+      "placeholder": "Elige una hora disponible"
     },
     "rule": {
       "capacity": "Sin cupo (puestos o personal)",
@@ -1627,7 +1622,6 @@
     "constructorTableros": "Constructor de tableros",
     "appearance": "Apariencia",
     "tableroModulos": "Módulos de tablero",
-    "schedulingBridge": "Puente de citas del call-center",
     "configFactura": "Factura (encabezado/pie)",
     "devoluciones": "Devoluciones",
     "cajaConsultas": "Caja de consultas",
@@ -2697,7 +2691,6 @@
       "reopenPackageClosed": "El paquete ya no está activo: factura anulada, devuelta o protocolo cambiado",
       "reopenNotCancelled": "La sesión no está cancelada",
       "sessionSameDay": "Ya tiene otra sesión de este servicio hoy",
-      "sheetSlotTaken": "La hoja no tiene hueco a esa hora",
       "sessionDeleteBlocked": "No se puede borrar esta visita: ya tiene una hoja clínica guardada. Puedes cancelarla.",
       "no_package_to_attend": "No se puede asistir: el paciente no tiene sesiones disponibles de {service}.",
       "invalid_dose": "La dosis tiene que ser un número mayor que 0 (o vacía para un vial entero).",
@@ -5665,78 +5658,6 @@
   "configGuard": {
     "sinPermiso": "No tienes acceso a esta configuración. Es solo para administradores."
   },
-  "schedulingBridge": {
-    "title": "Puente de citas del call-center",
-    "description": "Sincroniza automáticamente las citas médicas agendadas por el call-center hacia nuestras citas. Estado, configuración y mapeo de médicos/agentes por centro.",
-    "status": {
-      "reachable": "Conectado",
-      "unreachable": "Sin conexión",
-      "enabled": "Puente activo",
-      "disabled": "Puente apagado",
-      "lastRun": "Última corrida",
-      "never": "Nunca ha corrido",
-      "ok": "OK",
-      "failed": "Falló",
-      "created": "{n} creadas",
-      "updated": "{n} actualizadas",
-      "cancelled": "{n} canceladas",
-      "runNow": "Sincronizar ahora",
-      "runNowTitle": "Sincronizar ahora",
-      "runNowHelp": "Fuerza una corrida fuera de horario para este centro, en el rango de fechas elegido.",
-      "from": "Desde",
-      "to": "Hasta",
-      "runNowSubmit": "Sincronizar",
-      "runNowNoCode": "Este centro no tiene código externo configurado todavía — configúralo abajo primero.",
-      "runNowRangeInvalid": "Elige un rango de 1 a {max} días.",
-      "runNowOk": "Sincronización lanzada."
-    },
-    "config": {
-      "title": "Configuración",
-      "enabled": "Puente activo",
-      "pollInterval": "Intervalo de sondeo (segundos)",
-      "workDays": "Días laborables",
-      "workStart": "Hora de inicio",
-      "workEnd": "Hora de fin",
-      "externalCode": "Código de centro externo",
-      "selectCode": "Elige un código",
-      "none": "Ninguno",
-      "sheetDownPolicy": "Si la hoja del call center no responde",
-      "sheetDownPolicyHelp": "Con la reserva en la hoja encendida: qué hacer al agendar si la hoja no contesta.",
-      "sheetDownPolicyAllow": "Avisar y agendar",
-      "sheetDownPolicyBlock": "Bloquear"
-    },
-    "doctorMappings": {
-      "title": "Mapeo de médicos",
-      "add": "+ Nuevo mapeo",
-      "externalName": "Nombre externo",
-      "doctor": "Médico real",
-      "selectDoctor": "Elige un médico",
-      "empty": "Sin mapeos de médicos todavía."
-    },
-    "agentMappings": {
-      "title": "Mapeo de agentes",
-      "add": "+ Nuevo mapeo",
-      "externalCode": "Código externo",
-      "agent": "Agente real",
-      "selectAgent": "Elige a alguien",
-      "provisional": "Provisional",
-      "empty": "Sin mapeos de agentes todavía."
-    },
-    "runs": {
-      "title": "Registro de corridas",
-      "started": "Inicio",
-      "finished": "Fin",
-      "result": "Resultado",
-      "ok": "OK",
-      "failed": "Falló",
-      "created": "Creadas",
-      "updated": "Actualizadas",
-      "cancelled": "Canceladas",
-      "skipped": "Omitidas",
-      "error": "Error",
-      "empty": "Sin corridas todavía."
-    }
-  },
   "personalFicha": {
     "title": "Personal",
     "subtitle": "Toda la ficha de cada persona en una sola pantalla.",
@@ -6526,15 +6447,6 @@
       "visionUnreadable": "No se pudo leer la imagen de la báscula",
       "visitTakesNoReadings": "Solo se puede vincular a una visita GLP-1"
     }
-  },
-  "sheet": {
-    "slotTaken": "Esa hora ya no tiene asiento en la hoja del call center",
-    "unavailable": "La hoja del call center no responde; no se agendó",
-    "unavailableWarn": "La hoja del call center no respondió; la cita se guardó aquí pero no en la hoja",
-    "noOwnerCode": "El paciente no tiene dueño de cartera con código en la hoja",
-    "ownerNoteFailed": "No se pudo anotar el dueño de cartera en la hoja",
-    "down": "La hoja del call center no responde: la disponibilidad puede no estar al día",
-    "noSeatDays": "Sin asiento en la hoja: {days}"
   },
   "oauthConsent": {
     "loading": "Cargando…",

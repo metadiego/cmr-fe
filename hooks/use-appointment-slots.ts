@@ -3,7 +3,6 @@
 import * as React from "react";
 
 import { getCuposLibres, type CuposLibres } from "@/lib/api/citas";
-import { cappedBySheet } from "@/lib/agenda/sheet";
 import type { Slot } from "@/components/agenda/slot-picker";
 import { useResource } from "@/hooks/use-resource";
 
@@ -22,7 +21,7 @@ export function useAppointmentSlots(clinicId: string, date: string, typeId: stri
   const slots: Slot[] = React.useMemo(() => {
     // The BE has sent the list as `slots` or `franjas`; never `.map` over undefined (it used to crash the dialog).
     const arr = data?.slots ?? data?.franjas ?? [];
-    return arr.map((s) => ({ time: s.time, vacios: s.free, cupo: s.capacity, enHoja: cappedBySheet(s) }));
+    return arr.map((s) => ({ time: s.time, vacios: s.free, cupo: s.capacity }));
   }, [data]);
   return {
     slots,
@@ -32,6 +31,5 @@ export function useAppointmentSlots(clinicId: string, date: string, typeId: stri
     // The picked day's holiday (BE handoff booking-availability-fixes §D): explains an empty picker
     // (`closedByHoliday`); the informative kind (not blocking) is shown too.
     holiday: data?.holidays?.[0] ?? null,
-    sheet: data?.sheet ?? null,
   };
 }

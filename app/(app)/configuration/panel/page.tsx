@@ -25,7 +25,7 @@ import { Switch } from "@/components/ui/switch";
 // a TODO lo que está prendido/apagado en el centro activo, agrupado por módulo. El panel SOLO lee;
 // cada ítem escribe pegándole a SU propio `metodo`+`ruta` (ver lib/api/configuracion-panel.ts) — no
 // hay un PUT genérico. `modulo` no es una lista fija del BE: lo que llegue se agrupa tal cual.
-const MODULO_ORDEN = ["centro", "personal", "ehrIntegration", "schedulingBridge", "pacientes", "numeracion"];
+const MODULO_ORDEN = ["centro", "personal", "ehrIntegration", "pacientes", "numeracion"];
 
 export default function PanelConfiguracionPage() {
   const t = useTranslations("configuracion.panel");
