@@ -7391,6 +7391,20 @@
     }
   },
   "therapyBooking": {
+    "move": {
+      "open": "Cambiar fecha y hora",
+      "title": "Cambiar fecha y hora",
+      "date": "Nueva fecha",
+      "submit": "Mover",
+      "moved": "Cita movida",
+      "reasonPh": "Motivo del cambio (opcional)",
+      "defaultReason": "Cambio de fecha desde Programar terapias",
+      "rejected": {
+        "past": "Ese día ya pasó.",
+        "sunday": "Los domingos el centro está cerrado.",
+        "taken": "Ese día ya está ocupado."
+      }
+    },
     "title": "Programar terapias",
     "therapies": "Terapias",
     "noneBookable": "No tiene terapias con sesiones disponibles. Pásalo por facturación para añadirlo.",

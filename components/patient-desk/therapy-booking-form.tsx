@@ -473,7 +473,7 @@ export function TherapyBookingForm({
         {/* lg:pt-4 matches the left panel's padding, so both step labels sit on one line. */}
         <div className="min-w-0 space-y-4 lg:pt-4">
           <StepLabel n={2}>{t("stepDates")}</StepLabel>
-          {patient && <PatientBookedList data={booked} nameOf={appointmentName} visitDates={new Set(rowDates)} />}
+          {patient && <PatientBookedList data={booked} nameOf={appointmentName} visitDates={new Set(rowDates)} center={center} />}
           <SeriesFrequency
             mode={mode}
             onMode={(m) => {

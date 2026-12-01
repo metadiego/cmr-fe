@@ -7391,6 +7391,20 @@
     }
   },
   "therapyBooking": {
+    "move": {
+      "open": "Change date and time",
+      "title": "Change date and time",
+      "date": "New date",
+      "submit": "Move",
+      "moved": "Appointment moved",
+      "reasonPh": "Reason for the change (optional)",
+      "defaultReason": "Date changed from Schedule therapies",
+      "rejected": {
+        "past": "That day has passed.",
+        "sunday": "The center is closed on Sundays.",
+        "taken": "That day is already taken."
+      }
+    },
     "title": "Book therapies",
     "therapies": "Therapies",
     "noneBookable": "No therapies with sessions left. Send them to billing to add one.",
