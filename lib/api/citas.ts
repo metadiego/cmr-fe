@@ -1,6 +1,5 @@
 import type { CitaEditPayload } from "@/lib/agenda/cita-edit-payload";
 import type { components, operations } from "./schema";
-import type { SheetCheck } from "@/lib/agenda/sheet";
 import { apiFetch, apiFetchPaged, apiFetchEnvelope, oneCenterPath } from "./client";
 import type { Paginated } from "./types";
 import { getCentrosDondePuedo } from "./centers";
@@ -420,8 +419,6 @@ export interface CuposLibres {
   // vez el 2-oct). Ambos opcionales; el FE lee el que venga (`slots ?? franjas`) para no romperse en el vaivén.
   slots?: SlotLibre[];
   franjas?: SlotLibre[];
-  // The call-center sheet (BE #521); a slot it tops comes with cappedBy 'hoja'.
-  sheet?: SheetCheck;
   // Festivo bloqueante ese día (BE handoff booking-availability-fixes §D, 2026-11-10): `slots`/`franjas`
   // ya viene vacío, esto es solo para EXPLICAR el vacío en vez de mostrar "sin horas" a secas. Festivo
   // informativo (no bloqueante): `closedByHoliday` es false y `holidays` igual trae el nombre.

@@ -228,7 +228,7 @@ export function TrainSeriesModal({
 
   // The day-specific errors get their own toast (which day and why); anything else gets the generic one.
   function bookError(err: unknown): boolean {
-    if (err instanceof ApiError && (err.code === "THERAPY_SERIES_DAY_DOES_NOT_FIT" || err.code === "FRONTDESK_SESSION_SAME_DAY" || err.code === "SHEET_SLOT_TAKEN")) {
+    if (err instanceof ApiError && (err.code === "THERAPY_SERIES_DAY_DOES_NOT_FIT" || err.code === "FRONTDESK_SESSION_SAME_DAY")) {
       const date = typeof err.data?.date === "string" ? err.data.date : undefined;
       const reasonKey = typeof err.data?.reasonKey === "string" ? err.data.reasonKey : undefined;
       const serviceId = typeof err.data?.serviceId === "string" ? err.data.serviceId : undefined;

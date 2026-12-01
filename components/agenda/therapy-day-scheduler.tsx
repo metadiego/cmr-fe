@@ -14,8 +14,6 @@ import { todayPR, inDaysPR } from "@/lib/format/fecha";
 import { ApiError } from "@/lib/api/types";
 import { getMyPreferences } from "@/lib/api/preferences";
 import { type Paciente } from "@/lib/api/pacientes";
-import { SheetNotice } from "@/components/agenda/sheet-notice";
-import { isSheetSlotTaken } from "@/lib/agenda/sheet";
 import { useResource } from "@/hooks/use-resource";
 import { holdsTheBooking } from "@/lib/agenda/booking/session-booked";
 import { RecurringBookingModal } from "@/components/agenda/recurring-booking-modal";
@@ -270,8 +268,6 @@ export function TherapyDayScheduler({
         upcomingRes.refresh();
         return true;
       }
-      // Generic toast from useSubmit; someone took the seat after the grid was drawn → redraw it.
-      if (isSheetSlotTaken(err)) trainRes.refresh();
       return false;
     },
   });
@@ -363,7 +359,6 @@ export function TherapyDayScheduler({
             </div>
           </div>
 
-          <SheetNotice sheet={train?.sheet} className="mb-2" />
           {!chosen.length ? (
             <p className="py-10 text-center text-sm text-muted-foreground">{t("pickCard")}</p>
           ) : (

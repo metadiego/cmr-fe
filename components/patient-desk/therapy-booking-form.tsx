@@ -348,7 +348,7 @@ export function TherapyBookingForm({
         avail.retry();
         return true;
       }
-      if (err.code === "SHEET_SLOT_TAKEN" || err.code === "FRONTDESK_SESSION_SAME_DAY") avail.retry();
+      if (err.code === "FRONTDESK_SESSION_SAME_DAY") avail.retry();
       return false;
     },
   });

@@ -157,7 +157,7 @@ export function CitaModal({
   });
 
   // One time, from the type's SLOTS that day; never blocking (hooks/use-appointment-slots.ts).
-  const { slots, loaded: slotsLoaded, duration: slotDuration, holiday: festivoHoy, sheet } = useAppointmentSlots(effectiveCentro, fechaSel, tipoCitaId);
+  const { slots, loaded: slotsLoaded, duration: slotDuration, holiday: festivoHoy } = useAppointmentSlots(effectiveCentro, fechaSel, tipoCitaId);
   // The hour really booked: a preset hour the day does not offer is dropped (lib/agenda/appointment-when.ts),
   // kept on edit and when it was picked on a calendar.
   const hora = chosenTime({
@@ -548,7 +548,6 @@ export function CitaModal({
               typeId={tipoCitaId}
               onTimeChange={onHoraChange}
               holiday={festivoHoy}
-              sheet={sheet}
             />
             {notices}
           </div>

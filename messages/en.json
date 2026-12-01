@@ -374,7 +374,6 @@
     "seriesStartInThePast": "A series starts today or later.",
     "seriesDayDoesNotFit": "The train of {date} no longer fits at its time. Nothing was booked.",
     "seriesDaysInvalid": "Invalid series days.",
-    "sheetFull": "Full on the call-center sheet",
     "notAStartTime": "This service only starts on the hour: pick a whole hour",
     "outsideHours": "Outside the center's hours",
     "pastClosing": "Ends after the center closes",
@@ -753,7 +752,6 @@
         "centro": "Center",
         "personal": "Staff",
         "ehrIntegration": "EHR integration",
-        "schedulingBridge": "Google Sheets bridge",
         "pacientes": "Patients",
         "numeracion": "Numbering",
         "caja": "Cash",
@@ -769,8 +767,6 @@
       "ehr_habilitado_consultas": "EHR integration in Consultations",
       "ehr_habilitado_servicios": "EHR integration in Services",
       "ehr_bloquear_solo_nuevos": "Block Present for new patients only",
-      "scheduling_bridge_enabled": "Google Sheets sync enabled",
-      "scheduling_bridge_reverse_sync": "Reverse sync (write back)",
       "pacientes_sincronizacion_legado": "Legacy sync",
       "pacientes_campos_obligatorios": "Required fields on intake",
       "old_record_suggestion_enabled": "Suggest a new record on inactivity",
@@ -995,8 +991,7 @@
     "slot": {
       "free": "{n, plural, one {# left} other {# free}}",
       "full": "full",
-      "placeholder": "Pick an available time",
-      "fullInSheet": "full on the sheet"
+      "placeholder": "Pick an available time"
     },
     "rule": {
       "capacity": "No room (stations or staff)",
@@ -1627,7 +1622,6 @@
     "constructorTableros": "Board builder",
     "appearance": "Appearance",
     "tableroModulos": "Board modules",
-    "schedulingBridge": "Call-center appointment bridge",
     "configFactura": "Invoice (header/footer)",
     "devoluciones": "Returns",
     "cajaConsultas": "Consultation cash",
@@ -2697,7 +2691,6 @@
       "reopenPackageClosed": "The package is no longer active: invoice voided, refunded or protocol changed",
       "reopenNotCancelled": "The session is not cancelled",
       "sessionSameDay": "There is already another session of this service today",
-      "sheetSlotTaken": "The sheet has no seat at that time",
       "sessionDeleteBlocked": "This visit cannot be deleted: it already has a saved clinical sheet. You can cancel it instead.",
       "no_package_to_attend": "Can't attend: the patient has no available {service} sessions.",
       "invalid_dose": "The dose must be a number greater than 0 (or empty for a whole vial).",
@@ -5664,78 +5657,6 @@
   "configGuard": {
     "sinPermiso": "You do not have access to this setting. Admins only."
   },
-  "schedulingBridge": {
-    "title": "Call-center appointment bridge",
-    "description": "Automatically syncs medical appointments scheduled by the call-center into our appointments. Status, configuration and doctor/agent mapping per center.",
-    "status": {
-      "reachable": "Connected",
-      "unreachable": "Unreachable",
-      "enabled": "Bridge on",
-      "disabled": "Bridge off",
-      "lastRun": "Last run",
-      "never": "Never run",
-      "ok": "OK",
-      "failed": "Failed",
-      "created": "{n} created",
-      "updated": "{n} updated",
-      "cancelled": "{n} cancelled",
-      "runNow": "Sync now",
-      "runNowTitle": "Sync now",
-      "runNowHelp": "Forces an off-schedule run for this center, over the chosen date range.",
-      "from": "From",
-      "to": "To",
-      "runNowSubmit": "Sync",
-      "runNowNoCode": "This center has no external code configured yet — set it below first.",
-      "runNowRangeInvalid": "Pick a range of 1 to {max} days.",
-      "runNowOk": "Sync launched."
-    },
-    "config": {
-      "title": "Configuration",
-      "enabled": "Bridge on",
-      "pollInterval": "Poll interval (seconds)",
-      "workDays": "Work days",
-      "workStart": "Start time",
-      "workEnd": "End time",
-      "externalCode": "External center code",
-      "selectCode": "Pick a code",
-      "none": "None",
-      "sheetDownPolicy": "If the call-center sheet does not respond",
-      "sheetDownPolicyHelp": "With the sheet reservation on: what to do when booking if the sheet does not answer.",
-      "sheetDownPolicyAllow": "Warn and book",
-      "sheetDownPolicyBlock": "Block"
-    },
-    "doctorMappings": {
-      "title": "Doctor mapping",
-      "add": "+ New mapping",
-      "externalName": "External name",
-      "doctor": "Real doctor",
-      "selectDoctor": "Pick a doctor",
-      "empty": "No doctor mappings yet."
-    },
-    "agentMappings": {
-      "title": "Agent mapping",
-      "add": "+ New mapping",
-      "externalCode": "External code",
-      "agent": "Real agent",
-      "selectAgent": "Pick someone",
-      "provisional": "Provisional",
-      "empty": "No agent mappings yet."
-    },
-    "runs": {
-      "title": "Run log",
-      "started": "Started",
-      "finished": "Finished",
-      "result": "Result",
-      "ok": "OK",
-      "failed": "Failed",
-      "created": "Created",
-      "updated": "Updated",
-      "cancelled": "Cancelled",
-      "skipped": "Skipped",
-      "error": "Error",
-      "empty": "No runs yet."
-    }
-  },
   "personalFicha": {
     "title": "Staff",
     "subtitle": "Each person's whole record on one screen.",
@@ -6525,15 +6446,6 @@
       "visionUnreadable": "The scale image could not be read",
       "visitTakesNoReadings": "Can only link to a GLP-1 visit"
     }
-  },
-  "sheet": {
-    "slotTaken": "That hour no longer has a seat on the call-center sheet",
-    "unavailable": "The call-center sheet is not answering; nothing was booked",
-    "unavailableWarn": "The call-center sheet did not answer; the appointment was saved here but not on the sheet",
-    "noOwnerCode": "The patient has no portfolio owner with a code on the sheet",
-    "ownerNoteFailed": "The portfolio owner could not be noted on the sheet",
-    "down": "The call-center sheet is not answering: availability may be out of date",
-    "noSeatDays": "No seat on the sheet: {days}"
   },
   "oauthConsent": {
     "loading": "Loading…",
