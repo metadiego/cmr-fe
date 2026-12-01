@@ -9,6 +9,7 @@ import type { Paginated } from "@/lib/api/types";
 import { useResource } from "@/hooks/use-resource";
 import { parseDayUTC } from "@/lib/format/fecha";
 import { buildRecibo } from "@/lib/factura/build-recibo";
+import { useCanSeeKitPrices } from "@/hooks/use-can-see-kit-prices";
 import { buildReceiptText } from "@/lib/print/receipt-labels";
 import { RECEIPT_LOGO_MAX_HEIGHT_MM, receiptToEscPos } from "@/lib/print/receipt-escpos";
 import { loadLogoRaster } from "@/lib/print/load-logo";
@@ -121,6 +122,7 @@ function InvoiceQuickView({ invoice, centro, onClose }: { invoice: Factura | nul
   const t = useTranslations("patients.hub");
   const tReceipt = useTranslations("receipt");
   const tRoot = useTranslations();
+  const canSeeKitPrices = useCanSeeKitPrices();
   const center = (invoice as { clinicId?: string } | null)?.clinicId ?? centro;
   const qs = center ? `centro=${encodeURIComponent(center)}` : "";
   // Same backup path as the invoice editor (components/facturacion/receipt-print-dialog.tsx): raw
@@ -130,7 +132,7 @@ function InvoiceQuickView({ invoice, centro, onClose }: { invoice: Factura | nul
   async function buildBackupBytes(): Promise<Uint8Array> {
     if (!invoice) throw new Error("no invoice");
     const r = await imprimirFactura(invoice.id, center);
-    const recibo = buildRecibo(r.invoice, {}, {}, r.quoteNumber ?? null);
+    const recibo = buildRecibo(r.invoice, {}, {}, r.quoteNumber ?? null, canSeeKitPrices);
     const logo = await loadLogoRaster(recibo.logoUrl ?? "/img/logo_cmr.png", RECEIPT_LOGO_MAX_HEIGHT_MM);
     return receiptToEscPos(recibo, buildReceiptText(tReceipt, tRoot), logo);
   }

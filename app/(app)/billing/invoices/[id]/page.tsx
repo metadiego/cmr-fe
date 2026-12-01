@@ -37,6 +37,7 @@ import { PersonalizarKitDialog } from "@/components/facturacion/personalizar-kit
 import { AddKitComponent } from "@/components/facturacion/add-kit-component";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
+import { KIT_PRICES_PERMISSION } from "@/hooks/use-can-see-kit-prices";
 import { getPaciente, type Paciente } from "@/lib/api/pacientes";
 import { PatientTodaySummaryButton } from "@/components/facturacion/resumen-paciente-panel";
 import { toastError } from "@/lib/api/errors";
@@ -100,7 +101,6 @@ import { InvoiceDetailSkeleton, DialogRowsSkeleton } from "@/components/facturac
 
 const n = (v: unknown) => Number(v ?? 0);
 const money = (v: unknown) => `$${n(v).toFixed(2)}`;
-
 
 export default function FacturacionPage() {
   const params = useParams<{ id: string }>();
@@ -223,7 +223,7 @@ export default function FacturacionPage() {
   async function buildBackupReceiptBytes(): Promise<Uint8Array> {
     const r = await imprimirFactura(id, centro);
     setFactura(r.invoice);
-    const reciboFinal = buildRecibo(r.invoice, diasCatalogo, clavePorFormaId, r.quoteNumber ?? presupuestoNum);
+    const reciboFinal = buildRecibo(r.invoice, diasCatalogo, clavePorFormaId, r.quoteNumber ?? presupuestoNum, can(KIT_PRICES_PERMISSION));
     const logo = await loadLogoRaster(reciboFinal.logoUrl ?? "/img/logo_cmr.png", RECEIPT_LOGO_MAX_HEIGHT_MM);
     return receiptToEscPos(reciboFinal, buildReceiptText(tReceipt, tRoot), logo);
   }
@@ -257,7 +257,7 @@ export default function FacturacionPage() {
   // Mapa formaPagoId → clave (del catálogo) para traducir las formas de pago en el recibo.
   const clavePorFormaId: Record<string, string> = {};
   formas.forEach((f) => { if (f.slug) clavePorFormaId[f.id] = f.slug; });
-  const recibo = buildRecibo(factura, diasCatalogo, clavePorFormaId, presupuestoNum);
+  const recibo = buildRecibo(factura, diasCatalogo, clavePorFormaId, presupuestoNum, can(KIT_PRICES_PERMISSION));
   // Un borrador con saldo pendiente es un PRESUPUESTO (no se emite al imprimir). Rige el rótulo del botón.
   const esPresupuesto = estado === "borrador" && n(factura.total) - n(factura.paidAmount) > 0.005;
   const numeroFactura = factura.number != null ? `${factura.series ? `${factura.series}-` : "F"}${factura.number}` : null;
