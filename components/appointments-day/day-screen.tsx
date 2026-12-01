@@ -223,6 +223,7 @@ export function AppointmentsDayScreen() {
             subtitle={[where, dayText].filter(Boolean).join(" · ")}
             fileParts={[t("title"), where, params.date]}
             disabled={rows.length === 0}
+            menu
             csv={() =>
               dayListCsv(rows, {
                 t,

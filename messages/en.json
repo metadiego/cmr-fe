@@ -179,6 +179,7 @@
     "print": "Print",
     "printNothingToPrint": "There is nothing to print yet. Wait for the report to load and try again.",
     "printFailed": "Could not prepare the print. Try again.",
+    "export": "Export",
     "csv": "CSV",
     "printedBy": "Printed by {who} · {when}",
     "email": "Email",
