@@ -21,7 +21,13 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { useCanInCenter } from "@/hooks/use-can-in-center"
 import { useResource } from "@/hooks/use-resource"
 import type { DayListRow } from "@/lib/api/appointments-day"
-import { getTiposCita, listCitasEveryCenter } from "@/lib/api/citas"
+import {
+  citasReadableCenterIds,
+  getTiposCita,
+  listCitasRango,
+} from "@/lib/api/citas"
+import { listSesionesRango } from "@/lib/api/frontdesk"
+import { ErrorState } from "@/components/kit/panel"
 import { getPaciente, type Paciente } from "@/lib/api/pacientes"
 import { getHistorialPaciente } from "@/lib/api/patient-therapy-history"
 import {
@@ -34,16 +40,17 @@ import {
   NOTE_MAX,
   noteCheck,
   noteLines,
+  mergeVisits,
   otherVisitNotes,
   splitVisits,
-  visitStage,
+  visitWindow,
   type PanelVisit,
 } from "@/lib/appointments-day/patient-panel"
 import { cn } from "@/lib/utils"
 
 // The Citas row's patient (owner, 01-dic-2026): who they are, the notes, and adding a note in one step.
 // Notes live on each visit (the backend has no patient-level notes): a new note is appended to THIS
-// row's appointment or session; the notes of the patient's other medical appointments are listed below.
+// row's appointment or session; the notes of the patient's other appointments and sessions are listed below.
 export function PatientDialog({
   row,
   today,
@@ -78,9 +85,9 @@ function PatientDialogBody({ row, today }: { row: DayListRow; today: string }) {
     () => getVisitNotes(row.kind, row.id, row.centerId),
     [row.kind, row.id, row.centerId]
   )
-  const visitsRes = useResource<PanelVisit[]>(
-    () => loadVisits(patientId),
-    [patientId]
+  const visitsRes = useResource<{ visits: PanelVisit[]; partial: boolean }>(
+    () => loadVisits(patientId, today),
+    [patientId, today]
   )
   // The note just added shows at once (the backend answers the whole notes field).
   const [notes, setNotes] = React.useState<string | null | undefined>(undefined)
@@ -92,7 +99,9 @@ function PatientDialogBody({ row, today }: { row: DayListRow; today: string }) {
         : null
 
   const patient = patientRes.state.kind === "ok" ? patientRes.state.data : null
-  const visits = visitsRes.state.kind === "ok" ? visitsRes.state.data : []
+  const visits =
+    visitsRes.state.kind === "ok" ? visitsRes.state.data.visits : []
+  const partial = visitsRes.state.kind === "ok" && visitsRes.state.data.partial
   const others = otherVisitNotes(visits, row.id)
   const { upcoming, recent } = splitVisits(visits, today)
 
@@ -143,9 +152,7 @@ function PatientDialogBody({ row, today }: { row: DayListRow; today: string }) {
             {notesRes.state.kind === "loading" && notes === undefined ? (
               <Skeleton className="h-4 w-2/3" />
             ) : notesRes.state.kind === "fail" && notes === undefined ? (
-              <p className="text-sm text-destructive">
-                {notesRes.state.message}
-              </p>
+              <ErrorState message={notesRes.state.message} />
             ) : (
               <NoteList lines={noteLines(current)} empty={t("noNotes")} />
             )}
@@ -173,14 +180,17 @@ function PatientDialogBody({ row, today }: { row: DayListRow; today: string }) {
               <Skeleton className="h-4 w-1/3" />
             </div>
           ) : visitsRes.state.kind === "fail" ? (
-            <p className="text-sm text-destructive">
-              {visitsRes.state.message}
-            </p>
+            <ErrorState message={visitsRes.state.message} />
           ) : (
-            <div className="grid gap-6 sm:grid-cols-2">
-              <VisitList title={t("recent")} visits={recent} />
-              <VisitList title={t("upcoming")} visits={upcoming} />
-            </div>
+            <>
+              {partial && (
+                <p className="text-xs text-muted-foreground">{t("partial")}</p>
+              )}
+              <div className="grid gap-6 sm:grid-cols-2">
+                <VisitList title={t("recent")} visits={recent} />
+                <VisitList title={t("upcoming")} visits={upcoming} />
+              </div>
+            </>
           )}
         </section>
       </div>
@@ -188,39 +198,46 @@ function PatientDialogBody({ row, today }: { row: DayListRow; today: string }) {
   )
 }
 
-/** The patient's medical appointments (with their notes) and therapy history, every readable clinic. */
-async function loadVisits(patientId: string): Promise<PanelVisit[]> {
-  const [citas, types, therapies] = await Promise.all([
-    listCitasEveryCenter({ patientId, limit: 100 }).then((r) => r.items ?? []),
-    getTiposCita().catch(() => []),
-    getHistorialPaciente(patientId).catch(() => []),
+/**
+ * The patient's visits in `visitWindow` (a year back, six months ahead), every readable clinic: medical
+ * appointments paged in full (`listCitasRango`) and therapy sessions, each with its own notes; service
+ * names from the therapy history. Each read fails on its own (`partial`) so one clinic or one kind
+ * that fails does not hide the rest; all of them failing is an error.
+ */
+async function loadVisits(
+  patientId: string,
+  today: string
+): Promise<{ visits: PanelVisit[]; partial: boolean }> {
+  const { from, to } = visitWindow(today)
+  const [appointments, sessions, types, history] = await Promise.allSettled([
+    citasReadableCenterIds().then((centerIds) =>
+      listCitasRango({ from, to, patientId, centerIds })
+    ),
+    listSesionesRango({ desde: from, hasta: to, pacienteId: patientId }),
+    getTiposCita(),
+    getHistorialPaciente(patientId),
   ])
-  const typeName = new Map(types.map((x) => [x.id, x.name]))
-  return [
-    ...citas.map(
-      (c): PanelVisit => ({
-        id: c.id,
-        kind: "medical",
-        date: c.date,
-        time: c.time,
-        label: typeName.get(c.appointmentTypeId) ?? null,
-        stage: visitStage(c),
-        notes: c.notes,
-        clinicName: c.clinicName ?? null,
-      })
-    ),
-    ...therapies.map(
-      (s): PanelVisit => ({
-        id: s.id,
-        kind: "service",
-        date: s.date,
-        time: null,
-        label: s.serviceName,
-        stage: visitStage(s),
-        notes: null,
-      })
-    ),
-  ]
+  if (appointments.status === "rejected" && sessions.status === "rejected")
+    throw appointments.reason
+  const ok = <T,>(r: PromiseSettledResult<T>, empty: T) =>
+    r.status === "fulfilled" ? r.value : empty
+  return {
+    visits: mergeVisits({
+      appointments: ok(appointments, []).map((c) => ({
+        ...c,
+        // v2 renames notas → notes; the generated type may lag behind.
+        notes: (c as { notes?: string | null }).notes ?? null,
+      })),
+      sessions: ok(sessions, []).map((s) => ({
+        ...s,
+        notes: (s as { notes?: string | null }).notes ?? null,
+      })),
+      typeNames: new Map(ok(types, []).map((x) => [x.id, x.name])),
+      sessionLabels: new Map(ok(history, []).map((h) => [h.id, h.serviceName])),
+    }),
+    partial:
+      appointments.status === "rejected" || sessions.status === "rejected",
+  }
 }
 
 /** The add-note box: appended to the row's appointment or session, where the person may change it. */

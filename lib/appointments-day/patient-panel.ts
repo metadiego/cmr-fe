@@ -77,3 +77,77 @@ export function visitStage(row: {
 }): string | null {
   return row.careStatus ?? row.bookingStatus ?? null
 }
+
+/** The window of visits the dialog reads: one year back and six months ahead of the center's day. */
+export function visitWindow(today: string): { from: string; to: string } {
+  const shift = (years: number, months: number) => {
+    const [y, m, d] = today.split("-").map(Number)
+    const at = new Date(Date.UTC(y + years, m - 1 + months, d))
+    return at.toISOString().slice(0, 10)
+  }
+  return { from: shift(-1, 0), to: shift(0, 6) }
+}
+
+/** A medical appointment as the dialog reads it (GET appointments, v2 keys). */
+export interface VisitAppointment {
+  id: string
+  date: string
+  time: string | null
+  appointmentTypeId: string | null
+  bookingStatus?: string | null
+  careStatus?: string | null
+  notes?: string | null
+  clinicName?: string | null
+}
+
+/** A therapy session as the dialog reads it (GET frontdesk/sessions?patientId=, v2 keys). */
+export interface VisitSession {
+  id: string
+  date: string
+  time: string | null
+  serviceId: string
+  bookingStatus?: string | null
+  careStatus?: string | null
+  notes?: string | null
+  clinicName?: string | null
+}
+
+/**
+ * Both kinds of visit, each with its own notes (review of cmr-fe #179: a session's notes were dropped).
+ * `typeNames`: appointment type id → name. `sessionLabels`: session id → its service's name (from the
+ * patient's therapy history, which names the service; the session list does not).
+ */
+export function mergeVisits(p: {
+  appointments: readonly VisitAppointment[]
+  sessions: readonly VisitSession[]
+  typeNames: ReadonlyMap<string, string>
+  sessionLabels: ReadonlyMap<string, string | null>
+}): PanelVisit[] {
+  return [
+    ...p.appointments.map(
+      (a): PanelVisit => ({
+        id: a.id,
+        kind: "medical",
+        date: a.date,
+        time: a.time,
+        label:
+          (a.appointmentTypeId && p.typeNames.get(a.appointmentTypeId)) || null,
+        stage: visitStage(a),
+        notes: a.notes ?? null,
+        clinicName: a.clinicName ?? null,
+      })
+    ),
+    ...p.sessions.map(
+      (s): PanelVisit => ({
+        id: s.id,
+        kind: "service",
+        date: s.date,
+        time: s.time,
+        label: p.sessionLabels.get(s.id) ?? null,
+        stage: visitStage(s),
+        notes: s.notes ?? null,
+        clinicName: s.clinicName ?? null,
+      })
+    ),
+  ]
+}

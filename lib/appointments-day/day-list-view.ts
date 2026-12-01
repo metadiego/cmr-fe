@@ -4,6 +4,7 @@
 
 import { STAGE_ORDER } from "../lifecycle/stage-order.ts"
 import {
+  countsAsBooked,
   isConfirmedRow,
   rowStatus,
   typeBadge,
@@ -34,7 +35,12 @@ export function filterDayListView(
       const stage = rowStage(r)
       if (!stage || !statuses.has(stage)) return false
     }
-    if (f.confirmed !== null && isConfirmed(r) !== f.confirmed) return false
+    // Like the Confirmados card: a cancelled or rescheduled row is neither confirmed nor one to call.
+    if (
+      f.confirmed !== null &&
+      (!countsAsBooked(r) || isConfirmed(r) !== f.confirmed)
+    )
+      return false
     return true
   })
 }
@@ -94,8 +100,10 @@ export function daySortValue(
     case "phone":
       return digits(row.patient.phone) || null
     case "type": {
+      // A medical row with no type name shows its kind's badge (Nueva / Seguimiento): sort by that kind
+      // rather than as empty (review of cmr-fe #179).
       const b = typeBadge(row)
-      return b.label?.trim() || null
+      return b.label?.trim() || b.kind
     }
     case "clinic":
       return clinicNames?.get(row.centerId) ?? null
@@ -110,6 +118,7 @@ export function daySortValue(
     }
     case "confirm":
       // Not confirmed first ascending: the ones still to call.
+      if (!countsAsBooked(row)) return null
       return isConfirmed(row) ? 1 : 0
   }
 }

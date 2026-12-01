@@ -74,3 +74,48 @@ test("a visit shows its care stage once arrived, else its booking stage", () => 
   assert.equal(visitStage({ bookingStatus: "booked", careStatus: null }), "booked")
   assert.equal(visitStage({}), null)
 })
+
+test("the dialog's visits merge medical appointments and therapy sessions, both with their notes (review)", async () => {
+  const { mergeVisits } = await import("./patient-panel.ts")
+  const out = mergeVisits({
+    appointments: [
+      {
+        id: "a1",
+        date: "2026-11-20",
+        time: "09:00",
+        appointmentTypeId: "t1",
+        bookingStatus: "arrived",
+        careStatus: "done",
+        notes: "llamó",
+        clinicName: "CMR Bayamon",
+      },
+    ],
+    sessions: [
+      {
+        id: "s1",
+        date: "2026-11-28",
+        time: "10:30",
+        serviceId: "svc",
+        bookingStatus: "booked",
+        careStatus: null,
+        notes: "[SMS 11/28] llego tarde",
+        clinicName: null,
+      },
+    ],
+    typeNames: new Map([["t1", "Consulta seguimiento"]]),
+    sessionLabels: new Map([["s1", "LÁSER"]]),
+  })
+  assert.deepEqual(
+    out.map((v) => [v.id, v.kind, v.label, v.stage, v.notes, v.time]),
+    [
+      ["a1", "medical", "Consulta seguimiento", "done", "llamó", "09:00"],
+      ["s1", "service", "LÁSER", "booked", "[SMS 11/28] llego tarde", "10:30"],
+    ]
+  )
+})
+
+test("the dialog's visit window: one year back, six months ahead of the center's day", async () => {
+  const { visitWindow } = await import("./patient-panel.ts")
+  assert.deepEqual(visitWindow("2026-12-01"), { from: "2025-12-01", to: "2027-06-01" })
+  assert.deepEqual(visitWindow("2024-02-29"), { from: "2023-03-01", to: "2024-08-29" })
+})

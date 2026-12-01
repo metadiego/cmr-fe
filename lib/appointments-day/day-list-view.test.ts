@@ -167,7 +167,7 @@ test("records sort as numbers (9332 before 103247); no-time rows go last; ties k
   ])
 })
 
-test("status sorts in lifecycle order; clinic sorts by the clinic's name; confirm puts the unconfirmed first", () => {
+test("status sorts in lifecycle order; clinic sorts by the clinic's name; confirm puts the unconfirmed first, cancelled last", () => {
   const rows = [
     row({ id: "x", bookingStatus: "cancelled", centerId: "c2" }),
     row({ id: "y", bookingStatus: "confirmed", centerId: "c1" }),
@@ -186,10 +186,11 @@ test("status sorts in lifecycle order; clinic sorts by the clinic's name; confir
     ids(sortDayList(rows, { key: "clinic", dir: "asc" }, names)),
     ["x", "w", "y"]
   )
+  // The cancelled row is neither to call nor confirmed: it sorts last (review of cmr-fe #179).
   assert.deepEqual(ids(sortDayList(rows, { key: "confirm", dir: "asc" })), [
-    "x",
     "w",
     "y",
+    "x",
   ])
 })
 
@@ -253,4 +254,29 @@ test("a phone field holding several numbers splits into one per line", async () 
   assert.deepEqual(splitPhones("+17875974125"), ["+17875974125"])
   assert.deepEqual(splitPhones("  "), [])
   assert.deepEqual(splitPhones(null), [])
+})
+
+test("Confirmada leaves out cancelled and rescheduled rows, as the Confirmados card does (review)", () => {
+  const rows = [
+    row({ id: "ok", bookingStatus: "confirmed" }),
+    row({ id: "cancelled-was-confirmed", bookingStatus: "cancelled", confirmedAt: "2026-12-01T10:00:00Z" }),
+    row({ id: "cancelled", bookingStatus: "cancelled" }),
+    row({ id: "rescheduled", bookingStatus: "rescheduled" }),
+    row({ id: "to-call", bookingStatus: "booked" }),
+  ]
+  assert.deepEqual(ids(filterDayListView(rows, { statuses: [], confirmed: true })), ["ok"])
+  assert.deepEqual(ids(filterDayListView(rows, { statuses: [], confirmed: false })), ["to-call"])
+  // No Confirmada filter: every row stays (Ver canceladas decides about cancelled ones).
+  assert.equal(filterDayListView(rows, { statuses: [], confirmed: null }).length, 5)
+  // Sorting by Confirmar: the ones to call first, cancelled ones last.
+  assert.deepEqual(ids(sortDayList(rows, { key: "confirm", dir: "asc" })).slice(0, 2), ["to-call", "ok"])
+})
+
+test("sorting by Tipo: a medical row with no label sorts by its kind, not last (review)", () => {
+  const rows = [
+    row({ id: "label", typeLabel: "Zeta" }),
+    row({ id: "nolabel", typeLabel: null, isNewPatientType: false }),
+  ]
+  // "followUp" < "Zeta" (accent/case-insensitive compare): the unlabeled row is not forced last.
+  assert.deepEqual(ids(sortDayList(rows, { key: "type", dir: "asc" })), ["nolabel", "label"])
 })

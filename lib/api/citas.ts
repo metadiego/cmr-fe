@@ -117,6 +117,7 @@ export async function listCitasRango(params: {
   from: string;
   to: string;
   doctorId?: string;
+  patientId?: string; // one patient's appointments in the range (Citas patient dialog)
   centroId?: string; // the center picked on the screen
   centerIds?: string[];
 }): Promise<Cita[]> {

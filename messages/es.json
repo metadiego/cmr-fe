@@ -7617,7 +7617,8 @@
       "visits": "Citas",
       "upcoming": "Próximas",
       "recent": "Recientes",
-      "noVisits": "Ninguna."
+      "noVisits": "Ninguna.",
+      "partial": "Algunas citas no se pudieron cargar; se muestran las demás."
     },
     "kpi": {
       "booked": "Citados",

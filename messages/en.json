@@ -7617,7 +7617,8 @@
       "visits": "Appointments",
       "upcoming": "Upcoming",
       "recent": "Recent",
-      "noVisits": "None."
+      "noVisits": "None.",
+      "partial": "Some appointments could not be loaded; the rest are shown."
     },
     "kpi": {
       "booked": "Booked",

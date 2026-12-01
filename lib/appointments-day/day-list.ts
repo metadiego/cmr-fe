@@ -405,6 +405,11 @@ export interface DayKpis {
 
 const NOT_BOOKED = new Set<BookingStatus | null>(["cancelled", "rescheduled"])
 
+/** Still a booking of the day (not cancelled, not rescheduled): what the Citados card counts. */
+export function countsAsBooked(r: Pick<DayListRow, "bookingStatus">): boolean {
+  return !NOT_BOOKED.has(r.bookingStatus)
+}
+
 /**
  * Confirmed, as the Confirmados card counts it and the screen's «Confirmada» filter keeps it (one rule,
  * so they never disagree): confirmed now, confirmed before arriving (`confirmedAt`), or already at the
@@ -425,7 +430,7 @@ export function isConfirmedRow(
 export function dayKpis(rows: readonly DayListRow[]): DayKpis {
   const out: DayKpis = { booked: 0, confirmed: 0, arrived: 0, attended: 0 }
   for (const r of rows) {
-    if (NOT_BOOKED.has(r.bookingStatus)) continue
+    if (!countsAsBooked(r)) continue
     out.booked++
     const hasArrived = r.bookingStatus === "arrived" || r.careStatus !== null
     const attended = r.careStatus === "done"
