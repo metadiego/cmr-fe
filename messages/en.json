@@ -7612,7 +7612,7 @@
       "thisVisit": "This appointment",
       "otherVisits": "Other appointments",
       "noNotes": "No notes yet.",
-      "placeholder": "Write a note for this appointment…",
+      "placeholder": "Write a note about the patient…",
       "hint": "{n}/{max} · ⌘/Ctrl + Enter to add",
       "tooLong": "At most {max} characters.",
       "add": "Add note",
@@ -7623,7 +7623,12 @@
       "upcoming": "Upcoming",
       "recent": "Recent",
       "noVisits": "None.",
-      "partial": "Some appointments could not be loaded; the rest are shown."
+      "partial": "Some appointments could not be loaded; the rest are shown.",
+      "aboutThisVisit": "About this appointment",
+      "system": "System",
+      "visitOf": "Appointment of {date}",
+      "otherVisit": "Another appointment",
+      "olderNotes": "Earlier appointment notes ({n})"
     },
     "kpi": {
       "booked": "Booked",

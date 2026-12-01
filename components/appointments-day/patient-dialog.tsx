@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { useFormatter, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { LinkSquare02Icon } from "@hugeicons/core-free-icons"
 
@@ -14,11 +14,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { Textarea } from "@/components/ui/textarea"
-import { StatusBadge } from "@/components/kit/status-badge"
-import { useSubmit } from "@/components/kit/use-submit"
 import { Skeleton } from "@/components/ui/skeleton"
-import { useCanInCenter } from "@/hooks/use-can-in-center"
+import { ErrorState } from "@/components/kit/panel"
+import { StatusBadge } from "@/components/kit/status-badge"
+import {
+  PatientNotesSection,
+  useVisitDate,
+} from "@/components/appointments-day/patient-notes-section"
 import { useResource } from "@/hooks/use-resource"
 import type { DayListRow } from "@/lib/api/appointments-day"
 import {
@@ -27,30 +29,17 @@ import {
   listCitasRango,
 } from "@/lib/api/citas"
 import { listSesionesRango } from "@/lib/api/frontdesk"
-import { ErrorState } from "@/components/kit/panel"
 import { getPaciente, type Paciente } from "@/lib/api/pacientes"
 import { getHistorialPaciente } from "@/lib/api/patient-therapy-history"
 import {
-  addAppointmentNote,
-  addSessionNote,
-  getVisitNotes,
-} from "@/lib/api/record-notes"
-import { parseDayUTC } from "@/lib/format/fecha"
-import {
-  NOTE_MAX,
-  noteCheck,
-  noteLines,
   mergeVisits,
-  otherVisitNotes,
   splitVisits,
   visitWindow,
   type PanelVisit,
 } from "@/lib/appointments-day/patient-panel"
-import { cn } from "@/lib/utils"
 
-// The Citas row's patient (owner, 01-dic-2026): who they are, the notes, and adding a note in one step.
-// Notes live on each visit (the backend has no patient-level notes): a new note is appended to THIS
-// row's appointment or session; the notes of the patient's other appointments and sessions are listed below.
+// The Citas row's patient (owner, 01-dic-2026): who they are, their notes (PatientNotesSection: the
+// patient's notes with author, cmr-be #792), and their recent and upcoming visits.
 export function PatientDialog({
   row,
   today,
@@ -81,28 +70,14 @@ function PatientDialogBody({ row, today }: { row: DayListRow; today: string }) {
     () => getPaciente(patientId, row.centerId),
     [patientId, row.centerId]
   )
-  const notesRes = useResource<string | null>(
-    () => getVisitNotes(row.kind, row.id, row.centerId),
-    [row.kind, row.id, row.centerId]
-  )
   const visitsRes = useResource<{ visits: PanelVisit[]; partial: boolean }>(
     () => loadVisits(patientId, today),
     [patientId, today]
   )
-  // The note just added shows at once (the backend answers the whole notes field).
-  const [notes, setNotes] = React.useState<string | null | undefined>(undefined)
-  const current =
-    notes !== undefined
-      ? notes
-      : notesRes.state.kind === "ok"
-        ? notesRes.state.data
-        : null
-
   const patient = patientRes.state.kind === "ok" ? patientRes.state.data : null
   const visits =
     visitsRes.state.kind === "ok" ? visitsRes.state.data.visits : []
   const partial = visitsRes.state.kind === "ok" && visitsRes.state.data.partial
-  const others = otherVisitNotes(visits, row.id)
   const { upcoming, recent } = splitVisits(visits, today)
 
   return (
@@ -142,35 +117,7 @@ function PatientDialogBody({ row, today }: { row: DayListRow; today: string }) {
           <Fact label={t("clinic")}>{patient?.clinicName ?? "—"}</Fact>
         </dl>
 
-        <section className="space-y-3">
-          <h3 className="text-sm font-semibold">{t("notes")}</h3>
-          <AddNote row={row} onAdded={setNotes} />
-          <div className="space-y-1.5">
-            <p className="text-xs font-medium text-muted-foreground">
-              {t("thisVisit")}
-            </p>
-            {notesRes.state.kind === "loading" && notes === undefined ? (
-              <Skeleton className="h-4 w-2/3" />
-            ) : notesRes.state.kind === "fail" && notes === undefined ? (
-              <ErrorState message={notesRes.state.message} />
-            ) : (
-              <NoteList lines={noteLines(current)} empty={t("noNotes")} />
-            )}
-          </div>
-          {others.length > 0 && (
-            <div className="space-y-3">
-              <p className="text-xs font-medium text-muted-foreground">
-                {t("otherVisits")}
-              </p>
-              {others.map(({ visit, lines }) => (
-                <div key={visit.id} className="space-y-1">
-                  <VisitHeading visit={visit} />
-                  <NoteList lines={lines} empty="" />
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
+        <PatientNotesSection row={row} visits={visits} />
 
         <section className="space-y-3">
           <h3 className="text-sm font-semibold">{t("visits")}</h3>
@@ -240,73 +187,6 @@ async function loadVisits(
   }
 }
 
-/** The add-note box: appended to the row's appointment or session, where the person may change it. */
-function AddNote({
-  row,
-  onAdded,
-}: {
-  row: DayListRow
-  onAdded: (notes: string | null) => void
-}) {
-  const t = useTranslations("appointmentsDay.patientDialog")
-  const canAdd = useCanInCenter(
-    row.kind === "medical" ? "appointments.update" : "frontdesk.update",
-    row.centerId
-  )
-  const [text, setText] = React.useState("")
-  const check = noteCheck(text)
-  const { submitting, submit } = useSubmit(
-    () =>
-      row.kind === "medical"
-        ? addAppointmentNote(row.id, text.trim(), row.centerId)
-        : addSessionNote(row.id, text.trim(), row.centerId),
-    {
-      successMessage: t("added"),
-      onSuccess: (r) => {
-        setText("")
-        onAdded(r.notes)
-      },
-    }
-  )
-  if (canAdd === false)
-    return <p className="text-sm text-muted-foreground">{t("cannotAdd")}</p>
-  const disabled = canAdd === null || check.empty || check.tooLong || submitting
-  return (
-    <div className="space-y-2">
-      <Textarea
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        onKeyDown={(e) => {
-          // ⌘/Ctrl + Enter adds; Enter alone is a new line.
-          if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-            e.preventDefault()
-            if (!disabled) void submit()
-          }
-        }}
-        placeholder={t("placeholder")}
-        aria-label={t("placeholder")}
-        rows={3}
-        autoFocus
-      />
-      <div className="flex items-center justify-between gap-3">
-        <span
-          className={cn(
-            "text-xs tabular-nums",
-            check.tooLong ? "text-destructive" : "text-muted-foreground"
-          )}
-        >
-          {check.tooLong
-            ? t("tooLong", { max: NOTE_MAX })
-            : t("hint", { n: text.trim().length, max: NOTE_MAX })}
-        </span>
-        <Button size="sm" onClick={() => void submit()} disabled={disabled}>
-          {submitting ? t("adding") : t("add")}
-        </Button>
-      </div>
-    </div>
-  )
-}
-
 function Fact({
   label,
   children,
@@ -319,44 +199,6 @@ function Fact({
       <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
       <dd className="truncate text-sm tabular-nums">{children}</dd>
     </div>
-  )
-}
-
-function NoteList({ lines, empty }: { lines: string[]; empty: string }) {
-  if (lines.length === 0)
-    return empty ? (
-      <p className="text-sm text-muted-foreground">{empty}</p>
-    ) : null
-  return (
-    <ul className="space-y-1">
-      {lines.map((l, i) => (
-        <li
-          key={i}
-          className="rounded-md border bg-muted/30 px-3 py-1.5 text-sm whitespace-pre-wrap"
-        >
-          {l}
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-function useVisitDate() {
-  const format = useFormatter()
-  return (v: PanelVisit) => {
-    const d = parseDayUTC(v.date)
-    const day = d ? format.dateTime(d, "dayWeekdayShort") : v.date
-    return v.time ? `${day} · ${v.time}` : day
-  }
-}
-
-function VisitHeading({ visit }: { visit: PanelVisit }) {
-  const when = useVisitDate()
-  return (
-    <p className="text-xs text-muted-foreground tabular-nums">
-      {when(visit)}
-      {visit.label && ` · ${visit.label}`}
-    </p>
   )
 }
 

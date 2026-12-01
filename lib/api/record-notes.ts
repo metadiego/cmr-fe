@@ -1,32 +1,9 @@
 import { apiFetch } from "./client";
 
-// Notes on one visit (cmr-be: POST appointments/:id/notes, POST frontdesk/sessions/:id/notes). The
-// backend appends the text (trimmed, 1-500 characters) on its own line after the existing notes and
-// answers { id, notes }. Checked in the visit's own center: appointments.update for a medical
-// appointment, frontdesk.update for a therapy session. There are no patient-level notes.
+// The old per-visit notes: one free text per appointment or session, no author (the SMS replies land
+// there through POST appointments|frontdesk/sessions/:id/notes). Read only here: new notes are patient
+// notes with an author (lib/api/patient-notes.ts, cmr-be #792).
 
-export interface VisitNotes {
-  id: string;
-  notes: string | null;
-}
-
-/** Appends a note to a medical appointment; `centerId` is the appointment's center. */
-export function addAppointmentNote(id: string, text: string, centerId: string): Promise<VisitNotes> {
-  return apiFetch<VisitNotes>(
-    `/appointments/${encodeURIComponent(id)}/notes`,
-    { method: "POST", body: JSON.stringify({ text }) },
-    centerId,
-  );
-}
-
-/** Appends a note to a therapy session; `centerId` is the session's center. */
-export function addSessionNote(id: string, text: string, centerId: string): Promise<VisitNotes> {
-  return apiFetch<VisitNotes>(
-    `/frontdesk/sessions/${encodeURIComponent(id)}/notes`,
-    { method: "POST", body: JSON.stringify({ text }) },
-    centerId,
-  );
-}
 
 /** A visit's current notes, read in its own center (GET appointments/:id or frontdesk/sessions/:id). */
 export async function getVisitNotes(

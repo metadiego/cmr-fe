@@ -2,8 +2,6 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 
 import {
-  NOTE_MAX,
-  noteCheck,
   noteLines,
   otherVisitNotes,
   splitVisits,
@@ -34,13 +32,6 @@ test("a notes field reads as one line per appended note; blank lines and spaces 
   ])
   assert.deepEqual(noteLines(null), [])
   assert.deepEqual(noteLines(""), [])
-})
-
-test("a note must have text and fit the backend's 500 characters (trimmed)", () => {
-  assert.deepEqual(noteCheck("   "), { empty: true, tooLong: false })
-  assert.deepEqual(noteCheck(" hola "), { empty: false, tooLong: false })
-  assert.deepEqual(noteCheck(` ${"x".repeat(NOTE_MAX)} `), { empty: false, tooLong: false })
-  assert.deepEqual(noteCheck("x".repeat(NOTE_MAX + 1)), { empty: false, tooLong: true })
 })
 
 test("upcoming = today onwards soonest first; recent = before today newest first; capped", () => {
