@@ -6039,7 +6039,22 @@
       "skillsNotConfigured": "Nadie tiene esta terapia configurada — ve a Personal → capacidades",
       "chipFull": "{service} {turn} · {min} min",
       "overdueBadge": "{n} en terapia atrasados — ya pasó el tiempo estimado sin marcarse asistido",
-      "overdueFilterToggle": "Atrasados ({n})"
+      "overdueFilterToggle": "Atrasados ({n})",
+      "consultation": {
+        "name": "Consultas",
+        "openView": "Ver la vista Consulta",
+        "waiting": "{n} en sala",
+        "inTriage": "{n} en triaje",
+        "inConsultation": "{n} en consulta",
+        "panelTitle": "Consultas",
+        "panelDescription": "En sala por orden de llegada, en triaje y con el médico ahora.",
+        "section": {
+          "waiting": "En sala",
+          "triage": "Triaje",
+          "inConsultation": "En consulta"
+        },
+        "noDoctor": "Sin médico asignado"
+      }
     },
     "bookService": "Citar servicio",
     "bookConsultation": "Citar consulta",

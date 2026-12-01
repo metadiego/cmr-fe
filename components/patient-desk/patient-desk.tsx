@@ -138,7 +138,13 @@ export function PatientDesk() {
     pickKind("services")
     setQuery("")
     setSelectedId(patientId)
+  }  // Same, from the CONSULTAS bubble (cmr-be #782): a consultation patient shows in the Consulta view.
+  const selectFromConsultationQueue = (patientId: string) => {
+    pickKind("consultation")
+    setQuery("")
+    setSelectedId(patientId)
   }
+
   // A visit left open on a past day, clicked in the banner (owner, 24-nov-2026): its day, its kind (and
   // service), that patient selected — so it is closed with the desk's own cells, nothing parallel.
   const openOverdueVisit = (v: OverdueVisit) => {
@@ -433,7 +439,13 @@ export function PatientDesk() {
 
       {/* No margins here: PageContainer's gap spaces the rows, and a strip that renders nothing
           (no queue today) adds no gap, so no empty band is left behind. */}
-      <TherapyQueueStrip centerId={gate.centro} date={date} onSelectPatient={selectFromQueue} />
+      <TherapyQueueStrip
+        centerId={gate.centro}
+        date={date}
+        onSelectPatient={selectFromQueue}
+        onSelectConsultationPatient={selectFromConsultationQueue}
+        onOpenConsultations={() => pickKind("consultation")}
+      />
       {summaryOf && gate.centro && (
         <DaySummaryDialog
           open

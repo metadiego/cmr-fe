@@ -6039,7 +6039,22 @@
       "skillsNotConfigured": "No one is set up for this therapy — go to Staff → capabilities",
       "chipFull": "{service} {turn} · {min} min",
       "overdueBadge": "{n} overdue in therapy — past the estimated time without being marked attended",
-      "overdueFilterToggle": "Overdue ({n})"
+      "overdueFilterToggle": "Overdue ({n})",
+      "consultation": {
+        "name": "Consultations",
+        "openView": "Open the Consultation view",
+        "waiting": "{n} in the room",
+        "inTriage": "{n} in triage",
+        "inConsultation": "{n} with the doctor",
+        "panelTitle": "Consultations",
+        "panelDescription": "In the room by arrival, in triage, and with the doctor now.",
+        "section": {
+          "waiting": "In the room",
+          "triage": "Triage",
+          "inConsultation": "With the doctor"
+        },
+        "noDoctor": "No doctor assigned"
+      }
     },
     "bookService": "Book a service",
     "bookConsultation": "Book a consultation",
