@@ -27,7 +27,7 @@ import { showsSpecialty } from "@/lib/personal/responsibilities";
 // Phone, sex and color are not shown: nothing reads them and nobody filled them (production,
 // 14-nov-2026); the API still accepts them. Specialty only for doctors. `initials` is not edited: the
 // BE recomputes it. What the person does is «Funciones» (staff-functions-section) and what they can open
-// is «Rol de acceso» (staff-positions-section); the BE keeps job title and capabilities in step.
+// is «Rol de acceso» (staff-positions-section).
 
 export function FichaEditor({
   persona,
