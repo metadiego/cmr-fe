@@ -10,9 +10,11 @@ import {
   getKardexOverview,
   getKardexPurchasesRefunds,
   getKardexSummary,
+  kardexExport,
   type KardexDaily,
   type KardexDayMovement,
   type KardexDeliveryControl,
+  type KardexExportView,
   type KardexOverview,
   type KardexPurchasesRefunds,
   type KardexSummary,
@@ -24,7 +26,12 @@ import {
   sessionLabel,
   validRange,
 } from "@/lib/inventory/kardex"
-import type { OverviewTableGroup } from "@/lib/inventory/kardex-overview"
+import {
+  DEDUCTION_MODE_DELIVERY,
+  DEDUCTION_MODE_SALE,
+  type OverviewTableGroup,
+  type OverviewView,
+} from "@/lib/inventory/kardex-overview"
 import { formatFechaSolo, parseDayUTC, todayPR } from "@/lib/format/fecha"
 import { useResource } from "@/hooks/use-resource"
 import { useCentroGate } from "@/hooks/use-centro-gate"
@@ -92,6 +99,11 @@ export default function DailyKardexPage() {
   const [day, setDay] = React.useState<string | null>(null)
   const [tab, setTab] = React.useState<KardexTab>("daily")
   const overviewGroupsRef = React.useRef<OverviewTableGroup[]>([])
+  // Lifted from KardexOverviewView only so the exporter can send the same `deductionMode` the
+  // screen is filtering by (cmr-be #776) — not used for anything else here.
+  const [overviewView, setOverviewView] = React.useState<OverviewView>("together")
+  const overviewDeductionMode =
+    overviewView === "saleOnly" ? DEDUCTION_MODE_SALE : overviewView === "deliveryOnly" ? DEDUCTION_MODE_DELIVERY : undefined
   // «Por día» prints alone unless asked: then the management summary follows, on the same sheet when it
   // fits and on the next one when it does not (print-keep in lib/reports/print-document.ts).
   const [printOwner, setPrintOwner] = React.useState(false)
@@ -223,6 +235,18 @@ export default function DailyKardexPage() {
                     ? [t("title"), t("overview.title"), from, to]
                     : [t("title"), daily?.product.sku || daily?.product.name || "", from, to]
                 }
+                exporter={
+                  centerId
+                    ? kardexExport({
+                        view: mode === "overview" ? "overview" : (tab as KardexExportView),
+                        ...(mode === "product" && productId ? { productId } : {}),
+                        from,
+                        to,
+                        ...(mode === "overview" ? { deductionMode: overviewDeductionMode } : {}),
+                        centerId,
+                      })
+                    : undefined
+                }
               />
             </div>
           )
@@ -325,6 +349,7 @@ export default function DailyKardexPage() {
             onVisibleGroupsChange={(groups) => {
               overviewGroupsRef.current = groups
             }}
+            onViewChange={setOverviewView}
           />
         </div>
       )}

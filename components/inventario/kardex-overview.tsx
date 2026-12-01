@@ -49,16 +49,22 @@ export function KardexOverviewView({
   data,
   onOpenProduct,
   onVisibleGroupsChange,
+  onViewChange,
 }: {
   data: KardexOverview
   onOpenProduct: (productId: string) => void
   onVisibleGroupsChange?: (groups: OverviewTableGroup[]) => void
+  /** The active "together"/"separated"/"saleOnly"/"deliveryOnly" segment — the host needs it to pass
+   *  the matching `deductionMode` to the export engine (cmr-be #776: "saleOnly"/"deliveryOnly" filter
+   *  server-side too, not just on screen). */
+  onViewChange?: (view: OverviewView) => void
 }) {
   const t = useTranslations("inventoryKardex")
   const format = useFormatter()
   const [view, setView] = React.useState<OverviewView>("together")
   const [query, setQuery] = React.useState("")
   const [sort, setSort] = React.useState<{ key: OverviewSortKey; dir: "asc" | "desc" }>({ key: "sku", dir: "asc" })
+  React.useEffect(() => onViewChange?.(view), [view, onViewChange])
 
   const num = (v: number) => format.number(v, { maximumFractionDigits: 2 })
   const toggleSort = (key: OverviewSortKey) =>

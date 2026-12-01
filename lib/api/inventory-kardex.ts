@@ -1,4 +1,5 @@
 import { apiFetch } from "./client";
+import { exportReport, type ExportResult } from "./day-summary";
 
 // ---- Daily kardex of one product (BE: docs/specs/kardex-diario-de-inventario.md) ----------------
 
@@ -235,6 +236,41 @@ export function getKardexOverview(p: { from: string; to: string; deductionMode?:
     {},
     centerId ?? undefined,
   );
+}
+
+// ---- Print/CSV/email via the export engine (cmr-be #776, handoff
+// .personal/handoff-kardex-email-exporter.md): one resource, `view` picks the shape. ----------------
+
+export type KardexExportView = "daily" | "summary" | "owner" | "delivery" | "purchasesRefunds" | "overview";
+
+/** `productId` is required for every view except "overview"; "overview" takes `deductionMode` instead
+ *  (omitted = every product, same as the screen's "together"/"separated" views). */
+export function kardexExport(p: {
+  view: KardexExportView;
+  productId?: string;
+  from: string;
+  to: string;
+  deductionMode?: string;
+  centerId: string;
+}) {
+  return (format: "csv" | "pdf", channel: "download" | "email", destination?: string): Promise<ExportResult> =>
+    exportReport(
+      {
+        resource: "inventory-kardex",
+        format,
+        channel,
+        destination,
+        filters: {
+          view: p.view,
+          ...(p.productId ? { productId: p.productId } : {}),
+          from: p.from,
+          to: p.to,
+          ...(p.deductionMode ? { deductionMode: p.deductionMode } : {}),
+          centerIds: [p.centerId],
+        },
+      },
+      p.centerId,
+    );
 }
 
 /** The management summary in the owner's sheet layout (cmr-be #626): classified by the BE, painted here. */
