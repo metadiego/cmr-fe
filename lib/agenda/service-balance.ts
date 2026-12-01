@@ -26,14 +26,22 @@ export function bookableBalanceParts(bought: number, booked: number, bookable: n
   return { purchased: bought, used: Math.max(0, bought - booked - bookable), booked, toBook: bookable }
 }
 
-// The ONE label for "sessions left to book", everywhere a chip shows one (handoff
-// saldo-al-citar-explicito, 28-nov-2026 + owner 30-nov-2026: no bare "quedan N" anywhere — it reads
-// as if a session had already been discounted the moment a purchase auto-marked the patient
-// present, when the package was untouched). `parts` null only when the source hasn't sent
+/** What is LEFT of what was bought: purchased − used (attended only). Bookings never subtract here
+ *  (owner, 1-dec-2026, Bayamón 85851: 12 bought, all intact, one booked read «quedan 11»). */
+export function leftCount(parts: Pick<ServiceBalanceParts, "purchased" | "used">): number {
+  return Math.max(0, parts.purchased - parts.used)
+}
+
+// The ONE label for a patient's therapy balance when booking (handoff saldo-al-citar-explicito,
+// 28-nov-2026, and owner 1-dec-2026): «{purchased} compradas · {used} usadas · quedan {left}», plus
+// «· {booked} ya agendada(s)» only when something is booked — information beside it, never subtracted.
+// The cap that stops booking past what was bought (bookable = bought − used − booked, `toBook`) stays
+// internal and is not presented as «quedan». `parts` null only when the source hasn't sent
 // purchased/used yet — the lone remaining use of the bare count. `t` must resolve `remaining` /
 // `balance` / `balanceNoBooked` (therapyPlanner and therapyBooking both carry the same three).
 export function serviceBalanceLabel(t: Translate, parts: ServiceBalanceParts | null, fallbackPending: number): string {
   if (!parts) return t("remaining", { n: fallbackPending })
-  const { purchased, used, booked, toBook } = parts
-  return booked > 0 ? t("balance", { purchased, used, booked, toBook }) : t("balanceNoBooked", { purchased, used, toBook })
+  const { purchased, used, booked } = parts
+  const left = leftCount(parts)
+  return booked > 0 ? t("balance", { purchased, used, left, booked }) : t("balanceNoBooked", { purchased, used, left })
 }

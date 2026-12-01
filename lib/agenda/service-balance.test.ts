@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 
-import { bookableBalanceParts, bookedCount, serviceBalanceLabel, toBookCount } from "./service-balance.ts"
+import { bookableBalanceParts, bookedCount, leftCount, serviceBalanceLabel, toBookCount } from "./service-balance.ts"
 import type { Sesion } from "../api/frontdesk.ts"
 
 function sesion(over: Record<string, unknown>): Sesion {
@@ -68,23 +68,28 @@ const t = (key: string, values?: Record<string, number>) =>
   key === "remaining"
     ? `quedan ${values?.n}`
     : key === "balance"
-      ? `${values?.purchased} compradas · ${values?.used} usadas · ${values?.booked} agendadas · ${values?.toBook} por agendar`
-      : `${values?.purchased} compradas · ${values?.used} usadas · ${values?.toBook} por agendar`
+      ? `${values?.purchased} compradas · ${values?.used} usadas · quedan ${values?.left} · ${values?.booked} ya agendada`
+      : `${values?.purchased} compradas · ${values?.used} usadas · quedan ${values?.left}`
 
 test("serviceBalanceLabel: no parts yet (source hasn't sent purchased/used) falls back to the bare count", () => {
   assert.equal(serviceBalanceLabel(t, null, 2), "quedan 2")
 })
 
-test("serviceBalanceLabel: the owner's ESWT case — never a bare 'quedan 2' once parts are known", () => {
+test("serviceBalanceLabel: the owner's 85851 case — a booking never subtracts from «quedan»", () => {
   assert.equal(
-    serviceBalanceLabel(t, { purchased: 3, used: 0, booked: 1, toBook: 2 }, 2),
-    "3 compradas · 0 usadas · 1 agendadas · 2 por agendar",
+    serviceBalanceLabel(t, { purchased: 12, used: 0, booked: 1, toBook: 11 }, 11),
+    "12 compradas · 0 usadas · quedan 12 · 1 ya agendada",
   )
 })
 
-test("serviceBalanceLabel: nothing booked yet drops the 'agendadas' segment", () => {
+test("serviceBalanceLabel: nothing booked drops the booked segment; used does subtract", () => {
   assert.equal(
     serviceBalanceLabel(t, { purchased: 3, used: 1, booked: 0, toBook: 2 }, 2),
-    "3 compradas · 1 usadas · 2 por agendar",
+    "3 compradas · 1 usadas · quedan 2",
   )
+})
+
+test("leftCount: purchased − used, never negative", () => {
+  assert.equal(leftCount({ purchased: 12, used: 0 }), 12)
+  assert.equal(leftCount({ purchased: 2, used: 5 }), 0)
 })

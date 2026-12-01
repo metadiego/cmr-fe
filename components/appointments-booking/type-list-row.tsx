@@ -21,6 +21,7 @@ export function TypeListRow({
   center,
   holidays,
   sessionsLeft,
+  sessionsBooked = 0,
   otherCenters,
   onPick,
 }: {
@@ -28,6 +29,8 @@ export function TypeListRow({
   center: string | undefined;
   holidays: string[] | null;
   sessionsLeft: number;
+  /** Already booked of what is left: information beside it, never subtracted. */
+  sessionsBooked?: number;
   /** A patient's sessions bought in another center than the booking one: those centers' names. */
   otherCenters?: string[];
   onPick: (kind: BookingKind, typeId: string) => void;
@@ -106,7 +109,7 @@ export function TypeListRow({
             {notConfigured ? <span>{t("notSetUp")}</span> : meta.length > 0 && <span>{meta.join(" · ")}</span>}
             {sessionsLeft > 0 && (
               <span className="rounded-full bg-success/15 px-2 py-0.5 font-medium text-success-foreground">
-                {t("sessionsLeft", { n: sessionsLeft })}
+                {sessionsBooked > 0 ? t("sessionsLeftBooked", { n: sessionsLeft, booked: sessionsBooked }) : t("sessionsLeft", { n: sessionsLeft })}
               </span>
             )}
             {otherCenters && otherCenters.length > 0 && (
