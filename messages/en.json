@@ -3886,7 +3886,8 @@
       "presente": "Present",
       "en_terapia": "In therapy",
       "asistido": "Attended",
-      "cancelada": "Cancelled"
+      "cancelada": "Cancelled",
+      "no_show": "No-show"
     },
     "help": "Each service is a tab on the frontdesk board. Link a product so every session discounts stock; leave it without a product for a pure service (counts sessions only, e.g. Shock Wave). On create, the tab is born ready.",
     "new": "New service",
@@ -7508,7 +7509,8 @@
       "unknown": "Unknown action for this record.",
       "reasonRequired": "This action needs a reason.",
       "stale": "Someone else just changed this record. Reload and try again.",
-      "futureDate": "A no-show can only be recorded for today or a past date ({fecha})."
+      "futureDate": "A no-show can only be recorded for today or a past date ({fecha}).",
+      "pastDate": "An appointment of a day that is over cannot be confirmed ({fecha})."
     },
     "stage": {
       "booked": "Booked",
@@ -7544,7 +7546,8 @@
         "in_therapy": "In therapy",
         "done": "Attended",
         "cancelled": "Cancelled",
-        "not_served": "Left without being served"
+        "not_served": "Left without being served",
+        "no_show": "No-show"
       }
     },
     "door": {

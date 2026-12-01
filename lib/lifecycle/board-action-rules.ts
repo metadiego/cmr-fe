@@ -31,7 +31,7 @@ const CANCEL_REFUSED: ByKind = {
 /** Booked or confirmed, never arrived: the only groups No-show starts from (medical; therapy has none). */
 const NO_SHOW_FROM: ByKind = {
   medical: ["booked", "confirmed"],
-  therapy: [],
+  therapy: ["upcoming"], // booked or confirmed (cmr-be #793)
 }
 
 /** Cancel's meaning from the row's `allowedActions` (cmr-be 4a). */

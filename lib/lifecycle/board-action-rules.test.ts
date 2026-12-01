@@ -62,15 +62,19 @@ test("the row's list decides when it carries one", () => {
   assert.equal(cancelMeaning("medical", med("programada"), []), null)
 })
 
-test("no-show only before arrival (medical), today or in the past", () => {
+test("no-show only before arrival (both kinds), today or in the past", () => {
   assert.equal(noShowAllowed("medical", med("programada"), TODAY, TODAY), true)
   assert.equal(noShowAllowed("medical", med("confirmada"), "2026-11-20", TODAY), true)
   assert.equal(noShowAllowed("medical", med("confirmada"), "2026-11-26", TODAY), false)
   for (const s of ["presente", "triage", "en_consulta", "atendida", "cancelada", "no_show"])
     assert.equal(noShowAllowed("medical", med(s), TODAY, TODAY), false, s)
   assert.equal(noShowAllowed("medical", med("cancelada", { arrivedAt: AT }), TODAY, TODAY), false)
-  // Therapy has no no-show: a booked session never offers it.
-  for (const s of ["pendiente", "presente", "cancelada"]) assert.equal(noShowAllowed("therapy", ses(s), TODAY, TODAY), false, s)
+  // Therapy too (cmr-be #793): a booked or confirmed session, never one that arrived or moved on.
+  assert.equal(noShowAllowed("therapy", ses("pendiente"), TODAY, TODAY), true)
+  assert.equal(noShowAllowed("therapy", ses("pendiente", { confirmedAt: AT }), "2026-11-20", TODAY), true)
+  assert.equal(noShowAllowed("therapy", ses("pendiente"), "2026-11-26", TODAY), false)
+  for (const s of ["presente", "en_terapia", "asistido", "cancelada", "no_show"])
+    assert.equal(noShowAllowed("therapy", ses(s), TODAY, TODAY), false, s)
   assert.equal(noShowAllowed("therapy", ses("presente", { calledAt: AT }), TODAY, TODAY), false)
 })
 

@@ -67,11 +67,12 @@ test("with allowedActions: the list wins over the piece-3 rules (No-show listed 
   assert.deepEqual(out.map((t) => t.slug), ["no_show"])
 })
 
-test("without allowedActions: a session board reads the therapy stages (Cancel on a waiting session is not served; no No-show)", () => {
+test("without allowedActions: a session board reads the therapy stages (Cancel on a waiting session is not served; No-show before arrival, cmr-be #793)", () => {
   const ts = [tr("cancelar", ["pendiente", "presente", "en_terapia"]), tr("no_show", ["pendiente"])]
   const run = (status: string) =>
     availableTransitions(ts, { kind: "therapy", status, isTerminal: false, today, date: today, allowed: null, can: canAll })
-  assert.deepEqual(run("pendiente").map((t) => t.slug), ["cancelar"])
+  assert.deepEqual(run("pendiente").map((t) => t.slug), ["cancelar", "no_show"])
+  assert.deepEqual(run("presente").map((t) => t.slug), ["cancelar"])
   assert.equal(run("presente")[0]?.labelKey, "lifecycle.action.not_serve")
   assert.deepEqual(run("en_terapia"), [])
 })
