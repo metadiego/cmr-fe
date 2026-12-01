@@ -6,6 +6,12 @@ import { UnfoldMoreIcon } from "@hugeicons/core-free-icons"
 
 import { Button } from "@/components/ui/button"
 import {
+  FILTER_CONTROL,
+  FILTER_GROUP,
+  FILTER_LABEL,
+} from "@/components/appointments-day/filter-layout"
+import { cn } from "@/lib/utils"
+import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
@@ -63,8 +69,8 @@ export function TypeFilter({
     )
 
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-xs font-medium text-muted-foreground">
+    <div className={FILTER_GROUP}>
+      <span className={FILTER_LABEL}>
         {t("label")}
       </span>
       <DropdownMenu>
@@ -72,7 +78,7 @@ export function TypeFilter({
           <Button
             variant="outline"
             size="sm"
-            className="w-44 justify-between font-normal"
+            className={cn(FILTER_CONTROL, "justify-between font-normal")}
             disabled={options === null}
             aria-label={t("label")}
           >

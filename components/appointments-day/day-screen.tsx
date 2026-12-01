@@ -40,6 +40,15 @@ import {
   type DayScreenParams,
   type TypeOption,
 } from "@/lib/appointments-day/day-list"
+import {
+  filterDayListView,
+  isDaySortKey,
+  knownStages,
+  nextDaySort,
+  sortDayList,
+  stageOptions,
+  type DaySort,
+} from "@/lib/appointments-day/day-list-view"
 import { BUSINESS_TIME_ZONE } from "@/i18n/formats"
 
 /** How often "now" moves on (late / upcoming), in ms. */
@@ -203,16 +212,47 @@ export function AppointmentsDayScreen() {
   // The finder (owner, 01-dic-2026): name, phone or record, over the rows already loaded. Not in the
   // URL — a per-viewer convenience, like the date stepper's "today" default.
   const [query, setQuery] = React.useState("")
-  const state =
-    loadedState.kind === "ok"
-      ? { ...loadedState, data: filterDayListBySearch(loadedState.data, query) }
-      : loadedState
+  // Sorting by a column (owner, 01-dic-2026): per viewer, not in the URL, like the finder.
+  const [sort, setSort] = React.useState<DaySort | null>(null)
 
   const clinicNames =
     !clinic && clinics.length > 1
       ? new Map(clinics.map((c) => [c.id, c.name]))
       : null
+  // Estado and Confirmada (owner, 01-dic-2026) filter the rows already loaded, like the finder; the KPI
+  // cards, the CSV and the print follow what is on screen.
+  const statuses = knownStages(params.statuses)
+  const state =
+    loadedState.kind === "ok"
+      ? {
+          ...loadedState,
+          data: sortDayList(
+            filterDayListView(filterDayListBySearch(loadedState.data, query), {
+              statuses,
+              confirmed: params.confirmed,
+            }),
+            sort,
+            clinicNames
+          ),
+        }
+      : loadedState
+  const statusOptions =
+    loadedState.kind === "ok"
+      ? stageOptions(loadedState.data, statuses)
+      : loadedState.kind === "fail"
+        ? stageOptions([], statuses)
+        : null
   const rows = state.kind === "ok" ? state.data : []
+  // The print and CSV hold the rows on screen (every filter, the finder and the sort applied); the
+  // printed sheet also says which Estado / Confirmada filters were on.
+  const filterNotes = [
+    statuses.length
+      ? `${t("statusFilter.label")}: ${statuses.map((s) => tRoot(`lifecycle.stage.${s}`)).join(", ")}`
+      : null,
+    params.confirmed !== null
+      ? `${t("confirmedFilter.label")}: ${t(params.confirmed ? "confirmedFilter.yes" : "confirmedFilter.no")}`
+      : null,
+  ]
   const day = parseDayUTC(params.date)
   const dayText = day ? format.dateTime(day, "dayLong") : params.date
   const where = clinic
@@ -233,7 +273,9 @@ export function AppointmentsDayScreen() {
           <ReportActions
             target={printRef}
             title={t("title")}
-            subtitle={[where, dayText].filter(Boolean).join(" · ")}
+            subtitle={[where, dayText, ...filterNotes]
+              .filter(Boolean)
+              .join(" · ")}
             fileParts={[t("title"), where, params.date]}
             disabled={rows.length === 0}
             menu
@@ -269,6 +311,11 @@ export function AppointmentsDayScreen() {
         onIncludeCancelled={(includeCancelled) =>
           setParams({ includeCancelled })
         }
+        statusOptions={statusOptions}
+        statuses={statuses}
+        onStatuses={(statuses) => setParams({ statuses })}
+        confirmed={params.confirmed}
+        onConfirmed={(confirmed) => setParams({ confirmed })}
         search={query}
         onSearch={setQuery}
         kpis={
@@ -292,6 +339,11 @@ export function AppointmentsDayScreen() {
           nowHHmm={isToday ? zoneNow.hhmm : null}
           onReload={res.reload}
           onChanged={res.refresh}
+          sort={sort}
+          today={zoneNow.day}
+          onSort={(key) => {
+            if (isDaySortKey(key)) setSort((s) => nextDaySort(s, key))
+          }}
         />
       </div>
     </PageContainer>

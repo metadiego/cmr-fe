@@ -1384,6 +1384,7 @@
     }
   },
   "common": {
+    "sort": "Ordenar",
     "toggleTheme": "Cambiar tema",
     "all": "(todos)",
     "loading": "Cargando…",
@@ -7580,6 +7581,44 @@
       "label": "Operadora"
     },
     "showCancelled": "Ver canceladas",
+    "statusFilter": {
+      "label": "Estado",
+      "any": "Todos",
+      "count": "{count} estados",
+      "clear": "Quitar filtro",
+      "empty": "No hay estados"
+    },
+    "confirmedFilter": {
+      "label": "Confirmada",
+      "any": "Todas",
+      "yes": "Sí",
+      "no": "No"
+    },
+    "patientDialog": {
+      "title": "Paciente",
+      "open": "Ver paciente y notas: {name}",
+      "record": "Récord {n}",
+      "openRecord": "Abrir ficha",
+      "phone": "Teléfono",
+      "email": "Correo",
+      "owner": "Operadora",
+      "clinic": "Clínica",
+      "notes": "Notas",
+      "thisVisit": "Esta cita",
+      "otherVisits": "Otras citas",
+      "noNotes": "Sin notas todavía.",
+      "placeholder": "Escribe una nota para esta cita…",
+      "hint": "{n}/{max} · ⌘/Ctrl + Enter para agregar",
+      "tooLong": "Máximo {max} caracteres.",
+      "add": "Agregar nota",
+      "adding": "Agregando…",
+      "added": "Nota agregada.",
+      "cannotAdd": "No tienes permiso para agregar notas en esta clínica.",
+      "visits": "Citas",
+      "upcoming": "Próximas",
+      "recent": "Recientes",
+      "noVisits": "Ninguna."
+    },
     "kpi": {
       "booked": "Citados",
       "confirmed": "Confirmados",
@@ -7599,6 +7638,7 @@
       "bookedBy": "Operadora",
       "bookedAt": "Agendada el",
       "status": "Estado",
+      "notes": "Notas",
       "confirm": "Confirmar",
       "actions": "Acciones"
     },
@@ -7612,7 +7652,11 @@
       "late": "Tarde (no ha llegado)",
       "confirmedBy": "Confirmada · por {name}",
       "confirmedSheet": "Confirmada · hoja del call center",
-      "confirmedImport": "Confirmada · importada del sistema anterior"
+      "confirmedImport": "Confirmada · importada del sistema anterior",
+      "short": {
+        "sheet": "Hoja del call center",
+        "import": "Sistema anterior"
+      }
     },
     "actions": {
       "menu": "Acciones de la cita",

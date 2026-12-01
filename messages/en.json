@@ -1384,6 +1384,7 @@
     }
   },
   "common": {
+    "sort": "Sort",
     "toggleTheme": "Toggle theme",
     "all": "(all)",
     "loading": "Loading…",
@@ -7580,6 +7581,44 @@
       "label": "Operator"
     },
     "showCancelled": "Show cancelled",
+    "statusFilter": {
+      "label": "Status",
+      "any": "All",
+      "count": "{count} statuses",
+      "clear": "Clear filter",
+      "empty": "No statuses"
+    },
+    "confirmedFilter": {
+      "label": "Confirmed",
+      "any": "All",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "patientDialog": {
+      "title": "Patient",
+      "open": "View patient and notes: {name}",
+      "record": "Record {n}",
+      "openRecord": "Open record",
+      "phone": "Phone",
+      "email": "Email",
+      "owner": "Operator",
+      "clinic": "Clinic",
+      "notes": "Notes",
+      "thisVisit": "This appointment",
+      "otherVisits": "Other appointments",
+      "noNotes": "No notes yet.",
+      "placeholder": "Write a note for this appointment…",
+      "hint": "{n}/{max} · ⌘/Ctrl + Enter to add",
+      "tooLong": "At most {max} characters.",
+      "add": "Add note",
+      "adding": "Adding…",
+      "added": "Note added.",
+      "cannotAdd": "You can't add notes in this clinic.",
+      "visits": "Appointments",
+      "upcoming": "Upcoming",
+      "recent": "Recent",
+      "noVisits": "None."
+    },
     "kpi": {
       "booked": "Booked",
       "confirmed": "Confirmed",
@@ -7599,6 +7638,7 @@
       "bookedBy": "Operator",
       "bookedAt": "Booked on",
       "status": "Status",
+      "notes": "Notes",
       "confirm": "Confirm",
       "actions": "Actions"
     },
@@ -7612,7 +7652,11 @@
       "late": "Late (not arrived)",
       "confirmedBy": "Confirmed · by {name}",
       "confirmedSheet": "Confirmed · call-center sheet",
-      "confirmedImport": "Confirmed · imported from the old system"
+      "confirmedImport": "Confirmed · imported from the old system",
+      "short": {
+        "sheet": "Call center sheet",
+        "import": "Previous system"
+      }
     },
     "actions": {
       "menu": "Appointment actions",
