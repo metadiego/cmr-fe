@@ -405,15 +405,36 @@ export interface DayKpis {
 
 const NOT_BOOKED = new Set<BookingStatus | null>(["cancelled", "rescheduled"])
 
+/** Still a booking of the day (not cancelled, not rescheduled): what the Citados card counts. */
+export function countsAsBooked(r: Pick<DayListRow, "bookingStatus">): boolean {
+  return !NOT_BOOKED.has(r.bookingStatus)
+}
+
+/**
+ * Confirmed, as the Confirmados card counts it and the screen's «Confirmada» filter keeps it (one rule,
+ * so they never disagree): confirmed now, confirmed before arriving (`confirmedAt`), or already at the
+ * clinic — arriving is stronger proof than a confirmation call (owner, 01-dic-2026).
+ */
+export function isConfirmedRow(
+  r: Pick<DayListRow, "bookingStatus" | "careStatus" | "confirmedAt">
+): boolean {
+  return (
+    r.bookingStatus === "confirmed" ||
+    !!r.confirmedAt ||
+    r.bookingStatus === "arrived" ||
+    r.careStatus !== null
+  )
+}
+
 /** The Citados / Confirmados / Presentes / Asistidos counts of the rows on screen (they follow every filter). */
 export function dayKpis(rows: readonly DayListRow[]): DayKpis {
   const out: DayKpis = { booked: 0, confirmed: 0, arrived: 0, attended: 0 }
   for (const r of rows) {
-    if (NOT_BOOKED.has(r.bookingStatus)) continue
+    if (!countsAsBooked(r)) continue
     out.booked++
     const hasArrived = r.bookingStatus === "arrived" || r.careStatus !== null
     const attended = r.careStatus === "done"
-    if (r.bookingStatus === "confirmed" || r.confirmedAt || hasArrived) out.confirmed++
+    if (isConfirmedRow(r)) out.confirmed++
     if (attended) out.attended++
     else if (hasArrived) out.arrived++
   }
@@ -431,11 +452,18 @@ export interface DayScreenParams {
   owner: string | null
   /** One clinic (`?clinic=`, or `?centro=` from older links); null = every clinic the person can read. */
   clinic: string | null
+  /** The "Estado" picker (`?status=a,b`): the stages shown; [] = every stage. Filtered over loaded rows. */
+  statuses: string[]
+  /** The "Confirmada" filter (`?confirmed=1|0`): only confirmed, only not confirmed; null = both. */
+  confirmed: boolean | null
 }
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 
-/** `?date=&cancelled=1&types=a,b&owner=&clinic=`; a missing or malformed day opens on `today`. */
+/**
+ * `?date=&cancelled=1&types=a,b&owner=&clinic=&status=a,b&confirmed=1`; a missing or malformed day opens
+ * on `today`.
+ */
 export function parseDayScreenParams(
   sp: URLSearchParams,
   today: string
@@ -447,6 +475,13 @@ export function parseDayScreenParams(
     types: [...new Set((sp.get("types") ?? "").split(",").filter(Boolean))],
     owner: sp.get("owner") || null,
     clinic: sp.get("clinic") || sp.get("centro") || null,
+    statuses: [...new Set((sp.get("status") ?? "").split(",").filter(Boolean))],
+    confirmed:
+      sp.get("confirmed") === "1"
+        ? true
+        : sp.get("confirmed") === "0"
+          ? false
+          : null,
   }
 }
 
@@ -458,6 +493,9 @@ export function toDayScreenSearch(p: DayScreenParams): string {
   if (p.owner && p.owner !== BOOKED_BY_ALL)
     parts.push(`owner=${encodeURIComponent(p.owner)}`)
   if (p.clinic) parts.push(`clinic=${encodeURIComponent(p.clinic)}`)
+  if (p.statuses.length)
+    parts.push(`status=${p.statuses.map(encodeURIComponent).join(",")}`)
+  if (p.confirmed !== null) parts.push(`confirmed=${p.confirmed ? 1 : 0}`)
   return parts.join("&")
 }
 

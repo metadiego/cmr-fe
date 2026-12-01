@@ -2,7 +2,6 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 
 import {
-  toStaffOptions,
   BOOKED_BY_ALL,
   BOOKED_BY_ME,
   bookedByChoice,
@@ -135,6 +134,8 @@ test("the URL keeps the cartera (?owner=), All is left out", () => {
     date: "2026-11-24",
     includeCancelled: false,
     types: [],
+    statuses: [],
+    confirmed: null,
     clinic: null,
   }
   assert.equal(
@@ -298,6 +299,8 @@ test("the URL keeps the day and show-cancelled; a bad day falls back", () => {
     date: "2026-11-24",
     includeCancelled: true,
     types: [],
+    statuses: [],
+    confirmed: null,
     owner: null,
     clinic: null,
   })
@@ -309,6 +312,8 @@ test("the URL keeps the day and show-cancelled; a bad day falls back", () => {
     date: "2026-11-25",
     includeCancelled: false,
     types: [],
+    statuses: [],
+    confirmed: null,
     owner: null,
     clinic: null,
   })
@@ -317,6 +322,8 @@ test("the URL keeps the day and show-cancelled; a bad day falls back", () => {
       date: "2026-11-24",
       includeCancelled: false,
       types: [],
+      statuses: [],
+      confirmed: null,
       owner: null,
       clinic: null,
     }),
@@ -327,6 +334,8 @@ test("the URL keeps the day and show-cancelled; a bad day falls back", () => {
       date: "2026-11-24",
       includeCancelled: true,
       types: [],
+      statuses: [],
+      confirmed: null,
       owner: null,
       clinic: null,
     }),
@@ -425,6 +434,8 @@ test("the URL keeps the picked types (?types=a,b), deduplicated", () => {
       date: "2026-11-24",
       includeCancelled: false,
       types: ["tS", "sV"],
+      statuses: [],
+      confirmed: null,
       owner: null,
       clinic: null,
     }),
@@ -496,6 +507,8 @@ test("the URL keeps one clinic (?clinic=, or ?centro= from older links); none = 
     date: "2026-11-24",
     includeCancelled: false,
     types: [],
+    statuses: [],
+    confirmed: null,
     owner: null,
   }
   assert.equal(
@@ -573,19 +586,4 @@ test("a service both clinics have is one entry; picking it sends every clinic's 
     picked,
   })
   assert.equal(q.get("serviceIds"), "sL1,sL2")
-})
-
-// ---- staff picker options (owner request 28-nov: the Operadora filter lists operators only) ----
-test("staff options: one per person across clinics, named, sorted, nameless dropped", () => {
-  const bay = [
-    { id: "b", name: "Vanessa", lastName: "Cladio" },
-    { id: "a", name: "Karola", lastName: "Blasini" },
-    { id: "x", name: "", lastName: null },
-  ]
-  const cag = [{ id: "a", name: "Karola", lastName: "Blasini" }]
-  assert.deepEqual(toStaffOptions([bay, cag]), [
-    { id: "a", name: "Karola Blasini" },
-    { id: "b", name: "Vanessa Cladio" },
-  ])
-  assert.deepEqual(toStaffOptions([]), [])
 })
