@@ -42,7 +42,7 @@ function esDeVial(p: Producto): boolean {
   return contenido > 0 && p.isInventoryItem !== false;
 }
 
-export default function VialesPage() {
+export function VialsView() {
   const t = useTranslations("inventarioViales");
   const format = useFormatter();
   const tc = useTranslations("common");

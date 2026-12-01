@@ -60,7 +60,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 type KardexTab = "daily" | "owner" | "summary"
 
-export default function DailyKardexPage() {
+export function DailyKardexView() {
   const t = useTranslations("inventoryKardex")
   const format = useFormatter()
   const gate = useCentroGate()

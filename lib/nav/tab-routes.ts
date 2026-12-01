@@ -51,12 +51,21 @@ export const ADMIN_TABS = {
   legacy: { personal: "staff", permisos: "permissions", editorRol: "role-editor", users: "staff" },
 } as const satisfies TabRoute;
 
+// Existencias: every view of "how much is there" on one screen (docs/specs/inventario-consolidado.md).
+// Book stock is the default; vials, scale counts, the daily kardex and adjustments used to be
+// separate sidebar items (/inventory/vials, /inventory/live-stock, …), now redirected here.
+export const INVENTORY_STOCK_TABS = {
+  pattern: "/inventory/stock",
+  tabs: ["stock", "vials", "live", "kardex", "adjustments"],
+} as const satisfies TabRoute;
+
 export const TAB_ROUTES: readonly TabRoute[] = [
   PATIENT_TABS,
   BILLING_GENERAL_TABS,
   BILLING_CONSULTATION_TABS,
   APPOINTMENTS_TABS,
   ADMIN_TABS,
+  INVENTORY_STOCK_TABS,
 ];
 
 const segmentsOf = (path: string) => path.split("/").filter(Boolean);

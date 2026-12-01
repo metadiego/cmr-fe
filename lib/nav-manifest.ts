@@ -50,10 +50,9 @@ export const NAV_MANIFEST: NavRoute[] = [
   // NOT_SURFACED_ROUTES) — ofrecerlas como sugerencia del editor de menú llevaría a una página
   // que ya no existe.
   { path: "/billing/cash/summary", labelKey: "nav.cuadreGeneral" },
-  // Inventario → Inventory (route-reorg Phase 1)
-  { path: "/inventory", labelKey: "nav.inventario" },
+  // Inventario → Inventory (route-reorg Phase 1). Vials, scales, kardex and adjustments are tabs of
+  // Existencias now and the /inventory index is gone, so they are not offered here.
   { path: "/inventory/stock", labelKey: "nav.inventario_existencias" },
-  { path: "/inventory/vials", labelKey: "nav.inventario_viales" },
   { path: "/inventory/products", labelKey: "nav.productos" },
   { path: "/inventory/suppliers", labelKey: "nav.proveedores" },
   { path: "/inventory/supplier-presentations", labelKey: "nav.presentaciones" },

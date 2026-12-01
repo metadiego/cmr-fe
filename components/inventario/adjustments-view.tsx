@@ -12,8 +12,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 // Inventario → Ajustes: «Nuevo ajuste» (one or several products, one number) and «Ajustes hechos»
-// (owner 18-nov-2026, cmr-be #627). The tab lives in ?tab= so a link opens the list directly.
-export default function AdjustmentsPage() {
+// (owner 18-nov-2026, cmr-be #627). A tab of Existencias (/inventory/stock/adjustments); the inner switch
+// lives in ?view= so a link opens the list directly. Not ?tab=: useTabRoute reads that one as an old
+// link to an outer tab and strips it.
+export function AdjustmentsView() {
   return (
     <React.Suspense>
       <Adjustments />
@@ -25,7 +27,7 @@ function Adjustments() {
   const t = useTranslations("inventoryAdjustments");
   const router = useRouter();
   const params = useSearchParams();
-  const tab = params.get("tab") === "list" ? "list" : "new";
+  const view = params.get("view") === "list" ? "list" : "new";
   const gate = useCentroGate();
   const [centerPick, setCenterPick] = React.useState("");
   const centerId = centerPick || gate.centro || gate.centros[0]?.id || "";
@@ -48,7 +50,7 @@ function Adjustments() {
           )
         }
       />
-      <Tabs value={tab} onValueChange={(v) => router.replace(v === "list" ? "?tab=list" : "?", { scroll: false })}>
+      <Tabs value={view} onValueChange={(v) => router.replace(v === "list" ? "?view=list" : "?", { scroll: false })}>
         <TabsList className="mb-2">
           <TabsTrigger value="new">{t("tabNew")}</TabsTrigger>
           <TabsTrigger value="list">{t("tabList")}</TabsTrigger>
@@ -60,7 +62,7 @@ function Adjustments() {
               centerId={centerId}
               onSaved={() => {
                 setReloadKey((k) => k + 1);
-                router.replace("?tab=list", { scroll: false });
+                router.replace("?view=list", { scroll: false });
               }}
             />
           )}

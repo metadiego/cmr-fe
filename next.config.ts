@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_BUILD_SHA: buildSha,
   },
-  // Billing screens that became tabs (lib/nav/tab-routes.ts) keep their old URLs working: bookmarks
+  // Screens that became tabs (lib/nav/tab-routes.ts) keep their old URLs working: bookmarks
   // and any menu catalog row still pointing there land on the tab. (/billing/consultations/returns
   // needs no redirect: it IS the tab's path now.) Not permanent, so the routes can still change.
   async redirects() {
@@ -20,6 +20,13 @@ const nextConfig: NextConfig = {
       { source: "/billing/cash/general", destination: "/billing/invoices/cash", permanent: false },
       { source: "/billing/cash/consultation", destination: "/billing/consultations/cash", permanent: false },
       { source: "/reports/daily", destination: "/billing/invoices/stats", permanent: false },
+      // Inventory screens that became tabs of Existencias (docs/specs/inventario-consolidado.md), and the
+      // /inventory index page (a card grid repeating the sidebar), removed.
+      { source: "/inventory", destination: "/inventory/stock", permanent: false },
+      { source: "/inventory/vials", destination: "/inventory/stock/vials", permanent: false },
+      { source: "/inventory/live-stock", destination: "/inventory/stock/live", permanent: false },
+      { source: "/inventory/kardex", destination: "/inventory/stock/kardex", permanent: false },
+      { source: "/inventory/adjustments", destination: "/inventory/stock/adjustments", permanent: false },
     ]
   },
 }

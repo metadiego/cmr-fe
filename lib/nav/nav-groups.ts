@@ -56,6 +56,13 @@ const NOT_SURFACED_ROUTES = new Set([
   // Estadísticas diarias: vive SOLO como pestaña de Facturación general (owner, 09-oct-2026) — nunca
   // un ítem de Reportes aparte.
   "/reports/daily",
+  // Tabs of Existencias now (docs/specs/inventario-consolidado.md); the old routes redirect there.
+  // /inventory was a card grid repeating the sidebar: removed, redirects to Existencias.
+  "/inventory",
+  "/inventory/vials",
+  "/inventory/live-stock",
+  "/inventory/kardex",
+  "/inventory/adjustments",
 ]);
 
 export function buildNavGroups(

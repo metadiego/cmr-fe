@@ -3131,69 +3131,6 @@
       "ayudaDosis": "The dose is what is consumed each time it is applied. A 10 mg vial with a 0.6 mg dose yields 16 applications.",
       "rendimiento": "≈ {n} applications per package"
     },
-    "index": {
-      "title": "Inventory",
-      "help": "All inventory in one place: products, purchase receiving, compound recipes, suppliers and prices.",
-      "open": "Open",
-      "sections": {
-        "productos": {
-          "title": "Products",
-          "desc": "Create and edit products; search, suppliers, compounds."
-        },
-        "recepcion": {
-          "title": "Inventory receiving",
-          "desc": "Receive purchase: stock entry by lot and warehouse."
-        },
-        "recetas": {
-          "title": "Compound recipes",
-          "desc": "Bill-of-materials: what each derivative is made of."
-        },
-        "proveedores": {
-          "title": "Suppliers",
-          "desc": "Supplier catalog."
-        },
-        "amp": {
-          "title": "Supplier presentation",
-          "desc": "AMP: brand, concentration and packaging per supplier."
-        },
-        "precios": {
-          "title": "Prices",
-          "desc": "Catalog by list/center and price derivation."
-        },
-        "transferencias": {
-          "title": "Transfers",
-          "desc": "Move stock between centers with partial reception/approval."
-        },
-        "existencias": {
-          "title": "Stock on hand",
-          "desc": "How much of each product there is, per center and in total."
-        },
-        "viales": {
-          "title": "Vials",
-          "desc": "Open and closed vials, with the bottle drawing and which vial each dose came from."
-        },
-        "planificacion": {
-          "title": "Purchase planning",
-          "desc": "How much to buy from sales and all-center stock."
-        },
-        "recepcionFactura": {
-          "title": "Receive from invoice",
-          "desc": "Paste the supplier invoice and match; the system learns their names."
-        },
-        "liveStock": {
-          "title": "Live stock (scales)",
-          "desc": "What the scales count on each warehouse pad, next to book stock."
-        },
-        "adjustments": {
-          "title": "Adjustments",
-          "desc": "One or several products in a single numbered adjustment; and the adjustments made."
-        },
-        "dailyKardex": {
-          "title": "Daily kardex",
-          "desc": "A product's inbound, applied and adjustments, day by day, and the management summary."
-        }
-      }
-    },
     "insumos": {
       "title": "Consumable supplies",
       "help": "Estimated supplies this product consumes per unit (cannula, catheter, base saline…). Report-only: they do NOT reduce stock or block the sale.",
@@ -6651,5 +6588,12 @@
     "reassign": {
       "notActive": "A voided payment keeps who made it."
     }
+  },
+  "inventoryStockTabs": {
+    "stock": "Stock",
+    "vials": "Vials",
+    "live": "Scales",
+    "kardex": "Kardex",
+    "adjustments": "Adjustments"
   }
 }

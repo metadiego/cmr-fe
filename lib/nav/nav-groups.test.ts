@@ -95,6 +95,20 @@ test("hides devoluciones/cuadre de caja/estadísticas diarias: they're tabs insi
   assert.deepEqual(leaves, ["facturacion", "consultas"]);
 });
 
+test("hides the inventory screens that became tabs of Existencias, and the old index page", () => {
+  const items: NavMenuItem[] = [
+    { slug: "inventario-existencias", labelKey: "x", path: "/inventario/existencias", parentSlug: "g-inventario" },
+    { slug: "inventario-index", labelKey: "x", path: "/inventario", parentSlug: "g-inventario" },
+    { slug: "inventario-viales", labelKey: "x", path: "/inventario/viales", parentSlug: "g-inventario" },
+    { slug: "inventory-live-stock", labelKey: "x", path: "/inventory/live-stock", parentSlug: "g-inventario" },
+    { slug: "inventory-daily-kardex", labelKey: "x", path: "/inventory/kardex", parentSlug: "g-inventario" },
+    { slug: "inventory-adjustments", labelKey: "x", path: "/inventory/adjustments", parentSlug: "g-inventario" },
+  ];
+  const groups = buildNavGroups(items, () => true);
+  const leaves = groups.flatMap((g) => g.children.map((c) => c.slug));
+  assert.deepEqual(leaves, ["inventario-existencias"]);
+});
+
 test("unknown clave falls back to a BE-parent group (nothing lost)", () => {
   const items: NavMenuItem[] = [
     { slug: "g-monitoreo", labelKey: "nav.grupo.monitoreo", type: "grupo", path: "#" },

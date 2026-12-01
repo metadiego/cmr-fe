@@ -6,6 +6,7 @@ import {
   APPOINTMENTS_TABS,
   BILLING_CONSULTATION_TABS,
   BILLING_GENERAL_TABS,
+  INVENTORY_STOCK_TABS,
   PATIENT_TABS,
   legacyTab,
   matchTab,
@@ -79,4 +80,17 @@ test("the shell sees every tab of a screen as the screen itself", () => {
   assert.equal(screenPathOf("/billing/invoices/new"), "/billing/invoices/new");
   assert.equal(screenPathOf("/patients/legacy-availability/preparation"), "/patients/legacy-availability/preparation");
   assert.equal(screenPathOf("/inventory/stock"), "/inventory/stock");
+  assert.equal(screenPathOf("/inventory/stock/kardex"), "/inventory/stock");
+});
+
+test("Existencias: book stock is the default tab; vials, scales, kardex and adjustments are segments", () => {
+  assert.deepEqual(matchTab(INVENTORY_STOCK_TABS, "/inventory/stock"), { base: "/inventory/stock", tab: "stock" });
+  assert.deepEqual(matchTab(INVENTORY_STOCK_TABS, "/inventory/stock/vials"), { base: "/inventory/stock", tab: "vials" });
+  assert.deepEqual(matchTab(INVENTORY_STOCK_TABS, "/inventory/stock/live"), { base: "/inventory/stock", tab: "live" });
+  assert.deepEqual(matchTab(INVENTORY_STOCK_TABS, "/inventory/stock/adjustments"), {
+    base: "/inventory/stock",
+    tab: "adjustments",
+  });
+  assert.equal(tabHref(INVENTORY_STOCK_TABS, "/inventory/stock", "kardex"), "/inventory/stock/kardex");
+  assert.equal(matchTab(INVENTORY_STOCK_TABS, "/inventory/vials"), null);
 });
