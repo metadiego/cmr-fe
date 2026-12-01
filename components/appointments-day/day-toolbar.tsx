@@ -92,7 +92,7 @@ export function DayToolbar({
   const cancelledId = React.useId()
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-      <DayStepper date={date} today={today} onDate={onDate} />
+      <DayStepper date={date} today={today} onDate={onDate} showToday={false} />
 
       {actions && <div className="ml-auto">{actions}</div>}
 
@@ -100,7 +100,7 @@ export function DayToolbar({
 
       {clinics.length > 1 && (
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+          <span className="text-xs font-medium text-muted-foreground">
             {t("clinic.label")}
           </span>
           <Select
@@ -175,7 +175,7 @@ function StaffSelect({
   const t = useTranslations("appointmentsDay")
   return (
     <div className="flex items-center gap-2">
-      <span className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+      <span className="text-xs font-medium text-muted-foreground">
         {label}
       </span>
       <Select

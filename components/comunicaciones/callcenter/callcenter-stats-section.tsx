@@ -32,15 +32,12 @@ export function CallcenterStatsSection({ stats }: { stats: CallStatistics }) {
 
   return (
     <div className="space-y-4">
-      <Panel>
-        <StatGrid cols={4}>
-          <Stat label={t("kpiTotal")} value={stats.totals.total} />
-          <Stat label={t("kpiAnswered")} value={`${stats.totals.answered} (${stats.totals.answerRate}%)`} tone="primary" />
-          <Stat label={t("kpiMissed")} value={stats.totals.missed} tone={stats.totals.missed > 0 ? "danger" : undefined} />
-          <Stat label={t("kpiAvgTalk")} value={formatMinSec(stats.totals.avgTalkSeconds)} />
-        </StatGrid>
-      </Panel>
-
+      <StatGrid variant="cards" cols={4}>
+        <Stat label={t("kpiTotal")} value={stats.totals.total} />
+        <Stat label={t("kpiAnswered")} value={`${stats.totals.answered} (${stats.totals.answerRate}%)`} tone="primary" />
+        <Stat label={t("kpiMissed")} value={stats.totals.missed} tone={stats.totals.missed > 0 ? "danger" : undefined} />
+        <Stat label={t("kpiAvgTalk")} value={formatMinSec(stats.totals.avgTalkSeconds)} />
+      </StatGrid>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {cards.map((c) => (
           <div key={c.key} className="rounded-xl border bg-card p-4 shadow-xs">

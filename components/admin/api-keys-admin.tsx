@@ -73,13 +73,11 @@ export function ApiKeysAdmin() {
       <p className="max-w-3xl text-sm text-muted-foreground">{t("help")}</p>
 
       {res.state.kind === "ok" && (
-        <Panel>
-          <StatGrid cols={3}>
-            <Stat label={t("sum.live")} value={sum.live} />
-            <Stat label={t("sum.fullAccess")} value={sum.fullAccess} tone={sum.fullAccess ? "danger" : "muted"} />
-            <Stat label={t("sum.neverUsed")} value={sum.neverUsed} hint={t("sum.neverUsedHint", { n: sum.neverUsedFullAccess })} tone={sum.neverUsed ? "danger" : "muted"} />
-          </StatGrid>
-        </Panel>
+        <StatGrid variant="cards" cols={3}>
+          <Stat label={t("sum.live")} value={sum.live} />
+          <Stat label={t("sum.fullAccess")} value={sum.fullAccess} tone={sum.fullAccess ? "danger" : "muted"} />
+          <Stat label={t("sum.neverUsed")} value={sum.neverUsed} hint={t("sum.neverUsedHint", { n: sum.neverUsedFullAccess })} tone={sum.neverUsed ? "danger" : "muted"} />
+        </StatGrid>
       )}
 
       <Panel
