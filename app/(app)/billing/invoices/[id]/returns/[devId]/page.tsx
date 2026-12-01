@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { PrinterIcon, ArrowLeft01Icon, Cancel01Icon, InvoiceIcon, Edit02Icon } from "@hugeicons/core-free-icons";
+import { PrinterIcon, Cancel01Icon, InvoiceIcon, Edit02Icon } from "@hugeicons/core-free-icons";
 
 import { anularDevolucion, getFormasPago, type FormaPago } from "@/lib/api/facturas";
 import { getRefundDetail, type RefundDetail } from "@/lib/api/refund-detail";
@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { PageContainer, PageHeader } from "@/components/ui/page";
+import { ShellCrumb } from "@/components/shell-crumb";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { ReturnSummarySkeleton } from "@/components/facturacion/invoice-return-skeleton";
 import { RefundEditorBody } from "@/components/facturacion/refund-editor-body";
@@ -82,10 +83,16 @@ export default function DevolucionDetallePage() {
 
   return (
     <PageContainer>
-      <Link href={backHref} className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
-        {tRoot("facturacion.back")}
-      </Link>
+      {/* Top bar: Facturación general › Factura S… › Devolución D… (no in-page back link). */}
+      <ShellCrumb
+        label={refund ? t("crumb", { number: refund.displayNumber }) : t("verDevolucion")}
+        parents={[
+          {
+            label: [tRoot("receipt.invoice"), refund?.invoiceNumber].filter(Boolean).join(" "),
+            href: backHref,
+          },
+        ]}
+      />
 
       {state.kind === "loading" ? (
         <ReturnSummarySkeleton />
@@ -94,12 +101,7 @@ export default function DevolucionDetallePage() {
       ) : (
         <>
           <PageHeader
-            title={
-              <>
-                <span className="block text-[11px] font-semibold uppercase tracking-wider text-primary/80">{t("verDevolucion")}</span>
-                {refund.displayNumber}
-              </>
-            }
+            title={refund.displayNumber}
             count={<Badge variant={refund.status === "anulada" ? "destructive" : "success"}>{tEstado.has(refund.status) ? tEstado(refund.status) : refund.status || "—"}</Badge>}
             actions={
               <div className="flex flex-wrap gap-2">
