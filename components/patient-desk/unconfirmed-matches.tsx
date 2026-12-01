@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useTranslations } from "next-intl"
+import { useFormatter, useTranslations } from "next-intl"
 import { toast } from "sonner"
 
 import { confirmDayRow, getAppointmentsDay } from "@/lib/api/appointments-day"
@@ -9,8 +9,11 @@ import { checkInVisit } from "@/lib/api/visits"
 import { toastError } from "@/lib/api/errors"
 import type { EhrReadinessField } from "@/lib/api/ehr-integration"
 import type { DayListRow } from "@/lib/appointments-day/day-list"
+import { getDeskUnconfirmedLookahead } from "@/lib/api/centers"
+import { parseDayUTC } from "@/lib/format/fecha"
 import {
   canPresentNow,
+  lookaheadDays,
   matchUnconfirmed,
   presentOutcome,
   type UnconfirmedPatient,
@@ -22,7 +25,8 @@ import { EhrReadinessModal } from "@/components/tablero/ehr-readiness-modal"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 
-type Entry = UnconfirmedPatient<DayListRow>
+type DayRow = DayListRow & { day: string }
+type Entry = UnconfirmedPatient<DayRow>
 type Gate = { entry: Entry; fields: EhrReadinessField[] }
 
 // «Sin confirmar» under the patient-desk finder (owner 1-dec-2026, handoff
@@ -33,7 +37,9 @@ type Gate = { entry: Entry; fields: EhrReadinessField[] }
 // /visits/check-in, the ONE door to present since 27-nov) for exactly those rows. What can be done comes
 // from each row's `allowedActions`, the BE's own answer. A patient with missing data gets the SAME modal
 // as Presente, then the check-in is retried; confirmed either way, so the patient is brought up in the
-// desk. Today only for now: the per-center look-ahead window (cmr-be #785) is not in production yet.
+// desk. Look-ahead (cmr-be #785, `deskUnconfirmedLookaheadDays`, 0 = today only): the following N days
+// are read ONLY while the box has text, debounced, one day after another, and cached for the session
+// (the per-person rate limit is real); their rows are only confirmed, never checked in.
 export function UnconfirmedMatches({
   query,
   centerId,
@@ -65,18 +71,71 @@ export function UnconfirmedMatches({
     enabled: active,
     onInvalidate: res.refresh,
   })
+  const look = useResource<number>(
+    () => (active ? getDeskUnconfirmedLookahead(centerId) : Promise.resolve(0)),
+    [active, centerId]
+  )
+  const aheadDays = React.useMemo(
+    () => lookaheadDays(today, look.state.kind === "ok" ? look.state.data : 0),
+    [today, look.state]
+  )
+  // Session cache of the look-ahead days, keyed center|day: state for rendering, a ref so the walk
+  // in the effect knows what is already loaded without re-running on every load.
+  const [ahead, setAhead] = React.useState<Record<string, DayListRow[]>>({})
+  const loaded = React.useRef(new Set<string>())
+  const cacheKey = (day: string) => `${centerId}|${day}`
+  const loadDay = React.useCallback(
+    async (day: string) => {
+      if (!centerId) return
+      const rows = await getAppointmentsDay(
+        new URLSearchParams({ date: day, centerIds: centerId }),
+        centerId
+      )
+      loaded.current.add(`${centerId}|${day}`)
+      setAhead((prev) => ({ ...prev, [`${centerId}|${day}`]: rows }))
+    },
+    [centerId]
+  )
+  const searching = query.trim() !== ""
+  React.useEffect(() => {
+    if (!searching || aheadDays.length === 0) return
+    let cancelled = false
+    const timer = window.setTimeout(async () => {
+      for (const day of aheadDays) {
+        if (cancelled) return
+        if (loaded.current.has(`${centerId}|${day}`)) continue
+        try {
+          await loadDay(day)
+        } catch {
+          return // a failed day stops the walk; the next search tries again
+        }
+      }
+    }, 400)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
+  }, [searching, aheadDays, centerId, loadDay])
+  const format = useFormatter()
   const [busy, setBusy] = React.useState<string | null>(null)
   const [gate, setGate] = React.useState<Gate | null>(null)
 
-  const entries =
-    res.state.kind === "ok" ? matchUnconfirmed(res.state.data, query) : []
-  const withPresent = (e: Entry) => canPresentNow(date, today) && e.canCheckIn
+  const rows: DayRow[] = [
+    ...(res.state.kind === "ok"
+      ? res.state.data.map((r) => ({ ...r, day: date }))
+      : []),
+    ...aheadDays.flatMap((day) =>
+      (ahead[cacheKey(day)] ?? []).map((r) => ({ ...r, day }))
+    ),
+  ]
+  const entries = matchUnconfirmed(rows, query)
+  const withPresent = (e: Entry) => canPresentNow(e.day, today) && e.canCheckIn
 
   async function present(e: Entry) {
     const ids = e.rows.map((r) => r.id)
     const out = presentOutcome(
       await checkInVisit(e.patientId, e.centerId, {
-        date,
+        date: e.day,
         appointmentIds: ids,
       }),
       ids
@@ -99,18 +158,23 @@ export function UnconfirmedMatches({
   }
 
   async function confirmAndPresent(e: Entry) {
-    setBusy(e.patientId)
+    setBusy(`${e.day}|${e.patientId}`)
     try {
       for (const r of e.rows) await confirmDayRow(r)
       const finished = withPresent(e) ? await present(e) : true
       toast.success(
         t(withPresent(e) && finished ? "donePresent" : "doneConfirm")
       )
-      res.refresh()
-      if (finished) onDone(e.patientId, e.hasMedical)
+      // A future day's patient is not on today's desk: confirming is all there is to do.
+      if (e.day !== today) await loadDay(e.day).catch(() => {})
+      else {
+        res.refresh()
+        if (finished) onDone(e.patientId, e.hasMedical)
+      }
     } catch (err) {
       toastError(err, tRoot)
-      res.refresh()
+      if (e.day !== today) await loadDay(e.day).catch(() => {})
+      else res.refresh()
     } finally {
       setBusy(null)
     }
@@ -125,11 +189,22 @@ export function UnconfirmedMatches({
           <ul className="divide-y">
             {entries.map((e) => (
               <li
-                key={e.patientId}
+                key={`${e.day}|${e.patientId}`}
                 className="flex flex-wrap items-center justify-between gap-3 px-5 py-2.5 text-sm"
               >
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
+                    {e.day !== today && (
+                      <Badge
+                        variant="secondary"
+                        className="text-[11px] tabular-nums"
+                      >
+                        {format.dateTime(
+                          parseDayUTC(e.day) ?? new Date(),
+                          "dayWeekdayShort"
+                        )}
+                      </Badge>
+                    )}
                     <span className="font-mono text-xs text-muted-foreground tabular-nums">
                       {e.time ?? "—"}
                     </span>
@@ -170,7 +245,7 @@ export function UnconfirmedMatches({
                     disabled={busy !== null}
                     onClick={() => void confirmAndPresent(e)}
                   >
-                    {busy === e.patientId
+                    {busy === `${e.day}|${e.patientId}`
                       ? t("working")
                       : t(withPresent(e) ? "confirmAndPresent" : "confirm")}
                   </Button>

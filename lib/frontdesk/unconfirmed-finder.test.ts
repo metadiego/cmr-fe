@@ -3,6 +3,8 @@ import assert from "node:assert/strict"
 
 import {
   canPresentNow,
+  clampLookahead,
+  lookaheadDays,
   matchUnconfirmed,
   presentOutcome,
   type UnconfirmedRow,
@@ -24,6 +26,7 @@ const row = (o: Partial<UnconfirmedRow>): UnconfirmedRow => ({
   bookingStatus: "booked",
   centerId: "c",
   allowedActions: ["confirm", "check_in", "cancel"],
+  day: "2026-12-01",
   ...o,
 })
 const carlos = { id: "q", name: "CARLOS A DIAZ OSORIO", recordNumber: "91038" }
@@ -123,4 +126,35 @@ test("presentOutcome: arrived, needs data (with the fields), or failed — only 
     ]),
     { kind: "arrived" }
   )
+})
+
+test("matchUnconfirmed keeps the same patient on two days as two entries, the earlier day first", () => {
+  const out = matchUnconfirmed(
+    [
+      row({ id: "tomorrow", day: "2026-12-02", time: "07:00" }),
+      row({ id: "today", time: "15:00" }),
+    ],
+    "padilla"
+  )
+  assert.deepEqual(
+    out.map((e) => [e.day, e.rows[0].id]),
+    [
+      ["2026-12-01", "today"],
+      ["2026-12-02", "tomorrow"],
+    ]
+  )
+})
+
+test("lookaheadDays: today+1..today+N, clamped to 0..30, across month ends; nothing for 0 or junk", () => {
+  assert.deepEqual(lookaheadDays("2026-12-01", 0), [])
+  assert.deepEqual(lookaheadDays("2026-12-30", 3), [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02",
+  ])
+  assert.equal(lookaheadDays("2026-12-01", 99).length, 30)
+  assert.deepEqual(lookaheadDays("nope", 2), [])
+  assert.equal(clampLookahead(null), 0)
+  assert.equal(clampLookahead(-2), 0)
+  assert.equal(clampLookahead(2.7), 2)
 })

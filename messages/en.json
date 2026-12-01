@@ -6151,7 +6151,7 @@
     },
     "unconfirmed": {
       "title": "Unconfirmed",
-      "hint": "Today's booked appointments and services nobody confirmed: they stay off the desk until confirmed.",
+      "hint": "Booked appointments and services nobody confirmed: they stay off the desk until confirmed. Other days can only be confirmed.",
       "new": "New",
       "followUp": "Follow-up",
       "confirmAndPresent": "Confirm and check in",

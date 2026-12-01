@@ -20,11 +20,15 @@ export type UnconfirmedRow = Pick<
   | "bookingStatus"
   | "centerId"
   | "allowedActions"
->
+> & {
+  /** The day the row belongs to (YYYY-MM-DD): /appointments/day takes one date, so the caller stamps it. */
+  day: string
+}
 
-/** One patient with everything of theirs still unconfirmed: one arrival per patient, not per row. */
+/** One patient with everything of theirs still unconfirmed THAT day: one arrival per patient, not per row. */
 export type UnconfirmedPatient<R extends UnconfirmedRow = UnconfirmedRow> = {
   patientId: string
+  day: string
   name: string | null
   record: string | null
   centerId: string
@@ -36,7 +40,7 @@ export type UnconfirmedPatient<R extends UnconfirmedRow = UnconfirmedRow> = {
   canCheckIn: boolean
 }
 
-/** Patients whose unconfirmed rows the typed text matches (name or record), earliest first. Nothing
+/** Patients whose unconfirmed rows the typed text matches (name or record), per day, earliest first. Nothing
  *  while the box is empty: the group only shows up when someone is looking for a patient. */
 export function matchUnconfirmed<R extends UnconfirmedRow>(
   rows: readonly R[],
@@ -47,7 +51,8 @@ export function matchUnconfirmed<R extends UnconfirmedRow>(
   for (const r of rows) {
     if (r.bookingStatus !== "booked") continue
     if (!coincide([r.patient.name, r.patient.recordNumber], query)) continue
-    byPatient.set(r.patient.id, [...(byPatient.get(r.patient.id) ?? []), r])
+    const key = `${r.day}|${r.patient.id}`
+    byPatient.set(key, [...(byPatient.get(key) ?? []), r])
   }
   const t = (r: { time: string | null }) => r.time ?? "99:99"
   return [...byPatient.values()]
@@ -56,6 +61,7 @@ export function matchUnconfirmed<R extends UnconfirmedRow>(
       const first = sorted[0]
       return {
         patientId: first.patient.id,
+        day: first.day,
         name: first.patient.name,
         record: first.patient.recordNumber ?? null,
         centerId: first.centerId,
@@ -66,7 +72,23 @@ export function matchUnconfirmed<R extends UnconfirmedRow>(
         canCheckIn: sorted.every((r) => r.allowedActions.includes("check_in")),
       }
     })
-    .sort((a, b) => t(a).localeCompare(t(b)))
+    .sort((a, b) => a.day.localeCompare(b.day) || t(a).localeCompare(t(b)))
+}
+
+/** The look-ahead the center configured, clamped to what the BE allows (0..30, whole days). */
+export const clampLookahead = (n: number | null | undefined): number =>
+  Number.isFinite(n) ? Math.min(30, Math.max(0, Math.trunc(n as number))) : 0
+
+/** The days AFTER today the finder also searches: today+1 … today+N (YYYY-MM-DD, calendar days in UTC). */
+export function lookaheadDays(
+  today: string,
+  n: number | null | undefined
+): string[] {
+  const base = Date.parse(`${today}T12:00:00Z`)
+  if (Number.isNaN(base)) return []
+  return Array.from({ length: clampLookahead(n) }, (_, i) =>
+    new Date(base + (i + 1) * 86_400_000).toISOString().slice(0, 10)
+  )
 }
 
 /** Present is only offered for today; a future day (the look-ahead window) can only be confirmed. */
