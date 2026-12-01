@@ -3886,7 +3886,8 @@
       "presente": "Presente",
       "en_terapia": "En terapia",
       "asistido": "Asistido",
-      "cancelada": "Cancelada"
+      "cancelada": "Cancelada",
+      "no_show": "No asistió"
     },
     "help": "Cada servicio es una pestaña del tablero de frontdesk. Vincula un producto para que cada sesión descuente stock; déjalo sin producto para un servicio puro (solo cuenta sesiones, p. ej. Shock Wave). Al crear, la pestaña nace lista.",
     "new": "Nuevo servicio",
@@ -7508,7 +7509,8 @@
       "unknown": "Acción desconocida para este registro.",
       "reasonRequired": "Esta acción necesita un motivo.",
       "stale": "Otra persona acaba de cambiar este registro. Recarga y vuelve a intentarlo.",
-      "futureDate": "Un no-show solo se puede registrar para hoy o una fecha pasada ({fecha})."
+      "futureDate": "Un no-show solo se puede registrar para hoy o una fecha pasada ({fecha}).",
+      "pastDate": "Una cita de un día que ya pasó no se puede confirmar ({fecha})."
     },
     "stage": {
       "booked": "Agendada",
@@ -7544,7 +7546,8 @@
         "in_therapy": "En terapia",
         "done": "Asistido",
         "cancelled": "Cancelada",
-        "not_served": "Se fue sin ser atendido"
+        "not_served": "Se fue sin ser atendido",
+        "no_show": "No asistió"
       }
     },
     "door": {

@@ -7,6 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { MoreHorizontalIcon } from "@hugeicons/core-free-icons";
 
 import { cancelarSesion, confirmSession, unconfirmSession } from "@/lib/api/frontdesk";
+import { noShowSession } from "@/lib/api/session-no-show";
 import { confirmToggle } from "@/lib/lifecycle/allowed-actions";
 import { useCan } from "@/hooks/use-can";
 import { ChangeLogSheet } from "@/components/change-log/change-log-sheet";
@@ -16,7 +17,7 @@ import { todayISO } from "@/lib/agenda/calendar";
 import { canReopen, duplicatesReopen, REOPEN_ERROR_KEYS, skippedReasons } from "@/lib/frontdesk/reopen";
 import type { StagedRow } from "@/lib/lifecycle/stage-groups";
 import { sessionReasonMissing } from "@/lib/frontdesk/session-reason-missing";
-import { cancelAllOffered, cancelMeaning, refusalRefreshesRow } from "@/lib/lifecycle/board-action-rules";
+import { cancelAllOffered, cancelMeaning, NO_SHOW_SLUG, refusalRefreshesRow } from "@/lib/lifecycle/board-action-rules";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -134,6 +135,16 @@ export function RowMenu({
       await (move === "confirm" ? confirmSession : unconfirmSession)(day.sessionId, day.centerId);
       return tRoot("common.saved");
     });
+  // No-show (cmr-be #793): only when the row's list offers it (booked/confirmed, today or a past day).
+  const noShow = allowedActions?.includes(NO_SHOW_SLUG) ?? false; // the slug is the action key
+  const markNoShow = async () => {
+    const label = tRoot("lifecycle.action.no_show");
+    if (!(await confirm({ title: t("confirmarAccion", { accion: label }), confirmLabel: label }))) return;
+    act(async () => {
+      await noShowSession(day.sessionId, day.centerId);
+      return tRoot("common.saved");
+    });
+  };
   const cancel = (mode: "one" | "all", reason: string) =>
     act(async () => {
       if (mode === "one") {
@@ -190,6 +201,11 @@ export function RowMenu({
           {toggle && (
             <DropdownMenuItem onSelect={(e) => { e.preventDefault(); confirmMove(toggle); }}>
               {tRoot(`lifecycle.action.${toggle}`)}
+            </DropdownMenuItem>
+          )}
+          {noShow && (
+            <DropdownMenuItem onSelect={(e) => { e.preventDefault(); void markNoShow(); }}>
+              {tRoot("lifecycle.action.no_show")}
             </DropdownMenuItem>
           )}
           {acciones.map((a) => (

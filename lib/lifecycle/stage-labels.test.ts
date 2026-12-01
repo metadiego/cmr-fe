@@ -25,6 +25,7 @@ const LABEL_OF_OLD_VALUE: Record<AppointmentKind, Record<string, string>> = {
     presente: "waiting",
     en_terapia: "in_therapy",
     asistido: "done",
+    no_show: "no_show",
     cancelada: "cancelled",
   },
 }
