@@ -157,7 +157,7 @@ export function ProtocolChangeSimulation({
 function SimTable({ caption, t, children }: { caption: string; t: (k: string) => string; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <h3 className="px-5 pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{caption}</h3>
+      <h3 className="px-5 pb-1 text-sm font-semibold text-foreground">{caption}</h3>
       <RecordTable
         head={
           <>

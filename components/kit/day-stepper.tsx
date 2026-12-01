@@ -22,6 +22,7 @@ export function DayStepper({
   today,
   onDate,
   size = "sm",
+  showToday = true,
   className,
 }: {
   /** YYYY-MM-DD. */
@@ -30,6 +31,8 @@ export function DayStepper({
   today: string
   onDate: (date: string) => void
   size?: "sm" | "default"
+  /** The «Hoy» button next to the control (Citas hides it, owner 01-dec-2026). */
+  showToday?: boolean
   className?: string
 }) {
   const t = useTranslations("dayStepper")
@@ -73,15 +76,17 @@ export function DayStepper({
           <HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} />
         </Button>
       </div>
-      <Button
-        variant="outline"
-        size="sm"
-        className={cn("bg-card shadow-xs", h)}
-        onClick={() => onDate(today)}
-        disabled={date === today}
-      >
-        {t("today")}
-      </Button>
+      {showToday && (
+        <Button
+          variant="outline"
+          size="sm"
+          className={cn("bg-card shadow-xs", h)}
+          onClick={() => onDate(today)}
+          disabled={date === today}
+        >
+          {t("today")}
+        </Button>
+      )}
     </div>
   )
 }

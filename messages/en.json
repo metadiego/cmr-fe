@@ -4397,6 +4397,7 @@
     "anularBody": "The return will be voided. Recorded with your user.",
     "anularReason": "Void reason",
     "anuladaOk": "Return voided",
+    "crumb": "Return {number}",
     "verDevolucion": "View return",
     "sectionTitle": "Returns ({count})",
     "fromInvoiceLabel": "Origin invoice",

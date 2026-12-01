@@ -174,7 +174,7 @@ export function TypeListPanel({
             ) : (
               groups.map((g) => (
                 <div key={g.key} className="flex flex-col gap-1.5">
-                  <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  <h3 className="text-xs font-medium text-muted-foreground">
                     {groupLabel[g.key]}
                   </h3>
                   {g.key === "patientServices" && servicesView === "fail" ? (

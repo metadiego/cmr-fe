@@ -54,7 +54,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { tinteFila } from "@/lib/agenda/tinte-tipo"
 
 // Patient desk — the frontdesk turned around (alternative to /boards/frontdesk, which stays as is):
 // the day's patients first, services and consultation together; pick one to see and work all their
@@ -267,7 +266,7 @@ export function PatientDesk() {
           list («En sala») and «En vivo» (a dot) head the list itself. */}
       <div className="flex flex-wrap items-center gap-2">
         <div
-          className="inline-flex rounded-md border p-0.5"
+          className="inline-flex h-9 items-stretch gap-0.5 rounded-lg bg-muted p-1"
           role="group"
           aria-label={t("kindLabel")}
         >
@@ -289,20 +288,17 @@ export function PatientDesk() {
                 type="button"
                 onClick={hasMenu ? undefined : () => pickKind(k)}
                 aria-pressed={active}
-                style={
-                  active && consultColor
-                    ? { backgroundColor: tinteFila(consultColor), color: consultColor }
-                    : undefined
-                }
+                style={active && consultColor ? { color: consultColor } : undefined}
                 className={cn(
-                  "inline-flex items-center gap-1 rounded px-3 py-1 text-xs font-medium",
+                  // Segmented control: the active tab is a raised white chip; Consulta keeps its own
+                  // color as the chip's text (the BE color, else the warning tone), the others primary.
+                  "inline-flex items-center gap-1 rounded-md px-3 text-sm font-medium transition-colors",
                   active
-                    ? consultColor
-                      ? "font-semibold"
-                      : k === "consultation"
-                        ? "bg-warning text-warning-foreground font-semibold"
-                        : "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-muted"
+                    ? cn(
+                        "bg-card shadow-sm",
+                        consultColor ? "" : k === "consultation" ? "text-warning-foreground" : "text-primary"
+                      )
+                    : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {t(`kind.${k}`)}
@@ -360,7 +356,7 @@ export function PatientDesk() {
             <HugeiconsIcon icon={Cancel01Icon} className="size-3" />
           </button>
         )}
-        <DayStepper size="default" date={date} today={todayISO()} onDate={setDate} />
+        <DayStepper size="default" date={date} today={todayISO()} onDate={setDate} showToday={false} />
         <div className="relative min-w-48 flex-1 sm:max-w-md">
           <HugeiconsIcon
             icon={Search01Icon}
@@ -408,7 +404,7 @@ export function PatientDesk() {
           {can("citas.create") && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button size="sm">
+                <Button>
                   <HugeiconsIcon icon={Calendar03Icon} className="size-4" />
                   {t("book")}
                   <HugeiconsIcon icon={ArrowDown01Icon} className="size-3.5" />
@@ -464,7 +460,7 @@ export function PatientDesk() {
       ) : loadingDay ? (
         <PatientDeskSkeleton />
       ) : patients.length === 0 ? (
-        <p className="rounded-lg bg-card px-4 py-16 text-center text-sm text-muted-foreground ring-1 ring-foreground/10">
+        <p className="rounded-xl border bg-card shadow-xs px-4 py-16 text-center text-sm text-muted-foreground">
           {query ? t("noMatches") : t("empty")}
         </p>
       ) : (

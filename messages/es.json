@@ -4397,6 +4397,7 @@
     "anularBody": "La devolución quedará anulada. Se registra con tu usuario.",
     "anularReason": "Motivo de la anulación",
     "anuladaOk": "Devolución anulada",
+    "crumb": "Devolución {number}",
     "verDevolucion": "Ver devolución",
     "sectionTitle": "Devoluciones ({count})",
     "fromInvoiceLabel": "Factura de origen",

@@ -63,7 +63,7 @@ export function DayTable({
       cell: (r) => (
         <Link
           href={`/patients/${encodeURIComponent(r.patient.id)}`}
-          className="font-medium hover:underline"
+          className="hover:text-primary hover:underline"
         >
           {r.patient.name ?? "—"}
         </Link>
@@ -75,7 +75,7 @@ export function DayTable({
       cell: (r) => {
         const b = typeBadge(r)
         return (
-          <Badge variant={b.kind === "new" ? "info" : "secondary"}>
+          <Badge variant={b.kind === "new" ? "info" : "outline"} className="font-normal">
             {b.label ?? t(`type.${b.kind}`)}
           </Badge>
         )

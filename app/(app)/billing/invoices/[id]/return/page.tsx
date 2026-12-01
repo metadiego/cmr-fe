@@ -35,6 +35,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { PageContainer, PageHeader } from "@/components/ui/page";
+import { ShellCrumb } from "@/components/shell-crumb";
 import { Bar } from "@/components/facturacion/invoice-detail-skeleton";
 import { ReturnFormSkeleton, ReturnSummarySkeleton } from "@/components/facturacion/invoice-return-skeleton";
 
@@ -98,14 +99,25 @@ export default function DevolverFacturaPage() {
 
   return (
     <PageContainer>
-      <Link href={backHref} className="text-sm text-muted-foreground hover:text-foreground">← {tf("back")}</Link>
+      {/* Top bar: Facturación general › Factura S… › Devolver (no in-page back link). */}
+      <ShellCrumb
+        label={t("returnTitle")}
+        parents={[
+          {
+            label: [
+              tRoot("receipt.invoice"),
+              factura?.number != null ? `${factura.series ? `${factura.series}-` : "F"}${factura.number}` : null,
+            ]
+              .filter(Boolean)
+              .join(" "),
+            href: backHref,
+          },
+        ]}
+      />
 
       <PageHeader
         title={
-          <>
-            <span className="block text-[11px] font-semibold uppercase tracking-wider text-primary/80">{t("returnTitle")}</span>
-            {loading ? <span className="flex h-8 items-center"><Bar className="h-6 w-56" /></span> : pacNombre || t("returnTitle")}
-          </>
+          loading ? <span className="flex h-8 items-center"><Bar className="h-6 w-56" /></span> : pacNombre || t("returnTitle")
         }
         count={
           loading ? <Bar className="h-7 w-20" /> : factura?.number != null && (
@@ -118,7 +130,7 @@ export default function DevolverFacturaPage() {
       {/* Resumen de la factura (referencia): subtotal, descuento (%/$), impuesto (detalle al click), total */}
       {loading && <ReturnSummarySkeleton />}
       {factura && (
-        <div className="rounded-md ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)] bg-gradient-to-br from-primary/10 to-transparent px-5 py-4">
+        <div className="rounded-xl border bg-card px-5 py-4 shadow-xs">
           <ResumenFactura factura={factura} />
         </div>
       )}
@@ -372,7 +384,7 @@ function DevolverForm({
 
   return (
     <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_20rem]">
-      <section className="overflow-x-auto rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)]">
+      <section className="overflow-x-auto rounded-xl border bg-card shadow-xs">
         <table className="w-full text-sm">
           <thead className="bg-muted/60">
             <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
@@ -451,7 +463,7 @@ function DevolverForm({
       </section>
 
       <aside className="space-y-4 lg:sticky lg:top-6 h-fit">
-        <div className="space-y-3 rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)] p-4">
+        <div className="space-y-3 rounded-xl border bg-card p-4 shadow-xs">
           <label className="flex flex-col gap-1.5">
             <span className="text-xs font-medium text-muted-foreground">{t("policy")}</span>
             <Select value={politica} onValueChange={(v) => cambiarPolitica(v as "como_facturada" | "precio_base")}>

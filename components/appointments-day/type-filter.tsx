@@ -46,7 +46,7 @@ export function TypeFilter({
   const group = (label: string, list: TypeOption[]) =>
     list.length > 0 && (
       <DropdownMenuGroup>
-        <DropdownMenuLabel className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+        <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
           {label}
         </DropdownMenuLabel>
         {list.map((o) => (
@@ -64,7 +64,7 @@ export function TypeFilter({
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+      <span className="text-xs font-medium text-muted-foreground">
         {t("label")}
       </span>
       <DropdownMenu>

@@ -174,7 +174,7 @@ export function CambioProtocoloForm({
           <LoadingRegion>
             <ul className="space-y-2">
               {["w-40", "w-52", "w-36"].map((w) => (
-                <li key={w} className="flex items-start gap-2 rounded-md px-3 py-2 ring-1 ring-foreground/10">
+                <li key={w} className="flex items-start gap-2 rounded-md border px-3 py-2">
                   <Skeleton className="mt-0.5 size-4 shrink-0 rounded-[4px]" />
                   <span className="min-w-0 flex-1">
                     <span className="flex h-5 items-center"><Skeleton className={"h-3.5 " + w} /></span>
@@ -193,7 +193,7 @@ export function CambioProtocoloForm({
             const marcado = origenSel.has(p.id);
             const areas = pendingAreas(p);
             return (
-              <li key={p.id} className={"rounded-md ring-1 ring-foreground/10 px-3 py-2 " + (marcado ? "border-primary bg-primary/5" : "")}>
+              <li key={p.id} className={"rounded-md border px-3 py-2 " + (marcado ? "border-primary bg-primary/5" : "")}>
                 <label className="flex items-start gap-2">
                   <Checkbox checked={marcado} onCheckedChange={() => toggleOrigen(p.id, p.pendiente)} className="mt-0.5" />
                   <span className="min-w-0 flex-1">
@@ -234,8 +234,8 @@ export function CambioProtocoloForm({
         <h2 className="text-sm font-semibold">{t("paso2")}</h2>
         <div className="space-y-2">
           {lineas.map((l) => (
-            <div key={l.key} className="rounded-md bg-card p-2 shadow-sm shadow-[rgba(16,32,64,0.06)] ring-1 ring-foreground/10">
-              <span className="mb-1 block text-[10px] font-medium uppercase tracking-wide text-muted-foreground">{t("producto")}<RequiredMark /></span>
+            <div key={l.key} className="rounded-md border bg-card p-2 shadow-xs">
+              <span className="mb-1 block text-xs font-medium text-muted-foreground">{t("producto")}<RequiredMark /></span>
               <div className="flex items-center gap-2">
                 {catRes.state.kind === "loading" ? (
                   <ControlSkeleton className="w-auto flex-1" />
@@ -319,7 +319,7 @@ export function CambioProtocoloForm({
 function Campo({ label, value, onChange, req }: { label: string; value: string; onChange: (v: string) => void; req?: boolean }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">{label}{req && <RequiredMark />}</span>
+      <span className="text-xs font-medium text-muted-foreground">{label}{req && <RequiredMark />}</span>
       <Input value={value} onChange={(e) => onChange(e.target.value)} inputMode="numeric" className="h-8 text-right tabular-nums" placeholder="—" />
     </label>
   );

@@ -53,13 +53,13 @@ export function FichaPortfolioOwner({ patientId, centerId }: { patientId: string
       {data && (
         <>
           <div className="border-b px-5 py-3.5">
-            <dt className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{t("currentOwner")}</dt>
+            <dt className="text-xs font-medium text-muted-foreground">{t("currentOwner")}</dt>
             <dd className={data.ownerName ? "mt-1 text-sm" : "mt-1 text-sm text-muted-foreground"}>
               {data.ownerName ?? t("noOwner")}
             </dd>
           </div>
           <div className="px-5 py-3.5">
-            <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{t("history")}</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("history")}</p>
             {data.history.length === 0 ? (
               <p className="mt-1 text-sm text-muted-foreground">{t("noHistory")}</p>
             ) : (

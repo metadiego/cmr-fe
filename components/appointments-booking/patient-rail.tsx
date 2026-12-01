@@ -116,7 +116,7 @@ export function PatientRail({
         </p>
       ))}
       <section className="flex flex-col gap-2">
-        <h3 className="text-xs font-medium text-muted-foreground uppercase">{t("upcoming")}</h3>
+        <h3 className="text-xs font-medium text-muted-foreground">{t("upcoming")}</h3>
         {/* What is loaded shows while the rest loads (e.g. sessions after a center switch), so a moving
             card and its Stop never disappear; "Loading…" only while nothing is there yet. */}
         {data.upcoming.length > 0 ? (
@@ -128,7 +128,7 @@ export function PatientRail({
         )}
       </section>
       <section className="flex flex-col gap-2">
-        <h3 className="text-xs font-medium text-muted-foreground uppercase">{t("past")}</h3>
+        <h3 className="text-xs font-medium text-muted-foreground">{t("past")}</h3>
         {data.past.length > 0 ? (
           data.past.map((a) => card(a, true))
         ) : data.loading ? null : (
