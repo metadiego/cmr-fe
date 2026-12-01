@@ -126,13 +126,13 @@ export function DayTable({
     {
       key: "confirm",
       header: t("col.confirm"),
-      className: "w-36",
+      className: "no-print w-36",
       cell: (r) => <DayConfirmButton row={r} onChanged={onChanged} />,
     },
     {
       key: "actions",
       header: t("col.actions"),
-      className: "w-24",
+      className: "no-print w-24",
       cell: (r) => <DayRowActions row={r} onChanged={onChanged} />,
     },
   ]

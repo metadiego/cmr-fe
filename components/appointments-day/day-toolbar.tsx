@@ -2,11 +2,8 @@
 
 import * as React from "react"
 import { useTranslations } from "next-intl"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
 
-import { Button } from "@/components/ui/button"
-import { DatePicker } from "@/components/ui/date-picker"
+import { DayStepper } from "@/components/kit/day-stepper"
 import { Label } from "@/components/ui/label"
 import {
   Select,
@@ -23,7 +20,6 @@ import {
   BOOKED_BY_ME,
   type TypeOption,
 } from "@/lib/appointments-day/day-list"
-import { shiftDay } from "@/lib/agenda/appointment-form"
 import type { Centro } from "@/lib/api/centers"
 
 const ALL_CLINICS = "__all__"
@@ -57,6 +53,7 @@ export function DayToolbar({
   includeCancelled,
   onIncludeCancelled,
   kpis,
+  actions,
 }: {
   date: string
   today: string
@@ -88,43 +85,16 @@ export function DayToolbar({
   onIncludeCancelled: (v: boolean) => void
   /** The numbers row: a full-width line between the date bar and the filters. */
   kpis?: React.ReactNode
+  /** Right end of the date bar (the Exportar menu). */
+  actions?: React.ReactNode
 }) {
   const t = useTranslations("appointmentsDay")
   const cancelledId = React.useId()
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-      <div className="flex items-center gap-1">
-        <Button
-          variant="outline"
-          size="icon-sm"
-          onClick={() => onDate(shiftDay(date, -1))}
-          aria-label={t("prevDay")}
-        >
-          <HugeiconsIcon icon={ArrowLeft01Icon} strokeWidth={2} />
-        </Button>
-        <DatePicker
-          value={date}
-          onChange={(d) => d && onDate(d)}
-          variant="button"
-          displayFormat="dayWeekdayShort"
-        />
-        <Button
-          variant="outline"
-          size="icon-sm"
-          onClick={() => onDate(shiftDay(date, 1))}
-          aria-label={t("nextDay")}
-        >
-          <HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} />
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => onDate(today)}
-          disabled={date === today}
-        >
-          {t("today")}
-        </Button>
-      </div>
+      <DayStepper date={date} today={today} onDate={onDate} />
+
+      {actions && <div className="ml-auto">{actions}</div>}
 
       {kpis && <div className="w-full">{kpis}</div>}
 

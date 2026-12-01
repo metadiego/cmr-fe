@@ -179,6 +179,7 @@
     "print": "Imprimir",
     "printNothingToPrint": "Todavía no hay nada que imprimir. Espera a que cargue el reporte e inténtalo de nuevo.",
     "printFailed": "No se pudo preparar la impresión. Inténtalo de nuevo.",
+    "export": "Exportar",
     "csv": "CSV",
     "printedBy": "Impreso por {who} · {when}",
     "email": "Email",
@@ -7584,11 +7585,14 @@
       "se_retiro": "Se retiró"
     }
   },
-  "appointmentsDay": {
-    "title": "Citas",
+  "dayStepper": {
     "prevDay": "Día anterior",
     "nextDay": "Día siguiente",
     "today": "Hoy",
+    "date": "Día"
+  },
+  "appointmentsDay": {
+    "title": "Citas",
     "type": {
       "new": "Nueva",
       "followUp": "Seguimiento",
@@ -7633,6 +7637,9 @@
       "status": "Estado",
       "confirm": "Confirmar",
       "actions": "Acciones"
+    },
+    "csv": {
+      "confirmation": "Confirmación"
     },
     "empty": "No hay citas para este día con estos filtros.",
     "loadFailed": "No se pudo abrir la cita: {message}",

@@ -4,7 +4,12 @@ import * as React from "react"
 import { useFormatter, useTranslations } from "next-intl"
 import { toast } from "sonner"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Download04Icon, Mail01Icon, PrinterIcon } from "@hugeicons/core-free-icons"
+import {
+  ArrowDown01Icon,
+  Download04Icon,
+  Mail01Icon,
+  PrinterIcon,
+} from "@hugeicons/core-free-icons"
 
 import { toCsv } from "@/lib/caja/export"
 import { buildReportHtml, reportFileName } from "@/lib/reports/print-document"
@@ -13,6 +18,12 @@ import { toastError } from "@/lib/api/errors"
 import type { ExportResult } from "@/lib/api/day-summary"
 import { useMe } from "@/hooks/use-me"
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { EmailReportDialog } from "@/components/reports/email-report-dialog"
 
 // The house logo, same asset the cash and statistics reports print.
@@ -31,6 +42,7 @@ export function ReportActions({
   fileParts,
   disabled,
   exporter,
+  menu,
 }: {
   target: React.RefObject<HTMLElement | null>
   title: string
@@ -41,7 +53,13 @@ export function ReportActions({
   fileParts: string[]
   disabled?: boolean
   /** The BE export of this report: CSV download and PDF by email go through it (traceable). */
-  exporter?: (format: "csv" | "pdf", channel: "download" | "email", destination?: string) => Promise<ExportResult>
+  exporter?: (
+    format: "csv" | "pdf",
+    channel: "download" | "email",
+    destination?: string
+  ) => Promise<ExportResult>
+  /** One «Exportar» button whose menu holds Imprimir · CSV · Email, instead of one button each. */
+  menu?: boolean
 }) {
   const t = useTranslations("reports")
   const format = useFormatter()
@@ -124,7 +142,9 @@ export function ReportActions({
     setExporting(true)
     try {
       const r = await exporter("csv", "download")
-      const url = URL.createObjectURL(new Blob([base64ToBytes(r.base64)], { type: r.mime || "text/csv" }))
+      const url = URL.createObjectURL(
+        new Blob([base64ToBytes(r.base64)], { type: r.mime || "text/csv" })
+      )
       const a = document.createElement("a")
       a.href = url
       a.download = `${reportFileName(...fileParts)}.csv`
@@ -152,6 +172,53 @@ export function ReportActions({
     URL.revokeObjectURL(url)
   }
 
+  const emailDialog = exporter && emailOpen && (
+    <EmailReportDialog
+      open={emailOpen}
+      onOpenChange={setEmailOpen}
+      title={subtitle ? `${title} · ${subtitle}` : title}
+      send={(to) => exporter("pdf", "email", to)}
+    />
+  )
+
+  if (menu)
+    return (
+      <div className="no-print">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={disabled || exporting}
+            >
+              <HugeiconsIcon icon={Download04Icon} className="size-4" />{" "}
+              {t("export")}
+              <HugeiconsIcon icon={ArrowDown01Icon} className="size-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={print}>
+              <HugeiconsIcon icon={PrinterIcon} className="size-4" />{" "}
+              {t("print")}
+            </DropdownMenuItem>
+            {(csv || exporter) && (
+              <DropdownMenuItem onSelect={downloadCsv}>
+                <HugeiconsIcon icon={Download04Icon} className="size-4" />{" "}
+                {t("csv")}
+              </DropdownMenuItem>
+            )}
+            {exporter && (
+              <DropdownMenuItem onSelect={() => setEmailOpen(true)}>
+                <HugeiconsIcon icon={Mail01Icon} className="size-4" />{" "}
+                {t("email")}
+              </DropdownMenuItem>
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
+        {emailDialog}
+      </div>
+    )
+
   return (
     <div className="no-print flex gap-2">
       {(csv || exporter) && (
@@ -169,17 +236,15 @@ export function ReportActions({
       </Button>
       {exporter && (
         <>
-          <Button variant="outline" size="sm" onClick={() => setEmailOpen(true)} disabled={disabled}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setEmailOpen(true)}
+            disabled={disabled}
+          >
             <HugeiconsIcon icon={Mail01Icon} className="size-4" /> {t("email")}
           </Button>
-          {emailOpen && (
-            <EmailReportDialog
-              open={emailOpen}
-              onOpenChange={setEmailOpen}
-              title={subtitle ? `${title} · ${subtitle}` : title}
-              send={(to) => exporter("pdf", "email", to)}
-            />
-          )}
+          {emailDialog}
         </>
       )}
     </div>
