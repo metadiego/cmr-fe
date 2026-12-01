@@ -1,14 +1,21 @@
 "use client";
 
 import * as React from "react";
-import { pickableMethods } from "@/lib/factura/payment-methods";
 import Link from "next/link";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { canRefundInvoice, isIssuedInvoice, refundCapOf, refundableOf, unallocatedRefundOf } from "@/lib/factura/refund-status";
 import { toast } from "sonner";
-import { formaPagoLabel } from "@/lib/facturacion/forma-pago-label";
+import {
+  displayedLines,
+  mismatchOf,
+  paidMethodsFirst,
+  reimbursementPayload,
+  splitGap,
+  type SplitLine,
+} from "@/lib/facturacion/refund-split";
+import { RefundReimbursementsEditor } from "@/components/facturacion/refund-reimbursements-editor";
 
 import {
   getFactura,
@@ -254,7 +261,9 @@ function DevolverForm({
   const [compCant, setCompCant] = React.useState<Record<string, string>>({});
   const [compPrecio, setCompPrecio] = React.useState<Record<string, string>>({});
   const [motivo, setMotivo] = React.useState("");
-  const [formaId, setFormaId] = React.useState("");
+  // How the money goes back: one line (the whole net, the old single method) or a split (cmr-be #789).
+  const [lines, setLines] = React.useState<SplitLine[]>([{ paymentMethodId: "", amount: "" }]);
+  const methods = React.useMemo(() => paidMethodsFirst(formas, factura.payments ?? []), [formas, factura]);
   const [busy, setBusy] = React.useState(false);
 
   const defaultRefund = (it: FacturaItem) => exactRefund(it, esEntrega(it) ? Number(ses[it.id] || 0) : Number(cant[it.id] || 0));
@@ -333,6 +342,8 @@ function DevolverForm({
     tolerance: toleranceFrom(policy.state.kind === "ok" ? policy.state.data.config : null),
   });
   const excedeTotal = redondeo.exceeds;
+  const shownLines = displayedLines(lines, redondeo.net);
+  const gap = splitGap(lines, redondeo.net);
 
   // precio_base: trae los precios base de referencia de los productos de la factura.
   React.useEffect(() => {
@@ -350,7 +361,7 @@ function DevolverForm({
       const payload: DevolverPayloadConProducto = {
         reason: motivo.trim(),
         policy: politica,
-        ...(formaId ? { refundMethodId: formaId } : {}),
+        ...reimbursementPayload(shownLines),
         items: seleccion.map((it) => {
           const comps = compSelDe(it).map((c) => {
             const key = ck(it.id, compKeyOf(c));
@@ -375,6 +386,13 @@ function DevolverForm({
       const out = (await devolverFactura(id, payload as unknown as DevolverPayload, centro)) as { roundingAdjustment?: number };
       const adj = Number(out?.roundingAdjustment ?? 0);
       toast.success(adj > 0 ? t("returnDoneRounded", { amount: money(adj) }) : t("returnDone"));
+      // The split did not add up: the BE put it all on the first method; fix it in the refund's editor.
+      const mismatch = mismatchOf(out);
+      if (mismatch?.refundId) {
+        toast.warning(t("returnSplitMismatch", { received: money(mismatch.received), expected: money(mismatch.expected) }));
+        router.push(`/billing/invoices/${id}/returns/${mismatch.refundId}${centro ? `?centro=${centro}` : ""}`);
+        return;
+      }
       router.push(backHref);
     } catch (err) {
       toastError(err, tRoot);
@@ -478,13 +496,21 @@ function DevolverForm({
             <span className="text-xs font-medium text-muted-foreground">{t("returnReason")}</span>
             <Input value={motivo} onChange={(e) => setMotivo(e.target.value)} placeholder={t("returnReason")} />
           </label>
-          <label className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1.5">
             <span className="text-xs font-medium text-muted-foreground">{t("returnRefund")}</span>
-            <Select value={formaId} onValueChange={setFormaId}>
-              <SelectTrigger><SelectValue placeholder={t("returnRefundNone")} /></SelectTrigger>
-              <SelectContent>{pickableMethods(formas).map((f) => <SelectItem key={f.id} value={f.id}>{formaPagoLabel(tRoot, f.slug, f.name)}</SelectItem>)}</SelectContent>
-            </Select>
-          </label>
+            <RefundReimbursementsEditor
+              lines={shownLines}
+              onChange={setLines}
+              formas={methods}
+              target={Math.max(0, redondeo.net)}
+              voided={[]}
+            />
+            {gap !== 0 && (
+              <p className="text-xs text-warning-foreground tabular-nums">
+                {t("returnSplitGap", { typed: money(Math.max(0, redondeo.net) + gap), net: money(Math.max(0, redondeo.net)) })}
+              </p>
+            )}
+          </div>
         </div>
 
         <div className="rounded-xl border bg-card p-4 shadow-xs">

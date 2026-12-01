@@ -1111,7 +1111,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Undo the click this change belongs to, through the domain (a package, a stock or a sheet seat go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone.
+         * Undo the click this change belongs to, through the domain (a package or a stock go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/registro-de-cambios/{id}/deshacer`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -1132,7 +1132,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Undo the click this change belongs to, through the domain (a package, a stock or a sheet seat go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone.
+         * Undo the click this change belongs to, through the domain (a package or a stock go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/registro-de-cambios/{id}/undo`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -1153,7 +1153,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Undo the click this change belongs to, through the domain (a package, a stock or a sheet seat go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone.
+         * Undo the click this change belongs to, through the domain (a package or a stock go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/change-log/{id}/deshacer`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -1174,7 +1174,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Undo the click this change belongs to, through the domain (a package, a stock or a sheet seat go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone.
+         * Undo the click this change belongs to, through the domain (a package or a stock go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/change-log/{id}/undo`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -1194,7 +1194,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Undo the click this change belongs to, through the domain (a package, a stock or a sheet seat go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone. */
+        /** Undo the click this change belongs to, through the domain (a package or a stock go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone. */
         post: operations["ChangeLogController_undo[4]_v2"];
         delete?: never;
         options?: never;
@@ -1211,7 +1211,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Undo the click this change belongs to, through the domain (a package, a stock or a sheet seat go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone. */
+        /** Undo the click this change belongs to, through the domain (a package or a stock go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone. */
         post: operations["ChangeLogController_undo[5]_v2"];
         delete?: never;
         options?: never;
@@ -1228,7 +1228,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Undo the click this change belongs to, through the domain (a package, a stock or a sheet seat go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone. */
+        /** Undo the click this change belongs to, through the domain (a package or a stock go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone. */
         post: operations["ChangeLogController_undo[6]_v2"];
         delete?: never;
         options?: never;
@@ -1245,7 +1245,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Undo the click this change belongs to, through the domain (a package, a stock or a sheet seat go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone. */
+        /** Undo the click this change belongs to, through the domain (a package or a stock go back too). Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: change_log.undo. 409 if a later change touched the same fields, or it was already undone. */
         post: operations["ChangeLogController_undo[7]_v2"];
         delete?: never;
         options?: never;
@@ -20016,6 +20016,358 @@ export interface paths {
         /** Moves every patient of one person to another (or leaves them without an owner), within the centers where the caller holds patients.portfolio.transfer (narrowed by centerIds). A note is required; asks for confirmation. */
         post: operations["PatientPortfolioController_transfer[7]_v2"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/cartera/codigos-agente": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every call-center agent code and the staff member it is (one global list), ordered by code. Who is listed counts as a call-center agent for the patient-owner rules.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/cartera/codigos-agente`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AgentCodesController_list[0]_v1"];
+        put?: never;
+        /**
+         * Adds a call-center agent code for a staff member. 409 AGENT_CODE_TAKEN if the code already maps to someone.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/cartera/codigos-agente`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["AgentCodesController_create[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/portfolio/agent-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every call-center agent code and the staff member it is (one global list), ordered by code. Who is listed counts as a call-center agent for the patient-owner rules.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/portfolio/agent-codes`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AgentCodesController_list[1]_v1"];
+        put?: never;
+        /**
+         * Adds a call-center agent code for a staff member. 409 AGENT_CODE_TAKEN if the code already maps to someone.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/portfolio/agent-codes`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["AgentCodesController_create[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/cartera/codigos-agente": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every call-center agent code and the staff member it is (one global list), ordered by code. Who is listed counts as a call-center agent for the patient-owner rules.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/cartera/codigos-agente`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AgentCodesController_list[2]_v1"];
+        put?: never;
+        /**
+         * Adds a call-center agent code for a staff member. 409 AGENT_CODE_TAKEN if the code already maps to someone.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/cartera/codigos-agente`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["AgentCodesController_create[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/portfolio/agent-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every call-center agent code and the staff member it is (one global list), ordered by code. Who is listed counts as a call-center agent for the patient-owner rules.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/portfolio/agent-codes`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AgentCodesController_list[3]_v1"];
+        put?: never;
+        /**
+         * Adds a call-center agent code for a staff member. 409 AGENT_CODE_TAKEN if the code already maps to someone.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/portfolio/agent-codes`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["AgentCodesController_create[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/cartera/codigos-agente": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every call-center agent code and the staff member it is (one global list), ordered by code. Who is listed counts as a call-center agent for the patient-owner rules. */
+        get: operations["AgentCodesController_list[4]_v2"];
+        put?: never;
+        /** Adds a call-center agent code for a staff member. 409 AGENT_CODE_TAKEN if the code already maps to someone. */
+        post: operations["AgentCodesController_create[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/portfolio/agent-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every call-center agent code and the staff member it is (one global list), ordered by code. Who is listed counts as a call-center agent for the patient-owner rules. */
+        get: operations["AgentCodesController_list[5]_v2"];
+        put?: never;
+        /** Adds a call-center agent code for a staff member. 409 AGENT_CODE_TAKEN if the code already maps to someone. */
+        post: operations["AgentCodesController_create[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/cartera/codigos-agente": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every call-center agent code and the staff member it is (one global list), ordered by code. Who is listed counts as a call-center agent for the patient-owner rules. */
+        get: operations["AgentCodesController_list[6]_v2"];
+        put?: never;
+        /** Adds a call-center agent code for a staff member. 409 AGENT_CODE_TAKEN if the code already maps to someone. */
+        post: operations["AgentCodesController_create[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/portfolio/agent-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every call-center agent code and the staff member it is (one global list), ordered by code. Who is listed counts as a call-center agent for the patient-owner rules. */
+        get: operations["AgentCodesController_list[7]_v2"];
+        put?: never;
+        /** Adds a call-center agent code for a staff member. 409 AGENT_CODE_TAKEN if the code already maps to someone. */
+        post: operations["AgentCodesController_create[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/cartera/codigos-agente/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Changes the code or the staff member of an agent code. 404 if unknown; 409 AGENT_CODE_TAKEN if the new code already maps to someone.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/cartera/codigos-agente/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AgentCodesController_update[0]_v1"];
+        post?: never;
+        /**
+         * Removes an agent code: that staff member stops counting as a call-center agent for the patient-owner rules (owners already set are not touched). 404 if unknown.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/cartera/codigos-agente/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["AgentCodesController_remove[0]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/portfolio/agent-codes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Changes the code or the staff member of an agent code. 404 if unknown; 409 AGENT_CODE_TAKEN if the new code already maps to someone.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/portfolio/agent-codes/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AgentCodesController_update[1]_v1"];
+        post?: never;
+        /**
+         * Removes an agent code: that staff member stops counting as a call-center agent for the patient-owner rules (owners already set are not touched). 404 if unknown.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/portfolio/agent-codes/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["AgentCodesController_remove[1]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/cartera/codigos-agente/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Changes the code or the staff member of an agent code. 404 if unknown; 409 AGENT_CODE_TAKEN if the new code already maps to someone.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/cartera/codigos-agente/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AgentCodesController_update[2]_v1"];
+        post?: never;
+        /**
+         * Removes an agent code: that staff member stops counting as a call-center agent for the patient-owner rules (owners already set are not touched). 404 if unknown.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/cartera/codigos-agente/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["AgentCodesController_remove[2]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/portfolio/agent-codes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Changes the code or the staff member of an agent code. 404 if unknown; 409 AGENT_CODE_TAKEN if the new code already maps to someone.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/portfolio/agent-codes/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AgentCodesController_update[3]_v1"];
+        post?: never;
+        /**
+         * Removes an agent code: that staff member stops counting as a call-center agent for the patient-owner rules (owners already set are not touched). 404 if unknown.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/portfolio/agent-codes/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["AgentCodesController_remove[3]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/cartera/codigos-agente/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Changes the code or the staff member of an agent code. 404 if unknown; 409 AGENT_CODE_TAKEN if the new code already maps to someone. */
+        put: operations["AgentCodesController_update[4]_v2"];
+        post?: never;
+        /** Removes an agent code: that staff member stops counting as a call-center agent for the patient-owner rules (owners already set are not touched). 404 if unknown. */
+        delete: operations["AgentCodesController_remove[4]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/portfolio/agent-codes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Changes the code or the staff member of an agent code. 404 if unknown; 409 AGENT_CODE_TAKEN if the new code already maps to someone. */
+        put: operations["AgentCodesController_update[5]_v2"];
+        post?: never;
+        /** Removes an agent code: that staff member stops counting as a call-center agent for the patient-owner rules (owners already set are not touched). 404 if unknown. */
+        delete: operations["AgentCodesController_remove[5]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/cartera/codigos-agente/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Changes the code or the staff member of an agent code. 404 if unknown; 409 AGENT_CODE_TAKEN if the new code already maps to someone. */
+        put: operations["AgentCodesController_update[6]_v2"];
+        post?: never;
+        /** Removes an agent code: that staff member stops counting as a call-center agent for the patient-owner rules (owners already set are not touched). 404 if unknown. */
+        delete: operations["AgentCodesController_remove[6]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/portfolio/agent-codes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Changes the code or the staff member of an agent code. 404 if unknown; 409 AGENT_CODE_TAKEN if the new code already maps to someone. */
+        put: operations["AgentCodesController_update[7]_v2"];
+        post?: never;
+        /** Removes an agent code: that staff member stops counting as a call-center agent for the patient-owner rules (owners already set are not touched). 404 if unknown. */
+        delete: operations["AgentCodesController_remove[7]_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -41591,6 +41943,350 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/citas/{id}/notas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Append a note to the appointment's notes
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/citas/{id}/notas`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Adds the text (trimmed, 1-500 characters) on its own line after the existing notes; two appends at once keep both. Runs in the appointment center with appointments.update checked there (404 outside the read scope, 403 read-only there). Answers { id, notes }.
+         */
+        post: operations["AppointmentNotesController_add[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/citas/{id}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Append a note to the appointment's notes
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/citas/{id}/notes`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Adds the text (trimmed, 1-500 characters) on its own line after the existing notes; two appends at once keep both. Runs in the appointment center with appointments.update checked there (404 outside the read scope, 403 read-only there). Answers { id, notes }.
+         */
+        post: operations["AppointmentNotesController_add[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/appointments/{id}/notas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Append a note to the appointment's notes
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/appointments/{id}/notas`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Adds the text (trimmed, 1-500 characters) on its own line after the existing notes; two appends at once keep both. Runs in the appointment center with appointments.update checked there (404 outside the read scope, 403 read-only there). Answers { id, notes }.
+         */
+        post: operations["AppointmentNotesController_add[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/appointments/{id}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Append a note to the appointment's notes
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/appointments/{id}/notes`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Adds the text (trimmed, 1-500 characters) on its own line after the existing notes; two appends at once keep both. Runs in the appointment center with appointments.update checked there (404 outside the read scope, 403 read-only there). Answers { id, notes }.
+         */
+        post: operations["AppointmentNotesController_add[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/citas/{id}/notas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Append a note to the appointment's notes
+         * @description Adds the text (trimmed, 1-500 characters) on its own line after the existing notes; two appends at once keep both. Runs in the appointment center with appointments.update checked there (404 outside the read scope, 403 read-only there). Answers { id, notes }.
+         */
+        post: operations["AppointmentNotesController_add[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/citas/{id}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Append a note to the appointment's notes
+         * @description Adds the text (trimmed, 1-500 characters) on its own line after the existing notes; two appends at once keep both. Runs in the appointment center with appointments.update checked there (404 outside the read scope, 403 read-only there). Answers { id, notes }.
+         */
+        post: operations["AppointmentNotesController_add[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/appointments/{id}/notas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Append a note to the appointment's notes
+         * @description Adds the text (trimmed, 1-500 characters) on its own line after the existing notes; two appends at once keep both. Runs in the appointment center with appointments.update checked there (404 outside the read scope, 403 read-only there). Answers { id, notes }.
+         */
+        post: operations["AppointmentNotesController_add[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/appointments/{id}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Append a note to the appointment's notes
+         * @description Adds the text (trimmed, 1-500 characters) on its own line after the existing notes; two appends at once keep both. Runs in the appointment center with appointments.update checked there (404 outside the read scope, 403 read-only there). Answers { id, notes }.
+         */
+        post: operations["AppointmentNotesController_add[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/citas/rango": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Booked and confirmed medical appointments and therapy sessions from `from` to `to` (inclusive), with what a reminder needs: date, time, type slug or service id, slug and name, patient name, the phone the patient prefers (else the main phone), record number and the sheet references.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/citas/rango`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     to must not be before from and at most 62 days after it (else 400). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read); 403 only when both kinds are refused. Ordered by date, time (no time last), patient name. Unpaginated.
+         */
+        get: operations["AppointmentRangeController_range[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/citas/range": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Booked and confirmed medical appointments and therapy sessions from `from` to `to` (inclusive), with what a reminder needs: date, time, type slug or service id, slug and name, patient name, the phone the patient prefers (else the main phone), record number and the sheet references.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/citas/range`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     to must not be before from and at most 62 days after it (else 400). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read); 403 only when both kinds are refused. Ordered by date, time (no time last), patient name. Unpaginated.
+         */
+        get: operations["AppointmentRangeController_range[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/appointments/rango": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Booked and confirmed medical appointments and therapy sessions from `from` to `to` (inclusive), with what a reminder needs: date, time, type slug or service id, slug and name, patient name, the phone the patient prefers (else the main phone), record number and the sheet references.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/appointments/rango`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     to must not be before from and at most 62 days after it (else 400). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read); 403 only when both kinds are refused. Ordered by date, time (no time last), patient name. Unpaginated.
+         */
+        get: operations["AppointmentRangeController_range[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/appointments/range": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Booked and confirmed medical appointments and therapy sessions from `from` to `to` (inclusive), with what a reminder needs: date, time, type slug or service id, slug and name, patient name, the phone the patient prefers (else the main phone), record number and the sheet references.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/appointments/range`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     to must not be before from and at most 62 days after it (else 400). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read); 403 only when both kinds are refused. Ordered by date, time (no time last), patient name. Unpaginated.
+         */
+        get: operations["AppointmentRangeController_range[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/citas/rango": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Booked and confirmed medical appointments and therapy sessions from `from` to `to` (inclusive), with what a reminder needs: date, time, type slug or service id, slug and name, patient name, the phone the patient prefers (else the main phone), record number and the sheet references.
+         * @description to must not be before from and at most 62 days after it (else 400). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read); 403 only when both kinds are refused. Ordered by date, time (no time last), patient name. Unpaginated.
+         */
+        get: operations["AppointmentRangeController_range[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/citas/range": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Booked and confirmed medical appointments and therapy sessions from `from` to `to` (inclusive), with what a reminder needs: date, time, type slug or service id, slug and name, patient name, the phone the patient prefers (else the main phone), record number and the sheet references.
+         * @description to must not be before from and at most 62 days after it (else 400). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read); 403 only when both kinds are refused. Ordered by date, time (no time last), patient name. Unpaginated.
+         */
+        get: operations["AppointmentRangeController_range[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/appointments/rango": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Booked and confirmed medical appointments and therapy sessions from `from` to `to` (inclusive), with what a reminder needs: date, time, type slug or service id, slug and name, patient name, the phone the patient prefers (else the main phone), record number and the sheet references.
+         * @description to must not be before from and at most 62 days after it (else 400). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read); 403 only when both kinds are refused. Ordered by date, time (no time last), patient name. Unpaginated.
+         */
+        get: operations["AppointmentRangeController_range[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/appointments/range": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Booked and confirmed medical appointments and therapy sessions from `from` to `to` (inclusive), with what a reminder needs: date, time, type slug or service id, slug and name, patient name, the phone the patient prefers (else the main phone), record number and the sheet references.
+         * @description to must not be before from and at most 62 days after it (else 400). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read); 403 only when both kinds are refused. Ordered by date, time (no time last), patient name. Unpaginated.
+         */
+        get: operations["AppointmentRangeController_range[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/citas/stream": {
         parameters: {
             query?: never;
@@ -54701,7 +55397,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/cola`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Por terapia: `waiting` ordenado por la PRIMERA llegada (turno y minutos de espera; `busyIn` = la terapia en la que está ahora, si está en otra) e `inTherapy` (técnico y desde cuándo). `totals` cuenta pacientes distintos. Sin `date`, hoy en la zona del centro. Cubre todos los centros donde se tiene `frontdesk.read` (cada servicio con `clinicId`/`clinicName`); `centerIds` acota. `techniciansToday` = técnicos con una sesión viva hoy (también los que ya terminaron), para contar libres/ocupados. Se refresca con el SSE de sesiones.
+         *     Por terapia: `waiting` ordenado por la PRIMERA llegada (turno y minutos de espera; `busyIn` = la terapia en la que está ahora, si está en otra) e `inTherapy` (técnico y desde cuándo). `totals` cuenta pacientes distintos. Sin `date`, hoy en la zona del centro. Cubre todos los centros donde se tiene `frontdesk.read` (cada servicio con `clinicId`/`clinicName`); `centerIds` acota. `techniciansToday` = técnicos con una sesión viva hoy (también los que ya terminaron), para contar libres/ocupados. `consultation` = la sala de consultas del día (en sala, triaje, en consulta), solo en los centros donde además se tiene `appointments.read`. Se refresca con el SSE de sesiones.
          */
         get: operations["FrontdeskController_queue[0]_v1"];
         put?: never;
@@ -54724,7 +55420,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/queue`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Por terapia: `waiting` ordenado por la PRIMERA llegada (turno y minutos de espera; `busyIn` = la terapia en la que está ahora, si está en otra) e `inTherapy` (técnico y desde cuándo). `totals` cuenta pacientes distintos. Sin `date`, hoy en la zona del centro. Cubre todos los centros donde se tiene `frontdesk.read` (cada servicio con `clinicId`/`clinicName`); `centerIds` acota. `techniciansToday` = técnicos con una sesión viva hoy (también los que ya terminaron), para contar libres/ocupados. Se refresca con el SSE de sesiones.
+         *     Por terapia: `waiting` ordenado por la PRIMERA llegada (turno y minutos de espera; `busyIn` = la terapia en la que está ahora, si está en otra) e `inTherapy` (técnico y desde cuándo). `totals` cuenta pacientes distintos. Sin `date`, hoy en la zona del centro. Cubre todos los centros donde se tiene `frontdesk.read` (cada servicio con `clinicId`/`clinicName`); `centerIds` acota. `techniciansToday` = técnicos con una sesión viva hoy (también los que ya terminaron), para contar libres/ocupados. `consultation` = la sala de consultas del día (en sala, triaje, en consulta), solo en los centros donde además se tiene `appointments.read`. Se refresca con el SSE de sesiones.
          */
         get: operations["FrontdeskController_queue[1]_v1"];
         put?: never;
@@ -54744,7 +55440,7 @@ export interface paths {
         };
         /**
          * Cola por terapia: en sala por orden de llegada y en terapia ahora
-         * @description Por terapia: `waiting` ordenado por la PRIMERA llegada (turno y minutos de espera; `busyIn` = la terapia en la que está ahora, si está en otra) e `inTherapy` (técnico y desde cuándo). `totals` cuenta pacientes distintos. Sin `date`, hoy en la zona del centro. Cubre todos los centros donde se tiene `frontdesk.read` (cada servicio con `clinicId`/`clinicName`); `centerIds` acota. `techniciansToday` = técnicos con una sesión viva hoy (también los que ya terminaron), para contar libres/ocupados. Se refresca con el SSE de sesiones.
+         * @description Por terapia: `waiting` ordenado por la PRIMERA llegada (turno y minutos de espera; `busyIn` = la terapia en la que está ahora, si está en otra) e `inTherapy` (técnico y desde cuándo). `totals` cuenta pacientes distintos. Sin `date`, hoy en la zona del centro. Cubre todos los centros donde se tiene `frontdesk.read` (cada servicio con `clinicId`/`clinicName`); `centerIds` acota. `techniciansToday` = técnicos con una sesión viva hoy (también los que ya terminaron), para contar libres/ocupados. `consultation` = la sala de consultas del día (en sala, triaje, en consulta), solo en los centros donde además se tiene `appointments.read`. Se refresca con el SSE de sesiones.
          */
         get: operations["FrontdeskController_queue[2]_v2"];
         put?: never;
@@ -54764,7 +55460,7 @@ export interface paths {
         };
         /**
          * Cola por terapia: en sala por orden de llegada y en terapia ahora
-         * @description Por terapia: `waiting` ordenado por la PRIMERA llegada (turno y minutos de espera; `busyIn` = la terapia en la que está ahora, si está en otra) e `inTherapy` (técnico y desde cuándo). `totals` cuenta pacientes distintos. Sin `date`, hoy en la zona del centro. Cubre todos los centros donde se tiene `frontdesk.read` (cada servicio con `clinicId`/`clinicName`); `centerIds` acota. `techniciansToday` = técnicos con una sesión viva hoy (también los que ya terminaron), para contar libres/ocupados. Se refresca con el SSE de sesiones.
+         * @description Por terapia: `waiting` ordenado por la PRIMERA llegada (turno y minutos de espera; `busyIn` = la terapia en la que está ahora, si está en otra) e `inTherapy` (técnico y desde cuándo). `totals` cuenta pacientes distintos. Sin `date`, hoy en la zona del centro. Cubre todos los centros donde se tiene `frontdesk.read` (cada servicio con `clinicId`/`clinicName`); `centerIds` acota. `techniciansToday` = técnicos con una sesión viva hoy (también los que ya terminaron), para contar libres/ocupados. `consultation` = la sala de consultas del día (en sala, triaje, en consulta), solo en los centros donde además se tiene `appointments.read`. Se refresca con el SSE de sesiones.
          */
         get: operations["FrontdeskController_queue[3]_v2"];
         put?: never;
@@ -55447,7 +56143,7 @@ export interface paths {
         put?: never;
         post?: never;
         /**
-         * Deletes a session entered by mistake: it is cancelled and marked as an entry error (catalogue `remove_entry_error`, status_changes details.entryError), the row and its history are kept and its sheet seat is freed. Undoing the deletion (POST /change-log/:id/undo) brings it back to where it was. Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: frontdesk.delete. Not on an attended session (unattend first).
+         * Deletes a session entered by mistake: it is cancelled and marked as an entry error (catalogue `remove_entry_error`, status_changes details.entryError), the row and its history are kept. Undoing the deletion (POST /change-log/:id/undo) brings it back to where it was. Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: frontdesk.delete. Not on an attended session (unattend first).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sesiones/{id}`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -55473,7 +56169,7 @@ export interface paths {
         put?: never;
         post?: never;
         /**
-         * Deletes a session entered by mistake: it is cancelled and marked as an entry error (catalogue `remove_entry_error`, status_changes details.entryError), the row and its history are kept and its sheet seat is freed. Undoing the deletion (POST /change-log/:id/undo) brings it back to where it was. Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: frontdesk.delete. Not on an attended session (unattend first).
+         * Deletes a session entered by mistake: it is cancelled and marked as an entry error (catalogue `remove_entry_error`, status_changes details.entryError), the row and its history are kept. Undoing the deletion (POST /change-log/:id/undo) brings it back to where it was. Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: frontdesk.delete. Not on an attended session (unattend first).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sessions/{id}`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -55494,7 +56190,7 @@ export interface paths {
         get: operations["FrontdeskController_get[2]_v2"];
         put?: never;
         post?: never;
-        /** Deletes a session entered by mistake: it is cancelled and marked as an entry error (catalogue `remove_entry_error`, status_changes details.entryError), the row and its history are kept and its sheet seat is freed. Undoing the deletion (POST /change-log/:id/undo) brings it back to where it was. Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: frontdesk.delete. Not on an attended session (unattend first). */
+        /** Deletes a session entered by mistake: it is cancelled and marked as an entry error (catalogue `remove_entry_error`, status_changes details.entryError), the row and its history are kept. Undoing the deletion (POST /change-log/:id/undo) brings it back to where it was. Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: frontdesk.delete. Not on an attended session (unattend first). */
         delete: operations["FrontdeskController_eliminarSesion[2]_v2"];
         options?: never;
         head?: never;
@@ -55512,7 +56208,7 @@ export interface paths {
         get: operations["FrontdeskController_get[3]_v2"];
         put?: never;
         post?: never;
-        /** Deletes a session entered by mistake: it is cancelled and marked as an entry error (catalogue `remove_entry_error`, status_changes details.entryError), the row and its history are kept and its sheet seat is freed. Undoing the deletion (POST /change-log/:id/undo) brings it back to where it was. Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: frontdesk.delete. Not on an attended session (unattend first). */
+        /** Deletes a session entered by mistake: it is cancelled and marked as an entry error (catalogue `remove_entry_error`, status_changes details.entryError), the row and its history are kept. Undoing the deletion (POST /change-log/:id/undo) brings it back to where it was. Guarded: 428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: frontdesk.delete. Not on an attended session (unattend first). */
         delete: operations["FrontdeskController_eliminarSesion[3]_v2"];
         options?: never;
         head?: never;
@@ -57109,6 +57805,92 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/frontdesk/sesiones/{id}/notas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Append a note to the session's notes
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sesiones/{id}/notas`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Adds the text (trimmed, 1-500 characters) on its own line after the existing notes; two appends at once keep both. Runs in the session center with frontdesk.update checked there (404 outside the read scope, 403 read-only there). Answers { id, notes }.
+         */
+        post: operations["SessionNotesController_add[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/frontdesk/sessions/{id}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Append a note to the session's notes
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sessions/{id}/notes`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Adds the text (trimmed, 1-500 characters) on its own line after the existing notes; two appends at once keep both. Runs in the session center with frontdesk.update checked there (404 outside the read scope, 403 read-only there). Answers { id, notes }.
+         */
+        post: operations["SessionNotesController_add[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/frontdesk/sesiones/{id}/notas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Append a note to the session's notes
+         * @description Adds the text (trimmed, 1-500 characters) on its own line after the existing notes; two appends at once keep both. Runs in the session center with frontdesk.update checked there (404 outside the read scope, 403 read-only there). Answers { id, notes }.
+         */
+        post: operations["SessionNotesController_add[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/frontdesk/sessions/{id}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Append a note to the session's notes
+         * @description Adds the text (trimmed, 1-500 characters) on its own line after the existing notes; two appends at once keep both. Runs in the session center with frontdesk.update checked there (404 outside the read scope, 403 read-only there). Answers { id, notes }.
+         */
+        post: operations["SessionNotesController_add[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/frontdesk/sesiones/{id}/hoja": {
         parameters: {
             query?: never;
@@ -57423,7 +58205,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Books the WHOLE patient train for an entry time: every leg at the slot the server plans again now, all or nothing. If a leg fails (e.g. no seat in the call-center sheet) the legs already made are released and deleted. Slot warnings in meta.warnings.
+         * Books the WHOLE patient train for an entry time: every leg at the slot the server plans again now, all or nothing. If a leg fails the legs already made are deleted. Slot warnings in meta.warnings.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sesiones/agendar-tren`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -57444,7 +58226,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Books the WHOLE patient train for an entry time: every leg at the slot the server plans again now, all or nothing. If a leg fails (e.g. no seat in the call-center sheet) the legs already made are released and deleted. Slot warnings in meta.warnings.
+         * Books the WHOLE patient train for an entry time: every leg at the slot the server plans again now, all or nothing. If a leg fails the legs already made are deleted. Slot warnings in meta.warnings.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sessions/book-train`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -57464,7 +58246,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Books the WHOLE patient train for an entry time: every leg at the slot the server plans again now, all or nothing. If a leg fails (e.g. no seat in the call-center sheet) the legs already made are released and deleted. Slot warnings in meta.warnings. */
+        /** Books the WHOLE patient train for an entry time: every leg at the slot the server plans again now, all or nothing. If a leg fails the legs already made are deleted. Slot warnings in meta.warnings. */
         post: operations["TrainBookingController_bookTrain[2]_v2"];
         delete?: never;
         options?: never;
@@ -57481,7 +58263,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Books the WHOLE patient train for an entry time: every leg at the slot the server plans again now, all or nothing. If a leg fails (e.g. no seat in the call-center sheet) the legs already made are released and deleted. Slot warnings in meta.warnings. */
+        /** Books the WHOLE patient train for an entry time: every leg at the slot the server plans again now, all or nothing. If a leg fails the legs already made are deleted. Slot warnings in meta.warnings. */
         post: operations["TrainBookingController_bookTrain[3]_v2"];
         delete?: never;
         options?: never;
@@ -57499,7 +58281,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Books a confirmed train SERIES (the `planned` days of POST /resources/train-series): every day re-planned server-side at its time through the one-train booking, ALL OR NOTHING for the whole series — a day that fails undoes every day already made (sheet seats released, sessions deleted). Slot warnings in meta.warnings.
+         * Books a confirmed train SERIES (the `planned` days of POST /resources/train-series): every day re-planned server-side at its time through the one-train booking, ALL OR NOTHING for the whole series — a day that fails undoes every day already made (sessions deleted). Slot warnings in meta.warnings.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sesiones/agendar-serie-del-tren`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -57520,7 +58302,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Books a confirmed train SERIES (the `planned` days of POST /resources/train-series): every day re-planned server-side at its time through the one-train booking, ALL OR NOTHING for the whole series — a day that fails undoes every day already made (sheet seats released, sessions deleted). Slot warnings in meta.warnings.
+         * Books a confirmed train SERIES (the `planned` days of POST /resources/train-series): every day re-planned server-side at its time through the one-train booking, ALL OR NOTHING for the whole series — a day that fails undoes every day already made (sessions deleted). Slot warnings in meta.warnings.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sessions/book-train-series`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -57540,7 +58322,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Books a confirmed train SERIES (the `planned` days of POST /resources/train-series): every day re-planned server-side at its time through the one-train booking, ALL OR NOTHING for the whole series — a day that fails undoes every day already made (sheet seats released, sessions deleted). Slot warnings in meta.warnings. */
+        /** Books a confirmed train SERIES (the `planned` days of POST /resources/train-series): every day re-planned server-side at its time through the one-train booking, ALL OR NOTHING for the whole series — a day that fails undoes every day already made (sessions deleted). Slot warnings in meta.warnings. */
         post: operations["TrainBookingController_bookTrainSeries[2]_v2"];
         delete?: never;
         options?: never;
@@ -57557,7 +58339,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Books a confirmed train SERIES (the `planned` days of POST /resources/train-series): every day re-planned server-side at its time through the one-train booking, ALL OR NOTHING for the whole series — a day that fails undoes every day already made (sheet seats released, sessions deleted). Slot warnings in meta.warnings. */
+        /** Books a confirmed train SERIES (the `planned` days of POST /resources/train-series): every day re-planned server-side at its time through the one-train booking, ALL OR NOTHING for the whole series — a day that fails undoes every day already made (sessions deleted). Slot warnings in meta.warnings. */
         post: operations["TrainBookingController_bookTrainSeries[3]_v2"];
         delete?: never;
         options?: never;
@@ -70773,412 +71555,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/scheduling-bridge/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Per-clinic status: whether it's reachable, the config, and the latest sync run.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/status`, que devuelve lo mismo con los nombres en inglés.
-         */
-        get: operations["SchedulingBridgeController_status_v1"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/scheduling-bridge/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Per-clinic status: whether it's reachable, the config, and the latest sync run. */
-        get: operations["SchedulingBridgeController_status_v2"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/scheduling-bridge/runs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * History of sync runs for a clinic (status screen's log).
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/runs`, que devuelve lo mismo con los nombres en inglés.
-         */
-        get: operations["SchedulingBridgeController_listRuns_v1"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/scheduling-bridge/runs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** History of sync runs for a clinic (status screen's log). */
-        get: operations["SchedulingBridgeController_listRuns_v2"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/scheduling-bridge/run-now": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Trigger a tick out of band (QA, "arréglalo ahora") for one clinic.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/run-now`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["SchedulingBridgeController_runNow_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/scheduling-bridge/run-now": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Trigger a tick out of band (QA, "arréglalo ahora") for one clinic. */
-        post: operations["SchedulingBridgeController_runNow_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/scheduling-bridge/reparar-sin-confirmar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Brings the future rows that entered from the sheet BEFORE «only confirmed» in line with the sheet
-         *     today: confirms or cancels untouched citas, cancels unconfirmed untouched laser sessions, and
-         *     untags what it cancels so it re-enters when confirmed. `dryRun` (default true) only reports.
-         *     See docs/specs/scheduling-bridge-solo-confirmadas.md.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/reparar-sin-confirmar`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["SchedulingBridgeController_repairUnconfirmed[0]_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/scheduling-bridge/repair-unconfirmed": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Brings the future rows that entered from the sheet BEFORE «only confirmed» in line with the sheet
-         *     today: confirms or cancels untouched citas, cancels unconfirmed untouched laser sessions, and
-         *     untags what it cancels so it re-enters when confirmed. `dryRun` (default true) only reports.
-         *     See docs/specs/scheduling-bridge-solo-confirmadas.md.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/repair-unconfirmed`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["SchedulingBridgeController_repairUnconfirmed[1]_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/scheduling-bridge/reparar-sin-confirmar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Brings the future rows that entered from the sheet BEFORE «only confirmed» in line with the sheet
-         *     today: confirms or cancels untouched citas, cancels unconfirmed untouched laser sessions, and
-         *     untags what it cancels so it re-enters when confirmed. `dryRun` (default true) only reports.
-         *     See docs/specs/scheduling-bridge-solo-confirmadas.md.
-         */
-        post: operations["SchedulingBridgeController_repairUnconfirmed[2]_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/scheduling-bridge/repair-unconfirmed": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Brings the future rows that entered from the sheet BEFORE «only confirmed» in line with the sheet
-         *     today: confirms or cancels untouched citas, cancels unconfirmed untouched laser sessions, and
-         *     untags what it cancels so it re-enters when confirmed. `dryRun` (default true) only reports.
-         *     See docs/specs/scheduling-bridge-solo-confirmadas.md.
-         */
-        post: operations["SchedulingBridgeController_repairUnconfirmed[3]_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/scheduling-bridge/config": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/config`, que devuelve lo mismo con los nombres en inglés.
-         */
-        get: operations["SchedulingBridgeController_getConfig_v1"];
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/config`, que devuelve lo mismo con los nombres en inglés.
-         */
-        put: operations["SchedulingBridgeController_updateConfig_v1"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/scheduling-bridge/config": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["SchedulingBridgeController_getConfig_v2"];
-        put: operations["SchedulingBridgeController_updateConfig_v2"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/scheduling-bridge/doctor-mappings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/doctor-mappings`, que devuelve lo mismo con los nombres en inglés.
-         */
-        get: operations["SchedulingBridgeController_listDoctorMappings_v1"];
-        put?: never;
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/doctor-mappings`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["SchedulingBridgeController_createDoctorMapping_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/scheduling-bridge/doctor-mappings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["SchedulingBridgeController_listDoctorMappings_v2"];
-        put?: never;
-        post: operations["SchedulingBridgeController_createDoctorMapping_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/scheduling-bridge/doctor-mappings/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/doctor-mappings/{id}`, que devuelve lo mismo con los nombres en inglés.
-         */
-        put: operations["SchedulingBridgeController_updateDoctorMapping_v1"];
-        post?: never;
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/doctor-mappings/{id}`, que devuelve lo mismo con los nombres en inglés.
-         */
-        delete: operations["SchedulingBridgeController_deleteDoctorMapping_v1"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/scheduling-bridge/doctor-mappings/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["SchedulingBridgeController_updateDoctorMapping_v2"];
-        post?: never;
-        delete: operations["SchedulingBridgeController_deleteDoctorMapping_v2"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/scheduling-bridge/agent-mappings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/agent-mappings`, que devuelve lo mismo con los nombres en inglés.
-         */
-        get: operations["SchedulingBridgeController_listAgentMappings_v1"];
-        put?: never;
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/agent-mappings`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["SchedulingBridgeController_createAgentMapping_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/scheduling-bridge/agent-mappings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["SchedulingBridgeController_listAgentMappings_v2"];
-        put?: never;
-        post: operations["SchedulingBridgeController_createAgentMapping_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/scheduling-bridge/agent-mappings/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/agent-mappings/{id}`, que devuelve lo mismo con los nombres en inglés.
-         */
-        put: operations["SchedulingBridgeController_updateAgentMapping_v1"];
-        post?: never;
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/scheduling-bridge/agent-mappings/{id}`, que devuelve lo mismo con los nombres en inglés.
-         */
-        delete: operations["SchedulingBridgeController_deleteAgentMapping_v1"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/scheduling-bridge/agent-mappings/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["SchedulingBridgeController_updateAgentMapping_v2"];
-        post?: never;
-        delete: operations["SchedulingBridgeController_deleteAgentMapping_v2"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/funciones": {
         parameters: {
             query?: never;
@@ -71570,6 +71946,7 @@ export interface components {
             autoAssignRecordOnArrival: boolean;
             oldRecordSuggestionEnabled: boolean;
             oldRecordSuggestionYears: number;
+            deskUnconfirmedLookaheadDays: number;
             invoiceReopenEnabled: boolean;
             invoiceReopenWindowDays: number | null;
             portfolioClaimChannels: string[];
@@ -71652,6 +72029,8 @@ export interface components {
             oldRecordSuggestionEnabled: boolean;
             /** @description Años de inactividad a partir de los cuales se sugiere récord nuevo. Default 2. */
             oldRecordSuggestionYears: number;
+            /** @description Days ahead in which the patient-desk finder also looks for booked, not confirmed appointments to confirm them there. 0 = today only (default). */
+            deskUnconfirmedLookaheadDays: number;
             /** @description true (default) = una factura emitida se puede REABRIR para corregirla (vuelve a borrador con su número), dentro de la ventana de anulación, sin cuadre cerrado y sin sesiones usadas. / Whether issued invoices can be reopened to be corrected. */
             invoiceReopenEnabled: boolean;
             /** @description Días después de su fecha en que una factura todavía se puede reabrir. Null (default) = sin límite; 0 = solo el mismo día. / Days after its date an invoice can still be reopened; null = no limit. */
@@ -71672,6 +72051,8 @@ export interface components {
             oldRecordSuggestionEnabled?: boolean;
             /** @description Años de inactividad a partir de los cuales se sugiere récord nuevo. Default 2. */
             oldRecordSuggestionYears?: number;
+            /** @description Days ahead in which the patient-desk finder also looks for booked, not confirmed appointments to confirm them there. 0 = today only (default). Max 30. */
+            deskUnconfirmedLookaheadDays?: number;
             /** @description true = una factura emitida se puede REABRIR para corregirla (vuelve a borrador con su número). / Whether issued invoices can be reopened to be corrected. */
             invoiceReopenEnabled?: boolean;
             /** @description Días después de su fecha en que una factura todavía se puede reabrir. Null = sin límite; 0 = solo el mismo día. / Days after its date an invoice can still be reopened; null = no limit. */
@@ -72488,6 +72869,15 @@ export interface components {
             /** Format: uuid */
             actorId?: string;
         };
+        ReimbursementLineDto: {
+            /**
+             * Format: uuid
+             * @description Forma de pago por la que salió el dinero.
+             */
+            paymentMethodId: string;
+            /** @description Monto que salió por esa forma (> 0). */
+            amount: number;
+        };
         DevolverComponenteDto: {
             /** Format: uuid */
             invoiceItemComponentId?: string;
@@ -72512,6 +72902,8 @@ export interface components {
             adjustmentReason?: string;
         };
         DevolverDto: {
+            /** @description Por dónde salió el dinero, repartido entre formas de pago. Si suma el monto devuelto al centavo, un reembolso por forma; si no, todo va a la primera y la respuesta trae reimbursementMismatch para corregirlo en el editor. Sin él, formaReembolsoId como siempre. */
+            reimbursements?: components["schemas"]["ReimbursementLineDto"][];
             items: components["schemas"]["DevolverItemDto"][];
             reason: string;
             /** @enum {string} */
@@ -72957,15 +73349,6 @@ export interface components {
             quantity: number;
             /** @description Monto devuelto de la línea, con impuesto. Sin él: se conserva si la cantidad no cambió; si cambió, el proporcional. */
             amount?: number | null;
-        };
-        ReimbursementLineDto: {
-            /**
-             * Format: uuid
-             * @description Forma de pago por la que salió el dinero.
-             */
-            paymentMethodId: string;
-            /** @description Monto que salió por esa forma (> 0). */
-            amount: number;
         };
         EditRefundDto: {
             /** @description TODAS las líneas que debe tener la devolución. Una línea que estaba y no viene (o viene con 0) sale. */
@@ -73744,6 +74127,34 @@ export interface components {
             note: string;
             /** @description Only the patients of these centers (each one must be a center where the caller holds patients.portfolio.transfer). Omitted = every such center. */
             centerIds?: string[];
+        };
+        AgentMappingEntity: {
+            externalCode: string;
+            staffId: string;
+            staffIdRef?: Record<string, never>;
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        CreateAgentCodeDto: {
+            /** @description The call-center agent code (short, e.g. "SF"), unique across the whole list. Trimmed. */
+            externalCode: string;
+            /**
+             * Format: uuid
+             * @description The staff member (staff id) this code is: that person counts as a call-center agent.
+             */
+            staffId: string;
+        };
+        UpdateAgentCodeDto: {
+            /** @description A new code (unique across the whole list). Trimmed. */
+            externalCode?: string;
+            /**
+             * Format: uuid
+             * @description Another staff member (staff id) for this code.
+             */
+            staffId?: string;
         };
         StaffPhoneExtensionDto: {
             /**
@@ -75922,6 +76333,11 @@ export interface components {
             notes?: string;
         };
         AjustarDto: {
+            /**
+             * Format: uuid
+             * @description Visita (sesión de frontdesk) cuya aplicación es este ajuste: el día del kardex muestra su paciente y récord. Del mismo centro. / The visit this adjustment applies to.
+             */
+            sessionId?: string;
             /** Format: uuid */
             productId: string;
             /** Format: uuid */
@@ -76545,6 +76961,13 @@ export interface components {
              */
             dryRun?: boolean;
         };
+        AddNoteDto: {
+            /**
+             * @description The note to append on its own line: trimmed, 1 to 500 characters.
+             * @example [SMS 11/28] "llego tarde"
+             */
+            text: string;
+        };
         ValidarCitaDto: {
             /**
              * Format: uuid
@@ -76694,6 +77117,22 @@ export interface components {
              *     See docs/specs/reagendar-con-tipo-de-cita.md.
              */
             appointmentTypeId?: string;
+        };
+        ConfirmAppointmentDto: {
+            /**
+             * Format: uuid
+             * @deprecated
+             * @description Ignored. Who did it is the authenticated principal (an API key may name a person with X-On-Behalf-Of).
+             */
+            actorId?: string;
+            /** @description Why it was confirmed (e.g. SMS), max 500 chars. */
+            reason?: string;
+            /**
+             * @description Hora REAL del hecho (ISO 8601). Para registrar algo YA OCURRIDO —una visita que nadie apuntó, o
+             *     la réplica de una jornada del legado— donde la hora que importa es la del hecho, no la del
+             *     registro. Sin este campo, la hora es ahora. Una hora futura se rechaza.
+             */
+            en?: string;
         };
         TransicionCitaDto: {
             /**
@@ -77609,9 +78048,6 @@ export interface components {
             queuePreNoticeMinutes: number;
             queueLongWaitMinutes: number;
             pushesToEhrOnPresente: boolean;
-            /** @enum {string|null} */
-            sheetSection: "LASER" | "IV" | null;
-            sheetKeywords: string[] | null;
             startStepMinutes: number | null;
             statisticsUnitKey: string | null;
             id: string;
@@ -77662,13 +78098,6 @@ export interface components {
             packageConsumption?: "fila" | "simultaneo";
         };
         UpdateServicioPorClaveDto: {
-            /**
-             * @description Section of the call-center sheet whose seats this service books (LASER, or IV = Endolaser y Suero); null = not on the sheet. See docs/specs/reservar-en-la-hoja-antes-de-agendar.md.
-             * @enum {string|null}
-             */
-            sheetSection?: "LASER" | "IV" | null;
-            /** @description Words the call center writes in the areas cell of the sheet LASER tab to book this service there (e.g. ["APEX"]); null = none. */
-            sheetKeywords?: string[] | null;
             /** @description Minutes between the start times this service offers and accepts (60 = on the hour only, like the call-center sheet for Laser and the IV line). Null = every slot of the day. Does not change how long the session takes. */
             startStepMinutes?: number | null;
             /**
@@ -77721,13 +78150,6 @@ export interface components {
              * @enum {string}
              */
             scope?: "centro" | "todos";
-            /**
-             * @description Section of the call-center sheet whose seats this service books (LASER, or IV = Endolaser y Suero); null = not on the sheet. See docs/specs/reservar-en-la-hoja-antes-de-agendar.md.
-             * @enum {string|null}
-             */
-            sheetSection?: "LASER" | "IV" | null;
-            /** @description Words the call center writes in the areas cell of the sheet LASER tab to book this service there (e.g. ["APEX"]); null = none. */
-            sheetKeywords?: string[] | null;
             /** @description Minutes between the start times this service offers and accepts (60 = on the hour only, like the call-center sheet for Laser and the IV line). Null = every slot of the day. Does not change how long the session takes. */
             startStepMinutes?: number | null;
             /**
@@ -77960,6 +78382,10 @@ export interface components {
             /** Format: uuid */
             openVialId?: string;
         };
+        ConfirmSessionDto: {
+            /** @description Why it was confirmed (e.g. SMS), max 500 chars. */
+            reason?: string;
+        };
         FrontdeskSesionEntity: {
             clinicRef?: Record<string, never>;
             patientId: string;
@@ -78014,6 +78440,7 @@ export interface components {
             syncedStatus: string | null;
             /** Format: date-time */
             confirmedAt: string | null;
+            notes: string | null;
             createdByStaffId: string | null;
             createdByStaffIdRef?: Record<string, never>;
             id: string;
@@ -79824,123 +80251,6 @@ export interface components {
             duration?: string;
             intensity?: string;
             active?: boolean;
-        };
-        SchedulingSyncRunEntity: {
-            clinicRef?: Record<string, never>;
-            /** Format: date-time */
-            startedAt: string;
-            /** Format: date-time */
-            finishedAt: string | null;
-            createdCount: number;
-            updatedCount: number;
-            cancelledCount: number;
-            skippedCount: number;
-            errorCount: number;
-            firstError: string | null;
-            id: string;
-            clinicId: string | null;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-        };
-        RunSchedulingBridgeNowDto: {
-            /** Format: uuid */
-            clinicId: string;
-            dates: string[];
-        };
-        RepairUnconfirmedDto: {
-            /**
-             * Format: uuid
-             * @description Centro a reparar. / Center to repair.
-             */
-            clinicId: string;
-            /**
-             * @description Primer día a reparar (inclusive). / First day to repair (inclusive).
-             * @example 2026-10-11
-             */
-            fromDate: string;
-            /**
-             * @description true = solo dice qué haría, no cambia nada. / true = only reports what it would do.
-             * @default true
-             */
-            dryRun?: boolean;
-        };
-        SchedulingBridgeConfigEntity: {
-            clinicRef?: Record<string, never>;
-            enabled: boolean;
-            pollIntervalSeconds: number;
-            workDays: number[];
-            workStartTime: string;
-            workEndTime: string;
-            externalClinicCode: string | null;
-            reverseSyncEnabled: boolean;
-            importsOnlyConfirmed: boolean;
-            /** @enum {string} */
-            sheetDownPolicy: "block" | "allow";
-            id: string;
-            clinicId: string | null;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-        };
-        UpdateSchedulingBridgeConfigDto: {
-            /** @description Solo entran las citas que el call center marcó CONFIRMADAS en la hoja (médicas y servicios). Por defecto true. */
-            importsOnlyConfirmed?: boolean;
-            /**
-             * @description Qué hace agendar si la hoja del call center no responde, con la reserva encendida: 'block' = no se agenda (503); 'allow' = se agenda aquí con aviso y sin asiento allá. Por defecto 'block'.
-             * @enum {string}
-             */
-            sheetDownPolicy?: "block" | "allow";
-            enabled?: boolean;
-            pollIntervalSeconds?: number;
-            workDays?: (0 | 1 | 2 | 3 | 4 | 5 | 6)[];
-            workStartTime?: string;
-            workEndTime?: string;
-            /** @enum {string} */
-            externalClinicCode?: "BAYAMON" | "CAGUAS";
-            reverseSyncEnabled?: boolean;
-        };
-        DoctorMappingEntity: {
-            externalName: string;
-            staffId: string;
-            staffIdRef?: Record<string, never>;
-            id: string;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-        };
-        CreateDoctorMappingDto: {
-            externalName: string;
-            /** Format: uuid */
-            staffId: string;
-        };
-        UpdateDoctorMappingDto: {
-            externalName?: string;
-            /** Format: uuid */
-            staffId?: string;
-        };
-        AgentMappingEntity: {
-            externalCode: string;
-            staffId: string;
-            staffIdRef?: Record<string, never>;
-            id: string;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-        };
-        CreateAgentMappingDto: {
-            externalCode: string;
-            /** Format: uuid */
-            staffId: string;
-        };
-        UpdateAgentMappingDto: {
-            externalCode?: string;
-            /** Format: uuid */
-            staffId?: string;
         };
         CreateFunctionDto: {
             /** @description Stable machine name, unique. */
@@ -109205,6 +109515,790 @@ export interface operations {
         };
         responses: {
             201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AgentCodesController_list[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"][];
+                };
+            };
+        };
+    };
+    "AgentCodesController_create[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAgentCodeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_list[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"][];
+                };
+            };
+        };
+    };
+    "AgentCodesController_create[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAgentCodeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_list[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"][];
+                };
+            };
+        };
+    };
+    "AgentCodesController_create[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAgentCodeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_list[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"][];
+                };
+            };
+        };
+    };
+    "AgentCodesController_create[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAgentCodeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_list[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"][];
+                };
+            };
+        };
+    };
+    "AgentCodesController_create[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAgentCodeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_list[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"][];
+                };
+            };
+        };
+    };
+    "AgentCodesController_create[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAgentCodeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_list[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"][];
+                };
+            };
+        };
+    };
+    "AgentCodesController_create[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAgentCodeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_list[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"][];
+                };
+            };
+        };
+    };
+    "AgentCodesController_create[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAgentCodeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_update[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAgentCodeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_remove[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AgentCodesController_update[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAgentCodeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_remove[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AgentCodesController_update[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAgentCodeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_remove[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AgentCodesController_update[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAgentCodeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_remove[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AgentCodesController_update[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAgentCodeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_remove[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AgentCodesController_update[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAgentCodeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_remove[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AgentCodesController_update[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAgentCodeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_remove[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AgentCodesController_update[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAgentCodeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMappingEntity"];
+                };
+            };
+        };
+    };
+    "AgentCodesController_remove[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -141178,6 +142272,398 @@ export interface operations {
             };
         };
     };
+    "AppointmentNotesController_add[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddNoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AppointmentNotesController_add[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddNoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AppointmentNotesController_add[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddNoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AppointmentNotesController_add[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddNoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AppointmentNotesController_add[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddNoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AppointmentNotesController_add[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddNoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AppointmentNotesController_add[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddNoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AppointmentNotesController_add[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddNoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AppointmentRangeController_range[0]_v1": {
+        parameters: {
+            query: {
+                /** @description First day, inclusive (YYYY-MM-DD). */
+                from: string;
+                /** @description Last day, inclusive (YYYY-MM-DD). Not before from, and at most 62 days after it. */
+                to: string;
+                /** @description Centers to narrow the read to, comma separated; without it, every center where the caller reads each kind. A kind is read only where its own permission is held (appointments.read for medical, frontdesk.read for sessions). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AppointmentRangeController_range[1]_v1": {
+        parameters: {
+            query: {
+                /** @description First day, inclusive (YYYY-MM-DD). */
+                from: string;
+                /** @description Last day, inclusive (YYYY-MM-DD). Not before from, and at most 62 days after it. */
+                to: string;
+                /** @description Centers to narrow the read to, comma separated; without it, every center where the caller reads each kind. A kind is read only where its own permission is held (appointments.read for medical, frontdesk.read for sessions). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AppointmentRangeController_range[2]_v1": {
+        parameters: {
+            query: {
+                /** @description First day, inclusive (YYYY-MM-DD). */
+                from: string;
+                /** @description Last day, inclusive (YYYY-MM-DD). Not before from, and at most 62 days after it. */
+                to: string;
+                /** @description Centers to narrow the read to, comma separated; without it, every center where the caller reads each kind. A kind is read only where its own permission is held (appointments.read for medical, frontdesk.read for sessions). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AppointmentRangeController_range[3]_v1": {
+        parameters: {
+            query: {
+                /** @description First day, inclusive (YYYY-MM-DD). */
+                from: string;
+                /** @description Last day, inclusive (YYYY-MM-DD). Not before from, and at most 62 days after it. */
+                to: string;
+                /** @description Centers to narrow the read to, comma separated; without it, every center where the caller reads each kind. A kind is read only where its own permission is held (appointments.read for medical, frontdesk.read for sessions). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AppointmentRangeController_range[4]_v2": {
+        parameters: {
+            query: {
+                /** @description First day, inclusive (YYYY-MM-DD). */
+                from: string;
+                /** @description Last day, inclusive (YYYY-MM-DD). Not before from, and at most 62 days after it. */
+                to: string;
+                /** @description Centers to narrow the read to, comma separated; without it, every center where the caller reads each kind. A kind is read only where its own permission is held (appointments.read for medical, frontdesk.read for sessions). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AppointmentRangeController_range[5]_v2": {
+        parameters: {
+            query: {
+                /** @description First day, inclusive (YYYY-MM-DD). */
+                from: string;
+                /** @description Last day, inclusive (YYYY-MM-DD). Not before from, and at most 62 days after it. */
+                to: string;
+                /** @description Centers to narrow the read to, comma separated; without it, every center where the caller reads each kind. A kind is read only where its own permission is held (appointments.read for medical, frontdesk.read for sessions). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AppointmentRangeController_range[6]_v2": {
+        parameters: {
+            query: {
+                /** @description First day, inclusive (YYYY-MM-DD). */
+                from: string;
+                /** @description Last day, inclusive (YYYY-MM-DD). Not before from, and at most 62 days after it. */
+                to: string;
+                /** @description Centers to narrow the read to, comma separated; without it, every center where the caller reads each kind. A kind is read only where its own permission is held (appointments.read for medical, frontdesk.read for sessions). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AppointmentRangeController_range[7]_v2": {
+        parameters: {
+            query: {
+                /** @description First day, inclusive (YYYY-MM-DD). */
+                from: string;
+                /** @description Last day, inclusive (YYYY-MM-DD). Not before from, and at most 62 days after it. */
+                to: string;
+                /** @description Centers to narrow the read to, comma separated; without it, every center where the caller reads each kind. A kind is read only where its own permission is held (appointments.read for medical, frontdesk.read for sessions). */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
     "CitasController_stream[0]_v1": {
         parameters: {
             query?: never;
@@ -141328,20 +142814,6 @@ export interface operations {
                     "application/json": components["schemas"]["CitaEntity"];
                 };
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "CitasController_list[1]_v1": {
@@ -141417,20 +142889,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["CitaEntity"];
                 };
-            };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
@@ -141508,20 +142966,6 @@ export interface operations {
                     "application/json": components["schemas"]["CitaEntity"];
                 };
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "CitasController_list[3]_v2": {
@@ -141597,20 +143041,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["CitaEntity"];
                 };
-            };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
@@ -141997,7 +143427,7 @@ export interface operations {
                 date: string;
                 /** @description Centro objetivo; si se omite, el activo o los permitidos (combinado) */
                 centerId?: string;
-                /** @description Filtra a SOLO citas con este legacyOrigin (p. ej. "scheduling-server"). Sin esto, trae todas — la pantalla del puente de citas del call-center lo usa para no mezclar citas de oficina con las del call-center. */
+                /** @description Only appointments with this legacyOrigin (e.g. "scheduling-server", the rows the retired call-center Sheet bridge brought in). Without it, all of them. */
                 legacyOrigin?: string;
             };
             header?: never;
@@ -142023,7 +143453,7 @@ export interface operations {
                 date: string;
                 /** @description Centro objetivo; si se omite, el activo o los permitidos (combinado) */
                 centerId?: string;
-                /** @description Filtra a SOLO citas con este legacyOrigin (p. ej. "scheduling-server"). Sin esto, trae todas — la pantalla del puente de citas del call-center lo usa para no mezclar citas de oficina con las del call-center. */
+                /** @description Only appointments with this legacyOrigin (e.g. "scheduling-server", the rows the retired call-center Sheet bridge brought in). Without it, all of them. */
                 legacyOrigin?: string;
             };
             header?: never;
@@ -142049,7 +143479,7 @@ export interface operations {
                 date: string;
                 /** @description Centro objetivo; si se omite, el activo o los permitidos (combinado) */
                 centerId?: string;
-                /** @description Filtra a SOLO citas con este legacyOrigin (p. ej. "scheduling-server"). Sin esto, trae todas — la pantalla del puente de citas del call-center lo usa para no mezclar citas de oficina con las del call-center. */
+                /** @description Only appointments with this legacyOrigin (e.g. "scheduling-server", the rows the retired call-center Sheet bridge brought in). Without it, all of them. */
                 legacyOrigin?: string;
             };
             header?: never;
@@ -142075,7 +143505,7 @@ export interface operations {
                 date: string;
                 /** @description Centro objetivo; si se omite, el activo o los permitidos (combinado) */
                 centerId?: string;
-                /** @description Filtra a SOLO citas con este legacyOrigin (p. ej. "scheduling-server"). Sin esto, trae todas — la pantalla del puente de citas del call-center lo usa para no mezclar citas de oficina con las del call-center. */
+                /** @description Only appointments with this legacyOrigin (e.g. "scheduling-server", the rows the retired call-center Sheet bridge brought in). Without it, all of them. */
                 legacyOrigin?: string;
             };
             header?: never;
@@ -142101,7 +143531,7 @@ export interface operations {
                 date: string;
                 /** @description Centro objetivo; si se omite, el activo o los permitidos (combinado) */
                 centerId?: string;
-                /** @description Filtra a SOLO citas con este legacyOrigin (p. ej. "scheduling-server"). Sin esto, trae todas — la pantalla del puente de citas del call-center lo usa para no mezclar citas de oficina con las del call-center. */
+                /** @description Only appointments with this legacyOrigin (e.g. "scheduling-server", the rows the retired call-center Sheet bridge brought in). Without it, all of them. */
                 legacyOrigin?: string;
             };
             header?: never;
@@ -142127,7 +143557,7 @@ export interface operations {
                 date: string;
                 /** @description Centro objetivo; si se omite, el activo o los permitidos (combinado) */
                 centerId?: string;
-                /** @description Filtra a SOLO citas con este legacyOrigin (p. ej. "scheduling-server"). Sin esto, trae todas — la pantalla del puente de citas del call-center lo usa para no mezclar citas de oficina con las del call-center. */
+                /** @description Only appointments with this legacyOrigin (e.g. "scheduling-server", the rows the retired call-center Sheet bridge brought in). Without it, all of them. */
                 legacyOrigin?: string;
             };
             header?: never;
@@ -142153,7 +143583,7 @@ export interface operations {
                 date: string;
                 /** @description Centro objetivo; si se omite, el activo o los permitidos (combinado) */
                 centerId?: string;
-                /** @description Filtra a SOLO citas con este legacyOrigin (p. ej. "scheduling-server"). Sin esto, trae todas — la pantalla del puente de citas del call-center lo usa para no mezclar citas de oficina con las del call-center. */
+                /** @description Only appointments with this legacyOrigin (e.g. "scheduling-server", the rows the retired call-center Sheet bridge brought in). Without it, all of them. */
                 legacyOrigin?: string;
             };
             header?: never;
@@ -142179,7 +143609,7 @@ export interface operations {
                 date: string;
                 /** @description Centro objetivo; si se omite, el activo o los permitidos (combinado) */
                 centerId?: string;
-                /** @description Filtra a SOLO citas con este legacyOrigin (p. ej. "scheduling-server"). Sin esto, trae todas — la pantalla del puente de citas del call-center lo usa para no mezclar citas de oficina con las del call-center. */
+                /** @description Only appointments with this legacyOrigin (e.g. "scheduling-server", the rows the retired call-center Sheet bridge brought in). Without it, all of them. */
                 legacyOrigin?: string;
             };
             header?: never;
@@ -144345,20 +145775,6 @@ export interface operations {
                     "application/json": components["schemas"]["CitaEntity"];
                 };
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "CitasController_reagendar[1]_v1": {
@@ -144383,20 +145799,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["CitaEntity"];
                 };
-            };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
@@ -144423,20 +145825,6 @@ export interface operations {
                     "application/json": components["schemas"]["CitaEntity"];
                 };
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "CitasController_reagendar[3]_v1": {
@@ -144461,20 +145849,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["CitaEntity"];
                 };
-            };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
@@ -144501,20 +145875,6 @@ export interface operations {
                     "application/json": components["schemas"]["CitaEntity"];
                 };
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "CitasController_reagendar[5]_v2": {
@@ -144539,20 +145899,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["CitaEntity"];
                 };
-            };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
@@ -144579,20 +145925,6 @@ export interface operations {
                     "application/json": components["schemas"]["CitaEntity"];
                 };
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "CitasController_reagendar[7]_v2": {
@@ -144617,20 +145949,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["CitaEntity"];
                 };
-            };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
@@ -144813,7 +146131,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TransicionCitaDto"];
+                "application/json": components["schemas"]["ConfirmAppointmentDto"];
             };
         };
         responses: {
@@ -144836,7 +146154,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TransicionCitaDto"];
+                "application/json": components["schemas"]["ConfirmAppointmentDto"];
             };
         };
         responses: {
@@ -144859,7 +146177,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TransicionCitaDto"];
+                "application/json": components["schemas"]["ConfirmAppointmentDto"];
             };
         };
         responses: {
@@ -144882,7 +146200,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TransicionCitaDto"];
+                "application/json": components["schemas"]["ConfirmAppointmentDto"];
             };
         };
         responses: {
@@ -144905,7 +146223,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TransicionCitaDto"];
+                "application/json": components["schemas"]["ConfirmAppointmentDto"];
             };
         };
         responses: {
@@ -144928,7 +146246,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TransicionCitaDto"];
+                "application/json": components["schemas"]["ConfirmAppointmentDto"];
             };
         };
         responses: {
@@ -144951,7 +146269,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TransicionCitaDto"];
+                "application/json": components["schemas"]["ConfirmAppointmentDto"];
             };
         };
         responses: {
@@ -144974,7 +146292,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TransicionCitaDto"];
+                "application/json": components["schemas"]["ConfirmAppointmentDto"];
             };
         };
         responses: {
@@ -160959,20 +162277,6 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "FrontdeskController_listarSesiones[1]_v1": {
@@ -161032,20 +162336,6 @@ export interface operations {
         };
         responses: {
             201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -161115,20 +162405,6 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "FrontdeskController_listarSesiones[3]_v2": {
@@ -161193,20 +162469,6 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "FrontdeskController_agendarMultiple[0]_v1": {
@@ -161223,20 +162485,6 @@ export interface operations {
         };
         responses: {
             201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -161263,20 +162511,6 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "FrontdeskController_agendarMultiple[2]_v2": {
@@ -161298,20 +162532,6 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "FrontdeskController_agendarMultiple[3]_v2": {
@@ -161328,20 +162548,6 @@ export interface operations {
         };
         responses: {
             201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -161370,20 +162576,6 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "FrontdeskController_reagendar[1]_v1": {
@@ -161402,20 +162594,6 @@ export interface operations {
         };
         responses: {
             200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -161444,20 +162622,6 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "FrontdeskController_reagendar[3]_v2": {
@@ -161476,20 +162640,6 @@ export interface operations {
         };
         responses: {
             200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -162394,7 +163544,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmSessionDto"];
+            };
+        };
         responses: {
             201: {
                 headers: {
@@ -162415,7 +163569,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmSessionDto"];
+            };
+        };
         responses: {
             201: {
                 headers: {
@@ -162436,7 +163594,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmSessionDto"];
+            };
+        };
         responses: {
             201: {
                 headers: {
@@ -162457,7 +163619,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmSessionDto"];
+            };
+        };
         responses: {
             201: {
                 headers: {
@@ -163460,19 +164626,8 @@ export interface operations {
                     "application/json": components["schemas"]["FrontdeskSesionEntity"];
                 };
             };
-            /**
-             * @description FRONTDESK_REOPEN_ONLY_TODAY · FRONTDESK_REOPEN_PACKAGE_CLOSED · FRONTDESK_SESSION_SAME_DAY · SHEET_SLOT_TAKEN
-             *
-             *     SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked.
-             */
+            /** @description FRONTDESK_REOPEN_ONLY_TODAY · FRONTDESK_REOPEN_PACKAGE_CLOSED · FRONTDESK_SESSION_SAME_DAY */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -163503,19 +164658,8 @@ export interface operations {
                     "application/json": components["schemas"]["FrontdeskSesionEntity"];
                 };
             };
-            /**
-             * @description FRONTDESK_REOPEN_ONLY_TODAY · FRONTDESK_REOPEN_PACKAGE_CLOSED · FRONTDESK_SESSION_SAME_DAY · SHEET_SLOT_TAKEN
-             *
-             *     SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked.
-             */
+            /** @description FRONTDESK_REOPEN_ONLY_TODAY · FRONTDESK_REOPEN_PACKAGE_CLOSED · FRONTDESK_SESSION_SAME_DAY */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -163546,19 +164690,8 @@ export interface operations {
                     "application/json": components["schemas"]["FrontdeskSesionEntity"];
                 };
             };
-            /**
-             * @description FRONTDESK_REOPEN_ONLY_TODAY · FRONTDESK_REOPEN_PACKAGE_CLOSED · FRONTDESK_SESSION_SAME_DAY · SHEET_SLOT_TAKEN
-             *
-             *     SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked.
-             */
+            /** @description FRONTDESK_REOPEN_ONLY_TODAY · FRONTDESK_REOPEN_PACKAGE_CLOSED · FRONTDESK_SESSION_SAME_DAY */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -163589,19 +164722,8 @@ export interface operations {
                     "application/json": components["schemas"]["FrontdeskSesionEntity"];
                 };
             };
-            /**
-             * @description FRONTDESK_REOPEN_ONLY_TODAY · FRONTDESK_REOPEN_PACKAGE_CLOSED · FRONTDESK_SESSION_SAME_DAY · SHEET_SLOT_TAKEN
-             *
-             *     SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked.
-             */
+            /** @description FRONTDESK_REOPEN_ONLY_TODAY · FRONTDESK_REOPEN_PACKAGE_CLOSED · FRONTDESK_SESSION_SAME_DAY */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -163722,20 +164844,6 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "SessionReopenController_reopenDay[1]_v1": {
@@ -163754,20 +164862,6 @@ export interface operations {
         };
         responses: {
             201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -163796,20 +164890,6 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     "SessionReopenController_reopenDay[3]_v2": {
@@ -163833,15 +164913,93 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked. */
-            409: {
+        };
+    };
+    "SessionNotesController_add[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddNoteDto"];
+            };
+        };
+        responses: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
+        };
+    };
+    "SessionNotesController_add[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddNoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SessionNotesController_add[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddNoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SessionNotesController_add[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddNoteDto"];
+            };
+        };
+        responses: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -164268,19 +165426,8 @@ export interface operations {
                 };
                 content?: never;
             };
-            /**
-             * @description THERAPY_TRAIN_DOES_NOT_FIT (with reasonKey + serviceId) · FRONTDESK_SESSION_SAME_DAY · SHEET_SLOT_TAKEN
-             *
-             *     SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked.
-             */
+            /** @description THERAPY_TRAIN_DOES_NOT_FIT (with reasonKey + serviceId) · FRONTDESK_SESSION_SAME_DAY */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -164307,19 +165454,8 @@ export interface operations {
                 };
                 content?: never;
             };
-            /**
-             * @description THERAPY_TRAIN_DOES_NOT_FIT (with reasonKey + serviceId) · FRONTDESK_SESSION_SAME_DAY · SHEET_SLOT_TAKEN
-             *
-             *     SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked.
-             */
+            /** @description THERAPY_TRAIN_DOES_NOT_FIT (with reasonKey + serviceId) · FRONTDESK_SESSION_SAME_DAY */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -164346,19 +165482,8 @@ export interface operations {
                 };
                 content?: never;
             };
-            /**
-             * @description THERAPY_TRAIN_DOES_NOT_FIT (with reasonKey + serviceId) · FRONTDESK_SESSION_SAME_DAY · SHEET_SLOT_TAKEN
-             *
-             *     SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked.
-             */
+            /** @description THERAPY_TRAIN_DOES_NOT_FIT (with reasonKey + serviceId) · FRONTDESK_SESSION_SAME_DAY */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -164385,19 +165510,8 @@ export interface operations {
                 };
                 content?: never;
             };
-            /**
-             * @description THERAPY_TRAIN_DOES_NOT_FIT (with reasonKey + serviceId) · FRONTDESK_SESSION_SAME_DAY · SHEET_SLOT_TAKEN
-             *
-             *     SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked.
-             */
+            /** @description THERAPY_TRAIN_DOES_NOT_FIT (with reasonKey + serviceId) · FRONTDESK_SESSION_SAME_DAY */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -164424,19 +165538,8 @@ export interface operations {
                 };
                 content?: never;
             };
-            /**
-             * @description THERAPY_SERIES_DAY_DOES_NOT_FIT (date, reasonKey, serviceId) · FRONTDESK_SESSION_SAME_DAY · SHEET_SLOT_TAKEN (each with `date`)
-             *
-             *     SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked.
-             */
+            /** @description THERAPY_SERIES_DAY_DOES_NOT_FIT (date, reasonKey, serviceId) · FRONTDESK_SESSION_SAME_DAY (each with `date`) */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -164463,19 +165566,8 @@ export interface operations {
                 };
                 content?: never;
             };
-            /**
-             * @description THERAPY_SERIES_DAY_DOES_NOT_FIT (date, reasonKey, serviceId) · FRONTDESK_SESSION_SAME_DAY · SHEET_SLOT_TAKEN (each with `date`)
-             *
-             *     SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked.
-             */
+            /** @description THERAPY_SERIES_DAY_DOES_NOT_FIT (date, reasonKey, serviceId) · FRONTDESK_SESSION_SAME_DAY (each with `date`) */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -164502,19 +165594,8 @@ export interface operations {
                 };
                 content?: never;
             };
-            /**
-             * @description THERAPY_SERIES_DAY_DOES_NOT_FIT (date, reasonKey, serviceId) · FRONTDESK_SESSION_SAME_DAY · SHEET_SLOT_TAKEN (each with `date`)
-             *
-             *     SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked.
-             */
+            /** @description THERAPY_SERIES_DAY_DOES_NOT_FIT (date, reasonKey, serviceId) · FRONTDESK_SESSION_SAME_DAY (each with `date`) */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -164541,19 +165622,8 @@ export interface operations {
                 };
                 content?: never;
             };
-            /**
-             * @description THERAPY_SERIES_DAY_DOES_NOT_FIT (date, reasonKey, serviceId) · FRONTDESK_SESSION_SAME_DAY · SHEET_SLOT_TAKEN (each with `date`)
-             *
-             *     SHEET_SLOT_TAKEN (labelKey sheet.slotTaken): no free seat at that hour in the call-center sheet; nothing was booked.
-             */
+            /** @description THERAPY_SERIES_DAY_DOES_NOT_FIT (date, reasonKey, serviceId) · FRONTDESK_SESSION_SAME_DAY (each with `date`) */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description SHEET_UNAVAILABLE (labelKey sheet.unavailable): the call-center sheet cannot be reached and the center’s sheet_down_policy is block; nothing was booked. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -185552,692 +186622,6 @@ export interface operations {
         requestBody?: never;
         responses: {
             204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    SchedulingBridgeController_status_v1: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    SchedulingBridgeController_status_v2: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    SchedulingBridgeController_listRuns_v1: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SchedulingSyncRunEntity"][];
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_listRuns_v2: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SchedulingSyncRunEntity"][];
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_runNow_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RunSchedulingBridgeNowDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_runNow_v2: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RunSchedulingBridgeNowDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    "SchedulingBridgeController_repairUnconfirmed[0]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RepairUnconfirmedDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    "SchedulingBridgeController_repairUnconfirmed[1]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RepairUnconfirmedDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    "SchedulingBridgeController_repairUnconfirmed[2]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RepairUnconfirmedDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    "SchedulingBridgeController_repairUnconfirmed[3]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RepairUnconfirmedDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_getConfig_v1: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SchedulingBridgeConfigEntity"][];
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_updateConfig_v1: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateSchedulingBridgeConfigDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SchedulingBridgeConfigEntity"];
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_getConfig_v2: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SchedulingBridgeConfigEntity"][];
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_updateConfig_v2: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateSchedulingBridgeConfigDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SchedulingBridgeConfigEntity"];
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_listDoctorMappings_v1: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DoctorMappingEntity"][];
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_createDoctorMapping_v1: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateDoctorMappingDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DoctorMappingEntity"];
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_listDoctorMappings_v2: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DoctorMappingEntity"][];
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_createDoctorMapping_v2: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateDoctorMappingDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DoctorMappingEntity"];
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_updateDoctorMapping_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateDoctorMappingDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_deleteDoctorMapping_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    SchedulingBridgeController_updateDoctorMapping_v2: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateDoctorMappingDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_deleteDoctorMapping_v2: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    SchedulingBridgeController_listAgentMappings_v1: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AgentMappingEntity"][];
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_createAgentMapping_v1: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateAgentMappingDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AgentMappingEntity"];
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_listAgentMappings_v2: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AgentMappingEntity"][];
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_createAgentMapping_v2: {
-        parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateAgentMappingDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AgentMappingEntity"];
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_updateAgentMapping_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateAgentMappingDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_deleteAgentMapping_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    SchedulingBridgeController_updateAgentMapping_v2: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateAgentMappingDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    SchedulingBridgeController_deleteAgentMapping_v2: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
                 headers: {
                     [name: string]: unknown;
                 };
