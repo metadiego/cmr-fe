@@ -2,10 +2,12 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 
 import {
+  allToOne,
   displayedLines,
   mismatchOf,
   paidMethodsFirst,
   reimbursementPayload,
+  splitAsPaid,
   splitGap,
 } from "./refund-split.ts"
 
@@ -108,4 +110,58 @@ test("the mismatch comes with the created refund's id", () => {
     }),
     { refundId: "r1", expected: 1360, received: 1280 }
   )
+})
+
+test("«Como se pagó»: proportional to the payments per method, exact to the cent", () => {
+  // Invoice 245726 (Bayamón): 900 MC + 900 Visa, refund 1360 → 680 + 680.
+  assert.deepEqual(
+    splitAsPaid(
+      [
+        { paymentMethodId: "mc", type: "pago", amount: 900 },
+        { paymentMethodId: "visa", type: "pago", amount: 900 },
+        { paymentMethodId: "mc", type: "reembolso", amount: 680 },
+      ],
+      1360
+    ),
+    [
+      { paymentMethodId: "mc", amount: "680.00" },
+      { paymentMethodId: "visa", amount: "680.00" },
+    ]
+  )
+  // Thirds: the last line absorbs the remainder.
+  const thirds = splitAsPaid(
+    [
+      { paymentMethodId: "a", amount: 10 },
+      { paymentMethodId: "b", amount: 10 },
+      { paymentMethodId: "c", amount: 10 },
+    ],
+    100
+  )
+  assert.deepEqual(
+    thirds.map((l) => l.amount),
+    ["33.33", "33.33", "33.34"]
+  )
+  // Same method twice is one line; one method → the whole net on one line.
+  assert.deepEqual(
+    splitAsPaid(
+      [
+        { paymentMethodId: "cash", amount: 5 },
+        { paymentMethodId: "cash", amount: 5 },
+      ],
+      8
+    ),
+    [{ paymentMethodId: "cash", amount: "" }]
+  )
+  assert.deepEqual(splitAsPaid([], 8), [{ paymentMethodId: "", amount: "" }])
+})
+
+test("«Todo a una forma» keeps the first chosen method", () => {
+  assert.deepEqual(
+    allToOne([
+      { paymentMethodId: "", amount: "1" },
+      { paymentMethodId: "visa", amount: "2" },
+    ]),
+    [{ paymentMethodId: "visa", amount: "" }]
+  )
+  assert.deepEqual(allToOne([]), [{ paymentMethodId: "", amount: "" }])
 })

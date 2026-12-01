@@ -81,3 +81,47 @@ export function mismatchOf(
     received: Number(m.received ?? 0),
   }
 }
+
+/** «Como se pagó» (owner, 1-dec-2026): the net split in proportion to the invoice's payments per method
+ *  (only `pago`; the detail lists active ones only), to the cent, the last line absorbing the remainder so
+ *  the sum is exact. One method → one line (the whole net); no payments → one empty line. */
+export function splitAsPaid(
+  payments: readonly {
+    paymentMethodId?: string | null
+    type?: string | null
+    amount?: unknown
+  }[],
+  net: number
+): SplitLine[] {
+  const byMethod = new Map<string, number>()
+  for (const p of payments) {
+    if ((p.type && p.type !== "pago") || !p.paymentMethodId) continue
+    const c = cents(p.amount)
+    if (c > 0)
+      byMethod.set(
+        p.paymentMethodId,
+        (byMethod.get(p.paymentMethodId) ?? 0) + c
+      )
+  }
+  const paid = [...byMethod.entries()]
+  if (paid.length === 0) return [{ paymentMethodId: "", amount: "" }]
+  if (paid.length === 1) return [{ paymentMethodId: paid[0][0], amount: "" }]
+  const total = paid.reduce((s, [, c]) => s + c, 0)
+  const target = Math.max(0, cents(net))
+  let used = 0
+  return paid.map(([id, c], i) => {
+    const share =
+      i === paid.length - 1 ? target - used : Math.round((target * c) / total)
+    used += share
+    return { paymentMethodId: id, amount: (share / 100).toFixed(2) }
+  })
+}
+
+/** «Todo a una forma»: back to one line (the whole net) on the method already chosen first, if any. */
+export const allToOne = (lines: readonly SplitLine[]): SplitLine[] => [
+  {
+    paymentMethodId:
+      lines.find((l) => l.paymentMethodId)?.paymentMethodId ?? "",
+    amount: "",
+  },
+]

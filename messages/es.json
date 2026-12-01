@@ -2901,6 +2901,8 @@
       "returnTitle": "Devolución de factura",
       "returnReason": "Motivo de la devolución",
       "returnRefund": "Forma de reembolso",
+      "returnSplitAsPaid": "Como se pagó",
+      "returnSplitAllToOne": "Todo a una forma",
       "returnSplitGap": "El reparto suma {typed} y la devolución es {net}. Si se envía así, todo irá a la primera forma y se reparte después en el editor de la devolución.",
       "returnSplitMismatch": "El reparto no cuadró ({received} de {expected}): todo quedó en la primera forma. Repártelo aquí.",
       "returnAvail": "Disponible: {n}",

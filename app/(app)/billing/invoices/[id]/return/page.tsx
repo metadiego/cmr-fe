@@ -8,10 +8,12 @@ import { useTranslations } from "next-intl";
 import { canRefundInvoice, isIssuedInvoice, refundCapOf, refundableOf, unallocatedRefundOf } from "@/lib/factura/refund-status";
 import { toast } from "sonner";
 import {
+  allToOne,
   displayedLines,
   mismatchOf,
   paidMethodsFirst,
   reimbursementPayload,
+  splitAsPaid,
   splitGap,
   type SplitLine,
 } from "@/lib/facturacion/refund-split";
@@ -497,7 +499,22 @@ function DevolverForm({
             <Input value={motivo} onChange={(e) => setMotivo(e.target.value)} placeholder={t("returnReason")} />
           </label>
           <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-medium text-muted-foreground">{t("returnRefund")}</span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-medium text-muted-foreground">{t("returnRefund")}</span>
+              {/* Quick starts, still editable (owner 1-dec-2026): as it was paid, or all to one method. */}
+              <div className="flex gap-1">
+                {(factura.payments ?? []).some((p) => !p.type || p.type === "pago") && (
+                  <Button type="button" variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={() => setLines(splitAsPaid(factura.payments ?? [], redondeo.net))}>
+                    {t("returnSplitAsPaid")}
+                  </Button>
+                )}
+                {lines.length > 1 && (
+                  <Button type="button" variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={() => setLines(allToOne(lines))}>
+                    {t("returnSplitAllToOne")}
+                  </Button>
+                )}
+              </div>
+            </div>
             <RefundReimbursementsEditor
               lines={shownLines}
               onChange={setLines}
