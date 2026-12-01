@@ -14,6 +14,7 @@ import {
 } from "@/lib/api/resources";
 import { getServicios, type Servicio } from "@/lib/api/servicios";
 import { staffWarningOfLine, type ConfigurationRow, type StaffWarning } from "@/lib/resources/line-staff-warning";
+import { SEAT_FUNCTIONS, effectiveSeatFunction, fromSeatChoice, toSeatChoice } from "@/lib/resources/seat-functions";
 import { useResource } from "@/hooks/use-resource";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -61,11 +62,16 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
   function addLine() {
     const used = new Set(lines.map((l) => l.resourceId));
     const first = recursos.find((r) => !used.has(r.id))?.id ?? recursos[0]?.id ?? "";
-    setLines((ls) => [...ls, { resourceId: first, minutes: 10, per: "session", blocking: true, staffRole: null, patientsPerStaff: 1 }]);
+    setLines((ls) => [...ls, { resourceId: first, minutes: 10, per: "session", blocking: true, staffFunction: null, patientsPerStaff: 1 }]);
   }
-  // Cargo efectivo de la línea: el de la terapia, o el que hereda del recurso.
-  const effStaff = (l: ServiceResourceLine) =>
-    l.staffRole || recursos.find((r) => r.id === l.resourceId)?.staffRole || null;
+  // The line's effective function: the therapy's own, else the one it takes from the resource.
+  const resourceFunction = (l: ServiceResourceLine) => recursos.find((r) => r.id === l.resourceId)?.staffFunction ?? null;
+  const effStaff = (l: ServiceResourceLine) => effectiveSeatFunction(l.staffFunction, resourceFunction(l));
+  // The null choice says what it means for THIS line: the resource's function, or nobody.
+  const nullChoiceLabel = (l: ServiceResourceLine) => {
+    const fromResource = resourceFunction(l);
+    return fromResource ? t("staffInheritFrom", { function: tRoot(`functions.${fromResource}`) }) : t("noPerson");
+  };
   function patch(i: number, p: Partial<ServiceResourceLine>) {
     setLines((ls) => ls.map((l, idx) => (idx === i ? { ...l, ...p } : l)));
   }
@@ -139,18 +145,18 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
                     </Field>
                   </div>
                   <div className="w-36">
-                    <Field label={t("staffRole")}>
+                    <Field label={t("staffFunction")}>
                       <Select
-                        value={l.staffRole || "__inherit__"}
-                        onValueChange={(v) => patch(i, { staffRole: v === "__inherit__" ? null : v })}
+                        value={toSeatChoice(l.staffFunction)}
+                        onValueChange={(v) => patch(i, { staffFunction: fromSeatChoice(v) })}
                         disabled={!puedeEscribir}
                       >
                         <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="__inherit__">{t("staffInherit")}</SelectItem>
-                          <SelectItem value="tecnico">{t("roleTecnico")}</SelectItem>
-                          <SelectItem value="enfermera">{t("roleEnfermera")}</SelectItem>
-                          <SelectItem value="medico">{t("roleMedico")}</SelectItem>
+                          <SelectItem value={toSeatChoice(null)}>{nullChoiceLabel(l)}</SelectItem>
+                          {SEAT_FUNCTIONS.map((fn) => (
+                            <SelectItem key={fn} value={fn}>{tRoot(`functions.${fn}`)}</SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </Field>
@@ -174,7 +180,7 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
                     <Button variant="ghost" size="sm" className="pb-2 text-destructive" onClick={() => remove(i)}>{t("remove")}</Button>
                   )}
                   {/* Aviso «vale oro»: una terapia 1-a-1 con técnico resta puestos a las demás del mismo cargo (láser). */}
-                  {effStaff(l) === "tecnico" && (l.patientsPerStaff ?? 1) <= 1 && (
+                  {effStaff(l) === "technician" && (l.patientsPerStaff ?? 1) <= 1 && (
                     <p className="w-full rounded-md border border-warning/40 bg-warning/10 px-3 py-1.5 text-xs text-warning-foreground">
                       {t("laserWarning")}
                     </p>

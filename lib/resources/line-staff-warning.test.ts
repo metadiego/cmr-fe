@@ -10,34 +10,34 @@ const board: ConfigurationRow[] = [
   {
     serviceId: "laser",
     resources: [
-      { resourceId: "room", staffRole: "tecnico", staffWarning: NOBODY },
-      { resourceId: "chair", staffRole: null, staffWarning: null },
+      { resourceId: "room", staffFunction: "technician", staffWarning: NOBODY },
+      { resourceId: "chair", staffFunction: null, staffWarning: null },
     ],
   },
-  { serviceId: "npt", resources: [{ resourceId: "room", staffRole: null, staffWarning: NO_FUNCTION }] },
+  { serviceId: "npt", resources: [{ resourceId: "room", staffFunction: null, staffWarning: NO_FUNCTION }] },
 ];
 
 test("a saved line with a warning shows it", () => {
-  assert.deepEqual(staffWarningOfLine(board, "laser", { resourceId: "room", staffRole: "tecnico" }), NOBODY);
-  assert.deepEqual(staffWarningOfLine(board, "npt", { resourceId: "room", staffRole: null }), NO_FUNCTION);
+  assert.deepEqual(staffWarningOfLine(board, "laser", { resourceId: "room", staffFunction: "technician" }), NOBODY);
+  assert.deepEqual(staffWarningOfLine(board, "npt", { resourceId: "room", staffFunction: null }), NO_FUNCTION);
 });
 
 test("a line without a warning, or of another service, shows nothing", () => {
-  assert.equal(staffWarningOfLine(board, "laser", { resourceId: "chair", staffRole: null }), null);
-  assert.equal(staffWarningOfLine(board, "other", { resourceId: "room", staffRole: "tecnico" }), null);
+  assert.equal(staffWarningOfLine(board, "laser", { resourceId: "chair", staffFunction: null }), null);
+  assert.equal(staffWarningOfLine(board, "other", { resourceId: "room", staffFunction: "technician" }), null);
 });
 
-test("a line not saved yet, or whose role changed on screen, shows nothing (the warning is about the saved line)", () => {
-  assert.equal(staffWarningOfLine(board, "laser", { resourceId: "machine", staffRole: "tecnico" }), null);
-  assert.equal(staffWarningOfLine(board, "laser", { resourceId: "room", staffRole: "enfermera" }), null);
+test("a line not saved yet, or whose function changed on screen, shows nothing (the warning is about the saved line)", () => {
+  assert.equal(staffWarningOfLine(board, "laser", { resourceId: "machine", staffFunction: "technician" }), null);
+  assert.equal(staffWarningOfLine(board, "laser", { resourceId: "room", staffFunction: "nurse" }), null);
 });
 
-test("an empty role on screen equals a null role saved", () => {
-  assert.deepEqual(staffWarningOfLine(board, "npt", { resourceId: "room", staffRole: "" }), NO_FUNCTION);
+test("an empty function on screen equals a null function saved", () => {
+  assert.deepEqual(staffWarningOfLine(board, "npt", { resourceId: "room", staffFunction: "" }), NO_FUNCTION);
   assert.deepEqual(staffWarningOfLine(board, "npt", { resourceId: "room" }), NO_FUNCTION);
 });
 
 test("an old BE (no staffWarning field) shows nothing", () => {
-  const old = [{ serviceId: "laser", resources: [{ resourceId: "room", staffRole: null }] }] as ConfigurationRow[];
-  assert.equal(staffWarningOfLine(old, "laser", { resourceId: "room", staffRole: null }), null);
+  const old = [{ serviceId: "laser", resources: [{ resourceId: "room", staffFunction: null }] }] as ConfigurationRow[];
+  assert.equal(staffWarningOfLine(old, "laser", { resourceId: "room", staffFunction: null }), null);
 });
