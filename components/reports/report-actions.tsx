@@ -51,10 +51,22 @@ export function ReportActions({
   function print() {
     const el = target.current
     if (!el) return
-    const w = window.open("", "_blank", "width=1000,height=1200")
-    // Popup blocked: `window.open` returns null with NO error of its own, and until now this just
-    // silently did nothing — the exact "Imprimir no sirve" report (owner, 30-nov-2026). Say why.
-    if (!w) {
+    // A popup (`window.open`) used to carry the report: modern browsers silently open it as an
+    // unfocused background tab (no error, `.focus()` ignored), so "Imprimir" looked dead in every
+    // browser (owner, 30-nov-2026) — not a blocker dialog, a tab the user never noticed. A hidden
+    // iframe in THIS tab removes the popup entirely: `iframe.contentWindow.print()` prints only the
+    // iframe's own document, so the print dialog appears right here, every time.
+    const iframe = document.createElement("iframe")
+    iframe.style.position = "fixed"
+    iframe.style.width = "0"
+    iframe.style.height = "0"
+    iframe.style.border = "0"
+    iframe.setAttribute("aria-hidden", "true")
+    document.body.appendChild(iframe)
+    const cleanup = () => iframe.remove()
+    const doc = iframe.contentDocument
+    if (!doc) {
+      cleanup()
       toast.error(t("printBlocked"))
       return
     }
@@ -62,7 +74,8 @@ export function ReportActions({
       who: who || "—",
       when: format.dateTime(new Date(), "dateAndTime"),
     })
-    w.document.write(
+    doc.open()
+    doc.write(
       buildReportHtml({
         title,
         subtitle,
@@ -71,11 +84,18 @@ export function ReportActions({
         logoUrl: `${window.location.origin}${REPORT_LOGO}`,
       })
     )
-    w.document.close()
-    w.focus()
+    doc.close()
     // Wait for the logo (and any image) so it is on the page, not a blank box.
-    const go = () => w.print()
-    const imgs = Array.from(w.document.images ?? [])
+    const go = () => {
+      const win = iframe.contentWindow
+      if (!win) return cleanup()
+      win.onafterprint = cleanup
+      win.focus()
+      win.print()
+      // Some browsers never fire onafterprint (print cancelled, no dialog shown at all): clean up anyway.
+      setTimeout(cleanup, 60000)
+    }
+    const imgs = Array.from(doc.images ?? [])
     if (imgs.every((i) => i.complete)) go()
     else
       Promise.all(
