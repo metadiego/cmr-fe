@@ -259,6 +259,13 @@ export function serviceConcluded(s: PatientService): boolean {
   return live.length > 0 && live.every((g) => groupIn("therapy", g, DONE))
 }
 
+// Mirrors serviceConcluded above, for the consultation chip (owner, 01-dic-2026 — Bayamón #91611:
+// EMTT and LÁSER got the green ✓ when attended, the consultation never did).
+export function consultationConcluded(p: PatientDay): boolean {
+  const live = p.consultationGroups.filter((g) => !groupIn("medical", g, CANCELLED))
+  return live.length > 0 && live.every((g) => groupIn("medical", g, DONE))
+}
+
 // Terminal comes from the board's status catalog (isTerminal); NEVER_SEEN only tells "finished" from
 // "never seen" (no-show, cancelled or not served).
 

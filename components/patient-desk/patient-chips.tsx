@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 
-import { patientSections, serviceConcluded, type PatientDay } from "@/lib/frontdesk/patient-day"
+import { consultationConcluded, patientSections, serviceConcluded, type PatientDay } from "@/lib/frontdesk/patient-day"
 import type { PatientDayData } from "@/hooks/use-patient-day"
 
 // The chips that summarise a patient's day: one per service (its color + the status of its sessions)
@@ -97,7 +97,8 @@ export function PatientChips({
               data.consultationTab?.color ?? null,
               consultLabel,
               patient.consultationStatuses[0] ?? "",
-              true
+              true,
+              consultationConcluded(patient)
             )
       )}
     </div>
