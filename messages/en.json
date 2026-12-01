@@ -7626,6 +7626,7 @@
     "col": {
       "time": "Time",
       "clinic": "Clinic",
+      "record": "Record",
       "patient": "Patient",
       "type": "Type",
       "bookedBy": "Operator",

@@ -23,7 +23,11 @@ export interface DayPerson {
 export interface DayListRow {
   id: string
   kind: DayKind
-  patient: { id: string; name: string | null }
+  /**
+   * `recordNumber`: the patient's record number (cmr-be docs/specs/day-list-record-number.md); null when
+   * the patient has none. Optional: a backend before that change does not send it.
+   */
+  patient: { id: string; name: string | null; recordNumber?: string | null }
   /** "HH:mm", or null for a row with no time (sessions can lack one). */
   time: string | null
   typeLabel: string | null

@@ -47,6 +47,17 @@ export function DayTable({
       cell: (r) => <span className="tabular-nums">{r.time ?? "—"}</span>,
     },
     {
+      key: "record",
+      header: t("col.record"),
+      className: "w-24",
+      loadingShape: "short",
+      cell: (r) => (
+        <span className="whitespace-nowrap tabular-nums">
+          {r.patient.recordNumber || "—"}
+        </span>
+      ),
+    },
+    {
       key: "patient",
       header: t("col.patient"),
       cell: (r) => (
