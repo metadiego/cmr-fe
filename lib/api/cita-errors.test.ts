@@ -44,3 +44,13 @@ test("staffAbsentLabel: both hours null (whole day) uses the all-day key, with n
 test("staffAbsentLabel: missing from/to (BE omits them) behaves the same as null", () => {
   assert.equal(staffAbsentLabel({}, t), "citas.staffAbsentAllDay")
 })
+
+// cmr-be-76 (01-dic-2026): from can carry an hour while to is null — "from noon to close" — and
+// vice versa. Each open end is its own key, never "{from}–null".
+test("staffAbsentLabel: open end (from set, to null) — 'desde las {from}', never '{from}–null'", () => {
+  assert.equal(staffAbsentLabel({ from: "12:00", to: null }, t), 'citas.staffAbsentFrom({"from":"12:00"})')
+})
+
+test("staffAbsentLabel: open start (from null, to set) — 'hasta las {to}', never 'null–{to}'", () => {
+  assert.equal(staffAbsentLabel({ from: null, to: "09:00" }, t), 'citas.staffAbsentUntil({"to":"09:00"})')
+})

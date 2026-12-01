@@ -479,6 +479,8 @@
       "sinTipo": "Sin tipo"
     },
     "staffAbsent": "El médico tiene una ausencia en ese horario ({from}–{to}).",
+    "staffAbsentFrom": "El médico tiene una ausencia desde las {from}.",
+    "staffAbsentUntil": "El médico tiene una ausencia hasta las {to}.",
     "staffAbsentAllDay": "El médico tiene una ausencia todo el día.",
     "medico_requerido": "Este tipo de cita requiere médico (salvo en primera vez).",
     "hora_fin_invalida": "La hora de fin debe ser posterior a la hora de inicio.",
