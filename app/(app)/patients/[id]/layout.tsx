@@ -49,6 +49,7 @@ import { OldRecordSuggestionBanner } from "@/components/clientes/old-record-sugg
 import { Panel } from "@/components/kit/panel";
 import { PatientRecordSkeleton } from "@/components/clientes/patient-record-skeleton";
 import { PatientMergeButton } from "@/components/clientes/patient-merge-dialog";
+import { LegacyPackagesPanel } from "@/components/clientes/legacy-packages-panel";
 import {
   fullName,
   initials,
@@ -318,6 +319,8 @@ function PacienteDetail({
                   value={[p.address, p.zipCode].filter(Boolean).join(", ") || null}
                 />
               </DataCard>
+
+              <LegacyPackagesPanel patientId={p.id} centerId={centroId} />
             </div>
 
             <div className="space-y-6">

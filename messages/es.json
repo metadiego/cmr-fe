@@ -8224,7 +8224,12 @@
     "notLegacy": "Este paquete no es del legado; no se puede corregir aquí.",
     "nothingPending": "Este paquete no tiene nada pendiente que corregir.",
     "outOfRange": "Esos números no son válidos para este paquete.",
-    "reasonRequired": "Indica el motivo de la corrección."
+    "reasonRequired": "Indica el motivo de la corrección.",
+    "transferred": "Transferidas",
+    "pendingAfter": "Quedarían {n} pendientes.",
+    "windowClosed": "La ventana de corrección del centro está cerrada.",
+    "openWindow": "Abrirla en Configuración",
+    "transferredBelowLedger": "Las transferidas no pueden quedar por debajo de lo que ya consta como transferido."
   },
   "legacyPackagesConfig": {
     "title": "Paquetes del legado — configuración",

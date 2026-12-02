@@ -8224,7 +8224,12 @@
     "notLegacy": "This package is not a legacy one; it cannot be corrected here.",
     "nothingPending": "This package has nothing pending to correct.",
     "outOfRange": "Those numbers are not valid for this package.",
-    "reasonRequired": "Give the reason for the correction."
+    "reasonRequired": "Give the reason for the correction.",
+    "transferred": "Transferred",
+    "pendingAfter": "{n} would stay pending.",
+    "windowClosed": "The center's correction window is closed.",
+    "openWindow": "Open it in Settings",
+    "transferredBelowLedger": "Transferred cannot go below what the transfer records already show."
   },
   "legacyPackagesConfig": {
     "title": "Legacy packages — configuration",
