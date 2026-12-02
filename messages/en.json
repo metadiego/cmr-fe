@@ -775,6 +775,32 @@
         "gray": "Gray"
       }
     },
+    "deskLists": {
+      "title": "Desk lists",
+      "help": "Lists of patients waiting to be handled (pharmacy is the first). Shown in patient-desk: a checkbox on the chart, an icon in the list and a filter bubble.",
+      "new": "New list",
+      "edit": "Edit",
+      "slug": "Key",
+      "slugHint": "Unique identifier, lowercase (e.g. pharmacy). Not repeatable.",
+      "labelKey": "Text key (labelKey)",
+      "labelKeyHint": "E.g. deskLists.pharmacy — add the translation in messages/es.json and en.json.",
+      "icon": "Icon",
+      "color": "Color",
+      "sortOrder": "Order",
+      "active": "Active",
+      "created": "List created.",
+      "updated": "List updated.",
+      "empty": "No lists in the catalog yet.",
+      "deactivateConfirm": "Deactivate \"{label}\"? It stops showing in patient-desk; patients already on it aren't lost.",
+      "colorName": {
+        "violet": "Violet",
+        "blue": "Blue",
+        "green": "Green",
+        "amber": "Amber",
+        "red": "Red",
+        "slate": "Gray"
+      }
+    },
     "panel": {
       "title": "General configuration panel",
       "help": "Everything on or off in the active center, grouped by module, at a glance.",
@@ -1676,6 +1702,7 @@
     "panelEnfermeria": "Nursing panel",
     "panelEnfermeriaConfig": "Nursing panel settings",
     "nurseStatusTypes": "Nurse statuses",
+    "deskLists": "Desk lists",
     "datosPaciente": "Required patient data",
     "requeridos": "Required fields",
     "requisitos_servicio": "Service requirements",

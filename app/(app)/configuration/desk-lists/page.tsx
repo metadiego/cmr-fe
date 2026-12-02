@@ -1,0 +1,184 @@
+"use client";
+
+import * as React from "react";
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Add01Icon } from "@hugeicons/core-free-icons";
+
+import {
+  getDeskListsCatalog,
+  createDeskList,
+  updateDeskList,
+  deleteDeskList,
+  type DeskListCatalogItem,
+} from "@/lib/api/desk-lists";
+import { deskListIcon, deskListColorClass, DESK_LIST_ICON_KEYS, DESK_LIST_COLOR_KEYS } from "@/components/desk-lists/registry";
+import { toastError } from "@/lib/api/errors";
+import { missingFields } from "@/lib/forms/missing";
+import { useResource } from "@/hooks/use-resource";
+import { useConfirm } from "@/components/kit/confirm-host";
+import { ConfigGuard } from "@/components/configuracion/config-guard";
+import { PageContainer, PageHeader } from "@/components/ui/page";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import { FormSheet } from "@/components/kit/form-sheet";
+import { Field } from "@/components/kit/field";
+import { useSubmit } from "@/components/kit/use-submit";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+// Catalog admin for desk lists (cmr-be #804, handoff .personal/handoff-listas-del-dia-farmacia.md):
+// "En lista para farmacia" is the first, seeded list — this screen lets the business add more without
+// a FE deploy. Same shape as configuration/priority-flags (same icon/color-key pattern, same "never a
+// hard delete" rule): DELETE only deactivates (active: false), it never removes the row.
+export default function DeskListsAdminPage() {
+  const t = useTranslations("configuracion.deskLists");
+  const tRoot = useTranslations();
+  const { state, reload } = useResource<DeskListCatalogItem[]>(() => getDeskListsCatalog(), []);
+  const [editing, setEditing] = React.useState<DeskListCatalogItem | "new" | null>(null);
+
+  return (
+    <ConfigGuard permiso="desk_lists.manage">
+      <PageContainer>
+        <PageHeader
+          title={t("title")}
+          description={t("help")}
+          actions={
+            <Button size="sm" onClick={() => setEditing("new")}>
+              <HugeiconsIcon icon={Add01Icon} className="size-4" />
+              {t("new")}
+            </Button>
+          }
+        />
+
+        {state.kind === "loading" && <p className="text-sm text-muted-foreground">{tRoot("common.loading")}</p>}
+        {state.kind === "fail" && <p className="text-sm text-destructive">{state.message}</p>}
+        {state.kind === "ok" && state.data.length === 0 && <p className="text-sm text-muted-foreground">{t("empty")}</p>}
+        {state.kind === "ok" && state.data.length > 0 && (
+          <div className="divide-y rounded-md border bg-card shadow-xs">
+            {[...state.data]
+              .sort((a, b) => a.sortOrder - b.sortOrder)
+              .map((l) => (
+                <ListRow key={l.id} list={l} onEdit={() => setEditing(l)} onChanged={reload} />
+              ))}
+          </div>
+        )}
+
+        {editing && (
+          <ListFormSheet
+            list={editing === "new" ? null : editing}
+            onClose={() => setEditing(null)}
+            onSaved={() => {
+              setEditing(null);
+              reload();
+            }}
+          />
+        )}
+      </PageContainer>
+    </ConfigGuard>
+  );
+}
+
+function ListRow({ list, onEdit, onChanged }: { list: DeskListCatalogItem; onEdit: () => void; onChanged: () => void }) {
+  const t = useTranslations("configuracion.deskLists");
+  const tRoot = useTranslations();
+  const confirm = useConfirm();
+  const [busy, setBusy] = React.useState(false);
+  const label = tRoot.has(list.labelKey) ? tRoot(list.labelKey) : list.slug;
+
+  async function toggleActive(v: boolean) {
+    // Deactivating is the only "delete" this catalog has (handoff: DELETE "solo la desactiva") —
+    // worth a confirm, since it stops the list from showing anywhere it's already in use.
+    if (!v && !(await confirm({ title: t("deactivateConfirm", { label }) }))) return;
+    setBusy(true);
+    try {
+      if (v) await updateDeskList(list.id, { active: true });
+      else await deleteDeskList(list.id);
+      toast.success(t("updated"));
+      onChanged();
+    } catch (err) {
+      toastError(err, tRoot);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="flex items-center gap-3 px-4 py-3">
+      <span className={"inline-flex size-8 shrink-0 items-center justify-center rounded-full border " + deskListColorClass(list.color)}>
+        <HugeiconsIcon icon={deskListIcon(list.icon)} className="size-4" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-medium">{label}</p>
+        <p className="truncate text-xs text-muted-foreground">{list.slug} · {list.labelKey}</p>
+      </div>
+      <Button variant="outline" size="sm" onClick={onEdit}>{t("edit")}</Button>
+      <Switch checked={list.active} disabled={busy} onCheckedChange={toggleActive} aria-label={t("active")} />
+    </div>
+  );
+}
+
+function ListFormSheet({ list, onClose, onSaved }: { list: DeskListCatalogItem | null; onClose: () => void; onSaved: () => void }) {
+  const t = useTranslations("configuracion.deskLists");
+  const [slug, setSlug] = React.useState(list?.slug ?? "");
+  const [labelKey, setLabelKey] = React.useState(list?.labelKey ?? "");
+  const [icon, setIcon] = React.useState(list?.icon ?? DESK_LIST_ICON_KEYS[0]);
+  const [color, setColor] = React.useState(list?.color ?? DESK_LIST_COLOR_KEYS[0]);
+  const [sortOrder, setSortOrder] = React.useState(String(list?.sortOrder ?? 0));
+
+  const missing = missingFields([
+    // The slug is fixed once created (the edit payload never sends it): only required on create.
+    [t("slug"), !!list || !!slug.trim()],
+    [t("labelKey"), !!labelKey.trim()],
+  ]);
+
+  const { submitting, submit } = useSubmit(
+    async () => {
+      const sort = Number(sortOrder) || 0;
+      if (list) await updateDeskList(list.id, { labelKey, icon, color, sortOrder: sort });
+      else await createDeskList({ slug: slug.trim(), labelKey: labelKey.trim(), icon, color, sortOrder: sort, active: true });
+    },
+    // No onError: useSubmit's own generic toastError already reads the BE's labelKey (handoff:
+    // deskLists.notFound / deskLists.slugTaken), once those two keys exist in the catalog below.
+    { successMessage: list ? t("updated") : t("created"), onSuccess: onSaved },
+  );
+
+  return (
+    <FormSheet open onOpenChange={(v) => !v && onClose()} size="sm" title={list ? t("edit") : t("new")} missing={missing} submitting={submitting} onSubmit={() => submit()}>
+      <Field label={t("slug")} htmlFor="dl-slug" hint={t("slugHint")} required={!list}>
+        <Input id="dl-slug" aria-describedby="dl-slug-hint" value={slug} disabled={!!list} onChange={(e) => setSlug(e.target.value)} />
+      </Field>
+
+      <Field label={t("labelKey")} htmlFor="dl-labelkey" hint={t("labelKeyHint")} required>
+        <Input id="dl-labelkey" aria-describedby="dl-labelkey-hint" value={labelKey} onChange={(e) => setLabelKey(e.target.value)} />
+      </Field>
+
+      <Field label={t("icon")} htmlFor="dl-icon">
+        <Select value={icon} onValueChange={setIcon}>
+          <SelectTrigger id="dl-icon"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            {DESK_LIST_ICON_KEYS.map((k) => (
+              <SelectItem key={k} value={k}>{k}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Field>
+
+      <Field label={t("color")} htmlFor="dl-color">
+        <Select value={color} onValueChange={setColor}>
+          <SelectTrigger id="dl-color"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            {DESK_LIST_COLOR_KEYS.map((k) => (
+              <SelectItem key={k} value={k}>{t(`colorName.${k}`)}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Field>
+
+      <Field label={t("sortOrder")} htmlFor="dl-sort">
+        <Input id="dl-sort" type="number" value={sortOrder} onChange={(e) => setSortOrder(e.target.value)} />
+      </Field>
+    </FormSheet>
+  );
+}

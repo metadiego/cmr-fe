@@ -775,6 +775,32 @@
         "gray": "Gris"
       }
     },
+    "deskLists": {
+      "title": "Listas del día",
+      "help": "Listas de pacientes que esperan a ser atendidos (farmacia es la primera). Aparecen en patient-desk: casilla en la ficha, ícono en la lista y burbuja de filtro.",
+      "new": "Nueva lista",
+      "edit": "Editar",
+      "slug": "Clave",
+      "slugHint": "Identificador único, en minúsculas (ej. pharmacy). No se repite.",
+      "labelKey": "Clave de texto (labelKey)",
+      "labelKeyHint": "Ej. deskLists.pharmacy — agrega la traducción en messages/es.json y en.json.",
+      "icon": "Ícono",
+      "color": "Color",
+      "sortOrder": "Orden",
+      "active": "Activa",
+      "created": "Lista creada.",
+      "updated": "Lista actualizada.",
+      "empty": "Sin listas en el catálogo todavía.",
+      "deactivateConfirm": "¿Desactivar «{label}»? Deja de aparecer en patient-desk; los pacientes que ya estaban en ella no se pierden.",
+      "colorName": {
+        "violet": "Violeta",
+        "blue": "Azul",
+        "green": "Verde",
+        "amber": "Ámbar",
+        "red": "Rojo",
+        "slate": "Gris"
+      }
+    },
     "panel": {
       "title": "Panel de configuración general",
       "help": "Todo lo que está prendido o apagado en el centro activo, agrupado por módulo, de un vistazo.",
@@ -1676,6 +1702,7 @@
     "panelEnfermeria": "Panel de Enfermería",
     "panelEnfermeriaConfig": "Config. Panel de Enfermería",
     "nurseStatusTypes": "Estatus de enfermería",
+    "deskLists": "Listas del día",
     "datosPaciente": "Datos obligatorios del paciente",
     "requeridos": "Campos requeridos",
     "requisitos_servicio": "Requisitos por servicio",
