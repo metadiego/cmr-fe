@@ -213,8 +213,8 @@ al aceptar.
   "requestedBy": { "staffId": "3996…", "name": "Susbel Pérez" } }
 ```
 
-**Próximo, todavía NO en producción:** el modelo de recepción que pidió el dueño se entregará aparte, con
-su forma real v2. Lo que cambia:
+**Ya en producción (cmr-be #818, 02-dic ~22:15 UTC):** el modelo de recepción; ver la sección «Pantalla de
+recepción (cmr-be #818)» al final. Lo que sigue era el anuncio previo. Lo que cambia:
 - el stock se resta del origen **al aceptar**;
 - por línea habrá cantidad recibida, rechazada (con motivo) y faltante;
 - un estado «bajo observación» con nota y una acción para resolverlo.
@@ -233,3 +233,114 @@ No construyan la pantalla de recepción detallada hasta recibir esa forma; Acept
 - Menú: `lib/nav/manifest.ts` tiene la clave `incoming-transfers-stock` en Inventario, con la misma ruta. El BE crea la
   fila con permiso `inventory.receive` y labelKey `nav.incomingTransfersStock`.
 - La pantalla de recepción detallada (bajo observación, rechazo por línea) espera la forma real del BE.
+
+## Pantalla de recepción (cmr-be #818, en producción desde el 02-dic ~22:15 UTC)
+
+Regla del dueño (02-dic): «pueden aceptarse total, parcial y bajo observación porque no se recibió completa y
+incluso puedo rechazar algún producto y dejar rastro de todo» y «es justo en ese momento que se añade
+inventario en el destino y resta del origen». Spec: `cmr-be/docs/specs/recepcion-de-inventario-al-aceptar.md`.
+
+**Qué cambió en el stock.** Crear una transferencia ya no mueve nada: queda **reservada** en el origen.
+Al aceptar, solo lo recibido sale del origen y entra al destino. Las 2 pendientes de hoy (Bayamón → Caguas)
+traen `stockLeftAtCreation: true` y conservan la lógica anterior: ya restaron al crear y no se restan dos veces.
+
+### Respuesta REAL v2 (`GET /api/v2/inventory/transfers/:id`, 02-dic, af08… Bayamón → Caguas)
+
+```json
+{ "transfer": { "id": "af08…", "status": "pendiente", "stockLeftAtCreation": true, "requiresReceipt": true,
+    "reason": "trasnferencia de productos", "receivedBy": null, "receivedAt": null,
+    "observationNote": null, "observationResolvedBy": null, "observationResolvedAt": null,
+    "observationResolutionNote": null, "originName": "CMR Bayamon", "destinationName": "CMR Caguas", "…": "…" },
+  "items": [ { "id": "271d…", "productId": "a21e…", "productoNombre": "ARTHRITINE PLUS 300  CAPSULES",
+    "lotId": null, "quantity": "48", "receivedQuantity": null, "rejectedQuantity": null,
+    "missingQuantity": null, "lineReason": null, "lateReceivedQuantity": null, "lostQuantity": null,
+    "resolutionReason": null } ] }
+```
+Las cantidades llegan como **string** (numeric): usar `Number()`. `productoNombre` sigue en español (ya era así).
+
+**Estados** (`status`): `pendiente` | `recibida` | `recibida_parcial` | `rechazada` | `cancelada` |
+**`en_observacion`** (nuevo: aceptada con faltante; el faltante sigue reservado en el origen).
+
+### Aceptar — `POST /api/v2/inventory/transfers/:id/receive` (destino, `inventory.receive` allí; X-Tenant-ID = destino)
+
+```json
+{ "items": [ { "itemId": "…", "receivedQuantity": 7, "rejectedQuantity": 3, "reason": "llegaron rotos" },
+             { "itemId": "…", "receivedQuantity": 2 } ],
+  "observationNote": "faltan 2 cajas de la línea 2" }
+```
+- Por línea: `receivedQuantity + rejectedQuantity ≤ quantity`. Lo que falta es **faltante**.
+- `reason` por línea es **obligatorio** si `rejectedQuantity > 0` (400 `TRANSFER_REASON_REQUIRED`).
+- `observationNote` es **obligatoria** si hay faltante (400 `TRANSFER_OBSERVATION_NOTE_REQUIRED`).
+- Sin `items` = todo recibido. Una línea que no se manda cuenta como 0 recibido (todo faltante).
+- Línea desconocida, repetida, negativa o que se pasa → 400 `TRANSFER_LINE_INVALID`.
+- Resultado: `recibida` | `recibida_parcial` | `rechazada` (nada recibido) | `en_observacion` (hay faltante).
+- Otra respuesta ya ganó → 409 `TRANSFER_NOT_PENDING`.
+- **Dejar de mandar `politicaRemanente`.** Hoy la pantalla lo manda siempre; si llega, el remanente no queda
+  faltante (`devolver_origen` = rechazado, `merma` = baja en el origen). Es el contrato anterior, solo por
+  compatibilidad. La pantalla nueva usa rechazado + faltante.
+- `actorId` del cuerpo se ignora: queda quien llama.
+
+### Resolver la observación — `POST /api/v2/inventory/transfers/:id/resolve` (nuevo; destino, `inventory.receive`)
+
+```json
+{ "items": [ { "itemId": "…", "lateReceivedQuantity": 1, "lostQuantity": 1, "reason": "se rompió" } ],
+  "resolutionNote": "una caja apareció, otra rota" }
+```
+- Solo líneas con `missingQuantity > 0`; `lateReceivedQuantity + lostQuantity ≤ missingQuantity`.
+- Lo que llegó después se mueve en ese momento; lo perdido se da de baja en el **origen** (merma; `reason`
+  obligatorio); el resto se **libera** (las líneas que no se mandan se liberan enteras).
+- `resolutionNote` obligatoria. Resultado `recibida` | `recibida_parcial` | `rechazada` (nada recibido nunca).
+- No está en observación → 400 `TRANSFER_NOT_UNDER_OBSERVATION`; resuelta por otro → 409 con el mismo código.
+
+### Rechazar todo / cancelar
+Sin cambio de contrato (`/reject { reason }` destino, `/cancel { reason }` origen). En las nuevas no se mueve
+stock: solo se libera la reserva. Rechazar deja cada línea con `rejectedQuantity = quantity` y el motivo.
+
+### Bandeja `GET /api/v2/transfers/incoming`
+Cada fila trae ahora **`status`** (real, 02-dic: `{"kind":"inventory","id":"af08…","status":"pendiente",…}`).
+Las de inventario `en_observacion` también salen: botón **Resolver** (no Aceptar/Rechazar). Las de pacientes y
+paquetes siempre `pendiente`. `GET /inventory/transfers/pending` sigue con solo `pendiente`.
+
+### Pantalla de recepción (`/inventory/transfers/:id`)
+- Por línea: enviado, **Recibido**, **Rechazado** y **Motivo** (obligatorio si rechazado), y el **Faltante**
+  calculado en vivo (enviado − recibido − rechazado).
+- Si algún faltante > 0, pedir la **nota de observación** antes de enviar. Avisar que el faltante queda
+  reservado en el origen hasta resolverlo.
+- Quitar el selector de «política de remanente».
+- Con `status: en_observacion`: mostrar la nota, y por línea con faltante: **Llegó después**, **Perdido**,
+  **Motivo** (si perdido) y «se libera» lo que queda; nota de resolución obligatoria.
+- Rastro (historial/detalle): por línea recibido, rechazado, faltante, `lineReason`, llegó después, perdido,
+  `resolutionReason`; en la cabecera `receivedBy/receivedAt`, `observationNote`,
+  `observationResolvedBy/At`, `observationResolutionNote`.
+- `lib/api/transferencias.ts`: añadir `en_observacion` a los estados y los campos nuevos al tipo del ítem.
+
+### Existencias, conteo y báscula
+- `GET /api/v2/inventory/stock/detail`: `reserved` ya trae lo que las transferencias abiertas tienen en su
+  origen; `disponible` lo descuenta. Real, Bayamón 02-dic: 137 líneas, `reserved` 0 (las 2 pendientes son de la
+  lógica anterior y ya restaron). Ojo: `comprometido` y `dañado` salen sin traducir (previo).
+- **Conteo físico** (`/physical-count`): compara contra **libro − en camino**; la respuesta trae `reserved`
+  (v2) además de `sistema`. Si `reserved > 0`, preguntar «¿lo que está en camino ya salió del estante?» antes de
+  confirmar. Regla supuesta (pendiente de confirmar con el dueño): crear la transferencia = despacharla.
+- **Báscula** (stock en vivo): cada producto trae `reservedUnits` junto a `bookUnits`; el estante debería
+  tener `bookUnits − reservedUnits`.
+
+**Verificado contra producción (lectura, 02-dic):** detalle, bandeja y existencias de arriba, copiados de la
+respuesta real. **No verificado con una llamada real (no se escribe en producción):** los cuerpos de
+`receive`/`resolve` con los campos nuevos y las respuestas del conteo y la báscula. Los nombres salen del
+código y del traductor v2 (`reason` → `motivo` también dentro de `items`).
+
+
+## FE: pantalla de recepción (cmr-be #818, 2-dic-2026)
+
+- `/inventory/transfers/:id` está rehecha sobre el kit (sale de `legacy-card-files`). La lógica pura vive en
+  `lib/inventario/transfer-reception.ts`, con sus pruebas.
+  - **Recibir**: por línea se ponen Recibido, Rechazado y Motivo, y el Faltante se calcula en vivo. Si algo falta se
+    pide la nota de observación. Antes de enviar hay una confirmación que dice cómo quedará la transferencia.
+    «Rechazar todo» pide motivo. Ya no se manda `politicaRemanente`.
+  - **Resolver** (`en_observacion`): por línea que faltó se ponen Llegó después, Perdido (con motivo) y Se libera; la
+    nota de resolución es obligatoria.
+  - **Rastro**: toda transferencia que ya no está pendiente lo muestra, por línea y en la cabecera.
+  - Las llamadas van al centro destino (`X-Tenant-ID`).
+- En la bandeja, una fila `en_observacion` muestra el estado y el botón «Resolver», que abre la pantalla.
+- En la lista, el filtro de estados incluye `en_observacion` y los estados usan `StatusBadge`.
+- Sin verificar con una llamada real: los cuerpos de `receive` y `resolve`. Se revisan en el primer uso.

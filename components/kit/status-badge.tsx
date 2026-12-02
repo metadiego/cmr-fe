@@ -35,6 +35,10 @@ const TONE: Record<string, Tone> = {
   // treatment transfers
   aplicada: "success",
   pendiente: "warning",
+  // stock transfers (cmr-be #818)
+  recibida: "success",
+  recibida_parcial: "warning",
+  en_observacion: "warning",
   rechazada: "destructive",
   cancelada: "destructive",
   // login sessions
@@ -60,6 +64,7 @@ const LABEL_NS = {
   therapyStatus: "lifecycle.label.therapy",
   invoice: "facturacionList.estado",
   transfer: "patients.transferTreatment.status",
+  stockTransfer: "transferencias.estado",
   session: "auditSessions.status",
   sheet: "formSheet.home",
   apiKey: "admin.apiKeys.status",

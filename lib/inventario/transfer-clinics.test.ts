@@ -30,3 +30,10 @@ test("not receivable when the destination is not one of those clinics, whatever 
 test("a transfer that is no longer pending is never receivable", () => {
   assert.equal(canReceiveTransfer({ status: "recibida", destinationClinicId: "cag" }, ["cag"]), false);
 });
+
+test("only an en_observacion transfer whose destination is receivable can be resolved", async () => {
+  const { canResolveTransfer } = await import("./transfer-clinics.ts");
+  assert.equal(canResolveTransfer({ status: "en_observacion", destinationClinicId: "cag" }, ["cag"]), true);
+  assert.equal(canResolveTransfer({ status: "pendiente", destinationClinicId: "cag" }, ["cag"]), false);
+  assert.equal(canResolveTransfer({ status: "en_observacion", destinationClinicId: "cag" }, ["bay"]), false);
+});

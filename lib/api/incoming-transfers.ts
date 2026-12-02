@@ -18,6 +18,8 @@ export type IncomingTransfer = {
   /** The moveId for a patient_move; the transfer id for a treatment. */
   id: string
   requestedAt: string
+  /** cmr-be #818: stock rows may be `en_observacion` (resolve, not accept/reject); the rest `pendiente`. */
+  status?: string
   source: { clinicId: string; center: string | null }
   destination: { clinicId: string; center: string | null }
   patient: {

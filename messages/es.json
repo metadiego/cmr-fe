@@ -4110,14 +4110,14 @@
   },
   "transferencias": {
     "title": "Transferencias",
-    "help": "Mueve stock entre centros. El origen baja al enviar; el destino aprueba la recepción (total o parcial) y el remanente se reconcilia. Solo el centro destino puede recibir.",
+    "help": "Mueve stock entre centros. Al crearla queda reservada en el origen; el destino la acepta (total, parcial o bajo observación) y solo entonces lo recibido sale del origen y entra al destino.",
     "new": "Nueva transferencia",
     "empty": "Sin transferencias pendientes",
     "porRecibir": "Por recibir",
     "recibirAprobar": "Recibir / Aprobar",
     "backToList": "Transferencias",
     "newTitle": "Nueva transferencia",
-    "newHelp": "El stock sale del origen al crear; el destino aprueba la recepción.",
+    "newHelp": "Al crearla el stock queda reservado en el origen; se mueve cuando el destino la acepta.",
     "lineas": "Productos a transferir",
     "addLinea": "Agregar producto",
     "crear": "Crear transferencia",
@@ -4134,7 +4134,7 @@
     "confirmAprobarTitle": "Aprobar recepción",
     "confirmAprobarBody": "Se registrará lo recibido y el remanente se procesará como: {politica}.",
     "rechazarTitle": "Rechazar transferencia",
-    "rechazarBody": "Todo el stock vuelve al origen. Indica el motivo.",
+    "rechazarBody": "No se recibe nada y el stock queda en el origen. Indica el motivo.",
     "lineQuantityInvalid": "Pon una cantidad mayor que cero en el producto elegido.",
     "motivoPlaceholder": "Motivo del rechazo…",
     "estado": {
@@ -4142,7 +4142,8 @@
       "recibida": "Recibida",
       "recibida_parcial": "Recibida parcial",
       "rechazada": "Rechazada",
-      "cancelada": "Cancelada"
+      "cancelada": "Cancelada",
+      "en_observacion": "Bajo observación"
     },
     "pol": {
       "devolver": "Devolver al origen",
@@ -8302,7 +8303,55 @@
       "cancelStock": "Cancelar el envío",
       "cancelStockTitle": "Cancelar el envío",
       "cancelStockBody": "El envío no llegará al destino y el stock vuelve al almacén de origen. Escribe por qué.",
-      "cancelledStock": "Envío cancelado"
+      "cancelledStock": "Envío cancelado",
+      "resolve": "Resolver"
     }
+  },
+  "stockReception": {
+    "receiveTitle": "Recepción",
+    "receiveHelp": "Marca lo que llegó. Lo recibido entra a este centro y sale del origen al aceptar; lo rechazado no se mueve.",
+    "sent": "Enviado",
+    "received": "Recibido",
+    "rejected": "Rechazado",
+    "reason": "Motivo",
+    "missing": "Faltante",
+    "reasonPh": "Por qué",
+    "reasonFor": "Motivo del rechazo de {product}",
+    "noteLabel": "Nota de observación",
+    "notePh": "Qué faltó y qué se sabe",
+    "shortfallWarn": "Unidades que faltan: {n}. La transferencia queda bajo observación y lo que falta sigue reservado en el origen hasta resolverla.",
+    "exceeds": "Recibido y rechazado suman más de lo enviado",
+    "notNumber": "No es un número",
+    "fixQuantities": "Revisa las cantidades marcadas en rojo.",
+    "accept": "Aceptar recepción",
+    "rejectAll": "Rechazar todo",
+    "confirmTitle": "¿Aceptar la recepción?",
+    "outcome": {
+      "recibida": "Se recibe todo: entra a este centro y sale del origen.",
+      "recibida_parcial": "Se recibe lo marcado; lo rechazado no se mueve y queda su motivo.",
+      "rechazada": "No se recibe nada: queda como rechazada, con sus motivos.",
+      "en_observacion": "Se recibe lo marcado y la transferencia queda bajo observación por lo que falta."
+    },
+    "done": {
+      "recibida": "Recepción aceptada",
+      "recibida_parcial": "Recepción aceptada en parte",
+      "rechazada": "Transferencia rechazada",
+      "en_observacion": "Recepción aceptada, bajo observación"
+    },
+    "resolveTitle": "Resolver la observación",
+    "resolveHelp": "Por cada producto que faltó: lo que llegó después entra ahora, lo perdido se da de baja en el origen y el resto se libera.",
+    "late": "Llegó después",
+    "lost": "Perdido",
+    "released": "Se libera",
+    "lostReasonFor": "Motivo de la pérdida de {product}",
+    "exceedsMissing": "Suman más de lo que faltaba",
+    "resolutionNote": "Nota de resolución",
+    "resolutionPh": "Qué pasó con lo que faltaba",
+    "resolve": "Resolver",
+    "resolveConfirm": "Lo que llegó después se mueve ahora y lo perdido se da de baja en el origen.",
+    "resolved": "Observación resuelta",
+    "trailTitle": "Rastro",
+    "receivedAt": "Recibida",
+    "resolvedAt": "Observación resuelta"
   }
 }

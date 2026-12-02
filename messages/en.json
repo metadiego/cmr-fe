@@ -4110,14 +4110,14 @@
   },
   "transferencias": {
     "title": "Transfers",
-    "help": "Move stock between centers. Origin decrements on send; destination approves reception (full or partial) and the remainder is reconciled. Only the destination center can receive.",
+    "help": "Moves stock between centers. On creation it is reserved in the origin; the destination accepts it (whole, partly or under observation) and only then does what is received leave the origin and enter the destination.",
     "new": "New transfer",
     "empty": "No pending transfers",
     "porRecibir": "To receive",
     "recibirAprobar": "Receive / Approve",
     "backToList": "Transfers",
     "newTitle": "New transfer",
-    "newHelp": "Stock leaves the origin on create; the destination approves reception.",
+    "newHelp": "On creation the stock is reserved in the origin; it moves when the destination accepts it.",
     "lineas": "Products to transfer",
     "addLinea": "Add product",
     "crear": "Create transfer",
@@ -4134,7 +4134,7 @@
     "confirmAprobarTitle": "Approve reception",
     "confirmAprobarBody": "Received amounts will be recorded and the remainder handled as: {politica}.",
     "rechazarTitle": "Reject transfer",
-    "rechazarBody": "All stock returns to origin. State the reason.",
+    "rechazarBody": "Nothing is received and the stock stays in the origin. Give the reason.",
     "lineQuantityInvalid": "Enter a quantity greater than zero for the chosen product.",
     "motivoPlaceholder": "Rejection reason…",
     "estado": {
@@ -4142,7 +4142,8 @@
       "recibida": "Received",
       "recibida_parcial": "Partially received",
       "rechazada": "Rejected",
-      "cancelada": "Cancelled"
+      "cancelada": "Cancelled",
+      "en_observacion": "Under observation"
     },
     "pol": {
       "devolver": "Return to origin",
@@ -8302,7 +8303,55 @@
       "cancelStock": "Cancel the shipment",
       "cancelStockTitle": "Cancel the shipment",
       "cancelStockBody": "The shipment will not reach the destination and the stock goes back to the source warehouse. Write why.",
-      "cancelledStock": "Shipment cancelled"
+      "cancelledStock": "Shipment cancelled",
+      "resolve": "Resolve"
     }
+  },
+  "stockReception": {
+    "receiveTitle": "Reception",
+    "receiveHelp": "Mark what arrived. What is received enters this center and leaves the origin on acceptance; what is rejected does not move.",
+    "sent": "Sent",
+    "received": "Received",
+    "rejected": "Rejected",
+    "reason": "Reason",
+    "missing": "Missing",
+    "reasonPh": "Why",
+    "reasonFor": "Reason for rejecting {product}",
+    "noteLabel": "Observation note",
+    "notePh": "What was missing and what is known",
+    "shortfallWarn": "Units missing: {n}. The transfer stays under observation and the missing part stays reserved in the origin until it is resolved.",
+    "exceeds": "Received and rejected add up to more than was sent",
+    "notNumber": "Not a number",
+    "fixQuantities": "Check the quantities marked in red.",
+    "accept": "Accept reception",
+    "rejectAll": "Reject all",
+    "confirmTitle": "Accept the reception?",
+    "outcome": {
+      "recibida": "Everything is received: it enters this center and leaves the origin.",
+      "recibida_parcial": "What is marked is received; what is rejected does not move and keeps its reason.",
+      "rechazada": "Nothing is received: it ends rejected, with its reasons.",
+      "en_observacion": "What is marked is received and the transfer stays under observation for what is missing."
+    },
+    "done": {
+      "recibida": "Reception accepted",
+      "recibida_parcial": "Reception partly accepted",
+      "rechazada": "Transfer rejected",
+      "en_observacion": "Reception accepted, under observation"
+    },
+    "resolveTitle": "Resolve the observation",
+    "resolveHelp": "For each missing product: what arrived late enters now, what was lost is written off in the origin and the rest is released.",
+    "late": "Arrived late",
+    "lost": "Lost",
+    "released": "Released",
+    "lostReasonFor": "Reason for losing {product}",
+    "exceedsMissing": "They add up to more than was missing",
+    "resolutionNote": "Resolution note",
+    "resolutionPh": "What happened to what was missing",
+    "resolve": "Resolve",
+    "resolveConfirm": "What arrived late moves now and what was lost is written off in the origin.",
+    "resolved": "Observation resolved",
+    "trailTitle": "Trail",
+    "receivedAt": "Received",
+    "resolvedAt": "Observation resolved"
   }
 }

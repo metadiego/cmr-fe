@@ -123,7 +123,6 @@ export const LEGACY_CARD_FILES = [
   "components/inventario/recibir-compra.tsx",
   "components/inventario/sales-packages-admin.tsx",
   "components/inventario/transferencias/transferencia-nueva.tsx",
-  "components/inventario/transferencias/transferencia-recibir.tsx",
   "components/inventario/transferencias/transferencias-list.tsx",
   "components/inventario/vial-y-presentaciones.tsx",
   "components/kit/data-table.tsx",

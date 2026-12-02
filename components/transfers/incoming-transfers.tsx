@@ -31,6 +31,7 @@ import {
   LoadingPanel,
   Panel,
 } from "@/components/kit/panel"
+import { StatusBadge } from "@/components/kit/status-badge"
 import { CloseTransferDialog } from "@/components/transfers/close-transfer-dialog"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -139,6 +140,7 @@ export function IncomingTransfers() {
               const record = recordOf(row)
               const answerable = canAnswer(row, answerCenters)
               const stock = row.kind === "inventory"
+              const observed = row.status === "en_observacion"
               const busy = busyId === row.id
               return (
                 <li
@@ -160,6 +162,9 @@ export function IncomingTransfers() {
                             ? t("kindInventory")
                             : t("kindTreatment")}
                       </Badge>
+                      {observed && (
+                        <StatusBadge kind="stockTransfer" value={row.status} />
+                      )}
                     </div>
                     {row.patient && (
                       <p>
@@ -211,7 +216,14 @@ export function IncomingTransfers() {
                       {!stock && ` · ${t("sessions", { n: row.sessions })}`}
                     </p>
                   </div>
-                  {answerable && (
+                  {answerable && observed && (
+                    <Button size="sm" asChild className="shrink-0">
+                      <Link href={`/inventory/transfers/${row.id}`}>
+                        {t("resolve")}
+                      </Link>
+                    </Button>
+                  )}
+                  {answerable && !observed && (
                     <div className="flex shrink-0 gap-2">
                       <Button
                         variant="outline"
