@@ -62,6 +62,7 @@ const LABEL_NS = {
   apiKey: "admin.apiKeys.status",
   lifecycle: "lifecycle.stage",
   call: "callcenter.status",
+  deskListBooking: "deskLists.status",
 } as const;
 
 export function StatusBadge({ kind, value }: { kind: keyof typeof LABEL_NS; value?: string | null }) {

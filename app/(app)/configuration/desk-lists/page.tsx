@@ -11,6 +11,7 @@ import {
   createDeskList,
   updateDeskList,
   deleteDeskList,
+  updateDeskListBookable,
   type DeskListCatalogItem,
 } from "@/lib/api/desk-lists";
 import { deskListIcon, deskListColorClass, DESK_LIST_ICON_KEYS, DESK_LIST_COLOR_KEYS } from "@/components/desk-lists/registry";
@@ -18,6 +19,7 @@ import { toastError } from "@/lib/api/errors";
 import { missingFields } from "@/lib/forms/missing";
 import { useResource } from "@/hooks/use-resource";
 import { useConfirm } from "@/components/kit/confirm-host";
+import { useCentroGate as useCenterGate } from "@/hooks/use-centro-gate";
 import { ConfigGuard } from "@/components/configuracion/config-guard";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
@@ -35,7 +37,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 export default function DeskListsAdminPage() {
   const t = useTranslations("configuracion.deskLists");
   const tRoot = useTranslations();
-  const { state, reload } = useResource<DeskListCatalogItem[]>(() => getDeskListsCatalog(), []);
+  const gate = useCenterGate();
+  const { state, reload } = useResource<DeskListCatalogItem[]>(() => getDeskListsCatalog(gate.centro), [gate.centro]);
   const [editing, setEditing] = React.useState<DeskListCatalogItem | "new" | null>(null);
 
   return (
@@ -52,6 +55,17 @@ export default function DeskListsAdminPage() {
           }
         />
 
+        {/* Only the "Citable en este centro" switch needs a center — the catalog itself (icon, color,
+            active) stays global, so the list below renders even without one picked. */}
+        {gate.necesitaPicker && (
+          <div className="flex flex-wrap gap-2">
+            {gate.centros.map((c) => (
+              <Button key={c.id} variant="outline" size="sm" onClick={() => gate.pick(c.id)}>
+                {c.name}
+              </Button>
+            ))}
+          </div>
+        )}
         {state.kind === "loading" && <p className="text-sm text-muted-foreground">{tRoot("common.loading")}</p>}
         {state.kind === "fail" && <p className="text-sm text-destructive">{state.message}</p>}
         {state.kind === "ok" && state.data.length === 0 && <p className="text-sm text-muted-foreground">{t("empty")}</p>}
@@ -60,7 +74,7 @@ export default function DeskListsAdminPage() {
             {[...state.data]
               .sort((a, b) => a.sortOrder - b.sortOrder)
               .map((l) => (
-                <ListRow key={l.id} list={l} onEdit={() => setEditing(l)} onChanged={reload} />
+                <ListRow key={l.id} list={l} center={gate.centro} onEdit={() => setEditing(l)} onChanged={reload} />
               ))}
           </div>
         )}
@@ -80,11 +94,22 @@ export default function DeskListsAdminPage() {
   );
 }
 
-function ListRow({ list, onEdit, onChanged }: { list: DeskListCatalogItem; onEdit: () => void; onChanged: () => void }) {
+function ListRow({
+  list,
+  center,
+  onEdit,
+  onChanged,
+}: {
+  list: DeskListCatalogItem;
+  center: string | undefined;
+  onEdit: () => void;
+  onChanged: () => void;
+}) {
   const t = useTranslations("configuracion.deskLists");
   const tRoot = useTranslations();
   const confirm = useConfirm();
   const [busy, setBusy] = React.useState(false);
+  const [bookableBusy, setBookableBusy] = React.useState(false);
   const label = tRoot.has(list.labelKey) ? tRoot(list.labelKey) : list.slug;
 
   async function toggleActive(v: boolean) {
@@ -104,6 +129,20 @@ function ListRow({ list, onEdit, onChanged }: { list: DeskListCatalogItem; onEdi
     }
   }
 
+  async function toggleBookable(v: boolean) {
+    if (!center) return;
+    setBookableBusy(true);
+    try {
+      await updateDeskListBookable(list.slug, v, center);
+      toast.success(t("updated"));
+      onChanged();
+    } catch (err) {
+      toastError(err, tRoot);
+    } finally {
+      setBookableBusy(false);
+    }
+  }
+
   return (
     <div className="flex items-center gap-3 px-4 py-3">
       <span className={"inline-flex size-8 shrink-0 items-center justify-center rounded-full border " + deskListColorClass(list.color)}>
@@ -113,6 +152,14 @@ function ListRow({ list, onEdit, onChanged }: { list: DeskListCatalogItem; onEdi
         <p className="text-sm font-medium">{label}</p>
         <p className="truncate text-xs text-muted-foreground">{list.slug} · {list.labelKey}</p>
       </div>
+      {/* cmr-be #805: only a list the catalog marked as a booking type offers "Citar …" — the switch
+          turns it on/off for the ACTIVE center only, never globally. */}
+      {list.bookingLabelKey && (
+        <label className="flex items-center gap-1.5 text-xs text-muted-foreground" title={t("bookableHint", { label })}>
+          {t("bookable")}
+          <Switch checked={!!list.bookable} disabled={bookableBusy || !center} onCheckedChange={toggleBookable} aria-label={t("bookable")} />
+        </label>
+      )}
       <Button variant="outline" size="sm" onClick={onEdit}>{t("edit")}</Button>
       <Switch checked={list.active} disabled={busy} onCheckedChange={toggleActive} aria-label={t("active")} />
     </div>
@@ -123,6 +170,7 @@ function ListFormSheet({ list, onClose, onSaved }: { list: DeskListCatalogItem |
   const t = useTranslations("configuracion.deskLists");
   const [slug, setSlug] = React.useState(list?.slug ?? "");
   const [labelKey, setLabelKey] = React.useState(list?.labelKey ?? "");
+  const [bookingLabelKey, setBookingLabelKey] = React.useState(list?.bookingLabelKey ?? "");
   const [icon, setIcon] = React.useState(list?.icon ?? DESK_LIST_ICON_KEYS[0]);
   const [color, setColor] = React.useState(list?.color ?? DESK_LIST_COLOR_KEYS[0]);
   const [sortOrder, setSortOrder] = React.useState(String(list?.sortOrder ?? 0));
@@ -136,8 +184,18 @@ function ListFormSheet({ list, onClose, onSaved }: { list: DeskListCatalogItem |
   const { submitting, submit } = useSubmit(
     async () => {
       const sort = Number(sortOrder) || 0;
-      if (list) await updateDeskList(list.id, { labelKey, icon, color, sortOrder: sort });
-      else await createDeskList({ slug: slug.trim(), labelKey: labelKey.trim(), icon, color, sortOrder: sort, active: true });
+      const bookingKey = bookingLabelKey.trim() || null;
+      if (list) await updateDeskList(list.id, { labelKey, icon, color, sortOrder: sort, bookingLabelKey: bookingKey });
+      else
+        await createDeskList({
+          slug: slug.trim(),
+          labelKey: labelKey.trim(),
+          icon,
+          color,
+          sortOrder: sort,
+          active: true,
+          bookingLabelKey: bookingKey,
+        });
     },
     // No onError: useSubmit's own generic toastError already reads the BE's labelKey (handoff:
     // deskLists.notFound / deskLists.slugTaken), once those two keys exist in the catalog below.
@@ -152,6 +210,10 @@ function ListFormSheet({ list, onClose, onSaved }: { list: DeskListCatalogItem |
 
       <Field label={t("labelKey")} htmlFor="dl-labelkey" hint={t("labelKeyHint")} required>
         <Input id="dl-labelkey" aria-describedby="dl-labelkey-hint" value={labelKey} onChange={(e) => setLabelKey(e.target.value)} />
+      </Field>
+
+      <Field label={t("bookingLabelKey")} htmlFor="dl-booking-labelkey" hint={t("bookingLabelKeyHint")}>
+        <Input id="dl-booking-labelkey" aria-describedby="dl-booking-labelkey-hint" value={bookingLabelKey} onChange={(e) => setBookingLabelKey(e.target.value)} />
       </Field>
 
       <Field label={t("icon")} htmlFor="dl-icon">

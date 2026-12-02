@@ -9,6 +9,10 @@ export interface DeskListPatientEntry {
   addedAt: string;
   addedBy: string | null;
   centerId: string;
+  /** cmr-be #805: present today (consult or therapy), vs. a pharmacy-only booking with no board row. */
+  inClinic: boolean;
+  source: "booking" | "manual";
+  bookingId: string | null;
   patient: { id: string; medicalRecordNumber: string | null; name: string };
 }
 
@@ -48,6 +52,83 @@ export function removeFromDeskList(slug: string, patientId: string, centerId: st
   return apiFetch<DeskListMembership>(`/desk-lists/${slug}/patients/${patientId}?centerIds=${centerId}`, { method: "DELETE" }, centerId);
 }
 
+// --- Booking (cmr-be #805, handoff .personal/handoff-citas-de-farmacia.md): a desk list can be
+// "citable" — a separate appointment kind for patients who only come to buy, never mixed with
+// médicos/servicios stats. Data-driven: whichever lists GET /desk-lists/bookable returns for the
+// center is what the «Citar» menu offers — "farmacia" is never hardcoded here.
+
+export interface DeskListBookableItem {
+  id: string;
+  slug: string;
+  labelKey: string;
+  bookingLabelKey: string;
+  icon: string;
+  color: string;
+  centerId: string;
+}
+
+/** Permission: desk_lists.book. Empty for a center with nothing bookable (e.g. Bayamón today). */
+export function getBookableDeskLists(centerId: string): Promise<DeskListBookableItem[]> {
+  return apiFetch<DeskListBookableItem[]>(`/desk-lists/bookable?centerIds=${centerId}`, {}, centerId);
+}
+
+export interface DeskListBooking {
+  id: string;
+  day: string;
+  time: string | null;
+  status: "booked" | "cancelled";
+  notes: string | null;
+  patient: { id: string; medicalRecordNumber: string | null; name: string };
+}
+
+export interface DeskListBookingPayload {
+  patientId: string;
+  /** YYYY-MM-DD; today if omitted. */
+  day?: string;
+  /** HH:MM; sorts only, never required. */
+  time?: string;
+  notes?: string;
+}
+
+/** Permission: desk_lists.book. 400 errors carry a labelKey: deskLists.pastDay, .notBookable,
+ * .alreadyBooked (one pharmacy booking per patient per day). */
+export function bookDeskList(slug: string, payload: DeskListBookingPayload, centerId: string): Promise<DeskListBooking> {
+  return apiFetch<DeskListBooking>(`/desk-lists/${slug}/bookings?centerIds=${centerId}`, { method: "POST", body: JSON.stringify(payload) }, centerId);
+}
+
+export interface DeskListBookingQuery {
+  from?: string;
+  to?: string;
+  patientId?: string;
+  status?: string;
+}
+
+/** Permission: desk_lists.book (write) / frontdesk.read (read). From today forward by default. */
+export function listDeskListBookings(slug: string, query: DeskListBookingQuery, centerId: string): Promise<DeskListBooking[]> {
+  const params = new URLSearchParams({ centerIds: centerId });
+  if (query.from) params.set("from", query.from);
+  if (query.to) params.set("to", query.to);
+  if (query.patientId) params.set("patientId", query.patientId);
+  if (query.status) params.set("status", query.status);
+  return apiFetch<DeskListBooking[]>(`/desk-lists/${slug}/bookings?${params.toString()}`, {}, centerId);
+}
+
+export interface DeskListBookingPatch {
+  day?: string;
+  time?: string;
+  notes?: string;
+}
+
+/** Permission: desk_lists.book. 400 errors: deskLists.pastDay, .bookingNotFound. */
+export function rescheduleDeskListBooking(id: string, patch: DeskListBookingPatch, centerId: string): Promise<DeskListBooking> {
+  return apiFetch<DeskListBooking>(`/desk-lists/bookings/${id}?centerIds=${centerId}`, { method: "PATCH", body: JSON.stringify(patch) }, centerId);
+}
+
+/** Permission: desk_lists.book. 400 errors: deskLists.bookingCancelled, .pastDay. */
+export function cancelDeskListBooking(id: string, reason: string | undefined, centerId: string): Promise<void> {
+  return apiFetch<void>(`/desk-lists/bookings/${id}/cancel?centerIds=${centerId}`, { method: "POST", body: JSON.stringify({ reason }) }, centerId);
+}
+
 // --- Catalog (Configuración → "Listas del día"), permission desk_lists.manage ---
 
 export interface DeskListCatalogItem {
@@ -58,10 +139,21 @@ export interface DeskListCatalogItem {
   color: string;
   sortOrder: number;
   active: boolean;
+  /** Catalog-level: this list CAN be made bookable somewhere. Null = never offers "Citar …". */
+  bookingLabelKey: string | null;
+  /** Only present when a center is given: is it switched on for THAT center right now. */
+  bookable?: boolean;
 }
 
-export function getDeskListsCatalog(): Promise<DeskListCatalogItem[]> {
-  return apiFetch<DeskListCatalogItem[]>("/desk-lists?all=true");
+/** Pass the active center to get each list's per-center `bookable` state back with it. */
+export function getDeskListsCatalog(centerId?: string): Promise<DeskListCatalogItem[]> {
+  const q = centerId ? `?all=true&centerIds=${centerId}` : "?all=true";
+  return apiFetch<DeskListCatalogItem[]>(`/desk-lists${q}`, {}, centerId);
+}
+
+/** Permission: desk_lists.manage. Turns "Citar …" on/off for ONE center (the active one). */
+export function updateDeskListBookable(slug: string, bookable: boolean, centerId: string): Promise<void> {
+  return apiFetch<void>(`/desk-lists/${slug}/settings?centerIds=${centerId}`, { method: "PUT", body: JSON.stringify({ bookable }) }, centerId);
 }
 
 export interface DeskListCatalogPayload {
@@ -71,6 +163,9 @@ export interface DeskListCatalogPayload {
   color: string;
   sortOrder: number;
   active: boolean;
+  /** Optional: this list becomes a candidate for "Citable en este centro" (cmr-be #805). Blank/absent
+   * = never offers "Citar …" anywhere, whatever a center's own `bookable` setting says. */
+  bookingLabelKey?: string | null;
 }
 
 export function createDeskList(payload: DeskListCatalogPayload): Promise<DeskListCatalogItem> {

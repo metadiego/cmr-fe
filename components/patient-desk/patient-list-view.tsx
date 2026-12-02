@@ -19,7 +19,9 @@ import { useFillViewportHeight } from "@/hooks/use-fill-viewport-height"
 import { PriorityFlagPill } from "@/components/clientes/priority-flags-badges"
 import { fmtHora } from "@/components/frontdesk/frontdesk-board.helpers"
 import { deskListIcon, deskListColorClass } from "@/components/desk-lists/registry"
+import { PharmacyOnlyRow } from "@/components/desk-lists/pharmacy-only-row"
 import type { DeskListView } from "@/hooks/use-desk-lists-today"
+import type { DeskListPatientEntry } from "@/lib/api/desk-lists"
 
 interface Props {
   /** The list updates itself (the day's stream is connected): a small dot before the count. */
@@ -34,6 +36,10 @@ interface Props {
    * row can carry one icon per list it's actually in. */
   deskLists?: DeskListView[]
   onDeskListsChanged?: () => void
+  /** cmr-be #805: pharmacy-only bookings for the ACTIVE desk-list filter — no board row exists for
+   * these, so they're painted after the board's own rows, from the list's own entries. */
+  pharmacyOnly?: DeskListPatientEntry[]
+  activeDeskList?: DeskListView
   kind: PatientKind
   /** The board's service filter: the selected patient's therapies show only that one (owner, 11-nov). */
   serviceFilter?: string | null
@@ -55,6 +61,8 @@ export function PatientListView({
   selfCheckedIn,
   deskLists = [],
   onDeskListsChanged,
+  pharmacyOnly = [],
+  activeDeskList,
   kind,
   serviceFilter,
   date,
@@ -96,7 +104,7 @@ export function PatientListView({
                 </span>
               </Tooltip>
             )}
-            {t("patientsCount", { n: patients.length })}
+            {t("patientsCount", { n: patients.length + pharmacyOnly.length })}
           </span>
           {headerEnd}
         </div>
@@ -176,6 +184,16 @@ export function PatientListView({
             </button>
           </li>
         ))}
+        {activeDeskList &&
+          pharmacyOnly.map((entry) => (
+            <PharmacyOnlyRow
+              key={entry.patientId}
+              entry={entry}
+              list={activeDeskList}
+              center={centerId}
+              onCancelled={() => onDeskListsChanged?.()}
+            />
+          ))}
         </ul>
       </div>
       <div className="min-w-0 overflow-y-auto rounded-xl border bg-card shadow-xs p-4">

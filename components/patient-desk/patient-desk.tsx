@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
   ArrowDown01Icon,
-  Calendar03Icon,
   Cancel01Icon,
   Search01Icon,
 } from "@hugeicons/core-free-icons"
@@ -27,7 +26,6 @@ import { useMyFrontdeskPreference } from "@/hooks/use-frontdesk-default-tab"
 import { cn } from "@/lib/utils"
 import { usePatientDay, useServiceBoards } from "@/hooks/use-patient-day"
 import { useCentroGate as useCenterGate } from "@/hooks/use-centro-gate"
-import { useCan } from "@/hooks/use-can"
 import { todayISO } from "@/components/frontdesk/frontdesk-board.helpers"
 import { UbicacionEnVivoWidget as LiveLocationWidget } from "@/components/frontdesk/ubicacion-en-vivo-widget"
 import { MedicosLibresWidget } from "@/components/frontdesk/medicos-libres-widget"
@@ -39,9 +37,10 @@ import { useSelfCheckInToday } from "@/hooks/use-self-check-in-today"
 import { useDeskListsToday } from "@/hooks/use-desk-lists-today"
 import { usePatientDeskLiveEvents } from "@/hooks/use-patient-desk-live-events"
 import { DeskListBubble } from "@/components/desk-lists/desk-list-bubble"
-import { orderPatientsByDeskList } from "@/lib/desk-lists/order-by-list"
+import { splitDeskListEntries } from "@/lib/desk-lists/split-by-presence"
 import { TherapyBookingForm } from "@/components/patient-desk/therapy-booking-form"
 import { BoardAppointmentModal } from "@/components/tablero/board-appointment-modal"
+import { BookMenu } from "@/components/patient-desk/book-menu"
 import { CentroPicker as CenterPicker } from "@/components/facturacion/centro-picker"
 import { PatientListView } from "@/components/patient-desk/patient-list-view"
 import { TherapyQueueStrip } from "@/components/patient-desk/therapy-queue-strip"
@@ -54,15 +53,8 @@ import type { ScheduleRequest } from "@/components/patient-desk/patient-detail"
 import { EnTerapiaSinAsistirBanner } from "@/components/frontdesk/en-terapia-sin-asistir-banner"
 import type { OverdueVisit } from "@/lib/frontdesk/overdue-visits"
 import { PageContainer, PageHeader } from "@/components/ui/page"
-import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { DayStepper } from "@/components/kit/day-stepper"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 
 // Patient desk — the frontdesk turned around (alternative to /boards/frontdesk, which stays as is):
 // the day's patients first, services and consultation together; pick one to see and work all their
@@ -72,7 +64,6 @@ import {
 export function PatientDesk() {
   const t = useTranslations("patientDesk")
   const tRoot = useTranslations()
-  const { can } = useCan()
   const gate = useCenterGate()
   const router = useRouter()
   // Leído UNA vez al montar (lazy initializers) y re-escrito en la URL abajo — mismo patrón que
@@ -185,7 +176,17 @@ export function PatientDesk() {
       ),
     [day.consultationDefinition]
   )
+  // A desk-list filter paints straight from the list's OWN entries (BE arrival order), never by
+  // matching ids against the board's already kind/service-filtered rows — a pharmacy-only booking
+  // (cmr-be #805) has `inClinic: false` and NO row on the board at all, so filtering the board's rows
+  // would silently drop it (handoff .personal/handoff-citas-de-farmacia.md §"FE, solo esto" 3).
+  const activeDeskList = deskListFilter ? deskLists.lists.find((l) => l.slug === deskListFilter) : undefined
+  const deskListSplit = React.useMemo(
+    () => (activeDeskList ? splitDeskListEntries(activeDeskList.entries, day.patients) : null),
+    [activeDeskList, day.patients],
+  )
   const patients = React.useMemo(() => {
+    if (deskListSplit) return filterPatients(deskListSplit.inClinic, query)
     let list = filterByKind(day.patients, kind)
     const serviceFiltered = kind === "services" && !!serviceFilter
     if (serviceFiltered) {
@@ -207,13 +208,9 @@ export function PatientDesk() {
     })
     list = filterPatients(list, query)
     if (selfCheckInFilter) list = list.filter((p) => selfCheckInToday.arrivedAt.has(p.patientId))
-    if (deskListFilter) {
-      const active = deskLists.lists.find((l) => l.slug === deskListFilter)
-      // Arrival-order, not the board's own sort (handoff: "en el orden en que se agregaron").
-      list = active ? orderPatientsByDeskList(list, active.patientIds) : []
-    }
     return list
   }, [
+    deskListSplit,
     day.patients,
     day.isConsultationTerminal,
     kind,
@@ -223,8 +220,6 @@ export function PatientDesk() {
     query,
     selfCheckInFilter,
     selfCheckInToday.arrivedAt,
-    deskListFilter,
-    deskLists.lists,
   ])
   // Nuevos/seguimiento EN SALA HOY (dueño, 06-nov-2026): solo pacientes PRESENTES — contar la lista
   // completa (agendados que ni han llegado) no dice nada útil sobre lo que está pasando ahora mismo.
@@ -438,34 +433,21 @@ export function PatientDesk() {
             <DeskListBubble key={l.slug} list={l} active={deskListFilter === l.slug} onToggle={() => setDeskListFilter((v) => (v === l.slug ? null : l.slug))} />
           ))}
           {/* «Citar» is the same menu in every tab, so the toolbar does not change; in Servicios a
-              filtered service is preselected. Hidden without citas.create: it would be empty. */}
-          {can("citas.create") && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button>
-                  <HugeiconsIcon icon={Calendar03Icon} className="size-4" />
-                  {t("book")}
-                  <HugeiconsIcon icon={ArrowDown01Icon} className="size-3.5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem
-                  onSelect={() =>
-                    setSchedule({
-                      open: true,
-                      pacienteId: "",
-                      servicioId: kind === "services" ? (serviceFilter ?? undefined) : undefined,
-                    })
-                  }
-                >
-                  {t("bookService")}
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => setAddingConsultation({ open: true })}>
-                  {t("bookConsultation")}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
+              filtered service is preselected. Self-contained: also owns cmr-be #805's desk-list
+              booking entries (data-driven, empty when the center has nothing bookable). */}
+          <BookMenu
+            center={gate.centro}
+            date={date}
+            onBookService={() =>
+              setSchedule({
+                open: true,
+                pacienteId: "",
+                servicioId: kind === "services" ? (serviceFilter ?? undefined) : undefined,
+              })
+            }
+            onBookConsultation={() => setAddingConsultation({ open: true })}
+            onBooked={deskLists.refresh}
+          />
         </div>
       </div>
 
@@ -522,6 +504,8 @@ export function PatientDesk() {
           selfCheckedIn={selfCheckInToday.arrivedAt}
           deskLists={deskLists.lists}
           onDeskListsChanged={deskLists.refresh}
+          pharmacyOnly={deskListSplit?.pharmacyOnly}
+          activeDeskList={activeDeskList}
           headerEnd={
             // Consultation patients in the room: meaningful in Todos and Consulta, not in Servicios.
             kind !== "services" && consultSubtypes.length > 0 && (

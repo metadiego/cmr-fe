@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { getDeskListsToday, type DeskListToday } from "@/lib/api/desk-lists";
+import { getDeskListsToday, type DeskListPatientEntry, type DeskListToday } from "@/lib/api/desk-lists";
 import { useResource } from "@/hooks/use-resource";
 
 // Safety net while the view stays open — the primary refresh is the caller calling `refresh()` off
@@ -18,6 +18,10 @@ export interface DeskListView {
   /** In arrival order (the BE's own order) — the top bar filter must keep it, never re-sort. */
   patientIds: string[];
   addedAt: Map<string, string>;
+  /** The raw, BE-ordered entries (cmr-be #805: inClinic first, then pharmacy-only) — the filtered
+   * view paints from THESE, never from the board's own filtered rows (handoff: "no filtrando las
+   * filas del tablero"), since a pharmacy-only booking has no row on the board at all. */
+  entries: DeskListPatientEntry[];
 }
 
 // Backs the patient header's checkbox, the patient list's mini icons and the top bar's filter
@@ -45,6 +49,7 @@ export function useDeskListsToday(centerId: string | undefined): { lists: DeskLi
         count: l.count,
         patientIds: l.patients.map((p) => p.patientId),
         addedAt: new Map(l.patients.map((p) => [p.patientId, p.addedAt])),
+        entries: l.patients,
       })),
     [res.state],
   );
