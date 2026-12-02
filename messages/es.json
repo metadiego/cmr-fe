@@ -1493,11 +1493,6 @@
       }
     },
     "centerTransfer": {
-      "open": "Pasar a otro centro",
-      "title": "Pasar a otro centro",
-      "hint": "Crea o usa su ficha en el centro destino y le pasa los tratamientos pendientes.",
-      "destination": "Centro destino",
-      "pickCenter": "Elige el centro",
       "simulating": "Revisando qué pasaría…",
       "simulateFailed": "No se pudo revisar el traslado. Inténtalo de nuevo.",
       "chartLabel": "Ficha en el destino",
@@ -1511,15 +1506,14 @@
       "heldByOther": "En {center} ese récord es de otra persona ({names}). Hay que revisarlo antes de pasarlo.",
       "duplicateCharts": "Tiene {n} fichas en {center}: fusiónalas primero.",
       "mergeHint": "La fusión se hace desde la ficha, con «Fusionar».",
-      "reason": "Motivo",
-      "reasonHint": "Opcional. Queda en el historial de traslados.",
-      "confirm": "Confirmar",
+      "confirm": "Pasar a ese centro",
       "done": "Paciente pasado a {center} (récord {record})",
       "openChart": "Abrir la ficha",
       "historyTitle": "Traslados de centro",
       "hopSessions": "{n, plural, one {# sesión} other {# sesiones}}",
       "hopChartCreated": "ficha nueva",
-      "unnamedTreatment": "Tratamiento"
+      "unnamedTreatment": "Tratamiento",
+      "partialNote": "Para mover solo parte de las sesiones se usa la transferencia por paquete; la ficha en el otro centro no se crea sola."
     }
   },
   "common": {

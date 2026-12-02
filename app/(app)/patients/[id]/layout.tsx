@@ -49,8 +49,6 @@ import { OldRecordSuggestionBanner } from "@/components/clientes/old-record-sugg
 import { Panel } from "@/components/kit/panel";
 import { PatientRecordSkeleton } from "@/components/clientes/patient-record-skeleton";
 import { PatientMergeButton } from "@/components/clientes/patient-merge-dialog";
-import { PatientCenterTransferDialog } from "@/components/clientes/patient-center-transfer-dialog";
-import { PatientCenterTransfers } from "@/components/clientes/patient-center-transfers";
 import {
   fullName,
   initials,
@@ -151,9 +149,9 @@ function PacienteDetail({
   const puedeProtocolo = can("tratamiento.cambio_protocolo");
   const puedeAsistencia = can("estadisticas.read");
   const puedeTransferir = can("invoice.transfer");
+  // One door for moving treatment (owner 2-dec-2026): the tab, with either permission.
   const puedeCambiarCentro = can("patients.center.transfer");
-  const [centerOpen, setCenterOpen] = React.useState(false);
-  const [centerHops, setCenterHops] = React.useState(0);
+  const verTransferir = puedeTransferir || puedeCambiarCentro;
   const [requestedTab, selectTab] = useTabRoute(PATIENT_TABS);
   // A tab this person may not see (e.g. a shared link to /billing) opens the summary instead.
   const allowed: Record<(typeof PATIENT_TABS.tabs)[number], boolean> = {
@@ -164,7 +162,7 @@ function PacienteDetail({
     billing: puedeFactura,
     documents: puedeFactura,
     "protocol-change": puedeProtocolo,
-    "transfer-treatment": puedeTransferir,
+    "transfer-treatment": verTransferir,
   };
   const tab = allowed[requestedTab] ? requestedTab : "summary";
   const age = ageFrom(p.dateOfBirth);
@@ -194,7 +192,7 @@ function PacienteDetail({
   const doctorName = (p as unknown as { doctorName?: string | null }).doctorName;
   const canUpdate = can("pacientes.update");
   const canDelete = can("pacientes.delete");
-  const showMore = (p.active ? canDelete : canUpdate) || (p.active && puedeCambiarCentro);
+  const showMore = p.active ? canDelete : canUpdate;
 
   return (
     <div className="space-y-6">
@@ -252,20 +250,15 @@ function PacienteDetail({
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                  {p.active && puedeCambiarCentro && (
-                    <DropdownMenuItem onSelect={() => setCenterOpen(true)}>{t("centerTransfer.open")}</DropdownMenuItem>
+                  {p.active ? (
+                    <DropdownMenuItem variant="destructive" onSelect={() => void deactivate()}>
+                      {t("deactivate")}
+                    </DropdownMenuItem>
+                  ) : (
+                    <DropdownMenuItem onSelect={() => void reactivation.submit()}>
+                      {t("reactivate")}
+                    </DropdownMenuItem>
                   )}
-                  {p.active
-                    ? canDelete && (
-                        <DropdownMenuItem variant="destructive" onSelect={() => void deactivate()}>
-                          {t("deactivate")}
-                        </DropdownMenuItem>
-                      )
-                    : canUpdate && (
-                        <DropdownMenuItem onSelect={() => void reactivation.submit()}>
-                          {t("reactivate")}
-                        </DropdownMenuItem>
-                      )}
                 </DropdownMenuContent>
               </DropdownMenu>
             )}
@@ -291,7 +284,7 @@ function PacienteDetail({
           {puedeFactura && <TabsTrigger value="billing">{t("tabs.billing")}</TabsTrigger>}
           {puedeFactura && <TabsTrigger value="documents">{t("tabs.documents")}</TabsTrigger>}
           {puedeProtocolo && <TabsTrigger value="protocol-change">{t("tabs.protocolChange")}</TabsTrigger>}
-          {puedeTransferir && <TabsTrigger value="transfer-treatment">{t("tabs.transferTreatment")}</TabsTrigger>}
+          {verTransferir && <TabsTrigger value="transfer-treatment">{t("tabs.transferTreatment")}</TabsTrigger>}
         </TabsList>
 
         <TabsContent value="summary">
@@ -335,7 +328,6 @@ function PacienteDetail({
                 <Field label={t("form.aseguradora")} value={p.insurer} />
               </DataCard>
               <FichaPortfolioOwner patientId={p.id} centerId={centroId} />
-              <PatientCenterTransfers patientId={p.id} centerId={centroId} reloadKey={centerHops} />
               <FichaUltimaVisita pacienteId={p.id} />
             </div>
           </div>
@@ -365,24 +357,12 @@ function PacienteDetail({
             <FichaCambioProtocolo pacienteId={p.id} centro={centroId} />
           </TabsContent>
         )}
-        {puedeTransferir && (
+        {verTransferir && (
           <TabsContent value="transfer-treatment">
-            <FichaTransferirTratamiento pacienteId={p.id} centro={centroId} />
+            <FichaTransferirTratamiento pacienteId={p.id} centro={centroId} onMoved={onChanged} />
           </TabsContent>
         )}
       </Tabs>
-      {puedeCambiarCentro && (
-        <PatientCenterTransferDialog
-          open={centerOpen}
-          onOpenChange={setCenterOpen}
-          patientId={p.id}
-          centerId={centroId}
-          onDone={() => {
-            setCenterHops((n) => n + 1);
-            onChanged();
-          }}
-        />
-      )}
     </div>
   );
 }

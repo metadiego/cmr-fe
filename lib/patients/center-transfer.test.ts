@@ -3,6 +3,7 @@ import assert from "node:assert/strict"
 
 import {
   confirmedRecord,
+  selfMoveIsTotal,
   destinationCenters,
   sessionsMoving,
   transferBlock,
@@ -132,4 +133,25 @@ test("the confirmed record comes under either name", () => {
   assert.equal(confirmedRecord({ medicalRecordNumber: "103058" }), "103058")
   assert.equal(confirmedRecord({ record: "103058" }), "103058")
   assert.equal(confirmedRecord({}), null)
+})
+
+test("a same-patient move is total only with every package ticked at all its sessions", () => {
+  const pend = [
+    { id: "a", pending: 3 },
+    { id: "b", pending: 2 },
+  ]
+  assert.equal(selfMoveIsTotal([], {}, {}), true)
+  assert.equal(
+    selfMoveIsTotal(pend, { a: true, b: true }, { a: "3", b: "2" }),
+    true
+  )
+  assert.equal(selfMoveIsTotal(pend, { a: true, b: true }, { a: "3" }), true)
+  assert.equal(
+    selfMoveIsTotal(pend, { a: true, b: false }, { a: "3", b: "2" }),
+    false
+  )
+  assert.equal(
+    selfMoveIsTotal(pend, { a: true, b: true }, { a: "2", b: "2" }),
+    false
+  )
 })

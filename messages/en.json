@@ -1493,11 +1493,6 @@
       }
     },
     "centerTransfer": {
-      "open": "Move to another center",
-      "title": "Move to another center",
-      "hint": "Creates or reuses their chart in the destination center and moves their pending treatments there.",
-      "destination": "Destination center",
-      "pickCenter": "Pick the center",
       "simulating": "Checking what would happen…",
       "simulateFailed": "The move could not be checked. Try again.",
       "chartLabel": "Chart in the destination",
@@ -1511,15 +1506,14 @@
       "heldByOther": "In {center} that record belongs to someone else ({names}). It has to be checked before moving.",
       "duplicateCharts": "Has {n} charts in {center}: merge them first.",
       "mergeHint": "Merging is done from the chart, with «Merge».",
-      "reason": "Reason",
-      "reasonHint": "Optional. It stays in the move history.",
-      "confirm": "Confirm",
+      "confirm": "Move to that center",
       "done": "Patient moved to {center} (record {record})",
       "openChart": "Open the chart",
       "historyTitle": "Center moves",
       "hopSessions": "{n, plural, one {# session} other {# sessions}}",
       "hopChartCreated": "new chart",
-      "unnamedTreatment": "Treatment"
+      "unnamedTreatment": "Treatment",
+      "partialNote": "Moving only part of the sessions uses the per-package transfer; the chart in the other center is not created by itself."
     }
   },
   "common": {

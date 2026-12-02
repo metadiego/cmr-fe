@@ -67,3 +67,17 @@ export function sessionsMoving(sim: CenterTransferSimulation): number {
     0
   )
 }
+
+/** A same-patient move in the «Transferir tratamiento» tab is TOTAL when every pending package is ticked
+ *  with all its sessions (or there is nothing pending): that goes through the center move (chart found or
+ *  created, hop ledger). Anything less is PARTIAL and stays on the per-package transfer until the move
+ *  endpoint takes `items[]`. */
+export function selfMoveIsTotal(
+  pending: readonly { id: string; pending: number }[],
+  checked: Readonly<Record<string, boolean>>,
+  sessions: Readonly<Record<string, string>>
+): boolean {
+  return pending.every(
+    (p) => checked[p.id] && Number(sessions[p.id] ?? p.pending) === p.pending
+  )
+}
