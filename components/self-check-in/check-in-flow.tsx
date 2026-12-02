@@ -3,16 +3,16 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { CheckmarkCircle02Icon, Clock01Icon, Stethoscope02Icon } from "@hugeicons/core-free-icons";
+import { CheckmarkCircle02Icon } from "@hugeicons/core-free-icons";
 
 import {
   lookupSelfCheckIn,
   markSelfCheckInArrival,
   type SelfCheckInArriveResult,
-  type SelfCheckInItem,
   type SelfCheckInPatient,
 } from "@/lib/api/self-check-in";
 import { apiErrorLabel } from "@/lib/api/errors";
+import { selfCheckInSummaryKind } from "@/lib/self-check-in/items-summary";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -128,22 +128,25 @@ export function CheckInFlow({ c, t }: { c: string; t: string }) {
       {step.kind === "today" && (
         <div className="space-y-4">
           <p className="text-lg font-semibold">{step.patient.name}</p>
-          {step.patient.items.length === 0 ? (
-            <p className="rounded-md border border-dashed px-4 py-6 text-center text-base text-muted-foreground">
-              {tr("nothingToday")}
-            </p>
-          ) : (
-            <>
-              <ul className="space-y-2">
-                {step.patient.items.map((item, i) => (
-                  <TodayItemRow key={i} item={item} />
-                ))}
-              </ul>
-              <Button size="lg" className="h-14 w-full text-lg" onClick={() => arrive(step.patient)} disabled={busy}>
-                {busy ? tRoot("common.loading") : tr("arriveButton")}
-              </Button>
-            </>
-          )}
+          {(() => {
+            const kind = selfCheckInSummaryKind(step.patient.items);
+            if (!kind)
+              return (
+                <p className="rounded-md border border-dashed px-4 py-6 text-center text-base text-muted-foreground">
+                  {tr("nothingToday")}
+                </p>
+              );
+            return (
+              <>
+                <p className="rounded-lg border bg-card px-4 py-4 text-center text-base font-medium shadow-xs">
+                  {tr(kind === "both" ? "summaryBoth" : kind === "medical" ? "summaryMedical" : "summaryService")}
+                </p>
+                <Button size="lg" className="h-14 w-full text-lg" onClick={() => arrive(step.patient)} disabled={busy}>
+                  {busy ? tRoot("common.loading") : tr("arriveButton")}
+                </Button>
+              </>
+            );
+          })()}
           <button type="button" onClick={reset} className="text-sm text-muted-foreground underline underline-offset-2">
             {tr("backToSearch")}
           </button>
@@ -153,9 +156,7 @@ export function CheckInFlow({ c, t }: { c: string; t: string }) {
       {step.kind === "done" && (
         <div className="space-y-4 text-center">
           <HugeiconsIcon icon={CheckmarkCircle02Icon} className="mx-auto size-14 text-success" />
-          <p className="text-xl font-semibold">
-            {step.result.alreadyHere ? tr("alreadyHere") : tr("welcome", { name: step.result.name })}
-          </p>
+          <p className="text-xl font-semibold">{doneMessage(step.result, tr)}</p>
           <button type="button" onClick={reset} className="text-sm text-muted-foreground underline underline-offset-2">
             {tr("backToSearch")}
           </button>
@@ -165,19 +166,12 @@ export function CheckInFlow({ c, t }: { c: string; t: string }) {
   );
 }
 
-function TodayItemRow({ item }: { item: SelfCheckInItem }) {
-  const tr = useTranslations("selfCheckIn");
-  return (
-    <li className="flex items-center gap-3 rounded-lg border bg-card px-4 py-3 shadow-xs">
-      <HugeiconsIcon icon={item.kind === "medical" ? Stethoscope02Icon : Clock01Icon} className="size-5 shrink-0 text-muted-foreground" />
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-base font-medium">{item.label}</p>
-        <p className="text-sm text-muted-foreground">
-          {item.time ?? tr("noTime")}
-          {item.doctor ? ` · ${item.doctor}` : ""}
-        </p>
-      </div>
-      {item.arrived && <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-5 shrink-0 text-success" />}
-    </li>
-  );
+// «Al tocar Llegué»: already-here keeps its own message; otherwise the same three-way
+// medical/service/both split as the "today" summary, from the SAME arrive() response's items —
+// never the patient's name (owner, 01-dic-2026: keep it to which kind of thing they're now present
+// for, not re-stating who they are).
+function doneMessage(result: SelfCheckInArriveResult, tr: (key: string) => string): string {
+  if (result.alreadyHere) return tr("alreadyHere");
+  const kind = selfCheckInSummaryKind(result.items);
+  return tr(kind === "both" ? "arrivedBoth" : kind === "service" ? "arrivedService" : "arrivedMedical");
 }
