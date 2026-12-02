@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { GitMergeIcon, Alert02Icon } from "@hugeicons/core-free-icons";
+import { GitMergeIcon } from "@hugeicons/core-free-icons";
 
 import { buscarPaciente, type PacienteBusqueda } from "@/lib/api/facturas";
 import { simulatePatientMerge, mergePatients, type PatientMergePlan } from "@/lib/api/patient-merge";
@@ -15,8 +15,7 @@ import { Field, FormDialog } from "@/components/kit/form-dialog";
 import { useSubmit } from "@/components/kit/use-submit";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Checkbox } from "@/components/ui/checkbox";
+import { MergeBlockingAlert, PastReportsAccept } from "@/components/clientes/patient-merge-notices";
 
 type Current = { id: string; name: string; record: string | null };
 
@@ -231,29 +230,10 @@ function PatientMergeDialog({
                 </ul>
               )}
 
-              {blocked && (
-                <Alert variant="destructive">
-                  <AlertDescription className="space-y-0.5">
-                    {plan.blocking.map((b, i) => (
-                      <p key={i} className="flex items-start gap-1.5">
-                        <HugeiconsIcon icon={Alert02Icon} className="mt-0.5 size-4 shrink-0" />
-                        <span>{b.labelKey && tRoot.has(b.labelKey) ? tRoot(b.labelKey) : (b.message ?? b.code)}</span>
-                      </p>
-                    ))}
-                  </AlertDescription>
-                </Alert>
-              )}
+              {blocked && <MergeBlockingAlert blocking={plan.blocking} />}
 
               {!blocked && needsPastAccept && (
-                <Alert variant="warning">
-                  <AlertDescription className="space-y-2">
-                    <p>{t("changesPastReportsWarning", { months: plan.pastReports.sharedMonths.join(", ") })}</p>
-                    <label className="flex items-center gap-2 text-sm">
-                      <Checkbox checked={acceptPast} onCheckedChange={(v) => setAcceptPast(v === true)} />
-                      {t("acceptPastReportImpact")}
-                    </label>
-                  </AlertDescription>
-                </Alert>
+                <PastReportsAccept months={plan.pastReports.sharedMonths} checked={acceptPast} onCheckedChange={setAcceptPast} />
               )}
 
               {!blocked && (

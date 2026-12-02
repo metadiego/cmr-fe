@@ -51,6 +51,10 @@ const TONE: Record<string, Tone> = {
   fallida: "destructive",
   ocupada: "warning",
   desconocido: "secondary",
+  // a possible duplicate in the booking's center (cmr-be #803): phone, birth date or document also match
+  // = needs attention; the name alone = neutral
+  strong: "warning",
+  name: "secondary",
 };
 const LABEL_NS = {
   medicalStatus: "lifecycle.label.medical",
@@ -62,6 +66,7 @@ const LABEL_NS = {
   apiKey: "admin.apiKeys.status",
   lifecycle: "lifecycle.stage",
   call: "callcenter.status",
+  matchStrength: "appointments.transfer.strength",
 } as const;
 
 export function StatusBadge({ kind, value }: { kind: keyof typeof LABEL_NS; value?: string | null }) {

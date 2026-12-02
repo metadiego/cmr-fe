@@ -21,7 +21,12 @@ export type Cita = components["schemas"]["CitaEntity"] & {
 // `confirmed` (cmr-be piece 4a, hand-off appointment-lifecycle-switch-fe.md §4) is typed by hand until
 // `gen:api` runs against a backend with 4a: true = born confirmed, needs `appointments.confirm` in the
 // center the row is created in (403 otherwise). It replaces sending `status: "confirmada"`.
-export type CreateCitaPayload = components["schemas"]["CreateCitaDto"] & { confirmed?: boolean };
+// `patientTransfer` (cmr-be #803) is hand-typed until `gen:api` runs against it: the retry after a 409
+// PATIENT_IN_OTHER_CENTER, built by lib/agenda/patient-transfer.ts.
+export type CreateCitaPayload = components["schemas"]["CreateCitaDto"] & {
+  confirmed?: boolean;
+  patientTransfer?: import("@/lib/agenda/patient-transfer").PatientTransferPayload;
+};
 export type TipoCita = components["schemas"]["TipoCitaEntity"];
 type ListQuery = NonNullable<operations["CitasController_list[2]_v2"]["parameters"]["query"]>;
 export type StageBookingStatus = NonNullable<ListQuery["bookingStatus"]>[number];

@@ -1075,6 +1075,34 @@
     "showOffStepStarts": "Enseñar horas fuera del paso"
   },
   "appointments": {
+    "patientInOtherCenter": "Esta paciente es de otro centro",
+    "patientTransferred": "Paciente trasladada a {center}. Terapias movidas: {packages}. Citas canceladas en {origin}: {cancelled}.",
+    "patientTransferredQuiet": "Paciente trasladada a {center}.",
+    "patientMovedBookingFailed": "Paciente trasladada; la cita no se creó: {cause}",
+    "patientTransferCancellationsFailed": "Estas citas en {origin} no se pudieron cancelar: {list}. Cancélalas a mano.",
+    "transfer": {
+      "title": "Esta paciente es de otro centro",
+      "record": "récord {record}",
+      "born": "nac. {date}",
+      "bookingIn": "Vas a agendarla en {center}.",
+      "samePerson": "¿Es la misma persona que en {center}?",
+      "strength": {
+        "strong": "Coincidencia fuerte",
+        "name": "Solo el nombre"
+      },
+      "mergeWith": "Fusionar con este",
+      "mergeSelected": "Se fusionará con este",
+      "mergeAndBook": "Fusionar y agendar",
+      "notSamePerson": "No es la misma persona: trasladar",
+      "moveTo": "Trasladar a {center}",
+      "therapiesMove": "Se mueven con ella (terapias pendientes)",
+      "therapyLine": "{product}: {pending, plural, one {# sesión por recibir} other {# sesiones por recibir}}",
+      "willCancelIn": "Se cancelarán en {center}",
+      "acceptCancellations": "Entiendo que se cancelarán",
+      "mergeNoPermission": "Necesitas permiso de fusión en los dos centros",
+      "moveNotAllowed": "Necesitas permiso para trasladar pacientes",
+      "notMergeable": "Estas dos fichas no se pueden fusionar"
+    },
     "title": "Citas",
     "new": "Nueva cita",
     "empty": "No hay citas para este día.",
@@ -1181,6 +1209,11 @@
     }
   },
   "patients": {
+    "transfer": {
+      "notAllowed": "No tienes permiso para trasladar a esta paciente.",
+      "invalidTarget": "No se puede trasladar a ese destino.",
+      "originAppointmentLocked": "Una cita de la paciente en su centro de origen no se puede cancelar; no se movió nada."
+    },
     "moreActions": "Más acciones",
     "title": "Pacientes",
     "total": "{count, plural, one {# paciente} other {# pacientes}}",

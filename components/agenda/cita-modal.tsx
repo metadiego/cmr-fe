@@ -6,7 +6,6 @@ import { toast } from "sonner";
 
 import {
   validarCita,
-  crearCitaAgenda,
   getVisitKind,
   actualizarCitaAgenda,
   type Cita,
@@ -27,6 +26,8 @@ import { createClinicReady, formCreateClinic } from "@/lib/create-clinic";
 import { mostrarAvisos } from "@/lib/frontdesk/avisos";
 import { datosFaltantesDe } from "@/lib/api/ehr-gate";
 import { citaBlockingCode } from "@/lib/api/cita-errors";
+import { isScheduleConflict } from "@/lib/agenda/patient-transfer";
+import { useBookAcrossCenters } from "@/components/agenda/use-book-across-centers";
 import { apiErrorLabel } from "@/lib/api/errors";
 import type { EhrReadinessField } from "@/lib/api/ehr-integration";
 import { EhrReadinessModal } from "@/components/tablero/ehr-readiness-modal";
@@ -132,17 +133,14 @@ export function CitaModal({
   );
   const medicos = otherClinic ? (medicosRes.state.kind === "ok" ? (medicosRes.state.data ?? []) : []) : medicosProp;
 
-  // La fecha es EDITABLE dentro del modal (antes era de solo lectura): se puede citar para otro día sin salir.
-  // Nace con la que trae el contexto (la vista del día / la cita en edición). Handoff bug-agenda-sin-selector §1.
+  // The date is editable here; it starts from the context (day view / edited appointment).
   const [fechaSel, setFechaSel] = React.useState(fecha);
   const [paciente, setPaciente] = React.useState<Paciente | null>(pacienteInicial ?? null);
-  // Candado PACIENTE_DATOS_REQUERIDOS del BE: antes esta pantalla solo mostraba un toast genérico y
-  // el usuario no sabía qué faltaba (handoff quejas-de-mostrador-2026-10-20, era una de las 4
-  // pantallas sin el modal). null = sin gate.
+  const booking = useBookAcrossCenters({ onPatientChanged: (_, p) => p && setPaciente(p) }); // patient from another center
+  // The BE's PACIENTE_DATOS_REQUERIDOS lock: the fields the EHR form must complete; null = no lock.
   const [ehrGate, setEhrGate] = React.useState<EhrReadinessField[] | null>(null);
   const [tipoCitaId, setTipoCitaId] = React.useState(cita?.appointmentTypeId ?? tipoCitaIdInicial ?? "");
-  // El médico llega PRESELECCIONADO: el de la cita (edición) o el asignado al paciente (`paciente.doctorId`).
-  // Vacío = "Sin médico" (opción nula, nunca un registro comodín). Handoff agenda-estado-y-el-medico-comodin.
+  // Doctor preselected: the appointment's (edit) or the patient's own; empty = "Sin médico", never a placeholder record.
   const medicoDelPaciente = (p: Paciente | null) => (p as { doctorId?: string | null } | null)?.doctorId ?? "";
   const [medicoId, setMedicoId] = React.useState(cita?.doctorId ?? medicoDelPaciente(pacienteInicial ?? null));
   const [horaSet, setHora] = React.useState(cita?.time ?? horaInicial ?? "09:00");
@@ -150,9 +148,7 @@ export function CitaModal({
     if (cita?.endTime) return cita.endTime;
     const tp = tipos.find((x) => x.id === (cita?.appointmentTypeId ?? tipoCitaIdInicial));
     const start = cita?.time ?? horaInicial ?? "09:00";
-    // La hora de fin SIEMPRE deriva del inicio (+ duración del tipo, o 30 min por defecto). Antes caía a
-    // "09:30" fija cuando aún no había tipo, y con inicio a las 14:00 la cita "terminaba" a las 9:30 AM
-    // (antes de empezar). Handoff bug-agenda-sin-selector-de-fecha §3.
+    // The end time always derives from the start (+ the type's duration, else 30 min), never a fixed hour.
     return addMinutes(start, tp?.durationMinutes ?? 30);
   });
 
@@ -170,12 +166,8 @@ export function CitaModal({
   // La hora elegida ya no tiene cupo → aviso NO bloqueante (el BE deja agendar igual).
   const slotLleno = !!hora && slots.some((s) => s.time === hora && s.vacios <= 0);
 
-  // Tres estados, no un booleano forzado: `undefined` = nadie lo declaró, y el BE corre su propio
-  // chequeo por los datos reales del paciente (récord, historial, médico en ficha) para decidir si
-  // es de verdad primera vez — pero SOLO cuando el payload no manda nada. Mandar `false` por
-  // defecto (como antes) apagaba ese chequeo siempre y el personal de call-center, que no tiene por
-  // qué saber que hay que marcar la casilla a mano, terminaba citando pacientes nuevos como si
-  // fueran de seguimiento. Handoff bug-primera-vez-fuerza-medico-handoff-fe.
+  // `isFirstVisit` is three-state: undefined lets the BE decide from the patient's real history (sending
+  // `false` by default switched that check off). Handoff bug-primera-vez-fuerza-medico-handoff-fe.
   // The status a NEW appointment starts with (BE allowlist programada|confirmada). Call center books
   // remotely, so it starts at the catalogue's initial status; any other channel has the patient present,
   // so it starts "confirmada" (owner, 13-oct-2026). Still editable below; this is only the default.
@@ -298,21 +290,14 @@ export function CitaModal({
   async function save(): Promise<Outcome> {
     setBlockError(null);
     if (!paciente || !tipoCitaId) throw new Error(t("patient"));
-    // Validate overlap first (unless the user already confirmed past a warning).
-    if (warn === null) {
-      const res = await validarCita(
-        {
-          doctorId: medicoId || undefined,
-          date: fechaSel,
-          time: hora,
-          endTime: horaFin,
-          appointmentTypeId: tipoCitaId,
-          excluirCitaId: cita?.id,
-        },
+    const overlap = () =>
+      validarCita(
+        { doctorId: medicoId || undefined, date: fechaSel, time: hora, endTime: horaFin, appointmentTypeId: tipoCitaId, excluirCitaId: cita?.id },
         effectiveCentro || undefined,
-      );
-      if (res.conflictos.length > 0) return { kind: "conflicts", conflicts: res.conflictos };
-    }
+      ).then((r) => r.conflictos);
+    // Validate overlap first (unless the user already confirmed past a warning).
+    const conflicts = warn === null ? await overlap() : [];
+    if (conflicts.length > 0) return { kind: "conflicts", conflicts };
 
     // Edit = PUT with only the fields the update accepts (lib/agenda/cita-edit-payload.ts); the
     // date, type and patient are locked in edit mode (a new date or type is a reschedule).
@@ -344,12 +329,17 @@ export function CitaModal({
       reason: motivo.trim() || undefined,
       notes: notas.trim() || undefined,
     };
-    const { cita: saved, advertencias } = isEdit
-      ? await actualizarCitaAgenda(cita!.id, editPayload ?? {}, effectiveCentro || undefined)
-      : await crearCitaAgenda(
-          { ...payload, confirmed: createConfirmed(estadoCrear === "confirmada", canConfirmHere), bookedByStaffId: callcenterId },
-          effectiveCentro || undefined,
-        );
+    const created = isEdit ? null : await booking.create(
+      { ...payload, confirmed: createConfirmed(estadoCrear === "confirmada", canConfirmHere), bookedByStaffId: callcenterId },
+      effectiveCentro || undefined,
+    ).catch(async (err) => {
+      // A schedule-conflict 400 (e.g. the transfer's preflight: nothing moved) becomes the overlap warning.
+      const found = warn === null && isScheduleConflict(err) ? await overlap() : [];
+      if (found.length === 0) throw err;
+      return found;
+    });
+    if (Array.isArray(created)) return { kind: "conflicts", conflicts: created };
+    const { cita: saved, advertencias } = created ?? (await actualizarCitaAgenda(cita!.id, editPayload ?? {}, effectiveCentro || undefined));
     return { kind: "saved", saved, advertencias, patient: paciente };
   }
 
@@ -425,6 +415,7 @@ export function CitaModal({
         <PatientPickerWithCreate
           value={paciente}
           defaultCentro={effectiveCentro || undefined}
+          acrossCenters
           onChange={(p) => {
             setPaciente(p);
             // Preselect the patient's doctor unless one was already chosen (never overrides a manual pick).
@@ -578,6 +569,7 @@ export function CitaModal({
         </>
       )}
     </FormDialog>
+    {booking.dialog}
     {ehrGate && paciente && (
       <EhrReadinessModal
         pacienteId={paciente.id}
