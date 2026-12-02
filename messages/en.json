@@ -4955,6 +4955,7 @@
       "typeNotAllowed": "Only photos (JPG, PNG, WEBP) or PDF are accepted.",
       "tooLarge": "The file is over 20MB.",
       "pickCashier": "Pick a cashier to attach their settlements",
+      "openSheet": "Open sheet",
       "count": "{n, plural, one {# attachment} other {# attachments}}",
       "scan": "Scan",
       "scanDialogTitle": "Scan settlements",

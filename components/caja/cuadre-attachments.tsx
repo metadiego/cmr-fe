@@ -151,44 +151,76 @@ export function CuadreAttachments({
 // pattern as CashSignOffPanel's onSignMine. «Escanear» (owner, 14-nov-2026) does NOT switch scope —
 // CuadreScanButton already takes its own reconciliationId/centroId, so it scans straight from here;
 // a manager landing on the consolidated view (the normal case) would otherwise never see it at all.
+// Rows come from WHO SOLD TODAY (`cajeros`, same roster as "Breakdown by cashier"), joined with
+// `cuadres` for those who already opened their sheet — not from `cuadres` alone: a cashier with sales
+// but no sheet yet used to vanish from here entirely, with nowhere to scan (handoff
+// escanear-sin-hoja-abierta — Michelle, Caguas, 02-dic-2026). For her, «Abrir hoja» opens one on the
+// spot (POST .../reconciliations, already exists) and the row flips to the normal Scan/Attach controls.
 export function CuadreAttachmentsOverview({
   cuadres,
   cajeros,
   centroId,
   onPick,
+  onOpenSheet,
 }: {
   cuadres: Array<{ id: string; userId: string | null }>;
   cajeros: Array<{ userId: string; name: string }>;
   centroId?: string | null;
   onPick: (userId: string) => void;
+  onOpenSheet: (userId: string) => Promise<string>;
 }) {
   const t = useTranslations("caja.attachments");
+  const tRoot = useTranslations();
   const { can } = useCan();
   const canAttach = can("cash.write");
+  const canScan = can("caja.scan");
   const [counts, setCounts] = React.useState<Record<string, number>>({});
+  // Hojas abiertas DESDE ESTA vista (userId → id), para que la fila cambie sin recargar toda la página.
+  const [abiertas, setAbiertas] = React.useState<Record<string, string>>({});
+  const [abriendo, setAbriendo] = React.useState<string | null>(null);
 
+  const cuadreIdPorUsuario = React.useMemo(() => {
+    const m: Record<string, string> = {};
+    cuadres.forEach((c) => {
+      if (c.userId) m[c.userId] = c.id;
+    });
+    return m;
+  }, [cuadres]);
   const rows = React.useMemo(
-    () => cuadres.filter((c): c is { id: string; userId: string } => !!c.userId),
-    [cuadres],
+    () => cajeros.map((c) => ({ userId: c.userId, name: c.name, cuadreId: abiertas[c.userId] ?? cuadreIdPorUsuario[c.userId] ?? null })),
+    [cajeros, cuadreIdPorUsuario, abiertas],
   );
+  const conHoja = React.useMemo(() => rows.filter((r) => r.cuadreId != null), [rows]);
 
   React.useEffect(() => {
     let active = true;
     Promise.all(
-      rows.map((r) =>
-        listCashAttachments(r.id, centroId)
+      conHoja.map((r) =>
+        listCashAttachments(r.cuadreId!, centroId)
           .then((items) => [r.userId, items.length] as const)
           .catch(() => [r.userId, 0] as const),
       ),
     ).then((pairs) => {
-      if (active) setCounts(Object.fromEntries(pairs));
+      if (active) setCounts((c) => ({ ...c, ...Object.fromEntries(pairs) }));
     });
     return () => {
       active = false;
     };
-  }, [rows, centroId]);
+  }, [conHoja, centroId]);
 
   if (rows.length === 0) return null;
+
+  async function abrirHoja(userId: string) {
+    setAbriendo(userId);
+    try {
+      const id = await onOpenSheet(userId);
+      setAbiertas((a) => ({ ...a, [userId]: id }));
+    } catch (err) {
+      toastError(err, tRoot);
+    } finally {
+      setAbriendo(null);
+    }
+  }
 
   return (
     <div className="space-y-2 rounded-lg border bg-card p-4">
@@ -196,18 +228,28 @@ export function CuadreAttachmentsOverview({
       <p className="text-sm text-muted-foreground">{t("pickCashier")}</p>
       <ul className="space-y-1.5">
         {rows.map((r) => {
-          const n = counts[r.userId] ?? 0;
+          const n = r.cuadreId ? (counts[r.userId] ?? 0) : 0;
           return (
-            <li key={r.id} className="flex items-center justify-between gap-2 rounded-md bg-muted/40 px-2.5 py-1.5 text-sm">
-              <span className="truncate">{cajeros.find((c) => c.userId === r.userId)?.name ?? r.userId}</span>
+            <li key={r.userId} className="flex items-center justify-between gap-2 rounded-md bg-muted/40 px-2.5 py-1.5 text-sm">
+              <span className="truncate">{r.name}</span>
               <span className="flex shrink-0 items-center gap-2">
                 {n > 0 && <span className="text-xs text-muted-foreground">{t("count", { n })}</span>}
-                <CuadreScanButton reconciliationId={r.id} centroId={centroId} onScanned={() => setCounts((c) => ({ ...c, [r.userId]: (c[r.userId] ?? 0) + 1 }))} />
-                {canAttach && (
-                  <Button type="button" size="sm" variant="outline" onClick={() => onPick(r.userId)}>
-                    <HugeiconsIcon icon={Attachment01Icon} className="size-4" />
-                    {t("add")}
-                  </Button>
+                {r.cuadreId ? (
+                  <>
+                    <CuadreScanButton reconciliationId={r.cuadreId} centroId={centroId} onScanned={() => setCounts((c) => ({ ...c, [r.userId]: (c[r.userId] ?? 0) + 1 }))} />
+                    {canAttach && (
+                      <Button type="button" size="sm" variant="outline" onClick={() => onPick(r.userId)}>
+                        <HugeiconsIcon icon={Attachment01Icon} className="size-4" />
+                        {t("add")}
+                      </Button>
+                    )}
+                  </>
+                ) : (
+                  (canAttach || canScan) && (
+                    <Button type="button" size="sm" variant="outline" disabled={abriendo === r.userId} onClick={() => void abrirHoja(r.userId)}>
+                      {abriendo === r.userId ? tRoot("common.loading") : t("openSheet")}
+                    </Button>
+                  )
                 )}
               </span>
             </li>
