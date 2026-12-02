@@ -13,6 +13,7 @@ import { parseDayUTC } from "@/lib/format/fecha";
 import { buildReportHtml } from "@/lib/reports/print-document";
 import { selfCheckInQrBodyHtml } from "@/lib/self-check-in/print-qr";
 import { Button } from "@/components/ui/button";
+import { Tooltip } from "@/components/ui/tooltip";
 
 const REPORT_LOGO = "/img/logo_cmr.png";
 
@@ -50,10 +51,11 @@ export function SelfCheckInQrButton({ centerId, centerName }: { centerId: string
   }
 
   return (
-    <Button variant="outline" size="sm" onClick={printQr} disabled={!centerId || busy}>
-      <HugeiconsIcon icon={QrCode01Icon} className="size-4" />
-      {t("printQr")}
-    </Button>
+    <Tooltip content={t("printQr")}>
+      <Button variant="outline" size="icon-sm" onClick={printQr} disabled={!centerId || busy} aria-label={t("printQr")}>
+        <HugeiconsIcon icon={QrCode01Icon} className="size-4" />
+      </Button>
+    </Tooltip>
   );
 }
 
