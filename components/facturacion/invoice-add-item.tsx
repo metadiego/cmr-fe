@@ -24,7 +24,7 @@ import { footerState } from "@/lib/forms/missing";
 // Vacío = «lo más usado» (la carga inicial); al teclear (250 ms) busca en /precios/catalogo. Autocontenido
 // (sin cmdk/popover), como ProductoPicker. Handoff selector-de-linea-sin-buscador.
 function CatalogoCombobox({
-  id, catalogoInicial, selected, tipoPrecioId, tenant, disabled, onPick,
+  id, catalogoInicial, selected, tipoPrecioId, tenant, disabled, localSearch, onPick,
 }: {
   id?: string;
   catalogoInicial: Producto[];
@@ -32,6 +32,10 @@ function CatalogoCombobox({
   tipoPrecioId?: string | null;
   tenant?: string | null;
   disabled?: boolean;
+  // Una factura de CONSULTA ya trae su catálogo completo (contexto=consulta, pocos conceptos) en
+  // `catalogoInicial`: buscar ahí mismo en vez de pegarle a /prices/catalog, que no filtra por
+  // contexto y puede devolver el catálogo entero de ventas (handoff-factura-consulta-libre).
+  localSearch?: boolean;
   onPick: (p: Producto) => void;
 }) {
   const t = useTranslations("facturacion");
@@ -81,18 +85,26 @@ function CatalogoCombobox({
   }, [open]);
 
   const q = debounced.trim();
+  const qLower = q.toLowerCase();
+  const localResultados = React.useMemo(
+    () =>
+      catalogoInicial.filter(
+        (p) => p.name.toLowerCase().includes(qLower) || (p.sku ?? "").toLowerCase().includes(qLower),
+      ),
+    [catalogoInicial, qLower],
+  );
   // Buscar por SKU y por nombre en el catálogo de precios (alcanza TODO, no solo los 100). El precio
   // definitivo lo resuelve AddItem; aquí solo se necesita id/sku/nombre para elegir.
   const searchRes = useResource<Producto[]>(
     () =>
-      q.length >= 1
+      !localSearch && q.length >= 1
         ? listCatalogoPrecios(tipoPrecioId ? { q, priceTypeId: tipoPrecioId, limit: 50 } : { q, limit: 50 }, tenant ?? undefined)
-            .then((r) => r.items.map((row) => ({ id: row.productId, name: row.name, sku: row.sku } as unknown as Producto)))
+            .then((r) => r.items.map((row) => ({ id: row.productId, name: row.name, sku: row.sku, price: row.price } as unknown as Producto)))
         : Promise.resolve([]),
-    [q, tipoPrecioId, tenant],
+    [q, tipoPrecioId, tenant, localSearch],
   );
-  const buscando = q.length >= 1 && searchRes.state.kind === "loading";
-  const resultados = q.length >= 1 ? (searchRes.state.kind === "ok" ? searchRes.state.data : []) : catalogoInicial;
+  const buscando = !localSearch && q.length >= 1 && searchRes.state.kind === "loading";
+  const resultados = q.length < 1 ? catalogoInicial : localSearch ? localResultados : searchRes.state.kind === "ok" ? searchRes.state.data : [];
 
   const etiqueta = selected ? (selected.sku ? `${selected.sku} — ${selected.name}` : selected.name) : "";
 
@@ -134,7 +146,7 @@ function CatalogoCombobox({
   );
 }
 
-export function AddItem({ catalogo, showIvu, tipoPrecioId, tenant, disabled, onAdd }: { catalogo: Producto[]; showIvu?: boolean; tipoPrecioId?: string | null; tenant?: string | null; disabled?: boolean; onAdd: (p: { productId: string; description: string; quantity: number; sessions?: number; unitPrice?: number; taxable?: boolean; meta?: Record<string, number | string> }) => Promise<boolean> }) {
+export function AddItem({ catalogo, showIvu, tipoPrecioId, tenant, disabled, isConsulta, onAdd }: { catalogo: Producto[]; showIvu?: boolean; tipoPrecioId?: string | null; tenant?: string | null; disabled?: boolean; isConsulta?: boolean; onAdd: (p: { productId: string; description: string; quantity: number; sessions?: number; unitPrice?: number; taxable?: boolean; meta?: Record<string, number | string> }) => Promise<boolean> }) {
   const t = useTranslations("facturacion");
   const tRoot = useTranslations();
   const [prodId, setProdId] = React.useState("");
@@ -237,9 +249,15 @@ export function AddItem({ catalogo, showIvu, tipoPrecioId, tenant, disabled, onA
     if (sugerida != null) setCant(String(sugerida)); // pre-llena Cantidad, queda editable
   }
 
-  // PREVIEW DEL PRECIO (por lista de la factura, centro de la factura; fallback efectivo).
+  // PREVIEW DEL PRECIO: /invoices/catalog YA trae `price` resuelto por el centro de la factura (no
+  // está en el tipo generado ProductoEntity, pero el BE lo manda) — usarlo directo evita un segundo
+  // round-trip a /prices/catalog, que exige `prices.read` aparte y en una consulta no filtra por
+  // contexto (handoff-factura-consulta-libre). Solo se pega a /prices/catalog cuando el producto NO
+  // trae el precio ya puesto (p. ej. uno encontrado por búsqueda server-side en ventas generales).
+  const precioEmbebido = (resolve(prodId) as { price?: number | null } | undefined)?.price;
   const precioRes = useResource<number | null>(
     () => {
+      if (precioEmbebido != null) return Promise.resolve(precioEmbebido);
       const p = resolve(prodId);
       if (!p) return Promise.resolve(null);
       const q = p.sku ?? p.name;
@@ -253,7 +271,7 @@ export function AddItem({ catalogo, showIvu, tipoPrecioId, tenant, disabled, onA
         return row?.price ?? null;
       });
     },
-    [prodId, tipoPrecioId, tenant],
+    [prodId, tipoPrecioId, tenant, precioEmbebido],
   );
   const buscando = precioRes.state.kind === "loading" && !!prodId;
   const precioLista = precioRes.state.kind === "ok" ? precioRes.state.data : null;
@@ -338,6 +356,7 @@ export function AddItem({ catalogo, showIvu, tipoPrecioId, tenant, disabled, onA
           tipoPrecioId={tipoPrecioId}
           tenant={tenant}
           disabled={disabled}
+          localSearch={isConsulta}
           onPick={pick}
         />
       </Field>

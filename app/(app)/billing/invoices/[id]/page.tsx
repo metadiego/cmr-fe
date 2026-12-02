@@ -595,7 +595,7 @@ function Editor({
               showIvu={esGeneral}
               tipoPrecioId={(factura as { priceTypeId?: string }).priceTypeId ?? null}
               tenant={(factura as { clinicId?: string }).clinicId ?? centro ?? null}
-              disabled={busy}
+              disabled={busy} isConsulta={!esGeneral}
               onAdd={(p) => run(() => agregarItem(id, p, centro))}
             />
           )}
