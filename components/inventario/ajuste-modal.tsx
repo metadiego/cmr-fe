@@ -191,9 +191,12 @@ export function AjusteModal({
         { ...payloadViales, notes: notas.trim() },
         centro
       )
-      return r.difference === 0
-        ? t("sinDiferencia")
-        : t("vialesAjustado", { contado: r.contado, sistema: r.sistema })
+      const base =
+        r.difference === 0
+          ? t("sinDiferencia")
+          : t("vialesAjustado", { contado: r.contado, sistema: r.sistema })
+      // Goods in an open transfer are reserved, not on the shelf (cmr-be #818): said next to the result.
+      return r.reserved ? `${base} ${t("countReserved", { n: r.reserved })}` : base
     }
     let payload: {
       productId: string

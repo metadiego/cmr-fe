@@ -5523,7 +5523,8 @@
     "vialesSinVista": "El contenido de algún vial está en otra medida: el total se calcula al guardar.",
     "vialesAjustado": "Contado {contado}, el sistema tenía {sistema}: quedó ajustado.",
     "vialCount": "Lo que contaste",
-    "quantityInvalid": "La cantidad tiene que ser mayor que cero."
+    "quantityInvalid": "La cantidad tiene que ser mayor que cero.",
+    "countReserved": "Reservado en transferencias en camino: {n}."
   },
   "inventarioViales": {
     "titulo": "Viales",
@@ -6401,7 +6402,8 @@
       "book": "Contable",
       "scales": "Balanzas",
       "lastReading": "Última lectura",
-      "liveColumn": "Live (balanza)"
+      "liveColumn": "Live (balanza)",
+      "reserved": "Reservado"
     },
     "kind": {
       "change": "Cambio",
@@ -6413,7 +6415,8 @@
     "retireTitle": "¿Retirar la balanza {deviceId}?",
     "retireBody": "Se borran todos los eventos de la balanza {deviceId} en este centro y deja de aparecer aquí. El inventario contable no cambia. No se puede deshacer.",
     "retired": "Balanza {deviceId} retirada ({n} eventos borrados)",
-    "liveShort": "Live"
+    "liveShort": "Live",
+    "reservedHint": "En transferencias abiertas a otro centro: el estante debería tener lo contable menos lo reservado."
   },
   "nextAppointment": {
     "title": "Próxima cita",

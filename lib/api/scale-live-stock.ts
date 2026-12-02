@@ -36,6 +36,9 @@ export type LiveProduct = {
   doubtful: boolean;
   bookUnits: number | null;
   bookUnit: string | null;
+  /** cmr-be #818: what open transfers hold reserved in this warehouse; the shelf should read book − reserved.
+   *  From the BE code, not yet seen non-zero live. */
+  reservedUnits?: number | null;
   byPad: LiveProductPad[];
 };
 

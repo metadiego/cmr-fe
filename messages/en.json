@@ -5523,7 +5523,8 @@
     "vialesSinVista": "Some vial content is in another measure: the total is worked out on saving.",
     "vialesAjustado": "Counted {contado}, the system had {sistema}: adjusted.",
     "vialCount": "What you counted",
-    "quantityInvalid": "The quantity must be greater than zero."
+    "quantityInvalid": "The quantity must be greater than zero.",
+    "countReserved": "Reserved in transfers in transit: {n}."
   },
   "inventarioViales": {
     "titulo": "Vials",
@@ -6401,7 +6402,8 @@
       "book": "Book",
       "scales": "Scales",
       "lastReading": "Last reading",
-      "liveColumn": "Live (scale)"
+      "liveColumn": "Live (scale)",
+      "reserved": "Reserved"
     },
     "kind": {
       "change": "Change",
@@ -6413,7 +6415,8 @@
     "retireTitle": "Retire scale {deviceId}?",
     "retireBody": "Every event of scale {deviceId} in this center is deleted and it stops showing here. Book stock does not change. This cannot be undone.",
     "retired": "Scale {deviceId} retired ({n} events deleted)",
-    "liveShort": "Live"
+    "liveShort": "Live",
+    "reservedHint": "In open transfers to another center: the shelf should hold book minus reserved."
   },
   "nextAppointment": {
     "title": "Next appointment",
