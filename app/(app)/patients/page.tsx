@@ -7,7 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Add01Icon, MoreHorizontalIcon } from "@hugeicons/core-free-icons";
 
 import { listPacientes, type Paciente } from "@/lib/api/pacientes";
-import { patientRecordHref } from "@/lib/pacientes/center-scope";
+import { patientCenterName, patientRecordHref } from "@/lib/pacientes/center-scope";
 import { useClinicFilter } from "@/hooks/use-clinic-filter";
 import { useResource } from "@/hooks/use-resource";
 import type { Paginated } from "@/lib/api/types";
@@ -161,7 +161,7 @@ export default function ClientesPage() {
                 </TableCell>
                 {scope.showColumn && (
                   <TableCell>
-                    <span className="whitespace-nowrap">{p.clinicName || (p.clinicId && centroName.get(p.clinicId)) || "—"}</span>
+                    <span className="whitespace-nowrap">{patientCenterName(p, (id) => centroName.get(id)) || "—"}</span>
                   </TableCell>
                 )}
                 <TableCell className="text-right">

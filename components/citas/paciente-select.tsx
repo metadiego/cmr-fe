@@ -11,16 +11,19 @@ import { Input } from "@/components/ui/input";
 // Async patient picker: type to search (server-side `q`), click a result to
 // select. Once selected, shows the patient with a "change" affordance.
 // `centerIds`: search in those centers instead of only the session's (X-Tenant-ID).
+// `centerOf`: each result's center name (shown when given), so a patient from another center is seen first.
 export function PacienteSelect({
   id,
   value,
   onChange,
   centerIds,
+  centerOf,
 }: {
   id?: string;
   value: Paciente | null;
   onChange: (p: Paciente | null) => void;
   centerIds?: string[];
+  centerOf?: (p: Paciente) => string;
 }) {
   const t = useTranslations("appointments");
   const [query, setQuery] = React.useState("");
@@ -105,11 +108,10 @@ export function PacienteSelect({
                 <span className="truncate">
                   {(p.displayName || [p.firstName, p.lastName].filter(Boolean).join(" "))}
                 </span>
-                {p.documentId && (
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {p.documentId}
-                  </span>
-                )}
+                <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+                  {centerOf?.(p) && <span className="whitespace-nowrap">{centerOf(p)}</span>}
+                  {p.documentId && <span className="font-mono">{p.documentId}</span>}
+                </span>
               </button>
             ))}
         </div>
