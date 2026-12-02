@@ -70,7 +70,10 @@ export function alertaHref(a: Alerta): string | null {
     // `metadata` es una bolsa OPACA → sus claves NO se traducen: se lee `transferenciaId` en español.
     (a.metadata?.transferenciaId as string | undefined) ??
     (a.sourceEntity === "transferencia_inventario" ? a.sourceId ?? undefined : undefined);
-  if (tid) return `/inventario/transferencias/${tid}`;
+  if (tid) return `/inventory/transfers/${tid}`; // the English route since the reorg (the Spanish one 404s)
+  // cmr-be #813: a transfer between centers waiting for this center to accept it → the inbox.
+  const lk = a.metadata?.labelKey;
+  if (typeof lk === "string" && lk.startsWith("transfers.incoming.")) return "/patients/incoming-transfers";
   return null;
 }
 

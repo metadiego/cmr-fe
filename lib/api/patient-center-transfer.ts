@@ -46,20 +46,31 @@ export type CenterTransferSimulation = {
   } | null
 }
 
-/** Confirm answers the record as `record` or `medicalRecordNumber` (handoff): read either. */
+/** Confirm answers the record as `record` or `medicalRecordNumber` (handoff): read either. Since cmr-be
+ *  #813 a cross-center move is born `pendiente` (moveId; chart.id null until accepted when it is created
+ *  then) and only takes effect when the destination accepts it. Shape from the BE code, not captured live. */
 export type CenterTransferResult = {
+  status?: CenterMoveStatus
+  moveId?: string
   chart: {
-    id: string
+    id: string | null
     record?: string | null
     medicalRecordNumber?: string | null
     created: boolean
   }
 }
 
+export type CenterMoveStatus =
+  | "pendiente"
+  | "aplicada"
+  | "rechazada"
+  | "cancelada"
+
 type HopSide = {
   clinicId: string
   center: string | null
-  patientId: string
+  /** null on a pending hop whose destination chart is created when it is accepted. */
+  patientId: string | null
   medicalRecordNumber?: string | null
 }
 export type CenterTransferHop = {
@@ -71,6 +82,11 @@ export type CenterTransferHop = {
   sessions: number
   reason: string | null
   actor: { staffId: string | null; name: string | null } | null
+  /** cmr-be #813 (captured live 2-dec-2026). Older rows may lack it: read as applied. */
+  status?: CenterMoveStatus
+  resolvedAt?: string | null
+  resolvedBy?: { staffId: string | null; name: string | null } | null
+  resolutionReason?: string | null
 }
 
 /** No `items` = TOTAL move; `items` = only those packages, with those sessions (never an empty list). */
@@ -113,4 +129,30 @@ export async function listCenterTransfers(
     tenant
   )
   return Array.isArray(res) ? (res as CenterTransferHop[]) : []
+}
+
+/** The destination accepts a pending move (invoice.transfer.accept in the DESTINATION center). */
+export function acceptCenterTransfer(
+  moveId: string,
+  tenant?: string
+): Promise<CenterTransferResult> {
+  return apiFetch<CenterTransferResult>(
+    `/patients/center-transfers/${encodeURIComponent(moveId)}/accept`,
+    { method: "POST" },
+    tenant
+  )
+}
+
+/** The destination rejects (`reject`) or the source cancels (`cancel`) a pending move; the reason is required. */
+export function closeCenterTransfer(
+  moveId: string,
+  action: "reject" | "cancel",
+  reason: string,
+  tenant?: string
+): Promise<{ status: CenterMoveStatus; moveId: string }> {
+  return apiFetch(
+    `/patients/center-transfers/${encodeURIComponent(moveId)}/${action}`,
+    { method: "POST", body: JSON.stringify({ reason }) },
+    tenant
+  )
 }

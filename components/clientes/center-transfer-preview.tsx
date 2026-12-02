@@ -47,7 +47,7 @@ export function CenterTransferPreview({
                 <span className="shrink-0 text-muted-foreground tabular-nums">
                   {p.sessions != null && p.sessions !== p.pending
                     ? t("movingOf", { n: p.sessions, pending: p.pending })
-                    : t("pending", { n: p.pending })}
+                    : t("pendingSessions", { n: p.pending })}
                 </span>
               </li>
             ))}

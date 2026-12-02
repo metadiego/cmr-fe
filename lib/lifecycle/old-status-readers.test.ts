@@ -59,6 +59,11 @@ const UNRELATED_ENUMS: Readonly<Record<string, { hits: number; reason: string }>
     reason: "stock transfer states ('pendiente', 'cancelada'), not a visit",
   },
   "lib/inventario/transfer-clinics.ts": { hits: 1, reason: "stock transfer state ('pendiente'), not a visit" },
+  // cmr-be #813: transfers between centers wait for acceptance ('pendiente', 'cancelada'), not a visit.
+  "components/clientes/ficha-transferir-tratamiento.tsx": { hits: 2, reason: "treatment transfer state, not a visit" },
+  "components/clientes/patient-center-transfers.tsx": { hits: 3, reason: "center move state, not a visit" },
+  "lib/api/patient-center-transfer.ts": { hits: 2, reason: "center move state, not a visit" },
+  "lib/api/treatment-transfers.ts": { hits: 2, reason: "treatment transfer state, not a visit" },
 }
 
 /**

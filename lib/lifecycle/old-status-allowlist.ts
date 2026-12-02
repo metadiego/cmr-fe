@@ -61,5 +61,6 @@ export const OLD_STATUS_ALLOWLIST: Readonly<Record<string, OldStatusAllowance>> 
   "components/frontdesk/en-terapia-sin-asistir-banner.tsx": { reason: "piece 6: historial", hits: 1 },
 
   // The badge tone of the stage values and labels: 'triage' and 'no_show' are stage words too.
-  "components/kit/status-badge.tsx": { reason: "dictionary", hits: 2 },
+  // 2-dec: 2 -> 4 = the tones of the transfer states 'pendiente' / 'cancelada' (cmr-be #813), not visits.
+  "components/kit/status-badge.tsx": { reason: "dictionary", hits: 4 },
 }

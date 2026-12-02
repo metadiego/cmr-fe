@@ -1396,7 +1396,10 @@
       "voidOk": "Transferencia deshecha",
       "status": {
         "aplicada": "Aplicada",
-        "anulada": "Deshecha"
+        "anulada": "Deshecha",
+        "pendiente": "Pendiente de aceptar",
+        "rechazada": "Rechazada",
+        "cancelada": "Cancelada"
       }
     },
     "hub": {
@@ -1500,7 +1503,7 @@
       "chartCreate": "Se crea su ficha en {center} con el récord {record}.",
       "packagesLabel": "Tratamientos que pasan",
       "noPackages": "No tiene tratamientos pendientes; solo se crea o usa su ficha en {center}.",
-      "pending": "{n, plural, one {# sesión pendiente} other {# sesiones pendientes}}",
+      "pending": "Este paciente ya tiene un pase esperando que lo acepten. Respóndelo o cancélalo antes de pedir otro.",
       "sessionsTotal": "Sesiones en total",
       "futureBookings": "Tiene {n, plural, one {# cita futura} other {# citas futuras}} en el centro de origen: no se mueven; cancélalas o reagéndalas.",
       "heldByOther": "En {center} ese récord es de otra persona ({names}). Hay que revisarlo antes de pasarlo.",
@@ -1514,7 +1517,16 @@
       "hopChartCreated": "ficha nueva",
       "unnamedTreatment": "Tratamiento",
       "movingOf": "{n} de {pending, plural, one {# sesión pendiente} other {# sesiones pendientes}}",
-      "itemInvalid": "Ese tratamiento solo tiene {available} sesiones pendientes."
+      "itemInvalid": "Ese tratamiento solo tiene {available} sesiones pendientes.",
+      "pendingSessions": "{n, plural, one {# sesión pendiente} other {# sesiones pendientes}}",
+      "notPending": "Ese pase ya se respondió. Recarga para ver cómo quedó.",
+      "requested": "Pase pedido: queda pendiente de aceptar por {center}.",
+      "awaiting": "Pendiente de aceptar por {center}",
+      "cancelMove": "Cancelar el pase",
+      "cancelTitle": "Cancelar el pase",
+      "cancelBody": "El pase a {center} no se hará. Escribe por qué.",
+      "cancelled": "Pase cancelado",
+      "resolved": "{who}: {reason}"
     }
   },
   "common": {
@@ -1808,7 +1820,8 @@
     "inventoryBackdate": "Ajustes con fecha pasada",
     "appointmentsDay": "Citas",
     "functions": "Funciones",
-    "legacyPackages": "Paquetes del legado"
+    "legacyPackages": "Paquetes del legado",
+    "incomingTransfers": "Transferencias por aceptar"
   },
   "admin": {
     "title": "Administración",
@@ -4186,7 +4199,14 @@
     "LIFECYCLE_REASON_REQUIRED": "Esta acción necesita un motivo.",
     "LIFECYCLE_STALE": "Otra persona acaba de cambiar este registro. Recarga y vuelve a intentarlo.",
     "TABLERO_ACCION_DENEGADA": "No tienes permiso para esta acción en el centro de este registro.",
-    "VIAL_CORRECTION_OUT_OF_RANGE": "La corrección se sale de lo que tiene o cabe en el vial."
+    "VIAL_CORRECTION_OUT_OF_RANGE": "La corrección se sale de lo que tiene o cabe en el vial.",
+    "TRANSFER_REASON_REQUIRED": "Falta el motivo.",
+    "PATIENT_MOVE_PENDING": "Este paciente ya tiene un pase esperando que lo acepten.",
+    "PATIENT_MOVE_NOT_PENDING": "Ese pase ya se respondió. Recarga para ver cómo quedó.",
+    "TRANSFER_NOT_PENDING": "Esa transferencia ya se respondió. Recarga para ver cómo quedó.",
+    "TRANSFER_SOURCE_NOT_ACTIVE": "El paquete de origen ya no está activo: solo se puede rechazar o cancelar.",
+    "TRANSFER_PART_OF_CENTER_MOVE": "Esta transferencia es parte de un pase de paciente: respóndela desde el pase.",
+    "TRANSFER_PENDING_ON_PACKAGE": "Ese paquete tiene una transferencia pendiente: resuélvela primero."
   },
   "transferencia": {
     "sesionesExcedenDisponible": "Pediste más sesiones de las que quedan pendientes en ese paquete.",
@@ -8247,5 +8267,34 @@
     "closeNow": "Cerrar",
     "saved": "Ventana actualizada.",
     "closed": "Ventana cerrada."
+  },
+  "transfers": {
+    "notPending": "Esa transferencia ya se respondió. Recarga para ver cómo quedó.",
+    "sourceNotActive": "El paquete de origen ya no está activo: solo se puede rechazar o cancelar.",
+    "partOfCenterMove": "Esta transferencia es parte de un pase de paciente: respóndela desde el pase.",
+    "pendingOnPackage": "Ese paquete tiene una transferencia pendiente: resuélvela primero.",
+    "incoming": {
+      "title": "Transferencias por aceptar",
+      "help": "Pases de pacientes y tratamientos que otro centro envió a uno de los tuyos. Solo cuentan cuando se aceptan.",
+      "listTitle": "{n, plural, one {# pendiente} other {# pendientes}}",
+      "empty": "No hay transferencias esperando a tus centros.",
+      "loadFailed": "No se pudo cargar la bandeja.",
+      "kindPatientMove": "Pase de paciente",
+      "kindTreatment": "Tratamiento",
+      "sessions": "{n, plural, one {# sesión} other {# sesiones}}",
+      "requested": "Pedido el {when} por {who}",
+      "accept": "Aceptar",
+      "reject": "Rechazar",
+      "acceptTitle": "¿Aceptar la transferencia?",
+      "acceptBody": "{patient} pasa a {center} y sus sesiones quedan disponibles allí.",
+      "accepted": "Transferencia aceptada",
+      "rejectTitle": "Rechazar la transferencia",
+      "rejectBody": "La transferencia de {patient} no se hará. Escribe por qué.",
+      "rejected": "Transferencia rechazada",
+      "reason": "Motivo",
+      "reasonPlaceholder": "Por qué…",
+      "patientMoveNotice": "Hay un pase de paciente esperando que lo aceptes",
+      "treatmentNotice": "Hay una transferencia de tratamiento esperando que la aceptes"
+    }
   }
 }

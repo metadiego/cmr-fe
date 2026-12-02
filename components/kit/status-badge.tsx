@@ -34,6 +34,9 @@ const TONE: Record<string, Tone> = {
   anulada: "destructive",
   // treatment transfers
   aplicada: "success",
+  pendiente: "warning",
+  rechazada: "destructive",
+  cancelada: "destructive",
   // login sessions
   open: "info",
   closed: "secondary",

@@ -1,0 +1,79 @@
+import { apiFetch } from "./client"
+import {
+  acceptCenterTransfer,
+  closeCenterTransfer,
+} from "./patient-center-transfer"
+
+// «Transferencias por aceptar» (cmr-be #813, handoff docs/specs/transferencias-entre-centros-con-aceptacion.md):
+// every cross-center patient move or package transfer waits here until someone holding
+// invoice.transfer.accept in the DESTINATION center answers it. The row shape comes from the BE code (the
+// inbox was empty when the handoff was written): `record` may arrive as `medicalRecordNumber` in v2, so
+// both are read (lib/transfers/incoming.ts).
+
+export type IncomingTransferKind = "patient_move" | "treatment"
+
+export type IncomingTransfer = {
+  kind: IncomingTransferKind | string
+  /** The moveId for a patient_move; the transfer id for a treatment. */
+  id: string
+  requestedAt: string
+  source: { clinicId: string; center: string | null }
+  destination: { clinicId: string; center: string | null }
+  patient: {
+    id: string
+    name: string | null
+    record?: string | null
+    medicalRecordNumber?: string | null
+  } | null
+  items: { product: string | null; sessions: number }[]
+  sessions: number
+  reason: string | null
+  requestedBy: { staffId: string | null; name: string | null } | null
+}
+
+/** The inbox for the given centers (those where the person may accept); none = the BE's own scope. */
+export async function listIncomingTransfers(
+  centerIds: readonly string[],
+  tenant?: string
+): Promise<IncomingTransfer[]> {
+  const qs = centerIds.length
+    ? `?centerIds=${centerIds.map(encodeURIComponent).join(",")}`
+    : ""
+  const res: unknown = await apiFetch(
+    `/transfers/incoming${qs}`,
+    undefined,
+    tenant
+  )
+  return Array.isArray(res) ? (res as IncomingTransfer[]) : []
+}
+
+/** POST /transfers/:id/accept|reject|cancel — a loose package transfer (not part of a patient move). */
+export function respondTreatmentTransfer(
+  id: string,
+  action: "accept" | "reject" | "cancel",
+  reason?: string,
+  tenant?: string
+): Promise<unknown> {
+  return apiFetch(
+    `/transfers/${encodeURIComponent(id)}/${action}`,
+    {
+      method: "POST",
+      ...(action === "accept" ? {} : { body: JSON.stringify({ reason }) }),
+    },
+    tenant
+  )
+}
+
+/** Answer an inbox row through the endpoint its kind belongs to, in the DESTINATION center. */
+export function respondIncoming(
+  row: Pick<IncomingTransfer, "kind" | "id" | "destination">,
+  action: "accept" | "reject",
+  reason?: string
+): Promise<unknown> {
+  const tenant = row.destination.clinicId
+  if (row.kind === "patient_move")
+    return action === "accept"
+      ? acceptCenterTransfer(row.id, tenant)
+      : closeCenterTransfer(row.id, "reject", reason ?? "", tenant)
+  return respondTreatmentTransfer(row.id, action, reason, tenant)
+}

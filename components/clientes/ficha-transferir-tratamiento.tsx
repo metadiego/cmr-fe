@@ -13,6 +13,8 @@ import { simulateCenterTransfer, transferToCenter, type CenterTransferSimulation
 import { centerMoveItems, confirmedRecord, destinationCenters, transferBlock } from "@/lib/patients/center-transfer";
 import { CenterTransferPreview } from "@/components/clientes/center-transfer-preview";
 import { PatientCenterTransfers } from "@/components/clientes/patient-center-transfers";
+import { CloseTransferDialog } from "@/components/transfers/close-transfer-dialog";
+import { respondTreatmentTransfer } from "@/lib/api/incoming-transfers";
 import {
   transferManyPackages,
   voidTransfer,
@@ -86,6 +88,12 @@ export function FichaTransferirTratamiento({
   const canCenterMove = can("patients.center.transfer");
   const selfOnly = !canOtherPatient;
   const [hopsKey, setHopsKey] = React.useState(0);
+  const [cancelling, setCancelling] = React.useState<TreatmentTransfer | null>(null);
+  const refreshAll = () => {
+    pendRes.refresh();
+    historyRes.refresh();
+    onMoved?.();
+  };
 
   // Any other active center (GET /centers), else the person's own centers if that list is not theirs to read.
   const centrosRes = useResource<Centro[]>(() => getCenters(1, 200).catch(() => getMyCentros()), []);
@@ -227,8 +235,10 @@ export function FichaTransferirTratamiento({
     },
     {
       onSuccess: ({ out, center }) => {
-        toast.success(tRoot("patients.centerTransfer.done", { center, record: confirmedRecord(out.chart) ?? "—" }), {
-          action: out.chart.id
+        // cmr-be #813: the move now waits for the destination to accept it (status «pendiente»).
+        const pending = out.status === "pendiente";
+        toast.success(tRoot(pending ? "patients.centerTransfer.requested" : "patients.centerTransfer.done", { center, record: confirmedRecord(out.chart) ?? "—" }), {
+          action: !pending && out.chart.id
             ? { label: tRoot("patients.centerTransfer.openChart"), onClick: () => window.location.assign(`/patients/${out.chart.id}`) }
             : undefined,
         });
@@ -486,7 +496,7 @@ export function FichaTransferirTratamiento({
         </div>
       </Panel>
 
-      <PatientCenterTransfers patientId={pacienteId} centerId={centro} reloadKey={hopsKey} />
+      <PatientCenterTransfers patientId={pacienteId} centerId={centro} reloadKey={hopsKey} onChanged={refreshAll} />
 
       <Panel title={t("historyTitle")}>
         {historyRes.state.kind === "loading" ? (
@@ -510,12 +520,29 @@ export function FichaTransferirTratamiento({
                       {t("void")}
                     </Button>
                   )}
+                  {tr.status === "pendiente" && canOtherPatient && (
+                    <Button variant="ghost" size="sm" onClick={() => setCancelling(tr)}>
+                      {tRoot("patients.centerTransfer.cancelMove")}
+                    </Button>
+                  )}
                 </span>
               </li>
             ))}
           </ul>
         )}
       </Panel>
+      <CloseTransferDialog
+        open={!!cancelling}
+        onOpenChange={(o) => !o && setCancelling(null)}
+        title={tRoot("patients.centerTransfer.cancelTitle")}
+        confirmLabel={tRoot("patients.centerTransfer.cancelMove")}
+        recordKey={cancelling?.id ?? null}
+        onConfirm={(r) => (cancelling ? respondTreatmentTransfer(cancelling.id, "cancel", r, cancelling.sourceClinicId) : Promise.reject(new Error("—")))}
+        onDone={() => {
+          toast.success(tRoot("patients.centerTransfer.cancelled"));
+          refreshAll();
+        }}
+      />
     </div>
   );
 }

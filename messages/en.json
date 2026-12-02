@@ -1396,7 +1396,10 @@
       "voidOk": "Transfer undone",
       "status": {
         "aplicada": "Applied",
-        "anulada": "Voided"
+        "anulada": "Voided",
+        "pendiente": "Awaiting acceptance",
+        "rechazada": "Rejected",
+        "cancelada": "Cancelled"
       }
     },
     "hub": {
@@ -1500,7 +1503,7 @@
       "chartCreate": "A chart is created in {center} with record {record}.",
       "packagesLabel": "Treatments that move",
       "noPackages": "No pending treatments; only their chart in {center} is created or used.",
-      "pending": "{n, plural, one {# session pending} other {# sessions pending}}",
+      "pending": "This patient already has a move waiting to be accepted. Answer or cancel it before requesting another.",
       "sessionsTotal": "Sessions in total",
       "futureBookings": "Has {n, plural, one {# future booking} other {# future bookings}} in the current center: they do not move; cancel or reschedule them.",
       "heldByOther": "In {center} that record belongs to someone else ({names}). It has to be checked before moving.",
@@ -1514,7 +1517,16 @@
       "hopChartCreated": "new chart",
       "unnamedTreatment": "Treatment",
       "movingOf": "{n} of {pending, plural, one {# pending session} other {# pending sessions}}",
-      "itemInvalid": "That treatment only has {available} pending sessions."
+      "itemInvalid": "That treatment only has {available} pending sessions.",
+      "pendingSessions": "{n, plural, one {# session pending} other {# sessions pending}}",
+      "notPending": "That move was already answered. Reload to see how it ended.",
+      "requested": "Move requested: it is waiting for {center} to accept it.",
+      "awaiting": "Waiting for {center} to accept",
+      "cancelMove": "Cancel the move",
+      "cancelTitle": "Cancel the move",
+      "cancelBody": "The move to {center} will not happen. Write why.",
+      "cancelled": "Move cancelled",
+      "resolved": "{who}: {reason}"
     }
   },
   "common": {
@@ -1808,7 +1820,8 @@
     "inventoryBackdate": "Backdated adjustments",
     "appointmentsDay": "Appointments",
     "functions": "Functions",
-    "legacyPackages": "Legacy packages"
+    "legacyPackages": "Legacy packages",
+    "incomingTransfers": "Transfers to accept"
   },
   "admin": {
     "title": "Administration",
@@ -4186,7 +4199,14 @@
     "LIFECYCLE_REASON_REQUIRED": "This action needs a reason.",
     "LIFECYCLE_STALE": "Someone else just changed this record. Reload and try again.",
     "TABLERO_ACCION_DENEGADA": "You don't have permission for this action in this record's center.",
-    "VIAL_CORRECTION_OUT_OF_RANGE": "The correction goes beyond what the vial holds or fits."
+    "VIAL_CORRECTION_OUT_OF_RANGE": "The correction goes beyond what the vial holds or fits.",
+    "TRANSFER_REASON_REQUIRED": "The reason is missing.",
+    "PATIENT_MOVE_PENDING": "This patient already has a move waiting to be accepted.",
+    "PATIENT_MOVE_NOT_PENDING": "That move was already answered. Reload to see how it ended.",
+    "TRANSFER_NOT_PENDING": "That transfer was already answered. Reload to see how it ended.",
+    "TRANSFER_SOURCE_NOT_ACTIVE": "The source package is no longer active: it can only be rejected or cancelled.",
+    "TRANSFER_PART_OF_CENTER_MOVE": "This transfer is part of a patient move: answer the move instead.",
+    "TRANSFER_PENDING_ON_PACKAGE": "That package has a pending transfer: resolve it first."
   },
   "transferencia": {
     "sesionesExcedenDisponible": "You asked for more sessions than are still pending on that package.",
@@ -8247,5 +8267,34 @@
     "closeNow": "Close",
     "saved": "Window updated.",
     "closed": "Window closed."
+  },
+  "transfers": {
+    "notPending": "That transfer was already answered. Reload to see how it ended.",
+    "sourceNotActive": "The source package is no longer active: it can only be rejected or cancelled.",
+    "partOfCenterMove": "This transfer is part of a patient move: answer the move instead.",
+    "pendingOnPackage": "That package has a pending transfer: resolve it first.",
+    "incoming": {
+      "title": "Transfers to accept",
+      "help": "Patient moves and treatments another center sent to one of yours. They only count once accepted.",
+      "listTitle": "{n, plural, one {# pending} other {# pending}}",
+      "empty": "No transfers are waiting for your centers.",
+      "loadFailed": "The inbox could not be loaded.",
+      "kindPatientMove": "Patient move",
+      "kindTreatment": "Treatment",
+      "sessions": "{n, plural, one {# session} other {# sessions}}",
+      "requested": "Requested {when} by {who}",
+      "accept": "Accept",
+      "reject": "Reject",
+      "acceptTitle": "Accept the transfer?",
+      "acceptBody": "{patient} moves to {center} and their sessions become available there.",
+      "accepted": "Transfer accepted",
+      "rejectTitle": "Reject the transfer",
+      "rejectBody": "The transfer of {patient} will not happen. Write why.",
+      "rejected": "Transfer rejected",
+      "reason": "Reason",
+      "reasonPlaceholder": "Why…",
+      "patientMoveNotice": "A patient move is waiting for you to accept it",
+      "treatmentNotice": "A treatment transfer is waiting for you to accept it"
+    }
   }
 }
