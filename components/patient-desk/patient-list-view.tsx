@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { useTranslations } from "next-intl"
+import { useTranslations, useFormatter } from "next-intl"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { SmartPhone01Icon } from "@hugeicons/core-free-icons"
 
 import type { PatientDay, PatientKind } from "@/lib/frontdesk/patient-day"
 import type { PatientDayData } from "@/hooks/use-patient-day"
@@ -24,6 +26,8 @@ interface Props {
   headerEnd?: React.ReactNode
   patients: PatientDay[]
   data: PatientDayData
+  /** patientId → arrivedAt (ISO), cmr-be #802: who checked themselves in via the QR today. */
+  selfCheckedIn?: Map<string, string>
   kind: PatientKind
   /** The board's service filter: the selected patient's therapies show only that one (owner, 11-nov). */
   serviceFilter?: string | null
@@ -42,6 +46,7 @@ export function PatientListView({
   headerEnd,
   patients,
   data,
+  selfCheckedIn,
   kind,
   serviceFilter,
   date,
@@ -53,6 +58,7 @@ export function PatientListView({
 }: Props) {
   const t = useTranslations("patientDesk")
   const tRoot = useTranslations()
+  const format = useFormatter()
   // Each patient's priority flags sit next to their record, so they show without selecting anyone.
   const flags = usePatientsPriorityFlags(
     patients.map((p) => p.patientId),
@@ -130,6 +136,15 @@ export function PatientListView({
               <div className="mb-1 flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground">
                 {p.record ? <span className="mr-0.5">#{p.record}</span> : null}
                 {p.doctorName && <span className="mr-0.5 font-medium text-foreground/80">· {p.doctorName}</span>}
+                {selfCheckedIn?.has(p.patientId) && (
+                  <Tooltip
+                    content={tRoot("selfCheckIn.arrivedIconTooltip", {
+                      time: format.dateTime(new Date(selfCheckedIn.get(p.patientId)!), "time"),
+                    })}
+                  >
+                    <HugeiconsIcon icon={SmartPhone01Icon} className="size-3 shrink-0 text-muted-foreground/60" />
+                  </Tooltip>
+                )}
                 {(flags.byPatient.get(p.patientId) ?? []).map((f) => (
                   <PriorityFlagPill
                     key={f.slug}

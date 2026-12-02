@@ -34,7 +34,16 @@ const QR_LOGO_BOX_RATIO = 0.2;
 // para avisar que llegó, sin tableta. 404 (labelKey selfCheckIn.off) cuando el centro no lo tiene
 // encendido — el botón sigue visible (no hay forma de saber de antemano sin pedirlo) y el error se
 // explica en el toast.
-export function SelfCheckInQrButton({ centerId, centerName }: { centerId: string | undefined; centerName: string }) {
+export function SelfCheckInQrButton({
+  centerId,
+  centerName,
+  count,
+}: {
+  centerId: string | undefined;
+  centerName: string;
+  /** Today's self check-in count (cmr-be #802); hidden when 0/undefined. Clicking still prints. */
+  count?: number;
+}) {
   const t = useTranslations("selfCheckIn");
   const tRoot = useTranslations();
   const format = useFormatter();
@@ -74,8 +83,13 @@ export function SelfCheckInQrButton({ centerId, centerName }: { centerId: string
 
   return (
     <Tooltip content={t("printQr")}>
-      <Button variant="outline" size="icon-sm" onClick={printQr} disabled={!centerId || busy} aria-label={t("printQr")}>
+      <Button variant="outline" size="icon-sm" onClick={printQr} disabled={!centerId || busy} aria-label={t("printQr")} className="relative">
         <HugeiconsIcon icon={QrCode01Icon} className="size-4" />
+        {!!count && (
+          <span className="absolute -right-1.5 -top-1.5 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
+            {count}
+          </span>
+        )}
       </Button>
     </Tooltip>
   );

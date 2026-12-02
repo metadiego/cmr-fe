@@ -20,6 +20,23 @@ export function getSelfCheckInQr(centerId: string): Promise<SelfCheckInQr> {
   return apiFetch<SelfCheckInQr>("/self-check-in/qr", {}, centerId);
 }
 
+export interface SelfCheckInTodayPatient {
+  patientId: string;
+  arrivedAt: string;
+}
+
+export interface SelfCheckInToday {
+  date: string;
+  count: number;
+  patients: SelfCheckInTodayPatient[];
+}
+
+// cmr-be #802, handoff .personal/handoff-autoregistro-aviso-contador-icono.md — the QR icon's badge
+// and the patient list's mini icon both read from here. Reception session, active center.
+export function getSelfCheckInToday(centerId: string): Promise<SelfCheckInToday> {
+  return apiFetch<SelfCheckInToday>("/self-check-in/today", {}, centerId);
+}
+
 export interface SelfCheckInItem {
   kind: "medical" | "service";
   time: string | null;

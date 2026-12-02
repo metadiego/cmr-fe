@@ -27,6 +27,7 @@ import {
 } from "@/lib/frontdesk/patient-day"
 import { useResource } from "@/hooks/use-resource"
 import { useCitaStream as useLiveStream } from "@/hooks/use-cita-stream"
+import type { CitaStreamEvent } from "@/lib/api/citas-stream"
 import { CONSULTATION_BOARD, isConsultationBoard } from "@/lib/frontdesk/consultation-board"
 
 export interface PatientDayData {
@@ -55,7 +56,12 @@ export interface PatientDayData {
 // event refetches (same single SSE bus as the frontdesk), with the hook's focus/poll safety nets.
 export function usePatientDay(
   centerId: string | undefined,
-  date: string
+  date: string,
+  // cmr-be #802: fired on the SSE `entity: "autoregistro"` event (a patient checked themselves in
+  // via the QR). Kept separate from `onInvalidate` below — that one silently refetches the board;
+  // this one is for a CALLER-VISIBLE side effect (the yellow toast), so it stays a distinct callback
+  // rather than overloading onInvalidate with "and also maybe show a toast".
+  onAutoregistro?: (e: CitaStreamEvent) => void
 ): Omit<PatientDayData, "boardsBySlug"> {
   const tabsRes = useResource<FrontdeskTab[]>(
     () =>
@@ -204,6 +210,9 @@ export function usePatientDay(
     centroId: centerId ?? null,
     enabled: !!centerId,
     onInvalidate: refresh,
+    onEvent: onAutoregistro && ((e) => {
+      if (e.entity === "autoregistro") onAutoregistro(e)
+    }),
   })
 
   const fail = [sessionsRes, servicesRes, serviceDefRes]

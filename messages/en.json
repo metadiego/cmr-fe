@@ -558,6 +558,8 @@
     "arriveButton": "I'm here",
     "nothingToday": "You have no appointments today. Check in at the front desk.",
     "welcome": "Thanks, {name}! You're on the list. We'll call you.",
+    "arrivedToast": "{name} checked themselves in ✓",
+    "arrivedIconTooltip": "Checked themselves in at {time}",
     "alreadyHere": "You were already on the list.",
     "qrExpired": "This code is no longer valid. Check in at the front desk.",
     "off": "Self check-in isn't available at this center. Check in at the front desk.",

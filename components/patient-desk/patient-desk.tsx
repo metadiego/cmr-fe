@@ -3,6 +3,7 @@
 import * as React from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
+import { toast } from "sonner"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
   ArrowDown01Icon,
@@ -34,6 +35,8 @@ import { MedicosLibresWidget } from "@/components/frontdesk/medicos-libres-widge
 import { NurseStatusButton } from "@/components/frontdesk/nurse-status-button"
 import { TechnicianStatusButton } from "@/components/frontdesk/technician-status-button"
 import { SelfCheckInQrButton } from "@/components/self-check-in/self-check-in-qr-button"
+import { useSelfCheckInToday } from "@/hooks/use-self-check-in-today"
+import type { CitaStreamEvent } from "@/lib/api/citas-stream"
 import { TherapyBookingForm } from "@/components/patient-desk/therapy-booking-form"
 import { BoardAppointmentModal } from "@/components/tablero/board-appointment-modal"
 import { CentroPicker as CenterPicker } from "@/components/facturacion/centro-picker"
@@ -97,7 +100,21 @@ export function PatientDesk() {
     | { open: false }
   >({ open: false })
 
-  const day = usePatientDay(gate.centro, date)
+  const selfCheckInToday = useSelfCheckInToday(gate.centro)
+  // cmr-be #802: a patient checked themselves in via the QR — a yellow toast (not the normal
+  // success/info colors, so staff can tell it apart from someone the desk marked present), then
+  // re-pull today's count/icons. The board's own refetch (onInvalidate) already fires separately.
+  const onAutoregistro = React.useCallback(
+    (e: CitaStreamEvent) => {
+      // `status` carries a different shape for this entity (name/marked/at/source) than the cita
+      // one the type declares — the stream's key-translation layer is uniform across entities.
+      const name = (e.status as unknown as { name?: string } | undefined)?.name
+      if (name) toast(tRoot("selfCheckIn.arrivedToast", { name }), { className: "bg-warning! text-warning-foreground! border-warning!" })
+      selfCheckInToday.refresh()
+    },
+    [tRoot, selfCheckInToday],
+  )
+  const day = usePatientDay(gate.centro, date, onAutoregistro)
   // One queue subscription for the strip and the doctors dropdown («En consulta ahora»).
   const therapyQueue = useTherapyQueue(gate.centro, date)
   // Services / consultation / all. Starts on consultation for whoever has «lands on Consulta» in their
@@ -418,7 +435,7 @@ export function PatientDesk() {
             onChanged={data.refresh}
           />
           <TechnicianStatusButton centro={gate.centro} fecha={date} />
-          <SelfCheckInQrButton centerId={gate.centro} centerName={gate.centroNombre} />
+          <SelfCheckInQrButton centerId={gate.centro} centerName={gate.centroNombre} count={selfCheckInToday.count} />
           {/* «Citar» is the same menu in every tab, so the toolbar does not change; in Servicios a
               filtered service is preselected. Hidden without citas.create: it would be empty. */}
           {can("citas.create") && (
@@ -501,6 +518,7 @@ export function PatientDesk() {
       ) : (
         <PatientListView
           live={data.live}
+          selfCheckedIn={selfCheckInToday.arrivedAt}
           headerEnd={
             // Consultation patients in the room: meaningful in Todos and Consulta, not in Servicios.
             kind !== "services" && consultSubtypes.length > 0 && (
