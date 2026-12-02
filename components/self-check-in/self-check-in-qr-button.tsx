@@ -16,18 +16,24 @@ import { Button } from "@/components/ui/button";
 import { Tooltip } from "@/components/ui/tooltip";
 
 const REPORT_LOGO = "/img/logo_cmr.png";
+// Square mark (the "C" ring), cropped from the official logo without distortion, 512×512 on white —
+// the owner's own asset (cmr-fe/.personal/logo_cmr_mark.png), copied in for this exact purpose; the
+// report letterhead's logo_cmr.png is a 600×266 wordmark and would need squashing or cropping to fit.
+const QR_LOGO = "/img/logo_cmr_mark.png";
 // High-res + max error correction: the sheet gets taped at the entrance and scanned from a few
-// different phones a day, so a slightly scuffed or glare-lit print must still decode cleanly.
+// different phones a day, so a slightly scuffed or glare-lit print must still decode cleanly. Level H
+// tolerates ~30% damage; jsqr-verified (scratch, 01-dic-2026) that a 900px/margin-2/H code still
+// decodes with a 15%-area center patch blanked out, and again with the real logo composited at 20%.
 const QR_PIXELS = 900;
+// The TOTAL white box (logo + its own margin) stays at <=20% of the QR's side — owner's instruction —
+// not the logo alone, since the margin is what keeps the surrounding modules readable right to its edge.
+const QR_LOGO_BOX_RATIO = 0.2;
 
 // «Imprimir QR del día», rediseño "súper PRO" (cmr-be #798, handoff
 // .personal/handoff-qr-imprimible-pro.md): recepción imprime UNA hoja por día que un paciente escanea
 // para avisar que llegó, sin tableta. 404 (labelKey selfCheckIn.off) cuando el centro no lo tiene
 // encendido — el botón sigue visible (no hay forma de saber de antemano sin pedirlo) y el error se
-// explica en el toast. No incrusta el logo CMR dentro del QR (el handoff lo dejaba condicional, "si
-// la librería lo permite sin perder lectura"): el único logo del repo es un wordmark ancho
-// (600×266px, no un ícono cuadrado) — recortarlo a un cuadrado lo distorsiona, y el logo YA aparece en
-// el encabezado de la hoja (buildReportHtml). Prioriza que el QR escanee siempre sobre la decoración.
+// explica en el toast.
 export function SelfCheckInQrButton({ centerId, centerName }: { centerId: string | undefined; centerName: string }) {
   const t = useTranslations("selfCheckIn");
   const tRoot = useTranslations();
@@ -40,7 +46,7 @@ export function SelfCheckInQrButton({ centerId, centerName }: { centerId: string
     try {
       const qr = await getSelfCheckInQr(centerId);
       const url = `${window.location.origin}${qr.path}`;
-      const qrDataUrl = await QRCode.toDataURL(url, { width: QR_PIXELS, margin: 2, errorCorrectionLevel: "H" });
+      const qrDataUrl = await qrWithLogoDataUrl(url);
       const day = parseDayUTC(qr.date);
       const dateLabel = day ? format.dateTime(day, "dayWeekdayLong") : qr.date;
       printHtml(
@@ -73,6 +79,39 @@ export function SelfCheckInQrButton({ centerId, centerName }: { centerId: string
       </Button>
     </Tooltip>
   );
+}
+
+// QR at QR_PIXELS/level-H, with the CMR mark composited dead center in its own white box. Canvas-only
+// (no DOM in `node --test`, so this never gets a unit test — same as printHtml below); correctness is
+// verified out-of-band (scratch script + jsqr, see the comment above). A logo load/draw failure must
+// never block printing: the plain QR (still perfectly scannable on its own) is the fallback.
+async function qrWithLogoDataUrl(url: string): Promise<string> {
+  const canvas = document.createElement("canvas");
+  await QRCode.toCanvas(canvas, url, { width: QR_PIXELS, margin: 2, errorCorrectionLevel: "H" });
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return canvas.toDataURL("image/png");
+  try {
+    const logo = await loadImage(`${window.location.origin}${QR_LOGO}`);
+    const boxSize = Math.round(QR_PIXELS * QR_LOGO_BOX_RATIO);
+    const pad = Math.round(boxSize * 0.12);
+    const logoSize = boxSize - pad * 2;
+    const boxPos = (QR_PIXELS - boxSize) / 2;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(boxPos, boxPos, boxSize, boxSize);
+    ctx.drawImage(logo, boxPos + pad, boxPos + pad, logoSize, logoSize);
+  } catch {
+    /* no logo this time — the plain QR underneath still decodes fine */
+  }
+  return canvas.toDataURL("image/png");
+}
+
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error(`image failed to load: ${src}`));
+    img.src = src;
+  });
 }
 
 // Same hidden-iframe technique every report print uses (components/reports/report-actions.tsx):
