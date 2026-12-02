@@ -21,7 +21,7 @@ export function CancelDeskListBookingDialog({
   onClose,
   onCancelled,
 }: {
-  booking: { id: string; patient: { name: string } };
+  booking: { id: string; patient: { name: string } | null };
   center: string | undefined;
   /** The list's own label (e.g. "farmacia"), for the title/description. */
   label: string;
@@ -49,7 +49,7 @@ export function CancelDeskListBookingDialog({
       onOpenChange={(o) => !o && onClose()}
       size="sm"
       title={t("cancelBookingTitle", { label })}
-      description={t("cancelBookingDescription", { name: booking.patient.name })}
+      description={t("cancelBookingDescription", { name: booking.patient?.name ?? "" })}
       onSubmit={() => {}}
       actions={[{ label: t("bookingsCancel"), variant: "destructive", onClick: () => submit() }]}
       submitting={submitting}

@@ -12,6 +12,7 @@ import {
   updateDeskList,
   deleteDeskList,
   updateDeskListBookable,
+  getBookableDeskLists,
   type DeskListCatalogItem,
 } from "@/lib/api/desk-lists";
 import { deskListIcon, deskListColorClass, DESK_LIST_ICON_KEYS, DESK_LIST_COLOR_KEYS } from "@/components/desk-lists/registry";
@@ -38,7 +39,14 @@ export default function DeskListsAdminPage() {
   const t = useTranslations("configuracion.deskLists");
   const tRoot = useTranslations();
   const gate = useCenterGate();
-  const { state, reload } = useResource<DeskListCatalogItem[]>(() => getDeskListsCatalog(gate.centro), [gate.centro]);
+  const { state, reload } = useResource<DeskListCatalogItem[]>(() => getDeskListsCatalog(), []);
+  // GET /desk-lists?all=true is global (verified live: it rejects a `centerIds` param) — whether a
+  // list is bookable AT the active center comes from this separate, center-scoped call instead.
+  const bookableRes = useResource<Set<string>>(
+    () => (gate.centro ? getBookableDeskLists(gate.centro).then((items) => new Set(items.map((i) => i.slug))) : Promise.resolve(new Set<string>())),
+    [gate.centro],
+  );
+  const bookableSlugs = bookableRes.state.kind === "ok" ? bookableRes.state.data : new Set<string>();
   const [editing, setEditing] = React.useState<DeskListCatalogItem | "new" | null>(null);
 
   return (
@@ -74,7 +82,17 @@ export default function DeskListsAdminPage() {
             {[...state.data]
               .sort((a, b) => a.sortOrder - b.sortOrder)
               .map((l) => (
-                <ListRow key={l.id} list={l} center={gate.centro} onEdit={() => setEditing(l)} onChanged={reload} />
+                <ListRow
+                  key={l.id}
+                  list={l}
+                  center={gate.centro}
+                  bookable={bookableSlugs.has(l.slug)}
+                  onEdit={() => setEditing(l)}
+                  onChanged={() => {
+                    reload();
+                    bookableRes.refresh();
+                  }}
+                />
               ))}
           </div>
         )}
@@ -97,11 +115,14 @@ export default function DeskListsAdminPage() {
 function ListRow({
   list,
   center,
+  bookable,
   onEdit,
   onChanged,
 }: {
   list: DeskListCatalogItem;
   center: string | undefined;
+  /** Is "Citar …" switched on for THIS list at the active center right now. */
+  bookable: boolean;
   onEdit: () => void;
   onChanged: () => void;
 }) {
@@ -157,7 +178,7 @@ function ListRow({
       {list.bookingLabelKey && (
         <label className="flex items-center gap-1.5 text-xs text-muted-foreground" title={t("bookableHint", { label })}>
           {t("bookable")}
-          <Switch checked={!!list.bookable} disabled={bookableBusy || !center} onCheckedChange={toggleBookable} aria-label={t("bookable")} />
+          <Switch checked={bookable} disabled={bookableBusy || !center} onCheckedChange={toggleBookable} aria-label={t("bookable")} />
         </label>
       )}
       <Button variant="outline" size="sm" onClick={onEdit}>{t("edit")}</Button>

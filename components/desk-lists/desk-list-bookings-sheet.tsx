@@ -50,8 +50,10 @@ export function DeskListBookingsSheet({
   );
   const bookings = res.state.kind === "ok" ? res.state.data : [];
   const q = query.trim().toLowerCase();
+  // `patient` is null on some cancelled bookings (verified live, 02-dic-2026) — a search never
+  // crashes on one, it just can't match it by name/record.
   const filtered = q
-    ? bookings.filter((b) => b.patient.name.toLowerCase().includes(q) || (b.patient.medicalRecordNumber ?? "").toLowerCase().includes(q))
+    ? bookings.filter((b) => (b.patient?.name ?? "").toLowerCase().includes(q) || (b.patient?.medicalRecordNumber ?? "").toLowerCase().includes(q))
     : bookings;
 
   return (
@@ -88,8 +90,8 @@ export function DeskListBookingsSheet({
               {filtered.map((b) => (
                 <tr key={b.id}>
                   <Td>
-                    <div className="font-medium">{b.patient.name}</div>
-                    {b.patient.medicalRecordNumber && <div className="text-xs text-muted-foreground">#{b.patient.medicalRecordNumber}</div>}
+                    <div className="font-medium">{b.patient?.name || "—"}</div>
+                    {b.patient?.medicalRecordNumber && <div className="text-xs text-muted-foreground">#{b.patient.medicalRecordNumber}</div>}
                   </Td>
                   <Td>{format.dateTime(parseDayUTC(b.day) ?? new Date(b.day), "dayMonthYear")}</Td>
                   <Td>{b.time ?? "—"}</Td>

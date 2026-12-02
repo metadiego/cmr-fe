@@ -48,7 +48,7 @@ export function RescheduleDeskListBookingDialog({
       onOpenChange={(o) => !o && onClose()}
       size="sm"
       title={t("bookingsReschedule")}
-      description={booking.patient.name}
+      description={booking.patient?.name}
       onSubmit={() => {}}
       actions={[{ label: t("bookingsReschedule"), onClick: () => submit() }]}
       submitting={submitting}

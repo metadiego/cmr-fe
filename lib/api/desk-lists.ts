@@ -78,7 +78,8 @@ export interface DeskListBooking {
   time: string | null;
   status: "booked" | "cancelled";
   notes: string | null;
-  patient: { id: string; medicalRecordNumber: string | null; name: string };
+  /** Null on some cancelled bookings (verified live, 02-dic-2026) — never assume it's there. */
+  patient: { id: string; medicalRecordNumber: string | null; name: string } | null;
 }
 
 export interface DeskListBookingPayload {
@@ -141,14 +142,13 @@ export interface DeskListCatalogItem {
   active: boolean;
   /** Catalog-level: this list CAN be made bookable somewhere. Null = never offers "Citar …". */
   bookingLabelKey: string | null;
-  /** Only present when a center is given: is it switched on for THAT center right now. */
-  bookable?: boolean;
 }
 
-/** Pass the active center to get each list's per-center `bookable` state back with it. */
-export function getDeskListsCatalog(centerId?: string): Promise<DeskListCatalogItem[]> {
-  const q = centerId ? `?all=true&centerIds=${centerId}` : "?all=true";
-  return apiFetch<DeskListCatalogItem[]>(`/desk-lists${q}`, {}, centerId);
+// Verified live (02-dic-2026): GET /desk-lists?all=true rejects a `centerIds` query param
+// ("property centerIds should not exist") — the catalog is global, with no per-center `bookable`
+// field of its own. Whether a list is bookable AT a given center is read from getBookableDeskLists.
+export function getDeskListsCatalog(): Promise<DeskListCatalogItem[]> {
+  return apiFetch<DeskListCatalogItem[]>("/desk-lists?all=true");
 }
 
 /** Permission: desk_lists.manage. Turns "Citar …" on/off for ONE center (the active one). */
