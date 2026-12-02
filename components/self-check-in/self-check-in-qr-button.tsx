@@ -16,11 +16,18 @@ import { Button } from "@/components/ui/button";
 import { Tooltip } from "@/components/ui/tooltip";
 
 const REPORT_LOGO = "/img/logo_cmr.png";
+// High-res + max error correction: the sheet gets taped at the entrance and scanned from a few
+// different phones a day, so a slightly scuffed or glare-lit print must still decode cleanly.
+const QR_PIXELS = 900;
 
-// «Imprimir QR del día» (cmr-be #798, handoff .personal/handoff-autoregistro-qr-diario.md §FE.1):
-// recepción imprime UNA hoja por día con el QR que el paciente escanea para avisar que llegó, sin
-// tableta. 404 (labelKey selfCheckIn.off) cuando el centro no lo tiene encendido — el botón sigue
-// visible (no hay forma de saber de antemano sin pedirlo) y el error se explica en el toast.
+// «Imprimir QR del día», rediseño "súper PRO" (cmr-be #798, handoff
+// .personal/handoff-qr-imprimible-pro.md): recepción imprime UNA hoja por día que un paciente escanea
+// para avisar que llegó, sin tableta. 404 (labelKey selfCheckIn.off) cuando el centro no lo tiene
+// encendido — el botón sigue visible (no hay forma de saber de antemano sin pedirlo) y el error se
+// explica en el toast. No incrusta el logo CMR dentro del QR (el handoff lo dejaba condicional, "si
+// la librería lo permite sin perder lectura"): el único logo del repo es un wordmark ancho
+// (600×266px, no un ícono cuadrado) — recortarlo a un cuadrado lo distorsiona, y el logo YA aparece en
+// el encabezado de la hoja (buildReportHtml). Prioriza que el QR escanee siempre sobre la decoración.
 export function SelfCheckInQrButton({ centerId, centerName }: { centerId: string | undefined; centerName: string }) {
   const t = useTranslations("selfCheckIn");
   const tRoot = useTranslations();
@@ -33,13 +40,22 @@ export function SelfCheckInQrButton({ centerId, centerName }: { centerId: string
     try {
       const qr = await getSelfCheckInQr(centerId);
       const url = `${window.location.origin}${qr.path}`;
-      const qrDataUrl = await QRCode.toDataURL(url, { width: 320, margin: 1 });
+      const qrDataUrl = await QRCode.toDataURL(url, { width: QR_PIXELS, margin: 2, errorCorrectionLevel: "H" });
       const day = parseDayUTC(qr.date);
       const dateLabel = day ? format.dateTime(day, "dayWeekdayLong") : qr.date;
       printHtml(
         buildReportHtml({
-          title: t("qrPrintTitle"),
-          bodyHtml: selfCheckInQrBodyHtml({ centerName, dateLabel, instruction: t("qrPrintInstruction"), qrDataUrl }),
+          title: centerName,
+          subtitle: t("qrPrintTitle"),
+          bodyHtml: selfCheckInQrBodyHtml({
+            headline: t("qrPrintHeadline"),
+            subheadline: t("qrPrintSubheadline"),
+            qrDataUrl,
+            shortUrl: url.replace(/^https?:\/\//, ""),
+            steps: [t("qrPrintStep1"), t("qrPrintStep2"), t("qrPrintStep3")],
+            validToday: t("qrPrintValidToday", { date: dateLabel }),
+            firstVisitNote: t("qrPrintFirstVisit"),
+          }),
           logoUrl: `${window.location.origin}${REPORT_LOGO}`,
         }),
       );

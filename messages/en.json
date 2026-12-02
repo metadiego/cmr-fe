@@ -563,7 +563,13 @@
     "off": "Self check-in isn't available at this center. Check in at the front desk.",
     "printQr": "Print today's QR",
     "qrPrintTitle": "Patient self check-in",
-    "qrPrintInstruction": "Scan this code with your phone to let us know you've arrived."
+    "qrPrintHeadline": "¿Ya llegaste? Avísanos aquí",
+    "qrPrintSubheadline": "Arrived? Check in here",
+    "qrPrintStep1": "Scan with your phone's camera.",
+    "qrPrintStep2": "Type in your phone number.",
+    "qrPrintStep3": "Tap \"I'm here\", take a seat and we'll call you.",
+    "qrPrintValidToday": "Valid today only, {date}.",
+    "qrPrintFirstVisit": "If this is your first visit, check in at the front desk."
   },
   "tableroBoard": {
     "live": "Live",
@@ -803,7 +809,8 @@
       "cash_count_mode": "How cash is counted",
       "cash_close_enabled": "Show «Process close»",
       "inventory_backdate": "Backdated inventory adjustments",
-      "desk_unconfirmed_lookahead_days": "Days ahead of unconfirmed appointments in the desk finder (0 = today only)"
+      "desk_unconfirmed_lookahead_days": "Days ahead of unconfirmed appointments in the desk finder (0 = today only)",
+      "self_check_in": "Patient self check-in (daily QR)"
     },
     "agendaRules": {
       "title": "What blocks booking",

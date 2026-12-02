@@ -563,7 +563,13 @@
     "off": "El autoregistro no está disponible en este centro. Pase por recepción.",
     "printQr": "Imprimir QR del día",
     "qrPrintTitle": "Autoregistro del paciente",
-    "qrPrintInstruction": "Escanee este código con su teléfono para avisar que llegó."
+    "qrPrintHeadline": "¿Ya llegaste? Avísanos aquí",
+    "qrPrintSubheadline": "Arrived? Check in here",
+    "qrPrintStep1": "Escanea con la cámara de tu teléfono.",
+    "qrPrintStep2": "Escribe tu número de teléfono.",
+    "qrPrintStep3": "Toca «Llegué», toma asiento y te llamaremos.",
+    "qrPrintValidToday": "Válido solo hoy, {date}.",
+    "qrPrintFirstVisit": "Si es tu primera visita, pasa por recepción."
   },
   "tableroBoard": {
     "live": "En vivo",
@@ -803,7 +809,8 @@
       "cash_count_mode": "Cómo se cuenta el efectivo",
       "cash_close_enabled": "Mostrar «Procesar cierre»",
       "inventory_backdate": "Ajustes de inventario con fecha pasada",
-      "desk_unconfirmed_lookahead_days": "Días hacia delante de citas sin confirmar en el buscador del mostrador (0 = solo hoy)"
+      "desk_unconfirmed_lookahead_days": "Días hacia delante de citas sin confirmar en el buscador del mostrador (0 = solo hoy)",
+      "self_check_in": "Autoregistro de pacientes (QR del día)"
     },
     "agendaRules": {
       "title": "Qué bloquea al agendar",
