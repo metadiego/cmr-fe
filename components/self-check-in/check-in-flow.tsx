@@ -13,7 +13,6 @@ import {
   type SelfCheckInPatient,
 } from "@/lib/api/self-check-in";
 import { apiErrorLabel } from "@/lib/api/errors";
-import { selfCheckInQueryParam } from "@/lib/self-check-in/query-kind";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,9 +25,11 @@ type Step =
 
 // The public self check-in page (cmr-be #798, handoff .personal/handoff-autoregistro-qr-diario.md
 // §FE.2): the patient scans the front desk's printed QR on their OWN phone, no login at all. Three
-// steps — search by phone/record, pick themselves if the search found more than one, confirm
-// "Llegué" — then a plain thank-you. `c`/`t` ride every call (the QR's own identity), never a
-// session: lib/api/self-check-in.ts's public* functions carry no auth header by design.
+// steps — search by phone, pick themselves if the search found more than one (a shared household
+// phone), confirm "Llegué" — then a plain thank-you. `c`/`t` ride every call (the QR's own identity),
+// never a session: lib/api/self-check-in.ts's public* functions carry no auth header by design.
+// Phone-only, not record (owner, 01-dic-2026: «los pacientes no saben su récord») — the BE matches
+// against ANY phone on the patient, verified live with the owner's own number.
 export function CheckInFlow({ c, t }: { c: string; t: string }) {
   const tr = useTranslations("selfCheckIn");
   const tRoot = useTranslations();
@@ -39,12 +40,12 @@ export function CheckInFlow({ c, t }: { c: string; t: string }) {
 
   async function search(e: React.FormEvent) {
     e.preventDefault();
-    const value = query.trim();
-    if (!value) return;
+    const phone = query.replace(/\D/g, "");
+    if (!phone) return;
     setBusy(true);
     setError(null);
     try {
-      const results = await lookupSelfCheckIn(c, t, selfCheckInQueryParam(value));
+      const results = await lookupSelfCheckIn(c, t, { phone });
       if (results.length === 0) setError(tr("noResults"));
       else if (results.length === 1) setStep({ kind: "today", patient: results[0] });
       else setStep({ kind: "pick", results });
@@ -90,15 +91,16 @@ export function CheckInFlow({ c, t }: { c: string; t: string }) {
             </Label>
             <Input
               id="ci-query"
+              type="tel"
               inputMode="tel"
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={tr("searchPlaceholder")}
-              className="h-14 text-lg"
+              className="h-16 text-xl tracking-wide"
             />
           </div>
-          <Button type="submit" size="lg" className="h-14 w-full text-lg" disabled={busy || !query.trim()}>
+          <Button type="submit" size="lg" className="h-14 w-full text-lg" disabled={busy || query.replace(/\D/g, "").length < 7}>
             {busy ? tRoot("common.loading") : tr("searchButton")}
           </Button>
         </form>

@@ -548,10 +548,10 @@
   },
   "selfCheckIn": {
     "title": "Self check-in",
-    "searchLabel": "Phone or record",
-    "searchPlaceholder": "Type your phone or record number",
+    "searchLabel": "Your phone number",
+    "searchPlaceholder": "787-000-0000",
     "searchButton": "Search",
-    "noResults": "We couldn't find anyone with that. Try again or check in at the front desk.",
+    "noResults": "We couldn't find anyone with that phone number. Try again or check in at the front desk.",
     "pickTitle": "Who are you?",
     "backToSearch": "Search again",
     "noTime": "No time",

@@ -548,10 +548,10 @@
   },
   "selfCheckIn": {
     "title": "Autoregistro",
-    "searchLabel": "Teléfono o récord",
-    "searchPlaceholder": "Escribe tu teléfono o récord",
+    "searchLabel": "Tu número de teléfono",
+    "searchPlaceholder": "787-000-0000",
     "searchButton": "Buscar",
-    "noResults": "No encontramos a nadie con ese dato. Intenta de nuevo o pasa por recepción.",
+    "noResults": "No encontramos a nadie con ese teléfono. Intenta de nuevo o pasa por recepción.",
     "pickTitle": "¿Quién eres?",
     "backToSearch": "Buscar otra vez",
     "noTime": "Sin hora",
