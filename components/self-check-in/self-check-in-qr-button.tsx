@@ -38,11 +38,15 @@ export function SelfCheckInQrButton({
   centerId,
   centerName,
   count,
+  onBadgeClick,
 }: {
   centerId: string | undefined;
   centerName: string;
-  /** Today's self check-in count (cmr-be #802); hidden when 0/undefined. Clicking still prints. */
+  /** Today's self check-in count (cmr-be #802); hidden when 0/undefined. Clicking the ICON still prints. */
   count?: number;
+  /** Owner, 02-dic-2026: clicking the BADGE (not the icon) filters the list to today's self check-ins
+   * instead of printing — a separate sibling button, not nested (two interactive elements can't nest). */
+  onBadgeClick?: () => void;
 }) {
   const t = useTranslations("selfCheckIn");
   const tRoot = useTranslations();
@@ -82,16 +86,28 @@ export function SelfCheckInQrButton({
   }
 
   return (
-    <Tooltip content={t("printQr")}>
-      <Button variant="outline" size="icon-sm" onClick={printQr} disabled={!centerId || busy} aria-label={t("printQr")} className="relative">
-        <HugeiconsIcon icon={QrCode01Icon} className="size-4" />
-        {!!count && (
-          <span className="absolute -right-1.5 -top-1.5 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
+    <div className="relative inline-flex">
+      <Tooltip content={t("printQr")}>
+        <Button variant="outline" size="icon-sm" onClick={printQr} disabled={!centerId || busy} aria-label={t("printQr")}>
+          <HugeiconsIcon icon={QrCode01Icon} className="size-4" />
+        </Button>
+      </Tooltip>
+      {!!count && (
+        <Tooltip content={t("filterTooltip")}>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onBadgeClick?.();
+            }}
+            aria-label={t("filterTooltip")}
+            className="absolute -right-1.5 -top-1.5 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground hover:bg-primary/80"
+          >
             {count}
-          </span>
-        )}
-      </Button>
-    </Tooltip>
+          </button>
+        </Tooltip>
+      )}
+    </div>
   );
 }
 

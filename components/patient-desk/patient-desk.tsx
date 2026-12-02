@@ -35,6 +35,7 @@ import { MedicosLibresWidget } from "@/components/frontdesk/medicos-libres-widge
 import { NurseStatusButton } from "@/components/frontdesk/nurse-status-button"
 import { TechnicianStatusButton } from "@/components/frontdesk/technician-status-button"
 import { SelfCheckInQrButton } from "@/components/self-check-in/self-check-in-qr-button"
+import { FilterPill } from "@/components/patient-desk/filter-pill"
 import { useSelfCheckInToday } from "@/hooks/use-self-check-in-today"
 import type { CitaStreamEvent } from "@/lib/api/citas-stream"
 import { TherapyBookingForm } from "@/components/patient-desk/therapy-booking-form"
@@ -143,6 +144,9 @@ export function PatientDesk() {
   // Narrows the service filter further to "arrived but not yet attended" — the owner's N=presente/
   // N=asistidos gap (06-nov-2026), one click away from the dropdown's own counts.
   const [serviceArrivedPending, setServiceArrivedPending] = React.useState(false)
+  // cmr-be #802's badge, made clickable (owner, 02-dic-2026): orthogonal to kind/service/consult —
+  // stays on across tab switches like `query` does, cleared only by its own pill or a new click.
+  const [selfCheckInFilter, setSelfCheckInFilter] = React.useState(false)
   const pickServiceFilter = (serviceId: string | null, pendingOnly = false) => {
     setServiceFilter(serviceId)
     setServiceArrivedPending(serviceId ? pendingOnly : false)
@@ -208,7 +212,9 @@ export function PatientDesk() {
       serviceFiltered,
       isTerminal: day.isConsultationTerminal,
     })
-    return filterPatients(list, query)
+    list = filterPatients(list, query)
+    if (selfCheckInFilter) list = list.filter((p) => selfCheckInToday.arrivedAt.has(p.patientId))
+    return list
   }, [
     day.patients,
     day.isConsultationTerminal,
@@ -217,6 +223,8 @@ export function PatientDesk() {
     serviceArrivedPending,
     consultSubtypeFilter,
     query,
+    selfCheckInFilter,
+    selfCheckInToday.arrivedAt,
   ])
   // Nuevos/seguimiento EN SALA HOY (dueño, 06-nov-2026): solo pacientes PRESENTES — contar la lista
   // completa (agendados que ni han llegado) no dice nada útil sobre lo que está pasando ahora mismo.
@@ -355,34 +363,27 @@ export function PatientDesk() {
             "Seguimiento" puesto y no se daba cuenta de que algunos pacientes no aparecían (handoff
             quejas-de-mostrador-2026-10-20 §3). */}
         {kind === "services" && serviceFilter && (
-          <button
-            type="button"
-            onClick={() => pickServiceFilter(null)}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium",
-              serviceArrivedPending ? "bg-destructive/10 text-destructive" : "bg-primary/10 text-primary"
-            )}
-          >
-            {t(serviceArrivedPending ? "filteringByPending" : "filteringBy", {
+          <FilterPill
+            destructive={serviceArrivedPending}
+            onClear={() => pickServiceFilter(null)}
+            label={t(serviceArrivedPending ? "filteringByPending" : "filteringBy", {
               name: servicesToday.find((s) => s.serviceId === serviceFilter)?.name ?? serviceFilter,
             })}
-            <HugeiconsIcon icon={Cancel01Icon} className="size-3" />
-          </button>
+          />
         )}
         {kind === "consultation" && consultSubtypeFilter && (
-          <button
-            type="button"
-            onClick={() => setConsultSubtypeFilter(null)}
-            className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary"
-          >
-            {t("filteringBy", {
+          <FilterPill
+            onClear={() => setConsultSubtypeFilter(null)}
+            label={t("filteringBy", {
               name: (() => {
                 const s = consultSubtypes.find((x) => x.slug === consultSubtypeFilter)
                 return s ? consultSubtypeLabel(s, t, tRoot) : consultSubtypeFilter
               })(),
             })}
-            <HugeiconsIcon icon={Cancel01Icon} className="size-3" />
-          </button>
+          />
+        )}
+        {selfCheckInFilter && (
+          <FilterPill onClear={() => setSelfCheckInFilter(false)} label={t("filteringBySelfCheckIn")} />
         )}
         <DayStepper size="default" date={date} today={todayISO()} onDate={setDate} showToday={false} />
         <div className="relative min-w-48 flex-1 sm:max-w-md">
@@ -435,7 +436,12 @@ export function PatientDesk() {
             onChanged={data.refresh}
           />
           <TechnicianStatusButton centro={gate.centro} fecha={date} />
-          <SelfCheckInQrButton centerId={gate.centro} centerName={gate.centroNombre} count={selfCheckInToday.count} />
+          <SelfCheckInQrButton
+            centerId={gate.centro}
+            centerName={gate.centroNombre}
+            count={selfCheckInToday.count}
+            onBadgeClick={() => setSelfCheckInFilter((v) => !v)}
+          />
           {/* «Citar» is the same menu in every tab, so the toolbar does not change; in Servicios a
               filtered service is preselected. Hidden without citas.create: it would be empty. */}
           {can("citas.create") && (
