@@ -2,6 +2,7 @@ import { apiFetch, apiFetchEnvelope } from "./client";
 import type { ConWarnings, Sesion } from "./frontdesk";
 import type { ApiWarning } from "./types";
 import type { ConfigurationRow } from "@/lib/resources/line-staff-warning";
+import { toServiceResourceLineBody } from "@/lib/resources/service-line-body";
 
 // Agenda de terapias por RECURSOS (cuarto/silla/persona), no por servicio. El cuello es el recurso:
 // APEX ocupa un room de láser; las sillas de suero admiten varias terapias a la vez. Contrato:
@@ -10,8 +11,8 @@ import type { ConfigurationRow } from "@/lib/resources/line-staff-warning";
 // `simultaneous` = varias terapias a la vez (silla de suero, ocupa lo que dure la más larga).
 // `sequential` = del mismo paciente se SUMAN, una tras otra (room de NPT).
 export type ResourceConcurrency = "simultaneous" | "sequential";
-// `staff` = un pozo de gente de un cargo (la enfermería), no un sitio: su `capacity` no limita, el
-// techo es cuánta gente de `staffRole` hay de turno (BE PR #518). `machine` ya existía en el BE.
+// `staff` = a pool of people of one function (nursing), not a place: its `capacity` does not limit, the
+// ceiling is how many people of its `staffFunction` are on shift (BE PR #518). `machine` ya existía en el BE.
 export type ResourceKind = "room" | "chair" | "person" | "machine" | "staff" | string;
 
 export interface Resource {
@@ -23,11 +24,13 @@ export interface Resource {
   kind: ResourceKind;
   concurrency: ResourceConcurrency;
   maxMinutesPerPatient: number | null; // tope por paciente (90 en las sillas)
-  staffRole: string | null; // cargo EDITABLE del recurso; casi siempre vacío a propósito (ver `effectiveStaffRole`)
-  // Cargo YA RESUELTO por el BE (PR #368): usar ESTE para pintar la columna "Staff", no `staffRole` a
-  // secas. Un recurso compartido por varios cargos (p. ej. el room de NPT/GLP-1/NEUROCATCH) lo trae
-  // `null` A PROPÓSITO — mezcla roles, y el BE no inventa uno. Verificado en vivo contra prod, 2026-09-27.
-  effectiveStaffRole: string | null;
+  // EDITABLE task function of whoever attends the resource (`technician` | `nurse` | `doctor`); null = it
+  // needs no person (cmr-be PR 4 renamed the free `staffRole` word). Usually empty on purpose: the
+  // function goes on each service's line (see `effectiveStaffFunction`).
+  staffFunction: string | null;
+  // The function ALREADY RESOLVED by the BE (PR #368): paint the "Staff" column with THIS one. A resource
+  // shared by several functions (the NPT/GLP-1/NEUROCATCH room) carries `null` ON PURPOSE.
+  effectiveStaffFunction: string | null;
   staffId: string | null; // cuando el recurso ES una persona (la doctora de EMPOWER)
   blocksStaffAgenda: boolean; // si ocupa la agenda de consultas de esa persona
   // Peso en el tren de terapias (BE PR #517): a más alto, antes va. Los recursos escasos (rooms de
@@ -41,9 +44,9 @@ export interface Resource {
   services: Array<{ serviceId: string; slug: string; name: string; minutes: number; per: string }>;
 }
 
-// Payload de alta/edición (id/active los maneja el server; DELETE desactiva). `effectiveStaffRole` y
+// Payload de alta/edición (id/active los maneja el server; DELETE desactiva). `effectiveStaffFunction` y
 // `services` son SOLO LECTURA (los calcula el BE) — nunca se mandan de vuelta.
-export type ResourcePayload = Omit<Resource, "id" | "active" | "effectiveStaffRole" | "services"> & { active?: boolean };
+export type ResourcePayload = Omit<Resource, "id" | "active" | "effectiveStaffFunction" | "services"> & { active?: boolean };
 
 function asArray<T>(res: unknown): T[] {
   if (Array.isArray(res)) return res as T[];
@@ -74,9 +77,9 @@ export interface ServiceResourceLine {
   minutes: number;
   per: "session" | "area";
   blocking: boolean;
-  // El CARGO va en la TERAPIA, no en el recurso: el mismo room puede llevar técnico (NPT) o enfermera (GLP-1).
-  // Vacío/null = hereda el `staffRole` del recurso. Handoff HANDOFF-FE-agenda-de-terapias.
-  staffRole?: string | null;
+  // The FUNCTION goes on the THERAPY, not the resource: the same room takes a technician (NPT) or a nurse
+  // (GLP-1). Task-function slug; null = the resource's `staffFunction` (none there = needs no person).
+  staffFunction?: string | null;
   // Cuántos pacientes lleva a la vez esa persona: 1 = uno-a-uno (láser); 6 = las cámaras. Vacío/null = 1.
   patientsPerStaff?: number | null;
 }
@@ -95,7 +98,11 @@ export async function getResourcesConfiguration(centroId?: string): Promise<Conf
   return asArray<ConfigurationRow>(await apiFetch(`/resources/configuration`, {}, centroId));
 }
 export function setServiceResources(serviceId: string, resources: ServiceResourceLine[], centroId?: string): Promise<unknown> {
-  return apiFetch(`/resources/services/${serviceId}`, { method: "PUT", body: JSON.stringify({ resources }) }, centroId);
+  return apiFetch(
+    `/resources/services/${serviceId}`,
+    { method: "PUT", body: JSON.stringify({ resources: resources.map(toServiceResourceLineBody) }) },
+    centroId,
+  );
 }
 
 // --- Huecos de un servicio en un día (para la pantalla de programar) ---
@@ -346,7 +353,7 @@ export interface ResourceDayOccupancy {
   name: string;
   labelKey: string;
   capacity: number;
-  staffRole: string | null;
+  staffFunction: string | null;
   staffOnShift: number | null; // gente de turno de ese cargo; null = sin techo humano (manda el puesto)
   cells: OccupancyCell[];
   // `available`/`pct` null junto con `free: null` de las celdas: mismo motivo, sin techo humano.

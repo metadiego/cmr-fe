@@ -5,14 +5,14 @@ import { RETIRED_ACCESS_ROLES, accessRoleCatalog, hiddenHeldPositions, primaryIs
 import type { Position, StaffPositionsBody } from "../api/positions.ts";
 
 const pos = (slug: string, permissions: number, fullAccess = false): Position => ({
-  id: `id-${slug}`, slug, name: slug, labelKey: null, allCenters: fullAccess, permissions, fullAccess,
+  id: `id-${slug}`, slug, name: slug, labelKey: null, permissions, fullAccess,
 });
 const catalog = [
   pos("admin", 99, true), pos("manager", 40), pos("clinical", 0), pos("technician", 0), pos("doctor", 0),
-  pos("read_only", 3), pos("facturacion-inventario", 8),
+  pos("facturacion-inventario", 8),
 ];
 const functionSlugs = ["doctor", "technician", "nurse", "front_desk"];
-const RETIRED = ["read_only", "facturacion-inventario"];
+const RETIRED = ["facturacion-inventario"];
 const heldOf = (primary: string | null, slugs: string[]) => ({
   primary,
   positions: slugs.map((s) => ({ position: s, labelKey: null, permissions: 0, centerIds: ["bay"] })),
@@ -24,8 +24,8 @@ test("access roles: no job positions (0 permissions and a function of the same s
 });
 
 test("retired roles only show while the person still holds them", () => {
-  const slugs = accessRoleCatalog(catalog, functionSlugs, RETIRED, ["read_only"]).map((p) => p.slug);
-  assert.deepEqual(slugs, ["admin", "manager", "clinical", "read_only"]);
+  const slugs = accessRoleCatalog(catalog, functionSlugs, RETIRED, ["facturacion-inventario"]).map((p) => p.slug);
+  assert.deepEqual(slugs, ["admin", "manager", "clinical", "facturacion-inventario"]);
 });
 
 test("a job position with permissions is an access role, not hidden", () => {
@@ -74,7 +74,7 @@ test("primaryIsHidden: only when the primary is held and not shown", () => {
 });
 
 test("retired roles (owner, 28-nov): Otro and the nursing roles merged into Clínico are no longer offered", () => {
-  for (const slug of ["other", "nursing", "nursing_panel", "read_only", "facturacion-inventario"]) {
+  for (const slug of ["other", "nursing", "nursing_panel", "facturacion-inventario"]) {
     assert.ok((RETIRED_ACCESS_ROLES as readonly string[]).includes(slug), slug);
   }
   assert.ok(!(RETIRED_ACCESS_ROLES as readonly string[]).includes("clinical"));

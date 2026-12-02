@@ -28,6 +28,7 @@ import { FormDialog, Field } from "@/components/kit/form-dialog";
 import { RequiredLegend } from "@/components/kit/required-mark";
 import { useSubmit } from "@/components/kit/use-submit";
 import { missingFields } from "@/lib/forms/missing";
+import { SEAT_FUNCTIONS, fromSeatChoice, toSeatChoice } from "@/lib/resources/seat-functions";
 import { DataTable } from "@/components/ui/data-table";
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -141,7 +142,7 @@ function ResourcesList({ centroId, puedeEscribir }: { centroId?: string; puedeEs
               </TableCell>
               <TableCell className="text-right tabular-nums">{r.maxMinutesPerPatient ?? "—"}</TableCell>
               <TableCell className="text-muted-foreground">
-                {r.effectiveStaffRole ?? "—"}
+                {r.effectiveStaffFunction ? tRoot(`functions.${r.effectiveStaffFunction}`) : "—"}
                 {r.blocksStaffAgenda && <Badge variant="warning" className="ml-2">{t("blocksAgenda")}</Badge>}
               </TableCell>
               <TableCell>
@@ -221,38 +222,39 @@ function ResourcesTableSkeleton({ puedeEscribir }: { puedeEscribir: boolean }) {
 type Form = {
   slug: string; name: string; labelKey: string; kind: string;
   capacity: string; concurrency: ResourceConcurrency; maxMinutesPerPatient: string;
-  staffRole: string; staffId: string; blocksStaffAgenda: boolean; trainWeight: string;
+  staffFunction: string | null; staffId: string; blocksStaffAgenda: boolean; trainWeight: string;
 };
 const EMPTY: Form = {
   slug: "", name: "", labelKey: "", kind: "room",
   capacity: "1", concurrency: "sequential", maxMinutesPerPatient: "",
-  staffRole: "", staffId: "", blocksStaffAgenda: false, trainWeight: "0",
+  staffFunction: null, staffId: "", blocksStaffAgenda: false, trainWeight: "0",
 };
 
 function ResourceDialog({ resource, centroId, onClose, onSaved }: {
   resource: Resource | null; centroId?: string; onClose: () => void; onSaved: () => void;
 }) {
   const t = useTranslations("resources");
+  const tRoot = useTranslations();
   const [form, setForm] = React.useState<Form>(() =>
     resource
       ? {
           slug: resource.slug, name: resource.name, labelKey: resource.labelKey ?? "", kind: resource.kind,
           capacity: String(resource.capacity), concurrency: resource.concurrency,
           maxMinutesPerPatient: resource.maxMinutesPerPatient != null ? String(resource.maxMinutesPerPatient) : "",
-          staffRole: resource.staffRole ?? "", staffId: resource.staffId ?? "", blocksStaffAgenda: resource.blocksStaffAgenda,
+          staffFunction: resource.staffFunction ?? null, staffId: resource.staffId ?? "", blocksStaffAgenda: resource.blocksStaffAgenda,
           trainWeight: String(resource.trainWeight ?? 0),
         }
       : EMPTY,
   );
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setForm((f) => ({ ...f, [k]: v }));
-  // A `staff` resource (one role's pool, BE PR #518) always has capacity 1 and needs `staffRole`: it is
-  // the role the pool represents (e.g. "enfermera"); without it the engine does not know which shifts to read.
+  // A `staff` resource (one function's pool, BE PR #518) always has capacity 1 and needs `staffFunction`: it
+  // is the function the pool represents (e.g. nurse); without it the engine does not know whose shifts to read.
   const isStaff = form.kind === "staff";
   const missing = missingFields([
     [t("fName"), !!form.name.trim()],
     [t("fSlug"), !!form.slug.trim()],
     [t("fCapacity"), isStaff || !!form.capacity.trim()],
-    [t("fStaffRole"), !isStaff || !!form.staffRole.trim()],
+    [t("fStaffFunction"), !isStaff || !!form.staffFunction],
   ]);
   const capacityInvalid = !isStaff && !!form.capacity.trim() && !(Number(form.capacity) > 0);
 
@@ -262,7 +264,7 @@ function ResourceDialog({ resource, centroId, onClose, onSaved }: {
         slug: form.slug.trim(), name: form.name.trim(), labelKey: form.labelKey.trim() || null,
         kind: form.kind, capacity: isStaff ? 1 : Number(form.capacity), concurrency: form.concurrency,
         maxMinutesPerPatient: form.maxMinutesPerPatient.trim() ? Number(form.maxMinutesPerPatient) : null,
-        staffRole: form.staffRole.trim() || null,
+        staffFunction: form.staffFunction,
         staffId: form.staffId.trim() || null, blocksStaffAgenda: form.blocksStaffAgenda,
         trainWeight: form.trainWeight.trim() ? Number(form.trainWeight) : 0,
       };
@@ -340,7 +342,18 @@ function ResourceDialog({ resource, centroId, onClose, onSaved }: {
           <p className="text-xs text-muted-foreground">{t(`concurrency.help.${form.concurrency}`)}</p>
         </div>
         <Field label={t("fMaxMin")}><Input type="number" min={0} value={form.maxMinutesPerPatient} onChange={(e) => set("maxMinutesPerPatient", e.target.value)} placeholder={t("fMaxMinPlaceholder")} /></Field>
-        <Field label={t("fStaffRole")} htmlFor="resource-staff-role" required={isStaff}><Input id="resource-staff-role" value={form.staffRole} onChange={(e) => set("staffRole", e.target.value)} placeholder="tecnico" /></Field>
+        <Field label={t("fStaffFunction")} htmlFor="resource-staff-function" required={isStaff}>
+          <Select value={toSeatChoice(form.staffFunction)} onValueChange={(v) => set("staffFunction", fromSeatChoice(v))}>
+            <SelectTrigger id="resource-staff-function" className="w-full"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {/* A `staff` pool always names a function: «needs no person» is not offered there. */}
+              {!isStaff && <SelectItem value={toSeatChoice(null)}>{t("noPerson")}</SelectItem>}
+              {SEAT_FUNCTIONS.map((fn) => (
+                <SelectItem key={fn} value={fn}>{tRoot(`functions.${fn}`)}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
         <div className="sm:col-span-2 grid gap-1.5">
           <Field label={t("fTrainWeight")}>
             <Input type="number" min={0} value={form.trainWeight} onChange={(e) => set("trainWeight", e.target.value)} />
@@ -397,7 +410,7 @@ function StaffSelectField({
   );
   const personal = state.kind === "ok" ? state.data : [];
   // Ya elegido pero no en la lista del centro activo (p. ej. persona activa en otro centro, ver
-  // updatePersonalCentros): se conserva por id en vez de perderse en silencio al guardar sin tocar este
+  // its agenda): se conserva por id en vez de perderse en silencio al guardar sin tocar este
   // campo. Se resuelve su nombre real con una llamada aparte — un id crudo como etiqueta no le dice a
   // nadie quién es esa persona.
   const esForaneo = !!value && !personal.some((p) => p.id === value);

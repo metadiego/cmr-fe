@@ -91,8 +91,6 @@ const NOT_BY_FUNCTION: Readonly<Record<string, Exemption>> = {
   "components/change-log/change-log-screen.tsx": { kind: "all-staff", reason: "«who changed it» filter: anyone can change data" },
   "components/change-log/change-log-list.tsx": { kind: "not-a-picker", reason: "names of the log's actors" },
   "components/frontdesk/en-terapia-sin-asistir-banner.tsx": { kind: "not-a-picker", reason: "names of who left the sessions" },
-  "components/paneles/panel-secciones-admin.tsx": { kind: "not-a-picker", reason: "reads the capability words, lists no people" },
-  "components/configuracion/column-config-dialog.tsx": { kind: "not-a-picker", reason: "offers responsibilities for a column, not people" },
   "components/admin/invite-dialog.tsx": { kind: "all-staff", reason: "links a login to ANY staff record without one" },
   "components/configuracion/resources-config.tsx": {
     kind: "all-staff",

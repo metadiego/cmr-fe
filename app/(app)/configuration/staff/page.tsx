@@ -43,7 +43,7 @@ import { Button } from "@/components/ui/button";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 
 // Ficha de personal: TODO en una pantalla, sin saltar. Lista a la izquierda, ficha de la persona a la
-// derecha (identidad, cargo/capacidades y «Dar acceso al sistema»). Handoff ficha-de-personal-todo-en-una-pantalla.
+// derecha (identidad, funciones y «Dar acceso al sistema»). Handoff ficha-de-personal-todo-en-una-pantalla.
 // The list shows every clinic where the viewer holds personal.read (handoff clinic-read-scope), one row
 // per person, with a clinic filter; the record and every action on it run in the PERSON's home clinic.
 
@@ -116,13 +116,11 @@ export function StaffPanel() {
   const gridRef = React.useRef<HTMLDivElement>(null);
   const fillHeight = useFillViewportHeight(gridRef);
 
-  // Responsibilities offered: every tag in use by real staff (there is no separate catalogue).
-
   const accessCounts = countByAccess(personal, profilesById);
   const filtrados = filterByAccess(personal, access, profilesById)
     .filter((p) => {
       const n = q.trim().toLowerCase();
-      return !n || nombreDe(p).toLowerCase().includes(n) || (p.jobTitle ?? "").toLowerCase().includes(n);
+      return !n || nombreDe(p).toLowerCase().includes(n);
     })
     .sort((a, b) => nombreDe(a).localeCompare(nombreDe(b)));
   // "Assign now" after an invite opens the new login's staff record once the list has it.
@@ -375,7 +373,7 @@ function FichaPersonal({
               />
 
               {/* EHR account: on every record (owner, 01-oct-2026): any job title may need it. */}
-              <EhrLinkSection persona={persona} roles={ehrRoles} link={ehrLink} centerIds={ehrCenterIds} centro={centro} onChanged={onEhrChanged} />
+              <EhrLinkSection persona={persona} functionSlugs={heldFunctions?.map((f) => f.slug) ?? null} roles={ehrRoles} link={ehrLink} centerIds={ehrCenterIds} centro={centro} onChanged={onEhrChanged} />
             </div>
           </SaveGroup>
         </TabsContent>

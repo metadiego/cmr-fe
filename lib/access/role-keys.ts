@@ -18,7 +18,6 @@ export const LEGACY_ROLE_KEYS: Readonly<Record<string, string>> = {
   nursing: "nursing_station",
   nursing_panel: "nursing_station",
   inventarios: "inventory",
-  solo_lectura: "read_only",
 };
 
 export const ADMIN_ROLE = "admin";

@@ -17,7 +17,7 @@ import {
 import type { Position } from "../api/positions.ts";
 
 const pos = (slug: string, permissions: number, fullAccess = false): Position => ({
-  id: `id-${slug}`, slug, name: slug.toUpperCase(), labelKey: `positions.${slug}`, allCenters: fullAccess, permissions, fullAccess,
+  id: `id-${slug}`, slug, name: slug.toUpperCase(), labelKey: `positions.${slug}`, permissions, fullAccess,
 });
 const ADMIN = pos("admin", 999, true);
 const MANAGER = pos("manager", 40);

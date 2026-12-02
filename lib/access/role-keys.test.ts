@@ -15,7 +15,6 @@ test("roleKey maps every legacy key to its new key and leaves the rest alone", (
   assert.equal(roleKey("nursing"), "nursing_station");
   assert.equal(roleKey("nursing_panel"), "nursing_station");
   assert.equal(roleKey("inventarios"), "inventory");
-  assert.equal(roleKey("solo_lectura"), "read_only");
   assert.equal(roleKey("admin"), "admin");
   assert.equal(roleKey("manager"), "manager");
   assert.equal(roleKey("something_new"), "something_new");
