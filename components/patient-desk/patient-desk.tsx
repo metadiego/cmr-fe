@@ -34,6 +34,7 @@ import { TechnicianStatusButton } from "@/components/frontdesk/technician-status
 import { SelfCheckInQrButton } from "@/components/self-check-in/self-check-in-qr-button"
 import { ActiveFilterPills } from "@/components/patient-desk/active-filter-pills"
 import { useSelfCheckInToday } from "@/hooks/use-self-check-in-today"
+import { useSelfCheckInEnabled } from "@/hooks/use-self-check-in-enabled"
 import { useDeskListsToday } from "@/hooks/use-desk-lists-today"
 import { usePatientDeskLiveEvents } from "@/hooks/use-patient-desk-live-events"
 import { DeskListBubble } from "@/components/desk-lists/desk-list-bubble"
@@ -95,6 +96,7 @@ export function PatientDesk() {
   >({ open: false })
 
   const selfCheckInToday = useSelfCheckInToday(gate.centro)
+  const selfCheckInEnabled = useSelfCheckInEnabled(gate.centro)
   const deskLists = useDeskListsToday(gate.centro)
   const { onAutoregistro, onDeskList } = usePatientDeskLiveEvents(selfCheckInToday, deskLists)
   const day = usePatientDay(gate.centro, date, onAutoregistro, onDeskList)
@@ -423,12 +425,14 @@ export function PatientDesk() {
             onChanged={data.refresh}
           />
           <TechnicianStatusButton centro={gate.centro} fecha={date} />
-          <SelfCheckInQrButton
-            centerId={gate.centro}
-            centerName={gate.centroNombre}
-            count={selfCheckInToday.count}
-            onBadgeClick={() => setSelfCheckInFilter((v) => !v)}
-          />
+          {selfCheckInEnabled && (
+            <SelfCheckInQrButton
+              centerId={gate.centro}
+              centerName={gate.centroNombre}
+              count={selfCheckInToday.count}
+              onBadgeClick={() => setSelfCheckInFilter((v) => !v)}
+            />
+          )}
           {deskLists.lists.map((l) => (
             <DeskListBubble key={l.slug} list={l} active={deskListFilter === l.slug} onToggle={() => setDeskListFilter((v) => (v === l.slug ? null : l.slug))} />
           ))}
