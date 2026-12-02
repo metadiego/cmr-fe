@@ -6,7 +6,6 @@ import { toast } from "sonner";
 
 import type { CitaFila } from "@/lib/api/agenda-dia";
 import {
-  crearCitaAgenda,
   getCita,
   getTiposCita,
   getVisitasRecientes,
@@ -45,6 +44,7 @@ import { Button } from "@/components/ui/button";
 import { FormFooter } from "@/components/kit/form-footer";
 import { RequiredMark } from "@/components/kit/required-mark";
 import { useSubmit } from "@/components/kit/use-submit";
+import { useBookAcrossCenters } from "@/components/agenda/use-book-across-centers";
 
 const NO_MEDICO = "__none__";
 
@@ -103,7 +103,10 @@ export function NuevaCitaModal({
 
   const agendarEnabled = render?.agendar_cita !== false; // módulo de agendamiento (plugged por config)
 
-  const pacienteId = String(fila.pacienteId ?? "");
+  // A booking that moved or merged the patient into this center keeps the record it ended on.
+  const [movedPatientId, setMovedPatientId] = React.useState<string | null>(null);
+  const booking = useBookAcrossCenters({ onPatientChanged: (id) => setMovedPatientId(id) });
+  const pacienteId = movedPatientId ?? String(fila.pacienteId ?? "");
   const paciente = String(fila.paciente ?? fila.pacienteNombre ?? "");
 
   const [tipos, setTipos] = React.useState<TipoCita[]>([]);
@@ -213,7 +216,7 @@ export function NuevaCitaModal({
   async function crear(tId: string, f: string) {
     // Never report a booking that did not happen: a row without a patient cannot be booked.
     if (!pacienteId) throw new Error(t("noPatient"));
-    const { advertencias } = await crearCitaAgenda(
+    const { advertencias } = await booking.create(
       {
         patientId: pacienteId,
         appointmentTypeId: tId,
@@ -452,6 +455,7 @@ export function NuevaCitaModal({
             </>
           }
         />
+        {booking.dialog}
       </DialogContent>
     </Dialog>
   );

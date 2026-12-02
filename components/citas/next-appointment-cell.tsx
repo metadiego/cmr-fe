@@ -7,7 +7,6 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Calendar03Icon } from "@hugeicons/core-free-icons";
 
 import {
-  crearCitaAgenda,
   getTiposCita,
   listCitas,
   reagendarCitaAgenda,
@@ -30,6 +29,7 @@ import { ReturnDatePicker } from "@/components/citas/return-date-picker";
 import { SlotAvailabilityHint } from "@/components/citas/slot-availability-hint";
 import { useCanInCenter } from "@/hooks/use-can-in-center";
 import { bookedUnconfirmedNotice, CONFIRM_PERMISSION, createConfirmed } from "@/lib/lifecycle/confirm-on-create";
+import { useBookAcrossCenters } from "@/components/agenda/use-book-across-centers";
 
 // "Next appt" board column (render.kind = "nextAppointment"): the date, clickable. The popover shows the
 // patient's current next appointment and moves it with the same shortcuts + calendar as the post-visit
@@ -37,7 +37,7 @@ import { bookedUnconfirmedNotice, CONFIRM_PERMISSION, createConfirmed } from "@/
 // With no next appointment it books one (follow-up, the row's doctor, confirmed — as Nueva cita does).
 export function NextAppointmentCell({
   value,
-  patientId,
+  patientId: rowPatientId,
   doctorId,
   centroId,
   onChanged,
@@ -57,6 +57,10 @@ export function NextAppointmentCell({
   const me = useMe();
   const actorId = me.kind === "ok" ? me.me.staffId ?? undefined : undefined;
 
+  // A booking that moved or merged the patient into this center keeps the record it ended on.
+  const [movedPatientId, setMovedPatientId] = React.useState<string | null>(null);
+  const booking = useBookAcrossCenters({ onPatientChanged: (id) => setMovedPatientId(id) });
+  const patientId = movedPatientId ?? rowPatientId;
   const current = typeof value === "string" && value ? value : null;
   const [open, setOpen] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
@@ -131,7 +135,7 @@ export function NextAppointmentCell({
         mostrarAvisos(advertencias, tRoot, format);
       } else if (patientId && followUp) {
         // Always a follow-up (owner's rule), never the first type of the catalogue.
-        const { advertencias } = await crearCitaAgenda(
+        const { advertencias } = await booking.create(
           {
             patientId,
             appointmentTypeId: followUp.id,
@@ -162,6 +166,8 @@ export function NextAppointmentCell({
   }
 
   return (
+    <>
+    {booking.dialog}
     <Popover open={open} onOpenChange={onOpenChange}>
       <PopoverTrigger asChild>
         <button
@@ -248,5 +254,6 @@ export function NextAppointmentCell({
         </div>
       </PopoverContent>
     </Popover>
+    </>
   );
 }

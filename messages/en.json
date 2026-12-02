@@ -1075,6 +1075,34 @@
     "showOffStepStarts": "Show times off the start step"
   },
   "appointments": {
+    "patientInOtherCenter": "This patient belongs to another center",
+    "patientTransferred": "Patient moved to {center}. Therapies moved: {packages}. Appointments cancelled in {origin}: {cancelled}.",
+    "patientTransferredQuiet": "Patient moved to {center}.",
+    "patientMovedBookingFailed": "Patient moved; the appointment was not created: {cause}",
+    "patientTransferCancellationsFailed": "These appointments in {origin} could not be cancelled: {list}. Cancel them by hand.",
+    "transfer": {
+      "title": "This patient belongs to another center",
+      "record": "record {record}",
+      "born": "born {date}",
+      "bookingIn": "You are booking her in {center}.",
+      "samePerson": "Is this the same person as in {center}?",
+      "strength": {
+        "strong": "Strong match",
+        "name": "Name only"
+      },
+      "mergeWith": "Merge with this one",
+      "mergeSelected": "Will merge with this one",
+      "mergeAndBook": "Merge and book",
+      "notSamePerson": "Not the same person: move",
+      "moveTo": "Move to {center}",
+      "therapiesMove": "Moving with her (pending therapies)",
+      "therapyLine": "{product}: {pending, plural, one {# session left} other {# sessions left}}",
+      "willCancelIn": "Will be cancelled in {center}",
+      "acceptCancellations": "I understand they will be cancelled",
+      "mergeNoPermission": "You need merge permission in both centers",
+      "moveNotAllowed": "You need permission to move patients",
+      "notMergeable": "These two records cannot be merged"
+    },
     "title": "Appointments",
     "new": "New appointment",
     "empty": "No appointments for this day.",
@@ -1181,6 +1209,11 @@
     }
   },
   "patients": {
+    "transfer": {
+      "notAllowed": "You are not allowed to move this patient.",
+      "invalidTarget": "The patient cannot be moved there.",
+      "originAppointmentLocked": "One of the patient's appointments in her home center cannot be cancelled; nothing was moved."
+    },
     "moreActions": "More actions",
     "title": "Patients",
     "total": "{count, plural, one {# patient} other {# patients}}",
