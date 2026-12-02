@@ -18,6 +18,8 @@ import { usePatientsPriorityFlags } from "@/hooks/use-patients-priority-flags"
 import { useFillViewportHeight } from "@/hooks/use-fill-viewport-height"
 import { PriorityFlagPill } from "@/components/clientes/priority-flags-badges"
 import { fmtHora } from "@/components/frontdesk/frontdesk-board.helpers"
+import { deskListIcon, deskListColorClass } from "@/components/desk-lists/registry"
+import type { DeskListView } from "@/hooks/use-desk-lists-today"
 
 interface Props {
   /** The list updates itself (the day's stream is connected): a small dot before the count. */
@@ -28,6 +30,10 @@ interface Props {
   data: PatientDayData
   /** patientId → arrivedAt (ISO), cmr-be #802: who checked themselves in via the QR today. */
   selfCheckedIn?: Map<string, string>
+  /** cmr-be #804: active desk lists, same mini-icon treatment as selfCheckedIn — data-driven, so a
+   * row can carry one icon per list it's actually in. */
+  deskLists?: DeskListView[]
+  onDeskListsChanged?: () => void
   kind: PatientKind
   /** The board's service filter: the selected patient's therapies show only that one (owner, 11-nov). */
   serviceFilter?: string | null
@@ -47,6 +53,8 @@ export function PatientListView({
   patients,
   data,
   selfCheckedIn,
+  deskLists = [],
+  onDeskListsChanged,
   kind,
   serviceFilter,
   date,
@@ -145,6 +153,16 @@ export function PatientListView({
                     <HugeiconsIcon icon={SmartPhone01Icon} className="size-3 shrink-0 text-muted-foreground/60" />
                   </Tooltip>
                 )}
+                {deskLists.map((l) => {
+                  const addedAt = l.addedAt.get(p.patientId)
+                  if (addedAt == null) return null
+                  const label = tRoot.has(l.labelKey) ? tRoot(l.labelKey) : l.slug
+                  return (
+                    <Tooltip key={l.slug} content={tRoot("deskLists.sinceTooltip", { label, time: format.dateTime(new Date(addedAt), "time") })}>
+                      <HugeiconsIcon icon={deskListIcon(l.icon)} className={cn("size-3 shrink-0", deskListColorClass(l.color))} />
+                    </Tooltip>
+                  )
+                })}
                 {(flags.byPatient.get(p.patientId) ?? []).map((f) => (
                   <PriorityFlagPill
                     key={f.slug}
@@ -173,6 +191,8 @@ export function PatientListView({
             onSchedule={onSchedule}
             onScheduleConsultation={onScheduleConsultation}
             onFlagsChange={() => flags.reload(selected.patientId)}
+            deskLists={deskLists}
+            onDeskListsChanged={onDeskListsChanged}
           />
         ) : (
           <p className="py-16 text-center text-sm text-muted-foreground">

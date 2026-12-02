@@ -3,7 +3,6 @@
 import * as React from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
-import { toast } from "sonner"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
   ArrowDown01Icon,
@@ -35,9 +34,12 @@ import { MedicosLibresWidget } from "@/components/frontdesk/medicos-libres-widge
 import { NurseStatusButton } from "@/components/frontdesk/nurse-status-button"
 import { TechnicianStatusButton } from "@/components/frontdesk/technician-status-button"
 import { SelfCheckInQrButton } from "@/components/self-check-in/self-check-in-qr-button"
-import { FilterPill } from "@/components/patient-desk/filter-pill"
+import { ActiveFilterPills } from "@/components/patient-desk/active-filter-pills"
 import { useSelfCheckInToday } from "@/hooks/use-self-check-in-today"
-import type { CitaStreamEvent } from "@/lib/api/citas-stream"
+import { useDeskListsToday } from "@/hooks/use-desk-lists-today"
+import { usePatientDeskLiveEvents } from "@/hooks/use-patient-desk-live-events"
+import { DeskListBubble } from "@/components/desk-lists/desk-list-bubble"
+import { orderPatientsByDeskList } from "@/lib/desk-lists/order-by-list"
 import { TherapyBookingForm } from "@/components/patient-desk/therapy-booking-form"
 import { BoardAppointmentModal } from "@/components/tablero/board-appointment-modal"
 import { CentroPicker as CenterPicker } from "@/components/facturacion/centro-picker"
@@ -102,20 +104,9 @@ export function PatientDesk() {
   >({ open: false })
 
   const selfCheckInToday = useSelfCheckInToday(gate.centro)
-  // cmr-be #802: a patient checked themselves in via the QR — a yellow toast (not the normal
-  // success/info colors, so staff can tell it apart from someone the desk marked present), then
-  // re-pull today's count/icons. The board's own refetch (onInvalidate) already fires separately.
-  const onAutoregistro = React.useCallback(
-    (e: CitaStreamEvent) => {
-      // `status` carries a different shape for this entity (name/marked/at/source) than the cita
-      // one the type declares — the stream's key-translation layer is uniform across entities.
-      const name = (e.status as unknown as { name?: string } | undefined)?.name
-      if (name) toast(tRoot("selfCheckIn.arrivedToast", { name }), { className: "bg-warning! text-warning-foreground! border-warning!" })
-      selfCheckInToday.refresh()
-    },
-    [tRoot, selfCheckInToday],
-  )
-  const day = usePatientDay(gate.centro, date, onAutoregistro)
+  const deskLists = useDeskListsToday(gate.centro)
+  const { onAutoregistro, onDeskList } = usePatientDeskLiveEvents(selfCheckInToday, deskLists)
+  const day = usePatientDay(gate.centro, date, onAutoregistro, onDeskList)
   // One queue subscription for the strip and the doctors dropdown («En consulta ahora»).
   const therapyQueue = useTherapyQueue(gate.centro, date)
   // Services / consultation / all. Starts on consultation for whoever has «lands on Consulta» in their
@@ -147,6 +138,8 @@ export function PatientDesk() {
   // cmr-be #802's badge, made clickable (owner, 02-dic-2026): orthogonal to kind/service/consult —
   // stays on across tab switches like `query` does, cleared only by its own pill or a new click.
   const [selfCheckInFilter, setSelfCheckInFilter] = React.useState(false)
+  // cmr-be #804: at most ONE desk-list filter active at a time (clicking a bubble again clears it).
+  const [deskListFilter, setDeskListFilter] = React.useState<string | null>(null)
   const pickServiceFilter = (serviceId: string | null, pendingOnly = false) => {
     setServiceFilter(serviceId)
     setServiceArrivedPending(serviceId ? pendingOnly : false)
@@ -214,6 +207,11 @@ export function PatientDesk() {
     })
     list = filterPatients(list, query)
     if (selfCheckInFilter) list = list.filter((p) => selfCheckInToday.arrivedAt.has(p.patientId))
+    if (deskListFilter) {
+      const active = deskLists.lists.find((l) => l.slug === deskListFilter)
+      // Arrival-order, not the board's own sort (handoff: "en el orden en que se agregaron").
+      list = active ? orderPatientsByDeskList(list, active.patientIds) : []
+    }
     return list
   }, [
     day.patients,
@@ -225,6 +223,8 @@ export function PatientDesk() {
     query,
     selfCheckInFilter,
     selfCheckInToday.arrivedAt,
+    deskListFilter,
+    deskLists.lists,
   ])
   // Nuevos/seguimiento EN SALA HOY (dueño, 06-nov-2026): solo pacientes PRESENTES — contar la lista
   // completa (agendados que ni han llegado) no dice nada útil sobre lo que está pasando ahora mismo.
@@ -362,29 +362,21 @@ export function PatientDesk() {
         {/* El filtro activo se ve, no solo se infiere del ícono relleno — antes alguien dejaba
             "Seguimiento" puesto y no se daba cuenta de que algunos pacientes no aparecían (handoff
             quejas-de-mostrador-2026-10-20 §3). */}
-        {kind === "services" && serviceFilter && (
-          <FilterPill
-            destructive={serviceArrivedPending}
-            onClear={() => pickServiceFilter(null)}
-            label={t(serviceArrivedPending ? "filteringByPending" : "filteringBy", {
-              name: servicesToday.find((s) => s.serviceId === serviceFilter)?.name ?? serviceFilter,
-            })}
-          />
-        )}
-        {kind === "consultation" && consultSubtypeFilter && (
-          <FilterPill
-            onClear={() => setConsultSubtypeFilter(null)}
-            label={t("filteringBy", {
-              name: (() => {
-                const s = consultSubtypes.find((x) => x.slug === consultSubtypeFilter)
-                return s ? consultSubtypeLabel(s, t, tRoot) : consultSubtypeFilter
-              })(),
-            })}
-          />
-        )}
-        {selfCheckInFilter && (
-          <FilterPill onClear={() => setSelfCheckInFilter(false)} label={t("filteringBySelfCheckIn")} />
-        )}
+        <ActiveFilterPills
+          kind={kind}
+          serviceFilter={serviceFilter}
+          serviceArrivedPending={serviceArrivedPending}
+          servicesToday={servicesToday}
+          onClearService={() => pickServiceFilter(null)}
+          consultSubtypeFilter={consultSubtypeFilter}
+          consultSubtypes={consultSubtypes}
+          onClearConsultSubtype={() => setConsultSubtypeFilter(null)}
+          selfCheckInFilter={selfCheckInFilter}
+          onClearSelfCheckIn={() => setSelfCheckInFilter(false)}
+          deskListFilter={deskListFilter}
+          deskLists={deskLists.lists}
+          onClearDeskList={() => setDeskListFilter(null)}
+        />
         <DayStepper size="default" date={date} today={todayISO()} onDate={setDate} showToday={false} />
         <div className="relative min-w-48 flex-1 sm:max-w-md">
           <HugeiconsIcon
@@ -442,6 +434,9 @@ export function PatientDesk() {
             count={selfCheckInToday.count}
             onBadgeClick={() => setSelfCheckInFilter((v) => !v)}
           />
+          {deskLists.lists.map((l) => (
+            <DeskListBubble key={l.slug} list={l} active={deskListFilter === l.slug} onToggle={() => setDeskListFilter((v) => (v === l.slug ? null : l.slug))} />
+          ))}
           {/* «Citar» is the same menu in every tab, so the toolbar does not change; in Servicios a
               filtered service is preselected. Hidden without citas.create: it would be empty. */}
           {can("citas.create") && (
@@ -525,6 +520,8 @@ export function PatientDesk() {
         <PatientListView
           live={data.live}
           selfCheckedIn={selfCheckInToday.arrivedAt}
+          deskLists={deskLists.lists}
+          onDeskListsChanged={deskLists.refresh}
           headerEnd={
             // Consultation patients in the room: meaningful in Todos and Consulta, not in Servicios.
             kind !== "services" && consultSubtypes.length > 0 && (

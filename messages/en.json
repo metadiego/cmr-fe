@@ -545,6 +545,12 @@
       "no_schedule": "no hours"
     }
   },
+  "deskLists": {
+    "pharmacy": "Waiting for pharmacy",
+    "sinceTooltip": "{label} since {time}",
+    "notFound": "That list doesn't exist.",
+    "slugTaken": "A list with that key already exists."
+  },
   "selfCheckIn": {
     "title": "Self check-in",
     "searchLabel": "Your phone number",

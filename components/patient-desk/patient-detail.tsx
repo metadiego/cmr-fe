@@ -33,6 +33,8 @@ import { asignarRecord, getPaciente, type Paciente } from "@/lib/api/pacientes"
 import { fmtHora } from "@/components/frontdesk/frontdesk-board.helpers"
 import { toastError } from "@/lib/api/errors"
 import { ServiceSessionsTable } from "@/components/patient-desk/service-sessions-table"
+import { DeskListCheckboxes } from "@/components/desk-lists/desk-list-checkboxes"
+import type { DeskListView } from "@/hooks/use-desk-lists-today"
 import { ConsultationRows } from "@/components/patient-desk/consultation-rows"
 import { EhrGateHost, EhrReadinessModal } from "@/components/tablero/ehr-readiness-modal"
 import type { EhrGateCtx, PackageGateCtx } from "@/components/tablero/flujo-atencion"
@@ -75,6 +77,8 @@ export function PatientDetail({
   onSchedule,
   onScheduleConsultation,
   onFlagsChange,
+  deskLists = [],
+  onDeskListsChanged,
 }: {
   patient: PatientDay
   data: PatientDayData
@@ -85,6 +89,9 @@ export function PatientDetail({
   onSchedule: (r: ScheduleRequest) => void
   onScheduleConsultation: (r: ScheduleRequest) => void
   onFlagsChange?: () => void
+  /** cmr-be #804: active desk lists, for the header's checkbox row. */
+  deskLists?: DeskListView[]
+  onDeskListsChanged?: () => void
 }) {
   const t = useTranslations("patientDesk")
   const tRoot = useTranslations()
@@ -269,6 +276,11 @@ export function PatientDetail({
               onChange={onFlagsChange}
             />
           </div>
+          {deskLists.length > 0 && (
+            <div className="mt-1">
+              <DeskListCheckboxes patientId={patient.patientId} centerId={centerId} lists={deskLists} onChanged={onDeskListsChanged ?? (() => {})} />
+            </div>
+          )}
           <div className="mt-1.5 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
             {patient.record ? (
               <span>

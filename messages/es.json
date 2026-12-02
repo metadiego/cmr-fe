@@ -545,6 +545,12 @@
       "no_schedule": "sin horario"
     }
   },
+  "deskLists": {
+    "pharmacy": "En lista para farmacia",
+    "sinceTooltip": "{label} desde las {time}",
+    "notFound": "Esa lista no existe.",
+    "slugTaken": "Ya existe una lista con esa clave."
+  },
   "selfCheckIn": {
     "title": "Autoregistro",
     "searchLabel": "Tu número de teléfono",
