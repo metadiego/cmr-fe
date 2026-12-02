@@ -10,7 +10,7 @@ import { getPendientesEntrega, type PendienteEntrega } from "@/lib/api/frontdesk
 import { buscarPaciente, type PacienteBusqueda } from "@/lib/api/facturas";
 import { getCenters, getMyCentros, type Centro } from "@/lib/api/centers";
 import { simulateCenterTransfer, transferToCenter, type CenterTransferSimulation } from "@/lib/api/patient-center-transfer";
-import { confirmedRecord, destinationCenters, selfMoveIsTotal, transferBlock } from "@/lib/patients/center-transfer";
+import { centerMoveItems, confirmedRecord, destinationCenters, transferBlock } from "@/lib/patients/center-transfer";
 import { CenterTransferPreview } from "@/components/clientes/center-transfer-preview";
 import { PatientCenterTransfers } from "@/components/clientes/patient-center-transfers";
 import {
@@ -55,7 +55,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 // menu action; handoff docs/specs/pasar-paciente-a-otro-centro.md): the same patient + another center +
 // every pending session goes through POST /patients/:id/transfer-to-center (destination chart found or
 // created with the same record, hop ledger), previewed by its simulate first; the hops are listed here.
-// A partial move stays on the per-package transfer until that endpoint takes `items[]`. With only
+// A partial move sends `items[]` (cmr-be #809): the ticked packages with their sessions. With only
 // patients.center.transfer, the destination is always this patient: another patient needs invoice.transfer.
 export function FichaTransferirTratamiento({
   pacienteId,
@@ -158,28 +158,36 @@ export function FichaTransferirTratamiento({
   const checkedCount = checkedPackages.length;
   const warehousesWanted = mode === "fisica";
 
-  // Same patient, another center, every pending session: the center move, simulated first.
-  const centerMove =
-    isSelf &&
-    canCenterMove &&
-    selfMoveIsTotal(
-      pendientes.map((p) => ({ id: p.id, pending: p.pendiente ?? 0 })),
-      checked,
-      sessionsByPkg,
-    );
+  // Same patient, another center: the center move, simulated first. Total → no items; partial → the
+  // ticked packages; nothing ticked → an empty list that is never sent (the packages show as missing).
+  const centerMove = isSelf && canCenterMove;
+  const moveItems = centerMoveItems(
+    pendientes.map((p) => ({ id: p.id, pending: p.pendiente ?? 0 })),
+    checked,
+    sessionsByPkg,
+  );
+  const itemsValid =
+    !moveItems || (moveItems.length > 0 && checkedPackages.every((p) => !transferManyItemInvalid(sessionsByPkg[p.id] ?? "", p.pendiente ?? 0)));
+  const itemsKey = moveItems ? moveItems.map((i) => `${i.packageId}:${i.sessions}`).join(",") : "all";
+  const [debouncedItemsKey, setDebouncedItemsKey] = React.useState(itemsKey);
+  React.useEffect(() => {
+    const h = setTimeout(() => setDebouncedItemsKey(itemsKey), 300);
+    return () => clearTimeout(h);
+  }, [itemsKey]);
+  const simulateNow = centerMove && !!destClinicId && destClinicId !== centro && itemsValid && debouncedItemsKey === itemsKey;
   const simRes = useResource<CenterTransferSimulation | null>(
-    () => (centerMove && destClinicId && destClinicId !== centro ? simulateCenterTransfer(pacienteId, destClinicId, centro) : Promise.resolve(null)),
-    [centerMove, destClinicId, pacienteId, centro],
+    () => (simulateNow ? simulateCenterTransfer(pacienteId, { centerId: destClinicId, items: moveItems }, centro) : Promise.resolve(null)),
+    [simulateNow, destClinicId, pacienteId, centro, debouncedItemsKey],
   );
   const sim = simRes.state.kind === "ok" ? simRes.state.data : null;
   const simBlock = transferBlock(sim);
-  const centerMoveReason = !centerMove || !destClinicId
+  const centerMoveReason = !centerMove || !destClinicId || !itemsValid
     ? null
     : simBlock?.key === "heldByOther"
       ? tRoot("patients.centerTransfer.heldByOther", { center: simBlock.center, names: simBlock.names })
       : simBlock?.key === "duplicateCharts"
         ? tRoot("patients.centerTransfer.duplicateCharts", { center: simBlock.center, n: simBlock.n })
-        : simRes.state.kind === "loading"
+        : simRes.state.kind === "loading" || (itemsValid && debouncedItemsKey !== itemsKey)
           ? tRoot("patients.centerTransfer.simulating")
           : simRes.state.kind === "fail"
             ? tRoot("patients.centerTransfer.simulateFailed")
@@ -214,7 +222,7 @@ export function FichaTransferirTratamiento({
   const centerSubmit = useSubmit(
     async () => {
       if (!sim) throw new Error(tRoot("patients.centerTransfer.simulating"));
-      const out = await transferToCenter(pacienteId, { centerId: destClinicId, reason: reason.trim() }, centro);
+      const out = await transferToCenter(pacienteId, { centerId: destClinicId, items: moveItems, reason: reason.trim() }, centro);
       return { out, center: sim.destination.name };
     },
     {
@@ -229,6 +237,11 @@ export function FichaTransferirTratamiento({
         historyRes.refresh();
         setHopsKey((n) => n + 1);
         onMoved?.();
+      },
+      onError: (err) => {
+        setError(apiErrorLabel(err, tRoot));
+        setFailedPackageId(err instanceof ApiError && typeof err.data?.packageId === "string" ? err.data.packageId : null);
+        return true;
       },
     },
   );
@@ -416,9 +429,6 @@ export function FichaTransferirTratamiento({
             )}
 
             {centerMove && destClinicId && sim && <CenterTransferPreview sim={sim} />}
-            {isSelf && canCenterMove && !centerMove && destClinicId && (
-              <p className="text-xs text-muted-foreground">{tRoot("patients.centerTransfer.partialNote")}</p>
-            )}
 
             <Field label={t("reason")} htmlFor="transfer-reason" required>
               <Textarea id="transfer-reason" value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t("reasonPlaceholder")} rows={2} />

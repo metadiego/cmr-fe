@@ -1513,7 +1513,8 @@
       "hopSessions": "{n, plural, one {# session} other {# sessions}}",
       "hopChartCreated": "new chart",
       "unnamedTreatment": "Treatment",
-      "partialNote": "Moving only part of the sessions uses the per-package transfer; the chart in the other center is not created by itself."
+      "movingOf": "{n} of {pending, plural, one {# pending session} other {# pending sessions}}",
+      "itemInvalid": "That treatment only has {available} pending sessions."
     }
   },
   "common": {
@@ -4171,6 +4172,7 @@
     }
   },
   "errores": {
+    "PATIENT_MOVE_NOTHING": "They already have a chart in that center and nothing is left to move.",
     "TENANT_NOT_FOUND": "The specified center does not exist.",
     "VIGENCIA_INVALIDA": "The end date can't be earlier than the start date.",
     "TENANT_REQUIRED": "Choose a center: this view works one center at a time.",

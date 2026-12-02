@@ -130,3 +130,36 @@ El dueño rechazó la acción en el menú ⋮ («para algo construimos esto»). 
   `items[] {packageId, sessions?}` en move y simulate, el parcial pasa también por el traslado.
 - Los saltos (`center-transfers`) se listan en la misma pestaña, encima del historial de transferencias.
 - Verificado en pantalla con la ficha de Caguas de Santos (103058), sin confirmar.
+
+## Actualización (02-dic-2026, BE #809 en producción)
+
+- **Dónde va:** en la pestaña «Transferir tratamiento» de la ficha, no en el menú ⋮. El dueño rechazó
+  el menú. Es el mismo paciente pasando a otro centro, con el permiso `patients.center.transfer`.
+- **Total o parcial:** `items?: [{ packageId, sessions? }]` se acepta igual en la simulación y en la
+  confirmación.
+  - Sin `items`: total.
+  - Cada paquete lleva un campo de sesiones editable, de 1 a `pending`, que por defecto vale `pending`.
+- **Simulación:** cada paquete trae `pending` y `sessions`, y `product` sale del catálogo.
+- **Errores reales:**
+
+  | Caso | Respuesta |
+  |---|---|
+  | `items: []` | 400 `VALIDATION_ERROR` (no se envía: deshabilitar el botón) |
+  | Más sesiones que las pendientes | 400 `PATIENT_MOVE_ITEM_INVALID` (`packageId`, `available`) |
+  | Ya hay ficha en el destino y no queda nada por pasar | 400 `PATIENT_MOVE_NOTHING` (`chartId`) |
+
+- **Conflicto:** `{ code, count, charts }`. `charts` llega vacío si el usuario no puede leer los
+  pacientes del centro destino.
+- **Volver al centro de origen** usa la ficha original (`chart.action = "use"`). Comprobado con Santos:
+  de Caguas de vuelta a Bayamón, la simulación devuelve la ficha 90b493bd.
+
+## Movimiento parcial (cmr-be #809, 2-dic-2026)
+
+La pestaña ya no desvía el movimiento parcial a la transferencia por paquete. Mismo paciente + otro centro
+siempre va por `POST /patients/:id/transfer-to-center` (y su `simulate`):
+
+- Todos los paquetes marcados con todas sus sesiones → sin `items` (movimiento TOTAL).
+- Si no → `items: [{packageId, sessions}]` con los marcados (`lib/patients/center-transfer.ts`, `centerMoveItems`).
+- Nada marcado → nunca se manda `items: []` (el BE responde 400): «Tratamientos» sale como faltante.
+- La vista previa muestra «n de m sesiones pendientes» por paquete cuando no pasa entero.
+- Errores: `patients.centerTransfer.itemInvalid` (con `available`) marca la fila; `PATIENT_MOVE_NOTHING` tiene su texto.

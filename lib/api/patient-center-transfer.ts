@@ -29,8 +29,13 @@ export type CenterTransferSimulation = {
     id: string | null
     medicalRecordNumber: string | null
   }
-  /** `product` is null when the package carries no name. */
-  packages: { id: string; product: string | null; pending: number }[]
+  /** `pending` is what the package holds, `sessions` what moves (cmr-be #809); `product` may be null. */
+  packages: {
+    id: string
+    product: string | null
+    pending: number
+    sessions?: number
+  }[]
   sessions: number
   futureBookings: number
   /** `count` arrives with a follow-up BE PR; `charts` may then be empty (destination not readable). */
@@ -68,21 +73,27 @@ export type CenterTransferHop = {
   actor: { staffId: string | null; name: string | null } | null
 }
 
+/** No `items` = TOTAL move; `items` = only those packages, with those sessions (never an empty list). */
+export type CenterTransferBody = {
+  centerId: string
+  items?: { packageId: string; sessions: number }[]
+}
+
 export function simulateCenterTransfer(
   patientId: string,
-  centerId: string,
+  body: CenterTransferBody,
   tenant?: string
 ): Promise<CenterTransferSimulation> {
   return apiFetch<CenterTransferSimulation>(
     `/patients/${patientId}/transfer-to-center/simulate`,
-    { method: "POST", body: JSON.stringify({ centerId }) },
+    { method: "POST", body: JSON.stringify(body) },
     tenant
   )
 }
 
 export function transferToCenter(
   patientId: string,
-  body: { centerId: string; reason?: string },
+  body: CenterTransferBody & { reason?: string },
   tenant?: string
 ): Promise<CenterTransferResult> {
   return apiFetch<CenterTransferResult>(

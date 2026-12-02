@@ -45,7 +45,9 @@ export function CenterTransferPreview({
                   {p.product ?? t("unnamedTreatment")}
                 </span>
                 <span className="shrink-0 text-muted-foreground tabular-nums">
-                  {t("pending", { n: p.pending })}
+                  {p.sessions != null && p.sessions !== p.pending
+                    ? t("movingOf", { n: p.sessions, pending: p.pending })
+                    : t("pending", { n: p.pending })}
                 </span>
               </li>
             ))}

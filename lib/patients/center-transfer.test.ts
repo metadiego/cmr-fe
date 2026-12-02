@@ -3,6 +3,7 @@ import assert from "node:assert/strict"
 
 import {
   confirmedRecord,
+  centerMoveItems,
   selfMoveIsTotal,
   destinationCenters,
   sessionsMoving,
@@ -154,4 +155,20 @@ test("a same-patient move is total only with every package ticked at all its ses
     selfMoveIsTotal(pend, { a: true, b: true }, { a: "2", b: "2" }),
     false
   )
+})
+
+test("the center move sends no items when total, and the ticked packages when partial", () => {
+  const pend = [
+    { id: "a", pending: 3 },
+    { id: "b", pending: 2 },
+  ]
+  assert.equal(centerMoveItems(pend, { a: true, b: true }, {}), undefined)
+  assert.equal(centerMoveItems([], {}, {}), undefined)
+  // Santos back to Bayamón: 1 of the 3 Plaquex sessions.
+  assert.deepEqual(
+    centerMoveItems(pend, { a: true, b: false }, { a: "1", b: "2" }),
+    [{ packageId: "a", sessions: 1 }]
+  )
+  // Nothing ticked: an empty list the tab must not send (the BE answers 400).
+  assert.deepEqual(centerMoveItems(pend, {}, {}), [])
 })

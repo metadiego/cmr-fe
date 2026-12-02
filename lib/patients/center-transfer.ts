@@ -69,9 +69,7 @@ export function sessionsMoving(sim: CenterTransferSimulation): number {
 }
 
 /** A same-patient move in the «Transferir tratamiento» tab is TOTAL when every pending package is ticked
- *  with all its sessions (or there is nothing pending): that goes through the center move (chart found or
- *  created, hop ledger). Anything less is PARTIAL and stays on the per-package transfer until the move
- *  endpoint takes `items[]`. */
+ *  with all its sessions (or there is nothing pending). */
 export function selfMoveIsTotal(
   pending: readonly { id: string; pending: number }[],
   checked: Readonly<Record<string, boolean>>,
@@ -80,4 +78,23 @@ export function selfMoveIsTotal(
   return pending.every(
     (p) => checked[p.id] && Number(sessions[p.id] ?? p.pending) === p.pending
   )
+}
+
+export type CenterMoveItem = { packageId: string; sessions: number }
+
+/** The center move's `items` (cmr-be #809): `undefined` when the move is TOTAL (the BE moves every package
+ *  whole), else the ticked packages with their sessions. An EMPTY list must never be sent (400 «items should
+ *  not be empty»): the tab lists the packages as missing instead. */
+export function centerMoveItems(
+  pending: readonly { id: string; pending: number }[],
+  checked: Readonly<Record<string, boolean>>,
+  sessions: Readonly<Record<string, string>>
+): CenterMoveItem[] | undefined {
+  if (selfMoveIsTotal(pending, checked, sessions)) return undefined
+  return pending
+    .filter((p) => checked[p.id])
+    .map((p) => ({
+      packageId: p.id,
+      sessions: Number(sessions[p.id] ?? p.pending),
+    }))
 }
