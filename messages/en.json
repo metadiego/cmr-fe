@@ -1491,6 +1491,35 @@
         "backfill": "Initial assignment",
         "other": "Other"
       }
+    },
+    "centerTransfer": {
+      "open": "Move to another center",
+      "title": "Move to another center",
+      "hint": "Creates or reuses their chart in the destination center and moves their pending treatments there.",
+      "destination": "Destination center",
+      "pickCenter": "Pick the center",
+      "simulating": "Checking what would happen…",
+      "simulateFailed": "The move could not be checked. Try again.",
+      "chartLabel": "Chart in the destination",
+      "chartUse": "Already has a chart in {center} (record {record}): that one is used.",
+      "chartCreate": "A chart is created in {center} with record {record}.",
+      "packagesLabel": "Treatments that move",
+      "noPackages": "No pending treatments; only their chart in {center} is created or used.",
+      "pending": "{n, plural, one {# session pending} other {# sessions pending}}",
+      "sessionsTotal": "Sessions in total",
+      "futureBookings": "Has {n, plural, one {# future booking} other {# future bookings}} in the current center: they do not move; cancel or reschedule them.",
+      "heldByOther": "In {center} that record belongs to someone else ({names}). It has to be checked before moving.",
+      "duplicateCharts": "Has {n} charts in {center}: merge them first.",
+      "mergeHint": "Merging is done from the chart, with «Merge».",
+      "reason": "Reason",
+      "reasonHint": "Optional. It stays in the move history.",
+      "confirm": "Confirm",
+      "done": "Patient moved to {center} (record {record})",
+      "openChart": "Open the chart",
+      "historyTitle": "Center moves",
+      "hopSessions": "{n, plural, one {# session} other {# sessions}}",
+      "hopChartCreated": "new chart",
+      "unnamedTreatment": "Treatment"
     }
   },
   "common": {

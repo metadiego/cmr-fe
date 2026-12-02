@@ -49,6 +49,8 @@ import { OldRecordSuggestionBanner } from "@/components/clientes/old-record-sugg
 import { Panel } from "@/components/kit/panel";
 import { PatientRecordSkeleton } from "@/components/clientes/patient-record-skeleton";
 import { PatientMergeButton } from "@/components/clientes/patient-merge-dialog";
+import { PatientCenterTransferDialog } from "@/components/clientes/patient-center-transfer-dialog";
+import { PatientCenterTransfers } from "@/components/clientes/patient-center-transfers";
 import {
   fullName,
   initials,
@@ -149,6 +151,9 @@ function PacienteDetail({
   const puedeProtocolo = can("tratamiento.cambio_protocolo");
   const puedeAsistencia = can("estadisticas.read");
   const puedeTransferir = can("invoice.transfer");
+  const puedeCambiarCentro = can("patients.center.transfer");
+  const [centerOpen, setCenterOpen] = React.useState(false);
+  const [centerHops, setCenterHops] = React.useState(0);
   const [requestedTab, selectTab] = useTabRoute(PATIENT_TABS);
   // A tab this person may not see (e.g. a shared link to /billing) opens the summary instead.
   const allowed: Record<(typeof PATIENT_TABS.tabs)[number], boolean> = {
@@ -189,7 +194,7 @@ function PacienteDetail({
   const doctorName = (p as unknown as { doctorName?: string | null }).doctorName;
   const canUpdate = can("pacientes.update");
   const canDelete = can("pacientes.delete");
-  const showMore = p.active ? canDelete : canUpdate;
+  const showMore = (p.active ? canDelete : canUpdate) || (p.active && puedeCambiarCentro);
 
   return (
     <div className="space-y-6">
@@ -247,15 +252,20 @@ function PacienteDetail({
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                  {p.active ? (
-                    <DropdownMenuItem variant="destructive" onSelect={() => void deactivate()}>
-                      {t("deactivate")}
-                    </DropdownMenuItem>
-                  ) : (
-                    <DropdownMenuItem onSelect={() => void reactivation.submit()}>
-                      {t("reactivate")}
-                    </DropdownMenuItem>
+                  {p.active && puedeCambiarCentro && (
+                    <DropdownMenuItem onSelect={() => setCenterOpen(true)}>{t("centerTransfer.open")}</DropdownMenuItem>
                   )}
+                  {p.active
+                    ? canDelete && (
+                        <DropdownMenuItem variant="destructive" onSelect={() => void deactivate()}>
+                          {t("deactivate")}
+                        </DropdownMenuItem>
+                      )
+                    : canUpdate && (
+                        <DropdownMenuItem onSelect={() => void reactivation.submit()}>
+                          {t("reactivate")}
+                        </DropdownMenuItem>
+                      )}
                 </DropdownMenuContent>
               </DropdownMenu>
             )}
@@ -325,6 +335,7 @@ function PacienteDetail({
                 <Field label={t("form.aseguradora")} value={p.insurer} />
               </DataCard>
               <FichaPortfolioOwner patientId={p.id} centerId={centroId} />
+              <PatientCenterTransfers patientId={p.id} centerId={centroId} reloadKey={centerHops} />
               <FichaUltimaVisita pacienteId={p.id} />
             </div>
           </div>
@@ -360,6 +371,18 @@ function PacienteDetail({
           </TabsContent>
         )}
       </Tabs>
+      {puedeCambiarCentro && (
+        <PatientCenterTransferDialog
+          open={centerOpen}
+          onOpenChange={setCenterOpen}
+          patientId={p.id}
+          centerId={centroId}
+          onDone={() => {
+            setCenterHops((n) => n + 1);
+            onChanged();
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -1491,6 +1491,35 @@
         "backfill": "Asignación inicial",
         "other": "Otro"
       }
+    },
+    "centerTransfer": {
+      "open": "Pasar a otro centro",
+      "title": "Pasar a otro centro",
+      "hint": "Crea o usa su ficha en el centro destino y le pasa los tratamientos pendientes.",
+      "destination": "Centro destino",
+      "pickCenter": "Elige el centro",
+      "simulating": "Revisando qué pasaría…",
+      "simulateFailed": "No se pudo revisar el traslado. Inténtalo de nuevo.",
+      "chartLabel": "Ficha en el destino",
+      "chartUse": "Ya tiene ficha en {center} (récord {record}): se usa esa.",
+      "chartCreate": "Se crea su ficha en {center} con el récord {record}.",
+      "packagesLabel": "Tratamientos que pasan",
+      "noPackages": "No tiene tratamientos pendientes; solo se crea o usa su ficha en {center}.",
+      "pending": "{n, plural, one {# sesión pendiente} other {# sesiones pendientes}}",
+      "sessionsTotal": "Sesiones en total",
+      "futureBookings": "Tiene {n, plural, one {# cita futura} other {# citas futuras}} en el centro de origen: no se mueven; cancélalas o reagéndalas.",
+      "heldByOther": "En {center} ese récord es de otra persona ({names}). Hay que revisarlo antes de pasarlo.",
+      "duplicateCharts": "Tiene {n} fichas en {center}: fusiónalas primero.",
+      "mergeHint": "La fusión se hace desde la ficha, con «Fusionar».",
+      "reason": "Motivo",
+      "reasonHint": "Opcional. Queda en el historial de traslados.",
+      "confirm": "Confirmar",
+      "done": "Paciente pasado a {center} (récord {record})",
+      "openChart": "Abrir la ficha",
+      "historyTitle": "Traslados de centro",
+      "hopSessions": "{n, plural, one {# sesión} other {# sesiones}}",
+      "hopChartCreated": "ficha nueva",
+      "unnamedTreatment": "Tratamiento"
     }
   },
   "common": {
