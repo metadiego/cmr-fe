@@ -8276,7 +8276,7 @@
     "pendingOnPackage": "That package has a pending transfer: resolve it first.",
     "incoming": {
       "title": "Transfers to accept",
-      "help": "Patient moves and treatments another center sent to one of yours. They only count once accepted.",
+      "help": "Patient moves, treatments and stock another center sent to one of yours. They only count once accepted or received.",
       "listTitle": "{n, plural, one {# pending} other {# pending}}",
       "empty": "No transfers are waiting for your centers.",
       "loadFailed": "The inbox could not be loaded.",

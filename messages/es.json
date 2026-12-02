@@ -8276,7 +8276,7 @@
     "pendingOnPackage": "Ese paquete tiene una transferencia pendiente: resuélvela primero.",
     "incoming": {
       "title": "Transferencias por aceptar",
-      "help": "Pases de pacientes y tratamientos que otro centro envió a uno de los tuyos. Solo cuentan cuando se aceptan.",
+      "help": "Pases de pacientes, tratamientos e inventario que otro centro envió a uno de los tuyos. Solo cuentan cuando se aceptan o se reciben.",
       "listTitle": "{n, plural, one {# pendiente} other {# pendientes}}",
       "empty": "No hay transferencias esperando a tus centros.",
       "loadFailed": "No se pudo cargar la bandeja.",
