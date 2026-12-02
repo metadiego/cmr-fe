@@ -18,6 +18,9 @@ import { getCentrosDondePuedo, getMyCentros, type Centro } from "@/lib/api/cente
 import { apiErrorMessage } from "@/lib/api/errors";
 import { useResource } from "@/hooks/use-resource";
 import { useMe, isAdmin } from "@/hooks/use-me";
+import { useCanInCenter } from "@/hooks/use-can-in-center";
+import { cancelarTransferencia } from "@/lib/api/transferencias";
+import { CloseTransferDialog } from "@/components/transfers/close-transfer-dialog";
 import { canReceiveTransfer, transferClinicName } from "@/lib/inventario/transfer-clinics";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -51,6 +54,7 @@ const ESTADO_VARIANT: Record<string, "default" | "secondary" | "outline" | "dest
 export function TransferenciaRecibir({ id }: { id: string }) {
   const t = useTranslations("transferencias");
   const tc = useTranslations("common");
+  const tRoot = useTranslations();
   const router = useRouter();
 
   const { state, reload } = useResource<TransferenciaDetalle>(
@@ -111,6 +115,11 @@ export function TransferenciaRecibir({ id }: { id: string }) {
   const asking = React.useRef(false);
 
   const esDestino = !!transfer && receivable.includes(transfer.destinationClinicId);
+  // cmr-be #815: the ORIGIN may cancel a pending transfer between centers (inventory.transfer there).
+  const canCancelInSource = useCanInCenter("inventory.transfer", transfer?.sourceClinicId ?? null);
+  const [cancelling, setCancelling] = React.useState(false);
+  const puedeCancelar =
+    !!transfer && !esDestino && transfer.status === "pendiente" && transfer.sourceClinicId !== transfer.destinationClinicId && canCancelInSource === true;
   const puedeRecibir =
     !!transfer &&
     (canReceiveTransfer(transfer, receivable) ||
@@ -275,9 +284,26 @@ export function TransferenciaRecibir({ id }: { id: string }) {
         </div>
       ) : (
         transfer.status === "pendiente" && (
-          <p className="mt-5 text-sm text-muted-foreground">{t("readonlyEnEspera")}</p>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-muted-foreground">{t("readonlyEnEspera")}</p>
+            {puedeCancelar && (
+              <Button variant="outline" disabled={busy} onClick={() => setCancelling(true)}>
+                {tRoot("transfers.incoming.cancelStock")}
+              </Button>
+            )}
+          </div>
         )
       )}
+      <CloseTransferDialog
+        open={cancelling}
+        onOpenChange={setCancelling}
+        title={tRoot("transfers.incoming.cancelStockTitle")}
+        description={tRoot("transfers.incoming.cancelStockBody")}
+        confirmLabel={tRoot("transfers.incoming.cancelStock")}
+        recordKey={id}
+        onConfirm={(reason) => cancelarTransferencia(id, reason, transfer?.sourceClinicId)}
+        onDone={() => leave(tRoot("transfers.incoming.cancelledStock"))}
+      />
 
       {/* Reject (reason). Enter never sends it: only the button does (an outward, irreversible action). */}
       <FormDialog

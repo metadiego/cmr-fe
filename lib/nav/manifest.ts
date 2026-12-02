@@ -111,6 +111,8 @@ export const NAV_MANIFEST: NavEntry[] = [
   { clave: "inventario-recibir", route: "/inventory/receive-purchase", group: "inventory", order: 6 },
   { clave: "inventario-recetas", route: "/inventory/recipes", group: "inventory", order: 7 },
   { clave: "inventario-transferencias", route: "/inventory/transfers", group: "inventory", order: 8 },
+  // The same inbox for whoever receives stock (inventory.receive, cmr-be #815): its own row, under Inventario.
+  { clave: "incoming-transfers-stock", route: "/patients/incoming-transfers", group: "inventory", order: 8.5 },
   { clave: "inventario-viales", route: "/inventory/vials", group: "inventory", order: 9 },
   { clave: "precios", route: "/inventory/prices", group: "inventory", order: 10 },
   // Sales packages per center (handoff paquetes-de-venta, 14-oct-2026). Seeded by the BE under g-inventario.

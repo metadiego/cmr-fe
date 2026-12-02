@@ -1821,7 +1821,8 @@
     "appointmentsDay": "Appointments",
     "functions": "Functions",
     "legacyPackages": "Legacy packages",
-    "incomingTransfers": "Transfers to accept"
+    "incomingTransfers": "Transfers to accept",
+    "incomingTransfersStock": "Transfers to receive"
   },
   "admin": {
     "title": "Administration",
@@ -8294,7 +8295,14 @@
       "reason": "Reason",
       "reasonPlaceholder": "Why…",
       "patientMoveNotice": "A patient move is waiting for you to accept it",
-      "treatmentNotice": "A treatment transfer is waiting for you to accept it"
+      "treatmentNotice": "A treatment transfer is waiting for you to accept it",
+      "kindInventory": "Stock",
+      "quantity": "× {n}",
+      "receive": "Receive",
+      "cancelStock": "Cancel the shipment",
+      "cancelStockTitle": "Cancel the shipment",
+      "cancelStockBody": "The shipment will not reach the destination and the stock goes back to the source warehouse. Write why.",
+      "cancelledStock": "Shipment cancelled"
     }
   }
 }

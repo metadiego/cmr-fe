@@ -102,12 +102,22 @@ export function recibirTransferencia(
     body: JSON.stringify(payload),
   });
 }
+// `tenant`: the DESTINATION clinic when answered from the inbox (the top bar may show another one).
 export function rechazarTransferencia(
   id: string,
   payload: RechazarTransferenciaPayload,
+  tenant?: string,
 ): Promise<Transferencia> {
   return apiFetch<Transferencia>(`/inventory/transfers/${id}/reject`, {
     method: "POST",
     body: JSON.stringify(payload),
-  });
+  }, tenant);
+}
+// The ORIGIN cancels a pending stock transfer between centers (cmr-be #815, inventory.transfer there): the
+// stock goes back to the source warehouse. Reason required.
+export function cancelarTransferencia(id: string, reason: string, tenant?: string): Promise<Transferencia> {
+  return apiFetch<Transferencia>(`/inventory/transfers/${id}/cancel`, {
+    method: "POST",
+    body: JSON.stringify({ reason }),
+  }, tenant);
 }

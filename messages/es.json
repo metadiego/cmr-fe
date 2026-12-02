@@ -1821,7 +1821,8 @@
     "appointmentsDay": "Citas",
     "functions": "Funciones",
     "legacyPackages": "Paquetes del legado",
-    "incomingTransfers": "Transferencias por aceptar"
+    "incomingTransfers": "Transferencias por aceptar",
+    "incomingTransfersStock": "Transferencias por recibir"
   },
   "admin": {
     "title": "Administración",
@@ -8294,7 +8295,14 @@
       "reason": "Motivo",
       "reasonPlaceholder": "Por qué…",
       "patientMoveNotice": "Hay un pase de paciente esperando que lo aceptes",
-      "treatmentNotice": "Hay una transferencia de tratamiento esperando que la aceptes"
+      "treatmentNotice": "Hay una transferencia de tratamiento esperando que la aceptes",
+      "kindInventory": "Inventario",
+      "quantity": "× {n}",
+      "receive": "Recibir",
+      "cancelStock": "Cancelar el envío",
+      "cancelStockTitle": "Cancelar el envío",
+      "cancelStockBody": "El envío no llegará al destino y el stock vuelve al almacén de origen. Escribe por qué.",
+      "cancelledStock": "Envío cancelado"
     }
   }
 }

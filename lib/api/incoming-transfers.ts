@@ -3,6 +3,7 @@ import {
   acceptCenterTransfer,
   closeCenterTransfer,
 } from "./patient-center-transfer"
+import { rechazarTransferencia } from "./transferencias"
 
 // «Transferencias por aceptar» (cmr-be #813, handoff docs/specs/transferencias-entre-centros-con-aceptacion.md):
 // every cross-center patient move or package transfer waits here until someone holding
@@ -10,7 +11,7 @@ import {
 // inbox was empty when the handoff was written): `record` may arrive as `medicalRecordNumber` in v2, so
 // both are read (lib/transfers/incoming.ts).
 
-export type IncomingTransferKind = "patient_move" | "treatment"
+export type IncomingTransferKind = "patient_move" | "treatment" | "inventory"
 
 export type IncomingTransfer = {
   kind: IncomingTransferKind | string
@@ -25,7 +26,8 @@ export type IncomingTransfer = {
     record?: string | null
     medicalRecordNumber?: string | null
   } | null
-  items: { product: string | null; sessions: number }[]
+  /** `sessions` for patient moves and treatments; `quantity` for stock (cmr-be #815, captured live 2-dec). */
+  items: { product: string | null; sessions?: number; quantity?: number }[]
   sessions: number
   reason: string | null
   requestedBy: { staffId: string | null; name: string | null } | null
@@ -64,13 +66,21 @@ export function respondTreatmentTransfer(
   )
 }
 
-/** Answer an inbox row through the endpoint its kind belongs to, in the DESTINATION center. */
+/** Answer an inbox row through the endpoint its kind belongs to, in the DESTINATION center. A stock
+ *  transfer is RECEIVED on its own screen (per-line quantities); here it can only be rejected. */
 export function respondIncoming(
   row: Pick<IncomingTransfer, "kind" | "id" | "destination">,
   action: "accept" | "reject",
   reason?: string
 ): Promise<unknown> {
   const tenant = row.destination.clinicId
+  if (row.kind === "inventory") {
+    if (action === "accept")
+      return Promise.reject(
+        new Error("A stock transfer is received on its own screen")
+      )
+    return rechazarTransferencia(row.id, { reason: reason ?? "" }, tenant)
+  }
   if (row.kind === "patient_move")
     return action === "accept"
       ? acceptCenterTransfer(row.id, tenant)

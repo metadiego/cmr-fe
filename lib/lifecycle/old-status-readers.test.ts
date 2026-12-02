@@ -50,8 +50,9 @@ const UNRELATED_ENUMS: Readonly<Record<string, { hits: number; reason: string }>
     hits: 1,
     reason: "message key of the unpaid amount ('pendiente'), money, not a visit",
   },
+  // 2-dec: 5 -> 6 = the origin's cancel of a pending stock transfer (cmr-be #815).
   "components/inventario/transferencias/transferencia-recibir.tsx": {
-    hits: 5,
+    hits: 6,
     reason: "stock transfer states ('pendiente', 'cancelada'), not a visit",
   },
   "components/inventario/transferencias/transferencias-list.tsx": {

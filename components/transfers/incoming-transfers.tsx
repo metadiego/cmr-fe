@@ -13,7 +13,14 @@ import {
   type IncomingTransfer,
 } from "@/lib/api/incoming-transfers"
 import { toastError } from "@/lib/api/errors"
-import { canAnswer, oldestFirst, recordOf } from "@/lib/transfers/incoming"
+import {
+  ACCEPT_PERMISSION,
+  RECEIVE_PERMISSION,
+  canAnswer,
+  itemAmount,
+  oldestFirst,
+  recordOf,
+} from "@/lib/transfers/incoming"
 import { centersWhere } from "@/hooks/use-can-in-center"
 import { useCan } from "@/hooks/use-can"
 import { useResource } from "@/hooks/use-resource"
@@ -29,8 +36,6 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { PageContainer, PageHeader } from "@/components/ui/page"
 
-export const ACCEPT_PERMISSION = "invoice.transfer.accept"
-
 // «Transferencias por aceptar» (cmr-be #813, handoff docs/specs/transferencias-entre-centros-con-aceptacion.md):
 // one inbox for every patient move and package transfer waiting on a center the person accepts for, oldest
 // first. Accept confirms first; Reject asks for the reason. Each answer goes to the DESTINATION center and
@@ -41,13 +46,32 @@ export function IncomingTransfers() {
   const format = useFormatter()
   const confirm = useConfirm()
   const { can } = useCan()
-  const allowed = can(ACCEPT_PERMISSION)
-
-  const centersRes = useResource(() => centersWhere(ACCEPT_PERMISSION), [])
-  const centers =
-    centersRes.state.kind === "ok" && centersRes.state.data
-      ? centersRes.state.data.map((c) => c.id)
-      : null
+  // Patient moves and treatments are answered with invoice.transfer.accept, stock with inventory.receive
+  // (cmr-be #815); the BE filters each kind by its own permission, so the list asks for the union.
+  const allowed = can(ACCEPT_PERMISSION) || can(RECEIVE_PERMISSION)
+  const centersRes = useResource(
+    () =>
+      Promise.all([
+        centersWhere(ACCEPT_PERMISSION),
+        centersWhere(RECEIVE_PERMISSION),
+      ]).then(([a, r]) =>
+        a === null && r === null
+          ? null
+          : {
+              accept: (a ?? []).map((c) => c.id),
+              receive: (r ?? []).map((c) => c.id),
+            }
+      ),
+    []
+  )
+  const byPerm = centersRes.state.kind === "ok" ? centersRes.state.data : null
+  const centers = byPerm
+    ? [...new Set([...byPerm.accept, ...byPerm.receive])]
+    : null
+  const answerCenters = {
+    [ACCEPT_PERMISSION]: byPerm?.accept ?? null,
+    [RECEIVE_PERMISSION]: byPerm?.receive ?? null,
+  }
   const centersKey = centers?.join(",") ?? ""
   const res = useResource<IncomingTransfer[] | null>(
     () =>
@@ -113,7 +137,9 @@ export function IncomingTransfers() {
           <ul className="divide-y">
             {rows.map((row) => {
               const record = recordOf(row)
-              const answerable = canAnswer(row, centers)
+              const answerable = canAnswer(row, answerCenters)
+              const stock = row.kind === "inventory"
+              const busy = busyId === row.id
               return (
                 <li
                   key={`${row.kind}:${row.id}`}
@@ -130,37 +156,43 @@ export function IncomingTransfers() {
                       <Badge variant="outline">
                         {row.kind === "patient_move"
                           ? t("kindPatientMove")
-                          : t("kindTreatment")}
+                          : stock
+                            ? t("kindInventory")
+                            : t("kindTreatment")}
                       </Badge>
                     </div>
-                    <p>
-                      {row.patient ? (
+                    {row.patient && (
+                      <p>
                         <Link
                           href={`/patients/${row.patient.id}`}
                           className="font-medium text-primary hover:underline"
                         >
                           {row.patient.name ?? "—"}
                         </Link>
-                      ) : (
-                        "—"
-                      )}
-                      {record && (
-                        <span className="ml-1.5 text-xs text-muted-foreground tabular-nums">
-                          #{record}
-                        </span>
-                      )}
-                    </p>
+                        {record && (
+                          <span className="ml-1.5 text-xs text-muted-foreground tabular-nums">
+                            #{record}
+                          </span>
+                        )}
+                      </p>
+                    )}
                     {row.items.length > 0 && (
                       <ul className="text-xs text-muted-foreground">
-                        {row.items.map((it, i) => (
-                          <li key={i} className="tabular-nums">
-                            {it.product ??
-                              tRoot(
-                                "patients.centerTransfer.unnamedTreatment"
-                              )}{" "}
-                            · {t("sessions", { n: it.sessions })}
-                          </li>
-                        ))}
+                        {row.items.map((it, i) => {
+                          const amount = itemAmount(it)
+                          return (
+                            <li key={i} className="tabular-nums">
+                              {it.product ??
+                                tRoot(
+                                  "patients.centerTransfer.unnamedTreatment"
+                                )}{" "}
+                              ·{" "}
+                              {amount.unit === "quantity"
+                                ? t("quantity", { n: amount.n })
+                                : t("sessions", { n: amount.n })}
+                            </li>
+                          )
+                        })}
                       </ul>
                     )}
                     {row.reason && (
@@ -176,7 +208,7 @@ export function IncomingTransfers() {
                         ),
                         who: row.requestedBy?.name ?? "—",
                       })}
-                      {` · ${t("sessions", { n: row.sessions })}`}
+                      {!stock && ` · ${t("sessions", { n: row.sessions })}`}
                     </p>
                   </div>
                   {answerable && (
@@ -184,20 +216,27 @@ export function IncomingTransfers() {
                       <Button
                         variant="outline"
                         size="sm"
-                        disabled={busyId === row.id}
+                        disabled={busy}
                         onClick={() => setRejecting(row)}
                       >
                         {t("reject")}
                       </Button>
-                      <Button
-                        size="sm"
-                        disabled={busyId === row.id}
-                        onClick={() => void accept(row)}
-                      >
-                        {busyId === row.id
-                          ? tRoot("common.saving")
-                          : t("accept")}
-                      </Button>
+                      {stock ? (
+                        // Stock is received on its own screen: per-line quantities and what happens to the rest.
+                        <Button size="sm" asChild>
+                          <Link href={`/inventory/transfers/${row.id}`}>
+                            {t("receive")}
+                          </Link>
+                        </Button>
+                      ) : (
+                        <Button
+                          size="sm"
+                          disabled={busy}
+                          onClick={() => void accept(row)}
+                        >
+                          {busy ? tRoot("common.saving") : t("accept")}
+                        </Button>
+                      )}
                     </div>
                   )}
                 </li>
@@ -212,7 +251,15 @@ export function IncomingTransfers() {
         title={t("rejectTitle")}
         description={
           rejecting
-            ? t("rejectBody", { patient: rejecting.patient?.name ?? "—" })
+            ? t("rejectBody", {
+                patient:
+                  rejecting.patient?.name ??
+                  rejecting.items
+                    .map((it) => it.product)
+                    .filter(Boolean)
+                    .join(", ") ??
+                  "—",
+              })
             : undefined
         }
         confirmLabel={t("reject")}

@@ -185,3 +185,51 @@ La recepción de inventario se acepta de una de estas formas:
 
 Además se puede rechazar algún producto, y de todo queda rastro. El inventario entra al destino y sale del origen justo
 al aceptar.
+
+## Inventario (cmr-be #815, en producción desde el 02-dic ~21:20 AST)
+
+- La misma bandeja `GET /api/v2/transfers/incoming` lista también las transferencias de **inventario** entre
+  centros (`kind: "inventory"`, `patient: null`, ítems con `quantity`). Salen para quien tiene
+  `inventory.receive` en el destino. Cada tipo se filtra por su propio permiso: quien solo tiene
+  `inventory.receive` no ve pases de pacientes, y al revés.
+- Se responden con las puertas de inventario de siempre: `POST /api/v2/inventory/transfers/:id/receive`
+  (total o parcial por línea) y `/reject` `{ motivo }`.
+- **Nuevo:** `POST /api/v2/inventory/transfers/:id/cancel` `{ reason }` para el **origen**
+  (`inventory.transfer` allí): el stock vuelve al almacén de origen.
+- Entre almacenes del **mismo** centro no salen en la bandeja. `requiereRecepcion=false` solo vale dentro
+  de un centro.
+- **Menú:** fila `incoming-transfers` creada en producción (padre `g-agenda`, orden 7, permiso
+  `invoice.transfer.accept`). Quien solo tiene `inventory.receive` no la ve por ahora. Decidir si se añade
+  otra fila o si la pantalla vive también en Inventario.
+
+**Respuesta REAL** (v2, 02-dic, bandeja de Caguas; hay 2 pendientes reales de Bayamón):
+```json
+{ "kind": "inventory", "id": "84402804-…", "requestedAt": "2026-12-02T15:46:45.269Z",
+  "source": { "clinicId": "ef6f…", "center": "CMR Bayamon" },
+  "destination": { "clinicId": "5f98…", "center": "CMR Caguas" },
+  "patient": null,
+  "items": [ { "product": "BPC-157 (vial 10 mg / 5 mL · 2 mg/mL)", "quantity": 13 } ],
+  "sessions": 0, "reason": null,
+  "requestedBy": { "staffId": "3996…", "name": "Susbel Pérez" } }
+```
+
+**Próximo, todavía NO en producción:** el modelo de recepción que pidió el dueño se entregará aparte, con
+su forma real v2. Lo que cambia:
+- el stock se resta del origen **al aceptar**;
+- por línea habrá cantidad recibida, rechazada (con motivo) y faltante;
+- un estado «bajo observación» con nota y una acción para resolverlo.
+
+Spec: `cmr-be/docs/specs/recepcion-de-inventario-al-aceptar.md` (rama `feat/inventory-reception-on-acceptance`).
+No construyan la pantalla de recepción detallada hasta recibir esa forma; Aceptar / Rechazar de hoy funcionan.
+
+## FE: inventario en la bandeja (2-dic-2026)
+
+- La bandeja también se abre con `inventory.receive`. Cada fila solo deja responder con el permiso de su tipo en el
+  centro destino (`lib/transfers/incoming.ts`, `permissionFor`).
+- Las filas de inventario muestran «producto × cantidad». **Recibir** abre la pantalla de siempre,
+  `/inventory/transfers/:id`, con cantidades por línea. **Rechazar** pide motivo y se manda a `/reject` en el centro destino.
+- Origen: en `/inventory/transfers/:id` hay un botón «Cancelar el envío» (motivo obligatorio). Sale si la transferencia
+  está pendiente, es entre centros distintos y se tiene `inventory.transfer` en el centro origen.
+- Menú: `lib/nav/manifest.ts` tiene la clave `incoming-transfers-stock` en Inventario, con la misma ruta. El BE crea la
+  fila con permiso `inventory.receive` y labelKey `nav.incomingTransfersStock`.
+- La pantalla de recepción detallada (bajo observación, rechazo por línea) espera la forma real del BE.

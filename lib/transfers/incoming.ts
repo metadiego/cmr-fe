@@ -25,14 +25,34 @@ export function oldestFirst<T extends { requestedAt: string }>(
     .map((x) => x.r)
 }
 
-/** A row can be answered only by someone holding invoice.transfer.accept in its DESTINATION center.
- *  `acceptCenters` null = not known yet (nothing is offered until it is). */
+export const ACCEPT_PERMISSION = "invoice.transfer.accept"
+export const RECEIVE_PERMISSION = "inventory.receive"
+
+/** The permission that answers a row: stock is received with inventory.receive (cmr-be #815), patient
+ *  moves and treatments with invoice.transfer.accept. */
+export const permissionFor = (kind: string): string =>
+  kind === "inventory" ? RECEIVE_PERMISSION : ACCEPT_PERMISSION
+
+/** A row can be answered only by someone holding its kind's permission in its DESTINATION center.
+ *  `centersByPermission[p]` null/absent = not known yet (nothing is offered until it is). */
 export function canAnswer(
-  row: Pick<IncomingTransfer, "destination">,
-  acceptCenters: readonly string[] | null
+  row: Pick<IncomingTransfer, "destination" | "kind">,
+  centersByPermission: Readonly<
+    Record<string, readonly string[] | null | undefined>
+  >
 ): boolean {
-  return !!acceptCenters && acceptCenters.includes(row.destination.clinicId)
+  const centers = centersByPermission[permissionFor(row.kind)]
+  return !!centers && centers.includes(row.destination.clinicId)
 }
+
+/** A row's line: sessions for patients and treatments, a quantity for stock. */
+export const itemAmount = (it: {
+  sessions?: number
+  quantity?: number
+}): { unit: "sessions" | "quantity"; n: number } =>
+  it.quantity != null && it.sessions == null
+    ? { unit: "quantity", n: Number(it.quantity) || 0 }
+    : { unit: "sessions", n: Number(it.sessions) || 0 }
 
 /** A hop's status; rows written before #813 carry none and were applied. */
 export const hopStatus = (h: {
