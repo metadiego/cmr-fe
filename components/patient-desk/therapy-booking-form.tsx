@@ -188,11 +188,11 @@ export function TherapyBookingForm({
   const loadedDays: Record<string, DaySlots | null> = {};
   for (const [d, v] of Object.entries(avail.days)) if (v !== "error") loadedDays[d] = v;
 
-  // The series time: the one picked, else the first time the whole train fits on the first row's day.
+  // The series time: the one picked, else the first fitting (or, all full, overbookable) time of the first day.
   const [baseTime, setBaseTime] = React.useState("");
   const firstDay = avail.days[baseItems[0]?.date ?? ""];
   const autoTime =
-    firstDay && firstDay !== "error" && firstDay.slots.some((s) => s.free > 0) ? fittedTime(firstDay, "00:00") : "";
+    firstDay && firstDay !== "error" && firstDay.slots.some((s) => s.state !== "unavailable") ? fittedTime(firstDay, "00:00") : "";
   if (!baseTime && autoTime) setBaseTime(autoTime);
   const seriesTime = baseTime || autoTime || "09:00";
 
