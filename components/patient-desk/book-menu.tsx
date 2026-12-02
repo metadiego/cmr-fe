@@ -71,8 +71,12 @@ export function BookMenu({
               return (
                 <React.Fragment key={item.id}>
                   <DropdownMenuItem onSelect={() => setBooking(item)}>{label}</DropdownMenuItem>
-                  <DropdownMenuItem onSelect={() => setViewing(item)}>
-                    {tRoot("deskLists.viewBookings", { label: listLabel })}
+                  {/* listLabel (e.g. "En lista para farmacia") is a status phrase, not a noun — it
+                      reads badly spliced into a sentence ("Citas de En lista para farmacia"), so it
+                      goes underneath as a caption instead of inside deskLists.viewBookings's text. */}
+                  <DropdownMenuItem onSelect={() => setViewing(item)} className="flex-col items-start gap-0">
+                    <span>{tRoot("deskLists.viewBookings")}</span>
+                    <span className="text-xs text-muted-foreground">{listLabel}</span>
                   </DropdownMenuItem>
                 </React.Fragment>
               )

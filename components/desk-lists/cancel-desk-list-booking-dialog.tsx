@@ -16,15 +16,12 @@ import { cancelDeskListBooking } from "@/lib/api/desk-lists";
 export function CancelDeskListBookingDialog({
   booking,
   center,
-  label,
   open,
   onClose,
   onCancelled,
 }: {
   booking: { id: string; patient: { name: string } | null };
   center: string | undefined;
-  /** The list's own label (e.g. "farmacia"), for the title/description. */
-  label: string;
   open: boolean;
   onClose: () => void;
   onCancelled: () => void;
@@ -48,7 +45,7 @@ export function CancelDeskListBookingDialog({
       open={open}
       onOpenChange={(o) => !o && onClose()}
       size="sm"
-      title={t("cancelBookingTitle", { label })}
+      title={t("cancelBookingTitle")}
       description={t("cancelBookingDescription", { name: booking.patient?.name ?? "" })}
       onSubmit={() => {}}
       actions={[{ label: t("bookingsCancel"), variant: "destructive", onClick: () => submit() }]}

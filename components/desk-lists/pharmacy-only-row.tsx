@@ -47,7 +47,7 @@ export function PharmacyOnlyRow({
           <div className="mt-1 flex items-center justify-between gap-2">
             <span className="truncate text-[11px] text-muted-foreground">{tooltip}</span>
             <Button variant="ghost" size="xs" className="shrink-0" onClick={() => setCancelling(true)}>
-              {t("deskLists.cancelBooking", { label })}
+              {t("deskLists.cancelBooking")}
             </Button>
           </div>
         )}
@@ -56,7 +56,6 @@ export function PharmacyOnlyRow({
         <CancelDeskListBookingDialog
           booking={{ id: entry.bookingId, patient: entry.patient }}
           center={center}
-          label={label}
           open
           onClose={() => setCancelling(false)}
           onCancelled={() => {

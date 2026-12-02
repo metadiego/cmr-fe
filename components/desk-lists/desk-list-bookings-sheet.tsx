@@ -5,7 +5,7 @@ import { useTranslations, useFormatter } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { MoreHorizontalIcon } from "@hugeicons/core-free-icons";
 
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { RecordTable, Th, Td, EmptyState, ErrorState, LoadingPanel } from "@/components/kit/panel";
@@ -60,7 +60,8 @@ export function DeskListBookingsSheet({
     <Sheet open onOpenChange={(v) => !v && onClose()}>
       <SheetContent className="flex w-full flex-col overflow-y-auto sm:max-w-2xl">
         <SheetHeader>
-          <SheetTitle>{t("bookingsTitle", { label })}</SheetTitle>
+          <SheetTitle>{t("bookingsTitle")}</SheetTitle>
+          <SheetDescription>{label}</SheetDescription>
         </SheetHeader>
         <div className="flex flex-col gap-3 px-4 pb-4">
           <Input
@@ -74,7 +75,7 @@ export function DeskListBookingsSheet({
           ) : res.state.kind === "fail" ? (
             <ErrorState message={res.state.message} />
           ) : filtered.length === 0 ? (
-            <EmptyState>{t("bookingsEmpty", { label })}</EmptyState>
+            <EmptyState>{t("bookingsEmpty")}</EmptyState>
           ) : (
             <RecordTable
               head={
@@ -109,7 +110,7 @@ export function DeskListBookingsSheet({
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem onSelect={() => setRescheduling(b)}>{t("bookingsReschedule")}</DropdownMenuItem>
                           <DropdownMenuItem variant="destructive" onSelect={() => setCancelling(b)}>
-                            {t("cancelBooking", { label })}
+                            {t("cancelBooking")}
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -138,7 +139,6 @@ export function DeskListBookingsSheet({
         <CancelDeskListBookingDialog
           booking={cancelling}
           center={center}
-          label={label}
           open
           onClose={() => setCancelling(null)}
           onCancelled={() => {
