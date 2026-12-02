@@ -49,7 +49,9 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 // `/print` ES el documento de impresión (recibo, como el print.php del legado): con rail+header
 // alrededor, el navegador tenía que ocultarlos a la hora de imprimir (truco frágil, distinto
 // Chrome/Firefox); sin chrome que ocultar, el documento es SOLO el recibo desde el principio.
-const BARE_PREFIXES = ["/login", "/auth", "/pending", "/print"];
+// `/check-in` is the public self check-in page (cmr-be #798): a patient opens it from a QR, no
+// session at all — the rail/header would try (and fail) to resolve a logged-in user's /auth/me.
+const BARE_PREFIXES = ["/login", "/auth", "/pending", "/print", "/check-in"];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

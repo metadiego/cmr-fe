@@ -33,6 +33,7 @@ import { UbicacionEnVivoWidget as LiveLocationWidget } from "@/components/frontd
 import { MedicosLibresWidget } from "@/components/frontdesk/medicos-libres-widget"
 import { NurseStatusButton } from "@/components/frontdesk/nurse-status-button"
 import { TechnicianStatusButton } from "@/components/frontdesk/technician-status-button"
+import { SelfCheckInQrButton } from "@/components/self-check-in/self-check-in-qr-button"
 import { TherapyBookingForm } from "@/components/patient-desk/therapy-booking-form"
 import { BoardAppointmentModal } from "@/components/tablero/board-appointment-modal"
 import { CentroPicker as CenterPicker } from "@/components/facturacion/centro-picker"
@@ -417,6 +418,7 @@ export function PatientDesk() {
             onChanged={data.refresh}
           />
           <TechnicianStatusButton centro={gate.centro} fecha={date} />
+          <SelfCheckInQrButton centerId={gate.centro} centerName={gate.centroNombre} />
           {/* «Citar» is the same menu in every tab, so the toolbar does not change; in Servicios a
               filtered service is preselected. Hidden without citas.create: it would be empty. */}
           {can("citas.create") && (

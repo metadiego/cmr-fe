@@ -546,6 +546,25 @@
       "no_schedule": "sin horario"
     }
   },
+  "selfCheckIn": {
+    "title": "Autoregistro",
+    "searchLabel": "Teléfono o récord",
+    "searchPlaceholder": "Escribe tu teléfono o récord",
+    "searchButton": "Buscar",
+    "noResults": "No encontramos a nadie con ese dato. Intenta de nuevo o pasa por recepción.",
+    "pickTitle": "¿Quién eres?",
+    "backToSearch": "Buscar otra vez",
+    "noTime": "Sin hora",
+    "arriveButton": "Llegué",
+    "nothingToday": "No tienes citas hoy. Pase por recepción.",
+    "welcome": "¡Gracias, {name}! Ya estás en lista. Te llamaremos.",
+    "alreadyHere": "Ya estabas en lista.",
+    "qrExpired": "Este código ya no es válido. Pase por recepción.",
+    "off": "El autoregistro no está disponible en este centro. Pase por recepción.",
+    "printQr": "Imprimir QR del día",
+    "qrPrintTitle": "Autoregistro del paciente",
+    "qrPrintInstruction": "Escanee este código con su teléfono para avisar que llegó."
+  },
   "tableroBoard": {
     "live": "En vivo",
     "testimonioTooltip": "Posible testimonio",

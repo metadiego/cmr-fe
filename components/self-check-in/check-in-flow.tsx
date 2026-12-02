@@ -1,0 +1,181 @@
+"use client";
+
+import * as React from "react";
+import { useTranslations } from "next-intl";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { CheckmarkCircle02Icon, Clock01Icon, Stethoscope02Icon } from "@hugeicons/core-free-icons";
+
+import {
+  lookupSelfCheckIn,
+  markSelfCheckInArrival,
+  type SelfCheckInArriveResult,
+  type SelfCheckInItem,
+  type SelfCheckInPatient,
+} from "@/lib/api/self-check-in";
+import { apiErrorLabel } from "@/lib/api/errors";
+import { selfCheckInQueryParam } from "@/lib/self-check-in/query-kind";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+type Step =
+  | { kind: "search" }
+  | { kind: "pick"; results: SelfCheckInPatient[] }
+  | { kind: "today"; patient: SelfCheckInPatient }
+  | { kind: "done"; result: SelfCheckInArriveResult };
+
+// The public self check-in page (cmr-be #798, handoff .personal/handoff-autoregistro-qr-diario.md
+// §FE.2): the patient scans the front desk's printed QR on their OWN phone, no login at all. Three
+// steps — search by phone/record, pick themselves if the search found more than one, confirm
+// "Llegué" — then a plain thank-you. `c`/`t` ride every call (the QR's own identity), never a
+// session: lib/api/self-check-in.ts's public* functions carry no auth header by design.
+export function CheckInFlow({ c, t }: { c: string; t: string }) {
+  const tr = useTranslations("selfCheckIn");
+  const tRoot = useTranslations();
+  const [step, setStep] = React.useState<Step>({ kind: "search" });
+  const [query, setQuery] = React.useState("");
+  const [busy, setBusy] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
+
+  async function search(e: React.FormEvent) {
+    e.preventDefault();
+    const value = query.trim();
+    if (!value) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const results = await lookupSelfCheckIn(c, t, selfCheckInQueryParam(value));
+      if (results.length === 0) setError(tr("noResults"));
+      else if (results.length === 1) setStep({ kind: "today", patient: results[0] });
+      else setStep({ kind: "pick", results });
+    } catch (err) {
+      setError(apiErrorLabel(err, tRoot));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function arrive(patient: SelfCheckInPatient) {
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await markSelfCheckInArrival(c, t, patient.patientId);
+      setStep({ kind: "done", result });
+    } catch (err) {
+      setError(apiErrorLabel(err, tRoot));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function reset() {
+    setStep({ kind: "search" });
+    setQuery("");
+    setError(null);
+  }
+
+  return (
+    <div className="mx-auto w-full max-w-sm space-y-5">
+      {error && (
+        <p className="rounded-md border border-destructive/30 bg-destructive/10 px-4 py-3 text-base text-destructive">
+          {error}
+        </p>
+      )}
+
+      {step.kind === "search" && (
+        <form onSubmit={search} className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="ci-query" className="text-base">
+              {tr("searchLabel")}
+            </Label>
+            <Input
+              id="ci-query"
+              inputMode="tel"
+              autoFocus
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={tr("searchPlaceholder")}
+              className="h-14 text-lg"
+            />
+          </div>
+          <Button type="submit" size="lg" className="h-14 w-full text-lg" disabled={busy || !query.trim()}>
+            {busy ? tRoot("common.loading") : tr("searchButton")}
+          </Button>
+        </form>
+      )}
+
+      {step.kind === "pick" && (
+        <div className="space-y-3">
+          <p className="text-base font-medium">{tr("pickTitle")}</p>
+          {step.results.map((p) => (
+            <button
+              key={p.patientId}
+              type="button"
+              onClick={() => setStep({ kind: "today", patient: p })}
+              className="w-full rounded-lg border bg-card px-4 py-4 text-left text-lg font-medium shadow-xs hover:bg-muted/50"
+            >
+              {p.name}
+            </button>
+          ))}
+          <button type="button" onClick={reset} className="text-sm text-muted-foreground underline underline-offset-2">
+            {tr("backToSearch")}
+          </button>
+        </div>
+      )}
+
+      {step.kind === "today" && (
+        <div className="space-y-4">
+          <p className="text-lg font-semibold">{step.patient.name}</p>
+          {step.patient.items.length === 0 ? (
+            <p className="rounded-md border border-dashed px-4 py-6 text-center text-base text-muted-foreground">
+              {tr("nothingToday")}
+            </p>
+          ) : (
+            <>
+              <ul className="space-y-2">
+                {step.patient.items.map((item, i) => (
+                  <TodayItemRow key={i} item={item} />
+                ))}
+              </ul>
+              <Button size="lg" className="h-14 w-full text-lg" onClick={() => arrive(step.patient)} disabled={busy}>
+                {busy ? tRoot("common.loading") : tr("arriveButton")}
+              </Button>
+            </>
+          )}
+          <button type="button" onClick={reset} className="text-sm text-muted-foreground underline underline-offset-2">
+            {tr("backToSearch")}
+          </button>
+        </div>
+      )}
+
+      {step.kind === "done" && (
+        <div className="space-y-4 text-center">
+          <HugeiconsIcon icon={CheckmarkCircle02Icon} className="mx-auto size-14 text-success" />
+          <p className="text-xl font-semibold">
+            {step.result.alreadyHere ? tr("alreadyHere") : tr("welcome", { name: step.result.name })}
+          </p>
+          <button type="button" onClick={reset} className="text-sm text-muted-foreground underline underline-offset-2">
+            {tr("backToSearch")}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function TodayItemRow({ item }: { item: SelfCheckInItem }) {
+  const tr = useTranslations("selfCheckIn");
+  return (
+    <li className="flex items-center gap-3 rounded-lg border bg-card px-4 py-3 shadow-xs">
+      <HugeiconsIcon icon={item.kind === "medical" ? Stethoscope02Icon : Clock01Icon} className="size-5 shrink-0 text-muted-foreground" />
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-base font-medium">{item.label}</p>
+        <p className="text-sm text-muted-foreground">
+          {item.time ?? tr("noTime")}
+          {item.doctor ? ` · ${item.doctor}` : ""}
+        </p>
+      </div>
+      {item.arrived && <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-5 shrink-0 text-success" />}
+    </li>
+  );
+}

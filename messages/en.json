@@ -546,6 +546,25 @@
       "no_schedule": "no hours"
     }
   },
+  "selfCheckIn": {
+    "title": "Self check-in",
+    "searchLabel": "Phone or record",
+    "searchPlaceholder": "Type your phone or record number",
+    "searchButton": "Search",
+    "noResults": "We couldn't find anyone with that. Try again or check in at the front desk.",
+    "pickTitle": "Who are you?",
+    "backToSearch": "Search again",
+    "noTime": "No time",
+    "arriveButton": "I'm here",
+    "nothingToday": "You have no appointments today. Check in at the front desk.",
+    "welcome": "Thanks, {name}! You're on the list. We'll call you.",
+    "alreadyHere": "You were already on the list.",
+    "qrExpired": "This code is no longer valid. Check in at the front desk.",
+    "off": "Self check-in isn't available at this center. Check in at the front desk.",
+    "printQr": "Print today's QR",
+    "qrPrintTitle": "Patient self check-in",
+    "qrPrintInstruction": "Scan this code with your phone to let us know you've arrived."
+  },
   "tableroBoard": {
     "live": "Live",
     "testimonioTooltip": "Possible testimonial",
