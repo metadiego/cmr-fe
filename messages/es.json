@@ -4457,6 +4457,14 @@
     },
     "noClinicToCreate": "No tienes un centro donde crear plantillas."
   },
+  "alerta": {
+    "tipo": {
+      "transferencia_recepcion": "Transferencia por recibir",
+      "transferencia_enviada": "Transferencia enviada (pendiente de recepción)",
+      "transferencia_observacion": "Transferencia en observación",
+      "transferencia_observacion_origen": "Transferencia en observación (faltante reservado)"
+    }
+  },
   "fac": {
     "col": {
       "producto": "Producto",

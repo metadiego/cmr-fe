@@ -4457,6 +4457,14 @@
     },
     "noClinicToCreate": "You have no center to create templates in."
   },
+  "alerta": {
+    "tipo": {
+      "transferencia_recepcion": "Transfer to receive",
+      "transferencia_enviada": "Transfer sent (pending receipt)",
+      "transferencia_observacion": "Transfer under observation",
+      "transferencia_observacion_origen": "Transfer under observation (shortage held)"
+    }
+  },
   "fac": {
     "col": {
       "producto": "Product",
