@@ -34,6 +34,21 @@ export function getDeskListsToday(centerId: string): Promise<DeskListToday[]> {
   return apiFetch<DeskListToday[]>(`/desk-lists/today?centerIds=${centerId}`, {}, centerId);
 }
 
+// --- Surfaces (cmr-be #822, handoff .personal/handoff-visor-farmacia-en-facturacion.md): a desk list
+// can be shown elsewhere than patient-desk — e.g. "billing" — per center. Only lists a center turned ON
+// for that surface come back; empty = show nothing there.
+
+/** Permission: desk_lists.read or frontdesk.read. Same shape as `today`, already in attention order
+ *  (in-clinic first, then arrival) — never re-sort. */
+export function getDeskListsViewer(surface: string, centerId: string): Promise<DeskListToday[]> {
+  return apiFetch<DeskListToday[]>(`/desk-lists/viewer/${surface}?centerIds=${centerId}`, {}, centerId);
+}
+
+/** Permission: desk_lists.manage. Turns a list on/off for a surface (e.g. "billing") at ONE center. */
+export function updateDeskListSurface(slug: string, surface: string, on: boolean, centerId: string): Promise<void> {
+  return apiFetch<void>(`/desk-lists/${slug}/surfaces/${surface}?centerIds=${centerId}`, { method: "PUT", body: JSON.stringify({ on }) }, centerId);
+}
+
 export interface DeskListMembership {
   slug: string;
   patientId: string;

@@ -581,6 +581,12 @@
     "bookingsReschedule": "Reagendar",
     "bookingsCancel": "Cancelar",
     "menu": "Más acciones",
+    "viewerCount": "{n, plural, one {# paciente} other {# pacientes}}",
+    "viewerEmpty": "No hay nadie en esta lista ahora.",
+    "viewerRemove": "Quitar de la lista",
+    "viewerPharmacyOnly": "Solo farmacia",
+    "viewerBooked": "Citado",
+    "viewerEnteredAt": "Entró a las {time}",
     "status": {
       "booked": "Citada",
       "cancelled": "Cancelada"

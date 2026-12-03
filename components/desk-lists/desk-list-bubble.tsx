@@ -4,19 +4,26 @@ import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import type { DeskListView } from "@/hooks/use-desk-lists-today";
+import type { DeskListToday } from "@/lib/api/desk-lists";
 import { deskListIcon, deskListColorClass } from "@/components/desk-lists/registry";
 import { Tooltip } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
-// One icon+count bubble per active desk list (cmr-be #804) — purely a filter, it never adds/removes
-// anyone (that's the patient header's own checkbox). Hidden at count 0, same as the self-check-in
-// badge. Data-driven: the slug/label/icon/color all come from `list`, nothing hardcoded per list type.
+/** What the bubble actually needs — both `DeskListView` (patient-desk's filter) and the raw
+ *  `DeskListToday` (the billing viewer, which has no filtered view of its own) satisfy this. */
+export type DeskListPill = Pick<DeskListView | DeskListToday, "slug" | "labelKey" | "icon" | "color" | "count">;
+
+// One icon+count bubble per active desk list (cmr-be #804) — purely a toggle, it never adds/removes
+// anyone (that's the patient header's own checkbox). What `onToggle` DOES is the caller's: patient-desk
+// filters its rows, the billing viewer (cmr-be #822) opens the list's side panel instead. Hidden at
+// count 0, same as the self-check-in badge. Data-driven: the slug/label/icon/color all come from
+// `list`, nothing hardcoded per list type.
 export function DeskListBubble({
   list,
   active,
   onToggle,
 }: {
-  list: DeskListView;
+  list: DeskListPill;
   active: boolean;
   onToggle: () => void;
 }) {
