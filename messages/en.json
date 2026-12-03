@@ -838,6 +838,8 @@
       "bookable": "Bookable at this center",
       "bookableHint": "Adds \"Book {label}\" to patient-desk's Citar menu, only at the active center.",
       "notBookingType": "This list can't be booked (no bookingLabelKey in the catalog).",
+      "billingVisible": "Visible in Billing",
+      "billingVisibleHint": "Shows \"{label}\" on Facturación general's floating viewer, only at the active center.",
       "colorName": {
         "violet": "Violet",
         "blue": "Blue",

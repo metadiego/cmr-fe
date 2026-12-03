@@ -13,6 +13,8 @@ import {
   deleteDeskList,
   updateDeskListBookable,
   getBookableDeskLists,
+  updateDeskListSurface,
+  getDeskListsSurfaces,
   type DeskListCatalogItem,
 } from "@/lib/api/desk-lists";
 import { deskListIcon, deskListColorClass, DESK_LIST_ICON_KEYS, DESK_LIST_COLOR_KEYS } from "@/components/desk-lists/registry";
@@ -47,6 +49,13 @@ export default function DeskListsAdminPage() {
     [gate.centro],
   );
   const bookableSlugs = bookableRes.state.kind === "ok" ? bookableRes.state.data : new Set<string>();
+  // "Visible en Facturación" (cmr-be #822/#823): same shape of question as bookable above, for the
+  // "billing" surface instead — a separate GET since a list can be on for one surface and off for another.
+  const billingRes = useResource<Set<string>>(
+    () => (gate.centro ? getDeskListsSurfaces("billing", gate.centro).then((items) => new Set(items.filter((i) => i.on).map((i) => i.slug))) : Promise.resolve(new Set<string>())),
+    [gate.centro],
+  );
+  const billingSlugs = billingRes.state.kind === "ok" ? billingRes.state.data : new Set<string>();
   const [editing, setEditing] = React.useState<DeskListCatalogItem | "new" | null>(null);
 
   return (
@@ -87,10 +96,12 @@ export default function DeskListsAdminPage() {
                   list={l}
                   center={gate.centro}
                   bookable={bookableSlugs.has(l.slug)}
+                  billingVisible={billingSlugs.has(l.slug)}
                   onEdit={() => setEditing(l)}
                   onChanged={() => {
                     reload();
                     bookableRes.refresh();
+                    billingRes.refresh();
                   }}
                 />
               ))}
@@ -116,6 +127,7 @@ function ListRow({
   list,
   center,
   bookable,
+  billingVisible,
   onEdit,
   onChanged,
 }: {
@@ -123,6 +135,8 @@ function ListRow({
   center: string | undefined;
   /** Is "Citar …" switched on for THIS list at the active center right now. */
   bookable: boolean;
+  /** Is this list turned on for the "billing" surface (cmr-be #822) at the active center right now. */
+  billingVisible: boolean;
   onEdit: () => void;
   onChanged: () => void;
 }) {
@@ -131,6 +145,7 @@ function ListRow({
   const confirm = useConfirm();
   const [busy, setBusy] = React.useState(false);
   const [bookableBusy, setBookableBusy] = React.useState(false);
+  const [billingBusy, setBillingBusy] = React.useState(false);
   const label = tRoot.has(list.labelKey) ? tRoot(list.labelKey) : list.slug;
 
   async function toggleActive(v: boolean) {
@@ -164,6 +179,20 @@ function ListRow({
     }
   }
 
+  async function toggleBillingVisible(v: boolean) {
+    if (!center) return;
+    setBillingBusy(true);
+    try {
+      await updateDeskListSurface(list.slug, "billing", v, center);
+      toast.success(t("updated"));
+      onChanged();
+    } catch (err) {
+      toastError(err, tRoot);
+    } finally {
+      setBillingBusy(false);
+    }
+  }
+
   return (
     <div className="flex items-center gap-3 px-4 py-3">
       <span className={"inline-flex size-8 shrink-0 items-center justify-center rounded-full border " + deskListColorClass(list.color)}>
@@ -181,6 +210,12 @@ function ListRow({
           <Switch checked={bookable} disabled={bookableBusy || !center} onCheckedChange={toggleBookable} aria-label={t("bookable")} />
         </label>
       )}
+      {/* cmr-be #822/#823: any active list can be shown on Facturación general's floating viewer,
+          per center — independent of whether it's also bookable. */}
+      <label className="flex items-center gap-1.5 text-xs text-muted-foreground" title={t("billingVisibleHint", { label })}>
+        {t("billingVisible")}
+        <Switch checked={billingVisible} disabled={billingBusy || !center} onCheckedChange={toggleBillingVisible} aria-label={t("billingVisible")} />
+      </label>
       <Button variant="outline" size="sm" onClick={onEdit}>{t("edit")}</Button>
       <Switch checked={list.active} disabled={busy} onCheckedChange={toggleActive} aria-label={t("active")} />
     </div>

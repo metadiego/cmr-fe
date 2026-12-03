@@ -49,6 +49,22 @@ export function updateDeskListSurface(slug: string, surface: string, on: boolean
   return apiFetch<void>(`/desk-lists/${slug}/surfaces/${surface}?centerIds=${centerId}`, { method: "PUT", body: JSON.stringify({ on }) }, centerId);
 }
 
+export interface DeskListSurfaceState {
+  clinicId: string;
+  slug: string;
+  labelKey: string;
+  icon: string;
+  color: string;
+  surface: string;
+  on: boolean;
+}
+
+/** Permission: desk_lists.manage (cmr-be #823). Every active list's CURRENT on/off state for a surface
+ *  at ONE center — mirrors getBookableDeskLists, for the Configuración switch to read before it writes. */
+export function getDeskListsSurfaces(surface: string, centerId: string): Promise<DeskListSurfaceState[]> {
+  return apiFetch<DeskListSurfaceState[]>(`/desk-lists/surfaces/${surface}?centerIds=${centerId}`, {}, centerId);
+}
+
 export interface DeskListMembership {
   slug: string;
   patientId: string;

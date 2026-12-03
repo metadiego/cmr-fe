@@ -838,6 +838,8 @@
       "bookable": "Citable en este centro",
       "bookableHint": "Agrega «Citar {label}» al menú Citar de patient-desk, solo en el centro activo.",
       "notBookingType": "Esta lista no se puede citar (sin bookingLabelKey en el catálogo).",
+      "billingVisible": "Visible en Facturación",
+      "billingVisibleHint": "Muestra «{label}» en el visor flotante de Facturación general, solo en el centro activo.",
       "colorName": {
         "violet": "Violeta",
         "blue": "Azul",
