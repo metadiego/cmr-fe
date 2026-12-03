@@ -14,8 +14,8 @@ import {
 import { apiErrorLabel } from "@/lib/api/errors";
 import { selfCheckInSummaryKind } from "@/lib/self-check-in/items-summary";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PhoneInput } from "@/components/kit/phone-input";
 
 type Step =
   | { kind: "search" }
@@ -40,8 +40,8 @@ export function CheckInFlow({ c, t }: { c: string; t: string }) {
 
   async function search(e: React.FormEvent) {
     e.preventDefault();
-    const phone = query.replace(/\D/g, "");
-    if (!phone) return;
+    const phone = query;
+    if (phone.length < 10) return;
     setBusy(true);
     setError(null);
     try {
@@ -89,18 +89,16 @@ export function CheckInFlow({ c, t }: { c: string; t: string }) {
             <Label htmlFor="ci-query" className="text-base">
               {tr("searchLabel")}
             </Label>
-            <Input
+            <PhoneInput
               id="ci-query"
-              type="tel"
-              inputMode="tel"
               autoFocus
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onValueChange={setQuery}
               placeholder={tr("searchPlaceholder")}
               className="h-16 text-xl tracking-wide"
             />
           </div>
-          <Button type="submit" size="lg" className="h-14 w-full text-lg" disabled={busy || query.replace(/\D/g, "").length < 7}>
+          <Button type="submit" size="lg" className="h-14 w-full text-lg" disabled={busy || query.length < 10}>
             {busy ? tRoot("common.loading") : tr("searchButton")}
           </Button>
         </form>
