@@ -1201,6 +1201,7 @@
     "searchPatient": "Search patient by name or ID…",
     "searching": "Searching…",
     "noPatients": "No matches.",
+    "record": "Record {record}",
     "form": {
       "title": "New appointment",
       "help": "Pick the patient, type and date. A doctor is requested depending on the type.",

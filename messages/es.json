@@ -1201,6 +1201,7 @@
     "searchPatient": "Buscar paciente por nombre o ID…",
     "searching": "Buscando…",
     "noPatients": "Sin coincidencias.",
+    "record": "Récord {record}",
     "form": {
       "title": "Nueva cita",
       "help": "Selecciona el paciente, el tipo y la fecha. El médico se pide según el tipo.",
