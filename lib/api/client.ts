@@ -100,6 +100,10 @@ async function rawRequest<T>(
   tenant?: string | null,
 ): Promise<ApiEnvelope<T> | null> {
   // Una corrida de la petición con los headers de auth frescos del momento.
+  // Un body FormData (multipart, p. ej. adjuntar una imagen) necesita su PROPIO Content-Type con el
+  // boundary, que el navegador calcula solo — fijarlo a mano (o dejar el "application/json" por
+  // defecto) rompe el parseo en el BE. Se omite por completo para que fetch lo ponga él mismo.
+  const isForm = typeof FormData !== "undefined" && init.body instanceof FormData;
   const doFetch = async () => {
     const auth = await authHeaders(tenant);
     const res = await fetch(`${env.API_BASE_URL}${path}`, {
@@ -109,7 +113,7 @@ async function rawRequest<T>(
       cache: "no-store",
       ...init,
       headers: {
-        "Content-Type": "application/json",
+        ...(isForm ? {} : { "Content-Type": "application/json" }),
         ...auth,
         ...init.headers,
       },

@@ -8356,5 +8356,31 @@
     "trailTitle": "Trail",
     "receivedAt": "Received",
     "resolvedAt": "Observation resolved"
+  },
+  "whatsapp": {
+    "dialogTitle": "Send by WhatsApp",
+    "recipients": "Recipients",
+    "emptyRecipients": "No recipients yet",
+    "noRecipients": "Add at least one recipient",
+    "numberPlaceholder": "Number (e.g. 17875551234)",
+    "add": "Add",
+    "remove": "Remove",
+    "group": "Group",
+    "groupPlaceholder": "Pick a group",
+    "caption": "Caption",
+    "remember": "Remember for this center",
+    "send": "Send",
+    "sentOk": "Sent by WhatsApp",
+    "stillQueued": "Queued — it'll go out once WhatsApp is available",
+    "sendFailed": "Could not send by WhatsApp",
+    "noImage": "Could not capture the image",
+    "badRecipient": "That number or group isn't valid",
+    "badImage": "Could not prepare the image to send",
+    "messageNotFound": "That send was not found",
+    "unavailable": {
+      "noRelay": "The WhatsApp server isn't connected",
+      "stale": "The WhatsApp server isn't responding",
+      "sessionDown": "The WhatsApp session is closed; it needs to be relinked"
+    }
   }
 }

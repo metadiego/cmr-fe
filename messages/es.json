@@ -8356,5 +8356,31 @@
     "trailTitle": "Rastro",
     "receivedAt": "Recibida",
     "resolvedAt": "Observación resuelta"
+  },
+  "whatsapp": {
+    "dialogTitle": "Enviar por WhatsApp",
+    "recipients": "Destinatarios",
+    "emptyRecipients": "Sin destinatarios todavía",
+    "noRecipients": "Agrega al menos un destinatario",
+    "numberPlaceholder": "Número (ej. 17875551234)",
+    "add": "Agregar",
+    "remove": "Quitar",
+    "group": "Grupo",
+    "groupPlaceholder": "Elige un grupo",
+    "caption": "Pie de imagen",
+    "remember": "Recordar para este centro",
+    "send": "Enviar",
+    "sentOk": "Enviado por WhatsApp",
+    "stillQueued": "En cola, saldrá en cuanto WhatsApp esté disponible",
+    "sendFailed": "No se pudo enviar por WhatsApp",
+    "noImage": "No se pudo capturar la imagen",
+    "badRecipient": "Ese número o grupo no es válido",
+    "badImage": "No se pudo preparar la imagen para enviar",
+    "messageNotFound": "No se encontró ese envío",
+    "unavailable": {
+      "noRelay": "El servidor de WhatsApp no está conectado",
+      "stale": "El servidor de WhatsApp no responde",
+      "sessionDown": "La sesión de WhatsApp está cerrada: hay que volver a vincularla"
+    }
   }
 }
