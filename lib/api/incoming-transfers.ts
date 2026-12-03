@@ -51,6 +51,23 @@ export async function listIncomingTransfers(
   return Array.isArray(res) ? (res as IncomingTransfer[]) : []
 }
 
+/** The outbox for the given centers: what they sent and still waits on the other center's answer
+ *  (cmr-be #820). Read-only — same row shape as `incoming`, filtered by the ORIGIN instead. */
+export async function listOutgoingTransfers(
+  centerIds: readonly string[],
+  tenant?: string
+): Promise<IncomingTransfer[]> {
+  const qs = centerIds.length
+    ? `?centerIds=${centerIds.map(encodeURIComponent).join(",")}`
+    : ""
+  const res: unknown = await apiFetch(
+    `/transfers/outgoing${qs}`,
+    undefined,
+    tenant
+  )
+  return Array.isArray(res) ? (res as IncomingTransfer[]) : []
+}
+
 /** POST /transfers/:id/accept|reject|cancel — a loose package transfer (not part of a patient move). */
 export function respondTreatmentTransfer(
   id: string,

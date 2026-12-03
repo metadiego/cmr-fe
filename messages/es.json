@@ -8307,7 +8307,9 @@
       "cancelStockTitle": "Cancelar el envío",
       "cancelStockBody": "El envío no llegará al destino y el stock vuelve al almacén de origen. Escribe por qué.",
       "cancelledStock": "Envío cancelado",
-      "resolve": "Resolver"
+      "resolve": "Resolver",
+      "outgoingTitle": "Enviadas · pendiente de aceptar la recepción",
+      "outgoingPending": "Pendiente de aceptar la recepción"
     }
   },
   "stockReception": {

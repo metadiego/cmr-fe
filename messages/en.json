@@ -8307,7 +8307,9 @@
       "cancelStockTitle": "Cancel the shipment",
       "cancelStockBody": "The shipment will not reach the destination and the stock goes back to the source warehouse. Write why.",
       "cancelledStock": "Shipment cancelled",
-      "resolve": "Resolve"
+      "resolve": "Resolve",
+      "outgoingTitle": "Sent · waiting on the other center to accept",
+      "outgoingPending": "Waiting on the other center to accept"
     }
   },
   "stockReception": {

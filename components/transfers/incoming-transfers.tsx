@@ -9,6 +9,7 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 
 import {
   listIncomingTransfers,
+  listOutgoingTransfers,
   respondIncoming,
   type IncomingTransfer,
 } from "@/lib/api/incoming-transfers"
@@ -21,6 +22,8 @@ import {
   oldestFirst,
   recordOf,
 } from "@/lib/transfers/incoming"
+import { clinicFilterChoice, topBarSelection } from "@/lib/clinic-read-scope"
+import { getActiveCentro, isClinicViewAll } from "@/lib/tenant"
 import { centersWhere } from "@/hooks/use-can-in-center"
 import { useCan } from "@/hooks/use-can"
 import { useResource } from "@/hooks/use-resource"
@@ -37,10 +40,110 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { PageContainer, PageHeader } from "@/components/ui/page"
 
+type T = ReturnType<typeof useTranslations>
+
+/** One compact row, shared by the inbox and the read-only outbox below it: source → destination, kind,
+ *  patient, lines, reason, who/when asked. `right` is the inbox's actions or the outbox's status badge. */
+function TransferRow({
+  row,
+  t,
+  tRoot,
+  format,
+  right,
+}: {
+  row: IncomingTransfer
+  t: T
+  tRoot: T
+  format: ReturnType<typeof useFormatter>
+  right?: React.ReactNode
+}) {
+  const record = recordOf(row)
+  const stock = row.kind === "inventory"
+  const observed = row.status === "en_observacion"
+  return (
+    <li className="flex flex-col gap-3 px-5 py-4 lg:flex-row lg:items-start lg:justify-between">
+      <div className="min-w-0 space-y-1 text-sm">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span>{row.source.center ?? "—"}</span>
+          <HugeiconsIcon
+            icon={ArrowRight01Icon}
+            className="size-3.5 text-muted-foreground"
+          />
+          <span>{row.destination.center ?? "—"}</span>
+          <Badge variant="outline">
+            {row.kind === "patient_move"
+              ? t("kindPatientMove")
+              : stock
+                ? t("kindInventory")
+                : t("kindTreatment")}
+          </Badge>
+          {observed && <StatusBadge kind="stockTransfer" value={row.status} />}
+        </div>
+        {row.patient && (
+          <p>
+            <Link
+              href={`/patients/${row.patient.id}`}
+              className="font-medium text-primary hover:underline"
+            >
+              {row.patient.name ?? "—"}
+            </Link>
+            {record && (
+              <span className="ml-1.5 text-xs text-muted-foreground tabular-nums">
+                #{record}
+              </span>
+            )}
+          </p>
+        )}
+        {row.items.length > 0 && (
+          <ul className="text-xs text-muted-foreground">
+            {row.items.map((it, i) => {
+              const amount = itemAmount(it)
+              return (
+                <li key={i} className="tabular-nums">
+                  {it.product ?? tRoot("patients.centerTransfer.unnamedTreatment")}{" "}
+                  ·{" "}
+                  {amount.unit === "quantity"
+                    ? t("quantity", { n: amount.n })
+                    : t("sessions", { n: amount.n })}
+                </li>
+              )
+            })}
+          </ul>
+        )}
+        {row.reason && (
+          <p className="text-xs text-muted-foreground">{row.reason}</p>
+        )}
+        <p className="text-xs text-muted-foreground tabular-nums">
+          {t("requested", {
+            when: format.dateTime(new Date(row.requestedAt), "dateAndTime"),
+            who: row.requestedBy?.name ?? "—",
+          })}
+          {!stock && ` · ${t("sessions", { n: row.sessions })}`}
+        </p>
+      </div>
+      {right}
+    </li>
+  )
+}
+
+/** The outbox's badge: what the SENDING center sees instead of Recibir/Rechazar — read-only
+ *  (cmr-be #820). */
+function OutgoingBadge({ row, t }: { row: IncomingTransfer; t: T }) {
+  if (row.status === "en_observacion")
+    return <StatusBadge kind="stockTransfer" value={row.status} />
+  return (
+    <Badge variant="warning" className="shrink-0">
+      {t("outgoingPending")}
+    </Badge>
+  )
+}
+
 // «Transferencias por aceptar» (cmr-be #813, handoff docs/specs/transferencias-entre-centros-con-aceptacion.md):
 // one inbox for every patient move and package transfer waiting on a center the person accepts for, oldest
 // first. Accept confirms first; Reject asks for the reason. Each answer goes to the DESTINATION center and
-// reloads the list (an already-answered row answers notPending, which also reloads).
+// reloads the list (an already-answered row answers notPending, which also reloads). Below it, a read-only
+// outbox (cmr-be #820): what the SAME centers sent and still waits on the other side — never Recibir/
+// Rechazar there, since that center is the one SENDING, not the one answering.
 export function IncomingTransfers() {
   const t = useTranslations("transfers.incoming")
   const tRoot = useTranslations()
@@ -73,16 +176,26 @@ export function IncomingTransfers() {
     [ACCEPT_PERMISSION]: byPerm?.accept ?? null,
     [RECEIVE_PERMISSION]: byPerm?.receive ?? null,
   }
-  const centersKey = centers?.join(",") ?? ""
+  // The inbox always respects the top bar (Bayamón / Caguas / Ambos), never every readable center
+  // regardless of it (cmr-be #820): an admin on one center must not see the OTHER center's rows.
+  const active = getActiveCentro()
+  const viewAll = isClinicViewAll()
+  const selected = topBarSelection(viewAll, active)
+  const choice = centers ? clinicFilterChoice(centers, selected, active) : null
+  const choiceKey = choice?.join(",") ?? ""
   const res = useResource<IncomingTransfer[] | null>(
     () =>
-      centers
-        ? listIncomingTransfers(centers, centers[0])
-        : Promise.resolve(null),
-    [centersKey]
+      choice ? listIncomingTransfers(choice, choice[0]) : Promise.resolve(null),
+    [choiceKey]
   )
   const rows =
     res.state.kind === "ok" && res.state.data ? oldestFirst(res.state.data) : []
+  const outgoingRes = useResource<IncomingTransfer[]>(
+    () => (choice ? listOutgoingTransfers(choice, choice[0]) : Promise.resolve([])),
+    [choiceKey]
+  )
+  const outgoingRows =
+    outgoingRes.state.kind === "ok" ? oldestFirst(outgoingRes.state.data) : []
   const loading =
     centersRes.state.kind === "loading" || res.state.kind === "loading"
 
@@ -137,126 +250,76 @@ export function IncomingTransfers() {
         ) : (
           <ul className="divide-y">
             {rows.map((row) => {
-              const record = recordOf(row)
               const answerable = canAnswer(row, answerCenters)
               const stock = row.kind === "inventory"
               const observed = row.status === "en_observacion"
               const busy = busyId === row.id
-              return (
-                <li
-                  key={`${row.kind}:${row.id}`}
-                  className="flex flex-col gap-3 px-5 py-4 lg:flex-row lg:items-start lg:justify-between"
-                >
-                  <div className="min-w-0 space-y-1 text-sm">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span>{row.source.center ?? "—"}</span>
-                      <HugeiconsIcon
-                        icon={ArrowRight01Icon}
-                        className="size-3.5 text-muted-foreground"
-                      />
-                      <span>{row.destination.center ?? "—"}</span>
-                      <Badge variant="outline">
-                        {row.kind === "patient_move"
-                          ? t("kindPatientMove")
-                          : stock
-                            ? t("kindInventory")
-                            : t("kindTreatment")}
-                      </Badge>
-                      {observed && (
-                        <StatusBadge kind="stockTransfer" value={row.status} />
-                      )}
-                    </div>
-                    {row.patient && (
-                      <p>
-                        <Link
-                          href={`/patients/${row.patient.id}`}
-                          className="font-medium text-primary hover:underline"
-                        >
-                          {row.patient.name ?? "—"}
-                        </Link>
-                        {record && (
-                          <span className="ml-1.5 text-xs text-muted-foreground tabular-nums">
-                            #{record}
-                          </span>
-                        )}
-                      </p>
-                    )}
-                    {row.items.length > 0 && (
-                      <ul className="text-xs text-muted-foreground">
-                        {row.items.map((it, i) => {
-                          const amount = itemAmount(it)
-                          return (
-                            <li key={i} className="tabular-nums">
-                              {it.product ??
-                                tRoot(
-                                  "patients.centerTransfer.unnamedTreatment"
-                                )}{" "}
-                              ·{" "}
-                              {amount.unit === "quantity"
-                                ? t("quantity", { n: amount.n })
-                                : t("sessions", { n: amount.n })}
-                            </li>
-                          )
-                        })}
-                      </ul>
-                    )}
-                    {row.reason && (
-                      <p className="text-xs text-muted-foreground">
-                        {row.reason}
-                      </p>
-                    )}
-                    <p className="text-xs text-muted-foreground tabular-nums">
-                      {t("requested", {
-                        when: format.dateTime(
-                          new Date(row.requestedAt),
-                          "dateAndTime"
-                        ),
-                        who: row.requestedBy?.name ?? "—",
-                      })}
-                      {!stock && ` · ${t("sessions", { n: row.sessions })}`}
-                    </p>
-                  </div>
-                  {answerable && observed && (
-                    <Button size="sm" asChild className="shrink-0">
-                      <Link href={`/inventory/transfers/${row.id}`}>
-                        {t("resolve")}
-                      </Link>
+              const right = answerable ? (
+                observed ? (
+                  <Button size="sm" asChild className="shrink-0">
+                    <Link href={`/inventory/transfers/${row.id}`}>
+                      {t("resolve")}
+                    </Link>
+                  </Button>
+                ) : (
+                  <div className="flex shrink-0 gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={busy}
+                      onClick={() => setRejecting(row)}
+                    >
+                      {t("reject")}
                     </Button>
-                  )}
-                  {answerable && !observed && (
-                    <div className="flex shrink-0 gap-2">
+                    {stock ? (
+                      // Stock is received on its own screen: per-line quantities and what happens to the rest.
+                      <Button size="sm" asChild>
+                        <Link href={`/inventory/transfers/${row.id}`}>
+                          {t("receive")}
+                        </Link>
+                      </Button>
+                    ) : (
                       <Button
-                        variant="outline"
                         size="sm"
                         disabled={busy}
-                        onClick={() => setRejecting(row)}
+                        onClick={() => void accept(row)}
                       >
-                        {t("reject")}
+                        {busy ? tRoot("common.saving") : t("accept")}
                       </Button>
-                      {stock ? (
-                        // Stock is received on its own screen: per-line quantities and what happens to the rest.
-                        <Button size="sm" asChild>
-                          <Link href={`/inventory/transfers/${row.id}`}>
-                            {t("receive")}
-                          </Link>
-                        </Button>
-                      ) : (
-                        <Button
-                          size="sm"
-                          disabled={busy}
-                          onClick={() => void accept(row)}
-                        >
-                          {busy ? tRoot("common.saving") : t("accept")}
-                        </Button>
-                      )}
-                    </div>
-                  )}
-                </li>
+                    )}
+                  </div>
+                )
+              ) : undefined
+              return (
+                <TransferRow
+                  key={`${row.kind}:${row.id}`}
+                  row={row}
+                  t={t}
+                  tRoot={tRoot}
+                  format={format}
+                  right={right}
+                />
               )
             })}
           </ul>
         )}
       </Panel>
+      {outgoingRows.length > 0 && (
+        <Panel title={t("outgoingTitle")}>
+          <ul className="divide-y">
+            {outgoingRows.map((row) => (
+              <TransferRow
+                key={`${row.kind}:${row.id}`}
+                row={row}
+                t={t}
+                tRoot={tRoot}
+                format={format}
+                right={<OutgoingBadge row={row} t={t} />}
+              />
+            ))}
+          </ul>
+        </Panel>
+      )}
       <CloseTransferDialog
         open={!!rejecting}
         onOpenChange={(o) => !o && setRejecting(null)}
