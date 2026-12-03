@@ -51,7 +51,10 @@ th{font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;c
 td{padding:5px 0;border-top:1px solid #f2f2f2}
 th.r,td.r,.text-right{text-align:right}
 .font-medium{font-weight:500}.font-semibold{font-weight:600}.tabular-nums{font-variant-numeric:tabular-nums}
-.ingreso{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:2px solid #111;padding-top:9px;font-weight:700;font-size:15px}
+.ingreso{margin-top:16px;border-top:2px solid #111;padding-top:9px}
+.ingreso>div{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.ingreso>div+div{margin-top:4px}
+.ingreso>div:last-child{font-size:15px;font-weight:700}
 `;
 
 // Cierre diario del gerente: UNA sola tarjeta, la del centro activo de la pantalla (mismo patrón
