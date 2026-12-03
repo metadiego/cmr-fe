@@ -9,22 +9,31 @@ export function phoneDigits(raw: string): string {
   return trimmed.slice(0, 10);
 }
 
-/** `digits` (already phoneDigits-clean) as `###-###-####`, as far as it goes. */
+/** `digits` (already phoneDigits-clean) as `###-###-####`. A dash shows itself the moment its group of
+ *  3 is complete — after the 3rd and the 6th digit — not only once the next digit arrives. */
 export function formatPhoneMask(digits: string): string {
   const d = digits.slice(0, 10);
-  if (d.length <= 3) return d;
-  if (d.length <= 6) return `${d.slice(0, 3)}-${d.slice(3)}`;
+  if (d.length === 0) return "";
+  if (d.length <= 3) return d.length === 3 ? `${d}-` : d;
+  if (d.length <= 6)
+    return d.length === 6 ? `${d.slice(0, 3)}-${d.slice(3)}-` : `${d.slice(0, 3)}-${d.slice(3)}`;
   return `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
 }
 
-/** Where the cursor lands in `formatted` right after its Nth digit (0 = before the first). */
+/** Where the cursor lands in `formatted` right after its Nth digit, past any dash that immediately
+ *  follows it (0 = before the first) — so typing the next digit lands after a just-inserted dash, not
+ *  before it. */
 export function phoneMaskCursor(formatted: string, digitCount: number): number {
   if (digitCount <= 0) return 0;
   let seen = 0;
   for (let i = 0; i < formatted.length; i++) {
     if (/\d/.test(formatted[i])) {
       seen++;
-      if (seen === digitCount) return i + 1;
+      if (seen === digitCount) {
+        let pos = i + 1;
+        while (pos < formatted.length && !/\d/.test(formatted[pos])) pos++;
+        return pos;
+      }
     }
   }
   return formatted.length;
