@@ -1,13 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { FormDialog, Field } from "@/components/kit/form-dialog";
 import { PatientPickerWithCreate } from "@/components/citas/patient-picker-with-create";
-import { shortTime } from "@/components/appointments-booking/booking-toolbar";
+import { formatTime12 } from "@/lib/format/time12";
 import { SeriesRows, useDayLabel } from "@/components/appointments-booking/series-rows";
 import { SeriesFrequency, type SeriesMode } from "@/components/appointments-booking/series-frequency";
 import { useCan } from "@/hooks/use-can";
@@ -120,6 +120,7 @@ export function ServiceBookingForm({
 }) {
   const t = useTranslations("appointmentsBooking");
   const tRoot = useTranslations();
+  const format = useFormatter();
   const { can, ready: permsReady } = useCan();
   const canBook = can("frontdesk.create");
   // Without `frontdesk.read` the balance is never read (usePatientBookingRules): say so, not "checking".
@@ -375,7 +376,7 @@ export function ServiceBookingForm({
         if (!open) onBack();
       }}
       size="xl"
-      title={`${serviceName} · ${dayLabel(date)} · ${shortTime(time)}`}
+      title={`${serviceName} · ${dayLabel(date)} · ${formatTime12(format, time)}`}
       onSubmit={book}
       submitLabel={single ? t("series.book") : t("series.bookSeries", { n: items.length })}
       submitting={busy}

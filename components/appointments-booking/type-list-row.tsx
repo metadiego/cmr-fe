@@ -7,7 +7,7 @@ import { useNextOpening } from "@/hooks/use-next-opening";
 import type { BookingType } from "@/hooks/use-booking-types";
 import type { BookingKind } from "@/lib/agenda/booking/url-state";
 import { NEXT_OPENING_DAYS } from "@/lib/agenda/booking/type-list";
-import { shortTime } from "@/components/appointments-booking/booking-toolbar";
+import { formatTime12 } from "@/lib/format/time12";
 import { parseDayUTC, todayPR } from "@/lib/format/fecha";
 import { cn } from "@/lib/utils";
 
@@ -64,7 +64,7 @@ export function TypeListRow({
     const day = next.date === todayPR() ? t("today") : d ? format.dateTime(d, "dayWeekdayNum") : next.date;
     nextLabel = (
       <span className="font-semibold text-success-foreground first-letter:uppercase">
-        {day} · {shortTime(next.time)}
+        {day} · {formatTime12(format, next.time)}
       </span>
     );
   } else if (next.state === "idle" || next.state === "loading") {

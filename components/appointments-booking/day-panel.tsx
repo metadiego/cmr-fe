@@ -12,7 +12,7 @@ import { Tooltip } from "@/components/ui/tooltip";
 import { inWindow, type BookingSlot, type TimeWindow } from "@/lib/agenda/booking/availability";
 import type { DayResult } from "@/hooks/use-booking-availability";
 import { MoveAppointmentDialog } from "@/components/appointments-booking/move-appointment-dialog";
-import { shortTime } from "@/components/appointments-booking/booking-toolbar";
+import { formatTime12 } from "@/lib/format/time12";
 import { FROM_CLASS } from "@/components/appointments-booking/availability-month";
 import { parseDayUTC } from "@/lib/format/fecha";
 import { cn } from "@/lib/utils";
@@ -85,7 +85,7 @@ export function DayPanel({
   const afternoon = slots.filter((s) => inWindow(s.time, "afternoon"));
   const pickedSlot = picked ? slots.find((s) => s.time === picked) : undefined;
   // Moving: the appointment's current hour on this day is painted solid primary («Actual»).
-  const fromTime = moving && moving.from.date === date && moving.from.time ? shortTime(moving.from.time) : undefined;
+  const fromTime = moving && moving.from.date === date && moving.from.time ? formatTime12(format, moving.from.time) : undefined;
   const picks =
     picked && moving ? (
       <MoveAppointmentDialog
@@ -174,12 +174,13 @@ function TimeGroup({
   picked: string | null;
   onPick: (time: string) => void;
   large?: boolean;
-  /** The moving appointment's current time on this day ("8:00"), shown as «Actual», not bookable. */
+  /** The moving appointment's current time on this day ("8:00 AM"), shown as «Actual», not bookable. */
   fromTime?: string;
 }) {
   const t = useTranslations("appointmentsBooking.day");
   const tm = useTranslations("appointmentsBooking.move");
   const tRoot = useTranslations();
+  const format = useFormatter();
 
   return (
     <section className="flex flex-col gap-1.5">
@@ -197,14 +198,14 @@ function TimeGroup({
             "flex w-full flex-col items-center rounded-md px-1",
             large ? "py-3 text-base" : "py-1.5 text-sm",
           );
-          if (fromTime && shortTime(s.time) === fromTime) {
+          if (fromTime && formatTime12(format, s.time) === fromTime) {
             return (
               <span
                 key={s.time}
                 className={cn(timeClass, "border border-primary", FROM_CLASS)}
-                aria-label={`${shortTime(s.time)} · ${tm("currentBadge")}`}
+                aria-label={`${formatTime12(format, s.time)} · ${tm("currentBadge")}`}
               >
-                <span className="font-medium tabular-nums">{shortTime(s.time)}</span>
+                <span className="font-medium tabular-nums">{formatTime12(format, s.time)}</span>
                 <span className={SLOT_LABEL}>{tm("currentBadge")}</span>
               </span>
             );
@@ -216,9 +217,9 @@ function TimeGroup({
                 <span
                   className={cn(timeClass, "border border-dashed text-muted-foreground/60")}
                   aria-disabled
-                  aria-label={`${shortTime(s.time)} · ${reason}`}
+                  aria-label={`${formatTime12(format, s.time)} · ${reason}`}
                 >
-                  <span className="font-medium tabular-nums">{shortTime(s.time)}</span>
+                  <span className="font-medium tabular-nums">{formatTime12(format, s.time)}</span>
                   <span className={SLOT_LABEL}>{t("unavailable")}</span>
                 </span>
               </Tooltip>
@@ -242,7 +243,7 @@ function TimeGroup({
                   aria-pressed={isPicked}
                   onClick={() => onPick(s.time)}
                 >
-                  <span className="font-medium tabular-nums">{shortTime(s.time)}</span>
+                  <span className="font-medium tabular-nums">{formatTime12(format, s.time)}</span>
                   <span className={SLOT_LABEL}>{t("full")}</span>
                 </button>
               </Tooltip>
@@ -260,7 +261,7 @@ function TimeGroup({
               aria-pressed={isPicked}
               onClick={() => onPick(s.time)}
             >
-              <span className="font-medium tabular-nums">{shortTime(s.time)}</span>
+              <span className="font-medium tabular-nums">{formatTime12(format, s.time)}</span>
               <span className={SLOT_LABEL}>{t("left", { n: s.free })}</span>
             </button>
           );

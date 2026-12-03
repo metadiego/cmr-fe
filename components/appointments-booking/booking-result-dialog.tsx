@@ -7,10 +7,10 @@ import { Alert02Icon, CheckmarkCircle02Icon, Stethoscope02Icon } from "@hugeicon
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { FormFooter } from "@/components/kit/form-footer";
 import { parseDayUTC } from "@/lib/format/fecha";
+import { formatTime12 } from "@/lib/format/time12";
 import { buildAppointmentSheetHtml } from "@/lib/agenda/booking/appointment-sheet";
 import { useSheetItems } from "@/hooks/use-sheet-items";
 import type { BookingResult, BookingResultItem } from "@/lib/agenda/booking/booking-result";
-import { shortTime } from "./booking-toolbar";
 import { DateTile } from "./date-tile";
 
 type Format = ReturnType<typeof useFormatter>;
@@ -23,7 +23,7 @@ function formatDay(format: Format, iso: string): string {
 /** "Antes: mar, 24 nov · 9:00" (or the date alone when the old appointment had no time). */
 function movedFromText(t: ReturnType<typeof useTranslations>, format: Format, from: NonNullable<BookingResultItem["from"]>) {
   return from.time
-    ? t("movedFrom", { date: formatDay(format, from.date), time: shortTime(from.time) })
+    ? t("movedFrom", { date: formatDay(format, from.date), time: formatTime12(format, from.time) })
     : t("movedFromDate", { date: formatDay(format, from.date) });
 }
 
@@ -35,7 +35,7 @@ function ItemCard({ item }: { item: BookingResultItem }) {
       <DateTile iso={item.date} />
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
-          <span className="text-base font-semibold tabular-nums">{shortTime(item.time)}</span>
+          <span className="text-base font-semibold tabular-nums">{formatTime12(format, item.time)}</span>
           <span className="truncate text-sm">{item.typeName}</span>
         </div>
         {item.kind === "medical" && item.doctor && (
@@ -72,7 +72,7 @@ function sheetHtml(result: BookingResult, items: BookingResultItem[], t: ReturnT
         day: d ? String(d.getUTCDate()) : "",
         month: d ? format.dateTime(d, "monthShort") : "",
         dateLong: d ? format.dateTime(d, "dayWeekdayLong") : i.date,
-        time: i.time ? shortTime(i.time) : "",
+        time: i.time ? formatTime12(format, i.time) : "",
         service: i.typeName,
         doctor: i.kind === "medical" ? (i.doctor ?? null) : null,
         movedFrom: i.from ? movedFromText(t, format, i.from) : null,

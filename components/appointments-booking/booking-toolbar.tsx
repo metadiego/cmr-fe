@@ -13,11 +13,6 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export type BookingView = "free" | "booked";
 
-/** "08:00" → "8:00" (24-hour digits carry no language). */
-export function shortTime(time: string): string {
-  return time.replace(/^0(\d)/, "$1");
-}
-
 export function BookingToolbar({
   label,
   typeName,

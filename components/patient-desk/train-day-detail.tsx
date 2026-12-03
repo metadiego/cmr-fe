@@ -1,12 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Add01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
 
 import { Button } from "@/components/ui/button";
-import { shortTime } from "@/components/appointments-booking/booking-toolbar";
+import { formatTime12 } from "@/lib/format/time12";
 import type { PatientTrain } from "@/lib/api/resources";
 import type { SeriesRow } from "@/lib/agenda/booking/series";
 import { sameDaySessions, trainSchedule } from "@/lib/agenda/booking/train-rows";
@@ -36,13 +36,14 @@ const SHORT_REASONS: Record<string, "whyFull" | "whyNoStaff" | "whyOverMax" | "w
  */
 export function useWhyText(serviceName: (id: string) => string): (why: SlotWhy, train: PatientTrain | undefined) => string {
   const t = useTranslations("therapyBooking");
+  const format = useFormatter();
   return (why, train) => {
-    if (why.kind === "free") return why.endsAt ? t("leaves", { time: shortTime(why.endsAt) }) : t("free");
+    if (why.kind === "free") return why.endsAt ? t("leaves", { time: formatTime12(format, why.endsAt) }) : t("free");
     const therapy = why.serviceId ? serviceName(why.serviceId) : t("theVisit");
     const closing = closingOf(train);
     const short =
       why.lateBy !== null && why.endsAt && closing
-        ? t("whyPastClosing", { end: shortTime(why.endsAt), n: why.lateBy, closing: shortTime(closing) })
+        ? t("whyPastClosing", { end: formatTime12(format, why.endsAt), n: why.lateBy, closing: formatTime12(format, closing) })
         : SHORT_REASONS[why.reasons[0] ?? ""]
           ? t(SHORT_REASONS[why.reasons[0]], { therapy })
           : t("whyOther", { therapy });
@@ -92,6 +93,7 @@ export function TrainDayDetail({
 }) {
   const t = useTranslations("therapyBooking");
   const tStatus = useTranslations("therapyBooking.sessionStatus");
+  const format = useFormatter();
   const booked = new Map<string, ReturnType<typeof sameDaySessions>[number]>();
   for (const s of sameDaySessions(sessions, row.date, serviceIds)) if (!booked.has(s.serviceId)) booked.set(s.serviceId, s);
   const plan = trainSchedule(train, row.time);
@@ -117,7 +119,7 @@ export function TrainDayDetail({
           return (
             <li key={leg.serviceId} className="group grid min-h-7 grid-cols-[5.75rem_minmax(0,1fr)_auto_1.5rem] items-center gap-x-3">
               <span className={cn("font-medium", !leg.start && "text-muted-foreground")}>
-                {leg.start && leg.end ? `${shortTime(leg.start)} – ${shortTime(leg.end)}` : "—"}
+                {leg.start && leg.end ? `${formatTime12(format, leg.start)} – ${formatTime12(format, leg.end)}` : "—"}
               </span>
               <span className="flex min-w-0 flex-col py-1 leading-tight">
                 <span
@@ -138,7 +140,7 @@ export function TrainDayDetail({
                 </span>
                 {had && (
                   <span className="truncate text-[11px] text-destructive/80">
-                    {had.time ? t("bookedAt", { time: shortTime(had.time) }) : t("alreadyBooked", { n: 1 })}
+                    {had.time ? t("bookedAt", { time: formatTime12(format, had.time) }) : t("alreadyBooked", { n: 1 })}
                     {status && ` · ${status}`}
                   </span>
                 )}
@@ -170,7 +172,7 @@ export function TrainDayDetail({
       {others.length > 0 && (
         <p className="rounded-lg bg-info/60 px-3 py-1.5 text-xs text-info-foreground tabular-nums">
           {t("sameDayOthers", {
-            list: others.map((o) => (o.time ? `${shortTime(o.time)} ${o.name}` : o.name)).join(" · "),
+            list: others.map((o) => (o.time ? `${formatTime12(format, o.time)} ${o.name}` : o.name)).join(" · "),
           })}
         </p>
       )}
@@ -178,13 +180,13 @@ export function TrainDayDetail({
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-warning/40 px-3 py-2 text-xs text-warning-foreground">
           <span>
             {t(stuck.kind === "overbook" ? "whyOverbook" : "whyBlocked", {
-              time: shortTime(row.time),
+              time: formatTime12(format, row.time),
               reason: whyText({ ...stuck, kind: "blocked" }, train),
             })}
           </span>
           {freeAlt && freeAlt !== row.time && (
             <Button type="button" size="xs" variant="outline" disabled={disabled} onClick={() => onUseTime(freeAlt)}>
-              {t("useTime", { time: shortTime(freeAlt) })}
+              {t("useTime", { time: formatTime12(format, freeAlt) })}
             </Button>
           )}
         </div>

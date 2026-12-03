@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Calendar03Icon } from "@hugeicons/core-free-icons";
 
-import { shortTime } from "@/components/appointments-booking/booking-toolbar";
+import { formatTime12 } from "@/lib/format/time12";
 import { useDayAvailability } from "@/hooks/use-booking-availability";
 import { dropPastTimes } from "@/lib/agenda/booking/availability";
 import { checkMove } from "@/lib/agenda/booking/booked-move";
@@ -131,7 +131,7 @@ export function BookedRowMover({
             <SelectContent>
               {options.map((o) => (
                 <SelectItem key={o.time} value={o.time} disabled={o.disabled}>
-                  <span className="tabular-nums">{shortTime(o.time)}</span>
+                  <span className="tabular-nums">{formatTime12(format, o.time)}</span>
                   {!o.disabled && (
                     <span className={o.full ? "text-xs text-warning-foreground" : "text-xs text-muted-foreground"}>
                       {o.full ? tSeries("fullShort") : tDay("left", { n: o.free })}
