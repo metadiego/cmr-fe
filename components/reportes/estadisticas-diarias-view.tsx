@@ -180,8 +180,14 @@ export function EstadisticasDiariasView() {
       doc.write(`<!doctype html><html><head><meta charset="utf-8"><style>${PRINT_CSS}</style></head><body>${el.innerHTML}</body></html>`);
       doc.close();
       await new Promise((resolve) => setTimeout(resolve, 50)); // deja pintar el iframe antes de fotografiarlo
-      const target = doc.querySelector(".card") ?? doc.body;
-      return await toBlob(target as HTMLElement, { backgroundColor: "#ffffff", pixelRatio: 2 });
+      const target = (doc.querySelector(".card") ?? doc.body) as HTMLElement;
+      // .card centra con `margin:0 auto` para Imprimir (la ventana real sí tiene de sobra a los lados).
+      // html-to-image resuelve ese "auto" a su valor en px ANTES de fotografiar y lo hornea en el clon,
+      // empujando la tarjeta fuera de su propio lienzo — la imagen sale partida a la mitad, con la
+      // derecha (números, total) recortada (encontrado por el dueño, 03-dic-2026, con capturas reales
+      // de más de un día). Puesto a cero solo en este clon de captura: Imprimir no lo ve.
+      target.style.margin = "0";
+      return await toBlob(target, { backgroundColor: "#ffffff", pixelRatio: 2 });
     } finally {
       document.body.removeChild(iframe);
     }
