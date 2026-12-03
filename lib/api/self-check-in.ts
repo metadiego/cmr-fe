@@ -20,6 +20,23 @@ export function getSelfCheckInQr(centerId: string): Promise<SelfCheckInQr> {
   return apiFetch<SelfCheckInQr>("/self-check-in/qr", {}, centerId);
 }
 
+export interface SelfCheckInSettingsResult {
+  clinicId: string;
+  previous: boolean;
+  current: boolean;
+}
+
+// Configuración → Apariencia. No dedicated read (see use-self-check-in-enabled.ts); the BE merges
+// into the center's preferences and echoes `previous` back, so a caller that needs to revert never
+// has to have backed it up separately.
+export function setSelfCheckInEnabled(centerId: string, enabled: boolean): Promise<SelfCheckInSettingsResult> {
+  return apiFetch<SelfCheckInSettingsResult>(
+    "/self-check-in/settings",
+    { method: "PUT", body: JSON.stringify({ selfCheckInEnabled: enabled }) },
+    centerId,
+  );
+}
+
 export interface SelfCheckInTodayPatient {
   patientId: string;
   arrivedAt: string;

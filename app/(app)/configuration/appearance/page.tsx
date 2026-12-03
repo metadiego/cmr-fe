@@ -19,6 +19,7 @@ import { getMyCentros, type Centro } from "@/lib/api/centers";
 import type { ThemeConfig } from "@/lib/theme/config";
 import { mezclarSoloTema } from "@/lib/theme/mezclar-capa";
 import { PrintHubSettings } from "@/components/configuracion/print-hub-settings";
+import { SelfCheckInSettings } from "@/components/configuracion/self-check-in-settings";
 import { useCan } from "@/hooks/use-can";
 import { apiErrorMessage } from "@/lib/api/errors";
 import { formatFechaSolo } from "@/lib/format/fecha";
@@ -305,6 +306,8 @@ export default function AparienciaCorporativaPage() {
                 >
                   {guardandoCentro ? t("saving") : t("saveCentro")}
                 </Button>
+
+                <SelfCheckInSettings key={centroId} centerId={centroId} canEdit={puedeSistema} />
 
                 <PrintHubSettings
                   key={centroId}
