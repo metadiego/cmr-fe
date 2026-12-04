@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Stepper } from "@/components/appointments-booking/series-frequency";
 import { moveItem } from "@/lib/agenda/booking/train-why";
 import { serviceBalanceLabel, type ServiceBalanceParts } from "@/lib/agenda/service-balance";
+import { showsAreasInput, type AreasSource } from "@/lib/agenda/booking/area-field";
 import { cn } from "@/lib/utils";
 
 export interface PickableTherapy {
@@ -22,6 +23,11 @@ export interface PickableTherapy {
   balance: ServiceBalanceParts | null;
   /** Charged per area (the laser): a therapy in the visit shows the areas stepper. */
   perArea: boolean;
+  /** Only meaningful when `perArea`: where its areas value comes from (handoff areas-solo-para-legado).
+   * `'package'` hides the stepper (the invoiced package's areas always win). */
+  areasSource: AreasSource;
+  /** The invoiced package's area count, shown read-only when `areasSource === 'package'`. */
+  invoicedAreas: number | null;
   /** Per visit, or per area when `perArea`; null = not known yet (the BE plans it once in the visit). */
   minutes: number | null;
 }
@@ -141,15 +147,21 @@ export function TrainVisitList({
               <Meta s={s} />
             </span>
             {s.perArea && (
-              <Stepper
-                compact
-                label={`${t("areas")} · ${s.name}`}
-                value={areas[s.id] ?? 1}
-                min={1}
-                max={MAX_AREAS}
-                disabled={disabled}
-                onChange={(n) => onAreas(s.id, n)}
-              />
+              showsAreasInput(s.areasSource) ? (
+                <Stepper
+                  compact
+                  label={`${t("areas")} · ${s.name}`}
+                  value={areas[s.id] ?? 1}
+                  min={1}
+                  max={MAX_AREAS}
+                  disabled={disabled}
+                  onChange={(n) => onAreas(s.id, n)}
+                />
+              ) : (
+                <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+                  {t("areasInvoiced", { n: s.invoicedAreas ?? 0 })}
+                </span>
+              )
             )}
             {visit.length > 1 && (
               <span className="flex flex-col sm:hidden">

@@ -47,7 +47,8 @@ import {
   type DayOff,
 } from "@/lib/agenda/booking/train-days";
 import { nearestFree, slotWhy, trainTimeOptions } from "@/lib/agenda/booking/train-why";
-import { firstVisitDate, refitRows, seriesKey, trainFormReason, type TrainFormReason } from "@/lib/agenda/booking/train-form";
+import { firstVisitDate, refitRows, seriesKey, trainFormReason } from "@/lib/agenda/booking/train-form";
+import { trainFormReasonText } from "@/lib/agenda/booking/train-form-reason-text";
 import type { DaySlots } from "@/lib/agenda/booking/availability";
 import { weekdayOf } from "@/lib/agenda/recurring-plan";
 import { todayPR } from "@/lib/format/fecha";
@@ -62,6 +63,7 @@ import { patientName } from "@/lib/pacientes/display-name";
 import type { Paciente } from "@/lib/api/pacientes";
 import { CONFIRM_PERMISSION, confirmToggleShown, createConfirmed } from "@/lib/lifecycle/confirm-on-create";
 import { useCanInCenter } from "@/hooks/use-can-in-center";
+import { areasPrefill } from "@/lib/agenda/booking/area-field";
 import { Switch } from "@/components/ui/switch";
 
 // «Cita de servicio» on the patient desk: the Citas service form (patient, Frecuencia, one row per date,
@@ -262,31 +264,7 @@ export function TherapyBookingForm({
     rowsFailed,
     rowsBlocked: !canBookSeries(rows),
   });
-  const reason = why ? reasonText(why) : null;
-  function reasonText(r: TrainFormReason): string {
-    switch (r.key) {
-      case "loading":
-        return tRoot("common.loading");
-      case "noPermission":
-        return tSeries("noPermission");
-      case "catalogueFailed":
-        return t("catalogueFailed");
-      case "balanceHidden":
-        return tType("noBookablePermission");
-      case "balanceFailed":
-        return tType("bookableFailed");
-      case "checking":
-        return tSeries("checking");
-      case "overCap":
-        return t("overCapDays", { therapy: serviceName(r.therapyId), used: r.used, n: r.left });
-      case "dateSunday":
-        return tSeries("dateSunday");
-      case "checkFailed":
-        return tSeries("checkFailed");
-      case "fixRed":
-        return tSeries("fixRed");
-    }
-  }
+  const reason = why ? trainFormReasonText(why, t, tRoot, tSeries, tType, serviceName) : null;
 
   // ---- Booking.
   const centerInfo = centersRes.state.kind === "ok" ? centersRes.state.data.find((c) => c.id === center) : undefined;
@@ -366,11 +344,26 @@ export function TherapyBookingForm({
       // The BE gives a duration only for a planned leg; per-area therapies show it per area.
       const minutes = !leg ? null : perArea && leg.areas > 0 ? Math.round(leg.minutes / leg.areas) : leg.minutes;
       const balance = row ? bookableBalanceParts(row.bought, row.booked, row.bookable) : null;
-      pickable.push({ id: s.id, name: s.name, bookable: left, balance, perArea, minutes });
+      pickable.push({
+        id: s.id,
+        name: s.name,
+        bookable: left,
+        balance,
+        perArea,
+        areasSource: row?.areasSource ?? null,
+        invoicedAreas: row?.areas ?? null,
+        minutes,
+      });
     }
   }
   const toggle = (id: string) => {
+    const adding = !selected.includes(id);
     setSelected((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
+    if (adding) {
+      const row = rules.bookable?.get(id);
+      const prefill = areasPrefill(row?.areasSource, row?.areas);
+      if (prefill != null) setAreas((a) => ({ ...a, [id]: prefill }));
+    }
     const next = refitRows(edited, items);
     if (next) setEdits({ key: genKey, items: next, off: forgetTherapy(off, id) });
   };

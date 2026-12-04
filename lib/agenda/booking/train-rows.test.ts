@@ -98,8 +98,8 @@ test("trainRequest ignores tick order when the BE orders by weight", () => {
   assert.equal(trainRequest(["zzz-laser", "aaa-emtt"], {}, false).key, trainRequest(["aaa-emtt", "zzz-laser"], {}, false).key);
 });
 
-test("trainRequest sends areas for the ticked therapies only, 1 when untouched", () => {
-  assert.deepEqual(trainRequest(["laser", "emtt"], { laser: 3, pemf: 2 }, false).areas, { laser: 3, emtt: 1 });
+test("trainRequest sends areas for the ticked therapies that actually have a value, nothing for an untouched one (handoff areas-solo-para-legado: never a default of 1)", () => {
+  assert.deepEqual(trainRequest(["laser", "emtt"], { laser: 3, pemf: 2 }, false).areas, { laser: 3 });
 });
 
 function leg(serviceId: string, start: string, p: { parallel?: boolean; minutes?: number } = {}) {

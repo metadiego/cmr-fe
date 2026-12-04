@@ -15,7 +15,9 @@ import { ApiError } from "@/lib/api/types";
 import { getMyPreferences } from "@/lib/api/preferences";
 import { type Paciente } from "@/lib/api/pacientes";
 import { useResource } from "@/hooks/use-resource";
+import { usePatientBookingRules } from "@/hooks/use-patient-booking-rules";
 import { holdsTheBooking } from "@/lib/agenda/booking/session-booked";
+import { areasPrefill } from "@/lib/agenda/booking/area-field";
 import { RecurringBookingModal } from "@/components/agenda/recurring-booking-modal";
 import { TrainSeriesModal } from "@/components/agenda/train-series-modal";
 import { TherapyTrainGrid } from "@/components/agenda/therapy-train-grid";
@@ -88,7 +90,11 @@ export function TherapyDayScheduler({
   // «Programar una serie del tren»: el tren ENTERO, no una tarjeta suelta — handoff tren-en-serie.
   const [seriesOpen, setSeriesOpen] = React.useState(false);
 
+  // Prefilled/typed area values only (handoff areas-solo-para-legado: never a default of 1 — an
+  // untouched field sends nothing and the BE decides). `areasOf` is the VISUAL fallback for the number
+  // input, which can't show "empty"; the underlying `areas` map only gets an entry once it truly has one.
   const areasOf = (id: string) => areas[id] ?? 1;
+  const rules = usePatientBookingRules(paciente?.id, centro, centro ? [centro] : []);
 
   const servRes = useResource<Servicio[]>(() => getServicios(centro), [centro]);
   const servicios = servRes.state.kind === "ok" ? servRes.state.data : [];
@@ -152,8 +158,13 @@ export function TherapyDayScheduler({
   // en la primera elegida.
   const selEff = sel.has(selId) ? selId : chosen[0]?.id ?? "";
   const serviceIds = React.useMemo(() => [...sel], [sel]);
+  // Only the services that actually have an areas value (never `?? 1`): an untouched per-area field
+  // sends nothing and the BE decides.
   const areasPayload: Record<string, number> = {};
-  for (const id of serviceIds) areasPayload[id] = areasOf(id);
+  for (const id of serviceIds) {
+    const n = areas[id];
+    if (n != null) areasPayload[id] = n;
+  }
 
   // El TREN entero: horas de ENTRADA donde cabe todo lo marcado (una sola terapia también vale, mismo
   // endpoint). Reemplaza `getAvailability` + `planPatientDay`: una llamada, el BE arma el orden y los
@@ -169,12 +180,18 @@ export function TherapyDayScheduler({
   const selectedSlot = train?.slots.find((s) => s.time === time) ?? null;
 
   function toggle(id: string) {
+    const adding = !sel.has(id);
     setSel((prev) => {
       const n = new Set(prev);
       if (n.has(id)) n.delete(id);
       else n.add(id);
       return n;
     });
+    if (adding) {
+      const row = rules.bookable?.get(id);
+      const prefill = areasPrefill(row?.areasSource, row?.areas);
+      if (prefill != null) setAreas((a) => ({ ...a, [id]: prefill }));
+    }
     setSelId(id);
     setTime("");
   }
@@ -296,6 +313,8 @@ export function TherapyDayScheduler({
             upcomingByService={upcomingByService}
             areaServiceIds={areaServiceIds}
             areasOf={areasOf}
+            areasSourceOf={(id) => rules.bookable?.get(id)?.areasSource ?? null}
+            invoicedAreasOf={(id) => rules.bookable?.get(id)?.areas ?? null}
             onPickPatient={(p) => setPaciente(asLite(p))}
             onChangePatient={() => {
               setPaciente(null);

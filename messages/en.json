@@ -7660,6 +7660,7 @@
     "minutes": "{n} min",
     "minutesPerArea": "{n} min per area",
     "areas": "Areas",
+    "areasInvoiced": "Areas: {n} (invoiced)",
     "turn": "#{n}",
     "bookVisits": "Book {n, plural, one {# visit} other {# visits}}",
     "seriesDayFailed": "{date} no longer fits: nothing in the series was booked.",
