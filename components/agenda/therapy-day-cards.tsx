@@ -8,7 +8,6 @@ import { type Servicio } from "@/lib/api/servicios";
 import { type ServicioConSaldo, type Sesion } from "@/lib/api/frontdesk";
 import { type Paciente } from "@/lib/api/pacientes";
 import { bookedCount, serviceBalanceLabel, toBookCount } from "@/lib/agenda/service-balance";
-import { showsAreasInput, type AreasSource } from "@/lib/agenda/booking/area-field";
 import { todayPR } from "@/lib/format/fecha";
 import { cn } from "@/lib/utils";
 import { PacienteSelect } from "@/components/citas/paciente-select";
@@ -43,11 +42,6 @@ export type TherapyDayCardsProps = {
   upcomingByService: Map<string, Sesion[]>;
   areaServiceIds: Set<string>;
   areasOf: (id: string) => number;
-  /** Only meaningful for an `areaServiceIds` member: `'package'` hides the input (its read-only line
-   * shows instead) — handoff areas-solo-para-legado. */
-  areasSourceOf: (id: string) => AreasSource;
-  /** The invoiced package's area count, shown read-only when `areasSourceOf(id) === 'package'`. */
-  invoicedAreasOf: (id: string) => number | null;
   onPickPatient: (p: Paciente) => void;
   onChangePatient: () => void;
   onToggle: (id: string) => void;
@@ -74,8 +68,6 @@ export function TherapyDayCards({
   upcomingByService,
   areaServiceIds,
   areasOf,
-  areasSourceOf,
-  invoicedAreasOf,
   onPickPatient,
   onChangePatient,
   onToggle,
@@ -208,27 +200,21 @@ export function TherapyDayCards({
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-sm font-medium">{s.name}</div>
                         {areaServiceIds.has(s.id) && (
-                          showsAreasInput(areasSourceOf(s.id)) ? (
-                            <label
-                              className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground"
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              {t("areas")}
-                              <Input
-                                type="number"
-                                min={1}
-                                value={areasOf(s.id)}
-                                onChange={(e) => {
-                                  onAreasChange(s.id, Math.max(1, Number(e.target.value) || 1));
-                                }}
-                                className="h-6 w-14 px-1 py-0 text-xs"
-                              />
-                            </label>
-                          ) : (
-                            <span className="mt-0.5 block text-xs text-muted-foreground">
-                              {tRoot("therapyBooking.areasInvoiced", { n: invoicedAreasOf(s.id) ?? 0 })}
-                            </span>
-                          )
+                          <label
+                            className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            {t("areas")}
+                            <Input
+                              type="number"
+                              min={1}
+                              value={areasOf(s.id)}
+                              onChange={(e) => {
+                                onAreasChange(s.id, Math.max(1, Number(e.target.value) || 1));
+                              }}
+                              className="h-6 w-14 px-1 py-0 text-xs"
+                            />
+                          </label>
                         )}
                       </div>
                       <button

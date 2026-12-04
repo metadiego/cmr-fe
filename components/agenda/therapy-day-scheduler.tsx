@@ -188,8 +188,7 @@ export function TherapyDayScheduler({
       return n;
     });
     if (adding) {
-      const row = rules.bookable?.get(id);
-      const prefill = areasPrefill(row?.areasSource, row?.areas);
+      const prefill = areasPrefill(rules.bookable?.get(id)?.areas);
       if (prefill != null) setAreas((a) => ({ ...a, [id]: prefill }));
     }
     setSelId(id);
@@ -313,8 +312,6 @@ export function TherapyDayScheduler({
             upcomingByService={upcomingByService}
             areaServiceIds={areaServiceIds}
             areasOf={areasOf}
-            areasSourceOf={(id) => rules.bookable?.get(id)?.areasSource ?? null}
-            invoicedAreasOf={(id) => rules.bookable?.get(id)?.areas ?? null}
             onPickPatient={(p) => setPaciente(asLite(p))}
             onChangePatient={() => {
               setPaciente(null);

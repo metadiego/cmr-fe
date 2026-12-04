@@ -344,24 +344,14 @@ export function TherapyBookingForm({
       // The BE gives a duration only for a planned leg; per-area therapies show it per area.
       const minutes = !leg ? null : perArea && leg.areas > 0 ? Math.round(leg.minutes / leg.areas) : leg.minutes;
       const balance = row ? bookableBalanceParts(row.bought, row.booked, row.bookable) : null;
-      pickable.push({
-        id: s.id,
-        name: s.name,
-        bookable: left,
-        balance,
-        perArea,
-        areasSource: row?.areasSource ?? null,
-        invoicedAreas: row?.areas ?? null,
-        minutes,
-      });
+      pickable.push({ id: s.id, name: s.name, bookable: left, balance, perArea, minutes });
     }
   }
   const toggle = (id: string) => {
     const adding = !selected.includes(id);
     setSelected((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
     if (adding) {
-      const row = rules.bookable?.get(id);
-      const prefill = areasPrefill(row?.areasSource, row?.areas);
+      const prefill = areasPrefill(rules.bookable?.get(id)?.areas);
       if (prefill != null) setAreas((a) => ({ ...a, [id]: prefill }));
     }
     const next = refitRows(edited, items);

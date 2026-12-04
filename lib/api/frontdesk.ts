@@ -160,10 +160,12 @@ export interface BookableService {
   bookable: number;
   /** `centerName` is null when the BE cannot name the package's center. */
   sources: { centerId: string; centerName: string | null; bookable: number }[];
-  /** Per-area services only (handoff areas-solo-para-legado): the areas a booking takes when the
-   * form sends none. `'package'` = invoiced on the package (the form's own field hides); `'last_visit'`
-   * = the legacy package's own last booking; `null` = no source yet (first legacy booking). */
+  /** Per-area services only: where the BE would get the areas if the form sends none — `'package'`
+   * (invoiced), `'last_visit'`, or `null` (no source yet). The FE no longer branches on it (handoff
+   * areas-campo-visible-prellenado, owner 04-dic-2026: the field is always visible/editable and what
+   * is shown is what is sent — cmr-be PR #839); kept only because the BE still returns it. */
   areasSource?: "package" | "last_visit" | null;
+  /** Only used to prefill the areas field's initial value (never to decide whether it shows). */
   areas?: number | null;
 }
 export function getBookableServices(
