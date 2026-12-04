@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { useTranslations } from "next-intl";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Alert02Icon } from "@hugeicons/core-free-icons";
 import { type Producto } from "@/lib/api/facturas";
 import { listCatalogoPrecios } from "@/lib/api/precios";
 import { listColumnasFacturacion, type ColumnaFacturacion } from "@/lib/api/facturacion-config";
@@ -9,11 +11,13 @@ import { useResource } from "@/hooks/use-resource";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { ProductOptionsSkeleton } from "@/components/facturacion/invoice-detail-skeleton";
 import { Field } from "@/components/kit/field";
 import { MissingHint } from "@/components/kit/missing-hint";
 import { isPackageLine, packageUnits } from "@/lib/facturacion/package-units";
 import { defaultSessionsForLine, sessionsToSend } from "@/lib/facturacion/sessions-per-unit";
+import { sessionsMismatch } from "@/lib/facturacion/sessions-mismatch";
 import { addLineMissing } from "@/lib/facturacion/add-line-missing";
 import { footerState } from "@/lib/forms/missing";
 
@@ -216,6 +220,18 @@ export function AddItem({ catalogo, showIvu, tipoPrecioId, tenant, disabled, isC
   const metaShown = (c: string) => metaVals[c] ?? defMeta(c);
   const unidades = packageMode ? packageUnits(multipliers, metaShown) : 0;
 
+  // Aviso amarillo, sin bloquear (handoff aviso-sesiones-distintas-a-cantidad, owner 04-dic-2026):
+  // las sesiones REALES de la línea pueden venir del campo de arriba (productos con sessionsPerUnit,
+  // p. ej. GLP-1) o de una columna informativa data-driven llamada «sesiones» (Vitamina C, Láser
+  // intravenoso — el caso real que lo motivó, invoice 245957). Las líneas con multiplicadores (láser
+  // áreas×días) ya calculan sus propias sesiones y nunca se comparan.
+  const sesionesCol = capturables.find((c) => c.slug === "sesiones" && c.role === "informativo");
+  const sesionesIngresadasRaw = sesionesCol ? metaShown(sesionesCol.slug) : sessionsPerUnit != null ? sesionesShown : "";
+  const sesionesIngresadas = sesionesIngresadasRaw.trim() === "" ? null : Number(sesionesIngresadasRaw);
+  const mismatch = prod
+    ? sessionsMismatch({ quantity: cantNum, sessions: sesionesIngresadas, sessionsPerUnit, hasMultipliers: packageMode })
+    : null;
+
   // Flujo con Enter: cantidad → columnas (áreas, días…) → Enter en la última confirma la línea. La
   // navegación se resuelve por DOM DENTRO del handler (marca `data-flow`), sin refs leídos en render.
   const selectOnFocus = (e: React.FocusEvent<HTMLInputElement>) => e.target.select();
@@ -327,9 +343,13 @@ export function AddItem({ catalogo, showIvu, tipoPrecioId, tenant, disabled, isC
       if (esSelectCaptura(c)) { meta[c.slug] = raw; return; } // valor de opción (string)
       if (!Number.isNaN(Number(raw))) meta[c.slug] = Number(raw);
     });
-    // sessions: solo se manda si el cajero la tocó — sin tocar nada, el BE calcula cantidad ×
-    // sessionsPerUnit solo (cmr-be #657, handoff-sesiones-por-unidad).
-    const sesionesNum = sessionsToSend(sesionesOverride);
+    // sessions: con la columna informativa «sesiones» (Vitamina C, Láser intravenoso…) SIEMPRE se
+    // manda lo escrito — no hay default que comparar (handoff aviso-sesiones-distintas-a-cantidad: el
+    // aviso compara justo esto contra cantidad × sessionsPerUnit, así que lo que se avisa y lo que se
+    // guarda tienen que ser el mismo número). Con el campo de sessionsPerUnit (GLP-1…) solo se manda
+    // si el cajero lo tocó — sin tocar nada, el BE calcula cantidad × sessionsPerUnit solo (cmr-be
+    // #657, handoff-sesiones-por-unidad).
+    const sesionesNum = sesionesCol ? (sesionesIngresadas ?? undefined) : sessionsToSend(sesionesOverride);
     // Cleared only when the line was added: on failure what was typed stays, to retry without retyping.
     const added = await onAdd({
       productId: prod.id,
@@ -466,6 +486,17 @@ export function AddItem({ catalogo, showIvu, tipoPrecioId, tenant, disabled, isC
       {hint && (
         <div className="col-span-2 md:basis-full">
           <MissingHint id={hintId} missing={lineState.missing} reason={lineState.reason} blocked={lineState.blocked} />
+        </div>
+      )}
+      {/* No bloquea: solo obliga a leer (nada de toast que desaparece solo). Owner, 04-dic-2026. */}
+      {mismatch && (
+        <div className="col-span-2 md:basis-full">
+          <Alert variant="warning">
+            <HugeiconsIcon icon={Alert02Icon} />
+            <AlertDescription>
+              {t("sessionsMismatchWarning", { qty: cantNum, sessions: mismatch.actual })}
+            </AlertDescription>
+          </Alert>
         </div>
       )}
     </div>

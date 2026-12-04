@@ -3929,6 +3929,11 @@
     "packages": "Packages",
     "packagesHint": "How many packages are sold (usually 1).",
     "sessionsFormula": "Sessions: {qty} × {perUnit}",
+    "sessionsMismatchWarning": "Charging {qty}, but registering {sessions} sessions. The patient's package will be left with {sessions}. Check before issuing.",
+    "sessionsMismatchDialogTitle": "Some lines have sessions that don't match what's charged",
+    "sessionsMismatchDialogLine": "{description}: charging {qty}, registering {sessions} sessions.",
+    "sessionsMismatchFix": "Fix it",
+    "sessionsMismatchIssueAnyway": "Issue anyway",
     "returnedBadge": "Returned",
     "error": {
       "pago_supera_total": "The money taken is above the invoice total ({sobrante} over). Void the extra payment before issuing.",

@@ -43,6 +43,8 @@ import { PatientTodaySummaryButton } from "@/components/facturacion/resumen-paci
 import { toastError } from "@/lib/api/errors";
 import { buildRecibo } from "@/lib/factura/build-recibo";
 import { effectiveQuantity, lineLegend, lineMultipliers } from "@/lib/facturacion/line-quantity";
+import { useSessionsMismatchGate } from "@/hooks/use-sessions-mismatch-gate";
+import { CorregirImpuestoDialog } from "@/components/facturacion/corregir-impuesto-dialog";
 import { ReceiptPrintDialog } from "@/components/facturacion/receipt-print-dialog";
 import { ShellCrumb } from "@/components/shell-crumb";
 import { InvoiceHeaderDialog as CabeceraDialog } from "@/components/facturacion/invoice-header-dialog";
@@ -94,7 +96,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormDialog, Field } from "@/components/kit/form-dialog";
+import { FormDialog } from "@/components/kit/form-dialog";
 import { useConfirm } from "@/components/kit/confirm-host";
 import { useSubmit } from "@/components/kit/use-submit";
 import { InvoiceDetailSkeleton, DialogRowsSkeleton } from "@/components/facturacion/invoice-detail-skeleton";
@@ -560,6 +562,7 @@ function Editor({
     return m;
   }, [catalogo]);
   const esKit = (it: FacturaItem) => prodById.get(String(it.productId))?.type === "compuesto";
+  const avisarSesionesAntesDeEmitir = useSessionsMismatchGate(serverItems, prodById); // handoff aviso-sesiones-distintas-a-cantidad
   const [opcItemId, setOpcItemId] = React.useState<string | null>(null);
   // Personalizar el kit de una línea (quitar/cambiar cantidad/agregar componentes) → lo que entra a frontdesk.
   const [kitItem, setKitItem] = React.useState<FacturaItem | null>(null);
@@ -804,6 +807,7 @@ function Editor({
               run={run}
               disabled={busy || serverItems.length === 0 || saldo > 0.005}
               label={saldo > 0.005 ? t("emitFaltaCobrar", { monto: money(saldo) }) : t("emit")}
+              onBeforeIssue={avisarSesionesAntesDeEmitir}
             />
           </CardFooter>
           </>
@@ -981,68 +985,6 @@ function OpcionalesDialog({
           <span className="font-semibold tabular-nums">+{money(extra)}</span>
         </div>
       )}
-    </FormDialog>
-  );
-}
-
-// Corregir el IMPUESTO de una línea, incluso en una factura EMITIDA (caso real: salió con el impuesto
-// equivocado). PUT /facturas/:id/items/:itemId {impuestoId} recomputa los totales y puede dejar saldo
-// (se cobra la diferencia normal). Solo lista impuestos APLICABLES (parentId null); el desglose
-// Estatal/Municipal lo calcula el servidor. Gate factura.reparar (ya resuelto por quien abre el botón).
-// Handoff HANDOFF-ivu-compuesto-y-corregir-impuesto-de-linea.
-function CorregirImpuestoDialog({
-  open,
-  onOpenChange,
-  facturaId,
-  item,
-  impuestos,
-  centro,
-  onSaved,
-}: {
-  open: boolean;
-  onOpenChange: (v: boolean) => void;
-  facturaId: string;
-  item: FacturaItem;
-  impuestos: Impuesto[];
-  centro?: string;
-  onSaved: () => void;
-}) {
-  const t = useTranslations("facturacion");
-  const SIN = "__sin_impuesto__";
-  // Always has a value ("no tax" is a choice), so nothing can be missing.
-  const [sel, setSel] = React.useState<string>(item.taxId ? String(item.taxId) : SIN);
-  const { submitting, submit } = useSubmit(
-    () => actualizarItem(facturaId, item.id, { taxId: sel === SIN ? null : sel } as never, centro),
-    { onSuccess: () => onSaved() },
-  );
-
-  return (
-    <FormDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      size="md"
-      title={t("corregirImpuesto.titulo", { nombre: item.description ?? "" })}
-      onSubmit={() => submit()}
-      submitting={submitting}
-    >
-      <Field label={t("corregirImpuesto.impuesto")} htmlFor="line-tax">
-        <Select value={sel} onValueChange={setSel}>
-          <SelectTrigger id="line-tax"><SelectValue /></SelectTrigger>
-          <SelectContent>
-            {/* "Sin impuesto" (exento) + solo los APLICABLES (parentId null): nunca sus componentes. */}
-            <SelectItem value={SIN}>{t("corregirImpuesto.sinImpuesto")}</SelectItem>
-            {impuestos.map((im) => {
-              // El nombre del catálogo a veces YA trae la tasa ("IVU PR (11.5%)"): no duplicarla.
-              const base = im.name || im.slug;
-              const label = im.rate != null && !/%/.test(base) ? `${base} (${im.rate}%)` : base;
-              return <SelectItem key={im.id} value={im.id}>{label}</SelectItem>;
-            })}
-          </SelectContent>
-        </Select>
-      </Field>
-      <Alert variant="warning" className="text-xs">
-        <AlertDescription>{t("corregirImpuesto.aviso")}</AlertDescription>
-      </Alert>
     </FormDialog>
   );
 }

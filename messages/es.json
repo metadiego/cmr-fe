@@ -3929,6 +3929,11 @@
     "packages": "Paquetes",
     "packagesHint": "Cuántos paquetes se venden (normalmente 1).",
     "sessionsFormula": "Sesiones: {qty} × {perUnit}",
+    "sessionsMismatchWarning": "Se cobran {qty} y se registran {sessions} sesiones. El paquete del paciente quedará con {sessions}. Revisa antes de emitir.",
+    "sessionsMismatchDialogTitle": "Hay líneas donde las sesiones no coinciden con lo cobrado",
+    "sessionsMismatchDialogLine": "{description}: se cobran {qty} y se registran {sessions} sesiones.",
+    "sessionsMismatchFix": "Corregir",
+    "sessionsMismatchIssueAnyway": "Emitir así",
     "returnedBadge": "Devuelta",
     "error": {
       "pago_supera_total": "Lo cobrado pasa del total de la factura (sobran {sobrante}). Anula el pago sobrante antes de emitir.",
