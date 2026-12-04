@@ -77,6 +77,7 @@ export const NAV_MANIFEST: NavRoute[] = [
   { path: "/configuration/nursing-panel", labelKey: "nav.panelEnfermeriaConfig" },
   { path: "/configuration/nursing-statuses", labelKey: "nav.nurseStatusTypes" },
   { path: "/configuration/desk-lists", labelKey: "nav.deskLists" },
+  { path: "/configuration/alert-types", labelKey: "nav.alertTypes" },
   { path: "/configuration/functions", labelKey: "nav.functions" },
   { path: "/configuration/patient-fields", labelKey: "nav.datosPaciente" },
   { path: "/configuration/agenda-rules", labelKey: "nav.agendaRules" },

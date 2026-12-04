@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   PaintBoardIcon, Menu01Icon, DashboardSquare01Icon, InvoiceIcon, ListSettingIcon,
-  PrinterIcon, UserAccountIcon, Briefcase01Icon, CheckListIcon, StethoscopeIcon, Pulse01Icon, CallIcon, PackageIcon, ArrowRight01Icon,
+  PrinterIcon, UserAccountIcon, Briefcase01Icon, CheckListIcon, StethoscopeIcon, Pulse01Icon, CallIcon, PackageIcon, ArrowRight01Icon, Notification01Icon,
 } from "@hugeicons/core-free-icons";
 
 import { useMenu } from "@/hooks/use-menu";
@@ -30,6 +30,7 @@ const SECCIONES = [
   { href: "/configuration/functions", icon: Briefcase01Icon, key: "functions" },
   { href: "/configuration/callcenter", icon: CallIcon, key: "callcenter" },
   { href: "/configuration/legacy-packages", icon: PackageIcon, key: "legacyPackagesConfig" },
+  { href: "/configuration/alert-types", icon: Notification01Icon, key: "alertTypes" },
 ] as const;
 
 export default function ConfiguracionIndexPage() {

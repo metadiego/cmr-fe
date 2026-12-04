@@ -1788,6 +1788,7 @@
     "panelEnfermeriaConfig": "Config. Panel de Enfermería",
     "nurseStatusTypes": "Estatus de enfermería",
     "deskLists": "Listas del día",
+    "alertTypes": "Tipos de alerta",
     "datosPaciente": "Datos obligatorios del paciente",
     "requeridos": "Campos requeridos",
     "requisitos_servicio": "Requisitos por servicio",
@@ -4465,6 +4466,45 @@
       "transferencia_observacion_origen": "Transferencia en observación (faltante reservado)"
     }
   },
+  "alertTypesConfig": {
+    "title": "Tipos de alerta",
+    "help": "Qué alertas genera el sistema por su cuenta, y si siguen encendidas.",
+    "empty": "No hay tipos de alerta todavía.",
+    "active": "Activo",
+    "severity": "Severidad",
+    "color": "Color",
+    "icon": "Ícono",
+    "iconPlaceholder": "p. ej. clock",
+    "updated": "Tipo de alerta actualizado",
+    "severidad": {
+      "info": "Informativa",
+      "warning": "Advertencia",
+      "critica": "Crítica"
+    },
+    "colores": {
+      "verde": "Verde",
+      "ambar": "Ámbar",
+      "rojo": "Rojo",
+      "azul": "Azul",
+      "violeta": "Violeta",
+      "gris": "Gris"
+    },
+    "dominio": {
+      "frontdesk": "Mostrador",
+      "callcenter": "Call center",
+      "inventario": "Inventario",
+      "otras": "Otras"
+    },
+    "nombre": {
+      "cola_espera_larga": "Espera larga en cola",
+      "cola_siguiente_terapia": "Siguiente terapia en cola",
+      "callcenter_push_behind": "Agente de llamadas atrasado",
+      "transferencia_recepcion": "Transferencia por recibir",
+      "transferencia_enviada": "Transferencia enviada",
+      "transferencia_observacion": "Transferencia en observación",
+      "transferencia_observacion_origen": "Transferencia en observación (origen)"
+    }
+  },
   "fac": {
     "col": {
       "producto": "Producto",
@@ -5843,6 +5883,10 @@
       "legacyPackagesConfig": {
         "title": "Paquetes del legado",
         "desc": "Ventana para corregir paquetes importados del legado."
+      },
+      "alertTypes": {
+        "title": "Tipos de alerta",
+        "desc": "Qué alertas genera el sistema solo, y si siguen encendidas."
       }
     }
   },

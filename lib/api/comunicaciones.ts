@@ -63,6 +63,13 @@ export function descartarAlerta(id: string): Promise<unknown> {
 export function listTiposAlerta(): Promise<TipoAlerta[]> {
   return apiFetch<TipoAlerta[]>(`/communications/alert-types`);
 }
+export type UpdateTipoAlertaPayload = components["schemas"]["UpdateTipoAlertaDto"];
+export function actualizarTipoAlerta(id: string, patch: UpdateTipoAlertaPayload): Promise<TipoAlerta> {
+  return apiFetch<TipoAlerta>(`/communications/alert-types/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(patch),
+  });
+}
 
 // Ruta en la app para una alerta accionable (deep-link por su origen/metadata).
 export function alertaHref(a: Alerta): string | null {

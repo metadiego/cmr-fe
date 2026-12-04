@@ -1788,6 +1788,7 @@
     "panelEnfermeriaConfig": "Nursing panel settings",
     "nurseStatusTypes": "Nurse statuses",
     "deskLists": "Desk lists",
+    "alertTypes": "Alert types",
     "datosPaciente": "Required patient data",
     "requeridos": "Required fields",
     "requisitos_servicio": "Service requirements",
@@ -4465,6 +4466,45 @@
       "transferencia_observacion_origen": "Transfer under observation (shortage held)"
     }
   },
+  "alertTypesConfig": {
+    "title": "Alert types",
+    "help": "What alerts the system raises on its own, and whether they still are.",
+    "empty": "No alert types yet.",
+    "active": "Active",
+    "severity": "Severity",
+    "color": "Color",
+    "icon": "Icon",
+    "iconPlaceholder": "e.g. clock",
+    "updated": "Alert type updated",
+    "severidad": {
+      "info": "Informational",
+      "warning": "Warning",
+      "critica": "Critical"
+    },
+    "colores": {
+      "verde": "Green",
+      "ambar": "Amber",
+      "rojo": "Red",
+      "azul": "Blue",
+      "violeta": "Violet",
+      "gris": "Gray"
+    },
+    "dominio": {
+      "frontdesk": "Front desk",
+      "callcenter": "Call center",
+      "inventario": "Inventory",
+      "otras": "Other"
+    },
+    "nombre": {
+      "cola_espera_larga": "Long wait in queue",
+      "cola_siguiente_terapia": "Next therapy in queue",
+      "callcenter_push_behind": "Call pusher agent behind",
+      "transferencia_recepcion": "Transfer to receive",
+      "transferencia_enviada": "Transfer sent",
+      "transferencia_observacion": "Transfer under observation",
+      "transferencia_observacion_origen": "Transfer under observation (origin)"
+    }
+  },
   "fac": {
     "col": {
       "producto": "Product",
@@ -5843,6 +5883,10 @@
       "legacyPackagesConfig": {
         "title": "Legacy packages",
         "desc": "Window to correct legacy-imported packages."
+      },
+      "alertTypes": {
+        "title": "Alert types",
+        "desc": "What alerts the system raises on its own, and whether they still are."
       }
     }
   },
