@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { getMyCentros, updateDatosFiscales, type Centro, type DatosFiscalesPayload } from "@/lib/api/centers";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
+import { useConfigCenters, type ConfigCenter } from "@/hooks/use-config-centers";
 import { apiErrorMessage } from "@/lib/api/errors";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
@@ -14,49 +15,61 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Field } from "@/components/kit/field";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 
 // Configuración → Factura: header/footer fiscal POR CENTRO. Lee del Centro (getMyCentros trae los
 // campos crudos direccionFiscal+zip) y guarda con PUT /centros/:id/datos-fiscales (RBAC
-// centro.fiscal.write). Handoff fe-config-header-footer-factura. Multi-centro: cada sucursal el suyo.
+// centro.fiscal.write). Handoff fe-config-header-footer-factura. Sigue al selector del encabezado
+// (Bayamón | Caguas | Ambos), nunca un selector propio — datos fiscales del recibo son
+// dinero-adyacente, exactamente el riesgo que cerró handoff-apariencia-sigue-al-centro-activo.
 export default function ConfigFacturaPage() {
   const t = useTranslations("configFactura");
   const tc = useTranslations("common");
+  // Full Centro records (logoUrl, legalName, etc.) still come from getMyCentros; useConfigCenters
+  // only decides WHICH ones to show, following the header.
   const centrosRes = useResource<Centro[]>(() => getMyCentros(), []);
-  const centros = centrosRes.state.kind === "ok" ? centrosRes.state.data : [];
-  const [centroId, setCentroId] = React.useState<string>("");
-  const selected = centros.find((c) => c.id === centroId) ?? centros[0] ?? null;
+  const centrosPorId = new Map((centrosRes.state.kind === "ok" ? centrosRes.state.data : []).map((c) => [c.id, c]));
+  const configCenters = useConfigCenters();
 
   return (
     <PageContainer>
       <PageHeader title={t("title")} description={t("help")} />
 
-      {centrosRes.state.kind === "loading" ? (
+      {(centrosRes.state.kind === "loading" || configCenters.kind === "loading") && (
         <p className="text-sm text-muted-foreground">{tc("loading")}</p>
-      ) : centros.length === 0 ? (
+      )}
+      {configCenters.kind === "fail" && (
+        <p className="text-sm text-destructive">{t("centroLoadFail")}</p>
+      )}
+      {configCenters.kind === "none-active" && (
+        <p className="text-sm text-muted-foreground">{t("centroEligeArriba")}</p>
+      )}
+      {configCenters.kind === "ok" && configCenters.centers.length === 0 && (
         <p className="text-sm text-muted-foreground">{t("noCentros")}</p>
-      ) : (
-        <>
-          <label className="mb-6 flex max-w-xs flex-col gap-1.5">
-            <span className="text-xs font-medium text-muted-foreground">{t("centro")}</span>
-            <Select value={selected?.id ?? ""} onValueChange={setCentroId}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>
-                {centros.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
-              </SelectContent>
-            </Select>
-          </label>
-
-          {selected && (
-            <FiscalForm key={selected.id} centro={selected} onSaved={centrosRes.reload} />
-          )}
-        </>
+      )}
+      {configCenters.kind === "ok" && centrosRes.state.kind === "ok" && configCenters.centers.length > 0 && (
+        <div className="space-y-10">
+          {configCenters.centers.map((c: ConfigCenter) => {
+            const centro = centrosPorId.get(c.id);
+            if (!centro) return null;
+            return (
+              <div key={c.id} className="space-y-4">
+                {configCenters.centers.length > 1 && (
+                  <h2 className="flex items-center gap-2 text-sm font-medium">
+                    {c.color && (
+                      <span
+                        aria-hidden
+                        className="inline-block size-2.5 shrink-0 rounded-full ring-1 ring-black/10 dark:ring-white/20"
+                        style={{ backgroundColor: c.color }}
+                      />
+                    )}
+                    {c.name}
+                  </h2>
+                )}
+                <FiscalForm centro={centro} onSaved={centrosRes.reload} />
+              </div>
+            );
+          })}
+        </div>
       )}
     </PageContainer>
   );
