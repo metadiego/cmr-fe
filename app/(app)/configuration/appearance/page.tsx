@@ -8,20 +8,16 @@ import { toast } from "sonner";
 import {
   getSystemPreferences,
   updateSystemPreferences,
-  getCentroPreferences,
-  updateCentroPreferences,
   listOverrides,
   createOverride,
   deleteOverride,
   type Override,
 } from "@/lib/api/preferences";
-import { getMyCentros, type Centro } from "@/lib/api/centers";
 import type { ThemeConfig } from "@/lib/theme/config";
 import { mezclarSoloTema } from "@/lib/theme/mezclar-capa";
-import { PrintHubSettings } from "@/components/configuracion/print-hub-settings";
-import { SelfCheckInSettings } from "@/components/configuracion/self-check-in-settings";
-import { CompanionAreasSettings } from "@/components/configuracion/companion-areas-settings";
+import { AparienciaCentroCard } from "@/components/configuracion/apariencia-centro-card";
 import { useCan } from "@/hooks/use-can";
+import { useConfigCenters } from "@/hooks/use-config-centers";
 import { apiErrorMessage } from "@/lib/api/errors";
 import { formatFechaSolo } from "@/lib/format/fecha";
 import { ThemeEditor } from "@/components/theme/theme-editor";
@@ -30,14 +26,6 @@ import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 
 // APARIENCIA CORPORATIVA: las capas que NO son del usuario — sistema (lo que ven todos por defecto),
 // centro (cada oficina) y los overrides temporales, que mientras están activos pisan a todo el mundo.
@@ -68,21 +56,11 @@ export default function AparienciaCorporativaPage() {
   const originalSistema = React.useRef<ThemeConfig | null>(null);
   const [guardandoSistema, setGuardandoSistema] = React.useState(false);
 
-  // --- capa CENTRO ---
-  const [centros, setCentros] = React.useState<Centro[]>([]);
-  const [centroId, setCentroId] = React.useState<string>("");
-  const [centro, setCentro] = React.useState<Estado<ThemeConfig>>({ kind: "loading" });
-  const originalCentro = React.useRef<ThemeConfig | null>(null);
-  const [guardandoCentro, setGuardandoCentro] = React.useState(false);
-  // GET /preferences/center/:id todavía NO devuelve si el centro está bloqueado (verificado en vivo,
-  // 2026-09-25 — solo trae el config) — el switch arranca en `false` sin poder reflejar el estado
-  // real hasta que el BE lo agregue a esa respuesta. Se resetea al cambiar de centro para no mostrar
-  // el valor del centro anterior. Ver .personal/apariencia-personal-restaurar-y-bloqueo-de-centro-handoff.md.
-  const [bloqueadoCentro, setBloqueadoCentro] = React.useState(false);
-  // Solo se manda `bloqueado` en el PUT si el admin de verdad tocó el switch en ESTA sesión — si no,
-  // como no se puede leer el valor real de hoy, guardar solo un cambio de color desbloquearía por
-  // accidente un centro que estaba bloqueado (el PUT ignora `bloqueado` ausente, no lo toca).
-  const [bloqueadoTocado, setBloqueadoTocado] = React.useState(false);
+  // --- capa CENTRO: sigue al selector del encabezado (Bayamón | Caguas | Ambos), nunca un
+  // selector propio — un admin que ve Caguas arriba pero edita Bayamón aquí fue el bug que
+  // cerró esto (handoff apariencia-sigue-al-centro-activo, 03-dic-2026). Un ConfigCenter por
+  // columna; con "Ambos" en el encabezado, useConfigCenters() devuelve más de uno.
+  const configCenters = useConfigCenters();
 
   // --- OVERRIDES ---
   const [overrides, setOverrides] = React.useState<Override[]>([]);
@@ -97,34 +75,8 @@ export default function AparienciaCorporativaPage() {
         setSistema({ kind: "ok", value: c });
       })
       .catch((e) => setSistema({ kind: "fail", message: apiErrorMessage(e) }));
-    getMyCentros()
-      .then((cs) => {
-        setCentros(cs);
-        if (cs[0]?.id) setCentroId(cs[0].id);
-      })
-      .catch(() => setCentros([]));
     if (puedeOverride) listOverrides().then(setOverrides).catch(() => setOverrides([]));
   }, [puedeOverride]);
-
-  // Mismo patrón que el resto del panel de administración (rbac-settings, centers-list): el efecto
-  // solo lanza la lectura y escribe el estado en el callback, con guardia `active` por si el usuario
-  // cambia de centro antes de que responda. El estado `loading` lo pone quien cambia el select.
-  React.useEffect(() => {
-    if (!centroId) return;
-    let active = true;
-    getCentroPreferences(centroId)
-      .then((c) => {
-        if (!active) return;
-        originalCentro.current = c;
-        setCentro({ kind: "ok", value: c });
-        setBloqueadoCentro(false);
-        setBloqueadoTocado(false);
-      })
-      .catch((e) => active && setCentro({ kind: "fail", message: apiErrorMessage(e) }));
-    return () => {
-      active = false;
-    };
-  }, [centroId]);
 
   async function guardarSistema() {
     if (sistema.kind !== "ok") return;
@@ -138,26 +90,6 @@ export default function AparienciaCorporativaPage() {
       toast.error(apiErrorMessage(e));
     } finally {
       setGuardandoSistema(false);
-    }
-  }
-
-  async function guardarCentro() {
-    if (centro.kind !== "ok" || !centroId) return;
-    setGuardandoCentro(true);
-    try {
-      // Merge onto a FRESH read, not the copy loaded when the center was picked: business keys of the
-      // same envelope may have been changed by someone else since.
-      await updateCentroPreferences(
-        centroId,
-        mezclarSoloTema(await getCentroPreferences(centroId), centro.value),
-        bloqueadoTocado ? bloqueadoCentro : undefined,
-      );
-      setBloqueadoTocado(false);
-      toast.success(t("savedCentro"));
-    } catch (e) {
-      toast.error(apiErrorMessage(e));
-    } finally {
-      setGuardandoCentro(false);
     }
   }
 
@@ -241,83 +173,30 @@ export default function AparienciaCorporativaPage() {
         )}
 
         {puedeSistema && (
-          <section className="rounded-md ring-1 ring-foreground/10 bg-card p-6 shadow-sm shadow-[rgba(16,32,64,0.06)] backdrop-blur">
+          <section className="rounded-md ring-1 ring-foreground/10 bg-card p-6 shadow-sm shadow-[rgba(16,32,64,0.06)] backdrop-blur xl:col-span-2">
             <h2 className="text-sm font-medium">{t("centroTitle")}</h2>
             <p className="mb-4 text-xs text-muted-foreground">{t("centroHint")}</p>
-            <div className="mb-4 space-y-2">
-              <Label htmlFor="ap-centro">{t("centroLabel")}</Label>
-              <Select
-                value={centroId}
-                onValueChange={(v) => {
-                  // El "cargando" lo dispara la acción del usuario, no el efecto.
-                  setCentro({ kind: "loading" });
-                  setCentroId(v);
-                }}
-              >
-                <SelectTrigger id="ap-centro">
-                  <SelectValue placeholder={t("centroPlaceholder")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {centros.map((c) => (
-                    <SelectItem key={c.id} value={c.id}>
-                      {c.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            {centros.length === 0 && (
-              <p className="text-sm text-muted-foreground">{t("centroVacio")}</p>
-            )}
-            {centros.length > 0 && centro.kind === "loading" && (
+
+            {configCenters.kind === "loading" && (
               <p className="text-sm text-muted-foreground">{t("loading")}</p>
             )}
-            {centro.kind === "fail" && (
+            {configCenters.kind === "fail" && (
               <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-                {centro.message}
+                {t("centroLoadFail")}
               </p>
             )}
-            {centro.kind === "ok" && (
-              <>
-                <ThemeEditor
-                  value={centro.value}
-                  onChange={(value) => setCentro({ kind: "ok", value })}
-                />
-                <div className="mt-6 flex items-center gap-3 rounded-md border p-3">
-                  <Switch
-                    id="ap-bloqueado"
-                    checked={bloqueadoCentro}
-                    onCheckedChange={(v) => {
-                      setBloqueadoCentro(v);
-                      setBloqueadoTocado(true);
-                    }}
-                    aria-label={t("lockLabel")}
-                  />
-                  <Label htmlFor="ap-bloqueado" className="flex-1 cursor-pointer">
-                    {t("lockLabel")}
-                    <span className="block text-xs font-normal text-muted-foreground">
-                      {t("lockHint")}
-                    </span>
-                  </Label>
-                </div>
-                <Button
-                  className="mt-4"
-                  onClick={guardarCentro}
-                  disabled={guardandoCentro || !centroId}
-                >
-                  {guardandoCentro ? t("saving") : t("saveCentro")}
-                </Button>
-
-                <SelfCheckInSettings key={centroId} centerId={centroId} canEdit={puedeSistema} />
-
-                <CompanionAreasSettings key={centroId} centerId={centroId} canEdit={puedeSistema} />
-
-                <PrintHubSettings
-                  key={centroId}
-                  centerId={centroId}
-                  centerName={centros.find((c) => c.id === centroId)?.name ?? ""}
-                />
-              </>
+            {configCenters.kind === "none-active" && (
+              <p className="text-sm text-muted-foreground">{t("centroEligeArriba")}</p>
+            )}
+            {configCenters.kind === "ok" && configCenters.centers.length === 0 && (
+              <p className="text-sm text-muted-foreground">{t("centroVacio")}</p>
+            )}
+            {configCenters.kind === "ok" && configCenters.centers.length > 0 && (
+              <div className="grid gap-4 lg:grid-cols-2">
+                {configCenters.centers.map((c) => (
+                  <AparienciaCentroCard key={c.id} centro={c} canEdit={puedeSistema} />
+                ))}
+              </div>
             )}
           </section>
         )}

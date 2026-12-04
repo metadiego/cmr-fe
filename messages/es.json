@@ -5418,6 +5418,8 @@
     "noAccess": "No tienes acceso a la apariencia corporativa. Tu apariencia personal se cambia desde tu avatar.",
     "overrideRemoveConfirm": "¿Desactivar «{nombre}»? Todos volverán a la apariencia que les toque.",
     "centroVacio": "No hay centros disponibles para tu usuario.",
+    "centroLoadFail": "No se pudo leer el centro activo del encabezado",
+    "centroEligeArriba": "Elige Bayamón, Caguas o Ambos arriba para ver y editar su apariencia.",
     "hubLabel": "Hub de respaldo para imprimir (ESC/POS)",
     "hubHint": "Cada sucursal tiene su hub en su servidor; desde ahí imprime en las impresoras de sus cajas. Requisito: el equipo que tiene la impresora conectada por USB debe COMPARTIRLA (Windows, Linux o Mac). Abajo, las impresoras del centro: cada equipo elige la suya en el recibo.",
     "hubPlaceholder": "https://<IP del servidor de la sucursal>:8943/print-raw",
