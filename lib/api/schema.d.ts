@@ -3735,7 +3735,7 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Correct total and/or delivered sessions of a legacy package (active or consumed), in one call, with a reason.
+         * Correct total, delivered and/or transferred sessions of a legacy package (active or consumed), in one call, with a reason.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/paquetes/legado/{id}`, que devuelve lo mismo con los nombres en inglés.
          *
@@ -3758,7 +3758,7 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Correct total and/or delivered sessions of a legacy package (active or consumed), in one call, with a reason.
+         * Correct total, delivered and/or transferred sessions of a legacy package (active or consumed), in one call, with a reason.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/packages/legacy/{id}`, que devuelve lo mismo con los nombres en inglés.
          *
@@ -3781,7 +3781,7 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Correct total and/or delivered sessions of a legacy package (active or consumed), in one call, with a reason.
+         * Correct total, delivered and/or transferred sessions of a legacy package (active or consumed), in one call, with a reason.
          * @description Only while the package center's window is open (403 otherwise); a package billed here is a 400 (use the adjustment).
          */
         patch: operations["LegacyPackageCorrectionController_correct[2]_v2"];
@@ -3801,7 +3801,7 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Correct total and/or delivered sessions of a legacy package (active or consumed), in one call, with a reason.
+         * Correct total, delivered and/or transferred sessions of a legacy package (active or consumed), in one call, with a reason.
          * @description Only while the package center's window is open (403 otherwise); a package billed here is a 400 (use the adjustment).
          */
         patch: operations["LegacyPackageCorrectionController_correct[3]_v2"];
@@ -4435,6 +4435,182 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/facturas/consulta/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ajustes de «Facturar consulta» de UN centro (centerIds[0] o el de la sesión). / Bill-consultation settings of one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/consulta/configuracion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["ConsultationSettingsController_settings[0]_v1"];
+        /**
+         * Fija los meses tras los que un seguimiento se factura sugerido como consulta nueva, en UN centro; fusiona la capa del centro. / Sets the months after which a follow-up is suggested the new-patient price, in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/consulta/configuracion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["ConsultationSettingsController_setSettings[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/consultation/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ajustes de «Facturar consulta» de UN centro (centerIds[0] o el de la sesión). / Bill-consultation settings of one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/consultation/settings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["ConsultationSettingsController_settings[1]_v1"];
+        /**
+         * Fija los meses tras los que un seguimiento se factura sugerido como consulta nueva, en UN centro; fusiona la capa del centro. / Sets the months after which a follow-up is suggested the new-patient price, in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/consultation/settings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["ConsultationSettingsController_setSettings[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/consulta/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ajustes de «Facturar consulta» de UN centro (centerIds[0] o el de la sesión). / Bill-consultation settings of one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/consulta/configuracion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["ConsultationSettingsController_settings[2]_v1"];
+        /**
+         * Fija los meses tras los que un seguimiento se factura sugerido como consulta nueva, en UN centro; fusiona la capa del centro. / Sets the months after which a follow-up is suggested the new-patient price, in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/consulta/configuracion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["ConsultationSettingsController_setSettings[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/consultation/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ajustes de «Facturar consulta» de UN centro (centerIds[0] o el de la sesión). / Bill-consultation settings of one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/consultation/settings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["ConsultationSettingsController_settings[3]_v1"];
+        /**
+         * Fija los meses tras los que un seguimiento se factura sugerido como consulta nueva, en UN centro; fusiona la capa del centro. / Sets the months after which a follow-up is suggested the new-patient price, in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/consultation/settings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["ConsultationSettingsController_setSettings[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/consulta/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ajustes de «Facturar consulta» de UN centro (centerIds[0] o el de la sesión). / Bill-consultation settings of one center. */
+        get: operations["ConsultationSettingsController_settings[4]_v2"];
+        /** Fija los meses tras los que un seguimiento se factura sugerido como consulta nueva, en UN centro; fusiona la capa del centro. / Sets the months after which a follow-up is suggested the new-patient price, in one center. */
+        put: operations["ConsultationSettingsController_setSettings[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/consultation/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ajustes de «Facturar consulta» de UN centro (centerIds[0] o el de la sesión). / Bill-consultation settings of one center. */
+        get: operations["ConsultationSettingsController_settings[5]_v2"];
+        /** Fija los meses tras los que un seguimiento se factura sugerido como consulta nueva, en UN centro; fusiona la capa del centro. / Sets the months after which a follow-up is suggested the new-patient price, in one center. */
+        put: operations["ConsultationSettingsController_setSettings[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/consulta/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ajustes de «Facturar consulta» de UN centro (centerIds[0] o el de la sesión). / Bill-consultation settings of one center. */
+        get: operations["ConsultationSettingsController_settings[6]_v2"];
+        /** Fija los meses tras los que un seguimiento se factura sugerido como consulta nueva, en UN centro; fusiona la capa del centro. / Sets the months after which a follow-up is suggested the new-patient price, in one center. */
+        put: operations["ConsultationSettingsController_setSettings[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/consultation/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ajustes de «Facturar consulta» de UN centro (centerIds[0] o el de la sesión). / Bill-consultation settings of one center. */
+        get: operations["ConsultationSettingsController_settings[7]_v2"];
+        /** Fija los meses tras los que un seguimiento se factura sugerido como consulta nueva, en UN centro; fusiona la capa del centro. / Sets the months after which a follow-up is suggested the new-patient price, in one center. */
+        put: operations["ConsultationSettingsController_setSettings[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/facturas/paquetes/excepcion": {
         parameters: {
             query?: never;
@@ -4733,6 +4909,1678 @@ export interface paths {
         put?: never;
         /** Transferir un tratamiento completo (varios paquetes) a otro paciente y/o centro en UN paso, con un motivo; todo o nada. */
         post: operations["TransferManyController_transferir[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/traslados-de-centro/{moveId}/aceptar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO acepta el pase (invoice.transfer.accept allí): se elige o crea la ficha con el mismo récord, cada paquete se hace efectivo, se escribe el salto y la cartera sigue al paciente. / The destination accepts a pending move.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/traslados-de-centro/{moveId}/aceptar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_accept[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/center-transfers/{moveId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO acepta el pase (invoice.transfer.accept allí): se elige o crea la ficha con el mismo récord, cada paquete se hace efectivo, se escribe el salto y la cartera sigue al paciente. / The destination accepts a pending move.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/center-transfers/{moveId}/accept`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_accept[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/traslados-de-centro/{moveId}/aceptar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO acepta el pase (invoice.transfer.accept allí): se elige o crea la ficha con el mismo récord, cada paquete se hace efectivo, se escribe el salto y la cartera sigue al paciente. / The destination accepts a pending move.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/traslados-de-centro/{moveId}/aceptar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_accept[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/center-transfers/{moveId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO acepta el pase (invoice.transfer.accept allí): se elige o crea la ficha con el mismo récord, cada paquete se hace efectivo, se escribe el salto y la cartera sigue al paciente. / The destination accepts a pending move.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/center-transfers/{moveId}/accept`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_accept[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/traslados-de-centro/{moveId}/aceptar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO acepta el pase (invoice.transfer.accept allí): se elige o crea la ficha con el mismo récord, cada paquete se hace efectivo, se escribe el salto y la cartera sigue al paciente. / The destination accepts a pending move. */
+        post: operations["PatientCenterTransferController_accept[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/center-transfers/{moveId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO acepta el pase (invoice.transfer.accept allí): se elige o crea la ficha con el mismo récord, cada paquete se hace efectivo, se escribe el salto y la cartera sigue al paciente. / The destination accepts a pending move. */
+        post: operations["PatientCenterTransferController_accept[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/traslados-de-centro/{moveId}/aceptar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO acepta el pase (invoice.transfer.accept allí): se elige o crea la ficha con el mismo récord, cada paquete se hace efectivo, se escribe el salto y la cartera sigue al paciente. / The destination accepts a pending move. */
+        post: operations["PatientCenterTransferController_accept[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/center-transfers/{moveId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO acepta el pase (invoice.transfer.accept allí): se elige o crea la ficha con el mismo récord, cada paquete se hace efectivo, se escribe el salto y la cartera sigue al paciente. / The destination accepts a pending move. */
+        post: operations["PatientCenterTransferController_accept[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/traslados-de-centro/{moveId}/rechazar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO rechaza el pase, con motivo: las sesiones vuelven al origen y nada más cambia. / The destination rejects a pending move.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/traslados-de-centro/{moveId}/rechazar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_reject[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/center-transfers/{moveId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO rechaza el pase, con motivo: las sesiones vuelven al origen y nada más cambia. / The destination rejects a pending move.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/center-transfers/{moveId}/reject`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_reject[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/traslados-de-centro/{moveId}/rechazar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO rechaza el pase, con motivo: las sesiones vuelven al origen y nada más cambia. / The destination rejects a pending move.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/traslados-de-centro/{moveId}/rechazar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_reject[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/center-transfers/{moveId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO rechaza el pase, con motivo: las sesiones vuelven al origen y nada más cambia. / The destination rejects a pending move.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/center-transfers/{moveId}/reject`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_reject[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/traslados-de-centro/{moveId}/rechazar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO rechaza el pase, con motivo: las sesiones vuelven al origen y nada más cambia. / The destination rejects a pending move. */
+        post: operations["PatientCenterTransferController_reject[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/center-transfers/{moveId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO rechaza el pase, con motivo: las sesiones vuelven al origen y nada más cambia. / The destination rejects a pending move. */
+        post: operations["PatientCenterTransferController_reject[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/traslados-de-centro/{moveId}/rechazar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO rechaza el pase, con motivo: las sesiones vuelven al origen y nada más cambia. / The destination rejects a pending move. */
+        post: operations["PatientCenterTransferController_reject[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/center-transfers/{moveId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO rechaza el pase, con motivo: las sesiones vuelven al origen y nada más cambia. / The destination rejects a pending move. */
+        post: operations["PatientCenterTransferController_reject[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/traslados-de-centro/{moveId}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro ORIGEN retira el pase antes de la respuesta, con motivo (patients.center.transfer en el origen): las sesiones vuelven. / The source cancels a pending move.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/traslados-de-centro/{moveId}/cancelar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_cancel[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/center-transfers/{moveId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro ORIGEN retira el pase antes de la respuesta, con motivo (patients.center.transfer en el origen): las sesiones vuelven. / The source cancels a pending move.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/center-transfers/{moveId}/cancel`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_cancel[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/traslados-de-centro/{moveId}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro ORIGEN retira el pase antes de la respuesta, con motivo (patients.center.transfer en el origen): las sesiones vuelven. / The source cancels a pending move.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/traslados-de-centro/{moveId}/cancelar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_cancel[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/center-transfers/{moveId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro ORIGEN retira el pase antes de la respuesta, con motivo (patients.center.transfer en el origen): las sesiones vuelven. / The source cancels a pending move.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/center-transfers/{moveId}/cancel`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_cancel[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/traslados-de-centro/{moveId}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro ORIGEN retira el pase antes de la respuesta, con motivo (patients.center.transfer en el origen): las sesiones vuelven. / The source cancels a pending move. */
+        post: operations["PatientCenterTransferController_cancel[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/center-transfers/{moveId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro ORIGEN retira el pase antes de la respuesta, con motivo (patients.center.transfer en el origen): las sesiones vuelven. / The source cancels a pending move. */
+        post: operations["PatientCenterTransferController_cancel[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/traslados-de-centro/{moveId}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro ORIGEN retira el pase antes de la respuesta, con motivo (patients.center.transfer en el origen): las sesiones vuelven. / The source cancels a pending move. */
+        post: operations["PatientCenterTransferController_cancel[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/center-transfers/{moveId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro ORIGEN retira el pase antes de la respuesta, con motivo (patients.center.transfer en el origen): las sesiones vuelven. / The source cancels a pending move. */
+        post: operations["PatientCenterTransferController_cancel[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/pasar-a-centro/simular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Simula pasar el paciente a otro centro: qué ficha se usa o se crea, qué paquetes y cuántas sesiones, citas futuras en el origen y si hay conflicto. No escribe nada. / Dry run of moving a patient to another center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/pasar-a-centro/simular`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_simulate[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/transfer-to-center/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Simula pasar el paciente a otro centro: qué ficha se usa o se crea, qué paquetes y cuántas sesiones, citas futuras en el origen y si hay conflicto. No escribe nada. / Dry run of moving a patient to another center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/transfer-to-center/simulate`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_simulate[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/pasar-a-centro/simular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Simula pasar el paciente a otro centro: qué ficha se usa o se crea, qué paquetes y cuántas sesiones, citas futuras en el origen y si hay conflicto. No escribe nada. / Dry run of moving a patient to another center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/pasar-a-centro/simular`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_simulate[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/transfer-to-center/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Simula pasar el paciente a otro centro: qué ficha se usa o se crea, qué paquetes y cuántas sesiones, citas futuras en el origen y si hay conflicto. No escribe nada. / Dry run of moving a patient to another center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/transfer-to-center/simulate`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_simulate[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/pasar-a-centro/simular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Simula pasar el paciente a otro centro: qué ficha se usa o se crea, qué paquetes y cuántas sesiones, citas futuras en el origen y si hay conflicto. No escribe nada. / Dry run of moving a patient to another center. */
+        post: operations["PatientCenterTransferController_simulate[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/transfer-to-center/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Simula pasar el paciente a otro centro: qué ficha se usa o se crea, qué paquetes y cuántas sesiones, citas futuras en el origen y si hay conflicto. No escribe nada. / Dry run of moving a patient to another center. */
+        post: operations["PatientCenterTransferController_simulate[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/pasar-a-centro/simular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Simula pasar el paciente a otro centro: qué ficha se usa o se crea, qué paquetes y cuántas sesiones, citas futuras en el origen y si hay conflicto. No escribe nada. / Dry run of moving a patient to another center. */
+        post: operations["PatientCenterTransferController_simulate[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/transfer-to-center/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Simula pasar el paciente a otro centro: qué ficha se usa o se crea, qué paquetes y cuántas sesiones, citas futuras en el origen y si hay conflicto. No escribe nada. / Dry run of moving a patient to another center. */
+        post: operations["PatientCenterTransferController_simulate[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/pasar-a-centro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * PIDE pasar el paciente a otro centro con sus tratamientos pendientes (todos o los elegidos). Queda PENDIENTE hasta que el centro destino lo acepte: mientras tanto sus sesiones quedan congeladas y no se crea ficha allí. Responde status, moveId y la ficha que se usará (o null si se creará al aceptar). / Ask to move a patient to another center; effective when the destination accepts.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/pasar-a-centro`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_transfer[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/transfer-to-center": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * PIDE pasar el paciente a otro centro con sus tratamientos pendientes (todos o los elegidos). Queda PENDIENTE hasta que el centro destino lo acepte: mientras tanto sus sesiones quedan congeladas y no se crea ficha allí. Responde status, moveId y la ficha que se usará (o null si se creará al aceptar). / Ask to move a patient to another center; effective when the destination accepts.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/transfer-to-center`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_transfer[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/pasar-a-centro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * PIDE pasar el paciente a otro centro con sus tratamientos pendientes (todos o los elegidos). Queda PENDIENTE hasta que el centro destino lo acepte: mientras tanto sus sesiones quedan congeladas y no se crea ficha allí. Responde status, moveId y la ficha que se usará (o null si se creará al aceptar). / Ask to move a patient to another center; effective when the destination accepts.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/pasar-a-centro`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_transfer[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/transfer-to-center": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * PIDE pasar el paciente a otro centro con sus tratamientos pendientes (todos o los elegidos). Queda PENDIENTE hasta que el centro destino lo acepte: mientras tanto sus sesiones quedan congeladas y no se crea ficha allí. Responde status, moveId y la ficha que se usará (o null si se creará al aceptar). / Ask to move a patient to another center; effective when the destination accepts.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/transfer-to-center`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientCenterTransferController_transfer[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/pasar-a-centro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** PIDE pasar el paciente a otro centro con sus tratamientos pendientes (todos o los elegidos). Queda PENDIENTE hasta que el centro destino lo acepte: mientras tanto sus sesiones quedan congeladas y no se crea ficha allí. Responde status, moveId y la ficha que se usará (o null si se creará al aceptar). / Ask to move a patient to another center; effective when the destination accepts. */
+        post: operations["PatientCenterTransferController_transfer[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/transfer-to-center": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** PIDE pasar el paciente a otro centro con sus tratamientos pendientes (todos o los elegidos). Queda PENDIENTE hasta que el centro destino lo acepte: mientras tanto sus sesiones quedan congeladas y no se crea ficha allí. Responde status, moveId y la ficha que se usará (o null si se creará al aceptar). / Ask to move a patient to another center; effective when the destination accepts. */
+        post: operations["PatientCenterTransferController_transfer[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/pasar-a-centro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** PIDE pasar el paciente a otro centro con sus tratamientos pendientes (todos o los elegidos). Queda PENDIENTE hasta que el centro destino lo acepte: mientras tanto sus sesiones quedan congeladas y no se crea ficha allí. Responde status, moveId y la ficha que se usará (o null si se creará al aceptar). / Ask to move a patient to another center; effective when the destination accepts. */
+        post: operations["PatientCenterTransferController_transfer[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/transfer-to-center": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** PIDE pasar el paciente a otro centro con sus tratamientos pendientes (todos o los elegidos). Queda PENDIENTE hasta que el centro destino lo acepte: mientras tanto sus sesiones quedan congeladas y no se crea ficha allí. Responde status, moveId y la ficha que se usará (o null si se creará al aceptar). / Ask to move a patient to another center; effective when the destination accepts. */
+        post: operations["PatientCenterTransferController_transfer[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/traslados-de-centro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Historial de traslados del paciente entre centros, del más antiguo al más reciente, siguiendo todas sus fichas: quién, cuándo, de qué centro y ficha a cuál, por qué y qué paquetes y sesiones. / The patient’s center-transfer history.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/traslados-de-centro`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["PatientCenterTransferController_history[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/center-transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Historial de traslados del paciente entre centros, del más antiguo al más reciente, siguiendo todas sus fichas: quién, cuándo, de qué centro y ficha a cuál, por qué y qué paquetes y sesiones. / The patient’s center-transfer history.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/center-transfers`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["PatientCenterTransferController_history[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/traslados-de-centro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Historial de traslados del paciente entre centros, del más antiguo al más reciente, siguiendo todas sus fichas: quién, cuándo, de qué centro y ficha a cuál, por qué y qué paquetes y sesiones. / The patient’s center-transfer history.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/traslados-de-centro`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["PatientCenterTransferController_history[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/center-transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Historial de traslados del paciente entre centros, del más antiguo al más reciente, siguiendo todas sus fichas: quién, cuándo, de qué centro y ficha a cuál, por qué y qué paquetes y sesiones. / The patient’s center-transfer history.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/center-transfers`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["PatientCenterTransferController_history[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/traslados-de-centro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Historial de traslados del paciente entre centros, del más antiguo al más reciente, siguiendo todas sus fichas: quién, cuándo, de qué centro y ficha a cuál, por qué y qué paquetes y sesiones. / The patient’s center-transfer history. */
+        get: operations["PatientCenterTransferController_history[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/center-transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Historial de traslados del paciente entre centros, del más antiguo al más reciente, siguiendo todas sus fichas: quién, cuándo, de qué centro y ficha a cuál, por qué y qué paquetes y sesiones. / The patient’s center-transfer history. */
+        get: operations["PatientCenterTransferController_history[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/traslados-de-centro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Historial de traslados del paciente entre centros, del más antiguo al más reciente, siguiendo todas sus fichas: quién, cuándo, de qué centro y ficha a cuál, por qué y qué paquetes y sesiones. / The patient’s center-transfer history. */
+        get: operations["PatientCenterTransferController_history[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/center-transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Historial de traslados del paciente entre centros, del más antiguo al más reciente, siguiendo todas sus fichas: quién, cuándo, de qué centro y ficha a cuál, por qué y qué paquetes y sesiones. / The patient’s center-transfer history. */
+        get: operations["PatientCenterTransferController_history[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transferencias/por-aceptar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Transferencias por aceptar: pases de paciente y transferencias de paquetes (donde tengo invoice.transfer.accept) y de inventario (donde tengo inventory.receive) enviadas desde otro centro que esperan respuesta (centerIds acota). Una sola bandeja, del más antiguo al más reciente. / What waits for my centers to accept.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transferencias/por-aceptar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["TransferAcceptanceController_incoming[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transferencias/incoming": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Transferencias por aceptar: pases de paciente y transferencias de paquetes (donde tengo invoice.transfer.accept) y de inventario (donde tengo inventory.receive) enviadas desde otro centro que esperan respuesta (centerIds acota). Una sola bandeja, del más antiguo al más reciente. / What waits for my centers to accept.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transferencias/incoming`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["TransferAcceptanceController_incoming[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transfers/por-aceptar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Transferencias por aceptar: pases de paciente y transferencias de paquetes (donde tengo invoice.transfer.accept) y de inventario (donde tengo inventory.receive) enviadas desde otro centro que esperan respuesta (centerIds acota). Una sola bandeja, del más antiguo al más reciente. / What waits for my centers to accept.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transfers/por-aceptar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["TransferAcceptanceController_incoming[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transfers/incoming": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Transferencias por aceptar: pases de paciente y transferencias de paquetes (donde tengo invoice.transfer.accept) y de inventario (donde tengo inventory.receive) enviadas desde otro centro que esperan respuesta (centerIds acota). Una sola bandeja, del más antiguo al más reciente. / What waits for my centers to accept.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transfers/incoming`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["TransferAcceptanceController_incoming[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transferencias/por-aceptar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Transferencias por aceptar: pases de paciente y transferencias de paquetes (donde tengo invoice.transfer.accept) y de inventario (donde tengo inventory.receive) enviadas desde otro centro que esperan respuesta (centerIds acota). Una sola bandeja, del más antiguo al más reciente. / What waits for my centers to accept. */
+        get: operations["TransferAcceptanceController_incoming[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transferencias/incoming": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Transferencias por aceptar: pases de paciente y transferencias de paquetes (donde tengo invoice.transfer.accept) y de inventario (donde tengo inventory.receive) enviadas desde otro centro que esperan respuesta (centerIds acota). Una sola bandeja, del más antiguo al más reciente. / What waits for my centers to accept. */
+        get: operations["TransferAcceptanceController_incoming[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transfers/por-aceptar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Transferencias por aceptar: pases de paciente y transferencias de paquetes (donde tengo invoice.transfer.accept) y de inventario (donde tengo inventory.receive) enviadas desde otro centro que esperan respuesta (centerIds acota). Una sola bandeja, del más antiguo al más reciente. / What waits for my centers to accept. */
+        get: operations["TransferAcceptanceController_incoming[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transfers/incoming": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Transferencias por aceptar: pases de paciente y transferencias de paquetes (donde tengo invoice.transfer.accept) y de inventario (donde tengo inventory.receive) enviadas desde otro centro que esperan respuesta (centerIds acota). Una sola bandeja, del más antiguo al más reciente. / What waits for my centers to accept. */
+        get: operations["TransferAcceptanceController_incoming[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transferencias/enviadas-pendientes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lo que mis centros ENVIARON y todavía espera respuesta del otro centro (centerIds acota, por el ORIGEN): solo para mostrar «pendiente de aceptar la recepción», sin aceptar ni rechazar. Mismas filas que por-aceptar. / What my centers sent that still waits for the other center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transferencias/enviadas-pendientes`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["TransferAcceptanceController_outgoing[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transferencias/outgoing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lo que mis centros ENVIARON y todavía espera respuesta del otro centro (centerIds acota, por el ORIGEN): solo para mostrar «pendiente de aceptar la recepción», sin aceptar ni rechazar. Mismas filas que por-aceptar. / What my centers sent that still waits for the other center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transferencias/outgoing`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["TransferAcceptanceController_outgoing[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transfers/enviadas-pendientes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lo que mis centros ENVIARON y todavía espera respuesta del otro centro (centerIds acota, por el ORIGEN): solo para mostrar «pendiente de aceptar la recepción», sin aceptar ni rechazar. Mismas filas que por-aceptar. / What my centers sent that still waits for the other center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transfers/enviadas-pendientes`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["TransferAcceptanceController_outgoing[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transfers/outgoing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lo que mis centros ENVIARON y todavía espera respuesta del otro centro (centerIds acota, por el ORIGEN): solo para mostrar «pendiente de aceptar la recepción», sin aceptar ni rechazar. Mismas filas que por-aceptar. / What my centers sent that still waits for the other center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transfers/outgoing`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["TransferAcceptanceController_outgoing[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transferencias/enviadas-pendientes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lo que mis centros ENVIARON y todavía espera respuesta del otro centro (centerIds acota, por el ORIGEN): solo para mostrar «pendiente de aceptar la recepción», sin aceptar ni rechazar. Mismas filas que por-aceptar. / What my centers sent that still waits for the other center. */
+        get: operations["TransferAcceptanceController_outgoing[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transferencias/outgoing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lo que mis centros ENVIARON y todavía espera respuesta del otro centro (centerIds acota, por el ORIGEN): solo para mostrar «pendiente de aceptar la recepción», sin aceptar ni rechazar. Mismas filas que por-aceptar. / What my centers sent that still waits for the other center. */
+        get: operations["TransferAcceptanceController_outgoing[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transfers/enviadas-pendientes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lo que mis centros ENVIARON y todavía espera respuesta del otro centro (centerIds acota, por el ORIGEN): solo para mostrar «pendiente de aceptar la recepción», sin aceptar ni rechazar. Mismas filas que por-aceptar. / What my centers sent that still waits for the other center. */
+        get: operations["TransferAcceptanceController_outgoing[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transfers/outgoing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lo que mis centros ENVIARON y todavía espera respuesta del otro centro (centerIds acota, por el ORIGEN): solo para mostrar «pendiente de aceptar la recepción», sin aceptar ni rechazar. Mismas filas que por-aceptar. / What my centers sent that still waits for the other center. */
+        get: operations["TransferAcceptanceController_outgoing[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transferencias/{id}/aceptar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO acepta una transferencia de paquete pendiente (invoice.transfer.accept allí): se crea el paquete destino (y se mueve el inventario si es física). / Accept a pending transfer.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transferencias/{id}/aceptar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferAcceptanceController_accept[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transferencias/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO acepta una transferencia de paquete pendiente (invoice.transfer.accept allí): se crea el paquete destino (y se mueve el inventario si es física). / Accept a pending transfer.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transferencias/{id}/accept`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferAcceptanceController_accept[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transfers/{id}/aceptar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO acepta una transferencia de paquete pendiente (invoice.transfer.accept allí): se crea el paquete destino (y se mueve el inventario si es física). / Accept a pending transfer.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transfers/{id}/aceptar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferAcceptanceController_accept[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transfers/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO acepta una transferencia de paquete pendiente (invoice.transfer.accept allí): se crea el paquete destino (y se mueve el inventario si es física). / Accept a pending transfer.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transfers/{id}/accept`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferAcceptanceController_accept[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transferencias/{id}/aceptar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO acepta una transferencia de paquete pendiente (invoice.transfer.accept allí): se crea el paquete destino (y se mueve el inventario si es física). / Accept a pending transfer. */
+        post: operations["TransferAcceptanceController_accept[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transferencias/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO acepta una transferencia de paquete pendiente (invoice.transfer.accept allí): se crea el paquete destino (y se mueve el inventario si es física). / Accept a pending transfer. */
+        post: operations["TransferAcceptanceController_accept[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transfers/{id}/aceptar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO acepta una transferencia de paquete pendiente (invoice.transfer.accept allí): se crea el paquete destino (y se mueve el inventario si es física). / Accept a pending transfer. */
+        post: operations["TransferAcceptanceController_accept[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transfers/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO acepta una transferencia de paquete pendiente (invoice.transfer.accept allí): se crea el paquete destino (y se mueve el inventario si es física). / Accept a pending transfer. */
+        post: operations["TransferAcceptanceController_accept[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transferencias/{id}/rechazar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO rechaza una transferencia pendiente, con motivo: las sesiones vuelven al origen. / Reject a pending transfer.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transferencias/{id}/rechazar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferAcceptanceController_reject[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transferencias/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO rechaza una transferencia pendiente, con motivo: las sesiones vuelven al origen. / Reject a pending transfer.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transferencias/{id}/reject`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferAcceptanceController_reject[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transfers/{id}/rechazar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO rechaza una transferencia pendiente, con motivo: las sesiones vuelven al origen. / Reject a pending transfer.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transfers/{id}/rechazar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferAcceptanceController_reject[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transfers/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro DESTINO rechaza una transferencia pendiente, con motivo: las sesiones vuelven al origen. / Reject a pending transfer.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transfers/{id}/reject`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferAcceptanceController_reject[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transferencias/{id}/rechazar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO rechaza una transferencia pendiente, con motivo: las sesiones vuelven al origen. / Reject a pending transfer. */
+        post: operations["TransferAcceptanceController_reject[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transferencias/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO rechaza una transferencia pendiente, con motivo: las sesiones vuelven al origen. / Reject a pending transfer. */
+        post: operations["TransferAcceptanceController_reject[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transfers/{id}/rechazar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO rechaza una transferencia pendiente, con motivo: las sesiones vuelven al origen. / Reject a pending transfer. */
+        post: operations["TransferAcceptanceController_reject[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transfers/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro DESTINO rechaza una transferencia pendiente, con motivo: las sesiones vuelven al origen. / Reject a pending transfer. */
+        post: operations["TransferAcceptanceController_reject[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transferencias/{id}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro ORIGEN retira una transferencia pendiente antes de la respuesta, con motivo (invoice.transfer en el origen). / Cancel a pending transfer.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transferencias/{id}/cancelar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferAcceptanceController_cancel[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transferencias/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro ORIGEN retira una transferencia pendiente antes de la respuesta, con motivo (invoice.transfer en el origen). / Cancel a pending transfer.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transferencias/{id}/cancel`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferAcceptanceController_cancel[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transfers/{id}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro ORIGEN retira una transferencia pendiente antes de la respuesta, con motivo (invoice.transfer en el origen). / Cancel a pending transfer.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transfers/{id}/cancelar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferAcceptanceController_cancel[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transfers/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro ORIGEN retira una transferencia pendiente antes de la respuesta, con motivo (invoice.transfer en el origen). / Cancel a pending transfer.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/transfers/{id}/cancel`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferAcceptanceController_cancel[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transferencias/{id}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro ORIGEN retira una transferencia pendiente antes de la respuesta, con motivo (invoice.transfer en el origen). / Cancel a pending transfer. */
+        post: operations["TransferAcceptanceController_cancel[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transferencias/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro ORIGEN retira una transferencia pendiente antes de la respuesta, con motivo (invoice.transfer en el origen). / Cancel a pending transfer. */
+        post: operations["TransferAcceptanceController_cancel[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transfers/{id}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro ORIGEN retira una transferencia pendiente antes de la respuesta, con motivo (invoice.transfer en el origen). / Cancel a pending transfer. */
+        post: operations["TransferAcceptanceController_cancel[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/transfers/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro ORIGEN retira una transferencia pendiente antes de la respuesta, con motivo (invoice.transfer en el origen). / Cancel a pending transfer. */
+        post: operations["TransferAcceptanceController_cancel[7]_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -37537,6 +39385,334 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/inventario/transferencias/correo/destinatarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Quiénes del centro reciben el correo de cada transferencia que envía o recibe (además del autor). / The center list of the transfer email.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/transferencias/correo/destinatarios`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["TransferEmailController_recipients[0]_v1"];
+        /**
+         * Fija la lista del centro (personal) para el correo de transferencias; fusiona la capa del centro. / Sets the center list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/transferencias/correo/destinatarios`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["TransferEmailController_setRecipients[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventario/transferencias/email/recipients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Quiénes del centro reciben el correo de cada transferencia que envía o recibe (además del autor). / The center list of the transfer email.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/transferencias/email/recipients`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["TransferEmailController_recipients[1]_v1"];
+        /**
+         * Fija la lista del centro (personal) para el correo de transferencias; fusiona la capa del centro. / Sets the center list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/transferencias/email/recipients`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["TransferEmailController_setRecipients[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/transfers/correo/destinatarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Quiénes del centro reciben el correo de cada transferencia que envía o recibe (además del autor). / The center list of the transfer email.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/transfers/correo/destinatarios`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["TransferEmailController_recipients[2]_v1"];
+        /**
+         * Fija la lista del centro (personal) para el correo de transferencias; fusiona la capa del centro. / Sets the center list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/transfers/correo/destinatarios`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["TransferEmailController_setRecipients[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/transfers/email/recipients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Quiénes del centro reciben el correo de cada transferencia que envía o recibe (además del autor). / The center list of the transfer email.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/transfers/email/recipients`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["TransferEmailController_recipients[3]_v1"];
+        /**
+         * Fija la lista del centro (personal) para el correo de transferencias; fusiona la capa del centro. / Sets the center list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/transfers/email/recipients`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["TransferEmailController_setRecipients[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventario/transferencias/correo/destinatarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quiénes del centro reciben el correo de cada transferencia que envía o recibe (además del autor). / The center list of the transfer email. */
+        get: operations["TransferEmailController_recipients[4]_v2"];
+        /** Fija la lista del centro (personal) para el correo de transferencias; fusiona la capa del centro. / Sets the center list. */
+        put: operations["TransferEmailController_setRecipients[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventario/transferencias/email/recipients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quiénes del centro reciben el correo de cada transferencia que envía o recibe (además del autor). / The center list of the transfer email. */
+        get: operations["TransferEmailController_recipients[5]_v2"];
+        /** Fija la lista del centro (personal) para el correo de transferencias; fusiona la capa del centro. / Sets the center list. */
+        put: operations["TransferEmailController_setRecipients[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventory/transfers/correo/destinatarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quiénes del centro reciben el correo de cada transferencia que envía o recibe (además del autor). / The center list of the transfer email. */
+        get: operations["TransferEmailController_recipients[6]_v2"];
+        /** Fija la lista del centro (personal) para el correo de transferencias; fusiona la capa del centro. / Sets the center list. */
+        put: operations["TransferEmailController_setRecipients[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventory/transfers/email/recipients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quiénes del centro reciben el correo de cada transferencia que envía o recibe (además del autor). / The center list of the transfer email. */
+        get: operations["TransferEmailController_recipients[7]_v2"];
+        /** Fija la lista del centro (personal) para el correo de transferencias; fusiona la capa del centro. / Sets the center list. */
+        put: operations["TransferEmailController_setRecipients[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventario/transferencias/{id}/correo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Envía (otra vez) el correo de una transferencia: moment = sent | received. Al autor y a las listas de los dos centros, una vez por dirección. / Sends the transfer email again.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/transferencias/{id}/correo`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferEmailController_resend[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventario/transferencias/{id}/email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Envía (otra vez) el correo de una transferencia: moment = sent | received. Al autor y a las listas de los dos centros, una vez por dirección. / Sends the transfer email again.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/transferencias/{id}/email`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferEmailController_resend[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/transfers/{id}/correo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Envía (otra vez) el correo de una transferencia: moment = sent | received. Al autor y a las listas de los dos centros, una vez por dirección. / Sends the transfer email again.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/transfers/{id}/correo`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferEmailController_resend[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/transfers/{id}/email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Envía (otra vez) el correo de una transferencia: moment = sent | received. Al autor y a las listas de los dos centros, una vez por dirección. / Sends the transfer email again.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/transfers/{id}/email`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferEmailController_resend[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventario/transferencias/{id}/correo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envía (otra vez) el correo de una transferencia: moment = sent | received. Al autor y a las listas de los dos centros, una vez por dirección. / Sends the transfer email again. */
+        post: operations["TransferEmailController_resend[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventario/transferencias/{id}/email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envía (otra vez) el correo de una transferencia: moment = sent | received. Al autor y a las listas de los dos centros, una vez por dirección. / Sends the transfer email again. */
+        post: operations["TransferEmailController_resend[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventory/transfers/{id}/correo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envía (otra vez) el correo de una transferencia: moment = sent | received. Al autor y a las listas de los dos centros, una vez por dirección. / Sends the transfer email again. */
+        post: operations["TransferEmailController_resend[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventory/transfers/{id}/email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envía (otra vez) el correo de una transferencia: moment = sent | received. Al autor y a las listas de los dos centros, una vez por dirección. / Sends the transfer email again. */
+        post: operations["TransferEmailController_resend[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/inventario/transferencias/destinos": {
         parameters: {
             query?: never;
@@ -37999,6 +40175,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
+         * The DESTINATION accepts, per line: received (leaves the origin and enters the destination now), rejected (never leaves; motivo required) and missing (stays reserved in the origin, transfer en_observacion; observationNote required). No items = everything received.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/transferencias/{id}/recibir`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -38019,6 +40196,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
+         * The DESTINATION accepts, per line: received (leaves the origin and enters the destination now), rejected (never leaves; motivo required) and missing (stays reserved in the origin, transfer en_observacion; observationNote required). No items = everything received.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/transferencias/{id}/receive`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -38039,6 +40217,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
+         * The DESTINATION accepts, per line: received (leaves the origin and enters the destination now), rejected (never leaves; motivo required) and missing (stays reserved in the origin, transfer en_observacion; observationNote required). No items = everything received.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/transfers/{id}/recibir`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -38059,6 +40238,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
+         * The DESTINATION accepts, per line: received (leaves the origin and enters the destination now), rejected (never leaves; motivo required) and missing (stays reserved in the origin, transfer en_observacion; observationNote required). No items = everything received.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/transfers/{id}/receive`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -38078,6 +40258,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** The DESTINATION accepts, per line: received (leaves the origin and enters the destination now), rejected (never leaves; motivo required) and missing (stays reserved in the origin, transfer en_observacion; observationNote required). No items = everything received. */
         post: operations["TransferenciasInventarioController_recibir[4]_v2"];
         delete?: never;
         options?: never;
@@ -38094,6 +40275,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** The DESTINATION accepts, per line: received (leaves the origin and enters the destination now), rejected (never leaves; motivo required) and missing (stays reserved in the origin, transfer en_observacion; observationNote required). No items = everything received. */
         post: operations["TransferenciasInventarioController_recibir[5]_v2"];
         delete?: never;
         options?: never;
@@ -38110,6 +40292,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** The DESTINATION accepts, per line: received (leaves the origin and enters the destination now), rejected (never leaves; motivo required) and missing (stays reserved in the origin, transfer en_observacion; observationNote required). No items = everything received. */
         post: operations["TransferenciasInventarioController_recibir[6]_v2"];
         delete?: never;
         options?: never;
@@ -38126,7 +40309,160 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** The DESTINATION accepts, per line: received (leaves the origin and enters the destination now), rejected (never leaves; motivo required) and missing (stays reserved in the origin, transfer en_observacion; observationNote required). No items = everything received. */
         post: operations["TransferenciasInventarioController_recibir[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventario/transferencias/{id}/resolver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolves a transfer en_observacion, per line: what arrived later (moves now), what was lost (merma in the origin, motivo required); the rest is released. resolutionNote required.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/transferencias/{id}/resolver`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferenciasInventarioController_resolver[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventario/transferencias/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolves a transfer en_observacion, per line: what arrived later (moves now), what was lost (merma in the origin, motivo required); the rest is released. resolutionNote required.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/transferencias/{id}/resolve`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferenciasInventarioController_resolver[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/transfers/{id}/resolver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolves a transfer en_observacion, per line: what arrived later (moves now), what was lost (merma in the origin, motivo required); the rest is released. resolutionNote required.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/transfers/{id}/resolver`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferenciasInventarioController_resolver[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/transfers/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolves a transfer en_observacion, per line: what arrived later (moves now), what was lost (merma in the origin, motivo required); the rest is released. resolutionNote required.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/transfers/{id}/resolve`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferenciasInventarioController_resolver[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventario/transferencias/{id}/resolver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resolves a transfer en_observacion, per line: what arrived later (moves now), what was lost (merma in the origin, motivo required); the rest is released. resolutionNote required. */
+        post: operations["TransferenciasInventarioController_resolver[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventario/transferencias/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resolves a transfer en_observacion, per line: what arrived later (moves now), what was lost (merma in the origin, motivo required); the rest is released. resolutionNote required. */
+        post: operations["TransferenciasInventarioController_resolver[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventory/transfers/{id}/resolver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resolves a transfer en_observacion, per line: what arrived later (moves now), what was lost (merma in the origin, motivo required); the rest is released. resolutionNote required. */
+        post: operations["TransferenciasInventarioController_resolver[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventory/transfers/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resolves a transfer en_observacion, per line: what arrived later (moves now), what was lost (merma in the origin, motivo required); the rest is released. resolutionNote required. */
+        post: operations["TransferenciasInventarioController_resolver[7]_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -38271,6 +40607,158 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["TransferenciasInventarioController_rechazar[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventario/transferencias/{id}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro ORIGEN cancela una transferencia pendiente antes de que el destino la reciba: el stock vuelve al almacén de origen. Motivo obligatorio.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/transferencias/{id}/cancelar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferenciasInventarioController_cancelar[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventario/transferencias/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro ORIGEN cancela una transferencia pendiente antes de que el destino la reciba: el stock vuelve al almacén de origen. Motivo obligatorio.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/transferencias/{id}/cancel`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferenciasInventarioController_cancelar[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/transfers/{id}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro ORIGEN cancela una transferencia pendiente antes de que el destino la reciba: el stock vuelve al almacén de origen. Motivo obligatorio.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/transfers/{id}/cancelar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferenciasInventarioController_cancelar[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/transfers/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El centro ORIGEN cancela una transferencia pendiente antes de que el destino la reciba: el stock vuelve al almacén de origen. Motivo obligatorio.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/transfers/{id}/cancel`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["TransferenciasInventarioController_cancelar[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventario/transferencias/{id}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro ORIGEN cancela una transferencia pendiente antes de que el destino la reciba: el stock vuelve al almacén de origen. Motivo obligatorio. */
+        post: operations["TransferenciasInventarioController_cancelar[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventario/transferencias/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro ORIGEN cancela una transferencia pendiente antes de que el destino la reciba: el stock vuelve al almacén de origen. Motivo obligatorio. */
+        post: operations["TransferenciasInventarioController_cancelar[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventory/transfers/{id}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro ORIGEN cancela una transferencia pendiente antes de que el destino la reciba: el stock vuelve al almacén de origen. Motivo obligatorio. */
+        post: operations["TransferenciasInventarioController_cancelar[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventory/transfers/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El centro ORIGEN cancela una transferencia pendiente antes de que el destino la reciba: el stock vuelve al almacén de origen. Motivo obligatorio. */
+        post: operations["TransferenciasInventarioController_cancelar[7]_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -39939,6 +42427,1246 @@ export interface paths {
         put?: never;
         /** Crea una plantilla de notificación para el centro. */
         post: operations["ComunicacionesController_crearPlantilla[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/estado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * ¿Se puede enviar ahora? available + reason (noRelay | stale | sessionDown), número y grupos, de UN centro. / Whether WhatsApp can send now in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/estado`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappController_status[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * ¿Se puede enviar ahora? available + reason (noRelay | stale | sessionDown), número y grupos, de UN centro. / Whether WhatsApp can send now in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/status`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappController_status[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/estado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * ¿Se puede enviar ahora? available + reason (noRelay | stale | sessionDown), número y grupos, de UN centro. / Whether WhatsApp can send now in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/estado`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappController_status[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * ¿Se puede enviar ahora? available + reason (noRelay | stale | sessionDown), número y grupos, de UN centro. / Whether WhatsApp can send now in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/status`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappController_status[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/estado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** ¿Se puede enviar ahora? available + reason (noRelay | stale | sessionDown), número y grupos, de UN centro. / Whether WhatsApp can send now in one center. */
+        get: operations["WhatsappController_status[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** ¿Se puede enviar ahora? available + reason (noRelay | stale | sessionDown), número y grupos, de UN centro. / Whether WhatsApp can send now in one center. */
+        get: operations["WhatsappController_status[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/estado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** ¿Se puede enviar ahora? available + reason (noRelay | stale | sessionDown), número y grupos, de UN centro. / Whether WhatsApp can send now in one center. */
+        get: operations["WhatsappController_status[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** ¿Se puede enviar ahora? available + reason (noRelay | stale | sessionDown), número y grupos, de UN centro. / Whether WhatsApp can send now in one center. */
+        get: operations["WhatsappController_status[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/destinatarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Los destinatarios recordados del centro para un propósito (p. ej. daily-stats). / The remembered recipients of a center for a purpose.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/destinatarios`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappController_recipients[0]_v1"];
+        /**
+         * Guarda la lista recordada del centro para un propósito (fusiona la capa del centro). / Saves the remembered list of a center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/destinatarios`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["WhatsappController_setRecipients[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/recipients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Los destinatarios recordados del centro para un propósito (p. ej. daily-stats). / The remembered recipients of a center for a purpose.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/recipients`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappController_recipients[1]_v1"];
+        /**
+         * Guarda la lista recordada del centro para un propósito (fusiona la capa del centro). / Saves the remembered list of a center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/recipients`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["WhatsappController_setRecipients[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/destinatarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Los destinatarios recordados del centro para un propósito (p. ej. daily-stats). / The remembered recipients of a center for a purpose.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/destinatarios`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappController_recipients[2]_v1"];
+        /**
+         * Guarda la lista recordada del centro para un propósito (fusiona la capa del centro). / Saves the remembered list of a center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/destinatarios`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["WhatsappController_setRecipients[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/recipients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Los destinatarios recordados del centro para un propósito (p. ej. daily-stats). / The remembered recipients of a center for a purpose.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/recipients`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappController_recipients[3]_v1"];
+        /**
+         * Guarda la lista recordada del centro para un propósito (fusiona la capa del centro). / Saves the remembered list of a center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/recipients`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["WhatsappController_setRecipients[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/destinatarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Los destinatarios recordados del centro para un propósito (p. ej. daily-stats). / The remembered recipients of a center for a purpose. */
+        get: operations["WhatsappController_recipients[4]_v2"];
+        /** Guarda la lista recordada del centro para un propósito (fusiona la capa del centro). / Saves the remembered list of a center. */
+        put: operations["WhatsappController_setRecipients[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/recipients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Los destinatarios recordados del centro para un propósito (p. ej. daily-stats). / The remembered recipients of a center for a purpose. */
+        get: operations["WhatsappController_recipients[5]_v2"];
+        /** Guarda la lista recordada del centro para un propósito (fusiona la capa del centro). / Saves the remembered list of a center. */
+        put: operations["WhatsappController_setRecipients[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/destinatarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Los destinatarios recordados del centro para un propósito (p. ej. daily-stats). / The remembered recipients of a center for a purpose. */
+        get: operations["WhatsappController_recipients[6]_v2"];
+        /** Guarda la lista recordada del centro para un propósito (fusiona la capa del centro). / Saves the remembered list of a center. */
+        put: operations["WhatsappController_setRecipients[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/recipients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Los destinatarios recordados del centro para un propósito (p. ej. daily-stats). / The remembered recipients of a center for a purpose. */
+        get: operations["WhatsappController_recipients[7]_v2"];
+        /** Guarda la lista recordada del centro para un propósito (fusiona la capa del centro). / Saves the remembered list of a center. */
+        put: operations["WhatsappController_setRecipients[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/mensajes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Deja en cola una imagen (PNG/JPEG, máx. 5 MB) para los destinatarios; 503 WHATSAPP_UNAVAILABLE si la sesión no está disponible. / Queues an image for the recipients.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/mensajes`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["WhatsappController_send[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Deja en cola una imagen (PNG/JPEG, máx. 5 MB) para los destinatarios; 503 WHATSAPP_UNAVAILABLE si la sesión no está disponible. / Queues an image for the recipients.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/messages`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["WhatsappController_send[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/mensajes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Deja en cola una imagen (PNG/JPEG, máx. 5 MB) para los destinatarios; 503 WHATSAPP_UNAVAILABLE si la sesión no está disponible. / Queues an image for the recipients.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/mensajes`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["WhatsappController_send[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Deja en cola una imagen (PNG/JPEG, máx. 5 MB) para los destinatarios; 503 WHATSAPP_UNAVAILABLE si la sesión no está disponible. / Queues an image for the recipients.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/messages`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["WhatsappController_send[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/mensajes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deja en cola una imagen (PNG/JPEG, máx. 5 MB) para los destinatarios; 503 WHATSAPP_UNAVAILABLE si la sesión no está disponible. / Queues an image for the recipients. */
+        post: operations["WhatsappController_send[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deja en cola una imagen (PNG/JPEG, máx. 5 MB) para los destinatarios; 503 WHATSAPP_UNAVAILABLE si la sesión no está disponible. / Queues an image for the recipients. */
+        post: operations["WhatsappController_send[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/mensajes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deja en cola una imagen (PNG/JPEG, máx. 5 MB) para los destinatarios; 503 WHATSAPP_UNAVAILABLE si la sesión no está disponible. / Queues an image for the recipients. */
+        post: operations["WhatsappController_send[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deja en cola una imagen (PNG/JPEG, máx. 5 MB) para los destinatarios; 503 WHATSAPP_UNAVAILABLE si la sesión no está disponible. / Queues an image for the recipients. */
+        post: operations["WhatsappController_send[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/mensajes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Estado de un envío (queued | sending | sent | failed) y el resultado por destinatario. / Status of a send.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/mensajes/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappController_message[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/messages/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Estado de un envío (queued | sending | sent | failed) y el resultado por destinatario. / Status of a send.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/messages/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappController_message[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/mensajes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Estado de un envío (queued | sending | sent | failed) y el resultado por destinatario. / Status of a send.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/mensajes/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappController_message[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/messages/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Estado de un envío (queued | sending | sent | failed) y el resultado por destinatario. / Status of a send.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/messages/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappController_message[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/mensajes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Estado de un envío (queued | sending | sent | failed) y el resultado por destinatario. / Status of a send. */
+        get: operations["WhatsappController_message[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/messages/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Estado de un envío (queued | sending | sent | failed) y el resultado por destinatario. / Status of a send. */
+        get: operations["WhatsappController_message[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/mensajes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Estado de un envío (queued | sending | sent | failed) y el resultado por destinatario. / Status of a send. */
+        get: operations["WhatsappController_message[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/messages/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Estado de un envío (queued | sending | sent | failed) y el resultado por destinatario. / Status of a send. */
+        get: operations["WhatsappController_message[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/relevo/latido": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El relé reporta el estado de la sesión, el número y los grupos de su centro. / The relay reports the session status of its center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/relevo/latido`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["WhatsappRelayController_heartbeat[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/relevo/heartbeat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El relé reporta el estado de la sesión, el número y los grupos de su centro. / The relay reports the session status of its center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/relevo/heartbeat`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["WhatsappRelayController_heartbeat[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/relay/latido": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El relé reporta el estado de la sesión, el número y los grupos de su centro. / The relay reports the session status of its center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/relay/latido`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["WhatsappRelayController_heartbeat[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/relay/heartbeat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El relé reporta el estado de la sesión, el número y los grupos de su centro. / The relay reports the session status of its center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/relay/heartbeat`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["WhatsappRelayController_heartbeat[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/relevo/latido": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El relé reporta el estado de la sesión, el número y los grupos de su centro. / The relay reports the session status of its center. */
+        post: operations["WhatsappRelayController_heartbeat[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/relevo/heartbeat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El relé reporta el estado de la sesión, el número y los grupos de su centro. / The relay reports the session status of its center. */
+        post: operations["WhatsappRelayController_heartbeat[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/relay/latido": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El relé reporta el estado de la sesión, el número y los grupos de su centro. / The relay reports the session status of its center. */
+        post: operations["WhatsappRelayController_heartbeat[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/relay/heartbeat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El relé reporta el estado de la sesión, el número y los grupos de su centro. / The relay reports the session status of its center. */
+        post: operations["WhatsappRelayController_heartbeat[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/relevo/siguiente": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * El relé toma el siguiente envío de su centro (204 si no hay). / The relay takes the next send of its center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/relevo/siguiente`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappRelayController_next[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/relevo/next": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * El relé toma el siguiente envío de su centro (204 si no hay). / The relay takes the next send of its center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/relevo/next`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappRelayController_next[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/relay/siguiente": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * El relé toma el siguiente envío de su centro (204 si no hay). / The relay takes the next send of its center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/relay/siguiente`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappRelayController_next[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/relay/next": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * El relé toma el siguiente envío de su centro (204 si no hay). / The relay takes the next send of its center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/relay/next`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappRelayController_next[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/relevo/siguiente": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** El relé toma el siguiente envío de su centro (204 si no hay). / The relay takes the next send of its center. */
+        get: operations["WhatsappRelayController_next[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/relevo/next": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** El relé toma el siguiente envío de su centro (204 si no hay). / The relay takes the next send of its center. */
+        get: operations["WhatsappRelayController_next[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/relay/siguiente": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** El relé toma el siguiente envío de su centro (204 si no hay). / The relay takes the next send of its center. */
+        get: operations["WhatsappRelayController_next[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/relay/next": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** El relé toma el siguiente envío de su centro (204 si no hay). / The relay takes the next send of its center. */
+        get: operations["WhatsappRelayController_next[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/relevo/{id}/imagen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * La imagen del envío en base64 (lo que WAHA recibe). / The image of the send, base64.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/relevo/{id}/imagen`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappRelayController_image[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/relevo/{id}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * La imagen del envío en base64 (lo que WAHA recibe). / The image of the send, base64.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/relevo/{id}/image`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappRelayController_image[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/relay/{id}/imagen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * La imagen del envío en base64 (lo que WAHA recibe). / The image of the send, base64.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/relay/{id}/imagen`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappRelayController_image[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/relay/{id}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * La imagen del envío en base64 (lo que WAHA recibe). / The image of the send, base64.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/relay/{id}/image`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["WhatsappRelayController_image[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/relevo/{id}/imagen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** La imagen del envío en base64 (lo que WAHA recibe). / The image of the send, base64. */
+        get: operations["WhatsappRelayController_image[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/relevo/{id}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** La imagen del envío en base64 (lo que WAHA recibe). / The image of the send, base64. */
+        get: operations["WhatsappRelayController_image[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/relay/{id}/imagen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** La imagen del envío en base64 (lo que WAHA recibe). / The image of the send, base64. */
+        get: operations["WhatsappRelayController_image[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/relay/{id}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** La imagen del envío en base64 (lo que WAHA recibe). / The image of the send, base64. */
+        get: operations["WhatsappRelayController_image[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/relevo/{id}/resultado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El relé dice cómo fue: ok = enviado (se borra la imagen); error = reintenta hasta 3 veces. / The relay reports the outcome.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/relevo/{id}/resultado`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["WhatsappRelayController_result[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/whatsapp/relevo/{id}/result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El relé dice cómo fue: ok = enviado (se borra la imagen); error = reintenta hasta 3 veces. / The relay reports the outcome.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/whatsapp/relevo/{id}/result`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["WhatsappRelayController_result[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/relay/{id}/resultado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El relé dice cómo fue: ok = enviado (se borra la imagen); error = reintenta hasta 3 veces. / The relay reports the outcome.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/relay/{id}/resultado`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["WhatsappRelayController_result[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/whatsapp/relay/{id}/result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * El relé dice cómo fue: ok = enviado (se borra la imagen); error = reintenta hasta 3 veces. / The relay reports the outcome.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/whatsapp/relay/{id}/result`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["WhatsappRelayController_result[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/relevo/{id}/resultado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El relé dice cómo fue: ok = enviado (se borra la imagen); error = reintenta hasta 3 veces. / The relay reports the outcome. */
+        post: operations["WhatsappRelayController_result[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/whatsapp/relevo/{id}/result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El relé dice cómo fue: ok = enviado (se borra la imagen); error = reintenta hasta 3 veces. / The relay reports the outcome. */
+        post: operations["WhatsappRelayController_result[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/relay/{id}/resultado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El relé dice cómo fue: ok = enviado (se borra la imagen); error = reintenta hasta 3 veces. / The relay reports the outcome. */
+        post: operations["WhatsappRelayController_result[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/whatsapp/relay/{id}/result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El relé dice cómo fue: ok = enviado (se borra la imagen); error = reintenta hasta 3 veces. / The relay reports the outcome. */
+        post: operations["WhatsappRelayController_result[7]_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -49969,7 +53697,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/pacientes/{pacienteId}/disponibilidad`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Solo los que tienen sesiones por entregar (pendiente > 0): comprado y consumido NO aparece. Ordenados por sesiones pendientes. Es la lista que la pantalla de citar marca por defecto.
+         *     Solo los que tienen sesiones por entregar (pendiente > 0): comprado y consumido NO aparece. Ordenados por sesiones pendientes. Es la lista que la pantalla de citar marca por defecto. Cada servicio trae `areas` (las del paciente: paquete o última visita; null = desconocidas, nunca 1) y `areasSource`, para pre-llenar las áreas al agendar.
          */
         get: operations["FrontdeskController_serviciosConSaldo[0]_v1"];
         put?: never;
@@ -49992,7 +53720,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/patients/{pacienteId}/availability`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Solo los que tienen sesiones por entregar (pendiente > 0): comprado y consumido NO aparece. Ordenados por sesiones pendientes. Es la lista que la pantalla de citar marca por defecto.
+         *     Solo los que tienen sesiones por entregar (pendiente > 0): comprado y consumido NO aparece. Ordenados por sesiones pendientes. Es la lista que la pantalla de citar marca por defecto. Cada servicio trae `areas` (las del paciente: paquete o última visita; null = desconocidas, nunca 1) y `areasSource`, para pre-llenar las áreas al agendar.
          */
         get: operations["FrontdeskController_serviciosConSaldo[1]_v1"];
         put?: never;
@@ -50012,7 +53740,7 @@ export interface paths {
         };
         /**
          * Servicios con disponibilidad pendiente del paciente.
-         * @description Solo los que tienen sesiones por entregar (pendiente > 0): comprado y consumido NO aparece. Ordenados por sesiones pendientes. Es la lista que la pantalla de citar marca por defecto.
+         * @description Solo los que tienen sesiones por entregar (pendiente > 0): comprado y consumido NO aparece. Ordenados por sesiones pendientes. Es la lista que la pantalla de citar marca por defecto. Cada servicio trae `areas` (las del paciente: paquete o última visita; null = desconocidas, nunca 1) y `areasSource`, para pre-llenar las áreas al agendar.
          */
         get: operations["FrontdeskController_serviciosConSaldo[2]_v2"];
         put?: never;
@@ -50032,7 +53760,7 @@ export interface paths {
         };
         /**
          * Servicios con disponibilidad pendiente del paciente.
-         * @description Solo los que tienen sesiones por entregar (pendiente > 0): comprado y consumido NO aparece. Ordenados por sesiones pendientes. Es la lista que la pantalla de citar marca por defecto.
+         * @description Solo los que tienen sesiones por entregar (pendiente > 0): comprado y consumido NO aparece. Ordenados por sesiones pendientes. Es la lista que la pantalla de citar marca por defecto. Cada servicio trae `areas` (las del paciente: paquete o última visita; null = desconocidas, nunca 1) y `areasSource`, para pre-llenar las áreas al agendar.
          */
         get: operations["FrontdeskController_serviciosConSaldo[3]_v2"];
         put?: never;
@@ -52787,6 +56515,94 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/frontdesk/sesiones/{id}/reserva": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What can be corrected on a booked visit that was not attended yet: the editable columns of the service's board that write its data (e.g. laser Áreas = datos.aplicadas), quantity or dose, with their current value and, for a select, its options. editable=false with reason attended (use POST sessions/:id/repair) or closed.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sesiones/{id}/reserva`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["BookedSessionEditController_fields[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Correct a booked visit that was not attended yet, without deleting it: each value goes through the service board's cell (same validation, history, change log with undo and realtime). Returns the session and the slot warnings of its day (warn, never block). 409 if attended (repair) or cancelled; 400 for a column the board does not offer or a value outside a select's options.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sesiones/{id}/reserva`, que devuelve lo mismo con los nombres en inglés.
+         */
+        patch: operations["BookedSessionEditController_save[0]_v1"];
+        trace?: never;
+    };
+    "/api/v1/frontdesk/sessions/{id}/booking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What can be corrected on a booked visit that was not attended yet: the editable columns of the service's board that write its data (e.g. laser Áreas = datos.aplicadas), quantity or dose, with their current value and, for a select, its options. editable=false with reason attended (use POST sessions/:id/repair) or closed.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sessions/{id}/booking`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["BookedSessionEditController_fields[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Correct a booked visit that was not attended yet, without deleting it: each value goes through the service board's cell (same validation, history, change log with undo and realtime). Returns the session and the slot warnings of its day (warn, never block). 409 if attended (repair) or cancelled; 400 for a column the board does not offer or a value outside a select's options.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sessions/{id}/booking`, que devuelve lo mismo con los nombres en inglés.
+         */
+        patch: operations["BookedSessionEditController_save[1]_v1"];
+        trace?: never;
+    };
+    "/api/v2/frontdesk/sesiones/{id}/reserva": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What can be corrected on a booked visit that was not attended yet: the editable columns of the service's board that write its data (e.g. laser Áreas = datos.aplicadas), quantity or dose, with their current value and, for a select, its options. editable=false with reason attended (use POST sessions/:id/repair) or closed. */
+        get: operations["BookedSessionEditController_fields[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Correct a booked visit that was not attended yet, without deleting it: each value goes through the service board's cell (same validation, history, change log with undo and realtime). Returns the session and the slot warnings of its day (warn, never block). 409 if attended (repair) or cancelled; 400 for a column the board does not offer or a value outside a select's options. */
+        patch: operations["BookedSessionEditController_save[2]_v2"];
+        trace?: never;
+    };
+    "/api/v2/frontdesk/sessions/{id}/booking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What can be corrected on a booked visit that was not attended yet: the editable columns of the service's board that write its data (e.g. laser Áreas = datos.aplicadas), quantity or dose, with their current value and, for a select, its options. editable=false with reason attended (use POST sessions/:id/repair) or closed. */
+        get: operations["BookedSessionEditController_fields[3]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Correct a booked visit that was not attended yet, without deleting it: each value goes through the service board's cell (same validation, history, change log with undo and realtime). Returns the session and the slot warnings of its day (warn, never block). 409 if attended (repair) or cancelled; 400 for a column the board does not offer or a value outside a select's options. */
+        patch: operations["BookedSessionEditController_save[3]_v2"];
+        trace?: never;
+    };
     "/api/v1/recursos": {
         parameters: {
             query?: never;
@@ -54398,6 +58214,1750 @@ export interface paths {
         post?: never;
         /** DESACTIVA el recurso. Nunca se borra: su historial se queda legible (regla del dueño). */
         delete: operations["ResourcesController_deactivate[3]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/visor/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las listas de HOY que el centro encendió para esa pantalla (p. ej. billing), cada una con sus pacientes en el orden de atención (los que están en el centro primero, luego por llegada). / Today lists turned on for a screen.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/visor/{surface}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListSurfacesController_viewer[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/viewer/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las listas de HOY que el centro encendió para esa pantalla (p. ej. billing), cada una con sus pacientes en el orden de atención (los que están en el centro primero, luego por llegada). / Today lists turned on for a screen.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/viewer/{surface}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListSurfacesController_viewer[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/visor/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las listas de HOY que el centro encendió para esa pantalla (p. ej. billing), cada una con sus pacientes en el orden de atención (los que están en el centro primero, luego por llegada). / Today lists turned on for a screen.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/visor/{surface}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListSurfacesController_viewer[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/viewer/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las listas de HOY que el centro encendió para esa pantalla (p. ej. billing), cada una con sus pacientes en el orden de atención (los que están en el centro primero, luego por llegada). / Today lists turned on for a screen.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/viewer/{surface}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListSurfacesController_viewer[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/visor/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las listas de HOY que el centro encendió para esa pantalla (p. ej. billing), cada una con sus pacientes en el orden de atención (los que están en el centro primero, luego por llegada). / Today lists turned on for a screen. */
+        get: operations["DeskListSurfacesController_viewer[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/viewer/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las listas de HOY que el centro encendió para esa pantalla (p. ej. billing), cada una con sus pacientes en el orden de atención (los que están en el centro primero, luego por llegada). / Today lists turned on for a screen. */
+        get: operations["DeskListSurfacesController_viewer[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/visor/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las listas de HOY que el centro encendió para esa pantalla (p. ej. billing), cada una con sus pacientes en el orden de atención (los que están en el centro primero, luego por llegada). / Today lists turned on for a screen. */
+        get: operations["DeskListSurfacesController_viewer[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/viewer/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las listas de HOY que el centro encendió para esa pantalla (p. ej. billing), cada una con sus pacientes en el orden de atención (los que están en el centro primero, luego por llegada). / Today lists turned on for a screen. */
+        get: operations["DeskListSurfacesController_viewer[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/superficies/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cada lista activa y si UN centro la muestra en esa pantalla (el estado del interruptor de configuración). / Whether each list is shown on a screen in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/superficies/{surface}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListSurfacesController_state[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/surfaces/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cada lista activa y si UN centro la muestra en esa pantalla (el estado del interruptor de configuración). / Whether each list is shown on a screen in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/surfaces/{surface}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListSurfacesController_state[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/superficies/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cada lista activa y si UN centro la muestra en esa pantalla (el estado del interruptor de configuración). / Whether each list is shown on a screen in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/superficies/{surface}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListSurfacesController_state[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/surfaces/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cada lista activa y si UN centro la muestra en esa pantalla (el estado del interruptor de configuración). / Whether each list is shown on a screen in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/surfaces/{surface}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListSurfacesController_state[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/superficies/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cada lista activa y si UN centro la muestra en esa pantalla (el estado del interruptor de configuración). / Whether each list is shown on a screen in one center. */
+        get: operations["DeskListSurfacesController_state[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/surfaces/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cada lista activa y si UN centro la muestra en esa pantalla (el estado del interruptor de configuración). / Whether each list is shown on a screen in one center. */
+        get: operations["DeskListSurfacesController_state[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/superficies/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cada lista activa y si UN centro la muestra en esa pantalla (el estado del interruptor de configuración). / Whether each list is shown on a screen in one center. */
+        get: operations["DeskListSurfacesController_state[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/surfaces/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cada lista activa y si UN centro la muestra en esa pantalla (el estado del interruptor de configuración). / Whether each list is shown on a screen in one center. */
+        get: operations["DeskListSurfacesController_state[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/{slug}/superficies/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Enciende o apaga una lista en una pantalla (p. ej. billing; patient-desk: encendida salvo que el centro la apague, y apagada se oculta y rechaza escrituras) en UN centro; fusiona la capa del centro. / Turns a list on or off for a screen in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/{slug}/superficies/{surface}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["DeskListSurfacesController_setSurface[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/{slug}/surfaces/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Enciende o apaga una lista en una pantalla (p. ej. billing; patient-desk: encendida salvo que el centro la apague, y apagada se oculta y rechaza escrituras) en UN centro; fusiona la capa del centro. / Turns a list on or off for a screen in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/{slug}/surfaces/{surface}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["DeskListSurfacesController_setSurface[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/{slug}/superficies/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Enciende o apaga una lista en una pantalla (p. ej. billing; patient-desk: encendida salvo que el centro la apague, y apagada se oculta y rechaza escrituras) en UN centro; fusiona la capa del centro. / Turns a list on or off for a screen in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/{slug}/superficies/{surface}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["DeskListSurfacesController_setSurface[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/{slug}/surfaces/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Enciende o apaga una lista en una pantalla (p. ej. billing; patient-desk: encendida salvo que el centro la apague, y apagada se oculta y rechaza escrituras) en UN centro; fusiona la capa del centro. / Turns a list on or off for a screen in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/{slug}/surfaces/{surface}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["DeskListSurfacesController_setSurface[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/{slug}/superficies/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Enciende o apaga una lista en una pantalla (p. ej. billing; patient-desk: encendida salvo que el centro la apague, y apagada se oculta y rechaza escrituras) en UN centro; fusiona la capa del centro. / Turns a list on or off for a screen in one center. */
+        put: operations["DeskListSurfacesController_setSurface[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/{slug}/surfaces/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Enciende o apaga una lista en una pantalla (p. ej. billing; patient-desk: encendida salvo que el centro la apague, y apagada se oculta y rechaza escrituras) en UN centro; fusiona la capa del centro. / Turns a list on or off for a screen in one center. */
+        put: operations["DeskListSurfacesController_setSurface[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/{slug}/superficies/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Enciende o apaga una lista en una pantalla (p. ej. billing; patient-desk: encendida salvo que el centro la apague, y apagada se oculta y rechaza escrituras) en UN centro; fusiona la capa del centro. / Turns a list on or off for a screen in one center. */
+        put: operations["DeskListSurfacesController_setSurface[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/{slug}/surfaces/{surface}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Enciende o apaga una lista en una pantalla (p. ej. billing; patient-desk: encendida salvo que el centro la apague, y apagada se oculta y rechaza escrituras) en UN centro; fusiona la capa del centro. / Turns a list on or off for a screen in one center. */
+        put: operations["DeskListSurfacesController_setSurface[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/hoy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cada lista activa con sus pacientes de HOY, en el orden en que se agregaron, en los centros que se pueden leer (centerIds acota). / Today patients of each list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/hoy`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListsController_today[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cada lista activa con sus pacientes de HOY, en el orden en que se agregaron, en los centros que se pueden leer (centerIds acota). / Today patients of each list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/today`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListsController_today[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/hoy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cada lista activa con sus pacientes de HOY, en el orden en que se agregaron, en los centros que se pueden leer (centerIds acota). / Today patients of each list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/hoy`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListsController_today[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cada lista activa con sus pacientes de HOY, en el orden en que se agregaron, en los centros que se pueden leer (centerIds acota). / Today patients of each list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/today`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListsController_today[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/hoy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cada lista activa con sus pacientes de HOY, en el orden en que se agregaron, en los centros que se pueden leer (centerIds acota). / Today patients of each list. */
+        get: operations["DeskListsController_today[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cada lista activa con sus pacientes de HOY, en el orden en que se agregaron, en los centros que se pueden leer (centerIds acota). / Today patients of each list. */
+        get: operations["DeskListsController_today[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/hoy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cada lista activa con sus pacientes de HOY, en el orden en que se agregaron, en los centros que se pueden leer (centerIds acota). / Today patients of each list. */
+        get: operations["DeskListsController_today[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cada lista activa con sus pacientes de HOY, en el orden en que se agregaron, en los centros que se pueden leer (centerIds acota). / Today patients of each list. */
+        get: operations["DeskListsController_today[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Catálogo de listas del día (activas; all=true incluye las inactivas). / The catalog.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListsController_catalog[0]_v1"];
+        put?: never;
+        /**
+         * Crea una lista del día. / Creates a day list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["DeskListsController_create[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Catálogo de listas del día (activas; all=true incluye las inactivas). / The catalog.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListsController_catalog[1]_v1"];
+        put?: never;
+        /**
+         * Crea una lista del día. / Creates a day list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["DeskListsController_create[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Catálogo de listas del día (activas; all=true incluye las inactivas). / The catalog. */
+        get: operations["DeskListsController_catalog[2]_v2"];
+        put?: never;
+        /** Crea una lista del día. / Creates a day list. */
+        post: operations["DeskListsController_create[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Catálogo de listas del día (activas; all=true incluye las inactivas). / The catalog. */
+        get: operations["DeskListsController_catalog[3]_v2"];
+        put?: never;
+        /** Crea una lista del día. / Creates a day list. */
+        post: operations["DeskListsController_create[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Desactiva una lista del día. / Deactivates a day list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["DeskListsController_remove[0]_v1"];
+        options?: never;
+        head?: never;
+        /**
+         * Edita una lista del día (no su slug). / Edits a day list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        patch: operations["DeskListsController_update[0]_v1"];
+        trace?: never;
+    };
+    "/api/v1/desk-lists/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Desactiva una lista del día. / Deactivates a day list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["DeskListsController_remove[1]_v1"];
+        options?: never;
+        head?: never;
+        /**
+         * Edita una lista del día (no su slug). / Edits a day list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        patch: operations["DeskListsController_update[1]_v1"];
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Desactiva una lista del día. / Deactivates a day list. */
+        delete: operations["DeskListsController_remove[2]_v2"];
+        options?: never;
+        head?: never;
+        /** Edita una lista del día (no su slug). / Edits a day list. */
+        patch: operations["DeskListsController_update[2]_v2"];
+        trace?: never;
+    };
+    "/api/v2/desk-lists/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Desactiva una lista del día. / Deactivates a day list. */
+        delete: operations["DeskListsController_remove[3]_v2"];
+        options?: never;
+        head?: never;
+        /** Edita una lista del día (no su slug). / Edits a day list. */
+        patch: operations["DeskListsController_update[3]_v2"];
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/{slug}/pacientes/{patientId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Pone al paciente en la lista HOY en un centro (centerIds[0] o el de la sesión). Idempotente. / Puts the patient in the list today.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/{slug}/pacientes/{patientId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["DeskListsController_putIn[0]_v1"];
+        post?: never;
+        /**
+         * Saca al paciente de la lista HOY en un centro. Idempotente. / Takes the patient out of the list today.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/{slug}/pacientes/{patientId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["DeskListsController_takeOut[0]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/{slug}/patients/{patientId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Pone al paciente en la lista HOY en un centro (centerIds[0] o el de la sesión). Idempotente. / Puts the patient in the list today.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/{slug}/patients/{patientId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["DeskListsController_putIn[1]_v1"];
+        post?: never;
+        /**
+         * Saca al paciente de la lista HOY en un centro. Idempotente. / Takes the patient out of the list today.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/{slug}/patients/{patientId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["DeskListsController_takeOut[1]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/{slug}/pacientes/{patientId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Pone al paciente en la lista HOY en un centro (centerIds[0] o el de la sesión). Idempotente. / Puts the patient in the list today.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/{slug}/pacientes/{patientId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["DeskListsController_putIn[2]_v1"];
+        post?: never;
+        /**
+         * Saca al paciente de la lista HOY en un centro. Idempotente. / Takes the patient out of the list today.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/{slug}/pacientes/{patientId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["DeskListsController_takeOut[2]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/{slug}/patients/{patientId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Pone al paciente en la lista HOY en un centro (centerIds[0] o el de la sesión). Idempotente. / Puts the patient in the list today.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/{slug}/patients/{patientId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["DeskListsController_putIn[3]_v1"];
+        post?: never;
+        /**
+         * Saca al paciente de la lista HOY en un centro. Idempotente. / Takes the patient out of the list today.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/{slug}/patients/{patientId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["DeskListsController_takeOut[3]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/{slug}/pacientes/{patientId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Pone al paciente en la lista HOY en un centro (centerIds[0] o el de la sesión). Idempotente. / Puts the patient in the list today. */
+        put: operations["DeskListsController_putIn[4]_v2"];
+        post?: never;
+        /** Saca al paciente de la lista HOY en un centro. Idempotente. / Takes the patient out of the list today. */
+        delete: operations["DeskListsController_takeOut[4]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/{slug}/patients/{patientId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Pone al paciente en la lista HOY en un centro (centerIds[0] o el de la sesión). Idempotente. / Puts the patient in the list today. */
+        put: operations["DeskListsController_putIn[5]_v2"];
+        post?: never;
+        /** Saca al paciente de la lista HOY en un centro. Idempotente. / Takes the patient out of the list today. */
+        delete: operations["DeskListsController_takeOut[5]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/{slug}/pacientes/{patientId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Pone al paciente en la lista HOY en un centro (centerIds[0] o el de la sesión). Idempotente. / Puts the patient in the list today. */
+        put: operations["DeskListsController_putIn[6]_v2"];
+        post?: never;
+        /** Saca al paciente de la lista HOY en un centro. Idempotente. / Takes the patient out of the list today. */
+        delete: operations["DeskListsController_takeOut[6]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/{slug}/patients/{patientId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Pone al paciente en la lista HOY en un centro (centerIds[0] o el de la sesión). Idempotente. / Puts the patient in the list today. */
+        put: operations["DeskListsController_putIn[7]_v2"];
+        post?: never;
+        /** Saca al paciente de la lista HOY en un centro. Idempotente. / Takes the patient out of the list today. */
+        delete: operations["DeskListsController_takeOut[7]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/citables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las listas que este centro ofrece en el menú Citar (centerIds[0] o el de la sesión). / The lists the center offers in the Book menu.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/citables`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListBookingsController_bookable[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/bookable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las listas que este centro ofrece en el menú Citar (centerIds[0] o el de la sesión). / The lists the center offers in the Book menu.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/bookable`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListBookingsController_bookable[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/citables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las listas que este centro ofrece en el menú Citar (centerIds[0] o el de la sesión). / The lists the center offers in the Book menu.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/citables`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListBookingsController_bookable[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/bookable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las listas que este centro ofrece en el menú Citar (centerIds[0] o el de la sesión). / The lists the center offers in the Book menu.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/bookable`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListBookingsController_bookable[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/citables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las listas que este centro ofrece en el menú Citar (centerIds[0] o el de la sesión). / The lists the center offers in the Book menu. */
+        get: operations["DeskListBookingsController_bookable[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/bookable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las listas que este centro ofrece en el menú Citar (centerIds[0] o el de la sesión). / The lists the center offers in the Book menu. */
+        get: operations["DeskListBookingsController_bookable[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/citables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las listas que este centro ofrece en el menú Citar (centerIds[0] o el de la sesión). / The lists the center offers in the Book menu. */
+        get: operations["DeskListBookingsController_bookable[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/bookable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las listas que este centro ofrece en el menú Citar (centerIds[0] o el de la sesión). / The lists the center offers in the Book menu. */
+        get: operations["DeskListBookingsController_bookable[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/{slug}/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Enciende o apaga «Citar …» de la lista en UN centro; fusiona la capa del centro. / Turns booking of the list on or off in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/{slug}/configuracion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["DeskListBookingsController_settings[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/{slug}/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Enciende o apaga «Citar …» de la lista en UN centro; fusiona la capa del centro. / Turns booking of the list on or off in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/{slug}/settings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["DeskListBookingsController_settings[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/{slug}/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Enciende o apaga «Citar …» de la lista en UN centro; fusiona la capa del centro. / Turns booking of the list on or off in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/{slug}/configuracion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["DeskListBookingsController_settings[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/{slug}/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Enciende o apaga «Citar …» de la lista en UN centro; fusiona la capa del centro. / Turns booking of the list on or off in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/{slug}/settings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["DeskListBookingsController_settings[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/{slug}/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Enciende o apaga «Citar …» de la lista en UN centro; fusiona la capa del centro. / Turns booking of the list on or off in one center. */
+        put: operations["DeskListBookingsController_settings[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/{slug}/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Enciende o apaga «Citar …» de la lista en UN centro; fusiona la capa del centro. / Turns booking of the list on or off in one center. */
+        put: operations["DeskListBookingsController_settings[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/{slug}/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Enciende o apaga «Citar …» de la lista en UN centro; fusiona la capa del centro. / Turns booking of the list on or off in one center. */
+        put: operations["DeskListBookingsController_settings[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/{slug}/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Enciende o apaga «Citar …» de la lista en UN centro; fusiona la capa del centro. / Turns booking of the list on or off in one center. */
+        put: operations["DeskListBookingsController_settings[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/{slug}/reservas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las citas de la lista en los centros que se pueden leer; de hoy en adelante si no se pide otra cosa. / The bookings of the list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/{slug}/reservas`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListBookingsController_list[0]_v1"];
+        put?: never;
+        /**
+         * Cita al paciente para esperar en la lista (hoy por defecto u otro día); ese día entra solo a la lista. No es una cita de médico ni de servicio. / Books the patient to wait in the list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/{slug}/reservas`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["DeskListBookingsController_book[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/{slug}/bookings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las citas de la lista en los centros que se pueden leer; de hoy en adelante si no se pide otra cosa. / The bookings of the list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/{slug}/bookings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListBookingsController_list[1]_v1"];
+        put?: never;
+        /**
+         * Cita al paciente para esperar en la lista (hoy por defecto u otro día); ese día entra solo a la lista. No es una cita de médico ni de servicio. / Books the patient to wait in the list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/{slug}/bookings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["DeskListBookingsController_book[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/{slug}/reservas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las citas de la lista en los centros que se pueden leer; de hoy en adelante si no se pide otra cosa. / The bookings of the list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/{slug}/reservas`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListBookingsController_list[2]_v1"];
+        put?: never;
+        /**
+         * Cita al paciente para esperar en la lista (hoy por defecto u otro día); ese día entra solo a la lista. No es una cita de médico ni de servicio. / Books the patient to wait in the list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/{slug}/reservas`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["DeskListBookingsController_book[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/{slug}/bookings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las citas de la lista en los centros que se pueden leer; de hoy en adelante si no se pide otra cosa. / The bookings of the list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/{slug}/bookings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["DeskListBookingsController_list[3]_v1"];
+        put?: never;
+        /**
+         * Cita al paciente para esperar en la lista (hoy por defecto u otro día); ese día entra solo a la lista. No es una cita de médico ni de servicio. / Books the patient to wait in the list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/{slug}/bookings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["DeskListBookingsController_book[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/{slug}/reservas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las citas de la lista en los centros que se pueden leer; de hoy en adelante si no se pide otra cosa. / The bookings of the list. */
+        get: operations["DeskListBookingsController_list[4]_v2"];
+        put?: never;
+        /** Cita al paciente para esperar en la lista (hoy por defecto u otro día); ese día entra solo a la lista. No es una cita de médico ni de servicio. / Books the patient to wait in the list. */
+        post: operations["DeskListBookingsController_book[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/{slug}/bookings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las citas de la lista en los centros que se pueden leer; de hoy en adelante si no se pide otra cosa. / The bookings of the list. */
+        get: operations["DeskListBookingsController_list[5]_v2"];
+        put?: never;
+        /** Cita al paciente para esperar en la lista (hoy por defecto u otro día); ese día entra solo a la lista. No es una cita de médico ni de servicio. / Books the patient to wait in the list. */
+        post: operations["DeskListBookingsController_book[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/{slug}/reservas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las citas de la lista en los centros que se pueden leer; de hoy en adelante si no se pide otra cosa. / The bookings of the list. */
+        get: operations["DeskListBookingsController_list[6]_v2"];
+        put?: never;
+        /** Cita al paciente para esperar en la lista (hoy por defecto u otro día); ese día entra solo a la lista. No es una cita de médico ni de servicio. / Books the patient to wait in the list. */
+        post: operations["DeskListBookingsController_book[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/{slug}/bookings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las citas de la lista en los centros que se pueden leer; de hoy en adelante si no se pide otra cosa. / The bookings of the list. */
+        get: operations["DeskListBookingsController_list[7]_v2"];
+        put?: never;
+        /** Cita al paciente para esperar en la lista (hoy por defecto u otro día); ese día entra solo a la lista. No es una cita de médico ni de servicio. / Books the patient to wait in the list. */
+        post: operations["DeskListBookingsController_book[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/reservas/{bookingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Reagenda (día, hora) o cambia las notas de una cita viva; mueve su entrada de la lista. / Reschedules a booking.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/reservas/{bookingId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        patch: operations["DeskListBookingsController_update[0]_v1"];
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/bookings/{bookingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Reagenda (día, hora) o cambia las notas de una cita viva; mueve su entrada de la lista. / Reschedules a booking.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/bookings/{bookingId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        patch: operations["DeskListBookingsController_update[1]_v1"];
+        trace?: never;
+    };
+    "/api/v1/desk-lists/reservas/{bookingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Reagenda (día, hora) o cambia las notas de una cita viva; mueve su entrada de la lista. / Reschedules a booking.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/reservas/{bookingId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        patch: operations["DeskListBookingsController_update[2]_v1"];
+        trace?: never;
+    };
+    "/api/v1/desk-lists/bookings/{bookingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Reagenda (día, hora) o cambia las notas de una cita viva; mueve su entrada de la lista. / Reschedules a booking.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/bookings/{bookingId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        patch: operations["DeskListBookingsController_update[3]_v1"];
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/reservas/{bookingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Reagenda (día, hora) o cambia las notas de una cita viva; mueve su entrada de la lista. / Reschedules a booking. */
+        patch: operations["DeskListBookingsController_update[4]_v2"];
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/bookings/{bookingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Reagenda (día, hora) o cambia las notas de una cita viva; mueve su entrada de la lista. / Reschedules a booking. */
+        patch: operations["DeskListBookingsController_update[5]_v2"];
+        trace?: never;
+    };
+    "/api/v2/desk-lists/reservas/{bookingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Reagenda (día, hora) o cambia las notas de una cita viva; mueve su entrada de la lista. / Reschedules a booking. */
+        patch: operations["DeskListBookingsController_update[6]_v2"];
+        trace?: never;
+    };
+    "/api/v2/desk-lists/bookings/{bookingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Reagenda (día, hora) o cambia las notas de una cita viva; mueve su entrada de la lista. / Reschedules a booking. */
+        patch: operations["DeskListBookingsController_update[7]_v2"];
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/reservas/{bookingId}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancela la cita (el paciente llamó): queda como rastro y el paciente sale de la lista. / Cancels a booking.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/reservas/{bookingId}/cancelar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["DeskListBookingsController_cancel[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/listas-del-dia/bookings/{bookingId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancela la cita (el paciente llamó): queda como rastro y el paciente sale de la lista. / Cancels a booking.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/listas-del-dia/bookings/{bookingId}/cancel`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["DeskListBookingsController_cancel[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/reservas/{bookingId}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancela la cita (el paciente llamó): queda como rastro y el paciente sale de la lista. / Cancels a booking.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/reservas/{bookingId}/cancelar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["DeskListBookingsController_cancel[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk-lists/bookings/{bookingId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancela la cita (el paciente llamó): queda como rastro y el paciente sale de la lista. / Cancels a booking.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/desk-lists/bookings/{bookingId}/cancel`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["DeskListBookingsController_cancel[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/reservas/{bookingId}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancela la cita (el paciente llamó): queda como rastro y el paciente sale de la lista. / Cancels a booking. */
+        post: operations["DeskListBookingsController_cancel[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/listas-del-dia/bookings/{bookingId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancela la cita (el paciente llamó): queda como rastro y el paciente sale de la lista. / Cancels a booking. */
+        post: operations["DeskListBookingsController_cancel[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/reservas/{bookingId}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancela la cita (el paciente llamó): queda como rastro y el paciente sale de la lista. / Cancels a booking. */
+        post: operations["DeskListBookingsController_cancel[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/desk-lists/bookings/{bookingId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancela la cita (el paciente llamó): queda como rastro y el paciente sale de la lista. / Cancels a booking. */
+        post: operations["DeskListBookingsController_cancel[7]_v2"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -72861,6 +78421,11 @@ export interface components {
              */
             deliveredSessions?: number;
             /**
+             * @description Correct transferred sessions (e.g. 0 when the legacy load marked transfers that never happened); never below what the treatment-transfer ledger backs.
+             * @example 0
+             */
+            transferredSessions?: number;
+            /**
              * @description Why it is corrected (stays in the trace).
              * @example The legacy shows 4/6 on Vitamin C 60g
              */
@@ -72945,6 +78510,13 @@ export interface components {
             centerId: string;
             rows: components["schemas"]["LegacyKitComponentRowDto"][];
         };
+        ConsultationSettingsDto: {
+            /**
+             * @description Meses sin una visita atendida tras los que a un seguimiento se le sugiere el precio de consulta nueva; null o 0 = apagado. Solo el precio: el paciente no pasa a ser nuevo. / Months without an attended visit after which a follow-up is suggested the new-patient price; null or 0 = off.
+             * @example 24
+             */
+            consultationAsNewAfterMonths: number | null;
+        };
         ExceptionalAvailabilityDto: {
             /**
              * Format: uuid
@@ -73003,32 +78575,43 @@ export interface components {
             /** Format: uuid */
             destinationWarehouseId?: string;
         };
-        TransferirTratamientoDto: {
+        ResolveTransferReasonDto: {
+            /** @description Por qué se rechaza o cancela (obligatorio). / Why it is rejected or cancelled. */
+            reason: string;
+        };
+        PatientMoveItemDto: {
             /**
              * Format: uuid
-             * @description Omitted = the same center.
+             * @description Paquete a pasar. / The package.
              */
-            destinationClinicId?: string;
-            /**
-             * Format: uuid
-             * @description Another patient receives the sessions (v2 destinationPatientId). Omitted = the same patient.
-             */
-            destinationPatientId?: string;
+            packageId: string;
+            /** @description Cuántas de sus sesiones pendientes (sin él: todas). / How many of its pending sessions. */
             sessions?: number;
-            /** @enum {string} */
-            mode?: "virtual" | "fisica";
-            /** Format: uuid */
-            sourceWarehouseId?: string;
-            /** Format: uuid */
-            destinationWarehouseId?: string;
+        };
+        PatientCenterTransferPreviewDto: {
+            /**
+             * Format: uuid
+             * @description Centro destino (cualquier otro centro activo). / The destination center.
+             */
+            centerId: string;
+            /** @description Traslado PARCIAL: qué paquetes y cuántas sesiones. Sin él: todo lo pendiente. / Partial move; omitted = everything pending. */
+            items?: components["schemas"]["PatientMoveItemDto"][];
+        };
+        PatientCenterTransferDto: {
+            /**
+             * Format: uuid
+             * @description Centro destino (cualquier otro centro activo). / The destination center.
+             */
+            centerId: string;
+            /** @description Traslado PARCIAL: qué paquetes y cuántas sesiones. Sin él: todo lo pendiente. / Partial move; omitted = everything pending. */
+            items?: components["schemas"]["PatientMoveItemDto"][];
+            /** @description Por qué (opcional; si falta: «Paciente pasado a <centro>»). / Why, optional. */
             reason?: string;
-            /** Format: uuid */
-            actorId?: string;
         };
         TransferenciaTratamientoEntity: {
             sourcePackageId: string;
             paqueteOrigenIdRef?: Record<string, never>;
-            destinationPackageId: string;
+            destinationPackageId: string | null;
             paqueteDestinoIdRef?: Record<string, never>;
             sourceClinicId: string;
             clinicOrigenIdRef?: Record<string, never>;
@@ -73051,12 +78634,39 @@ export interface components {
             actorId: string | null;
             actorIdRef?: Record<string, never>;
             /** @enum {string} */
-            status: "anulada" | "aplicada";
+            status: "cancelada" | "pendiente" | "rechazada" | "anulada" | "aplicada";
+            resolvedByStaffId: string | null;
+            /** Format: date-time */
+            resolvedAt: string | null;
+            resolutionReason: string | null;
+            centerMoveId: string | null;
             id: string;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
+        };
+        TransferirTratamientoDto: {
+            /**
+             * Format: uuid
+             * @description Omitted = the same center.
+             */
+            destinationClinicId?: string;
+            /**
+             * Format: uuid
+             * @description Another patient receives the sessions (v2 destinationPatientId). Omitted = the same patient.
+             */
+            destinationPatientId?: string;
+            sessions?: number;
+            /** @enum {string} */
+            mode?: "virtual" | "fisica";
+            /** Format: uuid */
+            sourceWarehouseId?: string;
+            /** Format: uuid */
+            destinationWarehouseId?: string;
+            reason?: string;
+            /** Format: uuid */
+            actorId?: string;
         };
         AjusteDisponibilidadDto: {
             /** @description Nuevo total de sesiones del paquete (p.ej. corregir 12→10 días). Debe ser ≥ lo ya consumido. */
@@ -77128,6 +82738,14 @@ export interface components {
         PublicarReglaDto: {
             retroactivo?: boolean;
         };
+        TransferEmailRecipientsDto: {
+            /** @description Staff of this center who get every transfer email it sends or receives (staff ids). / Staff ids of the center list. */
+            staffIds: string[];
+        };
+        ResendTransferEmailDto: {
+            /** @enum {string} */
+            moment: "sent" | "received";
+        };
         TransferenciaInvItemDto: {
             /** Format: uuid */
             productId: string;
@@ -77143,6 +82761,7 @@ export interface components {
             /** Format: uuid */
             destinationWarehouseId: string;
             items: components["schemas"]["TransferenciaInvItemDto"][];
+            /** @description false = no reception step, honoured ONLY between warehouses of one center (owner, 02-dic-2026). */
             requiresReceipt?: boolean;
             reason?: string;
             /** Format: uuid */
@@ -77159,7 +82778,7 @@ export interface components {
             destinationWarehouseId: string;
             almacenDestinoIdRef?: Record<string, never>;
             /** @enum {string} */
-            status: "cancelada" | "pendiente" | "recibida" | "recibida_parcial" | "rechazada";
+            status: "cancelada" | "pendiente" | "recibida" | "recibida_parcial" | "rechazada" | "en_observacion";
             requiresReceipt: boolean;
             reason: string | null;
             createdBy: string | null;
@@ -77169,6 +82788,13 @@ export interface components {
             /** Format: date-time */
             receivedAt: string | null;
             notes: string | null;
+            stockLeftAtCreation: boolean;
+            observationNote: string | null;
+            observationResolvedBy: string | null;
+            observationResolvedByRef?: Record<string, never>;
+            /** Format: date-time */
+            observationResolvedAt: string | null;
+            observationResolutionNote: string | null;
             id: string;
             /** Format: date-time */
             createdAt: string;
@@ -77178,22 +82804,53 @@ export interface components {
         RecibirItemDto: {
             /** Format: uuid */
             itemId: string;
+            /** @description Received: leaves the origin and enters the destination now. */
             receivedQuantity: number;
+            /** @description Rejected: never leaves the origin. Requires `motivo`. */
+            rejectedQuantity?: number;
+            /** @description Why the line was rejected (v2 `reason`). Required when `rejectedQuantity` > 0. */
+            reason?: string;
         };
         RecibirTransferenciaInvDto: {
-            /** Format: uuid */
+            /**
+             * Format: uuid
+             * @description IGNORED (kept so older clients do not get 400): the receiver is always the caller.
+             */
             actorId?: string;
             /** @description Cantidades recibidas por línea (aprobación PARCIAL). Omitido = recepción TOTAL. */
             items?: components["schemas"]["RecibirItemDto"][];
+            /** @description What happened when something is missing (received + rejected < sent). Required then. */
+            observationNote?: string;
             /**
-             * @description Qué hacer con el remanente no recibido. Default: devolver al origen.
+             * @description DEPRECATED (the previous screen): what is neither received nor rejected is not left missing but
+             *     `devolver_origen` → rejected (never leaves), `merma` → written off in the origin. Omit it to leave
+             *     the remainder missing, under observation.
              * @enum {string}
              */
             politicaRemanente?: "merma" | "devolver_origen";
         };
+        ResolverObservacionItemDto: {
+            /** Format: uuid */
+            itemId: string;
+            /** @description Arrived after the acceptance: leaves the origin and enters the destination now. */
+            lateReceivedQuantity?: number;
+            /** @description Lost: written off in the origin as merma. Requires `motivo`. */
+            lostQuantity?: number;
+            /** @description Why it was lost (v2 `reason`). Required when `lostQuantity` > 0. */
+            reason?: string;
+        };
+        ResolverObservacionDto: {
+            /** @description Lines left out: their missing quantity is released (it never left the origin). */
+            items?: components["schemas"]["ResolverObservacionItemDto"][];
+            /** @description How the observation was resolved. */
+            resolutionNote: string;
+        };
         RechazarTransferenciaInvDto: {
             reason: string;
-            /** Format: uuid */
+            /**
+             * Format: uuid
+             * @description IGNORED (kept so older clients do not get 400): the actor is always the caller.
+             */
             actorId?: string;
         };
         AlertaTargetsDto: {
@@ -77217,6 +82874,26 @@ export interface components {
             sourceId?: string;
             validUntil?: string;
         };
+        AlertaDestinatarioEntity: {
+            clinicRef?: Record<string, never>;
+            alertId: string;
+            alertaIdRef?: Record<string, never>;
+            userId: string;
+            usuarioIdRef?: Record<string, never>;
+            /** @enum {string} */
+            status: "descartada" | "no_leida" | "leida" | "acusada";
+            /** Format: date-time */
+            readAt: string | null;
+            /** Format: date-time */
+            acknowledgedAt: string | null;
+            id: string;
+            clinicId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        CerrarAlertaDto: Record<string, never>;
         AlertaEntity: {
             clinicRef?: Record<string, never>;
             slug: string;
@@ -77249,26 +82926,6 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
         };
-        AlertaDestinatarioEntity: {
-            clinicRef?: Record<string, never>;
-            alertId: string;
-            alertaIdRef?: Record<string, never>;
-            userId: string;
-            usuarioIdRef?: Record<string, never>;
-            /** @enum {string} */
-            status: "descartada" | "no_leida" | "leida" | "acusada";
-            /** Format: date-time */
-            readAt: string | null;
-            /** Format: date-time */
-            acknowledgedAt: string | null;
-            id: string;
-            clinicId: string | null;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-        };
-        CerrarAlertaDto: Record<string, never>;
         TipoAlertaEntity: {
             slug: string;
             labelKey: string;
@@ -77374,6 +83031,54 @@ export interface components {
             language?: string;
             subject?: string;
             body: string;
+        };
+        WhatsappRecipientDto: {
+            /**
+             * @description Number with country code (a 10-digit local number takes the center default code) or a group id (…@g.us). / Number or group id.
+             * @example 17875551234
+             */
+            chatId: string;
+            /**
+             * @description Who it is, to show it.
+             * @example Diego
+             */
+            label?: string | null;
+        };
+        SetWhatsappRecipientsDto: {
+            recipients: components["schemas"]["WhatsappRecipientDto"][];
+        };
+        SendWhatsappImageDto: {
+            /** @example daily-stats */
+            purpose: string;
+            /** @example Cierre del día 02/12/2026 */
+            caption?: string;
+            /** @description JSON array of { chatId, label } (multipart sends it as a JSON string). */
+            recipients: components["schemas"]["WhatsappRecipientDto"][];
+            /** @description Also save these recipients as the remembered list of the center. */
+            remember?: boolean;
+        };
+        WhatsappGroupDto: {
+            id: string;
+            name: string;
+        };
+        WhatsappHeartbeatDto: {
+            /** @example WORKING */
+            sessionStatus: string;
+            /** @example 17874178354 */
+            phone?: string;
+            groups?: components["schemas"]["WhatsappGroupDto"][];
+        };
+        WhatsappRecipientResultDto: {
+            chatId: string;
+            ok: boolean;
+            error?: string;
+        };
+        WhatsappResultDto: {
+            ok: boolean;
+            /** @description The attempt number `next` handed out; a result for an older claim is ignored. */
+            attempt?: number;
+            results?: components["schemas"]["WhatsappRecipientResultDto"][];
+            error?: string;
         };
         CancelarCitaDto: {
             /**
@@ -78060,7 +83765,10 @@ export interface components {
             packageConsumption: string;
             /** @enum {string} */
             sessionUnit: "visit" | "vial";
+            attendDischargesInventory: boolean;
             primaryPackageRule: string;
+            sessionNumberScope: string;
+            companionAreas: string;
             badge: boolean;
             formActions: Record<string, never> | null;
             active: boolean;
@@ -78087,12 +83795,24 @@ export interface components {
              * @enum {string}
              */
             sessionUnit?: "visit" | "vial";
+            /** @description Whether attending a visit of this service discharges inventory. Default true; false = the visit only charges its package (laser). */
+            attendDischargesInventory?: boolean;
             /**
              * @description Which package numbers a visit that consumes several at once: 'row' (the anchored one) or
              *     'most_delivered' (laser MLS + HILT). See docs/specs/laser-sesion-del-dia-y-areas.md.
              * @enum {string}
              */
             primaryPackageRule?: "row" | "most_delivered";
+            /**
+             * @description 'course' (purchases of the same product add up, «2/12») or 'package' (each on its own).
+             * @enum {string}
+             */
+            sessionNumberScope?: "course" | "package";
+            /**
+             * @description 'primary' (one package's areas) or 'sum' (packages done together add their areas in the cell).
+             * @enum {string}
+             */
+            companionAreas?: "primary" | "sum";
             slug: string;
             name: string;
             color?: string;
@@ -78134,12 +83854,24 @@ export interface components {
              * @enum {string}
              */
             sessionUnit?: "visit" | "vial";
+            /** @description Whether attending a visit of this service discharges inventory. Default true; false = the visit only charges its package (laser). */
+            attendDischargesInventory?: boolean;
             /**
              * @description Which package numbers a visit that consumes several at once: 'row' (the anchored one) or
              *     'most_delivered' (laser MLS + HILT). See docs/specs/laser-sesion-del-dia-y-areas.md.
              * @enum {string}
              */
             primaryPackageRule?: "row" | "most_delivered";
+            /**
+             * @description 'course' (purchases of the same product add up, «2/12») or 'package' (each on its own).
+             * @enum {string}
+             */
+            sessionNumberScope?: "course" | "package";
+            /**
+             * @description 'primary' (one package's areas) or 'sum' (packages done together add their areas in the cell).
+             * @enum {string}
+             */
+            companionAreas?: "primary" | "sum";
             name?: string;
             color?: string | null;
             icon?: string | null;
@@ -78186,12 +83918,24 @@ export interface components {
              * @enum {string}
              */
             sessionUnit?: "visit" | "vial";
+            /** @description Whether attending a visit of this service discharges inventory. Default true; false = the visit only charges its package (laser). */
+            attendDischargesInventory?: boolean;
             /**
              * @description Which package numbers a visit that consumes several at once: 'row' (the anchored one) or
              *     'most_delivered' (laser MLS + HILT). See docs/specs/laser-sesion-del-dia-y-areas.md.
              * @enum {string}
              */
             primaryPackageRule?: "row" | "most_delivered";
+            /**
+             * @description 'course' (purchases of the same product add up, «2/12») or 'package' (each on its own).
+             * @enum {string}
+             */
+            sessionNumberScope?: "course" | "package";
+            /**
+             * @description 'primary' (one package's areas) or 'sum' (packages done together add their areas in the cell).
+             * @enum {string}
+             */
+            companionAreas?: "primary" | "sum";
             name?: string;
             color?: string;
             icon?: string;
@@ -78660,6 +84404,15 @@ export interface components {
              */
             actorId?: string;
         };
+        EditBookedSessionDto: {
+            /**
+             * @description Values by board column key, as GET sessions/:id/booking lists them (e.g. { "fd_areas": 3, "fd_dosis": "<productId>" }). Only the columns that GET offers are accepted; a select only takes one of its options (null clears it).
+             * @example {
+             *       "fd_areas": 3
+             *     }
+             */
+            values: Record<string, never>;
+        };
         CreateResourceDto: {
             /**
              * @description Task function (functions.slug) of who attends this resource; a line may set its own. Null = needs no person.
@@ -78848,6 +84601,104 @@ export interface components {
             /** @description Heavier resources anchor the patient train: their legs go first (docs/specs/tren-de-terapias.md). */
             trainWeight?: number;
             active?: boolean;
+        };
+        DeskListSurfaceDto: {
+            /** @description Se ve en esa pantalla en este centro. / Shown on that screen in this center. */
+            on: boolean;
+        };
+        DeskListEntity: {
+            slug: string;
+            labelKey: string;
+            icon: string;
+            color: string;
+            sortOrder: number;
+            active: boolean;
+            bookingLabelKey: string | null;
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        CreateDeskListDto: {
+            /**
+             * @description Clave en inglés snake_case. / English snake_case key.
+             * @example pharmacy
+             */
+            slug: string;
+            /** @example deskLists.pharmacy */
+            labelKey: string;
+            /** @example pill */
+            icon: string;
+            /** @enum {string} */
+            color?: "green" | "amber" | "red" | "blue" | "violet" | "gray";
+            sortOrder?: number;
+            active?: boolean;
+        };
+        UpdateDeskListDto: {
+            labelKey?: string;
+            icon?: string;
+            /** @enum {string} */
+            color?: "green" | "amber" | "red" | "blue" | "violet" | "gray";
+            sortOrder?: number;
+            active?: boolean;
+        };
+        DeskListSettingsDto: {
+            /** @description Citable en este centro. / Bookable in this center. */
+            bookable: boolean;
+        };
+        BookDeskListDto: {
+            /**
+             * Format: uuid
+             * @description El paciente. / The patient (patients.id).
+             */
+            patientId: string;
+            /**
+             * @description Día (YYYY-MM-DD, hora del centro); hoy si no viene. / Day; today by default.
+             * @example 2026-12-05
+             */
+            day?: string;
+            /**
+             * @description Hora esperada (HH:MM), solo ordena la lista. / Expected time; only orders the list.
+             * @example 10:30
+             */
+            time?: string;
+            /** @example Viene a comprar suplementos */
+            notes?: string;
+        };
+        DeskListBookingEntity: {
+            clinicRef?: Record<string, never>;
+            listId: string;
+            listRef?: Record<string, never>;
+            patientId: string;
+            patientRef?: Record<string, never>;
+            day: string;
+            time: string | null;
+            /** @enum {string} */
+            status: "booked" | "cancelled";
+            notes: string | null;
+            bookedByStaffId: string | null;
+            /** Format: date-time */
+            cancelledAt: string | null;
+            cancelledByStaffId: string | null;
+            cancelReason: string | null;
+            id: string;
+            clinicId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        UpdateDeskListBookingDto: {
+            /** @example 2026-12-05 */
+            day?: string;
+            /** @example 10:30 */
+            time?: string | null;
+            notes?: string | null;
+        };
+        CancelDeskListBookingDto: {
+            /** @example Llamó para cancelar */
+            reason?: string;
         };
         CrearEventoDto: {
             /**
@@ -79314,7 +85165,7 @@ export interface components {
             warehouseId: string;
             almacenIdRef?: Record<string, never>;
             /** @enum {string} */
-            status: "cancelada" | "borrador" | "enviada" | "recibida";
+            status: "cancelada" | "recibida" | "borrador" | "enviada";
             total: number | null;
             notes: string | null;
             id: string;
@@ -87569,6 +93420,358 @@ export interface operations {
             };
         };
     };
+    "ConsultationSettingsController_settings[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_setSettings[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsultationSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_settings[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_setSettings[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsultationSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_settings[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_setSettings[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsultationSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_settings[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_setSettings[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsultationSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_settings[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_setSettings[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsultationSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_settings[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_setSettings[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsultationSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_settings[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_setSettings[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsultationSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_settings[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ConsultationSettingsController_setSettings[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsultationSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     "ExceptionalAvailabilityController_grant[0]_v1": {
         parameters: {
             query?: never;
@@ -87918,6 +94121,1966 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_accept[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_accept[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_accept[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_accept[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_accept[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_accept[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_accept[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_accept[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_reject[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_reject[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_reject[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_reject[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_reject[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_reject[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_reject[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_reject[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_cancel[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_cancel[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_cancel[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_cancel[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_cancel[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_cancel[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_cancel[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_cancel[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                moveId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_simulate[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferPreviewDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_simulate[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferPreviewDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_simulate[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferPreviewDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_simulate[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferPreviewDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_simulate[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferPreviewDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_simulate[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferPreviewDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_simulate[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferPreviewDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_simulate[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferPreviewDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_transfer[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_transfer[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_transfer[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_transfer[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_transfer[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_transfer[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_transfer[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_transfer[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCenterTransferDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_history[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_history[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_history[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_history[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_history[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_history[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_history[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientCenterTransferController_history[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferAcceptanceController_incoming[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_incoming[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_incoming[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_incoming[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_incoming[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_incoming[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_incoming[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_incoming[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_outgoing[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_outgoing[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_outgoing[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_outgoing[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_outgoing[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_outgoing[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_outgoing[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_outgoing[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_accept[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_accept[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_accept[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_accept[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_accept[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_accept[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_accept[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_accept[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_reject[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_reject[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_reject[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_reject[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_reject[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_reject[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_reject[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_reject[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_cancel[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_cancel[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_cancel[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_cancel[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_cancel[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_cancel[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_cancel[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
+            };
+        };
+    };
+    "TransferAcceptanceController_cancel[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveTransferReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaTratamientoEntity"];
+                };
             };
         };
     };
@@ -136461,6 +144624,558 @@ export interface operations {
             };
         };
     };
+    "TransferEmailController_recipients[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_setRecipients[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferEmailRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_recipients[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_setRecipients[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferEmailRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_recipients[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_setRecipients[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferEmailRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_recipients[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_setRecipients[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferEmailRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_recipients[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_setRecipients[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferEmailRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_recipients[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_setRecipients[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferEmailRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_recipients[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_setRecipients[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferEmailRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_recipients[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_setRecipients[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferEmailRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "TransferEmailController_resend[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResendTransferEmailDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferEmailController_resend[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResendTransferEmailDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferEmailController_resend[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResendTransferEmailDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferEmailController_resend[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResendTransferEmailDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferEmailController_resend[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResendTransferEmailDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferEmailController_resend[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResendTransferEmailDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferEmailController_resend[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResendTransferEmailDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "TransferEmailController_resend[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResendTransferEmailDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
     "TransferenciasInventarioController_destinos[0]_v1": {
         parameters: {
             query?: never;
@@ -137217,6 +145932,206 @@ export interface operations {
             };
         };
     };
+    "TransferenciasInventarioController_resolver[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolverObservacionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
+    "TransferenciasInventarioController_resolver[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolverObservacionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
+    "TransferenciasInventarioController_resolver[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolverObservacionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
+    "TransferenciasInventarioController_resolver[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolverObservacionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
+    "TransferenciasInventarioController_resolver[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolverObservacionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
+    "TransferenciasInventarioController_resolver[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolverObservacionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
+    "TransferenciasInventarioController_resolver[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolverObservacionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
+    "TransferenciasInventarioController_resolver[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolverObservacionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
     "TransferenciasInventarioController_rechazar[0]_v1": {
         parameters: {
             query?: never;
@@ -137417,6 +146332,206 @@ export interface operations {
             };
         };
     };
+    "TransferenciasInventarioController_cancelar[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RechazarTransferenciaInvDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
+    "TransferenciasInventarioController_cancelar[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RechazarTransferenciaInvDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
+    "TransferenciasInventarioController_cancelar[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RechazarTransferenciaInvDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
+    "TransferenciasInventarioController_cancelar[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RechazarTransferenciaInvDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
+    "TransferenciasInventarioController_cancelar[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RechazarTransferenciaInvDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
+    "TransferenciasInventarioController_cancelar[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RechazarTransferenciaInvDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
+    "TransferenciasInventarioController_cancelar[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RechazarTransferenciaInvDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
+    "TransferenciasInventarioController_cancelar[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RechazarTransferenciaInvDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferenciaInventarioEntity"];
+                };
+            };
+        };
+    };
     "ComunicacionesController_stream[0]_v1": {
         parameters: {
             query?: never;
@@ -137531,7 +146646,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AlertaEntity"];
+                    "application/json": Record<string, never>;
                 };
             };
         };
@@ -137574,7 +146689,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AlertaEntity"];
+                    "application/json": Record<string, never>;
                 };
             };
         };
@@ -137617,7 +146732,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AlertaEntity"];
+                    "application/json": Record<string, never>;
                 };
             };
         };
@@ -137660,7 +146775,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AlertaEntity"];
+                    "application/json": Record<string, never>;
                 };
             };
         };
@@ -137703,7 +146818,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AlertaEntity"];
+                    "application/json": Record<string, never>;
                 };
             };
         };
@@ -137746,7 +146861,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AlertaEntity"];
+                    "application/json": Record<string, never>;
                 };
             };
         };
@@ -137789,7 +146904,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AlertaEntity"];
+                    "application/json": Record<string, never>;
                 };
             };
         };
@@ -137832,7 +146947,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AlertaEntity"];
+                    "application/json": Record<string, never>;
                 };
             };
         };
@@ -139842,6 +148957,1598 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["PlantillaNotificacionEntity"];
                 };
+            };
+        };
+    };
+    "WhatsappController_status[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappController_status[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappController_status[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappController_status[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappController_status[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappController_status[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappController_status[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappController_status[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappController_recipients[0]_v1": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_setRecipients[0]_v1": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetWhatsappRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_recipients[1]_v1": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_setRecipients[1]_v1": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetWhatsappRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_recipients[2]_v1": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_setRecipients[2]_v1": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetWhatsappRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_recipients[3]_v1": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_setRecipients[3]_v1": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetWhatsappRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_recipients[4]_v2": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_setRecipients[4]_v2": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetWhatsappRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_recipients[5]_v2": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_setRecipients[5]_v2": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetWhatsappRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_recipients[6]_v2": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_setRecipients[6]_v2": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetWhatsappRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_recipients[7]_v2": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_setRecipients[7]_v2": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description What the list is for. */
+                purpose: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetWhatsappRecipientsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_send[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["SendWhatsappImageDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_send[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["SendWhatsappImageDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_send[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["SendWhatsappImageDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_send[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["SendWhatsappImageDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_send[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["SendWhatsappImageDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_send[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["SendWhatsappImageDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_send[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["SendWhatsappImageDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_send[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["SendWhatsappImageDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_message[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_message[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_message[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_message[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_message[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_message[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_message[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappController_message[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_heartbeat[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappHeartbeatDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappRelayController_heartbeat[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappHeartbeatDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappRelayController_heartbeat[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappHeartbeatDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappRelayController_heartbeat[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappHeartbeatDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappRelayController_heartbeat[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappHeartbeatDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappRelayController_heartbeat[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappHeartbeatDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappRelayController_heartbeat[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappHeartbeatDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappRelayController_heartbeat[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappHeartbeatDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "WhatsappRelayController_next[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Nothing to send. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_next[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Nothing to send. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_next[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Nothing to send. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_next[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Nothing to send. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_next[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Nothing to send. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_next[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Nothing to send. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_next[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Nothing to send. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_next[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Nothing to send. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_image[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_image[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_image[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_image[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_image[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_image[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_image[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_image[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_result[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappResultDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_result[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappResultDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_result[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappResultDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_result[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappResultDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_result[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappResultDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_result[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappResultDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_result[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappResultDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "WhatsappRelayController_result[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsappResultDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -157927,6 +168634,182 @@ export interface operations {
             };
         };
     };
+    "BookedSessionEditController_fields[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description { sessionId, serviceId, editable, reason, fields: [{ column, target, type, labelKey, label, value, options? }] } */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "BookedSessionEditController_save[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditBookedSessionDto"];
+            };
+        };
+        responses: {
+            /** @description { data: session, warnings: [...] } */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "BookedSessionEditController_fields[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description { sessionId, serviceId, editable, reason, fields: [{ column, target, type, labelKey, label, value, options? }] } */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "BookedSessionEditController_save[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditBookedSessionDto"];
+            };
+        };
+        responses: {
+            /** @description { data: session, warnings: [...] } */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "BookedSessionEditController_fields[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description { sessionId, serviceId, editable, reason, fields: [{ column, target, type, labelKey, label, value, options? }] } */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "BookedSessionEditController_save[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditBookedSessionDto"];
+            };
+        };
+        responses: {
+            /** @description { data: session, warnings: [...] } */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "BookedSessionEditController_fields[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description { sessionId, serviceId, editable, reason, fields: [{ column, target, type, labelKey, label, value, options? }] } */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "BookedSessionEditController_save[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditBookedSessionDto"];
+            };
+        };
+        responses: {
+            /** @description { data: session, warnings: [...] } */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     "ResourcesController_list[0]_v1": {
         parameters: {
             query?: {
@@ -160503,6 +171386,2678 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ResourceEntity"];
+                };
+            };
+        };
+    };
+    "DeskListSurfacesController_viewer[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_viewer[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_viewer[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_viewer[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_viewer[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_viewer[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_viewer[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_viewer[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_state[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_state[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_state[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_state[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_state[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_state[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_state[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_state[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_setSurface[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSurfaceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_setSurface[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSurfaceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_setSurface[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSurfaceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_setSurface[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSurfaceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_setSurface[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSurfaceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_setSurface[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSurfaceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_setSurface[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSurfaceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListSurfacesController_setSurface[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                surface: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSurfaceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_today[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_today[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_today[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_today[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_today[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_today[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_today[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_today[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_catalog[0]_v1": {
+        parameters: {
+            query?: {
+                all?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"][];
+                };
+            };
+        };
+    };
+    "DeskListsController_create[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDeskListDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"];
+                };
+            };
+        };
+    };
+    "DeskListsController_catalog[1]_v1": {
+        parameters: {
+            query?: {
+                all?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"][];
+                };
+            };
+        };
+    };
+    "DeskListsController_create[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDeskListDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"];
+                };
+            };
+        };
+    };
+    "DeskListsController_catalog[2]_v2": {
+        parameters: {
+            query?: {
+                all?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"][];
+                };
+            };
+        };
+    };
+    "DeskListsController_create[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDeskListDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"];
+                };
+            };
+        };
+    };
+    "DeskListsController_catalog[3]_v2": {
+        parameters: {
+            query?: {
+                all?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"][];
+                };
+            };
+        };
+    };
+    "DeskListsController_create[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDeskListDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"];
+                };
+            };
+        };
+    };
+    "DeskListsController_remove[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"];
+                };
+            };
+        };
+    };
+    "DeskListsController_update[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDeskListDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"];
+                };
+            };
+        };
+    };
+    "DeskListsController_remove[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"];
+                };
+            };
+        };
+    };
+    "DeskListsController_update[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDeskListDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"];
+                };
+            };
+        };
+    };
+    "DeskListsController_remove[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"];
+                };
+            };
+        };
+    };
+    "DeskListsController_update[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDeskListDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"];
+                };
+            };
+        };
+    };
+    "DeskListsController_remove[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"];
+                };
+            };
+        };
+    };
+    "DeskListsController_update[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDeskListDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListEntity"];
+                };
+            };
+        };
+    };
+    "DeskListsController_putIn[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_takeOut[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_putIn[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_takeOut[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_putIn[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_takeOut[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_putIn[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_takeOut[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_putIn[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_takeOut[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_putIn[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_takeOut[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_putIn[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_takeOut[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_putIn[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListsController_takeOut[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_bookable[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_bookable[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_bookable[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_bookable[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_bookable[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_bookable[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_bookable[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_bookable[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_settings[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_settings[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_settings[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_settings[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_settings[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_settings[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_settings[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_settings[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskListSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DeskListBookingsController_list[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from?: string;
+                to?: string;
+                patientId?: string;
+                status?: "booked" | "cancelled";
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"][];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_book[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookDeskListDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_list[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from?: string;
+                to?: string;
+                patientId?: string;
+                status?: "booked" | "cancelled";
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"][];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_book[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookDeskListDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_list[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from?: string;
+                to?: string;
+                patientId?: string;
+                status?: "booked" | "cancelled";
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"][];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_book[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookDeskListDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_list[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from?: string;
+                to?: string;
+                patientId?: string;
+                status?: "booked" | "cancelled";
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"][];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_book[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookDeskListDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_list[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from?: string;
+                to?: string;
+                patientId?: string;
+                status?: "booked" | "cancelled";
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"][];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_book[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookDeskListDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_list[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from?: string;
+                to?: string;
+                patientId?: string;
+                status?: "booked" | "cancelled";
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"][];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_book[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookDeskListDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_list[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from?: string;
+                to?: string;
+                patientId?: string;
+                status?: "booked" | "cancelled";
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"][];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_book[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookDeskListDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_list[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from?: string;
+                to?: string;
+                patientId?: string;
+                status?: "booked" | "cancelled";
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"][];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_book[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookDeskListDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_update[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDeskListBookingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_update[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDeskListBookingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_update[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDeskListBookingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_update[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDeskListBookingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_update[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDeskListBookingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_update[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDeskListBookingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_update[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDeskListBookingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_update[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDeskListBookingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_cancel[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelDeskListBookingDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_cancel[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelDeskListBookingDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_cancel[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelDeskListBookingDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_cancel[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelDeskListBookingDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_cancel[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelDeskListBookingDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_cancel[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelDeskListBookingDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_cancel[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelDeskListBookingDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
+                };
+            };
+        };
+    };
+    "DeskListBookingsController_cancel[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelDeskListBookingDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskListBookingEntity"];
                 };
             };
         };

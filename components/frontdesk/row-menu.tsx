@@ -18,6 +18,8 @@ import { canReopen, duplicatesReopen, REOPEN_ERROR_KEYS, skippedReasons } from "
 import type { StagedRow } from "@/lib/lifecycle/stage-groups";
 import { sessionReasonMissing } from "@/lib/frontdesk/session-reason-missing";
 import { cancelAllOffered, cancelMeaning, NO_SHOW_SLUG, refusalRefreshesRow } from "@/lib/lifecycle/board-action-rules";
+import { showCorregir } from "@/lib/frontdesk/edit-booking-visibility";
+import { EditBookingDialog } from "@/components/frontdesk/edit-booking-dialog";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -46,6 +48,7 @@ export function RowMenu({
   disabled,
   cancelada,
   canReparar,
+  canCorregir,
   conHistorial,
   estados,
   onHistorial,
@@ -64,6 +67,9 @@ export function RowMenu({
   disabled: boolean;
   cancelada: boolean;
   canReparar: boolean;
+  /** Correct areas/quantity/dose without deleting the visit (handoff corregir-cita-agendada, #838);
+   * `frontdesk.sessions.edit_booking` in the row's own center. */
+  canCorregir: boolean;
   conHistorial: boolean;
   estados: { clave: string; label: string }[];
   onHistorial: () => void;
@@ -86,12 +92,14 @@ export function RowMenu({
   // Which cancel the dialog confirms: this session, or every open session of the patient's day.
   const [cancelOpen, setCancelOpen] = React.useState<false | "one" | "all">(false);
   const [repararOpen, setRepararOpen] = React.useState(false);
+  const [corregirOpen, setCorregirOpen] = React.useState(false);
   const [motivo, setMotivo] = React.useState("");
   const [estadoNuevo, setEstadoNuevo] = React.useState("");
   const [changesOpen, setChangesOpen] = React.useState(false); // «Historial de cambios» of this session
 
   // Reopen is offered only on a cancelled session of TODAY; the BE re-checks it (409 otherwise).
   const reopenable = canReopen(day.row, day.date, todayISO());
+  const corregirOffered = showCorregir(canCorregir, cancelada, day.row);
   const patientId = day.patientId ?? null;
   const acciones = reopenable ? (accionesMenu ?? []).filter((a) => !duplicatesReopen(a.from)) : (accionesMenu ?? []);
 
@@ -250,6 +258,11 @@ export function RowMenu({
               {t("reparar")}
             </DropdownMenuItem>
           )}
+          {corregirOffered && (
+            <DropdownMenuItem onSelect={(e) => { e.preventDefault(); setCorregirOpen(true); }}>
+              {t("corregir")}
+            </DropdownMenuItem>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
 
@@ -306,6 +319,16 @@ export function RowMenu({
           </Select>
         </Field>
       </FormDialog>
+
+      <EditBookingDialog
+        sessionId={day.sessionId}
+        centerId={day.centerId}
+        open={corregirOpen}
+        onOpenChange={setCorregirOpen}
+        onSaved={onDone}
+        canRepair={canReparar}
+        onRepair={() => { setMotivo(""); setEstadoNuevo(""); setRepararOpen(true); }}
+      />
     </>
   );
 }

@@ -2620,6 +2620,15 @@
     "motivo": "Motivo",
     "reparar": "Reparar",
     "repararTitle": "Reparar sesión (admin)",
+    "corregir": "Corregir",
+    "corregirTitle": "Corregir cita",
+    "editBooking": {
+      "attended": "Ya se atendió: corrígela con Reparar.",
+      "notLive": "Esta cita está cancelada o no se presentó: ya no se puede corregir.",
+      "fieldNotEditable": "Ese campo ya no se puede corregir.",
+      "valueNotAnOption": "Ese valor no está entre las opciones permitidas.",
+      "nothingToChange": "No hay ningún cambio que guardar."
+    },
     "estadoNuevo": "Nuevo estado (opcional)",
     "nurseTitle": "Enfermería",
     "nurseEmpty": "Sin estatus registrados hoy",

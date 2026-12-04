@@ -37,6 +37,7 @@ import { todayISO } from "@/lib/agenda/calendar"
 import { FilaSesion as SessionRow } from "@/components/frontdesk/fila-sesion"
 import type { EhrGateCtx, PackageGateCtx } from "@/components/tablero/flujo-atencion"
 import { useCan } from "@/hooks/use-can"
+import { useCanInCenter } from "@/hooks/use-can-in-center"
 import { cn } from "@/lib/utils"
 import { ServiceTableSkeleton } from "@/components/patient-desk/patient-desk-skeleton"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -96,6 +97,7 @@ export function ServiceSessionsTable({
   const tRoot = useTranslations()
   const tFrontdesk = useTranslations("frontdesk")
   const { can } = useCan()
+  const canCorregir = !!useCanInCenter("frontdesk.sessions.edit_booking", centerId)
   const columns = React.useMemo(() => board?.columns ?? [], [board])
   // Name and record are the detail's title already in patient-desk; the notify bell goes to this
   // block's title either way. A secondary viewer (showPatient) keeps them, first in the row.
@@ -314,6 +316,7 @@ export function ServiceSessionsTable({
                   centro={centerId}
                   sinSaldo={false}
                   canReparar={can("frontdesk.reparar")}
+                  canCorregir={canCorregir}
                   estados={statuses.map((s) => ({
                     clave: s.slug,
                     label: tRoot(s.labelKey),

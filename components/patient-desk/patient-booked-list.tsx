@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { useTranslations } from "next-intl";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { PencilEdit01Icon } from "@hugeicons/core-free-icons";
 
 import { useAppointmentLabel } from "@/components/appointments-booking/patient-rail";
 import type { PatientAppointments } from "@/hooks/use-patient-appointments";
@@ -13,7 +15,10 @@ import { useResource } from "@/hooks/use-resource";
 import { nowTimePR, todayPR } from "@/lib/format/fecha";
 import { BookedRowMover } from "@/components/patient-desk/booked-row-mover";
 import { BookedRowInfo } from "@/components/patient-desk/booked-row-info";
+import { EditBookingDialog } from "@/components/frontdesk/edit-booking-dialog";
 import { cn } from "@/lib/utils";
+
+const EDIT_BOOKING_PERMISSION = "frontdesk.sessions.edit_booking";
 
 // «Ya agendadas» in the patient desk's therapy form: the patient's upcoming appointments (therapies and
 // medical, the Citas rail's own list via usePatientAppointments), read-only, so a new visit is not put on
@@ -38,16 +43,27 @@ export function PatientBookedList({
   const tPatient = useTranslations("appointmentsBooking.patient");
   const tRoot = useTranslations();
   const label = useAppointmentLabel();
+  const permissions = [...MOVE_PERMISSIONS, EDIT_BOOKING_PERMISSION] as const;
   const held = useResource<HeldCenters>(
     () =>
-      Promise.all(MOVE_PERMISSIONS.map((p) => centersWhere(p))).then((lists) =>
-        Object.fromEntries(MOVE_PERMISSIONS.map((p, i) => [p, lists[i]?.map((c) => c.id) ?? null])),
+      Promise.all(permissions.map((p) => centersWhere(p))).then((lists) =>
+        Object.fromEntries(permissions.map((p, i) => [p, lists[i]?.map((c) => c.id) ?? null])),
       ),
     [],
   );
   const heldCenters = held.state.kind === "ok" ? held.state.data : {};
   const todayIso = todayPR();
   const nowTime = nowTimePR();
+  // Corregir cita (handoff corregir-cita-agendada, #838): only a live frontdesk session (not a medical
+  // appointment, not yet attended — the dialog itself re-checks "closed"), with the permission in ITS
+  // center (same pattern as canMoveBooked). No repair hand-off offered from here: this list has no
+  // existing repair entry point to point to (that lives in the pending-rows menu).
+  const canCorregir = (a: PatientAppointment): boolean => {
+    if (a.kind !== "service" || !a.isLive) return false;
+    const centerId = a.centerId ?? center;
+    return !!centerId && !!heldCenters[EDIT_BOOKING_PERMISSION]?.includes(centerId);
+  };
+  const [editing, setEditing] = React.useState<{ sessionId: string; centerId?: string | null } | null>(null);
 
   return (
     <section className="flex flex-col gap-2" aria-label={t("bookedTitle")}>
@@ -88,7 +104,20 @@ export function PatientBookedList({
                 <span className={cn("shrink-0", !clash && "text-muted-foreground")}>
                   {clash ? t("sameDateAsVisit") : status}
                 </span>
-                <BookedRowInfo appointment={a} center={center} />
+                <span className="flex shrink-0 items-center">
+                  {canCorregir(a) && (
+                    <button
+                      type="button"
+                      title={tRoot("frontdesk.corregir")}
+                      aria-label={tRoot("frontdesk.corregir")}
+                      onClick={() => setEditing({ sessionId: a.id, centerId: a.centerId ?? center })}
+                      className="inline-flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                    >
+                      <HugeiconsIcon icon={PencilEdit01Icon} className="size-4" />
+                    </button>
+                  )}
+                  <BookedRowInfo appointment={a} center={center} />
+                </span>
               </li>
             );
           })}
@@ -96,6 +125,13 @@ export function PatientBookedList({
       ) : (
         <p className="text-xs text-muted-foreground">{data.loading ? tRoot("common.loading") : tPatient("noUpcoming")}</p>
       )}
+      <EditBookingDialog
+        sessionId={editing?.sessionId ?? null}
+        centerId={editing?.centerId}
+        open={!!editing}
+        onOpenChange={(o) => !o && setEditing(null)}
+        onSaved={data.reload}
+      />
     </section>
   );
 }

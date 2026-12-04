@@ -74,6 +74,7 @@ export function FilaSesion({
   centro,
   sinSaldo,
   canReparar,
+  canCorregir = false,
   estados,
   onChanged,
   onProgramar,
@@ -97,6 +98,9 @@ export function FilaSesion({
   centro?: string;
   sinSaldo: boolean;
   canReparar: boolean;
+  /** Corregir cita (handoff corregir-cita-agendada, #838); optional — default off, the deprecated
+   * board and the secondary viewers do not opt in. */
+  canCorregir?: boolean;
   estados: { clave: string; label: string }[];
   onChanged: () => void;
   onProgramar: (ctx: { pacienteId: string; pacienteNombre?: string; servicioId?: string }) => void;
@@ -636,6 +640,7 @@ export function FilaSesion({
           disabled={busy}
           cancelada={cancelada}
           canReparar={canReparar}
+          canCorregir={canCorregir}
           estados={estados}
           conHistorial={!!sesion?.patientId}
           onHistorial={() => setHistorialOpen(true)}

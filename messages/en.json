@@ -2620,6 +2620,15 @@
     "motivo": "Reason",
     "reparar": "Repair",
     "repararTitle": "Repair session (admin)",
+    "corregir": "Correct",
+    "corregirTitle": "Correct appointment",
+    "editBooking": {
+      "attended": "Already attended: correct it with Repair.",
+      "notLive": "This appointment is cancelled or a no-show: it can no longer be corrected.",
+      "fieldNotEditable": "That field can no longer be corrected.",
+      "valueNotAnOption": "That value is not among the allowed options.",
+      "nothingToChange": "There is nothing to save."
+    },
     "estadoNuevo": "New status (optional)",
     "nurseTitle": "Nursing",
     "nurseEmpty": "No statuses recorded today",
