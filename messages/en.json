@@ -3123,7 +3123,9 @@
       "cobradas": "charged",
       "pagina": "Page",
       "rango": "Range",
-      "centros": "Total ({n} clinics)"
+      "centros": "Total ({n} clinics)",
+      "borradores": "{n} drafts",
+      "anuladas": "{n} voided"
     },
     "live": "Live",
     "nuevaVentaEn": "New sale in {centro}",

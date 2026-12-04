@@ -3123,7 +3123,9 @@
       "cobradas": "cobradas",
       "pagina": "Página",
       "rango": "Rango",
-      "centros": "Total ({n} centros)"
+      "centros": "Total ({n} centros)",
+      "borradores": "{n} borradores",
+      "anuladas": "{n} anuladas"
     },
     "live": "En vivo",
     "nuevaVentaEn": "Nueva venta en {centro}",
