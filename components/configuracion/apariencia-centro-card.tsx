@@ -25,12 +25,18 @@ type Estado<T> =
 interface Props {
   centro: ConfigCenter;
   canEdit: boolean;
+  // True when this is the ONLY center card on screen (one active center, not "Ambos"): spreads its
+  // own controls across two columns instead of stacking them in one narrow column, so the space
+  // freed by Sistema moving to its own full-width row (owner, 04-dic-2026) doesn't go empty. With
+  // more than one center side by side, each card stays single-column — two 2-column cards side by
+  // side would cramp both.
+  wide?: boolean;
 }
 
 // One column of «Apariencia → Por centro», bound to a single center resolved by the header's
 // active-center picker (hooks/use-config-centers.ts) — never its own selector. With "Ambos"
 // active in the header, one of these renders per operational center, side by side.
-export function AparienciaCentroCard({ centro, canEdit }: Props) {
+export function AparienciaCentroCard({ centro, canEdit, wide }: Props) {
   const t = useTranslations("aparienciaCorporativa");
   const [estado, setEstado] = React.useState<Estado<ThemeConfig>>({ kind: "loading" });
   const originalRef = React.useRef<ThemeConfig | null>(null);
@@ -96,30 +102,37 @@ export function AparienciaCentroCard({ centro, canEdit }: Props) {
       )}
       {estado.kind === "ok" && (
         <>
-          <ThemeEditor value={estado.value} onChange={(value) => setEstado({ kind: "ok", value })} />
+          <div className={wide ? "grid gap-8 lg:grid-cols-2" : undefined}>
+            <div>
+              <ThemeEditor value={estado.value} onChange={(value) => setEstado({ kind: "ok", value })} />
 
-          <div className="mt-6 flex items-center gap-3 rounded-md border p-3">
-            <Switch
-              id={`ap-bloqueado-${centro.id}`}
-              checked={bloqueado}
-              disabled={!canEdit}
-              onCheckedChange={(v) => {
-                setBloqueado(v);
-                setBloqueadoTocado(true);
-              }}
-              aria-label={t("lockLabel")}
-            />
-            <Label htmlFor={`ap-bloqueado-${centro.id}`} className="flex-1 cursor-pointer">
-              {t("lockLabel")}
-              <span className="block text-xs font-normal text-muted-foreground">{t("lockHint")}</span>
-            </Label>
+              <div className="mt-6 flex items-center gap-3 rounded-md border p-3">
+                <Switch
+                  id={`ap-bloqueado-${centro.id}`}
+                  checked={bloqueado}
+                  disabled={!canEdit}
+                  onCheckedChange={(v) => {
+                    setBloqueado(v);
+                    setBloqueadoTocado(true);
+                  }}
+                  aria-label={t("lockLabel")}
+                />
+                <Label htmlFor={`ap-bloqueado-${centro.id}`} className="flex-1 cursor-pointer">
+                  {t("lockLabel")}
+                  <span className="block text-xs font-normal text-muted-foreground">{t("lockHint")}</span>
+                </Label>
+              </div>
+              <Button className="mt-4" onClick={guardar} disabled={guardando}>
+                {guardando ? t("saving") : t("saveCentro")}
+              </Button>
+            </div>
+
+            <div className={wide ? "lg:border-l lg:pl-8" : undefined}>
+              <SelfCheckInSettings centerId={centro.id} canEdit={canEdit} />
+              <CompanionAreasSettings centerId={centro.id} canEdit={canEdit} />
+            </div>
           </div>
-          <Button className="mt-4" onClick={guardar} disabled={guardando}>
-            {guardando ? t("saving") : t("saveCentro")}
-          </Button>
 
-          <SelfCheckInSettings centerId={centro.id} canEdit={canEdit} />
-          <CompanionAreasSettings centerId={centro.id} canEdit={canEdit} />
           <PrintHubSettings centerId={centro.id} centerName={centro.name} />
         </>
       )}

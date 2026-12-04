@@ -140,8 +140,9 @@ export default function AparienciaCorporativaPage() {
     <PageContainer>
       <PageHeader title={t("title")} description={t("description")} />
 
-      {/* Dos columnas en pantallas anchas: se usa todo el ancho, sin desperdiciar los lados. */}
-      <div className="grid gap-6 xl:grid-cols-2">
+      {/* Sistema ocupa su propia fila completa; «Por centro» va debajo, con sus centros bien
+          distribuidos (una o dos columnas según cuántos haya activos). Owner, 04-dic-2026. */}
+      <div className="space-y-6">
         {puedeSistema && (
           <section className="rounded-md ring-1 ring-foreground/10 bg-card p-6 shadow-sm shadow-[rgba(16,32,64,0.06)] backdrop-blur">
             <h2 className="text-sm font-medium">{t("systemTitle")}</h2>
@@ -155,7 +156,7 @@ export default function AparienciaCorporativaPage() {
               </p>
             )}
             {sistema.kind === "ok" && (
-              <>
+              <div className="max-w-2xl">
                 <ThemeEditor
                   value={sistema.value}
                   onChange={(value) => setSistema({ kind: "ok", value })}
@@ -167,17 +168,13 @@ export default function AparienciaCorporativaPage() {
                 >
                   {guardandoSistema ? t("saving") : t("saveSystem")}
                 </Button>
-              </>
+              </div>
             )}
           </section>
         )}
 
         {puedeSistema && (
-          <section
-            className={`rounded-md ring-1 ring-foreground/10 bg-card p-6 shadow-sm shadow-[rgba(16,32,64,0.06)] backdrop-blur ${
-              configCenters.kind === "ok" && configCenters.centers.length > 1 ? "xl:col-span-2" : ""
-            }`}
-          >
+          <section className="rounded-md ring-1 ring-foreground/10 bg-card p-6 shadow-sm shadow-[rgba(16,32,64,0.06)] backdrop-blur">
             <h2 className="text-sm font-medium">{t("centroTitle")}</h2>
             <p className="mb-4 text-xs text-muted-foreground">{t("centroHint")}</p>
 
@@ -198,7 +195,12 @@ export default function AparienciaCorporativaPage() {
             {configCenters.kind === "ok" && configCenters.centers.length > 0 && (
               <div className={`grid gap-4 ${configCenters.centers.length > 1 ? "lg:grid-cols-2" : ""}`}>
                 {configCenters.centers.map((c) => (
-                  <AparienciaCentroCard key={c.id} centro={c} canEdit={puedeSistema} />
+                  <AparienciaCentroCard
+                    key={c.id}
+                    centro={c}
+                    canEdit={puedeSistema}
+                    wide={configCenters.centers.length === 1}
+                  />
                 ))}
               </div>
             )}
@@ -206,7 +208,7 @@ export default function AparienciaCorporativaPage() {
         )}
 
         {puedeOverride && (
-          <section className="rounded-md ring-1 ring-foreground/10 bg-card p-6 shadow-sm shadow-[rgba(16,32,64,0.06)] backdrop-blur xl:col-span-2">
+          <section className="rounded-md ring-1 ring-foreground/10 bg-card p-6 shadow-sm shadow-[rgba(16,32,64,0.06)] backdrop-blur">
             <h2 className="text-sm font-medium">{t("overrideTitle")}</h2>
             <p className="mb-4 text-xs text-muted-foreground">{t("overrideHint")}</p>
 
