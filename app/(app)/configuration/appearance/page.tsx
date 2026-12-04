@@ -156,10 +156,11 @@ export default function AparienciaCorporativaPage() {
               </p>
             )}
             {sistema.kind === "ok" && (
-              <div className="max-w-2xl">
+              <div>
                 <ThemeEditor
                   value={sistema.value}
                   onChange={(value) => setSistema({ kind: "ok", value })}
+                  wide
                 />
                 <Button
                   className="mt-6"
