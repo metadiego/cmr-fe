@@ -21,8 +21,9 @@ type Estado = { kind: "loading" } | { kind: "ok"; servicios: Servicio[] } | { ki
 // casilla «Áreas» de patient-desk y las estadísticas del técnico muestran la SUMA (7), apagado
 // (default) solo el paquete ancla. Apagado y encendido por centro no tocan ocupación de sala, cola
 // ni acciones — eso lo resuelve el BE. Solo se ofrece para servicios con terapias simultáneas
-// (`primaryPackageRule === 'most_delivered'`, hoy Láser). Mismo patrón que SelfCheckInSettings:
-// lectura/escritura propias, optimista con revertir si falla. Mount con key={centerId}.
+// (`packageConsumption === 'simultaneo'`, hoy Láser en ambos centros). Mismo patrón que
+// SelfCheckInSettings: lectura/escritura propias, optimista con revertir si falla. Mount con
+// key={centerId}.
 export function CompanionAreasSettings({ centerId, canEdit }: Props) {
   const t = useTranslations("aparienciaCorporativa");
   const [estado, setEstado] = React.useState<Estado>({ kind: "loading" });
@@ -33,7 +34,11 @@ export function CompanionAreasSettings({ centerId, canEdit }: Props) {
     getServicios(centerId)
       .then((lista) => {
         if (!active) return;
-        setEstado({ kind: "ok", servicios: lista.filter((s) => s.primaryPackageRule === "most_delivered") });
+        // Gate on `packageConsumption === "simultaneo"`, NOT `primaryPackageRule` — that field is an
+        // independent, already-live switch for session-numbering (cmr-be session-numbers-of-board.ts);
+        // flipping it would silently change which package's delivery count numbers existing sessions.
+        // Verified live: Láser has "simultaneo" in both Bayamón and Caguas (cmr-be-f2, 03-dic-2026).
+        setEstado({ kind: "ok", servicios: lista.filter((s) => s.packageConsumption === "simultaneo") });
       })
       .catch(() => active && setEstado({ kind: "fail" }));
     return () => {
