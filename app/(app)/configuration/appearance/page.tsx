@@ -173,7 +173,11 @@ export default function AparienciaCorporativaPage() {
         )}
 
         {puedeSistema && (
-          <section className="rounded-md ring-1 ring-foreground/10 bg-card p-6 shadow-sm shadow-[rgba(16,32,64,0.06)] backdrop-blur xl:col-span-2">
+          <section
+            className={`rounded-md ring-1 ring-foreground/10 bg-card p-6 shadow-sm shadow-[rgba(16,32,64,0.06)] backdrop-blur ${
+              configCenters.kind === "ok" && configCenters.centers.length > 1 ? "xl:col-span-2" : ""
+            }`}
+          >
             <h2 className="text-sm font-medium">{t("centroTitle")}</h2>
             <p className="mb-4 text-xs text-muted-foreground">{t("centroHint")}</p>
 
@@ -192,7 +196,7 @@ export default function AparienciaCorporativaPage() {
               <p className="text-sm text-muted-foreground">{t("centroVacio")}</p>
             )}
             {configCenters.kind === "ok" && configCenters.centers.length > 0 && (
-              <div className="grid gap-4 lg:grid-cols-2">
+              <div className={`grid gap-4 ${configCenters.centers.length > 1 ? "lg:grid-cols-2" : ""}`}>
                 {configCenters.centers.map((c) => (
                   <AparienciaCentroCard key={c.id} centro={c} canEdit={puedeSistema} />
                 ))}
