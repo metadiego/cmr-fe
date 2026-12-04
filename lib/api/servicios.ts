@@ -22,6 +22,11 @@ export type Servicio = components["schemas"]["ServicioEntity"] & {
   // entregas numera la visita, p. ej. láser: MLS sobre el ancla HILT). Handoff
   // laser-sesion-del-dia-y-areas-handoff-be.md.
   primaryPackageRule: "row" | "most_delivered";
+  // "Áreas sumadas" de terapias simultáneas (cmr-be #830, handoff areas-sumadas-laser): 'primary'
+  // (default, la casilla cuenta solo el paquete ancla) o 'sum' (p. ej. Láser MLS+HILT: la casilla y
+  // las estadísticas del técnico cuentan la suma). Hand-added: mismo motivo de schema drift que
+  // `primaryPackageRule` arriba.
+  companionAreas: "primary" | "sum";
 };
 
 function asArray<T>(res: unknown): T[] {
@@ -38,6 +43,7 @@ export type CreateServicioPayload = components["schemas"]["CreateServicioDto"] &
 export type UpdateServicioPayload = components["schemas"]["UpdateServicioDto"] & {
   allowSessionFixWithoutPackage?: boolean;
   primaryPackageRule?: "row" | "most_delivered";
+  companionAreas?: "primary" | "sum";
 };
 export type UpdateServicioPorClavePayload = components["schemas"]["UpdateServicioPorClaveDto"];
 

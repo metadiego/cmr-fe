@@ -20,6 +20,7 @@ import type { ThemeConfig } from "@/lib/theme/config";
 import { mezclarSoloTema } from "@/lib/theme/mezclar-capa";
 import { PrintHubSettings } from "@/components/configuracion/print-hub-settings";
 import { SelfCheckInSettings } from "@/components/configuracion/self-check-in-settings";
+import { CompanionAreasSettings } from "@/components/configuracion/companion-areas-settings";
 import { useCan } from "@/hooks/use-can";
 import { apiErrorMessage } from "@/lib/api/errors";
 import { formatFechaSolo } from "@/lib/format/fecha";
@@ -308,6 +309,8 @@ export default function AparienciaCorporativaPage() {
                 </Button>
 
                 <SelfCheckInSettings key={centroId} centerId={centroId} canEdit={puedeSistema} />
+
+                <CompanionAreasSettings key={centroId} centerId={centroId} canEdit={puedeSistema} />
 
                 <PrintHubSettings
                   key={centroId}
