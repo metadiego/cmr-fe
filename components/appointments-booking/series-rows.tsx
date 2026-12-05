@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { DatePicker } from "@/components/ui/date-picker";
 import { formatTime12 } from "@/lib/format/time12";
 import type { SeriesDay } from "@/hooks/use-series-availability";
-import type { SeriesRow } from "@/lib/agenda/booking/series";
+import { rowBlocks, type SeriesRow } from "@/lib/agenda/booking/series";
 import { rowTimeOptions, type TimeOption } from "@/lib/agenda/booking/series-booking";
 import type { DaySlots } from "@/lib/agenda/booking/availability";
 import { rejectDate, type DateRejection } from "@/lib/agenda/booking/series-edit";
@@ -86,7 +86,7 @@ export function SeriesRows({
         const loading = checking || day === undefined;
         const failed = day === "error";
         const options = timeOptions(day === "error" ? null : day, r.time);
-        const blocked = !loading && !failed && r.status === "blocked";
+        const blocked = !loading && !failed && rowBlocks(r);
         // Free is the normal case: a quiet green dot. Only what needs a look gets a coloured pill.
         const chip = loading
           ? { label: t("checking"), tone: "text-muted-foreground" }
@@ -106,7 +106,8 @@ export function SeriesRows({
                             ? "statusCancelled"
                             : "statusClosed",
                     ),
-                    tone: "bg-destructive/10 text-destructive",
+                    // «closed» books with a warning (rowBlocks); the rest stop the save.
+                    tone: blocked ? "bg-destructive/10 text-destructive" : "bg-warning text-warning-foreground",
                   };
         const custom = !loading && !failed ? statusLabel?.(r) : null;
         if (custom) chip.label = custom;

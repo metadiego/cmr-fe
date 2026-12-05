@@ -59,8 +59,8 @@ import { warningText } from "@/lib/frontdesk/avisos";
 // Frequency Manual (default) = the picked date, plus any date added by hand; Semanal = times per week,
 // which weekdays and how many in total, the dates filled in from the picked date. One row books as a
 // single session; two or more go out as one bulk request per distinct time. A full time is bookable
-// (overbook) with a warning; a blocked row (holiday, closed, already has the service that day) must
-// be fixed or dropped first. Once a row is edited (time, date, suggestion, drop, "+ Add date") the
+// (overbook) with a warning, and so is a time outside the agenda («closed», warn never block); a blocked
+// row (holiday, already has the service that day) must be fixed or dropped first. Once a row is edited (time, date, suggestion, drop, "+ Add date") the
 // rows are that explicit list; changing the mode, days or total regenerates them.
 // The patient's bookable balance for the service caps the rows (Semanal total, "+ Add date") and,
 // with nothing left or more rows than left, blocks booking with a reason (spec §4).

@@ -62,16 +62,17 @@ export function buildSeriesRows(input: {
   });
 }
 
-export function canBookSeries(rows: SeriesRow[]): boolean {
-  return !rows.some((r) => r.status === "blocked");
+/**
+ * Warn, never block (owner rule of 10-nov-2026; cmr-be docs/specs/avisar-nunca-bloquear.md), the ONE
+ * place both booking forms (Citas and the patient desk) ask: a time outside the agenda («closed»: past
+ * closing, off the start step, the train does not fit) is booked anyway and the BE answers with its
+ * warning. Only a holiday, or the service already live for the patient that day (a database UNIQUE, one
+ * live row per patient/service/day), or a cancelled one the bulk endpoint skips, stops the save.
+ */
+export function rowBlocks(r: Pick<SeriesRow, "status" | "reason">): boolean {
+  return r.status === "blocked" && r.reason !== "closed";
 }
 
-/**
- * The patient desk's visits warn, never block (owner, 5-dic-2026; cmr-be docs/specs/avisar-nunca-bloquear.md):
- * a time where the train does not fit («closed»: past closing, off the start step) is booked anyway and
- * the BE answers with its warning. Only a holiday, or a therapy the patient already has that day (one
- * live session per patient, service and day), stops the save.
- */
-export function canBookTrainRows(rows: SeriesRow[]): boolean {
-  return !rows.some((r) => r.status === "blocked" && r.reason !== "closed");
+export function canBookSeries(rows: SeriesRow[]): boolean {
+  return !rows.some(rowBlocks);
 }

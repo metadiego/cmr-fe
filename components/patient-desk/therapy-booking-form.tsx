@@ -20,7 +20,7 @@ import { useResource } from "@/hooks/use-resource";
 import { usePatientBookingRules } from "@/hooks/use-patient-booking-rules";
 import { usePatientAppointments } from "@/hooks/use-patient-appointments";
 import { useTrainSeriesAvailability } from "@/hooks/use-train-series-availability";
-import { buildSeriesRows, canBookTrainRows } from "@/lib/agenda/booking/series";
+import { buildSeriesRows, canBookSeries } from "@/lib/agenda/booking/series";
 import { overridesOf, setRowTime, dropRow, seriesHealth, seriesSpan } from "@/lib/agenda/booking/series-booking";
 import {
   addItem,
@@ -269,7 +269,7 @@ export function TherapyBookingForm({
     startsSunday: false, // Semanal starts on the first ticked day, never on the start's Sunday
     rowsLoaded,
     rowsFailed,
-    rowsBlocked: !canBookTrainRows(rows), // warn, never block: only a holiday or a duplicate stops it
+    rowsBlocked: !canBookSeries(rows), // warn, never block: only a holiday or a duplicate stops it
   });
   const reason = why ? trainFormReasonText(why, t, tRoot, tSeries, tType, serviceName) : null;
 

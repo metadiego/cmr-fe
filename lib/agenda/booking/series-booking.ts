@@ -11,13 +11,14 @@ export const MAX_SESSIONS = 20;
 export const SUGGESTION_LOOKAHEAD_DAYS = 8 * 7;
 
 /** How the series stands at a glance: free rows, full ones (overbook) and blocked ones (fix or drop). */
-export function seriesHealth(rows: ReadonlyArray<{ status: "free" | "full" | "blocked" }>): {
+/** A «closed» row books with a warning (series.ts rowBlocks), so it counts with the full ones, not as blocked. */
+export function seriesHealth(rows: ReadonlyArray<{ status: "free" | "full" | "blocked"; reason?: string | null }>): {
   free: number;
   full: number;
   blocked: number;
 } {
   const h = { free: 0, full: 0, blocked: 0 };
-  for (const r of rows) h[r.status]++;
+  for (const r of rows) h[r.status === "blocked" && r.reason === "closed" ? "full" : r.status]++;
   return h;
 }
 
