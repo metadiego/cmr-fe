@@ -36,8 +36,6 @@ export function MedicoSelectField({
   const t = useTranslations("patients.form");
   const { state } = useResource<Personal[]>(() => listStaffByFunction("doctor", centro), [centro]);
   const medicos = state.kind === "ok" ? state.data : [];
-  const foraneo =
-    value && !medicos.some((m) => m.id === value) ? { id: value, name: doctorName || value } : null;
   return (
     <Select value={value || NONE} onValueChange={(v) => onChange(v === NONE ? "" : v)}>
       <SelectTrigger className="w-full" aria-invalid={invalid || undefined}>
@@ -45,16 +43,12 @@ export function MedicoSelectField({
       </SelectTrigger>
       <SelectContent>
         <SelectItem value={NONE}>{t("sinMedico")}</SelectItem>
-        {foraneo && (
-          <SelectItem value={foraneo.id}>
-            {foraneo.name} · {t("otroCentro")}
-          </SelectItem>
-        )}
         <StaffSelectItems
           items={medicos}
           value={(m) => m.id}
           label={(m) => [m.name, m.lastName].filter(Boolean).join(" ")}
           afterOtherItems
+          current={value ? { value, label: `${doctorName || value} · ${t("otroCentro")}` } : null}
         />
       </SelectContent>
     </Select>

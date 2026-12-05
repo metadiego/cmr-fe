@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { StaffSelectItems } from "@/components/kit/staff-options";
+import { currentByName, isSavedName } from "@/lib/pickers/works-here";
 
 const SIN_ASIGNAR = "__none__"; // Radix no admite value="" — handoff vaciar-recurso-asignado.
 
@@ -54,9 +55,12 @@ export function CeldaSelect({
   if (options.length === 0) {
     return <span className={label ? undefined : "text-muted-foreground"}>{label || "—"}</span>;
   }
-  const current = optimistic ?? (options.find((o) => o.label === label)?.value ?? "");
+  // The saved name, as an option or (when nobody listed has it) a synthetic entry that still shows it.
+  const saved = currentByName(options, label);
+  const current = optimistic ?? saved?.value ?? "";
 
   async function onChange(next: string) {
+    if (isSavedName(next)) return;
     const picked = next === SIN_ASIGNAR ? "" : next;
     if (picked === current) return;
     setBusy(true);
@@ -78,13 +82,11 @@ export function CeldaSelect({
   return (
     <Select value={current} onValueChange={onChange} disabled={busy}>
       <SelectTrigger className="h-8 w-full min-w-[9rem] border-transparent bg-transparent px-2 hover:bg-muted/60 focus:bg-background">
-        {/* Si el valor no calza una opción, mostrar igual el nombre proyectado
-            (fila.medico) para que SIEMPRE se vea al cargar, aunque no preseleccione. */}
-        <SelectValue placeholder={label || "—"} />
+        <SelectValue placeholder="—" />
       </SelectTrigger>
       <SelectContent>
         {clearable && <SelectItem value={SIN_ASIGNAR}>{tRoot("frontdesk.sinAsignar")}</SelectItem>}
-        <StaffSelectItems items={options} value={(o) => o.value} label={(o) => o.label} afterOtherItems={clearable} />
+        <StaffSelectItems items={options} value={(o) => o.value} label={(o) => o.label} afterOtherItems={clearable} current={saved} />
       </SelectContent>
     </Select>
   );

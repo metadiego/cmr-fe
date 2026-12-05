@@ -117,7 +117,7 @@ export function NurseStatusButton({
             className="w-full rounded-md border bg-background px-3 py-2 text-sm"
           >
             <option value="">{t("nurseElegir")}</option>
-            <StaffNativeOptions items={roster} value={(p) => p.id} label={(p) => p.nombre} />
+            <StaffNativeOptions items={roster} value={(p) => p.id} label={(p) => p.nombre} current={null} />
           </select>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {[...(tipos ?? [])]

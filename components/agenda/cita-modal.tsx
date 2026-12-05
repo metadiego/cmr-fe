@@ -397,6 +397,7 @@ export function CitaModal({
       onChange={(v) => { setMedicoId(v); setWarn(null); }}
       medicoRequired={medicoRequired}
       medicos={medicos}
+      saved={cita?.doctorId && medicoId === cita.doctorId ? { value: cita.doctorId, label: cita.doctorName || cita.doctorId } : null}
     />
   );
   // On create, the state it is born with (BE allowlist): two options, so a toggle. Colours and labels

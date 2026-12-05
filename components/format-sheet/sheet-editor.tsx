@@ -10,7 +10,7 @@ import { PageContainer } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StaffSelectItems } from "@/components/kit/staff-options";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field } from "@/components/kit/field";
@@ -157,10 +157,9 @@ function SheetForm({ slug, sessionId, data }: { slug: string; sessionId: string;
   const patient = data.answers.suggested?.patient;
   const date = data.answers.suggested?.date;
   const staff = data.staff;
-  const nurseOptions =
-    state.nurseId && !staff.some((p) => p.id === state.nurseId) && data.answers.suggested?.nurse?.id === state.nurseId
-      ? [{ id: state.nurseId, name: data.answers.suggested.nurse.name }]
-      : [];
+  // The saved/suggested nurse, shown by the picker even when she is not among `staff`.
+  const suggestedNurse = data.answers.suggested?.nurse;
+  const nurseCurrent = state.nurseId ? { value: state.nurseId, label: suggestedNurse?.id === state.nurseId ? suggestedNurse.name : state.nurseId } : null;
 
   // Weight that also corrects the scale: out of range is checked here, and the BE's 400 lands on the field.
   const [serverRange, setServerRange] = React.useState<RangeProblem | null>(null);
@@ -351,16 +350,11 @@ function SheetForm({ slug, sessionId, data }: { slug: string; sessionId: string;
                   <SelectValue placeholder={t("nursePlaceholder")} />
                 </SelectTrigger>
                 <SelectContent>
-                  {nurseOptions.map((p) => (
-                    <SelectItem key={p.id} value={p.id}>
-                      {p.name}
-                    </SelectItem>
-                  ))}
                   <StaffSelectItems
                     items={staff}
                     value={(p) => p.id}
                     label={(p) => [p.name, p.lastName].filter(Boolean).join(" ")}
-                    afterOtherItems={nurseOptions.length > 0}
+                    current={nurseCurrent}
                   />
                 </SelectContent>
               </Select>

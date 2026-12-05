@@ -48,6 +48,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { StaffSelectItems } from "@/components/kit/staff-options";
+import { currentByName, isSavedName } from "@/lib/pickers/works-here";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Tick02Icon, Notification03Icon, ShoppingCart01Icon } from "@hugeicons/core-free-icons";
 
@@ -282,7 +283,10 @@ export function FilaSesion({
       // productoAplicadoId) sobre el label (`<col>`), que puede venir null si el BE no resuelve el nombre.
       const rawVal = fila[`${c.clave}__valor`] ?? v;
       const raw = rawVal == null ? "" : String(rawVal);
-      const delBoard = ops.find((o) => o.value === raw || o.label === raw)?.value ?? "";
+      // A staff cell (not DOSIS) whose saved name is not among the options still shows it, through the
+      // picker's `current` (lib/pickers/works-here.ts currentByName); picking that entry changes nothing.
+      const savedCur = (c.render as { optionsSource?: string } | null)?.optionsSource === "productos_grupo" ? null : currentByName(ops, v == null ? raw : String(v));
+      const delBoard = ops.find((o) => o.value === raw || o.label === raw)?.value ?? savedCur?.value ?? "";
       // El valor MOSTRADO: el optimista local si existe, si no el del board (normalizado a opción).
       const shown = pendSelect[c.clave] ?? delBoard;
       // DOSIS (optionsSource productos_grupo): enriquecer las opciones con el SALDO de ESTE paciente.
@@ -314,6 +318,7 @@ export function FilaSesion({
           value={shown}
           disabled={busy || cancelada || ops.length === 0 || estadoNoCumplido}
           onValueChange={(valor) => {
+            if (isSavedName(valor)) return;
             if (valor === SIN_ASIGNAR) { setPendSelect((p) => ({ ...p, [c.clave]: "" })); run(() => guardarCelda(c.clave, null, etiquetaCol(c))); return; }
             setPendSelect((p) => ({ ...p, [c.clave]: valor })); // reflejo instantáneo
             // Eligió una dosis que el paciente NO compró teniendo compradas pendientes → cartel CENTRADO,
@@ -379,6 +384,7 @@ export function FilaSesion({
                 value={(o) => o.value}
                 label={(o) => o.label}
                 afterOtherItems={!!(c.render as { clearable?: boolean } | null)?.clearable}
+                current={savedCur}
               />
             )}
           </SelectContent>

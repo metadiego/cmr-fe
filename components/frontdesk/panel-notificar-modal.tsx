@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StaffSelectItems } from "@/components/kit/staff-options";
+import { currentByName, isSavedName } from "@/lib/pickers/works-here";
 
 // Bell modal (fd_notificar column). Sends the notice to the panel (data-driven: panel/section come from
 // the column render) and, optionally, assigns the nurse without notifying (reuses the fd_enfermera select).
@@ -36,11 +37,13 @@ export function PanelNotificarModal({
   servicioNombre: string;
   pacienteNombre: string;
   enfermeras: { value: string; label: string }[];
+  /** The saved nurse as the row carries it (name or id); shown even when not among `enfermeras`. */
   enfermeraActual?: string;
   onAsignarEnfermera?: (personalId: string) => void;
   centro?: string;
 }) {
   const t = useTranslations("frontdesk");
+  const saved = currentByName(enfermeras, enfermeraActual);
   const { submitting: enviando, submit: notificar } = useSubmit(
     () =>
       notificarPanel(
@@ -66,10 +69,10 @@ export function PanelNotificarModal({
           {enfermeras.length > 0 && onAsignarEnfermera && (
             <div className="space-y-1.5">
               <span className="text-xs font-medium text-muted-foreground">{t("seleccionarEnfermera")}</span>
-              <Select value={enfermeraActual ?? ""} onValueChange={(v) => onAsignarEnfermera(v)}>
+              <Select value={saved?.value ?? ""} onValueChange={(v) => !isSavedName(v) && onAsignarEnfermera(v)}>
                 <SelectTrigger className="w-full"><SelectValue placeholder={t("seleccionarEnfermera")} /></SelectTrigger>
                 <SelectContent>
-                  <StaffSelectItems items={enfermeras} value={(e) => e.value} label={(e) => e.label} />
+                  <StaffSelectItems items={enfermeras} value={(e) => e.value} label={(e) => e.label} current={saved} />
                 </SelectContent>
               </Select>
               <p className="text-[11px] text-muted-foreground">{t("asignarSinAvisar")}</p>

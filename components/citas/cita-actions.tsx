@@ -429,6 +429,7 @@ function RescheduleDialog({
                 items={medicos}
                 value={(m) => m.id}
                 label={(m) => [m.name, m.lastName].filter(Boolean).join(" ")}
+                current={cita.doctorId && medico === cita.doctorId ? { value: cita.doctorId, label: cita.doctorName || cita.doctorId } : null}
               />
             </SelectContent>
           </Select>

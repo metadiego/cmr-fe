@@ -210,15 +210,25 @@ function Finder({ centro }: { centro?: string }) {
               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="__none__">{t("sinMedico")}</SelectItem>
-                {doctorExtra && (
-                  <SelectItem value={doctorExtra.id}>
-                    {doctorExtra.name}
-                    <Badge variant="warning" className="ml-2">
-                      {doctorExtra.mark.kind === "retired" ? t("doctorRetired") : doctorExtra.mark.center || t("doctorOtherCenter")}
-                    </Badge>
-                  </SelectItem>
-                )}
-                <StaffSelectItems items={medicos} value={(m) => m.id} label={(m) => m.name} afterOtherItems />
+                <StaffSelectItems
+                  items={medicos}
+                  value={(m) => m.id}
+                  label={(m) => m.name}
+                  afterOtherItems
+                  current={
+                    doctorExtra && {
+                      value: doctorExtra.id,
+                      label: (
+                        <>
+                          {doctorExtra.name}
+                          <Badge variant="warning" className="ml-2">
+                            {doctorExtra.mark.kind === "retired" ? t("doctorRetired") : doctorExtra.mark.center || t("doctorOtherCenter")}
+                          </Badge>
+                        </>
+                      ),
+                    }
+                  }
+                />
               </SelectContent>
             </Select>
           </label>

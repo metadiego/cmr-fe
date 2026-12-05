@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 
 import { editarCabeceraFactura, type EditarCabeceraPayload, type FacturaConItems } from "@/lib/api/facturas";
 import { listMoneyPickerStaff } from "@/lib/api/personal";
-import { withCurrent } from "@/lib/pickers/money-pickers";
 import { currentStaffId, reassignOptions, staffName } from "@/lib/facturacion/reassign-user-missing";
 import { invoiceUserMissing } from "@/lib/facturacion/invoice-user-missing";
 import { useResource } from "@/hooks/use-resource";
@@ -28,9 +27,11 @@ export function InvoiceSellerDialog({ open, onOpenChange, centro, factura, onSav
   const home = (factura as { clinicId?: string }).clinicId ?? centro; // the staff must serve the INVOICE's center (#749)
   const staffRes = useResource(() => (open ? listMoneyPickerStaff("seller", home) : Promise.resolve([])), [open, home]);
   const person = (String(factura.status ?? "") === "borrador" ? factura.createdBy : factura.issuedBy) ?? factura.emisor;
-  // The current seller stays listed even without the seller functions (a historical sale), so the picker shows them.
-  const staff = [...withCurrent(staffRes.state.kind === "ok" ? staffRes.state.data : [], person && !person.esLlave ? person : null)];
-  const actual = currentStaffId(staff, person);
+  const staff = staffRes.state.kind === "ok" ? staffRes.state.data : [];
+  // The current seller, matched to a listed staff row; one without the seller functions (a historical sale)
+  // is still shown by the picker's `current`, under the id and name the invoice carries.
+  const seller = person && !person.esLlave ? person : null;
+  const actual = currentStaffId(staff, seller) ?? seller?.id ?? null;
   const options = reassignOptions(staff, actual);
   const [picked, setSel] = React.useState<string>(""), sel = picked || actual || "";
   const missing = invoiceUserMissing({ userId: sel }).map(() => t("usuarioResponsable"));
@@ -54,7 +55,12 @@ export function InvoiceSellerDialog({ open, onOpenChange, centro, factura, onSav
         <Select value={sel} onValueChange={setSel}>
           <SelectTrigger id="invoice-user"><SelectValue placeholder={t("elegirUsuario")} /></SelectTrigger>
           <SelectContent>
-            <StaffSelectItems items={options} value={(p) => p.id} label={(p) => staffName(p)} />
+            <StaffSelectItems
+              items={options}
+              value={(p) => p.id}
+              label={(p) => staffName(p)}
+              current={{ value: actual, label: seller?.name || actual }}
+            />
           </SelectContent>
         </Select>
         )}

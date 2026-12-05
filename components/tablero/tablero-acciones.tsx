@@ -201,6 +201,7 @@ function FieldInput({
           items={enfermeras}
           value={(m) => m.id}
           label={(m) => [m.name, m.lastName].filter(Boolean).join(" ")}
+          current={null}
         />
       </SelectContent>
     </Select>

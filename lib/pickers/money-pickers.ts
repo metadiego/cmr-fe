@@ -16,23 +16,3 @@ export const MONEY_PICKERS = {
 } as const;
 
 export type MoneyPicker = keyof typeof MONEY_PICKERS;
-
-interface Row {
-  id: string;
-  name?: string | null;
-  lastName?: string | null;
-  worksHere?: boolean;
-}
-
-/**
- * The list plus whoever the record has now when they are not in it (a historical seller without these
- * functions), named as the record names them and listed under «others», so the picker shows the current value
- * instead of a blank.
- */
-export function withCurrent<T extends Row>(
-  list: readonly T[],
-  current: { id?: string | null; name?: string | null } | null | undefined,
-): readonly (T | Row)[] {
-  if (!current?.id || list.some((r) => r.id === current.id)) return list;
-  return [...list, { id: current.id, name: current.name ?? null, lastName: null, worksHere: false }];
-}

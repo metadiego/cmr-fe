@@ -111,3 +111,33 @@ test("every by-function exemption still reads staff the raw way (else delete its
   const stale = Object.keys(NOT_BY_FUNCTION).filter((f) => !existsSync(join(ROOT, f)) || !RAW_STAFF_READ.test(src(f)));
   assert.deepEqual(stale, []);
 });
+
+// Every staff select shows the record's saved value through ONE piece (owner, 5-dic-2026): the `current`
+// prop of StaffSelectItems / StaffNativeOptions, which lists a saved person who is not among the options
+// (lib/pickers/works-here.ts missingCurrent / currentByName). TypeScript makes `current` required, so a new
+// picker cannot forget it; `current={null}` (no saved value) must say why here. The list may only shrink.
+const NO_SAVED_VALUE: Readonly<Record<string, string>> = {
+  "components/clientes/cambio-protocolo-form.tsx": "a new protocol change: the doctor starts empty",
+  "components/clientes/portfolio-owner-dialog.tsx": "picks the NEW owner; the current one is named in the description",
+  "components/frontdesk/nurse-status-button.tsx": "chooses whose status to set; no record value behind it",
+  "components/tablero/tablero-acciones.tsx": "an action's input: starts empty, nothing saved yet",
+};
+const PICKER_TAG = /<Staff(SelectItems|NativeOptions)\b[\s\S]*?\/>/g;
+
+test("every staff picker passes `current`; `current={null}` only with a reason", () => {
+  const missing: string[] = [];
+  const unexplained: string[] = [];
+  for (const f of FILES) {
+    for (const tag of src(f).match(PICKER_TAG) ?? []) {
+      if (!/\bcurrent=\{/.test(tag)) missing.push(f);
+      else if (/\bcurrent=\{null\}/.test(tag) && !(f in NO_SAVED_VALUE)) unexplained.push(f);
+    }
+  }
+  assert.deepEqual(missing, []);
+  assert.deepEqual(unexplained, []);
+});
+
+test("every no-saved-value exemption still passes current={null} (else delete its line)", () => {
+  const stale = Object.keys(NO_SAVED_VALUE).filter((f) => !existsSync(join(ROOT, f)) || !src(f).includes("current={null}"));
+  assert.deepEqual(stale, []);
+});

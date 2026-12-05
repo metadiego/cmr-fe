@@ -230,9 +230,8 @@ export function NotificarCell({
     return () => { active = false; };
   }, [open, opcionesColumna.length, asignadoDe, centroId]);
   const enfermeras = opcionesColumna.length ? opcionesColumna : roster;
-  const enfermeraActual =
-    enfermeras.find((o) => o.value === valorAsignado || o.label === nombreAsignado)?.value ??
-    (typeof valorAsignado === "string" ? valorAsignado : undefined);
+  // The saved nurse as the row carries it (name, else id): the picker's `current` resolves it.
+  const enfermeraActual = (typeof nombreAsignado === "string" && nombreAsignado) || (typeof valorAsignado === "string" ? valorAsignado : undefined);
 
   async function asignar(pid: string) {
     if (!tablero) return;

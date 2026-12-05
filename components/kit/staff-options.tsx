@@ -21,11 +21,13 @@ interface StaffOptionsProps<T extends object> {
   /** Options rendered before these ones (e.g. «No doctor»): the separator then goes even with no «here» rows. */
   afterOtherItems?: boolean;
   /**
-   * The record's saved value and the name it carries. When it is not among `items` (someone without the
-   * picker's functions now) it is still listed under «others», so the select shows the name instead of a
-   * blank (owner, 5-dic-2026).
+   * REQUIRED: the record's saved value and the name it carries. When it is not among `items` (someone
+   * without the picker's functions now, retired, from another center) it is still listed under «others»,
+   * so the select shows the name instead of a blank (owner, 5-dic-2026). This is the ONE place that does
+   * it: no screen keeps its own fallback. `null` only for a picker with no saved value (a new record, a
+   * chooser); lib/pickers/staff-pickers-scan.test.ts makes each such file say why.
    */
-  current?: { value: string | null | undefined; label: React.ReactNode } | null;
+  current: { value: string | null | undefined; label: React.ReactNode } | null;
 }
 
 /** Items for a Radix `<SelectContent>`. */
@@ -57,9 +59,10 @@ export function StaffSelectItems<T extends object>({ items, value, label, afterO
 }
 
 /** `<option>`s for a native `<select>`: the «others» section is an `<optgroup>`. */
-export function StaffNativeOptions<T extends object>({ items, value, label }: Omit<StaffOptionsProps<T>, "afterOtherItems">) {
+export function StaffNativeOptions<T extends object>({ items, value, label, current }: Omit<StaffOptionsProps<T>, "afterOtherItems">) {
   const t = useTranslations("common");
   const { here, others } = splitHereOthers(items as readonly (T & WorksHereMark)[]);
+  const extra = missingCurrent(items.map(value), current);
   const option = (x: T) => (
     <option key={value(x)} value={value(x)}>
       {label(x)}
@@ -68,7 +71,12 @@ export function StaffNativeOptions<T extends object>({ items, value, label }: Om
   return (
     <>
       {here.map(option)}
-      {others.length > 0 && <optgroup label={t("othersWithFunction")}>{others.map(option)}</optgroup>}
+      {(others.length > 0 || extra) && (
+        <optgroup label={t("othersWithFunction")}>
+          {others.map(option)}
+          {extra && <option value={extra.value}>{extra.label}</option>}
+        </optgroup>
+      )}
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { groupOfRow, isOthers, missingCurrent, optionOfStaffRow, splitHereOthers } from "./works-here.ts";
+import { currentByName, groupOfRow, isOthers, isSavedName, missingCurrent, optionOfStaffRow, splitHereOthers } from "./works-here.ts";
 
 test("board options: the section splits before the first `others` option, order kept", () => {
   const opts = [
@@ -75,4 +75,15 @@ test("missingCurrent: a saved value not among the options is still shown; listed
   assert.equal(missingCurrent(["ana", "mirna"], cur), null);
   assert.equal(missingCurrent(["ana"], { value: "", label: "x" }), null);
   assert.equal(missingCurrent(["ana"], null), null);
+});
+
+test("currentByName: a board cell's saved name is the matching option, or a synthetic value that still shows it", () => {
+  const ops = [{ value: "a1", label: "Ana Ruiz" }];
+  assert.deepEqual(currentByName(ops, "Ana Ruiz"), { value: "a1", label: "Ana Ruiz" });
+  assert.deepEqual(currentByName(ops, "a1"), { value: "a1", label: "Ana Ruiz" });
+  const gone = currentByName(ops, "Mirna de Arciles");
+  assert.equal(gone?.label, "Mirna de Arciles");
+  assert.ok(gone && isSavedName(gone.value));
+  assert.equal(currentByName(ops, ""), null);
+  assert.ok(!isSavedName("a1"));
 });

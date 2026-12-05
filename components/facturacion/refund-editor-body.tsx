@@ -199,7 +199,12 @@ export function RefundEditorBody({
             <Select value={userId} onValueChange={setUserId}>
               <SelectTrigger size="sm" className="w-full"><SelectValue placeholder={t("atendidoPor")} /></SelectTrigger>
               <SelectContent>
-                <StaffSelectItems items={reassignOptions(staff, detail.userId)} value={(p) => p.id} label={(p) => staffName(p) || p.id} />
+                <StaffSelectItems
+                  items={reassignOptions(staff, detail.userId)}
+                  value={(p) => p.id}
+                  label={(p) => staffName(p) || p.id}
+                  current={{ value: detail.userId, label: detail.userName || detail.userId }}
+                />
               </SelectContent>
             </Select>
           </div>

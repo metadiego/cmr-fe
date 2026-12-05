@@ -26,11 +26,14 @@ export function DoctorField({
   onChange,
   medicoRequired,
   medicos,
+  saved,
 }: {
   medicoId: string;
   onChange: (id: string) => void;
   medicoRequired: boolean;
   medicos: Personal[];
+  /** The appointment's saved doctor and the name it carries: shown even when not among `medicos`. */
+  saved: { value: string; label: string } | null;
 }) {
   const t = useTranslations("agenda.modal");
   return (
@@ -46,6 +49,7 @@ export function DoctorField({
             value={(m) => m.id}
             label={(m) => [m.name, m.lastName].filter(Boolean).join(" ")}
             afterOtherItems
+            current={saved}
           />
         </SelectContent>
       </Select>

@@ -380,10 +380,13 @@ export function NuevaCitaModal({
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value={NO_MEDICO}>{t("noDoctor")}</SelectItem>
-                  {doctorExtra && (
-                    <SelectItem value={doctorExtra.id}>{doctorExtra.name}</SelectItem>
-                  )}
-                  <StaffSelectItems items={medicos} value={(m) => m.value} label={(m) => m.label} afterOtherItems />
+                  <StaffSelectItems
+                    items={medicos}
+                    value={(m) => m.value}
+                    label={(m) => m.label}
+                    afterOtherItems
+                    current={doctorExtra && { value: doctorExtra.id, label: doctorExtra.name }}
+                  />
                 </SelectContent>
               </Select>
             </label>

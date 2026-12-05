@@ -274,7 +274,7 @@ export function CambioProtocoloForm({
             <Select value={medicoId || undefined} onValueChange={setMedicoId}>
               <SelectTrigger className="h-9"><SelectValue placeholder={t("medicoPlaceholder")} /></SelectTrigger>
               <SelectContent>
-                <StaffSelectItems items={medicos} value={(m) => m.id} label={(m) => m.name} />
+                <StaffSelectItems items={medicos} value={(m) => m.id} label={(m) => m.name} current={null} />
               </SelectContent>
             </Select>
           )}

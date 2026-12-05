@@ -48,3 +48,23 @@ export function missingCurrent<C extends { value: string | null | undefined }>(
   if (!current?.value || values.includes(current.value)) return null;
   return current as C & { value: string };
 }
+
+/** Prefix of the synthetic value a picker uses for a saved NAME with no id behind it (board cells). */
+export const SAVED_NAME_VALUE = "__saved_name__:";
+
+/**
+ * The `current` of a picker whose record carries only the projected name (a board cell: `fd_enfermera` =
+ * "Ana Ruiz"), not the id. The option whose label matches IS the current value; when none matches, a
+ * synthetic value still names it, so the select shows it instead of a blank. Picking that synthetic value
+ * changes nothing (`isSavedName`). `null` when nothing is saved.
+ */
+export function currentByName(
+  options: ReadonlyArray<{ value: string; label: string }>,
+  name: string | null | undefined,
+): { value: string; label: string } | null {
+  if (!name) return null;
+  const match = options.find((o) => o.label === name || o.value === name);
+  return match ? { value: match.value, label: match.label } : { value: `${SAVED_NAME_VALUE}${name}`, label: name };
+}
+
+export const isSavedName = (v: string): boolean => v.startsWith(SAVED_NAME_VALUE);

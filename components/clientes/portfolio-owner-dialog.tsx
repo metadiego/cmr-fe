@@ -89,7 +89,7 @@ export function PortfolioOwnerDialog({
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={NO_OWNER}>{t("noOwner")}</SelectItem>
-            <StaffSelectItems items={staff} value={(s) => s.id} label={(s) => s.name} afterOtherItems />
+            <StaffSelectItems items={staff} value={(s) => s.id} label={(s) => s.name} afterOtherItems current={null} />
           </SelectContent>
         </Select>
       </Field>

@@ -27,6 +27,7 @@ export function ReassignUserDialog({
   recordId,
   description,
   currentUserId,
+  currentUserName,
   centerId,
   save,
   onDone,
@@ -40,6 +41,8 @@ export function ReassignUserDialog({
   /** What is being reassigned, e.g. «Visa · $6740.00». */
   description: string;
   currentUserId?: string | null;
+  /** The name the record carries for `currentUserId`: shown even if they are not among the options. */
+  currentUserName?: string | null;
   centerId?: string;
   save: (userId: string) => Promise<unknown>;
   onDone: () => void;
@@ -85,7 +88,12 @@ export function ReassignUserDialog({
             <SelectValue placeholder={t("pick")} />
           </SelectTrigger>
           <SelectContent>
-            <StaffSelectItems items={options} value={(s) => s.id} label={(s) => staffName(s) || s.id} />
+            <StaffSelectItems
+              items={options}
+              value={(s) => s.id}
+              label={(s) => staffName(s) || s.id}
+              current={{ value: currentUserId, label: currentUserName || currentUserId }}
+            />
           </SelectContent>
         </Select>
       </Field>

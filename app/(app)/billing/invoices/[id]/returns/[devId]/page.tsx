@@ -10,7 +10,6 @@ import { PrinterIcon, Cancel01Icon, InvoiceIcon, Edit02Icon } from "@hugeicons/c
 import { anularDevolucion, getFormasPago, type FormaPago } from "@/lib/api/facturas";
 import { getRefundDetail, type RefundDetail } from "@/lib/api/refund-detail";
 import { listMoneyPickerStaff } from "@/lib/api/personal";
-import { withCurrent } from "@/lib/pickers/money-pickers";
 import { reassignRefundUser, reassignRefundVoider } from "@/lib/api/reassign-user";
 import { ReassignUserDialog } from "@/components/facturacion/reassign-user-dialog";
 import { invoiceDetailHref } from "@/lib/facturacion/invoice-clinics";
@@ -52,7 +51,7 @@ export default function DevolucionDetallePage() {
   const formasRes = useResource<FormaPago[]>(() => getFormasPago(centro), [centro]);
   const formas = formasRes.state.kind === "ok" ? formasRes.state.data : [];
   // «Atendido por» picks STAFF (refunds.user_id → staff.id) among who may serve a refund (lib/pickers/money-pickers.ts);
-  // inactive ones are fetched and the current one is kept (withCurrent below) so it always shows.
+  // inactive ones are fetched; the current one always shows through the picker's `current`.
   const staffRes = useResource(() => listMoneyPickerStaff("refund", centro, { includeInactive: true }), [centro]);
   const staff = staffRes.state.kind === "ok" ? staffRes.state.data : [];
 
@@ -150,6 +149,7 @@ export default function DevolucionDetallePage() {
             recordId={refund.id}
             description={`${refund.displayNumber ?? ""} · ${refund.userName || "—"}`}
             currentUserId={refund.userId}
+            currentUserName={refund.userName}
             centerId={centro}
             save={(userId) => reassignRefundUser(id, devId, userId, centro)}
             onDone={onSaved}
@@ -176,6 +176,7 @@ export default function DevolucionDetallePage() {
               recordId={`${refund.id}:voider`}
               description={`${refund.displayNumber ?? ""} · ${refund.cancelledByName || "—"}`}
               currentUserId={refund.cancelledBy}
+              currentUserName={refund.cancelledByName}
               centerId={centro}
               hint={tRoot("reassignUser.voiderHint")}
               save={(staffId) => reassignRefundVoider(id, devId, staffId, centro)}
@@ -194,7 +195,7 @@ export default function DevolucionDetallePage() {
                   key={`${refund.id}|${saveCount}`}
                   detail={refund}
                   formas={formas}
-                  staff={[...withCurrent(staff, { id: refund.userId, name: refund.userName })]}
+                  staff={staff}
                   invoiceId={id}
                   devId={devId}
                   centro={centro}

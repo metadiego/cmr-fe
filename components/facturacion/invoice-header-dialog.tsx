@@ -91,19 +91,29 @@ export function InvoiceHeaderDialog({
           <SelectTrigger id="invoice-header-doctor"><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value={NONE}>{t("sinMedico")}</SelectItem>
-            {doctorExtra && (
-              <SelectItem value={doctorExtra.id}>
-                {doctorExtra.name}
-                <Badge variant="warning" className="ml-2">
-                  {doctorExtra.mark.kind === "retired"
-                    ? t("general.doctorRetired")
-                    : doctorExtra.mark.kind === "otherCenter" && doctorExtra.mark.center
-                      ? doctorExtra.mark.center
-                      : t("general.doctorNotListed")}
-                </Badge>
-              </SelectItem>
-            )}
-            <StaffSelectItems items={medicos} value={(m) => m.id} label={(m) => m.name} afterOtherItems />
+            <StaffSelectItems
+              items={medicos}
+              value={(m) => m.id}
+              label={(m) => m.name}
+              afterOtherItems
+              current={
+                doctorExtra && {
+                  value: doctorExtra.id,
+                  label: (
+                    <>
+                      {doctorExtra.name}
+                      <Badge variant="warning" className="ml-2">
+                        {doctorExtra.mark.kind === "retired"
+                          ? t("general.doctorRetired")
+                          : doctorExtra.mark.kind === "otherCenter" && doctorExtra.mark.center
+                            ? doctorExtra.mark.center
+                            : t("general.doctorNotListed")}
+                      </Badge>
+                    </>
+                  ),
+                }
+              }
+            />
           </SelectContent>
         </Select>
         )}
