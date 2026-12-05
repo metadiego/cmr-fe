@@ -456,7 +456,18 @@ export function TherapyBookingForm({
         {/* lg:pt-4 matches the left panel's padding, so both step labels sit on one line. */}
         <div className="min-w-0 space-y-4 lg:pt-4">
           <StepLabel n={2}>{t("stepDates")}</StepLabel>
-          {patient && <PatientBookedList data={booked} nameOf={appointmentName} visitDates={new Set(rowDates)} center={center} />}
+          {patient && (
+            <PatientBookedList
+              data={booked}
+              nameOf={appointmentName}
+              visitDates={new Set(rowDates)}
+              center={center}
+              patient={{ id: patient.id, name: patient.name, record: patient.record ?? null }}
+              centerInfo={
+                centerInfo && { id: centerInfo.id, name: centerInfo.name, phone: centerInfo.phone ?? null, address: centerInfo.address ?? null }
+              }
+            />
+          )}
           <SeriesFrequency
             mode={mode}
             onMode={(m) => {

@@ -7,6 +7,7 @@ import {
   resultPatient,
   serviceBookingResult,
   trainBookingResult,
+  upcomingBookingResult,
   type BookingResultItem,
 } from "./booking-result.ts";
 
@@ -151,6 +152,31 @@ test("trainBookingResult lists one row per leg in time order", () => {
 test("trainBookingResult uses the day's entry time when a session has none", () => {
   const r = trainBookingResult({ ...trainBase, sessions: [{ serviceId: "laser", date: "2026-11-25T00:00:00", time: null }] });
   assert.deepEqual(r.items, [{ date: "2026-11-25", time: "10:00", typeName: "Láser", kind: "service" }]);
+});
+
+test("upcomingBookingResult: mode 'upcoming', a medical item keeps its doctor, a service item drops it", () => {
+  const r = upcomingBookingResult({
+    patient: { name: "Ana" },
+    center: { name: "CMR Caguas" },
+    appointments: [
+      { date: "2026-12-08", time: "10:00", kind: "medical", typeName: "Consulta", doctor: "Dr. Ruiz" },
+      { date: "2026-12-01", time: "09:30", kind: "service", typeName: "Láser", doctor: null },
+    ],
+  });
+  assert.equal(r.mode, "upcoming");
+  assert.deepEqual(r.items, [
+    { date: "2026-12-01", time: "09:30", typeName: "Láser", kind: "service", doctor: undefined },
+    { date: "2026-12-08", time: "10:00", typeName: "Consulta", kind: "medical", doctor: "Dr. Ruiz" },
+  ]);
+});
+
+test("upcomingBookingResult: an appointment with no time prints at 00:00, never crashes", () => {
+  const r = upcomingBookingResult({
+    patient: { name: "Ana" },
+    center: { name: "CMR Caguas" },
+    appointments: [{ date: "2026-12-01", time: null, kind: "medical", typeName: "Consulta" }],
+  });
+  assert.equal(r.items[0].time, "00:00");
 });
 
 test("trainBookingResult lists a repeated warning once", () => {

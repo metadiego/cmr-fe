@@ -7405,7 +7405,8 @@
       "cancelTitle": "Cancel appointment",
       "moreActions": "More actions",
       "owner": "Operator: {name}",
-      "noOwner": "No operator"
+      "noOwner": "No operator",
+      "printUpcoming": "Print appointments"
     },
     "toolbar": {
       "booking": "Booking",
@@ -7545,7 +7546,8 @@
       "movedFrom": "Was: {date} · {time}",
       "movedFromDate": "Was: {date}",
       "skippedHasService": "already has this service that day",
-      "bookedCount": "{n, plural, one {# appointment booked} other {# appointments booked}}"
+      "bookedCount": "{n, plural, one {# appointment booked} other {# appointments booked}}",
+      "upcomingTitle": "{n, plural, one {# upcoming appointment} other {# upcoming appointments}}"
     }
   },
   "inventory": {
@@ -7724,7 +7726,8 @@
     "bookedTitle": "Already booked",
     "sameDateAsVisit": "same date",
     "sameDayOthers": "Already that day: {list}",
-    "bornConfirmed": "Book as confirmed"
+    "bornConfirmed": "Book as confirmed",
+    "printAppointments": "Print appointments"
   },
   "lifecycle": {
     "bookedUnconfirmed": "Appointment booked unconfirmed: you can't confirm in this center. It needs confirming before it shows on the care board.",

@@ -7405,7 +7405,8 @@
       "cancelTitle": "Cancelar cita",
       "moreActions": "Más acciones",
       "owner": "Operadora: {name}",
-      "noOwner": "Sin operadora"
+      "noOwner": "Sin operadora",
+      "printUpcoming": "Imprimir citas"
     },
     "toolbar": {
       "booking": "Agendando",
@@ -7545,7 +7546,8 @@
       "movedFrom": "Antes: {date} · {time}",
       "movedFromDate": "Antes: {date}",
       "skippedHasService": "ya tiene este servicio ese día",
-      "bookedCount": "{n, plural, one {# cita agendada} other {# citas agendadas}}"
+      "bookedCount": "{n, plural, one {# cita agendada} other {# citas agendadas}}",
+      "upcomingTitle": "{n, plural, one {# cita pendiente} other {# citas pendientes}}"
     }
   },
   "inventory": {
@@ -7724,7 +7726,8 @@
     "bookedTitle": "Ya agendadas",
     "sameDateAsVisit": "misma fecha",
     "sameDayOthers": "Ese día ya tiene: {list}",
-    "bornConfirmed": "Agendar ya confirmada"
+    "bornConfirmed": "Agendar ya confirmada",
+    "printAppointments": "Imprimir citas"
   },
   "lifecycle": {
     "bookedUnconfirmed": "Cita agendada sin confirmar: no tienes permiso para confirmar en este centro. Hay que confirmarla para que aparezca en el tablero de atención.",

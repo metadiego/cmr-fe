@@ -111,7 +111,8 @@ export function BookingResultDialog({ result, onClose }: { result: BookingResult
     else
       Promise.all(imgs.map((i) => new Promise((r) => ((i.onload = r), (i.onerror = r))))).then(() => w.print());
   };
-  const title = result.mode === "moved" ? t("movedTitle") : t("bookedCount", { n });
+  const title =
+    result.mode === "moved" ? t("movedTitle") : result.mode === "upcoming" ? t("upcomingTitle", { n }) : t("bookedCount", { n });
   const notes = [
     ...result.skipped.map((s) => ({ key: `s|${s.date}|${s.reason}`, text: `${formatDay(format, s.date)}: ${s.reason}` })),
     ...result.warnings.map((w) => ({ key: `w|${w}`, text: w })),

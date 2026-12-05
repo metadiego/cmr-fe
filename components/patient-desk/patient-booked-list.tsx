@@ -3,9 +3,10 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { PencilEdit01Icon } from "@hugeicons/core-free-icons";
+import { PencilEdit01Icon, PrinterIcon } from "@hugeicons/core-free-icons";
 
 import { useAppointmentLabel } from "@/components/appointments-booking/patient-rail";
+import { useBookingResult } from "@/components/appointments-booking/booking-result-provider";
 import type { PatientAppointments } from "@/hooks/use-patient-appointments";
 import type { PatientAppointment } from "@/lib/agenda/booking/patient-appointments";
 import { labelText } from "@/lib/lifecycle/stage-labels";
@@ -16,6 +17,8 @@ import { nowTimePR, todayPR } from "@/lib/format/fecha";
 import { BookedRowMover } from "@/components/patient-desk/booked-row-mover";
 import { BookedRowInfo } from "@/components/patient-desk/booked-row-info";
 import { EditBookingDialog } from "@/components/frontdesk/edit-booking-dialog";
+import { upcomingBookingResult, resultCenter, type BookingResult } from "@/lib/agenda/booking/booking-result";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const EDIT_BOOKING_PERMISSION = "frontdesk.sessions.edit_booking";
@@ -31,6 +34,8 @@ export function PatientBookedList({
   nameOf,
   visitDates,
   center,
+  patient,
+  centerInfo,
 }: {
   data: Pick<PatientAppointments, "upcoming" | "loading" | "failed" | "reload">;
   nameOf: (a: PatientAppointment) => string;
@@ -38,11 +43,30 @@ export function PatientBookedList({
   visitDates: ReadonlySet<string>;
   /** The form's center: a row with no center of its own is moved there. */
   center?: string;
+  /** «Imprimir citas» (handoff reimprimir-citas-agendadas): who the reopened sheet is for. */
+  patient: BookingResult["patient"];
+  /** The sheet's header; absent while the center catalogue is still loading. */
+  centerInfo?: BookingResult["center"];
 }) {
   const t = useTranslations("therapyBooking");
   const tPatient = useTranslations("appointmentsBooking.patient");
   const tRoot = useTranslations();
   const label = useAppointmentLabel();
+  const { show: showResult } = useBookingResult();
+  const printUpcoming = () =>
+    showResult(
+      upcomingBookingResult({
+        patient,
+        center: resultCenter(centerInfo),
+        appointments: data.upcoming.map((a) => ({
+          date: a.date,
+          time: a.time,
+          kind: a.kind,
+          typeName: nameOf(a),
+          doctor: a.withLabel,
+        })),
+      }),
+    );
   const permissions = [...MOVE_PERMISSIONS, EDIT_BOOKING_PERMISSION] as const;
   const held = useResource<HeldCenters>(
     () =>
@@ -67,10 +91,18 @@ export function PatientBookedList({
 
   return (
     <section className="flex flex-col gap-2" aria-label={t("bookedTitle")}>
-      <h3 className="text-xs font-medium text-muted-foreground">
-        {t("bookedTitle")}
-        {data.upcoming.length > 0 && <span className="tabular-nums"> · {data.upcoming.length}</span>}
-      </h3>
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-xs font-medium text-muted-foreground">
+          {t("bookedTitle")}
+          {data.upcoming.length > 0 && <span className="tabular-nums"> · {data.upcoming.length}</span>}
+        </h3>
+        {data.upcoming.length > 0 && (
+          <Button type="button" size="xs" variant="ghost" onClick={printUpcoming}>
+            <HugeiconsIcon icon={PrinterIcon} className="size-3.5" />
+            {t("printAppointments")}
+          </Button>
+        )}
+      </div>
       {data.failed.map((k) => (
         <p key={k} className="text-xs text-destructive">
           {tPatient(k === "medical" ? "loadFailedMedical" : "loadFailedService")}

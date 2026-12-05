@@ -11,7 +11,7 @@ export interface BookingResultItem {
 }
 
 export interface BookingResult {
-  mode: "booked" | "moved";
+  mode: "booked" | "moved" | "upcoming";
   /** `id` lets the printed sheet add the patient's other appointments on the same days. */
   patient: { id?: string; name: string; record?: string | null };
   center: { id?: string; name: string; phone?: string | null; address?: string | null };
@@ -86,6 +86,39 @@ export function serviceBookingResult(input: {
     })),
     skipped: input.skipped,
     warnings: input.warnings,
+  });
+}
+
+export interface UpcomingAppointmentForPrint {
+  date: string;
+  time: string | null;
+  kind: "medical" | "service";
+  typeName: string;
+  doctor?: string | null;
+}
+
+/**
+ * "Imprimir citas" (handoff reimprimir-citas-agendadas): reopens the SAME sheet and dialog a booking
+ * shows, for the patient's own already-booked appointments — not a second printed format.
+ */
+export function upcomingBookingResult(input: {
+  patient: BookingResult["patient"];
+  center: BookingResult["center"];
+  appointments: ReadonlyArray<UpcomingAppointmentForPrint>;
+}): BookingResult {
+  return buildBookingResult({
+    mode: "upcoming",
+    patient: input.patient,
+    center: input.center,
+    items: input.appointments.map((a) => ({
+      date: a.date.slice(0, 10),
+      time: resultTime(a.time ?? "00:00"),
+      typeName: a.typeName,
+      kind: a.kind,
+      doctor: a.kind === "medical" ? (a.doctor ?? null) : undefined,
+    })),
+    skipped: [],
+    warnings: [],
   });
 }
 
