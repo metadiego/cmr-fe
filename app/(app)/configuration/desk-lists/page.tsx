@@ -56,6 +56,14 @@ export default function DeskListsAdminPage() {
     [gate.centro],
   );
   const billingSlugs = billingRes.state.kind === "ok" ? billingRes.state.data : new Set<string>();
+  // "Visible en patient-desk" (cmr-be #824): a list with no row comes back on:true here (the BE applies the
+  // default), unlike billing. Off = GET /desk-lists/today leaves it out in this center.
+  const deskRes = useResource<Set<string>>(
+    () => (gate.centro ? getDeskListsSurfaces("patient-desk", gate.centro).then((items) => new Set(items.filter((i) => i.on).map((i) => i.slug))) : Promise.resolve(new Set<string>())),
+    [gate.centro],
+  );
+  const deskSlugs = deskRes.state.kind === "ok" ? deskRes.state.data : null;
+  const centerName = gate.centros.find((c) => c.id === gate.centro)?.name ?? "—";
   const [editing, setEditing] = React.useState<DeskListCatalogItem | "new" | null>(null);
 
   return (
@@ -97,11 +105,14 @@ export default function DeskListsAdminPage() {
                   center={gate.centro}
                   bookable={bookableSlugs.has(l.slug)}
                   billingVisible={billingSlugs.has(l.slug)}
+                  deskVisible={deskSlugs ? deskSlugs.has(l.slug) : null}
+                  centerName={centerName}
                   onEdit={() => setEditing(l)}
                   onChanged={() => {
                     reload();
                     bookableRes.refresh();
                     billingRes.refresh();
+                    deskRes.refresh();
                   }}
                 />
               ))}
@@ -128,6 +139,8 @@ function ListRow({
   center,
   bookable,
   billingVisible,
+  deskVisible,
+  centerName,
   onEdit,
   onChanged,
 }: {
@@ -137,6 +150,9 @@ function ListRow({
   bookable: boolean;
   /** Is this list turned on for the "billing" surface (cmr-be #822) at the active center right now. */
   billingVisible: boolean;
+  /** Is this list visible on patient-desk (cmr-be #824) at the active center; null while not known. */
+  deskVisible: boolean | null;
+  centerName: string;
   onEdit: () => void;
   onChanged: () => void;
 }) {
@@ -146,6 +162,7 @@ function ListRow({
   const [busy, setBusy] = React.useState(false);
   const [bookableBusy, setBookableBusy] = React.useState(false);
   const [billingBusy, setBillingBusy] = React.useState(false);
+  const [deskBusy, setDeskBusy] = React.useState(false);
   const label = tRoot.has(list.labelKey) ? tRoot(list.labelKey) : list.slug;
 
   async function toggleActive(v: boolean) {
@@ -193,6 +210,22 @@ function ListRow({
     }
   }
 
+  async function toggleDeskVisible(v: boolean) {
+    if (!center) return;
+    // Turning it off hides the list on patient-desk here and blocks adding patients or booking in it (409).
+    if (!v && !(await confirm({ title: t("patientDeskOffConfirm", { label, center: centerName }), destructive: true }))) return;
+    setDeskBusy(true);
+    try {
+      await updateDeskListSurface(list.slug, "patient-desk", v, center);
+      toast.success(t("updated"));
+      onChanged();
+    } catch (err) {
+      toastError(err, tRoot);
+    } finally {
+      setDeskBusy(false);
+    }
+  }
+
   return (
     <div className="flex items-center gap-3 px-4 py-3">
       <span className={"inline-flex size-8 shrink-0 items-center justify-center rounded-full border " + deskListColorClass(list.color)}>
@@ -215,6 +248,11 @@ function ListRow({
       <label className="flex items-center gap-1.5 text-xs text-muted-foreground" title={t("billingVisibleHint", { label })}>
         {t("billingVisible")}
         <Switch checked={billingVisible} disabled={billingBusy || !center} onCheckedChange={toggleBillingVisible} aria-label={t("billingVisible")} />
+      </label>
+      {/* cmr-be #824: per center, whether patient-desk shows this list at all (checkbox, icon, filter bubble). */}
+      <label className="flex items-center gap-1.5 text-xs text-muted-foreground" title={t("patientDeskVisibleHint", { label })}>
+        {t("patientDeskVisible")}
+        <Switch checked={deskVisible ?? false} disabled={deskBusy || !center || deskVisible === null} onCheckedChange={toggleDeskVisible} aria-label={t("patientDeskVisible")} />
       </label>
       <Button variant="outline" size="sm" onClick={onEdit}>{t("edit")}</Button>
       <Switch checked={list.active} disabled={busy} onCheckedChange={toggleActive} aria-label={t("active")} />

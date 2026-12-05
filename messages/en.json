@@ -590,7 +590,8 @@
     "status": {
       "booked": "Booked",
       "cancelled": "Cancelled"
-    }
+    },
+    "offInCenter": "This list is turned off in this center."
   },
   "selfCheckIn": {
     "title": "Self check-in",
@@ -847,7 +848,10 @@
         "amber": "Amber",
         "red": "Red",
         "slate": "Gray"
-      }
+      },
+      "patientDeskVisible": "Visible on patient-desk",
+      "patientDeskVisibleHint": "Shows «{label}» on patient-desk (checkbox, icon and bubble), only in the active center.",
+      "patientDeskOffConfirm": "In {center}, «{label}» stops showing on patient-desk and nobody can add patients or book in it. Turn it off?"
     },
     "panel": {
       "title": "General configuration panel",

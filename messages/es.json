@@ -590,7 +590,8 @@
     "status": {
       "booked": "Citada",
       "cancelled": "Cancelada"
-    }
+    },
+    "offInCenter": "Esta lista está apagada en este centro."
   },
   "selfCheckIn": {
     "title": "Autoregistro",
@@ -847,7 +848,10 @@
         "amber": "Ámbar",
         "red": "Rojo",
         "slate": "Gris"
-      }
+      },
+      "patientDeskVisible": "Visible en patient-desk",
+      "patientDeskVisibleHint": "Muestra «{label}» en patient-desk (casilla, ícono y burbuja), solo en el centro activo.",
+      "patientDeskOffConfirm": "En {center}, «{label}» deja de verse en patient-desk y nadie podrá meter pacientes ni citar en ella. ¿Apagarla?"
     },
     "panel": {
       "title": "Panel de configuración general",
