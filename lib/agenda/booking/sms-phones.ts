@@ -20,11 +20,11 @@ export function parseSmsPhones(text: string): string[] {
 }
 
 /**
- * The number the confirmation checkbox certifies as the patient's OWN phone (owner, 05-dic-2026: it is
- * what later lets that number be trusted for phone self-check-in): the first one in the field, which
- * is where the patient's number is prefilled — or where staff correct it. `null` when nothing is typed
- * (the BE then texts the number on file, which is the patient's own: the checkbox certifies that one).
+ * «Válido para auto registro QR» (owner, 05-dic-2026): when ticked, the FIRST number typed becomes the
+ * patient's main phone on file (`PUT /patients/:id`), and the preferred phone points back to it —
+ * otherwise a `casa`/`oficina`/`whatsapp` preference would keep the prefill and the SMS on the old
+ * number. Field names copied from a real v2 GET. `null` when nothing is typed (nothing to save).
  */
-export function ownPhoneToCertify(phones: string[], knownPhone: string | null | undefined): string | null {
-  return phones[0] ?? (knownPhone?.trim() || null);
+export function qrPhoneUpdate(phones: string[]): { phone: string; preferredPhone: "principal" } | null {
+  return phones[0] ? { phone: phones[0], preferredPhone: "principal" } : null;
 }

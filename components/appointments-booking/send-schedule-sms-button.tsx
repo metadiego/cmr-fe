@@ -15,14 +15,16 @@ import { useSubmit } from "@/components/kit/use-submit";
 import { useCan } from "@/hooks/use-can";
 import { sendScheduleSms, type ScheduleSmsResult } from "@/lib/api/comunicaciones";
 import type { BookingResult } from "@/lib/agenda/booking/booking-result";
-import { ownPhoneToCertify, parseSmsPhones } from "@/lib/agenda/booking/sms-phones";
+import { parseSmsPhones, qrPhoneUpdate } from "@/lib/agenda/booking/sms-phones";
+import { updatePaciente } from "@/lib/api/pacientes";
 
 /**
  * «Enviar por SMS» (handoff sms-citas-agendadas, cmr-be #840): one shared piece for both the
  * just-booked success dialog and «Ya agendadas» — texts the SAME items the sheet would print, via the
  * center's `appointments.schedule` template. The field is prefilled with the patient's number and takes
- * several numbers separated by commas: one send per number. Nothing typed here is saved on the patient
- * (the BE uses `phone` only as that send's destination).
+ * several numbers separated by commas: one send per number. The patient record is touched ONLY when
+ * «Válido para auto registro QR» is ticked (see `qrPhoneUpdate`); otherwise the BE uses `phone` only as
+ * each send's destination.
  */
 export function SendScheduleSmsButton({
   result,
@@ -40,29 +42,30 @@ export function SendScheduleSmsButton({
   const { can } = useCan();
   const [open, setOpen] = React.useState(false);
   const [phone, setPhone] = React.useState("");
-  // The owner's order (05-dic-2026): before anything goes out, staff certify that the first number is
-  // the patient's OWN phone — the number that will later be trusted for phone self-check-in. Required
-  // on every send; the BE does not persist the certification yet (asked of cmr-be, no field invented).
-  const [confirmed, setConfirmed] = React.useState(false);
+  // «Válido para auto registro QR» (owner, 05-dic-2026): optional; ticked, the first number is saved
+  // as the patient's main phone before sending (patient edits are change-logged, so it can be undone).
+  const [qrValid, setQrValid] = React.useState(false);
 
   const items = result.items.flatMap((i) => (i.id ? [{ kind: i.kind, id: i.id }] : []));
   const patientId = result.patient.id;
   const knownPhone = result.patient.phone ?? "";
   const phones = parseSmsPhones(phone);
-  const ownPhone = ownPhoneToCertify(phones, knownPhone);
+  const qrUpdate = qrPhoneUpdate(phones);
 
   // Prefilled from the patient's own number every time the popover opens, never once at mount
   // (`result` is rebuilt on each render by the callers, so a stale closure would show nothing).
   const openPopover = (o: boolean) => {
     if (o) {
       setPhone(knownPhone);
-      setConfirmed(false);
+      setQrValid(false);
     }
     setOpen(o);
   };
 
   const { submitting, submit } = useSubmit(
     async () => {
+      // Saved first: if the patient update fails nothing is sent and the popover keeps what was typed.
+      if (qrValid && qrUpdate) await updatePaciente(patientId!, qrUpdate, centerId ?? undefined);
       // One send per number, in order; an empty field falls back to the patient's own number (BE).
       // A number that errors is reported on its own and does not stop the others.
       const targets: (string | undefined)[] = phones.length > 0 ? phones : [undefined];
@@ -112,13 +115,13 @@ export function SendScheduleSmsButton({
             disabled={submitting}
           />
         </Field>
-        {ownPhone && (
+        {qrUpdate && (
           <label className="mt-2 flex items-start gap-2 text-sm">
-            <Checkbox checked={confirmed} onCheckedChange={(v) => setConfirmed(v === true)} disabled={submitting} />
-            <span>{t("smsConfirmOwnPhone", { phone: ownPhone })}</span>
+            <Checkbox checked={qrValid} onCheckedChange={(v) => setQrValid(v === true)} disabled={submitting} />
+            <span>{t("smsQrValid")}</span>
           </label>
         )}
-        <Button type="button" className="mt-3 w-full" onClick={() => submit()} disabled={submitting || !ownPhone || !confirmed}>
+        <Button type="button" className="mt-3 w-full" onClick={() => submit()} disabled={submitting}>
           <HugeiconsIcon icon={Message01Icon} className="size-4" />
           {phones.length > 1 ? t("sendSmsTo", { n: phones.length }) : t("sendSms")}
         </Button>

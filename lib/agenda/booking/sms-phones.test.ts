@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 
-import { ownPhoneToCertify, parseSmsPhones } from "./sms-phones.ts"
+import { parseSmsPhones, qrPhoneUpdate } from "./sms-phones.ts"
 
 test("sms phones: one number stays one number", () => {
   assert.deepEqual(parseSmsPhones(" 7867202377 "), ["7867202377"])
@@ -24,11 +24,10 @@ test("sms phones: nothing typed is no numbers", () => {
   assert.deepEqual(parseSmsPhones(" , "), [])
 })
 
-test("own phone: the first number typed is the one the checkbox certifies", () => {
-  assert.equal(ownPhoneToCertify(["787-555-1234", "939 111 2222"], "7867202377"), "787-555-1234");
+test("qr phone: the first number typed becomes the main phone, preference back to principal", () => {
+  assert.deepEqual(qrPhoneUpdate(["787-555-1234", "939 111 2222"]), { phone: "787-555-1234", preferredPhone: "principal" });
 });
 
-test("own phone: nothing typed certifies the number on file; neither → nothing to certify", () => {
-  assert.equal(ownPhoneToCertify([], " 7867202377 "), "7867202377");
-  assert.equal(ownPhoneToCertify([], null), null);
+test("qr phone: nothing typed saves nothing", () => {
+  assert.equal(qrPhoneUpdate([]), null);
 });

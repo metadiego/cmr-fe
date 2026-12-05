@@ -7556,7 +7556,7 @@
       "sendSms": "Send by SMS",
       "smsPhone": "Numbers (the patient's is prefilled)",
       "smsPhonesHint": "Add others separated by commas; the patient's number is not changed.",
-      "smsConfirmOwnPhone": "I confirm {phone} is the patient's own phone",
+      "smsQrValid": "Valid for QR self check-in",
       "sendSmsTo": "Send to {n} numbers",
       "smsPhonePlaceholder": "787-000-0000",
       "smsSent": "SMS sent to {phone}",
