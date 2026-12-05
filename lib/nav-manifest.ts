@@ -87,4 +87,5 @@ export const NAV_MANIFEST: NavRoute[] = [
   { path: "/configuration/board-modules", labelKey: "nav.tableroModulos" },
   { path: "/configuration/cash-count-mode", labelKey: "nav.cashCountMode" },
   { path: "/configuration/inventory-backdate", labelKey: "nav.inventoryBackdate" },
+  { path: "/configuration/sms", labelKey: "nav.smsSettings" },
 ];

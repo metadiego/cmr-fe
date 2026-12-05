@@ -130,6 +130,29 @@ export function sendScheduleSms(
     centerId,
   );
 }
+// SMS settings per center (cmr-be #841, handoff addendum sms-citas-agendadas — verified with a real
+// GET in production). `smsFromNumber` null = the server's own default (shown via `effectiveFromNumber`).
+export type SmsSettings = {
+  clinicId: string;
+  clinicName: string | null;
+  smsFromNumber: string | null;
+  effectiveFromNumber: string | null;
+  allowedCountryCodes: string[];
+  providerConfigured: boolean;
+};
+export function getSmsSettings(centerId?: string | null): Promise<SmsSettings[]> {
+  const qs = centerId ? `?centerIds=${encodeURIComponent(centerId)}` : "";
+  return apiFetch<SmsSettings[]>(`/communications/sms/settings${qs}`, {}, centerId ?? undefined);
+}
+// Permission `notifications.config`.
+export function putSmsSettings(
+  body: { clinicId: string; smsFromNumber: string | null; allowedCountryCodes: string[] },
+  centerId?: string | null,
+): Promise<{ clinicId: string; previous: unknown; current: unknown }> {
+  const qs = centerId ? `?centerIds=${encodeURIComponent(centerId)}` : "";
+  return apiFetch(`/communications/sms/settings${qs}`, { method: "PUT", body: JSON.stringify(body) }, centerId ?? undefined);
+}
+
 // Templates of the clinics `choice` names (the top bar's), each with `clinicName`.
 export async function listPlantillas(choice?: CenterChoice): Promise<(Plantilla & { clinicName?: string | null })[]> {
   return apiFetch(await oneCenterPath(`/communications/notifications/templates`, choice), undefined, tenantOf(choice));

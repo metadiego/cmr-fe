@@ -1832,6 +1832,7 @@
     "inventory_daily_kardex": "Daily kardex",
     "inventory_adjustments": "Adjustments",
     "inventoryBackdate": "Backdated adjustments",
+    "smsSettings": "SMS",
     "appointmentsDay": "Appointments",
     "functions": "Functions",
     "legacyPackages": "Legacy packages",
@@ -7598,6 +7599,21 @@
     "noChanges": "No changes.",
     "readOnly": "Read only: changing it needs the inventory.backdate_settings permission.",
     "daysShort": "{n} days"
+  },
+  "smsSettings": {
+    "title": "SMS",
+    "pageHelp": "The sender number and the allowed countries for «Send by SMS», per center.",
+    "help": "Applies to scheduled-appointment SMS.",
+    "none": "This center has no settings.",
+    "fromNumber": "Own sender number",
+    "fromNumberHint": "Empty = the server's own number is used.",
+    "allowedCountryCodes": "Allowed countries",
+    "allowedCountryCodesHint": "Comma-separated codes, e.g. US, PR.",
+    "providerNotConfigured": "The SMS provider is not configured for this center: sends will fail.",
+    "save": "Save",
+    "saved": "Settings saved",
+    "noChanges": "No changes.",
+    "readOnly": "Read only: changing it needs the notifications.config permission."
   },
   "formSheet": {
     "sheet": {

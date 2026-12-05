@@ -1832,6 +1832,7 @@
     "inventory_daily_kardex": "Kardex diario",
     "inventory_adjustments": "Ajustes",
     "inventoryBackdate": "Ajustes con fecha pasada",
+    "smsSettings": "SMS",
     "appointmentsDay": "Citas",
     "functions": "Funciones",
     "legacyPackages": "Paquetes del legado",
@@ -7598,6 +7599,21 @@
     "noChanges": "No hay cambios.",
     "readOnly": "Solo lectura: cambiarla requiere el permiso inventory.backdate_settings.",
     "daysShort": "{n} días"
+  },
+  "smsSettings": {
+    "title": "SMS",
+    "pageHelp": "El número emisor y los países permitidos para «Enviar por SMS», por centro.",
+    "help": "Se aplica a los SMS de citas agendadas.",
+    "none": "Este centro no tiene configuración.",
+    "fromNumber": "Número emisor propio",
+    "fromNumberHint": "Vacío = se usa el número del servidor.",
+    "allowedCountryCodes": "Países permitidos",
+    "allowedCountryCodesHint": "Códigos separados por coma, p. ej. US, PR.",
+    "providerNotConfigured": "El proveedor de SMS no está configurado para este centro: los envíos fallarán.",
+    "save": "Guardar",
+    "saved": "Configuración guardada",
+    "noChanges": "No hay cambios.",
+    "readOnly": "Solo lectura: cambiarla requiere el permiso notifications.config."
   },
   "formSheet": {
     "sheet": {
