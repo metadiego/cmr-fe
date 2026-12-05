@@ -60,7 +60,7 @@ import { ApiError, type ApiWarning } from "@/lib/api/types";
 import { warningText } from "@/lib/frontdesk/avisos";
 import { bookableBalanceParts } from "@/lib/agenda/service-balance";
 import { patientName } from "@/lib/pacientes/display-name";
-import type { Paciente } from "@/lib/api/pacientes";
+import { getPaciente, type Paciente } from "@/lib/api/pacientes";
 import { CONFIRM_PERMISSION, confirmToggleShown, createConfirmed } from "@/lib/lifecycle/confirm-on-create";
 import { useCanInCenter } from "@/hooks/use-can-in-center";
 import { areasPrefill } from "@/lib/agenda/booking/area-field";
@@ -98,8 +98,14 @@ export function TherapyBookingForm({
   const dayLabel = useDayLabel();
   const { show: showResult } = useBookingResult();
   const [picked, setPicked] = React.useState<Paciente | null>(null);
+  // The desk's board row (PatientDay) carries no phone — fetched once here so «Enviar por SMS» can
+  // prefill it; the patient-picker path below already has it via `picked`.
+  const givenPhoneRes = useResource<string | null>(
+    () => (givenPatient ? getPaciente(givenPatient.id).then((p) => p.phone ?? null) : Promise.resolve(null)),
+    [givenPatient?.id],
+  );
   const patient =
-    givenPatient ??
+    (givenPatient && { ...givenPatient, phone: givenPhoneRes.state.kind === "ok" ? givenPhoneRes.state.data : null }) ??
     (picked ? { id: picked.id, name: patientName(picked), record: picked.medicalRecordNumber ?? null, phone: picked.phone ?? null } : null);
 
   // ---- Catalogues: names, per-area services, the booking center, the patient's balance.
