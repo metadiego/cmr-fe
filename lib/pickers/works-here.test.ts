@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { groupOfRow, isOthers, optionOfStaffRow, splitHereOthers } from "./works-here.ts";
+import { groupOfRow, isOthers, missingCurrent, optionOfStaffRow, splitHereOthers } from "./works-here.ts";
 
 test("board options: the section splits before the first `others` option, order kept", () => {
   const opts = [
@@ -67,4 +67,12 @@ test("optionOfStaffRow keeps the row's section and builds the full name", () => 
     group: "others",
   });
   assert.deepEqual(optionOfStaffRow({ id: "2", name: "Beto", lastName: null }), { value: "2", label: "Beto" });
+});
+
+test("missingCurrent: a saved value not among the options is still shown; listed or empty adds nothing", () => {
+  const cur = { value: "mirna", label: "Mirna de Arciles" };
+  assert.deepEqual(missingCurrent(["ana", "luis"], cur), cur);
+  assert.equal(missingCurrent(["ana", "mirna"], cur), null);
+  assert.equal(missingCurrent(["ana"], { value: "", label: "x" }), null);
+  assert.equal(missingCurrent(["ana"], null), null);
 });

@@ -432,12 +432,17 @@ function SelectCelda({
 
   return (
     <div onClick={(e) => e.stopPropagation()}>
-      <Select value={current || undefined} onValueChange={change} disabled={busy || opciones.length === 0}>
+      <Select value={current || undefined} onValueChange={change} disabled={busy || (opciones.length === 0 && !current)}>
         <SelectTrigger size="sm" className="h-8 min-w-[150px] border-transparent bg-transparent px-2 hover:bg-muted/60 focus:bg-background">
           <SelectValue placeholder={display == null || display === "" ? "—" : String(display)} />
         </SelectTrigger>
         <SelectContent>
-          <StaffSelectItems items={opciones} value={(o) => o.value} label={(o) => o.label} />
+          <StaffSelectItems
+            items={opciones}
+            value={(o) => o.value}
+            label={(o) => o.label}
+            current={{ value: current, label: display == null || display === "" ? current : String(display) }}
+          />
         </SelectContent>
       </Select>
     </div>

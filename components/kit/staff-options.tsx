@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { splitHereOthers, type WorksHereMark } from "@/lib/pickers/works-here";
+import { missingCurrent, splitHereOthers, type WorksHereMark } from "@/lib/pickers/works-here";
 import { SelectGroup, SelectItem, SelectLabel, SelectSeparator } from "@/components/ui/select";
 
 // The ONE way a staff picker lists people (cmr-be PR 3 handoff §1.1): those who work in the picker's center
@@ -20,12 +20,19 @@ interface StaffOptionsProps<T extends object> {
   label: (item: T) => React.ReactNode;
   /** Options rendered before these ones (e.g. «No doctor»): the separator then goes even with no «here» rows. */
   afterOtherItems?: boolean;
+  /**
+   * The record's saved value and the name it carries. When it is not among `items` (someone without the
+   * picker's functions now) it is still listed under «others», so the select shows the name instead of a
+   * blank (owner, 5-dic-2026).
+   */
+  current?: { value: string | null | undefined; label: React.ReactNode } | null;
 }
 
 /** Items for a Radix `<SelectContent>`. */
-export function StaffSelectItems<T extends object>({ items, value, label, afterOtherItems }: StaffOptionsProps<T>) {
+export function StaffSelectItems<T extends object>({ items, value, label, afterOtherItems, current }: StaffOptionsProps<T>) {
   const t = useTranslations("common");
   const { here, others } = splitHereOthers(items as readonly (T & WorksHereMark)[]);
+  const extra = missingCurrent(items.map(value), current);
   const item = (x: T) => (
     <SelectItem key={value(x)} value={value(x)}>
       {label(x)}
@@ -34,13 +41,14 @@ export function StaffSelectItems<T extends object>({ items, value, label, afterO
   return (
     <>
       {here.map(item)}
-      {others.length > 0 && (
+      {(others.length > 0 || extra) && (
         <>
           {(here.length > 0 || afterOtherItems) && <SelectSeparator />}
           {/* No group padding: the «others» rows line up with the ones above. */}
           <SelectGroup className="p-0">
             <SelectLabel>{t("othersWithFunction")}</SelectLabel>
             {others.map(item)}
+            {extra && <SelectItem value={extra.value}>{extra.label}</SelectItem>}
           </SelectGroup>
         </>
       )}

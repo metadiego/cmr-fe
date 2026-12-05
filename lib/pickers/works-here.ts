@@ -35,3 +35,16 @@ export function optionOfStaffRow(p: { id: string; name: string; lastName?: strin
   const group = groupOfRow(p.worksHere);
   return { value: p.id, label: `${p.name} ${p.lastName ?? ""}`.trim(), ...(group ? { group } : {}) };
 }
+
+/**
+ * The saved value a staff picker must still show when it is not among the options (owner, 5-dic-2026:
+ * every record shows who did it, even someone without the picker's functions now). `null` when there is
+ * nothing to add: no saved value, or it is already listed. Used by StaffSelectItems' `current`.
+ */
+export function missingCurrent<C extends { value: string | null | undefined }>(
+  values: readonly string[],
+  current: C | null | undefined,
+): (C & { value: string }) | null {
+  if (!current?.value || values.includes(current.value)) return null;
+  return current as C & { value: string };
+}
