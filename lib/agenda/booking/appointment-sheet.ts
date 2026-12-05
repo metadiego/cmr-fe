@@ -10,7 +10,7 @@ export interface AppointmentSheetRow {
   weekday: string;
   day: string;
   month: string;
-  /** "miércoles, 9 de diciembre de 2026". */
+  /** "miércoles, 9 de diciembre de 2026": groups the rows by day (not printed; the tile shows the date). */
   dateLong: string;
   time: string;
   service: string;
@@ -38,33 +38,32 @@ export const APPOINTMENT_SHEET_CSS = `
 *{box-sizing:border-box}
 @page{size:letter;margin:0}
 html,body{margin:0;background:#fff;color:#000}
-body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12px;line-height:1.4;padding:16mm 18mm;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-ligatures:none}
-.num,.time,.date-long{font-variant-numeric:tabular-nums}
-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:14px;border-bottom:1.5px solid #000}
-.logo{height:22mm;width:auto}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;line-height:1.3;padding:11mm 13mm;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-ligatures:none}
+.num,.time{font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:8px;border-bottom:1.5px solid #000}
+.logo{height:13mm;width:auto}
 .center{text-align:right}
-.center-name{font-size:15px;font-weight:700;letter-spacing:.3px}
-.center-line{margin-top:2px;color:#333}
-.patient{margin:22px 0 16px}
-.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#555}
-.patient-name{font-size:22px;font-weight:700;margin-top:4px}
-.record{margin-top:2px;color:#555}
+.center-name{font-size:13px;font-weight:700;letter-spacing:.3px}
+.center-line{margin-top:1px;color:#333;font-size:10px}
+.patient{margin:10px 0 8px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.eyebrow{width:100%;font-size:9px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#555}
+.patient-name{font-size:16px;font-weight:700}
+.record{color:#555}
 ol{list-style:none;margin:0;padding:0;border-top:1px solid #000}
-li.day{display:flex;align-items:flex-start;gap:16px;padding:12px 0;border-bottom:1px solid #bbb;break-inside:avoid;page-break-inside:avoid}
-.tile{width:17mm;flex:none;border:1.5px solid #000;border-radius:6px;text-align:center;padding:4px 0 5px;display:flex;flex-direction:column}
-.tile .wd,.tile .mo{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
-.tile .dn{font-size:22px;font-weight:700;line-height:1.1}
+ol.cols{column-count:2;column-gap:10mm;column-rule:1px solid #ddd}
+li.day{display:flex;align-items:flex-start;gap:10px;padding:4px 0;border-bottom:1px solid #ccc;break-inside:avoid;page-break-inside:avoid}
+.tile{width:23mm;flex:none;display:flex;align-items:baseline;gap:3px;padding-top:1px;white-space:nowrap}
+.tile .wd,.tile .mo{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.tile .dn{font-size:13px;font-weight:700;line-height:1}
 .entries{flex:1;min-width:0}
-.date-long{font-size:11px;color:#333;margin-bottom:2px}
-.appt{display:flex;align-items:baseline;gap:16px;padding:3px 0}
-.appt+.appt{border-top:1px dotted #bbb;padding-top:6px;margin-top:3px}
-.time{width:22mm;flex:none;font-size:20px;font-weight:700}
+.appt{display:flex;align-items:baseline;gap:8px}
+.appt+.appt{margin-top:2px}
+.time{width:17mm;flex:none;font-size:12px;font-weight:700;white-space:nowrap}
 .what{flex:1;min-width:0}
-.service{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
-.doctor{margin-top:2px;color:#333}
-.moved{margin-top:2px;font-size:10px;color:#555}
-.call-us{margin-top:22px;padding:10px 14px;border:1px solid #000;border-radius:6px;font-size:12px;font-weight:600;break-inside:avoid}
-footer{margin-top:18px;font-size:9px;color:#666}
+.service{font-size:11px;font-weight:600;text-transform:uppercase}
+.doctor,.moved{font-size:9.5px;color:#444}
+.call-us{margin-top:10px;padding:6px 10px;border:1px solid #000;border-radius:5px;font-size:11px;font-weight:600;break-inside:avoid}
+footer{margin-top:8px;font-size:8.5px;color:#666}
 `;
 
 const div = (cls: string, text: string | null | undefined) => (text ? `<div class="${cls}">${escapeHtml(text)}</div>` : "");
@@ -74,11 +73,11 @@ function apptHtml(r: AppointmentSheetRow): string {
   return `<div class="appt"><div class="time">${escapeHtml(r.time)}</div>${what}</div>`;
 }
 
-/** One block per day: the date tile and long date once, then each appointment of that day. */
+/** One compact line per day: the date ("SÁB 5 DIC") once, then each appointment of that day. */
 function dayHtml(rows: AppointmentSheetRow[]): string {
   const r = rows[0];
   const tile = `<div class="tile num"><span class="wd">${escapeHtml(r.weekday)}</span><span class="dn">${escapeHtml(r.day)}</span><span class="mo">${escapeHtml(r.month)}</span></div>`;
-  return `<li class="day">${tile}<div class="entries">${div("date-long", r.dateLong)}${rows.map(apptHtml).join("")}</div></li>`;
+  return `<li class="day">${tile}<div class="entries">${rows.map(apptHtml).join("")}</div></li>`;
 }
 
 /** Consecutive rows of the same day, together (the rows arrive sorted by day and time). */
@@ -92,11 +91,16 @@ function byDay(rows: AppointmentSheetRow[]): AppointmentSheetRow[][] {
   return days;
 }
 
+/** More days than this and the list is printed in two columns. */
+export const TWO_COLUMNS_FROM = 12;
+
 /** A complete HTML document for its own print window. */
 export function buildAppointmentSheetHtml(p: AppointmentSheetInput): string {
   const header = `<header><img class="logo" src="${escapeHtml(p.logoUrl)}" alt=""><div class="center">${div("center-name", p.center.name)}${div("center-line", p.center.address)}${div("center-line", p.center.phone)}</div></header>`;
   const patient = `<section class="patient">${div("eyebrow", p.heading)}${div("patient-name", p.patientName)}${div("record", p.record)}</section>`;
-  const list = `<ol>${byDay(p.rows).map(dayHtml).join("")}</ol>`;
+  const days = byDay(p.rows);
+  // Past a dozen days the list flows into two columns, so a long treatment fits on one sheet.
+  const list = `<ol${days.length > TWO_COLUMNS_FROM ? ' class="cols"' : ""}>${days.map(dayHtml).join("")}</ol>`;
   const body = `${header}${patient}${list}${div("call-us", p.callUs)}<footer>${escapeHtml(p.printedOn)}</footer>`;
   return `<!doctype html><html lang="${escapeHtml(p.lang)}"><head><meta charset="utf-8"><title>${escapeHtml(p.center.name)}</title><style>${APPOINTMENT_SHEET_CSS}</style></head><body>${body}</body></html>`;
 }
