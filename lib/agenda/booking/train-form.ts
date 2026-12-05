@@ -67,10 +67,20 @@ export function seriesKey(mode: "manual" | "weekly", days: readonly number[], to
  * Hand-edited rows are re-fitted (each keeps its time where the new train still fits, else takes that
  * day's first fitting time); generated rows fit on their own and are left alone (null = store
  * nothing), since storing them would freeze them as edits at whatever count they had.
+ *
+ * A row dated `today` is never re-fitted (owner, 5-dic-2026, walk-in handoff): a patient brought to today
+ * gets every appointment of the day as ONE package at the date and time the desk set; picking another
+ * service never moves them. If the new train does not fit there, the row says so and offers a time
+ * (TrainDayDetail) — it is never applied on its own. Future rows and series re-fit as before.
  */
-export function refitRows<T extends { date: string; fitTime?: boolean }>(edited: boolean, items: T[], date?: string): T[] | null {
+export function refitRows<T extends { date: string; fitTime?: boolean }>(
+  edited: boolean,
+  items: T[],
+  date?: string,
+  today?: string,
+): T[] | null {
   if (!edited) return null;
-  return items.map((i) => (date === undefined || i.date === date ? { ...i, fitTime: true } : i));
+  return items.map((i) => (i.date !== today && (date === undefined || i.date === date) ? { ...i, fitTime: true } : i));
 }
 
 /**

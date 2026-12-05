@@ -65,3 +65,13 @@ export function buildSeriesRows(input: {
 export function canBookSeries(rows: SeriesRow[]): boolean {
   return !rows.some((r) => r.status === "blocked");
 }
+
+/**
+ * The patient desk's visits warn, never block (owner, 5-dic-2026; cmr-be docs/specs/avisar-nunca-bloquear.md):
+ * a time where the train does not fit («closed»: past closing, off the start step) is booked anyway and
+ * the BE answers with its warning. Only a holiday, or a therapy the patient already has that day (one
+ * live session per patient, service and day), stops the save.
+ */
+export function canBookTrainRows(rows: SeriesRow[]): boolean {
+  return !rows.some((r) => r.status === "blocked" && r.reason !== "closed");
+}

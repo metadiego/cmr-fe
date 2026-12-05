@@ -20,7 +20,7 @@ import { useResource } from "@/hooks/use-resource";
 import { usePatientBookingRules } from "@/hooks/use-patient-booking-rules";
 import { usePatientAppointments } from "@/hooks/use-patient-appointments";
 import { useTrainSeriesAvailability } from "@/hooks/use-train-series-availability";
-import { buildSeriesRows, canBookSeries } from "@/lib/agenda/booking/series";
+import { buildSeriesRows, canBookTrainRows } from "@/lib/agenda/booking/series";
 import { overridesOf, setRowTime, dropRow, seriesHealth, seriesSpan } from "@/lib/agenda/booking/series-booking";
 import {
   addItem,
@@ -210,12 +210,12 @@ export function TherapyBookingForm({
     setEdits({ key: genKey, items: fn(items), off: nextOff });
   // Another train (therapies, areas, order) re-fits hand-edited rows; generated ones fit on their own.
   const trainChanged = () => {
-    const next = refitRows(edited, items);
+    const next = refitRows(edited, items, undefined, todayPR());
     if (next) setEdits({ key: genKey, items: next, off });
   };
   // Taking a therapy off one date (or putting it back) is a hand edit of that row.
   const editDayTherapies = (date: string, nextOff: DayOff) =>
-    setEdits({ key: genKey, items: refitRows(true, items, date) ?? items, off: nextOff });
+    setEdits({ key: genKey, items: refitRows(true, items, date, todayPR()) ?? items, off: nextOff });
 
   const rowDates = selected.length ? items.map((i) => i.date) : [];
   const rows = buildSeriesRows({
@@ -269,7 +269,7 @@ export function TherapyBookingForm({
     startsSunday: false, // Semanal starts on the first ticked day, never on the start's Sunday
     rowsLoaded,
     rowsFailed,
-    rowsBlocked: !canBookSeries(rows),
+    rowsBlocked: !canBookTrainRows(rows), // warn, never block: only a holiday or a duplicate stops it
   });
   const reason = why ? trainFormReasonText(why, t, tRoot, tSeries, tType, serviceName) : null;
 
@@ -361,7 +361,7 @@ export function TherapyBookingForm({
       const prefill = areasPrefill(rules.bookable?.get(id)?.areas);
       if (prefill != null) setAreas((a) => ({ ...a, [id]: prefill }));
     }
-    const next = refitRows(edited, items);
+    const next = refitRows(edited, items, undefined, todayPR());
     if (next) setEdits({ key: genKey, items: next, off: forgetTherapy(off, id) });
   };
 

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { buildSeriesRows, canBookSeries, seriesDates } from "./series.ts";
+import { buildSeriesRows, canBookSeries, canBookTrainRows, seriesDates } from "./series.ts";
 import { fromServiceAvailability, type DaySlots } from "./availability.ts";
 import type { RecurringPlanItem } from "../recurring-plan.ts";
 
@@ -123,4 +123,12 @@ test("plan suggestion attached only to non-free adjusted rows", () => {
   assert.equal(rows[0].suggestion, null);
   assert.deepEqual(rows[1].suggestion, { date: D[1], time: "10:00" });
   assert.equal(rows[2].suggestion, null); // row 2 is free
+});
+
+test("canBookTrainRows: a train that does not fit («closed») warns and books; a holiday or a duplicate still stops it", () => {
+  const row = (status: "free" | "full" | "blocked", reason: "closed" | "holiday" | "duplicate" | null) =>
+    ({ index: 0, date: "2026-12-05", time: "10:00", status, reason, suggestion: null }) as Parameters<typeof canBookTrainRows>[0][number];
+  assert.equal(canBookTrainRows([row("free", null), row("full", null), row("blocked", "closed")]), true);
+  assert.equal(canBookTrainRows([row("blocked", "holiday")]), false);
+  assert.equal(canBookTrainRows([row("blocked", "duplicate")]), false);
 });
