@@ -16,6 +16,7 @@ import {
 import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import { parseDayUTC, todayPR } from "@/lib/format/fecha";
 import type { Paciente } from "@/lib/api/pacientes";
+import { fileDoctorChoice } from "@/lib/agenda/file-doctor";
 import { getMyCentros, type Centro } from "@/lib/api/centers";
 import { AppointmentWhenFields } from "@/components/agenda/appointment-when-fields";
 import { chosenTime } from "@/lib/agenda/appointment-when";
@@ -143,7 +144,7 @@ export function CitaModal({
   const [tipoCitaId, setTipoCitaId] = React.useState(cita?.appointmentTypeId ?? tipoCitaIdInicial ?? "");
   // El médico llega PRESELECCIONADO: el de la cita (edición) o el asignado al paciente (`paciente.doctorId`).
   // Vacío = "Sin médico" (opción nula, nunca un registro comodín). Handoff agenda-estado-y-el-medico-comodin.
-  const medicoDelPaciente = (p: Paciente | null) => (p as { doctorId?: string | null } | null)?.doctorId ?? "";
+  const medicoDelPaciente = (p: Paciente | null) => fileDoctorChoice(p, medicos.map((m) => m.id)).preselect; // never an inactive one
   const [medicoId, setMedicoId] = React.useState(cita?.doctorId ?? medicoDelPaciente(pacienteInicial ?? null));
   const [horaSet, setHora] = React.useState(cita?.time ?? horaInicial ?? "09:00");
   const [horaFinSet, setHoraFin] = React.useState(() => {
@@ -390,13 +391,13 @@ export function CitaModal({
     },
   });
 
-  // Never empty: with no doctor it reads "Sin médico" (blocks saving only when the TYPE requires one).
+  // Never empty: no doctor reads "Sin médico" (blocks only when the TYPE requires one); an inactive file doctor is named in a hint.
   const doctorField = (
     <DoctorField
       medicoId={medicoId}
       onChange={(v) => { setMedicoId(v); setWarn(null); }}
       medicoRequired={medicoRequired}
-      medicos={medicos}
+      medicos={medicos} fileDoctorNotListed={isEdit ? null : fileDoctorChoice(paciente, medicos.map((m) => m.id)).notListed}
       saved={cita?.doctorId && medicoId === cita.doctorId ? { value: cita.doctorId, label: cita.doctorName || cita.doctorId } : null}
     />
   );

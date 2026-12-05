@@ -1083,6 +1083,7 @@
       "updated": "Appointment updated.",
       "created": "Appointment created.",
       "noDoctor": "No doctor",
+      "fileDoctorInactive": "File doctor: {name} (inactive). Pick one.",
       "followUpPatient": "Follow-up patient (already seen)",
       "time": "Time",
       "slotFullWarn": "That time is full; it books anyway (non-blocking).",

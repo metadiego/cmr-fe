@@ -27,6 +27,7 @@ export function DoctorField({
   medicoRequired,
   medicos,
   saved,
+  fileDoctorNotListed,
 }: {
   medicoId: string;
   onChange: (id: string) => void;
@@ -34,10 +35,16 @@ export function DoctorField({
   medicos: Personal[];
   /** The appointment's saved doctor and the name it carries: shown even when not among `medicos`. */
   saved: { value: string; label: string } | null;
+  /** New appointment: the patient's file doctor is not an active option (not preselected); their name. */
+  fileDoctorNotListed: string | null;
 }) {
   const t = useTranslations("agenda.modal");
   return (
-    <Field label={t("doctor")} required={medicoRequired}>
+    <Field
+      label={t("doctor")}
+      required={medicoRequired}
+      hint={fileDoctorNotListed && !medicoId ? t("fileDoctorInactive", { name: fileDoctorNotListed }) : undefined}
+    >
       <Select value={medicoId || NONE_MEDICO} onValueChange={(v) => onChange(v === NONE_MEDICO ? "" : v)}>
         <SelectTrigger className="w-full" aria-label={t("doctor")}>
           <SelectValue />

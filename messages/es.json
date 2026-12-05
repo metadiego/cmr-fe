@@ -1083,6 +1083,7 @@
       "updated": "Cita actualizada.",
       "created": "Cita creada.",
       "noDoctor": "Sin médico",
+      "fileDoctorInactive": "Médico de la ficha: {name} (inactivo). Elija uno.",
       "followUpPatient": "Paciente de seguimiento (ya fue atendido)",
       "time": "Hora",
       "slotFullWarn": "Esa hora ya no tiene cupo; se agenda igual (no bloquea).",
