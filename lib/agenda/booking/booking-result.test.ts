@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import {
   buildBookingResult,
+  printCenterId,
   resultCenter,
   resultPatient,
   serviceBookingResult,
@@ -205,4 +206,15 @@ test("trainBookingResult lists a repeated warning once", () => {
     warnings: ["Lleno", "Lleno"],
   });
   assert.deepEqual(r.warnings, ["Lleno"]);
+});
+
+test("printCenterId: the center most of the appointments belong to, not the screen's", () => {
+  const appts = [{ centerId: "caguas" }, { centerId: "bayamon" }, { centerId: "caguas" }];
+  assert.equal(printCenterId(appts, "bayamon"), "caguas");
+});
+
+test("printCenterId: a tie goes to the first listed; no center on any falls back to the screen's", () => {
+  assert.equal(printCenterId([{ centerId: "b" }, { centerId: "a" }], "x"), "b");
+  assert.equal(printCenterId([{ centerId: null }, {}], "x"), "x");
+  assert.equal(printCenterId([], null), undefined);
 });

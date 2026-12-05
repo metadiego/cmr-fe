@@ -18,7 +18,7 @@ import { nowTimePR, todayPR } from "@/lib/format/fecha";
 import { BookedRowMover } from "@/components/patient-desk/booked-row-mover";
 import { BookedRowInfo } from "@/components/patient-desk/booked-row-info";
 import { EditBookingDialog } from "@/components/frontdesk/edit-booking-dialog";
-import { upcomingBookingResult, resultCenter, type BookingResult } from "@/lib/agenda/booking/booking-result";
+import { upcomingBookingResult, printCenterId, resultCenter, type BookingResult } from "@/lib/agenda/booking/booking-result";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -37,6 +37,7 @@ export function PatientBookedList({
   center,
   patient,
   centerInfo,
+  centers,
 }: {
   data: Pick<PatientAppointments, "upcoming" | "loading" | "failed" | "reload">;
   nameOf: (a: PatientAppointment) => string;
@@ -48,6 +49,8 @@ export function PatientBookedList({
   patient: BookingResult["patient"];
   /** The sheet's header; absent while the center catalogue is still loading. */
   centerInfo?: BookingResult["center"];
+  /** Every center the screen knows: a reprint's letterhead is the center its appointments belong to. */
+  centers?: ReadonlyArray<NonNullable<Parameters<typeof resultCenter>[0]>>;
 }) {
   const t = useTranslations("therapyBooking");
   const tPatient = useTranslations("appointmentsBooking.patient");
@@ -57,7 +60,7 @@ export function PatientBookedList({
   const upcomingResult = () =>
     upcomingBookingResult({
       patient,
-      center: resultCenter(centerInfo),
+      center: resultCenter(centers?.find((c) => c.id === printCenterId(data.upcoming, centerInfo?.id ?? center)) ?? centerInfo),
       appointments: data.upcoming.map((a) => ({
         date: a.date,
         time: a.time,

@@ -19,7 +19,7 @@ import type { PatientAppointments } from "@/hooks/use-patient-appointments";
 import { railActions, type PatientAppointment, type RailActions } from "@/lib/agenda/booking/patient-appointments";
 import type { BookingKind } from "@/lib/agenda/booking/url-state";
 import { labelText } from "@/lib/lifecycle/stage-labels";
-import { upcomingBookingResult, resultPatient, resultCenter, type BookingResult } from "@/lib/agenda/booking/booking-result";
+import { upcomingBookingResult, printCenterId, resultPatient, resultCenter, type BookingResult } from "@/lib/agenda/booking/booking-result";
 import { cancelarCita, type Cita, type TipoCita } from "@/lib/api/citas";
 import { cancelarSesion } from "@/lib/api/frontdesk";
 import { apiErrorLabel } from "@/lib/api/errors";
@@ -64,6 +64,7 @@ export function PatientRail({
   onCancelled,
   patient,
   centerInfo,
+  centers,
 }: {
   center: string | undefined;
   data: Pick<PatientAppointments, "upcoming" | "past" | "loading" | "failed">;
@@ -76,6 +77,8 @@ export function PatientRail({
   /** «Imprimir citas» (handoff reimprimir-citas-agendadas): absent while the patient is still loading. */
   patient?: Paciente | null;
   centerInfo?: BookingResult["center"];
+  /** Every center the screen knows: a reprint's letterhead is the center its appointments belong to. */
+  centers?: ReadonlyArray<NonNullable<Parameters<typeof resultCenter>[0]>>;
 }) {
   const t = useTranslations("appointmentsBooking.patient");
   const tb = useTranslations("appointmentsBooking");
@@ -88,7 +91,7 @@ export function PatientRail({
     patient
       ? upcomingBookingResult({
           patient: resultPatient(patient),
-          center: resultCenter(centerInfo),
+          center: resultCenter(centers?.find((c) => c.id === printCenterId(data.upcoming, centerInfo?.id ?? center)) ?? centerInfo),
           appointments: data.upcoming.map((a) => ({
             date: a.date,
             time: a.time,

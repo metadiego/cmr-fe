@@ -31,7 +31,7 @@ import {
   replaceDate,
   type EditableItem,
 } from "@/lib/agenda/booking/series-edit";
-import { trainBookingResult } from "@/lib/agenda/booking/booking-result";
+import { resultCenter, trainBookingResult } from "@/lib/agenda/booking/booking-result";
 import { exhaustedOff, leftAfterEachDate, otherOnDay } from "@/lib/agenda/booking/train-booked";
 import type { PatientAppointment } from "@/lib/agenda/booking/patient-appointments";
 import { sameDaySessions, trainCap, trainOrder, trainRequest } from "@/lib/agenda/booking/train-rows";
@@ -470,9 +470,8 @@ export function TherapyBookingForm({
               visitDates={new Set(rowDates)}
               center={center}
               patient={{ id: patient.id, name: patient.name, record: patient.record ?? null, phone: patient.phone ?? null }}
-              centerInfo={
-                centerInfo && { id: centerInfo.id, name: centerInfo.name, phone: centerInfo.phone ?? null, address: centerInfo.address ?? null }
-              }
+              centerInfo={centerInfo && resultCenter(centerInfo)}
+              centers={centersRes.state.kind === "ok" ? centersRes.state.data : undefined}
             />
           )}
           <SeriesFrequency

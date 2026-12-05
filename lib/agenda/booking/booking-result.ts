@@ -76,6 +76,23 @@ export function resultCenter(
   return { ...(c?.id ? { id: c.id } : {}), name: c?.name ?? "", phone: c?.phone ?? null, address: c?.address ?? null };
 }
 
+/**
+ * Whose letterhead a reprint of the patient's appointments carries: the center most of those
+ * appointments belong to (ties: the first one listed), not the center picked on the screen — a Caguas
+ * patient's sheet printed from a Bayamón screen must still say Caguas and its phone. Falls back to the
+ * screen's center when no appointment says where it is.
+ */
+export function printCenterId(
+  appointments: ReadonlyArray<{ centerId?: string | null }>,
+  fallback?: string | null,
+): string | undefined {
+  const count = new Map<string, number>();
+  for (const a of appointments) if (a.centerId) count.set(a.centerId, (count.get(a.centerId) ?? 0) + 1);
+  let best: string | undefined;
+  for (const [id, n] of count) if (best === undefined || n > count.get(best)!) best = id;
+  return best ?? fallback ?? undefined;
+}
+
 /** What a service booking (one session or a series) created, skipped and was warned about. */
 export function serviceBookingResult(input: {
   patient: BookingResult["patient"];

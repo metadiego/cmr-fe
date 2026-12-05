@@ -73,11 +73,33 @@ function apptHtml(r: AppointmentSheetRow): string {
   return `<div class="appt"><div class="time">${escapeHtml(r.time)}</div>${what}</div>`;
 }
 
-/** One compact line per day: the date ("SÁB 5 DIC") once, then each appointment of that day. */
+/**
+ * The lines a day prints: services at the same time share one line ("8:00 a. m. LÁSER, PEMF"), so a
+ * treatment day of five sessions reads as two lines, not five. A row with a doctor or a moved-from note
+ * keeps its own line, so that detail stays next to the service it belongs to.
+ */
+export function dayLines(rows: AppointmentSheetRow[]): AppointmentSheetRow[] {
+  const lines: AppointmentSheetRow[] = [];
+  const byTime = new Map<string, AppointmentSheetRow>();
+  for (const r of rows) {
+    const plain = !r.doctor && !r.movedFrom;
+    const shared = plain ? byTime.get(r.time) : undefined;
+    if (shared) {
+      shared.service = `${shared.service}, ${r.service}`;
+      continue;
+    }
+    const line = { ...r };
+    lines.push(line);
+    if (plain) byTime.set(r.time, line);
+  }
+  return lines;
+}
+
+/** One compact block per day: the date ("SÁB 5 DIC") once, then each line of that day. */
 function dayHtml(rows: AppointmentSheetRow[]): string {
   const r = rows[0];
   const tile = `<div class="tile num"><span class="wd">${escapeHtml(r.weekday)}</span><span class="dn">${escapeHtml(r.day)}</span><span class="mo">${escapeHtml(r.month)}</span></div>`;
-  return `<li class="day">${tile}<div class="entries">${rows.map(apptHtml).join("")}</div></li>`;
+  return `<li class="day">${tile}<div class="entries">${dayLines(rows).map(apptHtml).join("")}</div></li>`;
 }
 
 /** Consecutive rows of the same day, together (the rows arrive sorted by day and time). */
@@ -91,16 +113,18 @@ function byDay(rows: AppointmentSheetRow[]): AppointmentSheetRow[][] {
   return days;
 }
 
-/** More days than this and the list is printed in two columns. */
-export const TWO_COLUMNS_FROM = 12;
+/** More printed lines than this (after joining same-time services) and the list goes in two columns. */
+export const TWO_COLUMNS_FROM = 18;
 
 /** A complete HTML document for its own print window. */
 export function buildAppointmentSheetHtml(p: AppointmentSheetInput): string {
   const header = `<header><img class="logo" src="${escapeHtml(p.logoUrl)}" alt=""><div class="center">${div("center-name", p.center.name)}${div("center-line", p.center.address)}${div("center-line", p.center.phone)}</div></header>`;
   const patient = `<section class="patient">${div("eyebrow", p.heading)}${div("patient-name", p.patientName)}${div("record", p.record)}</section>`;
   const days = byDay(p.rows);
-  // Past a dozen days the list flows into two columns, so a long treatment fits on one sheet.
-  const list = `<ol${days.length > TWO_COLUMNS_FROM ? ' class="cols"' : ""}>${days.map(dayHtml).join("")}</ol>`;
+  // A long list flows into two columns, so a long treatment fits on one sheet. Counted in printed
+  // lines, not days: eleven days of five sessions each is a long list.
+  const lines = days.reduce((n, d) => n + dayLines(d).length, 0);
+  const list = `<ol${lines > TWO_COLUMNS_FROM ? ' class="cols"' : ""}>${days.map(dayHtml).join("")}</ol>`;
   const body = `${header}${patient}${list}${div("call-us", p.callUs)}<footer>${escapeHtml(p.printedOn)}</footer>`;
   return `<!doctype html><html lang="${escapeHtml(p.lang)}"><head><meta charset="utf-8"><title>${escapeHtml(p.center.name)}</title><style>${APPOINTMENT_SHEET_CSS}</style></head><body>${body}</body></html>`;
 }

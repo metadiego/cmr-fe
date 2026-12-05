@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { buildAppointmentSheetHtml, APPOINTMENT_SHEET_CSS, TWO_COLUMNS_FROM, type AppointmentSheetInput } from "./appointment-sheet.ts";
+import { buildAppointmentSheetHtml, dayLines, APPOINTMENT_SHEET_CSS, TWO_COLUMNS_FROM, type AppointmentSheetInput } from "./appointment-sheet.ts";
 
 const base: AppointmentSheetInput = {
   lang: "es",
@@ -96,4 +96,37 @@ test("appointment sheet: a long list flows into two columns so it fits on fewer 
   const long = buildAppointmentSheetHtml({ ...base, rows: Array.from({ length: TWO_COLUMNS_FROM + 1 }, (_, i) => day(i + 1)) });
   assert.match(long, /<ol class="cols">/);
   assert.match(APPOINTMENT_SHEET_CSS, /ol\.cols\{column-count:2/);
+});
+
+test("appointment sheet: services at the same time share one line; a doctor's row keeps its own", () => {
+  const r = base.rows[0];
+  const rows = [
+    { ...r, time: "8:00", service: "LÁSER" },
+    { ...r, time: "8:00", service: "PEMF" },
+    { ...r, time: "9:00", service: "EMTT" },
+    { ...r, time: "8:00", service: "CONSULTA", doctor: "Dra. López" },
+  ];
+  const lines = dayLines(rows);
+  assert.deepEqual(
+    lines.map((l) => [l.time, l.service, l.doctor ?? null]),
+    [
+      ["8:00", "LÁSER, PEMF", null],
+      ["9:00", "EMTT", null],
+      ["8:00", "CONSULTA", "Dra. López"],
+    ],
+  );
+  // The input rows are not mutated.
+  assert.equal(rows[0].service, "LÁSER");
+});
+
+test("appointment sheet: two columns are counted in printed lines, not days", () => {
+  const r = base.rows[0];
+  // 4 days × 5 distinct times = 20 lines > TWO_COLUMNS_FROM, with only 4 days.
+  const rows = [1, 2, 3, 4].flatMap((d) =>
+    ["7:00", "8:00", "9:00", "10:00", "11:00"].map((time) => ({ ...r, day: String(d), dateLong: `day ${d}`, time })),
+  );
+  assert.match(buildAppointmentSheetHtml({ ...base, rows }), /<ol class="cols">/);
+  // The same sessions all at one time per day: 4 lines, one column.
+  const joined = rows.map((x) => ({ ...x, time: "8:00" }));
+  assert.match(buildAppointmentSheetHtml({ ...base, rows: joined }), /<ol>/);
 });

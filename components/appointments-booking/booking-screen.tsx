@@ -515,6 +515,7 @@ export function BookingScreen() {
                   address: railCenterInfo.address ?? null,
                 }
               }
+              centers={[...centro.centros, ...(patientCenters ?? [])]}
             />
           </aside>
         ) : (
