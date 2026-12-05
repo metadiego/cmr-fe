@@ -102,6 +102,34 @@ export function enviarNotificacion(
     body: JSON.stringify(payload),
   });
 }
+
+// «Enviar por SMS» las citas agendadas (handoff sms-citas-agendadas, cmr-be #840): texts the patient's
+// own upcoming appointments via the center's `appointments.schedule` template. `phone` overrides the
+// patient's own on file. The response's own shape is not in the generated schema (BE quirk, see the
+// `EnviarNotificacionDto` comment above) — hand-typed from the handoff's verified GET.
+export interface ScheduleSmsItem {
+  kind: "medical" | "service";
+  id: string;
+}
+export interface ScheduleSmsResult {
+  status: "enviada" | "fallida" | "pendiente";
+  destination: string | null;
+  body: string;
+  providerReference: string | null;
+  error: string | null;
+  skipped: ScheduleSmsItem[];
+}
+export function sendScheduleSms(
+  payload: { patientId: string; items: ScheduleSmsItem[]; phone?: string },
+  centerId?: string,
+): Promise<ScheduleSmsResult> {
+  const qs = centerId ? `?centerIds=${encodeURIComponent(centerId)}` : "";
+  return apiFetch<ScheduleSmsResult>(
+    `/communications/notifications/agenda${qs}`,
+    { method: "POST", body: JSON.stringify(payload) },
+    centerId,
+  );
+}
 // Templates of the clinics `choice` names (the top bar's), each with `clinicName`.
 export async function listPlantillas(choice?: CenterChoice): Promise<(Plantilla & { clinicName?: string | null })[]> {
   return apiFetch(await oneCenterPath(`/communications/notifications/templates`, choice), undefined, tenantOf(choice));

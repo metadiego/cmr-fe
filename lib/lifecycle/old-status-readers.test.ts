@@ -65,6 +65,13 @@ const UNRELATED_ENUMS: Readonly<Record<string, { hits: number; reason: string }>
   "components/clientes/patient-center-transfers.tsx": { hits: 3, reason: "center move state, not a visit" },
   "lib/api/patient-center-transfer.ts": { hits: 2, reason: "center move state, not a visit" },
   "lib/api/treatment-transfers.ts": { hits: 2, reason: "treatment transfer state, not a visit" },
+  // Handoff sms-citas-agendadas (cmr-be #840): the SMS delivery status ('enviada'/'fallida'/'pendiente'),
+  // not a visit.
+  "lib/api/comunicaciones.ts": { hits: 1, reason: "SMS delivery status ('pendiente'), not a visit" },
+  "components/appointments-booking/send-schedule-sms-button.tsx": {
+    hits: 1,
+    reason: "SMS delivery status ('pendiente'), not a visit",
+  },
 }
 
 /**

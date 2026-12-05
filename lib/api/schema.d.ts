@@ -42105,6 +42105,158 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/comunicaciones/notificaciones/agenda": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Envía por SMS al paciente sus citas agendadas elegidas (plantilla appointments.schedule del centro; centerIds[0] o el de la sesión). Lo que no es del paciente en ese centro vuelve en skipped. / Texts a patient their booked appointments.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/notificaciones/agenda`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["ComunicacionesController_sendSchedule[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/notifications/agenda": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Envía por SMS al paciente sus citas agendadas elegidas (plantilla appointments.schedule del centro; centerIds[0] o el de la sesión). Lo que no es del paciente en ese centro vuelve en skipped. / Texts a patient their booked appointments.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/notifications/agenda`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["ComunicacionesController_sendSchedule[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/notificaciones/agenda": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Envía por SMS al paciente sus citas agendadas elegidas (plantilla appointments.schedule del centro; centerIds[0] o el de la sesión). Lo que no es del paciente en ese centro vuelve en skipped. / Texts a patient their booked appointments.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/notificaciones/agenda`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["ComunicacionesController_sendSchedule[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/notifications/agenda": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Envía por SMS al paciente sus citas agendadas elegidas (plantilla appointments.schedule del centro; centerIds[0] o el de la sesión). Lo que no es del paciente en ese centro vuelve en skipped. / Texts a patient their booked appointments.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/notifications/agenda`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["ComunicacionesController_sendSchedule[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/notificaciones/agenda": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envía por SMS al paciente sus citas agendadas elegidas (plantilla appointments.schedule del centro; centerIds[0] o el de la sesión). Lo que no es del paciente en ese centro vuelve en skipped. / Texts a patient their booked appointments. */
+        post: operations["ComunicacionesController_sendSchedule[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/notifications/agenda": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envía por SMS al paciente sus citas agendadas elegidas (plantilla appointments.schedule del centro; centerIds[0] o el de la sesión). Lo que no es del paciente en ese centro vuelve en skipped. / Texts a patient their booked appointments. */
+        post: operations["ComunicacionesController_sendSchedule[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/notificaciones/agenda": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envía por SMS al paciente sus citas agendadas elegidas (plantilla appointments.schedule del centro; centerIds[0] o el de la sesión). Lo que no es del paciente en ese centro vuelve en skipped. / Texts a patient their booked appointments. */
+        post: operations["ComunicacionesController_sendSchedule[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/notifications/agenda": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envía por SMS al paciente sus citas agendadas elegidas (plantilla appointments.schedule del centro; centerIds[0] o el de la sesión). Lo que no es del paciente en ese centro vuelve en skipped. / Texts a patient their booked appointments. */
+        post: operations["ComunicacionesController_sendSchedule[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/comunicaciones/notificaciones": {
         parameters: {
             query?: never;
@@ -83007,6 +83159,22 @@ export interface components {
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
+        };
+        ScheduleItemDto: {
+            /** @enum {string} */
+            kind: "medical" | "service";
+            /**
+             * Format: uuid
+             * @description Appointment id (medical) or session id (service).
+             */
+            id: string;
+        };
+        SendScheduleSmsDto: {
+            /** Format: uuid */
+            patientId: string;
+            items: components["schemas"]["ScheduleItemDto"][];
+            /** @description Another number to text instead of the patient's preferred one. */
+            phone?: string;
         };
         PlantillaNotificacionEntity: {
             clinicRef?: Record<string, never>;
@@ -148404,6 +148572,214 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["NotificacionEntity"];
+                };
+            };
+        };
+    };
+    "ComunicacionesController_sendSchedule[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendScheduleSmsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "ComunicacionesController_sendSchedule[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendScheduleSmsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "ComunicacionesController_sendSchedule[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendScheduleSmsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "ComunicacionesController_sendSchedule[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendScheduleSmsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "ComunicacionesController_sendSchedule[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendScheduleSmsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "ComunicacionesController_sendSchedule[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendScheduleSmsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "ComunicacionesController_sendSchedule[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendScheduleSmsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "ComunicacionesController_sendSchedule[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendScheduleSmsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
                 };
             };
         };

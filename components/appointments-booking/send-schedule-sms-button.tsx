@@ -1,0 +1,84 @@
+"use client";
+
+import * as React from "react";
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Message01Icon } from "@hugeicons/core-free-icons";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Field } from "@/components/kit/form-dialog";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useSubmit } from "@/components/kit/use-submit";
+import { useCan } from "@/hooks/use-can";
+import { sendScheduleSms } from "@/lib/api/comunicaciones";
+import type { BookingResult } from "@/lib/agenda/booking/booking-result";
+
+/**
+ * «Enviar por SMS» (handoff sms-citas-agendadas, cmr-be #840): one shared piece for both the
+ * just-booked success dialog and «Ya agendadas» — texts the SAME items the sheet would print, via the
+ * center's `appointments.schedule` template. An optional phone overrides the patient's own on file.
+ */
+export function SendScheduleSmsButton({
+  result,
+  centerId,
+  size = "default",
+  variant = "outline",
+}: {
+  result: BookingResult;
+  centerId?: string | null;
+  /** The compact lists (patient rail, «Ya agendadas») want it the size of their own row buttons. */
+  size?: React.ComponentProps<typeof Button>["size"];
+  variant?: React.ComponentProps<typeof Button>["variant"];
+}) {
+  const t = useTranslations("appointmentsBooking.result");
+  const { can } = useCan();
+  const [open, setOpen] = React.useState(false);
+  const [phone, setPhone] = React.useState("");
+
+  const items = result.items.flatMap((i) => (i.id ? [{ kind: i.kind, id: i.id }] : []));
+  const patientId = result.patient.id;
+
+  const { submitting, submit } = useSubmit(
+    () => sendScheduleSms({ patientId: patientId!, items, phone: phone.trim() || undefined }, centerId ?? undefined),
+    {
+      onSuccess: (r) => {
+        setOpen(false);
+        setPhone("");
+        if (r.status === "enviada") toast.success(t("smsSent", { phone: r.destination ?? "" }));
+        else if (r.status === "pendiente") toast.warning(t("smsQueued"));
+        else toast.error(t("smsFailed", { message: r.error ?? "" }));
+        if (r.skipped.length > 0) toast.message(t("smsSkipped", { n: r.skipped.length }));
+      },
+    },
+  );
+
+  if (!can("notifications.create") || !patientId || items.length === 0) return null;
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button type="button" size={size} variant={variant}>
+          <HugeiconsIcon icon={Message01Icon} className={size === "xs" ? "size-3.5" : "size-4"} />
+          {t("sendSms")}
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-72">
+        <Field label={t("smsPhone")} htmlFor="schedule-sms-phone">
+          <Input
+            id="schedule-sms-phone"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder={t("smsPhonePlaceholder")}
+            disabled={submitting}
+          />
+        </Field>
+        <Button type="button" className="mt-3 w-full" onClick={() => submit()} disabled={submitting}>
+          <HugeiconsIcon icon={Message01Icon} className="size-4" />
+          {t("sendSms")}
+        </Button>
+      </PopoverContent>
+    </Popover>
+  );
+}

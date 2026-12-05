@@ -297,7 +297,7 @@ export function TherapyBookingForm({
         trainBookingResult({
           patient: { id: patient?.id, name: patient?.name ?? "", record: patient?.record ?? null },
           center: { id: centerInfo?.id, name: centerInfo?.name ?? "", phone: centerInfo?.phone ?? null, address: centerInfo?.address ?? null },
-          sessions: sessions.map((s) => ({ serviceId: s.serviceId, date: String(s.date), time: s.time })),
+          sessions: sessions.map((s) => ({ serviceId: s.serviceId, date: String(s.date), time: s.time, id: s.id })),
           serviceName,
           fallbackTime: (date) => timeOf.get(date) ?? seriesTime,
           warnings: warnings.map((w: ApiWarning) => warningText(w, tRoot)),

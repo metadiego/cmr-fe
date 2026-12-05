@@ -279,7 +279,7 @@ export function ServiceBookingForm({
 
   const resultOf = (
     p: Paciente,
-    created: { date: string; time: string }[],
+    created: { date: string; time: string; id?: string }[],
     skipped: string[],
     warnings: ApiWarning[],
   ): BookingResult =>
@@ -297,11 +297,11 @@ export function ServiceBookingForm({
   const bookSingle = async (p: Paciente) => {
     const row = rows[0];
     try {
-      const { warnings } = await crearSesion(
+      const { data, warnings } = await crearSesion(
         { patientId: p.id, serviceId, date: row.date, time: normalizeTime(row.time), channel: CHANNEL },
         center,
       );
-      const created = [{ date: row.date, time: row.time }];
+      const created = [{ date: row.date, time: row.time, id: data.id }];
       onBooked({ patient: p, dates: [row.date], done: true, result: resultOf(p, created, [], warnings) });
     } catch (err) {
       toast.error(t("toasts.bookFailed", { message: apiErrorLabel(err, tRoot) }));
@@ -310,7 +310,7 @@ export function ServiceBookingForm({
 
   const bookSeries = async (p: Paciente) => {
     const groups = groupByTime(rows);
-    const created: { date: string; time: string }[] = [];
+    const created: { date: string; time: string; id?: string }[] = [];
     let createdCount = 0;
     const skipped: string[] = [];
     const warnings: ApiWarning[] = [];
@@ -322,7 +322,7 @@ export function ServiceBookingForm({
           center,
         );
         const list = Array.isArray(res.data.creadas) ? res.data.creadas : [];
-        const made = list.flatMap((s) => (s.date ? [{ date: String(s.date).slice(0, 10), time: s.time ?? g.time }] : []));
+        const made = list.flatMap((s) => (s.date ? [{ date: String(s.date).slice(0, 10), time: s.time ?? g.time, id: s.id }] : []));
         createdCount += list.length;
         created.push(...made);
         // The BE only counts what it skipped (a date the patient already has the service on); the dates

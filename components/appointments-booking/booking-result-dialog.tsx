@@ -11,6 +11,7 @@ import { formatTime12 } from "@/lib/format/time12";
 import { buildAppointmentSheetHtml } from "@/lib/agenda/booking/appointment-sheet";
 import { useSheetItems } from "@/hooks/use-sheet-items";
 import type { BookingResult, BookingResultItem } from "@/lib/agenda/booking/booking-result";
+import { SendScheduleSmsButton } from "./send-schedule-sms-button";
 import { DateTile } from "./date-tile";
 
 type Format = ReturnType<typeof useFormatter>;
@@ -168,6 +169,7 @@ export function BookingResultDialog({ result, onClose }: { result: BookingResult
           primary={{ label: t("print"), onClick: print }}
           onCancel={onClose}
           cancelLabel={t("close")}
+          extra={<SendScheduleSmsButton result={result} centerId={center.id} />}
         />
 
       </DialogContent>

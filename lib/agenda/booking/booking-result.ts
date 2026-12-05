@@ -8,6 +8,9 @@ export interface BookingResultItem {
   doctor?: string | null;
   /** The moved appointment's old day; `time` absent when it had none (the date alone is shown). */
   from?: { date: string; time?: string };
+  /** The appointment (medical) or session (service) id — «Enviar por SMS» needs it; absent on a
+   * moved item (not offered there). */
+  id?: string;
 }
 
 export interface BookingResult {
@@ -70,7 +73,7 @@ export function serviceBookingResult(input: {
   patient: BookingResult["patient"];
   center: BookingResult["center"];
   serviceName: string;
-  created: { date: string; time: string }[];
+  created: { date: string; time: string; id?: string }[];
   skipped: BookingResult["skipped"];
   warnings: string[];
 }): BookingResult {
@@ -83,6 +86,7 @@ export function serviceBookingResult(input: {
       time: resultTime(c.time),
       typeName: input.serviceName,
       kind: "service",
+      id: c.id,
     })),
     skipped: input.skipped,
     warnings: input.warnings,
@@ -95,6 +99,7 @@ export interface UpcomingAppointmentForPrint {
   kind: "medical" | "service";
   typeName: string;
   doctor?: string | null;
+  id?: string;
 }
 
 /**
@@ -116,6 +121,7 @@ export function upcomingBookingResult(input: {
       typeName: a.typeName,
       kind: a.kind,
       doctor: a.kind === "medical" ? (a.doctor ?? null) : undefined,
+      id: a.id,
     })),
     skipped: [],
     warnings: [],
@@ -129,7 +135,7 @@ export function upcomingBookingResult(input: {
 export function trainBookingResult(input: {
   patient: BookingResult["patient"];
   center: BookingResult["center"];
-  sessions: ReadonlyArray<{ serviceId: string; date: string; time: string | null }>;
+  sessions: ReadonlyArray<{ serviceId: string; date: string; time: string | null; id?: string }>;
   serviceName: (id: string) => string;
   fallbackTime: (date: string) => string;
   warnings: string[];
@@ -145,6 +151,7 @@ export function trainBookingResult(input: {
         time: resultTime(s.time || input.fallbackTime(date)),
         typeName: input.serviceName(s.serviceId),
         kind: "service" as const,
+        id: s.id,
       };
     }),
     skipped: [],

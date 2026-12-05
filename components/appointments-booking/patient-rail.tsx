@@ -14,6 +14,7 @@ import { formatTime12 } from "@/lib/format/time12";
 import { useCan } from "@/hooks/use-can";
 import { useResource } from "@/hooks/use-resource";
 import { useBookingResult } from "@/components/appointments-booking/booking-result-provider";
+import { SendScheduleSmsButton } from "@/components/appointments-booking/send-schedule-sms-button";
 import type { PatientAppointments } from "@/hooks/use-patient-appointments";
 import { railActions, type PatientAppointment, type RailActions } from "@/lib/agenda/booking/patient-appointments";
 import type { BookingKind } from "@/lib/agenda/booking/url-state";
@@ -83,21 +84,24 @@ export function PatientRail({
   const nowTime = nowTimePR();
   const [cancelling, setCancelling] = React.useState<string | null>(null);
   const { show: showResult } = useBookingResult();
+  const upcomingResult = () =>
+    patient
+      ? upcomingBookingResult({
+          patient: resultPatient(patient),
+          center: resultCenter(centerInfo),
+          appointments: data.upcoming.map((a) => ({
+            date: a.date,
+            time: a.time,
+            kind: a.kind,
+            typeName: typeLookup(a.kind, a.typeId)?.name ?? t(a.kind === "medical" ? "kindMedical" : "kindService"),
+            doctor: a.withLabel,
+            id: a.id,
+          })),
+        })
+      : null;
   const printUpcoming = () => {
-    if (!patient) return;
-    showResult(
-      upcomingBookingResult({
-        patient: resultPatient(patient),
-        center: resultCenter(centerInfo),
-        appointments: data.upcoming.map((a) => ({
-          date: a.date,
-          time: a.time,
-          kind: a.kind,
-          typeName: typeLookup(a.kind, a.typeId)?.name ?? t(a.kind === "medical" ? "kindMedical" : "kindService"),
-          doctor: a.withLabel,
-        })),
-      }),
-    );
+    const result = upcomingResult();
+    if (result) showResult(result);
   };
 
   const card = (a: PatientAppointment, past: boolean) => (
@@ -143,10 +147,13 @@ export function PatientRail({
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-xs font-medium text-muted-foreground">{t("upcoming")}</h3>
           {patient && data.upcoming.length > 0 && (
-            <Button type="button" size="xs" variant="ghost" onClick={printUpcoming}>
-              <HugeiconsIcon icon={PrinterIcon} className="size-3.5" />
-              {t("printUpcoming")}
-            </Button>
+            <div className="flex items-center gap-1">
+              <Button type="button" size="xs" variant="ghost" onClick={printUpcoming}>
+                <HugeiconsIcon icon={PrinterIcon} className="size-3.5" />
+                {t("printUpcoming")}
+              </Button>
+              <SendScheduleSmsButton result={upcomingResult()!} centerId={centerInfo?.id ?? center} size="xs" variant="ghost" />
+            </div>
           )}
         </div>
         {/* What is loaded shows while the rest loads (e.g. sessions after a center switch), so a moving

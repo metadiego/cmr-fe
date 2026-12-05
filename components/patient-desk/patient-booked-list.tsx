@@ -7,6 +7,7 @@ import { PencilEdit01Icon, PrinterIcon } from "@hugeicons/core-free-icons";
 
 import { useAppointmentLabel } from "@/components/appointments-booking/patient-rail";
 import { useBookingResult } from "@/components/appointments-booking/booking-result-provider";
+import { SendScheduleSmsButton } from "@/components/appointments-booking/send-schedule-sms-button";
 import type { PatientAppointments } from "@/hooks/use-patient-appointments";
 import type { PatientAppointment } from "@/lib/agenda/booking/patient-appointments";
 import { labelText } from "@/lib/lifecycle/stage-labels";
@@ -53,20 +54,20 @@ export function PatientBookedList({
   const tRoot = useTranslations();
   const label = useAppointmentLabel();
   const { show: showResult } = useBookingResult();
-  const printUpcoming = () =>
-    showResult(
-      upcomingBookingResult({
-        patient,
-        center: resultCenter(centerInfo),
-        appointments: data.upcoming.map((a) => ({
-          date: a.date,
-          time: a.time,
-          kind: a.kind,
-          typeName: nameOf(a),
-          doctor: a.withLabel,
-        })),
-      }),
-    );
+  const upcomingResult = () =>
+    upcomingBookingResult({
+      patient,
+      center: resultCenter(centerInfo),
+      appointments: data.upcoming.map((a) => ({
+        date: a.date,
+        time: a.time,
+        kind: a.kind,
+        typeName: nameOf(a),
+        doctor: a.withLabel,
+        id: a.id,
+      })),
+    });
+  const printUpcoming = () => showResult(upcomingResult());
   const permissions = [...MOVE_PERMISSIONS, EDIT_BOOKING_PERMISSION] as const;
   const held = useResource<HeldCenters>(
     () =>
@@ -97,10 +98,18 @@ export function PatientBookedList({
           {data.upcoming.length > 0 && <span className="tabular-nums"> · {data.upcoming.length}</span>}
         </h3>
         {data.upcoming.length > 0 && (
-          <Button type="button" size="xs" variant="ghost" onClick={printUpcoming}>
-            <HugeiconsIcon icon={PrinterIcon} className="size-3.5" />
-            {t("printAppointments")}
-          </Button>
+          <div className="flex items-center gap-1">
+            <Button type="button" size="xs" variant="ghost" onClick={printUpcoming}>
+              <HugeiconsIcon icon={PrinterIcon} className="size-3.5" />
+              {t("printAppointments")}
+            </Button>
+            <SendScheduleSmsButton
+              result={upcomingResult()}
+              centerId={centerInfo?.id ?? center}
+              size="xs"
+              variant="ghost"
+            />
+          </div>
         )}
       </div>
       {data.failed.map((k) => (
