@@ -8,6 +8,7 @@ import { Message01Icon } from "@hugeicons/core-free-icons";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Field } from "@/components/kit/form-dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useSubmit } from "@/components/kit/use-submit";
@@ -36,16 +37,30 @@ export function SendScheduleSmsButton({
   const { can } = useCan();
   const [open, setOpen] = React.useState(false);
   const [phone, setPhone] = React.useState("");
+  // Staff told us flat out they are not sure the phone on file is right (owner, 05-dic-2026): the
+  // checkbox forces a conscious look at the number before anything goes out, every time — it does not
+  // yet persist a "verified" flag (no BE field for that today; that is future auto-registration work).
+  const [confirmed, setConfirmed] = React.useState(false);
 
   const items = result.items.flatMap((i) => (i.id ? [{ kind: i.kind, id: i.id }] : []));
   const patientId = result.patient.id;
+  const knownPhone = result.patient.phone ?? "";
+
+  // Prefilled from the patient's own number every time the popover opens, never once at mount
+  // (`result` is rebuilt on each render by the callers, so a stale closure would show nothing).
+  const openPopover = (o: boolean) => {
+    if (o) {
+      setPhone(knownPhone);
+      setConfirmed(false);
+    }
+    setOpen(o);
+  };
 
   const { submitting, submit } = useSubmit(
     () => sendScheduleSms({ patientId: patientId!, items, phone: phone.trim() || undefined }, centerId ?? undefined),
     {
       onSuccess: (r) => {
         setOpen(false);
-        setPhone("");
         if (r.status === "enviada") toast.success(t("smsSent", { phone: r.destination ?? "" }));
         else if (r.status === "pendiente") toast.warning(t("smsQueued"));
         else toast.error(t("smsFailed", { message: r.error ?? "" }));
@@ -57,7 +72,7 @@ export function SendScheduleSmsButton({
   if (!can("notifications.create") || !patientId || items.length === 0) return null;
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={openPopover}>
       <PopoverTrigger asChild>
         <Button type="button" size={size} variant={variant}>
           <HugeiconsIcon icon={Message01Icon} className={size === "xs" ? "size-3.5" : "size-4"} />
@@ -74,7 +89,11 @@ export function SendScheduleSmsButton({
             disabled={submitting}
           />
         </Field>
-        <Button type="button" className="mt-3 w-full" onClick={() => submit()} disabled={submitting}>
+        <label className="mt-2 flex items-start gap-2 text-sm">
+          <Checkbox checked={confirmed} onCheckedChange={(v) => setConfirmed(v === true)} disabled={submitting} />
+          {t("smsConfirmPhone")}
+        </label>
+        <Button type="button" className="mt-3 w-full" onClick={() => submit()} disabled={submitting || !confirmed}>
           <HugeiconsIcon icon={Message01Icon} className="size-4" />
           {t("sendSms")}
         </Button>

@@ -15,8 +15,9 @@ export interface BookingResultItem {
 
 export interface BookingResult {
   mode: "booked" | "moved" | "upcoming";
-  /** `id` lets the printed sheet add the patient's other appointments on the same days. */
-  patient: { id?: string; name: string; record?: string | null };
+  /** `id` lets the printed sheet add the patient's other appointments on the same days. `phone` is
+   * the one on file — «Enviar por SMS» prefills it, staff can still override before sending. */
+  patient: { id?: string; name: string; record?: string | null; phone?: string | null };
   center: { id?: string; name: string; phone?: string | null; address?: string | null };
   items: BookingResultItem[];
   skipped: { date: string; reason: string }[];
@@ -54,11 +55,18 @@ export function resultTime(time: string): string {
   return `${h.padStart(2, "0")}:${m.slice(0, 2).padStart(2, "0")}`;
 }
 
-/** The patient as the result names them: display name and record (none = null, never invented). */
+/** The patient as the result names them: display name, record and phone (none = null, never invented). */
 export function resultPatient(
-  p: { id?: string; firstName: string; lastName: string | null; displayName?: string | null; medicalRecordNumber?: string | null },
+  p: {
+    id?: string;
+    firstName: string;
+    lastName: string | null;
+    displayName?: string | null;
+    medicalRecordNumber?: string | null;
+    phone?: string | null;
+  },
 ): BookingResult["patient"] {
-  return { ...(p.id ? { id: p.id } : {}), name: patientName(p), record: p.medicalRecordNumber ?? null };
+  return { ...(p.id ? { id: p.id } : {}), name: patientName(p), record: p.medicalRecordNumber ?? null, phone: p.phone ?? null };
 }
 
 /** The booking center's printout header; a missing field is null (omitted), an unknown center blank. */

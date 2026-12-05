@@ -81,7 +81,7 @@ export function TherapyBookingForm({
   onBooked,
 }: {
   /** The desk's patient; absent (the header's «Agendar servicio») = picked here, as in Citas. */
-  patient?: { id: string; name: string; record?: string | null };
+  patient?: { id: string; name: string; record?: string | null; phone?: string | null };
   center: string | undefined;
   defaultDate: string;
   /** Ticked on open when the patient has sessions of it left. */
@@ -99,7 +99,8 @@ export function TherapyBookingForm({
   const { show: showResult } = useBookingResult();
   const [picked, setPicked] = React.useState<Paciente | null>(null);
   const patient =
-    givenPatient ?? (picked ? { id: picked.id, name: patientName(picked), record: picked.medicalRecordNumber ?? null } : null);
+    givenPatient ??
+    (picked ? { id: picked.id, name: patientName(picked), record: picked.medicalRecordNumber ?? null, phone: picked.phone ?? null } : null);
 
   // ---- Catalogues: names, per-area services, the booking center, the patient's balance.
   const servRes = useResource<Servicio[]>(() => getServicios(center), [center]);
@@ -295,7 +296,7 @@ export function TherapyBookingForm({
     onSuccess: ({ sessions, warnings, timeOf }) => {
       showResult(
         trainBookingResult({
-          patient: { id: patient?.id, name: patient?.name ?? "", record: patient?.record ?? null },
+          patient: { id: patient?.id, name: patient?.name ?? "", record: patient?.record ?? null, phone: patient?.phone ?? null },
           center: { id: centerInfo?.id, name: centerInfo?.name ?? "", phone: centerInfo?.phone ?? null, address: centerInfo?.address ?? null },
           sessions: sessions.map((s) => ({ serviceId: s.serviceId, date: String(s.date), time: s.time, id: s.id })),
           serviceName,
@@ -462,7 +463,7 @@ export function TherapyBookingForm({
               nameOf={appointmentName}
               visitDates={new Set(rowDates)}
               center={center}
-              patient={{ id: patient.id, name: patient.name, record: patient.record ?? null }}
+              patient={{ id: patient.id, name: patient.name, record: patient.record ?? null, phone: patient.phone ?? null }}
               centerInfo={
                 centerInfo && { id: centerInfo.id, name: centerInfo.name, phone: centerInfo.phone ?? null, address: centerInfo.address ?? null }
               }
