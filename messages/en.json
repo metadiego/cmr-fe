@@ -8071,6 +8071,7 @@
     "liveNoData": "No data",
     "liveFilterAll": "All",
     "liveOnHold": "On hold",
+    "liveRings": "{count, plural, one {# ring} other {# rings}}",
     "lagBehind": "hasn't sent calls in {minutes} min",
     "lagOk": "up to date · last call {minutes} min ago",
     "status": {

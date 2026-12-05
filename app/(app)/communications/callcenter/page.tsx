@@ -66,6 +66,15 @@ export default function CallcenterPage() {
       setRefreshKey((k) => k + 1); // also nudges the calls table's own useResource key
     },
   });
+  // cmr-be #852: a second, lighter event for a pure live-state change (ringing→talking, hold toggled)
+  // that never touches the CDR — only the live panel needs to refetch, not the whole screen.
+  useCitaStream({
+    centroId: null,
+    entidad: "llamada_en_vivo",
+    path: "/api/v2/callcenter/stream",
+    debounceMs: 1000,
+    onInvalidate: refreshLive,
+  });
 
   if (ready && !can("callcenter.read")) {
     return <PageContainer className="text-center text-sm text-muted-foreground">{t("noPermission")}</PageContainer>;
@@ -97,6 +106,8 @@ export default function CallcenterPage() {
         <CallcenterPbxSelector value={pbx} onChange={setPbx} />
       </div>
 
+      <CallcenterLivePanel calls={live} />
+
       <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
         <div className="min-w-0 space-y-4">
           {statsState.kind === "loading" && <LoadingPanel rows={3} />}
@@ -127,7 +138,6 @@ export default function CallcenterPage() {
         </div>
 
         <div className="space-y-4 lg:sticky lg:top-4 lg:self-start">
-          <CallcenterLivePanel calls={live} />
           <Callcenter3cxPanel from={today.from} refreshKey={refreshKey} />
         </div>
       </div>

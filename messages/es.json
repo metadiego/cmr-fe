@@ -8071,6 +8071,7 @@
     "liveNoData": "Sin datos",
     "liveFilterAll": "Todas",
     "liveOnHold": "En espera",
+    "liveRings": "{count, plural, one {# timbre} other {# timbres}}",
     "lagBehind": "no manda llamadas desde hace {minutes} min",
     "lagOk": "al día · última llamada hace {minutes} min",
     "status": {
