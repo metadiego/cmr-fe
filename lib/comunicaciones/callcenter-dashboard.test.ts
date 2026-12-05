@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { callbackNumberOf, callcenterTabParams, canCallBack, formatMinSec, isLiveRowStale, pbxParam, quickRange } from "./callcenter-dashboard.ts";
+import { callbackNumberOf, callcenterTabParams, canCallBack, filterLiveCalls, formatMinSec, isLiveRowStale, pbxParam, quickRange } from "./callcenter-dashboard.ts";
 
 test("callcenterTabParams: answered/missed/all map straight through", () => {
   assert.deepEqual(callcenterTabParams("answered"), { tab: "answered" });
@@ -102,4 +102,19 @@ test("canCallBack: a MISSED saliente call (they didn't pick up) IS callable back
 test("canCallBack: no number at all (blank or missing) is never callable back", () => {
   assert.equal(canCallBack({ from: null, toNumber: null, address: "entrante", status: "contestada" }), false);
   assert.equal(canCallBack({ from: "  ", toNumber: null, address: "entrante", status: "contestada" }), false);
+});
+
+test("filterLiveCalls: 'all' returns every row, including the old per-extension feed's", () => {
+  const rows = [{ direction: "entrante" }, { direction: null }, { direction: "saliente" }];
+  assert.deepEqual(filterLiveCalls(rows, "all"), rows);
+});
+
+test("filterLiveCalls: a direction filter keeps only its own rows", () => {
+  const rows = [{ direction: "entrante" }, { direction: "saliente" }, { direction: "entrante" }];
+  assert.deepEqual(filterLiveCalls(rows, "entrante"), [{ direction: "entrante" }, { direction: "entrante" }]);
+});
+
+test("filterLiveCalls: an old per-extension row (no direction) never matches a specific filter", () => {
+  const rows = [{ direction: null }, { direction: "interna" }];
+  assert.deepEqual(filterLiveCalls(rows, "interna"), [{ direction: "interna" }]);
 });

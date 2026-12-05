@@ -50,6 +50,16 @@ export function isLiveRowStale(agentReportedAt: string, now: Date, staleAfterMin
   return now.getTime() - ts > staleAfterMinutes * 60_000;
 }
 
+export type LiveDirectionFilter = "all" | "entrante" | "saliente" | "interna";
+
+/** Client-side lens over the live panel's own rows (handoff en-vivo-por-llamada) — never a server
+ *  query, the panel already has every row. A row from the old per-extension feed carries no
+ *  `direction` and only ever matches "all". */
+export function filterLiveCalls<T extends { direction: string | null }>(calls: T[], filter: LiveDirectionFilter): T[] {
+  if (filter === "all") return calls;
+  return calls.filter((c) => c.direction === filter);
+}
+
 // Phase 3 (handoff-callcenter-devolver-y-grabaciones): the switchboard split is the main difference
 // from the legacy screen — its KPIs count only the UCM (132, matching exactly); ours used to add the
 // 3CX in by default (198). "all" keeps today's combined behaviour; "ucm-bayamon" is the new default.

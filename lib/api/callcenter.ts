@@ -107,14 +107,33 @@ export function listCalls(params: ListCallsParams, centroId?: string | null): Pr
   return apiFetchPaged<Call>(`/callcenter/calls?${sp.toString()}`, {}, centroId);
 }
 
+// cmr-be #851, handoff en-vivo-por-llamada: one row per CALL, not per extension — two simultaneous
+// calls on the same extension or queue are two rows, and a row disappears on its own once the call
+// ends (no more "libre" row). `callKey`/`toNumber`/`direction`/`channel`/`staffId`.../`onHold` are
+// hand-typed ahead of `gen:api` (verified directly against cmr-be's LlamadaEnVivoEntity + the
+// api-ingles field map, not just the handoff's prose — same due diligence as `Call` above).
+// `extension` is "-" when nobody has taken the call yet; rows from the old per-extension feed carry
+// `callKey: null` and show degraded (no direction/toNumber/rings/onHold of their own).
 export type LiveCall = {
   id: string;
   pbx: string;
   extension: string;
+  callKey: string | null;
   status: string;
   from: string | null;
+  toNumber: string | null;
+  direction: "entrante" | "saliente" | "interna" | null;
+  channel: string;
+  rings: number;
+  onHold: boolean;
+  startedAt: string | null;
   elapsedSeconds: number;
   agentReportedAt: string;
+  staffId: string | null;
+  staffName: string | null;
+  patientId: string | null;
+  patientName: string | null;
+  patientRecord: string | null;
   clinicId: string | null;
   clinicName?: string | null;
 };

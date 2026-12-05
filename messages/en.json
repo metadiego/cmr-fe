@@ -8069,6 +8069,8 @@
     "extension": "Extension {extension}",
     "liveStatus": "{status} · {seconds}s",
     "liveNoData": "No data",
+    "liveFilterAll": "All",
+    "liveOnHold": "On hold",
     "lagBehind": "hasn't sent calls in {minutes} min",
     "lagOk": "up to date · last call {minutes} min ago",
     "status": {
