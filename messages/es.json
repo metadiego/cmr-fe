@@ -4446,6 +4446,10 @@
     "nuevaPlantilla": "Nueva plantilla",
     "nuevaPlantillaHelp": "Crea una plantilla de notificación saliente (WhatsApp, SMS, email o impresa).",
     "plantillaCreada": "Plantilla creada",
+    "editarPlantilla": "Editar plantilla",
+    "plantillaActualizada": "Plantilla actualizada",
+    "variablesHint": "Clic en una variable para insertarla en el cuerpo.",
+    "charCount": "{count, plural, one {# carácter} other {# caracteres}}",
     "idiomaHint": "Opcional. Si lo dejas vacío, el backend usa el idioma por defecto.",
     "pageHelp": "Canal interno (alertas en vivo), notificaciones enviadas y plantillas salientes, en un solo lugar.",
     "tab": {

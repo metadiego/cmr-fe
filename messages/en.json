@@ -4446,6 +4446,10 @@
     "nuevaPlantilla": "New template",
     "nuevaPlantillaHelp": "Create an outbound notification template (WhatsApp, SMS, email or print).",
     "plantillaCreada": "Template created",
+    "editarPlantilla": "Edit template",
+    "plantillaActualizada": "Template updated",
+    "variablesHint": "Click a variable to insert it into the body.",
+    "charCount": "{count, plural, one {# character} other {# characters}}",
     "idiomaHint": "Optional. If left empty, the backend uses the default language.",
     "pageHelp": "Internal channel (live alerts), sent notifications and outbound templates, in one place.",
     "tab": {

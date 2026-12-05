@@ -166,6 +166,23 @@ export function crearPlantilla(payload: CreatePlantillaPayload, clinicId?: strin
   }, clinicId);
 }
 
+// Edit a template's body/subject/active flag (cmr-be #843, handoff addendum sms-citas-agendadas,
+// 05-dic-2026). Permission `notifications.config` in the template's own center; read-only center → 403.
+// The request body genuinely uses the BE's internal Spanish field names (UpdatePlantillaDto —
+// asunto/cuerpo/activo — not yet englishified, unlike the rest of this entity): verified directly
+// against cmr-be src/modules/notificaciones/dto/notificacion.dto.ts, not just the handoff's prose.
+// The response keeps the entity's English shape, same as `listPlantillas`.
+export function actualizarPlantilla(
+  id: string,
+  patch: { asunto?: string; cuerpo?: string; activo?: boolean },
+  clinicId?: string,
+): Promise<{ previous: Plantilla; current: Plantilla }> {
+  return apiFetch(`/communications/notifications/templates/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(patch),
+  }, clinicId);
+}
+
 // SSE de la campana (via fetch stream; EventSource no puede mandar Authorization).
 // onEvent se llama por cada frame → el consumidor refetchea. Abortar para desconectar.
 export async function subscribeAlertas(opts: {
