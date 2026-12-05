@@ -7556,6 +7556,7 @@
       "sendSms": "Enviar por SMS",
       "smsPhone": "Números (precargado el del paciente)",
       "smsPhonesHint": "Puede añadir otros separados por coma; no cambia el número del paciente.",
+      "smsConfirmOwnPhone": "Confirmo que {phone} es el teléfono propio del paciente",
       "sendSmsTo": "Enviar a {n} números",
       "smsPhonePlaceholder": "787-000-0000",
       "smsSent": "SMS enviado a {phone}",

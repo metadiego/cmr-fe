@@ -1,27 +1,21 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { useTranslations } from "next-intl"
-import { toast } from "sonner"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Message01Icon } from "@hugeicons/core-free-icons"
+import * as React from "react";
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Message01Icon } from "@hugeicons/core-free-icons";
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Field } from "@/components/kit/form-dialog"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
-import { useSubmit } from "@/components/kit/use-submit"
-import { useCan } from "@/hooks/use-can"
-import {
-  sendScheduleSms,
-  type ScheduleSmsResult,
-} from "@/lib/api/comunicaciones"
-import type { BookingResult } from "@/lib/agenda/booking/booking-result"
-import { parseSmsPhones } from "@/lib/agenda/booking/sms-phones"
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field } from "@/components/kit/form-dialog";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useSubmit } from "@/components/kit/use-submit";
+import { useCan } from "@/hooks/use-can";
+import { sendScheduleSms, type ScheduleSmsResult } from "@/lib/api/comunicaciones";
+import type { BookingResult } from "@/lib/agenda/booking/booking-result";
+import { ownPhoneToCertify, parseSmsPhones } from "@/lib/agenda/booking/sms-phones";
 
 /**
  * «Enviar por SMS» (handoff sms-citas-agendadas, cmr-be #840): one shared piece for both the
@@ -36,97 +30,80 @@ export function SendScheduleSmsButton({
   size = "default",
   variant = "outline",
 }: {
-  result: BookingResult
-  centerId?: string | null
+  result: BookingResult;
+  centerId?: string | null;
   /** The compact lists (patient rail, «Ya agendadas») want it the size of their own row buttons. */
-  size?: React.ComponentProps<typeof Button>["size"]
-  variant?: React.ComponentProps<typeof Button>["variant"]
+  size?: React.ComponentProps<typeof Button>["size"];
+  variant?: React.ComponentProps<typeof Button>["variant"];
 }) {
-  const t = useTranslations("appointmentsBooking.result")
-  const { can } = useCan()
-  const [open, setOpen] = React.useState(false)
-  const [phone, setPhone] = React.useState("")
+  const t = useTranslations("appointmentsBooking.result");
+  const { can } = useCan();
+  const [open, setOpen] = React.useState(false);
+  const [phone, setPhone] = React.useState("");
+  // The owner's order (05-dic-2026): before anything goes out, staff certify that the first number is
+  // the patient's OWN phone — the number that will later be trusted for phone self-check-in. Required
+  // on every send; the BE does not persist the certification yet (asked of cmr-be, no field invented).
+  const [confirmed, setConfirmed] = React.useState(false);
 
-  const items = result.items.flatMap((i) =>
-    i.id ? [{ kind: i.kind, id: i.id }] : []
-  )
-  const patientId = result.patient.id
-  const knownPhone = result.patient.phone ?? ""
+  const items = result.items.flatMap((i) => (i.id ? [{ kind: i.kind, id: i.id }] : []));
+  const patientId = result.patient.id;
+  const knownPhone = result.patient.phone ?? "";
+  const phones = parseSmsPhones(phone);
+  const ownPhone = ownPhoneToCertify(phones, knownPhone);
 
   // Prefilled from the patient's own number every time the popover opens, never once at mount
   // (`result` is rebuilt on each render by the callers, so a stale closure would show nothing).
   const openPopover = (o: boolean) => {
-    if (o) setPhone(knownPhone)
-    setOpen(o)
-  }
-
-  const phones = parseSmsPhones(phone)
+    if (o) {
+      setPhone(knownPhone);
+      setConfirmed(false);
+    }
+    setOpen(o);
+  };
 
   const { submitting, submit } = useSubmit(
     async () => {
       // One send per number, in order; an empty field falls back to the patient's own number (BE).
       // A number that errors is reported on its own and does not stop the others.
-      const targets: (string | undefined)[] =
-        phones.length > 0 ? phones : [undefined]
-      const results: ScheduleSmsResult[] = []
+      const targets: (string | undefined)[] = phones.length > 0 ? phones : [undefined];
+      const results: ScheduleSmsResult[] = [];
       for (const p of targets) {
         try {
-          results.push(
-            await sendScheduleSms(
-              { patientId: patientId!, items, phone: p },
-              centerId ?? undefined
-            )
-          )
+          results.push(await sendScheduleSms({ patientId: patientId!, items, phone: p }, centerId ?? undefined));
         } catch (e) {
-          if (targets.length === 1) throw e
-          const message = e instanceof Error ? e.message : String(e)
-          results.push({
-            status: "fallida",
-            destination: p ?? null,
-            body: "",
-            providerReference: null,
-            error: `${p}: ${message}`,
-            skipped: [],
-          })
+          if (targets.length === 1) throw e;
+          const message = e instanceof Error ? e.message : String(e);
+          results.push({ status: "fallida", destination: p ?? null, body: "", providerReference: null, error: `${p}: ${message}`, skipped: [] });
         }
       }
-      return results
+      return results;
     },
     {
       onSuccess: (results) => {
-        setOpen(false)
+        setOpen(false);
         for (const r of results) {
-          if (r.status === "enviada")
-            toast.success(t("smsSent", { phone: r.destination ?? "" }))
-          else if (r.status === "pendiente") toast.warning(t("smsQueued"))
-          else toast.error(t("smsFailed", { message: r.error ?? "" }))
+          if (r.status === "enviada") toast.success(t("smsSent", { phone: r.destination ?? "" }));
+          else if (r.status === "pendiente") toast.warning(t("smsQueued"));
+          else toast.error(t("smsFailed", { message: r.error ?? "" }));
         }
-        const skipped = results[0]?.skipped.length ?? 0
-        if (skipped > 0) toast.message(t("smsSkipped", { n: skipped }))
+        const skipped = results[0]?.skipped.length ?? 0;
+        if (skipped > 0) toast.message(t("smsSkipped", { n: skipped }));
       },
-    }
-  )
+    },
+  );
 
-  if (!can("notifications.create") || !patientId || items.length === 0)
-    return null
+  if (!can("notifications.create") || !patientId || items.length === 0) return null;
 
   return (
     <Popover open={open} onOpenChange={openPopover}>
       <PopoverTrigger asChild>
         <Button type="button" size={size} variant={variant}>
-          <HugeiconsIcon
-            icon={Message01Icon}
-            className={size === "xs" ? "size-3.5" : "size-4"}
-          />
+          <HugeiconsIcon icon={Message01Icon} className={size === "xs" ? "size-3.5" : "size-4"} />
           {t("sendSms")}
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-72">
-        <Field
-          label={t("smsPhone")}
-          hint={t("smsPhonesHint")}
-          htmlFor="schedule-sms-phone"
-        >
+        <Field label={t("smsPhone")} hint={t("smsPhonesHint")} htmlFor="schedule-sms-phone">
           <Input
             id="schedule-sms-phone"
             value={phone}
@@ -135,18 +112,17 @@ export function SendScheduleSmsButton({
             disabled={submitting}
           />
         </Field>
-        <Button
-          type="button"
-          className="mt-3 w-full"
-          onClick={() => submit()}
-          disabled={submitting}
-        >
+        {ownPhone && (
+          <label className="mt-2 flex items-start gap-2 text-sm">
+            <Checkbox checked={confirmed} onCheckedChange={(v) => setConfirmed(v === true)} disabled={submitting} />
+            <span>{t("smsConfirmOwnPhone", { phone: ownPhone })}</span>
+          </label>
+        )}
+        <Button type="button" className="mt-3 w-full" onClick={() => submit()} disabled={submitting || !ownPhone || !confirmed}>
           <HugeiconsIcon icon={Message01Icon} className="size-4" />
-          {phones.length > 1
-            ? t("sendSmsTo", { n: phones.length })
-            : t("sendSms")}
+          {phones.length > 1 ? t("sendSmsTo", { n: phones.length }) : t("sendSms")}
         </Button>
       </PopoverContent>
     </Popover>
-  )
+  );
 }
