@@ -4,8 +4,7 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { setSelfCheckInEnabled } from "@/lib/api/self-check-in";
-import { getPanelConfiguracion } from "@/lib/api/configuracion-panel";
+import { setSelfCheckInEnabled, getSelfCheckInSettings } from "@/lib/api/self-check-in";
 import { apiErrorMessage } from "@/lib/api/errors";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -18,9 +17,9 @@ interface Props {
 type Estado = { kind: "loading" } | { kind: "ok"; enabled: boolean } | { kind: "fail" };
 
 // Whether the center's patient self check-in (QR → "Llegué") is on. Born false per center
-// (cmr-be's SelfCheckInSettings), switched here and read from the same source
-// `useSelfCheckInEnabled` uses (`configuracion/panel`'s `selfCheckInEnabled` item) — the BE's
-// settings route is write-only, no dedicated read. Mount with key={centerId}.
+// (cmr-be's SelfCheckInSettings), switched here and read from the same GET /self-check-in/settings
+// `useSelfCheckInEnabled` uses (cmr-be #844) — one source for both, instead of this page reading the
+// general config panel while the desk reads something else. Mount with key={centerId}.
 export function SelfCheckInSettings({ centerId, canEdit }: Props) {
   const t = useTranslations("aparienciaCorporativa");
   const [estado, setEstado] = React.useState<Estado>({ kind: "loading" });
@@ -28,11 +27,11 @@ export function SelfCheckInSettings({ centerId, canEdit }: Props) {
 
   React.useEffect(() => {
     let active = true;
-    getPanelConfiguracion(centerId)
-      .then((items) => {
+    getSelfCheckInSettings(centerId)
+      .then((rows) => {
         if (!active) return;
-        const item = items.find((i) => i.clave === "selfCheckInEnabled");
-        setEstado({ kind: "ok", enabled: item?.valor === true });
+        const row = rows.find((r) => r.clinicId === centerId);
+        setEstado({ kind: "ok", enabled: row?.selfCheckInEnabled === true });
       })
       .catch(() => active && setEstado({ kind: "fail" }));
     return () => {

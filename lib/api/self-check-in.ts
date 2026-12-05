@@ -26,9 +26,21 @@ export interface SelfCheckInSettingsResult {
   current: boolean;
 }
 
-// Configuración → Apariencia. No dedicated read (see use-self-check-in-enabled.ts); the BE merges
-// into the center's preferences and echoes `previous` back, so a caller that needs to revert never
-// has to have backed it up separately.
+export interface SelfCheckInSetting {
+  clinicId: string;
+  selfCheckInEnabled: boolean;
+}
+
+// The switch per center, for the desk (cmr-be #844, handoff icono-autoregistro-oculto): permission
+// `frontdesk.read`, deliberately NOT `settings.panel` — see use-self-check-in-enabled.ts for why that
+// distinction is the whole point of this endpoint.
+export function getSelfCheckInSettings(centerId?: string): Promise<SelfCheckInSetting[]> {
+  const qs = centerId ? `?centerIds=${encodeURIComponent(centerId)}` : "";
+  return apiFetch<SelfCheckInSetting[]>(`/self-check-in/settings${qs}`, {}, centerId);
+}
+
+// Configuración → Apariencia. The BE merges into the center's preferences and echoes `previous`
+// back, so a caller that needs to revert never has to have backed it up separately.
 export function setSelfCheckInEnabled(centerId: string, enabled: boolean): Promise<SelfCheckInSettingsResult> {
   return apiFetch<SelfCheckInSettingsResult>(
     "/self-check-in/settings",
