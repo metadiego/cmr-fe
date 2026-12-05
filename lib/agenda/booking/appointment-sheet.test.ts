@@ -51,14 +51,16 @@ test("appointment sheet: one compact line per day with its date, time and servic
   assert.match(html, /<div class="service">CONSULTA NUEVA<\/div>/);
 });
 
-test("appointment sheet: several appointments on one day share one date tile, each with its time", () => {
+test("appointment sheet: several appointments on one day share one date tile and the day's first time", () => {
   const second = { ...base.rows[0], time: "14:30", service: "TERAPIA PRP" };
   const other = { ...base.rows[0], weekday: "vie", day: "11", dateLong: "viernes, 11 de diciembre de 2026", time: "9:30" };
   const html = buildAppointmentSheetHtml({ ...base, rows: [base.rows[0], second, other] });
   assert.equal(html.match(/<li class="day">/g)?.length, 2);
-  assert.equal(html.match(/<div class="appt">/g)?.length, 3);
+  assert.equal(html.match(/<div class="appt">/g)?.length, 2);
   assert.equal(html.match(/<span class="dn">9<\/span>/g)?.length, 1);
-  assert.match(html, /<div class="time">11:00<\/div>.*<div class="time">14:30<\/div>.*<div class="time">9:30<\/div>/);
+  assert.match(html, /<div class="time">11:00<\/div><div class="what"><div class="service">CONSULTA NUEVA, TERAPIA PRP<\/div>/);
+  assert.doesNotMatch(html, /14:30/);
+  assert.match(html, /<div class="time">9:30<\/div>/);
 });
 
 test("appointment sheet: doctor and the moved-from line only when there is one (never a blank)", () => {
@@ -98,20 +100,20 @@ test("appointment sheet: a long list flows into two columns so it fits on fewer 
   assert.match(APPOINTMENT_SHEET_CSS, /ol\.cols\{column-count:2/);
 });
 
-test("appointment sheet: services at the same time share one line; a doctor's row keeps its own", () => {
+test("appointment sheet: a day's services share ONE line at its first time; a doctor's row keeps its own", () => {
   const r = base.rows[0];
   const rows = [
     { ...r, time: "8:00", service: "LÁSER" },
     { ...r, time: "8:00", service: "PEMF" },
     { ...r, time: "9:00", service: "EMTT" },
+    { ...r, time: "9:00", service: "LÁSER" },
     { ...r, time: "8:00", service: "CONSULTA", doctor: "Dra. López" },
   ];
   const lines = dayLines(rows);
   assert.deepEqual(
     lines.map((l) => [l.time, l.service, l.doctor ?? null]),
     [
-      ["8:00", "LÁSER, PEMF", null],
-      ["9:00", "EMTT", null],
+      ["8:00", "LÁSER, PEMF, EMTT", null],
       ["8:00", "CONSULTA", "Dra. López"],
     ],
   );
@@ -121,12 +123,12 @@ test("appointment sheet: services at the same time share one line; a doctor's ro
 
 test("appointment sheet: two columns are counted in printed lines, not days", () => {
   const r = base.rows[0];
-  // 4 days × 5 distinct times = 20 lines > TWO_COLUMNS_FROM, with only 4 days.
+  // 4 days × 5 consults (each with its doctor, so each its own line) = 20 lines > TWO_COLUMNS_FROM.
   const rows = [1, 2, 3, 4].flatMap((d) =>
-    ["7:00", "8:00", "9:00", "10:00", "11:00"].map((time) => ({ ...r, day: String(d), dateLong: `day ${d}`, time })),
+    ["7:00", "8:00", "9:00", "10:00", "11:00"].map((time) => ({ ...r, day: String(d), dateLong: `day ${d}`, time, doctor: "Dr. X" })),
   );
   assert.match(buildAppointmentSheetHtml({ ...base, rows }), /<ol class="cols">/);
-  // The same sessions all at one time per day: 4 lines, one column.
-  const joined = rows.map((x) => ({ ...x, time: "8:00" }));
-  assert.match(buildAppointmentSheetHtml({ ...base, rows: joined }), /<ol>/);
+  // The same sessions as plain services: one line per day, 4 lines, one column.
+  const plain = rows.map((x) => ({ ...x, doctor: null, service: `S ${x.time}` }));
+  assert.match(buildAppointmentSheetHtml({ ...base, rows: plain }), /<ol>/);
 });

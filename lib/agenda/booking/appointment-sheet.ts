@@ -74,23 +74,25 @@ function apptHtml(r: AppointmentSheetRow): string {
 }
 
 /**
- * The lines a day prints: services at the same time share one line ("8:00 a. m. LÁSER, PEMF"), so a
- * treatment day of five sessions reads as two lines, not five. A row with a doctor or a moved-from note
- * keeps its own line, so that detail stays next to the service it belongs to.
+ * The lines a day prints. All of a day's services go on ONE line at the day's first time (owner,
+ * 05-dic-2026): once the patient is in, staff rotate them through every area, so a second time on the
+ * same day would only make them wait for nothing. A service already listed that day is not repeated.
+ * A row with a doctor (a consult) or a moved-from note keeps its own line and time, so that detail stays
+ * next to what it belongs to. The rows arrive sorted by time, so the first service is the earliest.
  */
 export function dayLines(rows: AppointmentSheetRow[]): AppointmentSheetRow[] {
   const lines: AppointmentSheetRow[] = [];
-  const byTime = new Map<string, AppointmentSheetRow>();
+  let services: AppointmentSheetRow | undefined;
+  const listed = new Set<string>();
   for (const r of rows) {
-    const plain = !r.doctor && !r.movedFrom;
-    const shared = plain ? byTime.get(r.time) : undefined;
-    if (shared) {
-      shared.service = `${shared.service}, ${r.service}`;
+    if (r.doctor || r.movedFrom) {
+      lines.push({ ...r });
       continue;
     }
-    const line = { ...r };
-    lines.push(line);
-    if (plain) byTime.set(r.time, line);
+    if (listed.has(r.service)) continue;
+    listed.add(r.service);
+    if (services) services.service = `${services.service}, ${r.service}`;
+    else lines.push((services = { ...r }));
   }
   return lines;
 }
