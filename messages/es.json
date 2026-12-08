@@ -2945,6 +2945,9 @@
       "expired": "Vial n.º {number} vencido: descartar",
       "remnantVisit": "Resto del vial"
     },
+    "included": {
+      "withService": "Incluido con {service}"
+    },
     "notServeHelp": "El paciente llegó y se fue sin ser atendido. Indica el motivo: la sesión queda cancelada y la llegada se conserva."
   },
   "programarCitas": {
@@ -4116,7 +4119,10 @@
       "startStepHint": "60 = solo en punto, como la hoja del call center. Vacío = cualquier hora del día. No cambia la duración.",
       "startStepAny": "Cualquier hora",
       "sessionUnit": "Qué es una sesión",
-      "sessionUnitHint": "Vial: la dosis de cada visita decide. Abrir un vial gasta una sesión; usar el resto del vial del paciente no gasta ninguna."
+      "sessionUnitHint": "Vial: la dosis de cada visita decide. Abrir un vial gasta una sesión; usar el resto del vial del paciente no gasta ninguna.",
+      "includesService": "Incluye el servicio",
+      "includesServiceNone": "Ninguno",
+      "includesServiceHint": "El día que el paciente tenga una visita viva o asistida de este servicio, la visita del servicio incluido no descuenta paquete y no numera sesión."
     },
     "primaryPackageRuleRow": "Por renglón (cada paquete cuenta su propia sesión)",
     "primaryPackageRuleMostDelivered": "El que tiene más entregas (p. ej. MLS sobre el ancla HILT)",

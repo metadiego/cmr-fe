@@ -70,6 +70,7 @@ export function FilaSesion({
   servicio,
   tablero,
   fecha,
+  includedWith = null,
   optionsByCol,
   saldoDosis,
   centro,
@@ -94,6 +95,10 @@ export function FilaSesion({
   servicio?: Servicio;
   tablero: string;
   fecha: string;
+  /** Name of the OTHER service that includes this one (cmr-be #855), when this row's own, blank
+   * session number is because of a live/attended visit of that service the same day — patient-desk
+   * only; defaults off for the deprecated board and other callers that do not pass it. */
+  includedWith?: string | null;
   optionsByCol: Record<string, Opcion[]>;
   saldoDosis: PendienteEntrega[];
   centro?: string;
@@ -256,10 +261,19 @@ export function FilaSesion({
       // shows what is left of the vial opened in their name. The unit comes from the dose column's render.
       const vial = servicio?.sessionUnit === "vial";
       const doseUnit = colsRender.map((x) => (x.kind === "col" ? (x.col.render as { writeBinding?: string; unidad?: string } | null) : null)).find((r) => r?.writeBinding === "sesion.doseAmount")?.unidad;
+      const sinNumero = v == null || v === "";
       return (
         <span className="inline-flex flex-wrap items-center gap-1.5">
           <SesionesCell
-            display={isRemnantVisit(sesion, servicio?.sessionUnit) ? t("vial.remnantVisit") : v == null || v === "" ? "—" : String(v)}
+            display={
+              isRemnantVisit(sesion, servicio?.sessionUnit)
+                ? t("vial.remnantVisit")
+                : sinNumero && includedWith
+                  ? t("included.withService", { service: includedWith })
+                  : sinNumero
+                    ? "—"
+                    : String(v)
+            }
             servicio={servicio}
             pacienteId={sesion?.patientId}
             centro={centro}

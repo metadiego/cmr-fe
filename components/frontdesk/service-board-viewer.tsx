@@ -56,6 +56,7 @@ export function ServiceBoardViewer({
             name={servicio.name}
             color={servicio.color}
             service={data.servicesById.get(servicio.id)}
+            servicesById={data.servicesById}
             board={board}
             definition={data.serviceDefinition}
             sessionsById={data.sessionsById}

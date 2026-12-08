@@ -17,6 +17,7 @@ import {
 } from "@/lib/api/tablero"
 import { flowColumns, renderColumns } from "@/lib/frontdesk/board-columns"
 import { doseBalanceForRow, patientsNeedingDoseBalance } from "@/lib/frontdesk/dose-balance"
+import { includingVisit } from "@/lib/frontdesk/included-visit"
 import {
   blockColumns,
   hideServiceStatus,
@@ -52,6 +53,10 @@ interface Props {
   // when the rows stay (dimmed) so they can be reopened (BE #508).
   cancelledOnly?: boolean
   service: Service | undefined
+  // Every service of the center (cmr-be #855, «incluye el servicio»): used to find which OTHER
+  // service, if any, includes this one — so an attended row with no session number can say
+  // "Incluido con <ese servicio>" instead of a bare dash.
+  servicesById: Map<string, Service>
   board: ServiceBoard | undefined
   definition: BoardDefinition | null
   sessionsById: Map<string, Session>
@@ -81,6 +86,7 @@ export function ServiceSessionsTable({
   concluded = false,
   cancelledOnly = false,
   service,
+  servicesById,
   board,
   definition,
   sessionsById,
@@ -136,6 +142,21 @@ export function ServiceSessionsTable({
   const rows = React.useMemo(
     () => (board?.rows ?? []).filter((r) => ids.has(r.id)),
     [board, ids]
+  )
+
+  // cmr-be #855, «incluye el servicio»: the OTHER service (if any) whose includesServiceSlug points
+  // at this one — e.g. this table is Láser Intravenoso, includingService is Nano AER.
+  const includingService = React.useMemo(
+    () => Array.from(servicesById.values()).find((s) => s.includesServiceSlug === slug) ?? null,
+    [servicesById, slug]
+  )
+  const daySessions = React.useMemo(() => Array.from(sessionsById.values()), [sessionsById])
+  const includedWithFor = React.useCallback(
+    (session: Session | undefined) => {
+      if (!includingService) return null
+      return includingVisit(session ?? null, includingService.id, daySessions) ? includingService.name : null
+    },
+    [includingService, daySessions]
   )
 
   // Options of the editable selects / datalists of THIS service (e.g. the dose products).
@@ -311,6 +332,7 @@ export function ServiceSessionsTable({
                   servicio={service}
                   tablero={slug}
                   fecha={date}
+                  includedWith={includedWithFor(sessionsById.get(row.id))}
                   optionsByCol={options}
                   saldoDosis={doseBalanceForRow(pendingByPatient, sessionsById.get(row.id)?.patientId)}
                   centro={centerId}

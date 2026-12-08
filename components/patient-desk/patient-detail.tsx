@@ -457,6 +457,7 @@ export function PatientDetail({
                 concluded={serviceConcluded(x.service)}
                 cancelledOnly={serviceCancelledOnly(x.service)}
                 service={data.servicesById.get(x.service.serviceId)}
+                servicesById={data.servicesById}
                 board={data.boardsBySlug[x.service.slug]}
                 definition={data.serviceDefinition}
                 sessionsById={data.sessionsById}

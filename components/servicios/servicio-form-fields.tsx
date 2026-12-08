@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
-import { getGruposFacturacion, type GrupoFacturacion } from "@/lib/api/servicios";
+import { getGruposFacturacion, getServicios, type GrupoFacturacion, type Servicio } from "@/lib/api/servicios";
 import { useResource } from "@/hooks/use-resource";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -75,6 +75,41 @@ export function SessionUnitSelect({ id, value, onChange }: { id?: string; value:
         <SelectContent>
           <SelectItem value="visit">{t("sessionUnitVisit")}</SelectItem>
           <SelectItem value="vial">{t("sessionUnitVial")}</SelectItem>
+        </SelectContent>
+      </Select>
+    </Field>
+  );
+}
+
+// «Incluye el servicio» (cmr-be #855, handoff servicio-que-incluye-otro: Nano AER incluye Láser
+// Intravenoso). Lista los servicios del MISMO centro, excluido él mismo (no puede incluirse a sí
+// mismo). El BE ya hace el descuento/numeración con este dato — esto solo captura la elección.
+export function IncludesServiceSelect({
+  id,
+  value,
+  onChange,
+  centroId,
+  excludeSlug,
+}: {
+  id?: string;
+  value: string; // "" = ninguno
+  onChange: (slug: string) => void;
+  centroId: string;
+  excludeSlug?: string;
+}) {
+  const t = useTranslations("servicios");
+  const { state } = useResource<Servicio[]>(() => (centroId ? getServicios(centroId) : Promise.resolve([])), [centroId]);
+  const servicios = (state.kind === "ok" ? state.data : []).filter((s) => s.slug !== excludeSlug);
+  const NONE = "__none__";
+  return (
+    <Field label={t("field.includesService")} htmlFor={id} hint={t("field.includesServiceHint")}>
+      <Select value={value || NONE} onValueChange={(v) => onChange(v === NONE ? "" : v)}>
+        <SelectTrigger id={id} className="w-full"><SelectValue placeholder={t("field.includesServiceNone")} /></SelectTrigger>
+        <SelectContent>
+          <SelectItem value={NONE}>{t("field.includesServiceNone")}</SelectItem>
+          {servicios.map((s) => (
+            <SelectItem key={s.slug} value={s.slug}>{s.name}</SelectItem>
+          ))}
         </SelectContent>
       </Select>
     </Field>

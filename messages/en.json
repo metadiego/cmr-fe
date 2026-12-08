@@ -2945,6 +2945,9 @@
       "expired": "Vial no. {number} expired: discard",
       "remnantVisit": "Vial remnant"
     },
+    "included": {
+      "withService": "Included with {service}"
+    },
     "notServeHelp": "The patient arrived and left without being seen. Give the reason: the session is cancelled and the arrival is kept."
   },
   "programarCitas": {
@@ -4116,7 +4119,10 @@
       "startStepHint": "60 = on the hour only, like the call-center sheet. Empty = any slot of the day. It does not change the duration.",
       "startStepAny": "Any time",
       "sessionUnit": "What a session is",
-      "sessionUnitHint": "Vial: each visit's dose decides. Opening a vial spends a session; using the patient's remnant spends none."
+      "sessionUnitHint": "Vial: each visit's dose decides. Opening a vial spends a session; using the patient's remnant spends none.",
+      "includesService": "Includes the service",
+      "includesServiceNone": "None",
+      "includesServiceHint": "The day the patient has a live or attended visit of this service, the visit of the included service charges no package and gets no session number."
     },
     "primaryPackageRuleRow": "Per row (each package counts its own session)",
     "primaryPackageRuleMostDelivered": "The one with the most delivered (e.g. MLS over the HILT anchor)",
