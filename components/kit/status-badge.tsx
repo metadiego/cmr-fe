@@ -58,6 +58,11 @@ const TONE: Record<string, Tone> = {
   fallida: "destructive",
   ocupada: "warning",
   desconocido: "secondary",
+  // patient duplicate guard rules (cmr-be #857): refused = red, the rest need a look = amber
+  refuse: "destructive",
+  "needs-family-link": "warning",
+  "warn-phone": "warning",
+  "warn-name": "warning",
 };
 const LABEL_NS = {
   medicalStatus: "lifecycle.label.medical",
@@ -71,6 +76,7 @@ const LABEL_NS = {
   lifecycle: "lifecycle.stage",
   call: "callcenter.status",
   deskListBooking: "deskLists.status",
+  duplicateRule: "patients.duplicate.rule",
 } as const;
 
 export function StatusBadge({ kind, value }: { kind: keyof typeof LABEL_NS; value?: string | null }) {

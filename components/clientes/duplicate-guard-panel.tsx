@@ -1,0 +1,232 @@
+"use client";
+
+import * as React from "react";
+import { useFormatter, useTranslations } from "next-intl";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Alert02Icon } from "@hugeicons/core-free-icons";
+
+import type { DuplicateCheckResult, DuplicateMatch } from "@/lib/api/patient-duplicates";
+import { listRelationTypes, type RelationType } from "@/lib/api/patient-family";
+import { toastError } from "@/lib/api/errors";
+import { parseDayUTC } from "@/lib/format/fecha";
+import {
+  activeRelations,
+  moreCount,
+  phoneTail,
+  type DuplicateConflict,
+  type GuardLink,
+} from "@/lib/patients/duplicate-guard";
+import { useResource } from "@/hooks/use-resource";
+import { StatusBadge } from "@/components/kit/status-badge";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+// The duplicate guard inside the shared patient form (docs/specs/patient-duplicate-guard-handoff-fe.md):
+// the live list while typing, or, after a save answered 409, the step that 409 asks for. Render only;
+// the decisions are in lib/patients/duplicate-guard.ts and the state in hooks/use-duplicate-check.ts.
+
+const TITLE_KEY = {
+  refused: "refused",
+  "needs-link": "needs_family_link",
+  possible: "possible",
+} as const;
+
+const HELP_KEY = {
+  refused: "refusedHelp",
+  "needs-link": "needsLinkHelp",
+  possible: "possibleHelp",
+} as const;
+
+export function DuplicateGuardPanel({
+  live,
+  conflict,
+  links,
+  onLink,
+  onAcknowledge,
+  acknowledgeDisabled,
+  onPick,
+}: {
+  live: DuplicateCheckResult | null;
+  conflict: DuplicateConflict | null;
+  links: GuardLink[];
+  onLink: (relatedPatientId: string, relationTypeId: string) => void;
+  /** «Es otra persona, guardar»: acknowledge every shown match and save again. */
+  onAcknowledge: () => void;
+  acknowledgeDisabled: boolean;
+  /** «Usar este paciente» (create only): hand the existing patient to the host instead. */
+  onPick?: (id: string) => Promise<void>;
+}) {
+  const t = useTranslations("patients.duplicate");
+  if (conflict) {
+    return (
+      <ConflictStep
+        conflict={conflict}
+        links={links}
+        onLink={onLink}
+        onAcknowledge={onAcknowledge}
+        acknowledgeDisabled={acknowledgeDisabled}
+        onPick={onPick}
+      />
+    );
+  }
+  if (!live) return null;
+  return (
+    <div className="space-y-1 rounded-lg border px-4 py-3">
+      <p className="text-sm font-semibold text-foreground">{t("liveTitle")}</p>
+      <p className="text-xs text-muted-foreground">{t("liveHelp")}</p>
+      <MatchList matches={live.matches} total={live.total} />
+    </div>
+  );
+}
+
+function ConflictStep({
+  conflict,
+  links,
+  onLink,
+  onAcknowledge,
+  acknowledgeDisabled,
+  onPick,
+}: {
+  conflict: DuplicateConflict;
+  links: GuardLink[];
+  onLink: (relatedPatientId: string, relationTypeId: string) => void;
+  onAcknowledge: () => void;
+  acknowledgeDisabled: boolean;
+  onPick?: (id: string) => Promise<void>;
+}) {
+  const t = useTranslations("patients.duplicate");
+  const tRoot = useTranslations();
+  const [picking, setPicking] = React.useState<string | null>(null);
+  const { code, matches } = conflict;
+  // The relation catalogue is only needed where a relation can be chosen.
+  const wantsRelations =
+    code === "needs-link" || (code === "possible" && matches.some((m) => m.rule === "warn-phone"));
+  const { state: relState } = useResource<RelationType[] | null>(
+    () => (wantsRelations ? listRelationTypes() : Promise.resolve(null)),
+    [wantsRelations],
+  );
+  const relations = relState.kind === "ok" && relState.data ? activeRelations(relState.data) : [];
+  const relationLabel = (r: RelationType) => (tRoot.has(r.labelKey) ? tRoot(r.labelKey) : r.slug);
+
+  async function pick(id: string) {
+    if (!onPick) return;
+    setPicking(id);
+    try {
+      await onPick(id);
+    } catch (err) {
+      toastError(err, tRoot);
+    } finally {
+      setPicking(null);
+    }
+  }
+
+  return (
+    <div className="space-y-3">
+      <Alert variant={code === "refused" ? "destructive" : "warning"}>
+        <HugeiconsIcon icon={Alert02Icon} strokeWidth={2} />
+        <AlertTitle>{t(TITLE_KEY[code])}</AlertTitle>
+        <AlertDescription>{t(HELP_KEY[code])}</AlertDescription>
+      </Alert>
+      <div className="rounded-lg border px-4 py-1">
+        <MatchList
+          matches={matches}
+          total={conflict.total}
+          renderExtra={(m) => {
+            const linkable = m.rule === "needs-family-link" || (code === "possible" && m.rule === "warn-phone");
+            return (
+              <>
+                {code === "refused" && onPick && (
+                  <Button type="button" size="sm" variant="outline" disabled={!!picking} onClick={() => void pick(m.id)}>
+                    {t("useThis")}
+                  </Button>
+                )}
+                {linkable && code !== "refused" && (
+                  <div className="w-full">
+                    <Select
+                      value={links.find((l) => l.relatedPatientId === m.id)?.relationTypeId}
+                      onValueChange={(v) => onLink(m.id, v)}
+                      disabled={relState.kind !== "ok"}
+                    >
+                      <SelectTrigger
+                        className="w-full sm:w-64"
+                        aria-label={m.rule === "needs-family-link" ? t("relationLabel") : t("relationOptional")}
+                      >
+                        <SelectValue
+                          placeholder={m.rule === "needs-family-link" ? t("relationLabel") : t("relationOptional")}
+                        />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {relations.map((r) => (
+                          <SelectItem key={r.id} value={r.id}>
+                            {relationLabel(r)}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    {relState.kind === "fail" && (
+                      <p className="mt-1 text-xs text-destructive">{t("relationsFailed")}</p>
+                    )}
+                  </div>
+                )}
+              </>
+            );
+          }}
+        />
+      </div>
+      {code === "possible" && (
+        <Button type="button" variant="outline" disabled={acknowledgeDisabled} onClick={onAcknowledge}>
+          {t("otherPerson")}
+        </Button>
+      )}
+    </div>
+  );
+}
+
+function MatchList({
+  matches,
+  total,
+  renderExtra,
+}: {
+  matches: DuplicateMatch[];
+  total: number;
+  renderExtra?: (m: DuplicateMatch) => React.ReactNode;
+}) {
+  const t = useTranslations("patients.duplicate");
+  const format = useFormatter();
+  const more = moreCount(total, matches.length);
+  return (
+    <ul className="divide-y">
+      {matches.map((m) => {
+        // Names as stored: no re-casing (owner rule, CLAUDE.md rule 10).
+        const name = [m.firstName, m.lastName].filter(Boolean).join(" ");
+        const born = parseDayUTC(m.dateOfBirth);
+        const phone = phoneTail(m.phoneLast4);
+        return (
+          <li key={m.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm">{name || <span className="text-muted-foreground">—</span>}</p>
+              <p className="text-xs text-muted-foreground tabular-nums">
+                {[
+                  m.medicalRecordNumber ? t("record", { record: m.medicalRecordNumber }) : t("noRecord"),
+                  born ? t("born", { date: format.dateTime(born, "dayMonthYear") }) : null,
+                  phone ? t("phone", { phone }) : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            </div>
+            <StatusBadge kind="duplicateRule" value={m.rule} />
+            <Button type="button" size="sm" variant="ghost" asChild>
+              <a href={`/patients/${m.id}`} target="_blank" rel="noopener noreferrer">
+                {t("openRecord")}
+              </a>
+            </Button>
+            {renderExtra?.(m)}
+          </li>
+        );
+      })}
+      {more > 0 && <li className="py-2 text-xs text-muted-foreground tabular-nums">{t("more", { count: more })}</li>}
+    </ul>
+  );
+}

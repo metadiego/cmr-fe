@@ -2,14 +2,21 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 
 import {
+  acknowledgeAll,
+  activeRelations,
   duplicateCheckInput,
   duplicateCheckKey,
   duplicateConflict,
+  guardBlock,
+  guardIdentity,
   guardPayload,
+  liveCheckRequest,
   mergeAnswers,
   missingRelations,
   moreCount,
+  phoneTail,
 } from "./duplicate-guard.ts"
+import type { RelationType } from "../api/patient-family.ts"
 import { ApiError } from "../api/types.ts"
 import type { DuplicateMatch } from "../api/patient-duplicates.ts"
 import type { FormState } from "../../components/clientes/paciente-form-model.ts"
@@ -231,4 +238,161 @@ test("missingRelations keeps needs-family-link matches with no link", () => {
     missingRelations(ms, []).map((m) => m.id),
     ["a", "b"]
   )
+})
+
+test("duplicateCheckInput adds centerIds only when given and non-empty", () => {
+  const form = { ...EMPTY, nombres: "Ana" }
+  assert.deepEqual(duplicateCheckInput(form, undefined, ["c1"]), {
+    firstName: "Ana",
+    centerIds: ["c1"],
+  })
+  assert.deepEqual(duplicateCheckInput(form, undefined, []), {
+    firstName: "Ana",
+  })
+  assert.deepEqual(duplicateCheckInput(form, "p1", undefined), {
+    patientId: "p1",
+    firstName: "Ana",
+  })
+  // a center alone is still nothing to check
+  assert.equal(duplicateCheckInput(EMPTY, undefined, ["c1"]), null)
+})
+
+test("duplicateCheckKey ignores undefined entries", () => {
+  const a = { firstName: "Ana" }
+  assert.equal(
+    duplicateCheckKey(a, "c1"),
+    duplicateCheckKey({ ...a, patientId: undefined, phone: undefined }, "c1")
+  )
+})
+
+test("liveCheckRequest: no tenant, no check", () => {
+  const form = { ...EMPTY, nombres: "Ana", telefono: "7875550101" }
+  assert.equal(
+    liveCheckRequest({ form, tenant: undefined, sessionHasCenter: true }),
+    null
+  )
+  assert.equal(
+    liveCheckRequest({ form, tenant: "", sessionHasCenter: false }),
+    null
+  )
+  assert.equal(
+    liveCheckRequest({ form: EMPTY, tenant: "c1", sessionHasCenter: true }),
+    null
+  )
+})
+
+test("liveCheckRequest sends centerIds = [tenant] only when the session has no active center", () => {
+  const form = { ...EMPTY, nombres: "Ana" }
+  const withCenter = liveCheckRequest({ form, tenant: "c1", sessionHasCenter: true })
+  assert.deepEqual(withCenter?.input, { firstName: "Ana" })
+  const without = liveCheckRequest({ form, tenant: "c1", sessionHasCenter: false })
+  assert.deepEqual(without?.input, { firstName: "Ana", centerIds: ["c1"] })
+  // the key follows the tenant
+  const other = liveCheckRequest({ form, tenant: "c2", sessionHasCenter: true })
+  assert.notEqual(withCenter?.key, other?.key)
+})
+
+test("liveCheckRequest on an edit: sends patientId, skips when no guarded field changed", () => {
+  const initial = {
+    ...EMPTY,
+    nombres: "Ana",
+    apellidos: "Test",
+    telefono: "7875550101",
+    email: "a@example.test",
+  }
+  // only a non-guarded field changed (email, record) → nothing to check
+  assert.equal(
+    liveCheckRequest({
+      form: { ...initial, email: "b@example.test", record: "99" },
+      initial,
+      patientId: "p1",
+      tenant: "c1",
+      sessionHasCenter: true,
+    }),
+    null
+  )
+  // whitespace only is not a change
+  assert.equal(
+    liveCheckRequest({
+      form: { ...initial, nombres: " Ana " },
+      initial,
+      patientId: "p1",
+      tenant: "c1",
+      sessionHasCenter: true,
+    }),
+    null
+  )
+  const changed = liveCheckRequest({
+    form: { ...initial, telefono: "7875550199" },
+    initial,
+    patientId: "p1",
+    tenant: "c1",
+    sessionHasCenter: true,
+  })
+  assert.deepEqual(changed?.input, {
+    patientId: "p1",
+    firstName: "Ana",
+    lastName: "Test",
+    phone: "7875550199",
+  })
+})
+
+test("guardIdentity changes with names and phones only", () => {
+  const a = { ...EMPTY, nombres: "Ana", telefono: "1" }
+  assert.equal(guardIdentity(a), guardIdentity({ ...a, email: "x", record: "2" }))
+  assert.equal(guardIdentity(a), guardIdentity({ ...a, nombres: " Ana " }))
+  assert.notEqual(guardIdentity(a), guardIdentity({ ...a, apellidos: "Jr" }))
+  assert.notEqual(guardIdentity(a), guardIdentity({ ...a, whatsapp: "2" }))
+  assert.notEqual(guardIdentity(a), guardIdentity({ ...a, telefono: "3" }))
+})
+
+test("guardBlock: refused blocks, needs-link blocks until every relation is chosen", () => {
+  assert.equal(guardBlock(null, []), null)
+  assert.equal(
+    guardBlock({ code: "refused", matches: [match("a", "refuse")], total: 1 }, []),
+    "refused"
+  )
+  const needs = {
+    code: "needs-link" as const,
+    matches: [match("a", "needs-family-link"), match("b", "warn-phone")],
+    total: 2,
+  }
+  assert.equal(guardBlock(needs, []), "needsLink")
+  assert.equal(
+    guardBlock(needs, [{ relatedPatientId: "a", relationTypeId: "r" }]),
+    null
+  )
+  // a possible duplicate never blocks the save button (its own button re-sends)
+  assert.equal(
+    guardBlock({ code: "possible", matches: [match("a", "warn-name")], total: 1 }, []),
+    null
+  )
+})
+
+test("acknowledgeAll acknowledges every shown match", () => {
+  assert.deepEqual(acknowledgeAll([match("a", "warn-name"), match("b", "warn-phone")]), {
+    acknowledged: ["a", "b"],
+    links: [],
+  })
+})
+
+test("activeRelations keeps active types in sortOrder", () => {
+  const rt = (id: string, sortOrder: number, active = true): RelationType => ({
+    id,
+    slug: id,
+    labelKey: `patients.relation.${id}`,
+    inverseSlug: id,
+    active,
+    sortOrder,
+  })
+  assert.deepEqual(
+    activeRelations([rt("c", 3), rt("a", 1), rt("x", 0, false), rt("b", 2)]).map((r) => r.id),
+    ["a", "b", "c"]
+  )
+})
+
+test("phoneTail shows only the last four digits", () => {
+  assert.equal(phoneTail("1234"), "…1234")
+  assert.equal(phoneTail(null), null)
+  assert.equal(phoneTail(""), null)
 })

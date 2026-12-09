@@ -1541,6 +1541,44 @@
       "cancelBody": "The move to {center} will not happen. Write why.",
       "cancelled": "Move cancelled",
       "resolved": "{who}: {reason}"
+    },
+    "duplicate": {
+      "refused": "A patient with this name and this phone already exists.",
+      "needs_family_link": "An almost identical patient has the same phone: say how they are related.",
+      "possible": "This patient may already exist.",
+      "liveTitle": "Similar patients in this center",
+      "liveHelp": "Check the list before saving: the patient may already exist.",
+      "refusedHelp": "It cannot be saved. If it is another person with the same name (father and son), add JR or SR, or the middle name.",
+      "needsLinkHelp": "To save, say what this patient is to each one (for example, child).",
+      "possibleHelp": "If it is another person, save anyway. If they share the phone because they are family, you can set the relation.",
+      "relationLabel": "This patient is their…",
+      "relationOptional": "Relative (optional)",
+      "relationsFailed": "The family relations could not be loaded.",
+      "openRecord": "Open record",
+      "useThis": "Use this patient",
+      "otherPerson": "It is another person, save",
+      "more": "and {count} more",
+      "record": "Record {record}",
+      "noRecord": "No record",
+      "born": "Born {date}",
+      "phone": "Phone {phone}",
+      "blockRefused": "This patient already exists: change the name or use the existing patient.",
+      "blockNeedsLink": "The family relation is missing.",
+      "rule": {
+        "refuse": "Duplicate",
+        "needs-family-link": "Relative",
+        "warn-phone": "Same phone",
+        "warn-name": "Similar name"
+      }
+    },
+    "relation": {
+      "child": "Child",
+      "parent": "Parent",
+      "spouse": "Spouse",
+      "sibling": "Sibling",
+      "grandchild": "Grandchild",
+      "grandparent": "Grandparent",
+      "other": "Other"
     }
   },
   "common": {

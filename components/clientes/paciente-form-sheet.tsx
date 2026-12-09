@@ -16,14 +16,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { todayPR } from "@/lib/format/fecha";
 
-import {
-  createPaciente,
-  updatePaciente,
-  getRecordDueno,
-  getConfigAltaPacientes,
-  type Paciente,
-  type RecordDueno,
-} from "@/lib/api/pacientes";
+import { createPaciente, updatePaciente, getPaciente, getConfigAltaPacientes, type Paciente, type RecordDueno } from "@/lib/api/pacientes";
 import { getMyCentros, type Centro } from "@/lib/api/centers";
 import { MedicoSelectField } from "@/components/clientes/medico-select-field";
 import { getActiveCentro, isClinicViewAll, setActiveCentro } from "@/lib/tenant";
@@ -31,6 +24,10 @@ import { createClinicReady, formCreateClinic } from "@/lib/create-clinic";
 import { ApiError } from "@/lib/api/types";
 import { patientFormBlock, patientFormMissing, type PatientFormField } from "@/lib/pacientes/patient-form-missing";
 import { useResource } from "@/hooks/use-resource";
+import { useRecordNumberCheck } from "@/hooks/use-record-number-check";
+import { useDuplicateCheck, useGuardSteps } from "@/hooks/use-duplicate-check";
+import { guardPayload, type GuardAnswers } from "@/lib/patients/duplicate-guard";
+import { DuplicateGuardPanel } from "./duplicate-guard-panel";
 import { Field } from "@/components/kit/field";
 import { FormSheet } from "@/components/kit/form-sheet";
 import { RequiredLegend } from "@/components/kit/required-mark";
@@ -113,59 +110,13 @@ export function PacienteFormSheet({
   );
   const req = (campo: keyof FormState) => requeridos.has(campo);
 
-  // ── Async duplicate check of the manual record number ──────────────────────
-  // Debounced 400 ms, keyed by tenant+record so a stale response never labels the current value; the
-  // "checking" spinner is DERIVED (no result yet for the key), never set synchronously in the effect.
-  const recordLimpio = form.record.trim();
-  const recordKey = `${tenant ?? ""}|${recordLimpio}`;
-  // No tenant yet (multi-center create): checking unscoped 400s / could accuse a duplicate from another
-  // center. recordKey includes the tenant (re-checks on centro change). Own record on edit: nothing to check.
-  const needsCheck =
-    open &&
-    !!recordLimpio &&
-    !!tenant &&
-    !(isEdit && recordLimpio === (paciente?.medicalRecordNumber ?? ""));
-  // res null = the check failed (silent: the BE re-validates on save with 409).
-  const [recordCheck, setRecordCheck] = React.useState<{
-    key: string;
-    res: RecordDueno | null;
-  } | null>(null);
-  React.useEffect(() => {
-    if (!needsCheck) return;
-    let cancel = false;
-    const timer = setTimeout(() => {
-      getRecordDueno(recordLimpio, tenant)
-        .then((res) => {
-          if (!cancel) setRecordCheck({ key: recordKey, res });
-        })
-        .catch(() => {
-          if (!cancel) setRecordCheck({ key: recordKey, res: null });
-        });
-    }, 400);
-    return () => {
-      cancel = true;
-      clearTimeout(timer);
-    };
-  }, [needsCheck, recordKey, recordLimpio, tenant]);
-
-  // Owner surfaced by the live check (only when it matches the CURRENT value),
-  // or by the BE's 409 on save (race fallback). Own record never counts.
-  const checkVigente =
-    recordCheck && recordCheck.key === recordKey ? recordCheck.res : null;
-  const checkingRecord =
-    needsCheck && (!recordCheck || recordCheck.key !== recordKey);
-  // The 409 fallback owner is KEYED by tenant+record: switching centro or editing the number invalidates it.
-  const [duenoServer, setDuenoServer] = React.useState<{
-    key: string;
-    dueno: NonNullable<RecordDueno["dueno"]>;
-  } | null>(null);
-  const duenoLive =
-    checkVigente?.dueno && checkVigente.dueno.id !== paciente?.id
-      ? checkVigente.dueno
-      : null;
-  const dueno =
-    duenoLive ?? (duenoServer?.key === recordKey ? duenoServer.dueno : null);
-  const recordDisponible = needsCheck && !!checkVigente && !dueno;
+  // Live duplicate check of the record number, and of the patient itself (names, phones) with its 409 steps.
+  const { recordLimpio, dueno, checkingRecord, recordDisponible, flagOwner, reset: resetRecord } = useRecordNumberCheck({
+    open, record: form.record, tenant, isEdit, own: paciente ? { id: paciente.id, record: paciente.medicalRecordNumber ?? null } : undefined,
+  });
+  const initial = React.useMemo(() => (paciente ? fromPaciente(paciente) : undefined), [paciente]);
+  const dup = useDuplicateCheck({ open, form, initial, patientId: paciente?.id, tenant });
+  const guard = useGuardSteps(form);
 
   function set<K extends keyof FormState>(k: K, v: FormState[K]) {
     setForm({ [k]: v } as Partial<FormState>);
@@ -180,8 +131,9 @@ export function PacienteFormSheet({
 
   // The form itself resets on open (useDialogForm); these are cleared on every close.
   function resetFormState() {
-    setRecordCheck(null);
-    setDuenoServer(null);
+    resetRecord();
+    dup.reset();
+    guard.reset();
     setEmailTouched(false);
   }
 
@@ -212,9 +164,20 @@ export function PacienteFormSheet({
     duplicateRecord: t("recordDuplicadoTitle"),
     checkingRecord: t("checkingRecord"),
   };
+  const tDup = useTranslations("patients.duplicate");
+  const guardReason = guard.block === "refused" ? tDup("blockRefused") : guard.block ? tDup("blockNeedsLink") : null;
 
-  async function save(): Promise<Paciente> {
-    const payload = toPayload(form);
+  // «Usar este paciente» after a refused duplicate: the host gets the EXISTING patient (create only).
+  async function pickExisting(id: string) {
+    const existing = await getPaciente(id, tenant);
+    onSaved(existing);
+    resetFormState();
+    onOpenChange(false);
+  }
+
+  // `answers` = the guard answers to send (defaults to the ones on screen; «Es otra persona» passes its own).
+  async function save(answers?: GuardAnswers): Promise<Paciente> {
+    const payload = { ...toPayload(form), ...guardPayload(answers ?? guard.answers) };
     if (isEdit) return updatePaciente(paciente!.id, payload, paciente!.clinicId ?? undefined);
     const saved = await createPaciente(payload, effectiveCentro || undefined);
     // Remember the chosen center so follow-up requests (e.g. opening the
@@ -239,9 +202,11 @@ export function PacienteFormSheet({
       if (dueno && typeof dueno === "object" && "firstName" in dueno) {
         // Race fallback: someone took the record between the live check and
         // the save — same big alert, keyed to this tenant+record.
-        setDuenoServer({ key: recordKey, dueno });
+        flagOwner(dueno);
         return true;
       }
+      // The duplicate guard's 409s: the step is shown in the form, no toast, nothing typed is lost.
+      if (guard.onError(err)) return true;
       if (err instanceof ApiError && err.code === "PACIENTE_CAMPOS_OBLIGATORIOS" && Array.isArray(err.data?.campos)) {
         // Name the fields (a center can require fields this form doesn't show).
         toast.error(t("camposFaltantes", { campos: (err.data.campos as string[]).join(", ") }));
@@ -264,8 +229,8 @@ export function PacienteFormSheet({
       onSubmit={() => submit()}
       submitting={submitting}
       missing={missingKeys.map(label)}
-      blocked={!!block}
-      reason={block ? blockReason[block] : null}
+      blocked={!!block || !!guard.block}
+      reason={block ? blockReason[block] : guardReason}
       extra={<RequiredLegend className="text-xs text-muted-foreground sm:mr-auto" />}
     >
       <div className="space-y-6 py-4">
@@ -408,6 +373,12 @@ export function PacienteFormSheet({
               />
             </Field>
           </Grid>
+          <DuplicateGuardPanel
+            live={dup.result} conflict={guard.conflict} links={guard.answers.links} onLink={guard.link}
+            onAcknowledge={() => void submit(guard.acknowledgeShown())}
+            acknowledgeDisabled={submitting || missingKeys.length > 0 || !!block}
+            onPick={isEdit ? undefined : pickExisting}
+          />
         </Section>
 
         <Section title={t("sectionClinical")} icon={Stethoscope02Icon}>
