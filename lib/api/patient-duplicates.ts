@@ -1,0 +1,59 @@
+import { apiFetch } from "./client"
+
+// POST /patients/duplicate-check (cmr-be, docs/specs/patient-duplicate-guard.md). Types are hand-written:
+// `npm run gen:api` could not run here (see the task report); they mirror the BE's GuardMatchView.
+
+/** Which rule a match triggered (strictest first): refuse > needs-family-link > warn-phone > warn-name. */
+export type DuplicateRule =
+  | "refuse"
+  | "needs-family-link"
+  | "warn-phone"
+  | "warn-name"
+
+export interface DuplicateMatch {
+  id: string
+  firstName: string | null
+  lastName: string | null
+  medicalRecordNumber: string | null
+  dateOfBirth: string | null
+  /** Only the last 4 digits of the phone that matched; the BE never sends a whole number. */
+  phoneLast4: string | null
+  rule: DuplicateRule
+  strength: "exact" | "middle-or-extra" | "typo" | null
+}
+
+/** The form fields being typed, with the patient body's v2 names. Blank = omitted. */
+export interface DuplicateCheckInput {
+  /** The patient being edited: the check then runs in its center. */
+  patientId?: string
+  firstName?: string
+  lastName?: string
+  dateOfBirth?: string
+  sex?: string
+  phone?: string
+  whatsapp?: string
+  homePhone?: string
+  officePhone?: string
+  /** Center to check in instead of the session one (exactly one readable center). */
+  centerIds?: string[]
+}
+
+export interface DuplicateCheckResult {
+  /** The first 10 matches, strictest first. */
+  matches: DuplicateMatch[]
+  /** How many there are in all. */
+  total: number
+}
+
+// `tenant` undefined → active center; a string → force that center. Never throws on a match: the answer
+// is the list (the 409 only comes from the save itself).
+export function checkDuplicates(
+  input: DuplicateCheckInput,
+  tenant?: string | null
+): Promise<DuplicateCheckResult> {
+  return apiFetch<DuplicateCheckResult>(
+    `/patients/duplicate-check`,
+    { method: "POST", body: JSON.stringify(input) },
+    tenant
+  )
+}

@@ -14,8 +14,17 @@ export type Paciente = components["schemas"]["PacienteEntity"] & {
   doctorName?: string | null
   doctorCenterName?: string | null
 }
-export type CreatePacientePayload = components["schemas"]["CreatePacienteDto"]
-export type UpdatePacientePayload = components["schemas"]["UpdatePacienteDto"]
+// The duplicate guard's two request fields (cmr-be, docs/specs/patient-duplicate-guard.md) are hand-added
+// until `npm run gen:api` runs against the new BE: the ids the person confirmed after a warning, and the
+// family links created with the save.
+export type PatientGuardFields = {
+  acknowledgedPatientIds?: string[]
+  familyLinks?: { relatedPatientId: string; relationTypeId: string }[]
+}
+export type CreatePacientePayload = components["schemas"]["CreatePacienteDto"] &
+  PatientGuardFields
+export type UpdatePacientePayload = components["schemas"]["UpdatePacienteDto"] &
+  PatientGuardFields
 
 export interface ListPacientesParams {
   page?: number
