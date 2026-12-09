@@ -1612,6 +1612,34 @@
       "cancelBody": "El pase a {center} no se hará. Escribe por qué.",
       "cancelled": "Pase cancelado",
       "resolved": "{who}: {reason}"
+    },
+    "duplicate": {
+      "refused": "Este paciente ya existe en el centro (mismo nombre y teléfono). Abra o agende el existente.",
+      "possible": "Puede que ya exista un paciente como este en el centro. Revise la lista; si no es ninguno, créelo igual.",
+      "needs_family_link": "Un paciente con un nombre muy parecido tiene este teléfono. Guárdelo como familiar de ese paciente.",
+      "liveTitle": "Puede que ya exista. Si es uno de estos, úselo en lugar de crear otro:",
+      "useExisting": "Abrir / agendar este paciente",
+      "record": "Récord {n}",
+      "noRecord": "Sin récord",
+      "phoneLast4": "Tel. …{n}",
+      "more": "Y {n} más.",
+      "createAnyway": "No es ninguno de estos, crear igual",
+      "saveAnyway": "No es ninguno de estos, guardar igual",
+      "familyHelp": "Elija de quién es familiar y la relación; se guarda enlazado.",
+      "familyOf": "Familiar de",
+      "relation": "Relación",
+      "relationPlaceholder": "Elija la relación",
+      "saveAsFamily": "Guardar como familiar",
+      "familyMissing": "Falta elegir el familiar y la relación."
+    },
+    "relation": {
+      "child": "Hijo/a",
+      "parent": "Padre/Madre",
+      "spouse": "Cónyuge",
+      "sibling": "Hermano/a",
+      "grandchild": "Nieto/a",
+      "grandparent": "Abuelo/a",
+      "other": "Otro"
     }
   },
   "common": {

@@ -1612,6 +1612,34 @@
       "cancelBody": "The move to {center} will not happen. Write why.",
       "cancelled": "Move cancelled",
       "resolved": "{who}: {reason}"
+    },
+    "duplicate": {
+      "refused": "This patient already exists in the clinic (same name and phone). Open or book the existing one.",
+      "possible": "A patient like this one may already exist in the clinic. Check the list; if it is none of them, create it anyway.",
+      "needs_family_link": "A patient with a very similar name has this phone. Save it as that patient's relative.",
+      "liveTitle": "This patient may already exist. If it is one of these, use it instead of creating another:",
+      "useExisting": "Open / book this patient",
+      "record": "Record {n}",
+      "noRecord": "No record",
+      "phoneLast4": "Phone …{n}",
+      "more": "And {n} more.",
+      "createAnyway": "It is none of these, create anyway",
+      "saveAnyway": "It is none of these, save anyway",
+      "familyHelp": "Choose whose relative this is and the relation; it is saved linked.",
+      "familyOf": "Relative of",
+      "relation": "Relation",
+      "relationPlaceholder": "Choose the relation",
+      "saveAsFamily": "Save as relative",
+      "familyMissing": "Choose the relative and the relation."
+    },
+    "relation": {
+      "child": "Child",
+      "parent": "Parent",
+      "spouse": "Spouse",
+      "sibling": "Sibling",
+      "grandchild": "Grandchild",
+      "grandparent": "Grandparent",
+      "other": "Other"
     }
   },
   "common": {
