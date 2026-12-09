@@ -34,7 +34,7 @@ Errores 409 al guardar: `{ error: { code, message, labelKey, matches, total } }`
 |---|---|
 | `PATIENT_DUPLICATE` | No se puede guardar. Muestra el paciente existente con **Abrir ficha** y **Agendar a este paciente**. Texto de ayuda: si es otra persona con el mismo nombre (padre e hijo), añadir JR/SR o el segundo nombre. |
 | `PATIENT_NEEDS_FAMILY_LINK` | Paso «Familiar de»: por cada paciente listado, elegir la relación (selector del catálogo, en el orden `sortOrder`). Reenviar con `familyLinks`. |
-| `PATIENT_POSSIBLE_DUPLICATE` | Aviso con la lista y dos acciones: **Es este paciente** (abrirlo) o **Es otra persona, guardar** (reenviar con `acknowledgedPatientIds` = los ids mostrados; basta con los 10 que llegan, los avisos más allá de 10 no bloquean). En `warn-phone` se ofrece, opcional, marcarlo como familiar. |
+| `PATIENT_POSSIBLE_DUPLICATE` | Aviso con la lista y dos acciones: **Es este paciente** (abrirlo) o **Es otra persona, guardar** (reenviar con `acknowledgedPatientIds` = los ids mostrados; basta con los 10 que llegan, los avisos más allá de 10 no bloquean). Los ids confirmados **se acumulan** entre reintentos (reenviar los de antes más los nuevos). En un 409, `total` cuenta lo que queda sin resolver, también lo que no bloquea: no mostrarlo como «faltan N por confirmar». En `warn-phone` se ofrece, opcional, marcarlo como familiar. |
 
 Si al reenviar vuelve un 409 con pacientes nuevos (otro los creó mientras tanto), se muestran solo esos.
 Un paciente enlazado como familiar en el mismo envío (`familyLinks`) cuenta como confirmado.
