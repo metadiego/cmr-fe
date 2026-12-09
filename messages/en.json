@@ -3156,7 +3156,8 @@
     "devoluciones": "Returns",
     "caja": "Cash count",
     "estadisticas": "Statistics",
-    "cuadreTotal": "Day total"
+    "cuadreTotal": "Day total",
+    "serviceBalance": "Service balance"
   },
   "inventario": {
     "prov": {

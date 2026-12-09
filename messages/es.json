@@ -3156,7 +3156,8 @@
     "devoluciones": "Devoluciones",
     "caja": "Cuadre de caja",
     "estadisticas": "Estadísticas",
-    "cuadreTotal": "Cuadre total"
+    "cuadreTotal": "Cuadre total",
+    "serviceBalance": "Saldo de servicios"
   },
   "inventario": {
     "prov": {
