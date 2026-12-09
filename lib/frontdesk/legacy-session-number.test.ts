@@ -35,3 +35,20 @@ test("sessionNumberChange describes a real change and ignores none", async () =>
   assert.equal(sessionNumberChange("11/12", "13/12"), null);
   assert.equal(sessionNumberChange("11/12", ""), null);
 });
+
+test("sessionNumberMessage picks the confirmation, the result and the refusals of the handoff", async () => {
+  const { sessionNumberMessage } = await import("./legacy-session-number.ts");
+  const lp = { from: null, to: "11/12", product: "Láser LI001", remainingBefore: 1, remainingAfter: 2, actorName: "Berkaira" };
+  const preview = sessionNumberMessage({ applied: false, wouldApply: true, from: null, labelParams: lp }, "preview", "12/12");
+  assert.equal(preview.key, "confirm");
+  assert.equal(preview.ok, true);
+  assert.equal(preview.params.from, "12/12"); // the screen's number fills a null `from`
+  assert.equal(sessionNumberMessage({ applied: false, wouldApply: true, labelParams: lp }, "preview", "—").key, "confirmNoFrom");
+  assert.equal(sessionNumberMessage({ applied: true, labelParams: lp }, "result", "12/12").key, "applied");
+  assert.equal(sessionNumberMessage({ applied: false, wouldApply: true, created: true, labelParams: lp }, "preview", "—").key, "confirmCreate");
+  assert.equal(sessionNumberMessage({ applied: true, created: true, labelParams: lp }, "result", "—").key, "created");
+  assert.equal(sessionNumberMessage({ applied: false, wouldApply: false, reason: "unsafe", detail: "package_closed" }, "preview", "1/2").key, "reason.unsafe.package_closed");
+  assert.equal(sessionNumberMessage({ applied: false, reason: "below_recorded" }, "result", "1/2").key, "reason.below_recorded");
+  const odd = sessionNumberMessage({ applied: false, reason: "something_new" }, "result", "1/2");
+  assert.deepEqual([odd.key, odd.ok], ["reason.generic", false]);
+});

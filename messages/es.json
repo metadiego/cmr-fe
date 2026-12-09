@@ -3096,23 +3096,6 @@
     },
     "notServeHelp": "El paciente llegó y se fue sin ser atendido. Indica el motivo: la sesión queda cancelada y la llegada se conserva.",
     "sessionChange": {
-      "title": "¿Cambiar la sesión?",
-      "body": "Vas a cambiar la sesión de este paciente de {from} a {to}. Esto corrige las sesiones que le quedan en su paquete (de {before} a {after}, contando la de hoy) y quedará registrado a tu nombre. ¿Confirmas?",
-      "bodyNoSession": "Vas a poner la sesión de este paciente en {to}. Su paquete quedará con {after} sesiones por dar, contando la de hoy, y quedará registrado a tu nombre. ¿Confirmas?",
-      "confirm": "Sí, cambiar la sesión",
-      "cancel": "Cancelar",
-      "applied": "Sesión cambiada a {to}: le quedan {after} sesiones, contando la de hoy. Quedó registrado a tu nombre.",
-      "notApplied": "La sesión NO se cambió: {reason}. El formato se imprime con el número escrito.",
-      "reason": {
-        "invalid_number": "el número no es válido",
-        "unsafe": "el paquete tiene devoluciones o traslados que no cuadran con ese número",
-        "below_recorded": "el sistema ya registró más sesiones que ese número",
-        "patient_has_invoices": "el paciente ya tiene facturas del sistema nuevo",
-        "patient_has_package": "el paciente ya tiene paquete del sistema nuevo",
-        "session_has_package": "la sesión ya está atada a un paquete",
-        "service_not_enabled": "el servicio no tiene activada esta corrección",
-        "no_product": "no se encontró el producto del paquete"
-      },
       "dialogTitle": "Cambiar número de sesión",
       "dialogHelp": "Escriba la sesión de hoy como n/m (por ejemplo 11/12). Se le pedirá confirmar antes de cambiar el paquete.",
       "current": "Sesión que muestra el sistema:",
@@ -3122,6 +3105,29 @@
       "same": "Es el mismo número que ya muestra el sistema.",
       "submit": "Cambiar sesión",
       "close": "Cerrar"
+    },
+    "sessionNumber": {
+      "title": "¿Cambiar la sesión?",
+      "confirmButton": "Sí, cambiar la sesión",
+      "cancel": "Cancelar",
+      "confirm": "Vas a cambiar la sesión de {from} a {to}. Esto corrige las sesiones que le quedan en su paquete {product} (de {remainingBefore} a {remainingAfter}) y quedará registrado a tu nombre ({actorName}). ¿Confirmas?",
+      "confirmNoFrom": "Vas a poner la sesión en {to}. Esto corrige las sesiones que le quedan en su paquete {product} (de {remainingBefore} a {remainingAfter}) y quedará registrado a tu nombre ({actorName}). ¿Confirmas?",
+      "confirmCreate": "Vas a registrar la sesión {to}: se crea el paquete {product} con {totalAfter} sesiones, {deliveredAfter} ya usadas (le quedan {remainingAfter}), y quedará registrado a tu nombre ({actorName}). ¿Confirmas?",
+      "applied": "Cambiaste la sesión de {from} a {to}. Al paquete {product} le quedan {remainingAfter} sesiones (antes {remainingBefore}). Quedó registrado a nombre de {actorName}.",
+      "appliedNoFrom": "Pusiste la sesión en {to}. Al paquete {product} le quedan {remainingAfter} sesiones (antes {remainingBefore}). Quedó registrado a nombre de {actorName}.",
+      "created": "Registraste la sesión {to}: se creó el paquete {product} con {totalAfter} sesiones; le quedan {remainingAfter}. Quedó registrado a nombre de {actorName}.",
+      "failed": "La sesión NO se cambió: {reason}.",
+      "reason": {
+        "invalid_number": "El número de sesión no es válido: debe ser entre 1 y el total.",
+        "unsafe": {
+          "exceeds_total": "No se cambió: con devoluciones o transferencias el paquete {product} quedaría con más sesiones usadas que compradas.",
+          "package_closed": "No se cambió: el paquete {product} está anulado, devuelto o reemplazado."
+        },
+        "below_recorded": "No se cambió: el sistema ya registró más sesiones atendidas en el paquete {product} que las que dice el número.",
+        "no_package": "No se cambió: el paciente no tiene un paquete activo de este servicio.",
+        "unchanged": "El paquete ya dice {to}; no hay nada que cambiar.",
+        "generic": "La sesión NO se cambió."
+      }
     }
   },
   "programarCitas": {
@@ -7063,7 +7069,12 @@
       "start_triage": "En triage",
       "start_consultation": "En consulta",
       "no_show": "No se presentó",
-      "portfolio_fill": "Cartera asignada"
+      "portfolio_fill": "Cartera asignada",
+      "package_session_number": "Sesión tecleada en el formato",
+      "package_session_number_undo": "Se deshizo la sesión tecleada",
+      "package_legacy_correction": "Corrección de paquete del legado",
+      "package_legacy_purchase": "Factura del legado anotada en el paquete",
+      "package_correction": "Corrección del paquete"
     },
     "field": {
       "estado": "Estado",
@@ -7114,7 +7125,8 @@
       "notUndoable": "Ese cambio no se puede deshacer"
     },
     "entity": {
-      "appointment": "Consulta"
+      "appointment": "Consulta",
+      "session_package": "Paquete de sesiones"
     }
   },
   "calendar": {

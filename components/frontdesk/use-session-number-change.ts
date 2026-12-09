@@ -4,20 +4,20 @@ import { useTranslations } from "next-intl";
 
 import { setLegacySessionNumber } from "@/lib/api/frontdesk-legacy-number";
 import { apiErrorMessage } from "@/lib/api/errors";
-import { parseLegacySessionNumber, sessionNumberChange } from "@/lib/frontdesk/legacy-session-number";
+import { parseLegacySessionNumber, sessionNumberMessage } from "@/lib/frontdesk/legacy-session-number";
 import { useConfirm } from "@/components/kit/confirm-host";
 
 export type SessionNotice = { ok: boolean; text: string };
 
 /**
- * Changes a session's number, n/m (owner, 9-dec-2026, session-number-always-applies). The same flow
- * serves every service and every place that shows the number: the session cell and the format dialog.
- * Nothing is sent unless the typed number differs from the one shown and the person confirms what it
- * changes; the BE records it under their name. Resolves to the notice to keep ON SCREEN, or null when
- * nothing was sent (no change, an invalid number, or a cancel).
+ * Changes a session's number, n/m, on any service (owner, 9-dec-2026; cmr-be #867,
+ * docs/specs/session-number-always-applies-handoff.md). One flow for the session cell and the format
+ * dialog: a dry run first, and if the BE would apply it, a confirmation built from what it would change
+ * (package, sessions left before → after, under whose name); then the real call. Resolves to the notice
+ * to keep ON SCREEN, or null when nothing was written and nothing needs saying (invalid input, cancel).
  */
 export function useSessionNumberChange() {
-  const t = useTranslations("frontdesk.sessionChange");
+  const t = useTranslations("frontdesk.sessionNumber");
   const confirm = useConfirm();
 
   return async function apply(
@@ -26,25 +26,24 @@ export function useSessionNumberChange() {
     typed: string,
     opts: { centerId?: string; reportId?: string } = {},
   ): Promise<SessionNotice | null> {
-    const change = sessionNumberChange(shown, typed);
     const parsed = parseLegacySessionNumber(typed);
-    if (!change || !parsed) return null;
-    const ok = await confirm({
-      title: t("title"),
-      description: change.from
-        ? t("body", { from: change.from, to: change.to, before: change.remainingBefore ?? 0, after: change.remainingAfter })
-        : t("bodyNoSession", { to: change.to, after: change.remainingAfter }),
-      confirmLabel: t("confirm"),
-      cancelLabel: t("cancel"),
-    });
-    if (!ok) return null;
+    if (!parsed) return null;
+    const body = { ...parsed, reportId: opts.reportId };
+    const say = (m: ReturnType<typeof sessionNumberMessage>): SessionNotice => ({ ok: m.ok, text: t(m.key, m.params) });
     try {
-      const result = await setLegacySessionNumber(sessionId, { ...parsed, reportId: opts.reportId }, opts.centerId);
-      if (result.applied) return { ok: true, text: t("applied", { to: change.to, after: change.remainingAfter }) };
-      const key = `reason.${result.reason ?? ""}`;
-      return { ok: false, text: t("notApplied", { reason: t.has(key) ? t(key) : (result.reason ?? "—") }) };
+      const preview = await setLegacySessionNumber(sessionId, { ...body, dryRun: true }, opts.centerId);
+      const asked = sessionNumberMessage(preview, "preview", shown);
+      if (!asked.ok) return say(asked); // a refusal: say why, nothing to confirm
+      const ok = await confirm({
+        title: t("title"),
+        description: t(asked.key, asked.params),
+        confirmLabel: t("confirmButton"),
+        cancelLabel: t("cancel"),
+      });
+      if (!ok) return null;
+      return say(sessionNumberMessage(await setLegacySessionNumber(sessionId, body, opts.centerId), "result", shown));
     } catch (err) {
-      return { ok: false, text: t("notApplied", { reason: apiErrorMessage(err) }) };
+      return { ok: false, text: t("failed", { reason: apiErrorMessage(err) }) };
     }
   };
 }

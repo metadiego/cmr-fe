@@ -3096,23 +3096,6 @@
     },
     "notServeHelp": "The patient arrived and left without being seen. Give the reason: the session is cancelled and the arrival is kept.",
     "sessionChange": {
-      "title": "Change the session?",
-      "body": "You are changing this patient's session from {from} to {to}. This corrects the sessions left in their package (from {before} to {after}, counting today's) and is recorded under your name. Confirm?",
-      "bodyNoSession": "You are setting this patient's session to {to}. Their package will have {after} sessions left, counting today's, and it is recorded under your name. Confirm?",
-      "confirm": "Yes, change the session",
-      "cancel": "Cancel",
-      "applied": "Session changed to {to}: {after} sessions left, counting today's. Recorded under your name.",
-      "notApplied": "The session was NOT changed: {reason}. The sheet prints with the number typed.",
-      "reason": {
-        "invalid_number": "the number is not valid",
-        "unsafe": "the package has refunds or transfers that do not add up with that number",
-        "below_recorded": "the system already recorded more sessions than that number",
-        "patient_has_invoices": "the patient already has invoices in the new system",
-        "patient_has_package": "the patient already has a package in the new system",
-        "session_has_package": "the session is already tied to a package",
-        "service_not_enabled": "this correction is not enabled for the service",
-        "no_product": "the package product was not found"
-      },
       "dialogTitle": "Change session number",
       "dialogHelp": "Type today's session as n/m (for example 11/12). You will be asked to confirm before the package changes.",
       "current": "Session the system shows:",
@@ -3122,6 +3105,29 @@
       "same": "It is the same number the system already shows.",
       "submit": "Change session",
       "close": "Close"
+    },
+    "sessionNumber": {
+      "title": "Change the session?",
+      "confirmButton": "Yes, change the session",
+      "cancel": "Cancel",
+      "confirm": "You are changing the session from {from} to {to}. This corrects the sessions left in their package {product} (from {remainingBefore} to {remainingAfter}) and is recorded under your name ({actorName}). Confirm?",
+      "confirmNoFrom": "You are setting the session to {to}. This corrects the sessions left in their package {product} (from {remainingBefore} to {remainingAfter}) and is recorded under your name ({actorName}). Confirm?",
+      "confirmCreate": "You are recording session {to}: package {product} is created with {totalAfter} sessions, {deliveredAfter} already used ({remainingAfter} left), recorded under your name ({actorName}). Confirm?",
+      "applied": "You changed the session from {from} to {to}. Package {product} has {remainingAfter} sessions left (before {remainingBefore}). Recorded under {actorName}.",
+      "appliedNoFrom": "You set the session to {to}. Package {product} has {remainingAfter} sessions left (before {remainingBefore}). Recorded under {actorName}.",
+      "created": "You recorded session {to}: package {product} was created with {totalAfter} sessions; {remainingAfter} left. Recorded under {actorName}.",
+      "failed": "The session was NOT changed: {reason}.",
+      "reason": {
+        "invalid_number": "The session number is not valid: it must be between 1 and the total.",
+        "unsafe": {
+          "exceeds_total": "Not changed: with refunds or transfers, package {product} would have more sessions used than bought.",
+          "package_closed": "Not changed: package {product} is voided, refunded or replaced."
+        },
+        "below_recorded": "Not changed: the system already recorded more attended sessions in package {product} than the number says.",
+        "no_package": "Not changed: the patient has no active package for this service.",
+        "unchanged": "The package already says {to}; nothing to change.",
+        "generic": "The session was NOT changed."
+      }
     }
   },
   "programarCitas": {
@@ -7063,7 +7069,12 @@
       "start_triage": "In triage",
       "start_consultation": "In consultation",
       "no_show": "No-show",
-      "portfolio_fill": "Portfolio filled"
+      "portfolio_fill": "Portfolio filled",
+      "package_session_number": "Session number typed",
+      "package_session_number_undo": "Typed session number undone",
+      "package_legacy_correction": "Legacy package correction",
+      "package_legacy_purchase": "Legacy invoice noted on the package",
+      "package_correction": "Package correction"
     },
     "field": {
       "estado": "Status",
@@ -7114,7 +7125,8 @@
       "notUndoable": "That change cannot be undone"
     },
     "entity": {
-      "appointment": "Consultation"
+      "appointment": "Consultation",
+      "session_package": "Session package"
     }
   },
   "calendar": {
