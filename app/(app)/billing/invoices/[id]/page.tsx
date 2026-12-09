@@ -834,6 +834,7 @@ function Editor({
           open={!!kitItem}
           facturaId={id}
           item={kitItem}
+          issued={!esBorrador}
           centro={centro}
           onOpenChange={(o) => !o && setKitItem(null)}
           onSaved={() => { setKitItem(null); run(() => Promise.resolve()); }}

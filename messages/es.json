@@ -3837,7 +3837,11 @@
       "reason": "Motivo",
       "reasonPlaceholder": "Por qué se agrega (obligatorio)",
       "component": "Componente",
-      "reasonTooShort": "El motivo necesita al menos 3 caracteres."
+      "reasonTooShort": "El motivo necesita al menos 3 caracteres.",
+      "notIncluded": "No incluido: {items}.",
+      "notIncludedItemPrice": "{name} (+{price})",
+      "notIncludedHowDraft": "Se añade con Opcionales.",
+      "notIncludedHowIssued": "Se añade con «Agregar componente»."
     },
     "imprimirNoEmitida": "La factura no se emitió al imprimir.",
     "corregirImpuesto": {

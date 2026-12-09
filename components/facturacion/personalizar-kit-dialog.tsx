@@ -9,6 +9,8 @@ import { listColumnasFacturacion, type ColumnaFacturacion } from "@/lib/api/fact
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
 import { customizeKitAddMissing } from "@/lib/facturacion/customize-kit-missing";
+import { kitLineBase, kitLineNotIncluded } from "@/lib/facturacion/kit-recipe-base";
+import { money } from "@/lib/caja/totales";
 import { footerState } from "@/lib/forms/missing";
 import { ProductoPicker } from "@/components/inventario/producto-picker";
 import { Lbl } from "@/components/facturacion/field-label";
@@ -31,6 +33,7 @@ export function PersonalizarKitDialog({
   onOpenChange,
   facturaId,
   item,
+  issued,
   centro,
   onSaved,
 }: {
@@ -38,6 +41,8 @@ export function PersonalizarKitDialog({
   onOpenChange: (v: boolean) => void;
   facturaId: string;
   item: FacturaItem;
+  /** Issued invoice: a left-out optional is added with «Agregar componente», not with Opcionales. */
+  issued?: boolean;
   centro?: string;
   onSaved: () => void;
 }) {
@@ -72,10 +77,23 @@ export function PersonalizarKitDialog({
       }));
     }
     const receta = recetaRes.state.kind === "ok" ? recetaRes.state.data : [];
-    return receta
-      .filter((c) => c.active !== false && !c.estimated)
+    // Only what the line carries: optionals only if included (same rule as the BE's receipt).
+    return kitLineBase(receta, item.optionalItemsIncluded)
       .map((c) => ({ productoId: c.componentId, cantidad: Number(c.quantity) || 0, nombre: prodName.get(c.componentId) ?? c.componentId }));
-  }, [perso, recetaRes.state, prodName]);
+  }, [perso, recetaRes.state, prodName, item.optionalItemsIncluded]);
+
+  // Optionals of the recipe this line does not carry, shown under the list so nobody reads them as included.
+  const notIncluded = React.useMemo(() => {
+    const receta = recetaRes.state.kind === "ok" ? recetaRes.state.data : [];
+    const inBase = new Set(base.map((r) => r.productoId));
+    return kitLineNotIncluded(receta, item.optionalItemsIncluded)
+      .filter((c) => !inBase.has(c.componentId))
+      .map((c) => {
+        const name = prodName.get(c.componentId) ?? c.componentId;
+        const price = Number(c.incrementalPrice) || 0;
+        return price > 0 ? t("kit.notIncludedItemPrice", { name, price: money(price) }) : name;
+      });
+  }, [recetaRes.state, item.optionalItemsIncluded, base, prodName, t]);
 
   const missingIds = React.useMemo(
     () => (prodRes.state.kind === "ok" ? base.map((r) => r.productoId).filter((id) => !prodName.has(id)) : []),
@@ -315,6 +333,13 @@ export function PersonalizarKitDialog({
                 </div>
                 <MissingHint id={addHintId} {...addRowState} />
               </div>
+            )}
+
+            {notIncluded.length > 0 && (
+              <p className="px-1 text-xs text-muted-foreground">
+                {t("kit.notIncluded", { items: notIncluded.join(", ") })}{" "}
+                {t(issued ? "kit.notIncludedHowIssued" : "kit.notIncludedHowDraft")}
+              </p>
             )}
 
             {/* Qué implica: la duda de todos la primera vez. */}

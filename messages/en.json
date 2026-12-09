@@ -3837,7 +3837,11 @@
       "reason": "Reason",
       "reasonPlaceholder": "Why it is added (required)",
       "component": "Component",
-      "reasonTooShort": "The reason needs at least 3 characters."
+      "reasonTooShort": "The reason needs at least 3 characters.",
+      "notIncluded": "Not included: {items}.",
+      "notIncludedItemPrice": "{name} (+{price})",
+      "notIncludedHowDraft": "Add it with Optionals.",
+      "notIncludedHowIssued": "Add it with «Add component»."
     },
     "imprimirNoEmitida": "The invoice was not issued when printing.",
     "corregirImpuesto": {
