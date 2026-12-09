@@ -7927,6 +7927,9 @@
         "no_show": "No-show"
       }
     },
+    "repair": {
+      "stagesInvalid": "That status does not match the row’s times (for example, “booked” with a confirmation time). Fix the times first."
+    },
     "door": {
       "se_retiro": "Left"
     }

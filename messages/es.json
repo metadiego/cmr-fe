@@ -7927,6 +7927,9 @@
         "no_show": "No asistió"
       }
     },
+    "repair": {
+      "stagesInvalid": "Ese estado no cuadra con las horas que tiene la fila (por ejemplo, «agendada» con hora de confirmación). Corrige las horas primero."
+    },
     "door": {
       "se_retiro": "Se retiró"
     }
