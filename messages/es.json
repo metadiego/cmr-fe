@@ -1934,6 +1934,8 @@
     "cajaConsultas": "Caja de consultas",
     "cajaGeneral": "Caja general",
     "gruposFacturacion": "Grupos de facturación",
+    "motivosCortesia": "Motivos de cortesía",
+    "reporteCortesias": "Cortesías",
     "panelEnfermeria": "Panel de Enfermería",
     "panelEnfermeriaConfig": "Config. Panel de Enfermería",
     "nurseStatusTypes": "Estatus de enfermería",
@@ -3999,6 +4001,10 @@
     "opcionalesExtra": "Extra por opcionales",
     "cantEfectivaHint": "Cantidad efectiva (base × multiplicadores)",
     "emitFaltaCobrar": "Falta cobrar {monto} para emitir",
+    "emitFaltaMotivo": "Elige el motivo de cortesía para emitir",
+    "courtesyReason": "Motivo de cortesía",
+    "courtesyReasonHint": "Esta factura tiene una línea al 100% de descuento: di por qué (cortesía, regalo, exoneración…) para poder medirlo. Sin aprobaciones: quién la facturó ya queda en la factura.",
+    "courtesyReasonPlaceholder": "Elige un motivo",
     "kit": {
       "abrir": "Componentes",
       "titulo": "Componentes de {nombre}",
@@ -5327,6 +5333,57 @@
       "unregistered": "un usuario no registrado"
     }
   },
+  "courtesyReasons": {
+    "title": "Motivos de cortesía",
+    "help": "El catálogo que llena el selector «Motivo de cortesía» de la factura. Agregar uno es un dato, nunca código.",
+    "panelTitle": "Motivos",
+    "new": "Nuevo motivo",
+    "newTitle": "Nuevo motivo de cortesía",
+    "editTitle": "Editar motivo de cortesía",
+    "empty": "No hay motivos todavía.",
+    "created": "Motivo creado.",
+    "updated": "Motivo actualizado.",
+    "col": {
+      "name": "Nombre",
+      "slug": "Clave",
+      "order": "Orden",
+      "active": "Activo"
+    },
+    "field": {
+      "name": "Nombre",
+      "slug": "Clave",
+      "slugLocked": "La clave no se puede cambiar una vez creada.",
+      "order": "Orden",
+      "active": "Activo"
+    }
+  },
+  "courtesyReport": {
+    "title": "Cortesías",
+    "help": "Lo que se regaló al 100% en el rango, por motivo, por producto y por persona.",
+    "from": "Desde",
+    "to": "Hasta",
+    "generate": "Generar",
+    "totalValue": "Valor total",
+    "totalLines": "Líneas",
+    "totalReasons": "Motivos usados",
+    "byReason": "Por motivo",
+    "byProduct": "Por producto",
+    "byPerson": "Por persona",
+    "detail": "Detalle",
+    "empty": "No hay cortesías en este rango.",
+    "none": "—",
+    "col": {
+      "reason": "Motivo",
+      "product": "Producto",
+      "person": "Persona",
+      "quantity": "Cantidad",
+      "value": "Valor",
+      "invoice": "Factura",
+      "date": "Fecha",
+      "patient": "Paciente",
+      "createdBy": "Creado por"
+    }
+  },
   "gruposFacturacion": {
     "title": "Grupos de facturación",
     "help": "Crea y edita grupos (con su división) y asigna productos a cada grupo.",
@@ -6399,6 +6456,7 @@
   },
   "invoice": {
     "notFound": "La factura no existe.",
+    "courtesy_reason_required": "Esta factura tiene una línea al 100%: elige el motivo de cortesía antes de emitir.",
     "reopen": {
       "disabled": "Este centro no permite reabrir facturas.",
       "notEmitted": "Solo se reabre una factura emitida (no un borrador, una anulada ni una con devoluciones).",
@@ -6431,6 +6489,11 @@
       "badge": "Adicional",
       "needsMain": "Esta visita aún no tiene factura de consulta: use «Facturar» primero."
     }
+  },
+  "courtesy_reason": {
+    "cortesia": "Cortesía",
+    "regalo": "Regalo",
+    "exoneracion": "Exoneración"
   },
   "picker": {
     "pickDate": "Elegir fecha",

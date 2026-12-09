@@ -3,7 +3,7 @@ import type { Paginated } from "./types";
 import { apiFetch, apiFetchPaged } from "./client";
 
 // Facturación (BE PR #39+). Tenant-scoped: pasar centroId (X-Tenant-ID) en escrituras.
-export type Factura = components["schemas"]["FacturaEntity"];
+export type Factura = components["schemas"]["FacturaEntity"] & { courtesyReasonId?: string | null }; // cmr-be #868, hand-added
 // Derived per line since cmr-be #650 (not in the OpenAPI yet, copied from the real v2 answer for S243352):
 // what the active refunds took and what is still refundable (net of delivered/returned/transferred).
 export type FacturaItem = components["schemas"]["FacturaItemEntity"] & {

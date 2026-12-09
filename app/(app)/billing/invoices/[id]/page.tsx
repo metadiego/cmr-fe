@@ -44,6 +44,8 @@ import { PatientTodaySummaryButton } from "@/components/facturacion/resumen-paci
 import { toastError } from "@/lib/api/errors";
 import { buildRecibo } from "@/lib/factura/build-recibo";
 import { effectiveQuantity, lineLegend, lineMultipliers } from "@/lib/facturacion/line-quantity";
+import { courtesyReasonRequired, givenAtFullDiscount } from "@/lib/facturacion/courtesy-reason-required";
+import { CourtesyReasonField } from "@/components/facturacion/courtesy-reason-field";
 import { useSessionsMismatchGate } from "@/hooks/use-sessions-mismatch-gate";
 import { CorregirImpuestoDialog } from "@/components/facturacion/corregir-impuesto-dialog";
 import { ReceiptPrintDialog } from "@/components/facturacion/receipt-print-dialog";
@@ -459,6 +461,12 @@ function Editor({
   const serverItems = React.useMemo(() => factura.items ?? [], [factura.items]);
   const estado = String(factura.status ?? "");
   const esBorrador = estado === "borrador";
+  const esAnulada = estado === "anulada";
+  // cmr-be #868: a priced line given away at 100% (line, group or global discount) needs a courtesy
+  // reason before issuing — shown whenever that is true, any state but voided, so an already-issued
+  // invoice can be tagged after the fact too (not only a draft about to be issued).
+  const tieneLineaAlCien = serverItems.some((it) => givenAtFullDiscount(it));
+  const faltaMotivoCortesia = courtesyReasonRequired(serverItems, factura.courtesyReasonId);
   // General = sin cita (productos/servicios). Consulta = con cita (ya funciona perfecto → no se
   // toca). Las features del POS general (IVU por ítem, exento, hook de sesiones) SOLO aplican a
   // general; el editor de consulta queda idéntico a antes. Comparten motor, separadas al facturar.
@@ -794,6 +802,18 @@ function Editor({
           <CardSection><div className="rounded-md border border-info/40 bg-info px-4 py-3 text-sm text-info-foreground">{t("sesionesPorEntregar", { n: sesionesPorEntregar })}</div></CardSection>
         )}
 
+        {tieneLineaAlCien && !esAnulada && (
+          <CardSection>
+            <CourtesyReasonField
+              invoiceId={id}
+              value={factura.courtesyReasonId}
+              centro={centro}
+              disabled={busy || !puedeUpdate}
+              onSaved={() => run(() => Promise.resolve())}
+            />
+          </CardSection>
+        )}
+
         {esBorrador ? (
           <>
           <CardSection>
@@ -805,14 +825,16 @@ function Editor({
             {/* Emitir solo cuando está SALDADA (nada por cobrar). Cortesía / 100% de descuento = total 0
                 → saldo 0 → habilitado de un clic. Con saldo pendiente, deshabilitado y con el importe que
                 falta a la vista (no hay que pulsarlo para enterarse). El BE es la autoridad: si igual llega
-                sin saldar responde 400 FACTURA_NO_SALDADA y se muestra su mensaje (toastError). */}
+                sin saldar responde 400 FACTURA_NO_SALDADA y se muestra su mensaje (toastError). cmr-be #868:
+                una línea al 100% sin motivo tampoco emite — el selector de arriba ya lo deja elegido antes
+                de llegar aquí; si de todos modos llegara sin él, el 400 COURTESY_REASON_REQUIRED lo dice. */}
             <IssueButton
               invoice={factura}
               invoiceId={id}
               centro={centro}
               run={run}
-              disabled={busy || serverItems.length === 0 || saldo > 0.005}
-              label={saldo > 0.005 ? t("emitFaltaCobrar", { monto: money(saldo) }) : t("emit")}
+              disabled={busy || serverItems.length === 0 || saldo > 0.005 || faltaMotivoCortesia}
+              label={saldo > 0.005 ? t("emitFaltaCobrar", { monto: money(saldo) }) : faltaMotivoCortesia ? t("emitFaltaMotivo") : t("emit")}
               onBeforeIssue={avisarSesionesAntesDeEmitir}
             />
           </CardFooter>

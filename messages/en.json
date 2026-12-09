@@ -1934,6 +1934,8 @@
     "cajaConsultas": "Consultation cash",
     "cajaGeneral": "General cash",
     "gruposFacturacion": "Billing groups",
+    "motivosCortesia": "Courtesy reasons",
+    "reporteCortesias": "Courtesies",
     "panelEnfermeria": "Nursing panel",
     "panelEnfermeriaConfig": "Nursing panel settings",
     "nurseStatusTypes": "Nurse statuses",
@@ -3999,6 +4001,10 @@
     "opcionalesExtra": "Options extra",
     "cantEfectivaHint": "Effective quantity (base × multipliers)",
     "emitFaltaCobrar": "Collect {monto} first to issue",
+    "emitFaltaMotivo": "Pick the courtesy reason to issue",
+    "courtesyReason": "Courtesy reason",
+    "courtesyReasonHint": "This invoice has a line at 100% discount: say why (courtesy, gift, exoneration…) so it can be measured. No approval: who issued it is already on the invoice.",
+    "courtesyReasonPlaceholder": "Pick a reason",
     "kit": {
       "abrir": "Components",
       "titulo": "Components of {nombre}",
@@ -5327,6 +5333,57 @@
       "unregistered": "an unregistered user"
     }
   },
+  "courtesyReasons": {
+    "title": "Courtesy reasons",
+    "help": "The catalog that fills the invoice's «Courtesy reason» selector. Adding one is a row, never code.",
+    "panelTitle": "Reasons",
+    "new": "New reason",
+    "newTitle": "New courtesy reason",
+    "editTitle": "Edit courtesy reason",
+    "empty": "No reasons yet.",
+    "created": "Reason created.",
+    "updated": "Reason updated.",
+    "col": {
+      "name": "Name",
+      "slug": "Slug",
+      "order": "Order",
+      "active": "Active"
+    },
+    "field": {
+      "name": "Name",
+      "slug": "Slug",
+      "slugLocked": "The slug cannot change once created.",
+      "order": "Order",
+      "active": "Active"
+    }
+  },
+  "courtesyReport": {
+    "title": "Courtesies",
+    "help": "What was given away at 100% in the range, by reason, by product and by person.",
+    "from": "From",
+    "to": "To",
+    "generate": "Generate",
+    "totalValue": "Total value",
+    "totalLines": "Lines",
+    "totalReasons": "Reasons used",
+    "byReason": "By reason",
+    "byProduct": "By product",
+    "byPerson": "By person",
+    "detail": "Detail",
+    "empty": "No courtesies in this range.",
+    "none": "—",
+    "col": {
+      "reason": "Reason",
+      "product": "Product",
+      "person": "Person",
+      "quantity": "Quantity",
+      "value": "Value",
+      "invoice": "Invoice",
+      "date": "Date",
+      "patient": "Patient",
+      "createdBy": "Created by"
+    }
+  },
   "gruposFacturacion": {
     "title": "Billing groups",
     "help": "Create and edit groups (with their division) and assign products to each group.",
@@ -6399,6 +6456,7 @@
   },
   "invoice": {
     "notFound": "The invoice does not exist.",
+    "courtesy_reason_required": "This invoice has a line at 100%: pick the courtesy reason before issuing.",
     "reopen": {
       "disabled": "This center does not allow reopening invoices.",
       "notEmitted": "Only an issued invoice can be reopened (not a draft, a voided one or one with returns).",
@@ -6431,6 +6489,11 @@
       "badge": "Additional",
       "needsMain": "This visit has no consultation invoice yet: use «Bill» first."
     }
+  },
+  "courtesy_reason": {
+    "cortesia": "Courtesy",
+    "regalo": "Gift",
+    "exoneracion": "Exoneration"
   },
   "picker": {
     "pickDate": "Pick a date",

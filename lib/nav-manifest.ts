@@ -34,6 +34,8 @@ export const NAV_MANIFEST: NavRoute[] = [
   { path: "/billing/invoices", labelKey: "nav.facturacion" },
   { path: "/billing/invoices/new", labelKey: "nav.facturacion_general" },
   { path: "/configuration/billing-groups", labelKey: "nav.gruposFacturacion" },
+  { path: "/configuration/courtesy-reasons", labelKey: "nav.motivosCortesia" },
+  { path: "/reports/courtesy", labelKey: "nav.reporteCortesias" },
   { path: "/reports/supply-consumption", labelKey: "nav.consumoInsumos" },
   { path: "/reports/sales-by-group", labelKey: "nav.ventasPorGrupo" },
   { path: "/reports/sales-by-user", labelKey: "nav.ventasPorUsuario" },
