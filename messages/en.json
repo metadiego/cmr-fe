@@ -1573,6 +1573,33 @@
       "noRelation": "No relation",
       "blockPossible": "If it is another person, press «It is another person, save»; if it is the same patient, use their record."
     },
+    "family": {
+      "title": "Family",
+      "add": "Add relative",
+      "addTitle": "Add a relative",
+      "addDescription": "Link this patient to another patient of the clinic.",
+      "person": "Relative",
+      "relation": "This patient is their…",
+      "chooseRelation": "Choose the relation",
+      "relationHint": "The relation of this patient to the other one. The other record shows the inverse.",
+      "catalogue": "Catalogue",
+      "empty": "No relatives linked.",
+      "emptyHelp": "Add the parents, children or spouse so the records can be found from each other.",
+      "otherCenter": "Patient of another center",
+      "record": "record {record}",
+      "noName": "No name",
+      "loadFailed": "The family could not be loaded.",
+      "relationsFailed": "The relations could not be loaded.",
+      "rowActions": "Relative actions",
+      "remove": "Remove",
+      "removeTitle": "Remove this relative?",
+      "removeBody": "The link with {name} is removed from both records. It can be added again.",
+      "removed": "Relative removed.",
+      "added": "Relative added."
+    },
+    "familyLink": {
+      "invalid": "These two patients cannot be linked."
+    },
     "relation": {
       "child": "Child",
       "parent": "Parent",

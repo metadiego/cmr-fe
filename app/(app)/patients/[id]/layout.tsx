@@ -29,6 +29,7 @@ import { Can } from "@/components/kit/can";
 import { useConfirm } from "@/components/kit/confirm-host";
 import { useSubmit } from "@/components/kit/use-submit";
 import { FichaPortfolioOwner } from "@/components/clientes/ficha-portfolio-owner";
+import { FichaFamily } from "@/components/clientes/ficha-family";
 import { useCan } from "@/hooks/use-can";
 import { cn } from "@/lib/utils";
 import {
@@ -331,6 +332,7 @@ function PacienteDetail({
                 <Field label={t("form.aseguradora")} value={p.insurer} />
               </DataCard>
               <FichaPortfolioOwner patientId={p.id} centerId={centroId} />
+              <FichaFamily patientId={p.id} centerId={centroId} />
               <FichaUltimaVisita pacienteId={p.id} />
             </div>
           </div>

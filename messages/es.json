@@ -1573,6 +1573,33 @@
       "noRelation": "Sin relación",
       "blockPossible": "Si es otra persona, pulsa «Es otra persona, guardar»; si es el mismo paciente, usa su ficha."
     },
+    "family": {
+      "title": "Familia",
+      "add": "Añadir familiar",
+      "addTitle": "Añadir un familiar",
+      "addDescription": "Vincula este paciente con otro paciente de la clínica.",
+      "person": "Familiar",
+      "relation": "Este paciente es su…",
+      "chooseRelation": "Elige la relación",
+      "relationHint": "La relación de este paciente con el otro. La otra ficha muestra la inversa.",
+      "catalogue": "Catálogo",
+      "empty": "No hay familiares vinculados.",
+      "emptyHelp": "Añade a los padres, hijos o cónyuge para encontrar las fichas una desde la otra.",
+      "otherCenter": "Paciente de otro centro",
+      "record": "récord {record}",
+      "noName": "Sin nombre",
+      "loadFailed": "No se pudo cargar la familia.",
+      "relationsFailed": "No se pudieron cargar las relaciones.",
+      "rowActions": "Acciones del familiar",
+      "remove": "Quitar",
+      "removeTitle": "¿Quitar este familiar?",
+      "removeBody": "Se quita el vínculo con {name} de las dos fichas. Se puede volver a añadir.",
+      "removed": "Familiar quitado.",
+      "added": "Familiar añadido."
+    },
+    "familyLink": {
+      "invalid": "Estos dos pacientes no se pueden vincular."
+    },
     "relation": {
       "child": "Hijo/a",
       "parent": "Madre/Padre",
