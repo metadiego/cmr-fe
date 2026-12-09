@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 import { FORMAT_PRINTED_EVENT } from "@/components/frontdesk/formato-parts";
 
 import type { LaserTipo } from "@/lib/api/laser";
@@ -10,7 +9,9 @@ import { getDisponibilidadServicio, type PaqueteDisponibilidad } from "@/lib/api
 import { setLegacySessionNumber } from "@/lib/api/frontdesk-legacy-number";
 import { getSessionSheet, type SessionSheet } from "@/lib/api/frontdesk-sheet";
 import { parseAcciones, type ReportAccion } from "@/lib/frontdesk/acciones";
-import { parseLegacySessionNumber } from "@/lib/frontdesk/legacy-session-number";
+import { parseLegacySessionNumber, sessionNumberChange } from "@/lib/frontdesk/legacy-session-number";
+import { apiErrorMessage } from "@/lib/api/errors";
+import { useConfirm } from "@/components/kit/confirm-host";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
 import { Button } from "@/components/ui/button";
@@ -85,6 +86,8 @@ export function FormatosModal({
   const [areasOverride, setAreasOverride] = React.useState<string | null>(null); // null = usar el de la disponibilidad
   // Enviar el técnico (ya conocido) al impreso, o dejarlo en blanco para llenar a mano como el papel.
   const [enviarTecnico, setEnviarTecnico] = React.useState(true);
+  const [sessionNotice, setSessionNotice] = React.useState<{ ok: boolean; text: string } | null>(null);
+  const confirm = useConfirm();
 
   // Disponibilidad del paciente para ESTE servicio: de aquí salen ÁREAS y DÍAS por formato (MLS/HILT). La
   // factura NO es la fuente — un cambio de protocolo no la genera, solo mueve la disponibilidad. El paquete
@@ -130,7 +133,7 @@ export function FormatosModal({
   const [prevOpen, setPrevOpen] = React.useState(open);
   if (open !== prevOpen) {
     setPrevOpen(open);
-    if (!open) { setReport(null); setGenerado(false); }
+    if (!open) { setReport(null); setGenerado(false); setSessionNotice(null); }
     else if (initialReport) elegir(initialReport);
   }
   const tipo = ((report?.id || report?.function || report?.action || "") as string).toLowerCase() as LaserTipo;
@@ -148,21 +151,35 @@ export function FormatosModal({
   const sesionAuto = sheetPkg?.xy ?? sheet?.display ?? String(sesionNN ?? "");
   const sesion = sesionOverride ?? sesionAuto;
 
-  // «Generar»: si la Sesión escrita es un "n/m" válido, se la pasa al BE ANTES de mostrar el
-  // formato (que recién entonces habilita su botón de imprimir). Nunca bloquea: cualquier reason
-  // ("not applied") o error de red/5xx se traga en silencio y el formato sigue igual. Handoff
-  // numero-sesion-formato-legado.
+  // «Generar»: a session typed differently from the system's is applied ALWAYS (owner, 9-dec-2026,
+  // session-number-always-applies), but only after the person confirms what it changes; the BE records
+  // it under their name. The outcome stays on screen (`sessionNotice`), never a toast that vanishes.
+  // Cancelling keeps the form open; a refusal or a network error is shown and never blocks printing.
   async function generar() {
+    const change = sessionNumberChange(sesionAuto, sesion);
     const parsed = parseLegacySessionNumber(sesion);
-    if (parsed && sesionId && can("frontdesk.update")) {
+    setSessionNotice(null);
+    if (change && parsed && sesionId && can("frontdesk.update")) {
+      const ok = await confirm({
+        title: t("sessionChange.title"),
+        description: change.from
+          ? t("sessionChange.body", { from: change.from, to: change.to, before: change.remainingBefore ?? 0, after: change.remainingAfter })
+          : t("sessionChange.bodyNoSession", { to: change.to, after: change.remainingAfter }),
+        confirmLabel: t("sessionChange.confirm"),
+        cancelLabel: t("sessionChange.cancel"),
+      });
+      if (!ok) return;
       try {
         const result = await setLegacySessionNumber(sesionId, { ...parsed, reportId: tipo || undefined }, centro);
         if (result.applied) {
-          toast.success(t("disponibilidadActualizada", { number: parsed.number, total: parsed.total }));
+          setSessionNotice({ ok: true, text: t("sessionChange.applied", { to: change.to, after: change.remainingAfter }) });
           onApplied?.();
+        } else {
+          const key = `sessionChange.reason.${result.reason ?? ""}`;
+          setSessionNotice({ ok: false, text: t("sessionChange.notApplied", { reason: t.has(key) ? t(key) : (result.reason ?? "—") }) });
         }
-      } catch {
-        /* nunca bloquea: ver comentario arriba */
+      } catch (err) {
+        setSessionNotice({ ok: false, text: t("sessionChange.notApplied", { reason: apiErrorMessage(err) }) });
       }
     }
     setGenerado(true);
@@ -246,6 +263,11 @@ export function FormatosModal({
           </div>
         )}
 
+        {report && generado && sessionNotice && (
+          <p role="status" className={sessionNotice.ok ? "rounded-lg border border-success/40 bg-success/10 px-4 py-3 text-sm" : "rounded-lg border border-warning/40 bg-warning/10 px-4 py-3 text-sm"}>
+            {sessionNotice.text}
+          </p>
+        )}
         {/* 3) Render del formato médico de LÁSER (HILT/MLS, ruta propia con parámetros) */}
         {report && generado && tipo === "mls" && (
           <MlsSheet

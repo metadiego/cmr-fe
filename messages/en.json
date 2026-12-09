@@ -3104,7 +3104,26 @@
     "included": {
       "withService": "Included with {service}"
     },
-    "notServeHelp": "The patient arrived and left without being seen. Give the reason: the session is cancelled and the arrival is kept."
+    "notServeHelp": "The patient arrived and left without being seen. Give the reason: the session is cancelled and the arrival is kept.",
+    "sessionChange": {
+      "title": "Change the session?",
+      "body": "You are changing this patient's session from {from} to {to}. This corrects the sessions left in their package (from {before} to {after}, counting today's) and is recorded under your name. Confirm?",
+      "bodyNoSession": "You are setting this patient's session to {to}. Their package will have {after} sessions left, counting today's, and it is recorded under your name. Confirm?",
+      "confirm": "Yes, change the session",
+      "cancel": "Cancel",
+      "applied": "Session changed to {to}: {after} sessions left, counting today's. Recorded under your name.",
+      "notApplied": "The session was NOT changed: {reason}. The sheet prints with the number typed.",
+      "reason": {
+        "invalid_number": "the number is not valid",
+        "unsafe": "the package has refunds or transfers that do not add up with that number",
+        "below_recorded": "the system already recorded more sessions than that number",
+        "patient_has_invoices": "the patient already has invoices in the new system",
+        "patient_has_package": "the patient already has a package in the new system",
+        "session_has_package": "the session is already tied to a package",
+        "service_not_enabled": "this correction is not enabled for the service",
+        "no_product": "the package product was not found"
+      }
+    }
   },
   "programarCitas": {
     "title": "Schedule sessions",

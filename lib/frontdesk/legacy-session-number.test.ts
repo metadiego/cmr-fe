@@ -26,3 +26,12 @@ test("blank, missing slash, non-numeric or decimal text is not a session number"
     assert.equal(parseLegacySessionNumber(v), null);
   }
 });
+
+test("sessionNumberChange describes a real change and ignores none", async () => {
+  const { sessionNumberChange } = await import("./legacy-session-number.ts");
+  assert.deepEqual(sessionNumberChange("12/12", "11/12"), { from: "12/12", to: "11/12", remainingBefore: 1, remainingAfter: 2 });
+  assert.deepEqual(sessionNumberChange("—", " 3/6 "), { from: null, to: "3/6", remainingBefore: null, remainingAfter: 4 });
+  assert.equal(sessionNumberChange("11/12", "11/12"), null);
+  assert.equal(sessionNumberChange("11/12", "13/12"), null);
+  assert.equal(sessionNumberChange("11/12", ""), null);
+});

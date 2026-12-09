@@ -3104,7 +3104,26 @@
     "included": {
       "withService": "Incluido con {service}"
     },
-    "notServeHelp": "El paciente llegó y se fue sin ser atendido. Indica el motivo: la sesión queda cancelada y la llegada se conserva."
+    "notServeHelp": "El paciente llegó y se fue sin ser atendido. Indica el motivo: la sesión queda cancelada y la llegada se conserva.",
+    "sessionChange": {
+      "title": "¿Cambiar la sesión?",
+      "body": "Vas a cambiar la sesión de este paciente de {from} a {to}. Esto corrige las sesiones que le quedan en su paquete (de {before} a {after}, contando la de hoy) y quedará registrado a tu nombre. ¿Confirmas?",
+      "bodyNoSession": "Vas a poner la sesión de este paciente en {to}. Su paquete quedará con {after} sesiones por dar, contando la de hoy, y quedará registrado a tu nombre. ¿Confirmas?",
+      "confirm": "Sí, cambiar la sesión",
+      "cancel": "Cancelar",
+      "applied": "Sesión cambiada a {to}: le quedan {after} sesiones, contando la de hoy. Quedó registrado a tu nombre.",
+      "notApplied": "La sesión NO se cambió: {reason}. El formato se imprime con el número escrito.",
+      "reason": {
+        "invalid_number": "el número no es válido",
+        "unsafe": "el paquete tiene devoluciones o traslados que no cuadran con ese número",
+        "below_recorded": "el sistema ya registró más sesiones que ese número",
+        "patient_has_invoices": "el paciente ya tiene facturas del sistema nuevo",
+        "patient_has_package": "el paciente ya tiene paquete del sistema nuevo",
+        "session_has_package": "la sesión ya está atada a un paquete",
+        "service_not_enabled": "el servicio no tiene activada esta corrección",
+        "no_product": "no se encontró el producto del paquete"
+      }
+    }
   },
   "programarCitas": {
     "title": "Programar citas",
