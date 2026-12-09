@@ -1838,7 +1838,8 @@
     "functions": "Functions",
     "legacyPackages": "Legacy packages",
     "incomingTransfers": "Transfers to accept",
-    "incomingTransfersStock": "Transfers to receive"
+    "incomingTransfersStock": "Transfers to receive",
+    "serviceBalance": "Service balance"
   },
   "admin": {
     "title": "Administration",
@@ -8533,5 +8534,60 @@
       "stale": "The WhatsApp server isn't responding",
       "sessionDown": "The WhatsApp session is closed; it needs to be relinked"
     }
+  },
+  "serviceBalance": {
+    "title": "Service balance",
+    "help": "Sessions bought, applied, pending, refunded and transferred per service, clinic and patient.",
+    "filters": {
+      "services": "Services",
+      "allServices": "All services",
+      "addService": "Add another service",
+      "removeService": "Remove {name}",
+      "from": "Bought from",
+      "to": "Bought to",
+      "onlyPending": "Only with pending"
+    },
+    "col": {
+      "service": "Service",
+      "sku": "SKU",
+      "clinic": "Clinic",
+      "patients": "Patients",
+      "purchases": "Purchases",
+      "purchased": "Bought",
+      "received": "Received",
+      "applied": "Applied",
+      "pending": "Pending",
+      "refunded": "Refunded",
+      "transferred": "Transferred",
+      "replaced": "Replaced",
+      "record": "Record",
+      "patient": "Patient",
+      "invoice": "Invoice",
+      "purchaseDate": "Purchase date",
+      "lastApplied": "Last applied"
+    },
+    "tip": {
+      "purchased": "Sessions bought at that clinic",
+      "received": "Sessions that arrived by transfer from another clinic (not added to Bought, so the same purchase is not counted twice)",
+      "applied": "Sessions delivered or applied",
+      "pending": "What the patient has left (active packages only, as on the desk)",
+      "refunded": "Sessions refunded",
+      "transferred": "Sessions sent to another clinic",
+      "replaced": "What a protocol change moved to another therapy",
+      "lastApplied": "Last desk visit that used the purchase; empty if it was never applied here (e.g. applied in the legacy system)"
+    },
+    "summary": {
+      "title": "By service and clinic",
+      "hint": "Click a row to see only its patients."
+    },
+    "detail": {
+      "title": "By patient",
+      "titleFor": "By patient · {service} · {clinic}",
+      "showAll": "Show all"
+    },
+    "totals": "Totals",
+    "empty": "No purchases match these filters.",
+    "legacy": "Legacy",
+    "noClinic": "You do not have this report's permission at any clinic."
   }
 }

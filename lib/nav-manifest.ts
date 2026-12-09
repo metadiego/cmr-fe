@@ -37,6 +37,7 @@ export const NAV_MANIFEST: NavRoute[] = [
   { path: "/reports/supply-consumption", labelKey: "nav.consumoInsumos" },
   { path: "/reports/sales-by-group", labelKey: "nav.ventasPorGrupo" },
   { path: "/reports/sales-by-user", labelKey: "nav.ventasPorUsuario" },
+  { path: "/reports/service-balance", labelKey: "nav.serviceBalance" },
   { path: "/billing/consultations", labelKey: "nav.facturacionConsultas" },
   // Estadísticas (el BE ya siembra el ítem en /me/menu; aquí para dedup/manifiesto)
   { path: "/reports/services", labelKey: "nav.estadisticas_servicios" },

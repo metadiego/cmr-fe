@@ -1838,7 +1838,8 @@
     "functions": "Funciones",
     "legacyPackages": "Paquetes del legado",
     "incomingTransfers": "Transferencias por aceptar",
-    "incomingTransfersStock": "Transferencias por recibir"
+    "incomingTransfersStock": "Transferencias por recibir",
+    "serviceBalance": "Saldo de servicios"
   },
   "admin": {
     "title": "Administración",
@@ -8533,5 +8534,60 @@
       "stale": "El servidor de WhatsApp no responde",
       "sessionDown": "La sesión de WhatsApp está cerrada: hay que volver a vincularla"
     }
+  },
+  "serviceBalance": {
+    "title": "Saldo de servicios",
+    "help": "Sesiones compradas, aplicadas, por aplicar, devueltas y transferidas por servicio, centro y paciente.",
+    "filters": {
+      "services": "Servicios",
+      "allServices": "Todos los servicios",
+      "addService": "Añadir otro servicio",
+      "removeService": "Quitar {name}",
+      "from": "Compra desde",
+      "to": "Compra hasta",
+      "onlyPending": "Solo con pendiente"
+    },
+    "col": {
+      "service": "Servicio",
+      "sku": "SKU",
+      "clinic": "Centro",
+      "patients": "Pacientes",
+      "purchases": "Compras",
+      "purchased": "Comprado",
+      "received": "Recibido",
+      "applied": "Aplicado",
+      "pending": "Por aplicar",
+      "refunded": "Devuelto",
+      "transferred": "Transferido",
+      "replaced": "Reemplazado",
+      "record": "Récord",
+      "patient": "Paciente",
+      "invoice": "Factura",
+      "purchaseDate": "Fecha de compra",
+      "lastApplied": "Última aplicación"
+    },
+    "tip": {
+      "purchased": "Sesiones compradas en ese centro",
+      "received": "Sesiones que llegaron por transferencia desde otro centro (no se suman a Comprado para no contar dos veces la misma compra)",
+      "applied": "Sesiones entregadas o aplicadas",
+      "pending": "Lo que le queda al paciente (solo paquetes activos, igual que el mostrador)",
+      "refunded": "Sesiones devueltas",
+      "transferred": "Sesiones enviadas a otro centro",
+      "replaced": "Lo que un cambio de protocolo pasó a otra terapia",
+      "lastApplied": "Última visita atendida en el mostrador que consumió la compra; vacío si nunca se aplicó aquí (por ejemplo, lo aplicado en el legado)"
+    },
+    "summary": {
+      "title": "Por servicio y centro",
+      "hint": "Pulse una fila para ver solo sus pacientes."
+    },
+    "detail": {
+      "title": "Por paciente",
+      "titleFor": "Por paciente · {service} · {clinic}",
+      "showAll": "Ver todos"
+    },
+    "totals": "Totales",
+    "empty": "No hay compras con estos filtros.",
+    "legacy": "Legado",
+    "noClinic": "No tiene el permiso de este reporte en ningún centro."
   }
 }
