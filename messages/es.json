@@ -1615,23 +1615,13 @@
       "resolved": "{who}: {reason}"
     },
     "duplicate": {
-      "refused": "Este paciente ya existe en el centro (mismo nombre y teléfono). Abra o agende el existente.",
-      "possible": "Puede que ya exista un paciente como este en el centro. Revise la lista; si no es ninguno, créelo igual.",
-      "needs_family_link": "Un paciente con un nombre muy parecido tiene este teléfono. Guárdelo como familiar de ese paciente.",
       "liveTitle": "Puede que ya exista. Si es uno de estos, úselo en lugar de crear otro:",
       "useExisting": "Abrir / agendar este paciente",
       "record": "Récord {n}",
       "noRecord": "Sin récord",
       "phoneLast4": "Tel. …{n}",
       "more": "Y {n} más.",
-      "createAnyway": "No es ninguno de estos, crear igual",
-      "saveAnyway": "No es ninguno de estos, guardar igual",
-      "familyHelp": "Elija de quién es familiar y la relación; se guarda enlazado.",
       "familyOf": "Familiar de",
-      "relation": "Relación",
-      "relationPlaceholder": "Elija la relación",
-      "saveAsFamily": "Guardar como familiar",
-      "familyMissing": "Falta elegir el familiar y la relación.",
       "savedNotice": "Paciente guardado.",
       "savedMaybe": "Puede que ya existiera. Si es uno de estos, ábralo; si es su familiar, enlácelo:",
       "openExisting": "Abrir este paciente",
@@ -3122,7 +3112,16 @@
         "session_has_package": "la sesión ya está atada a un paquete",
         "service_not_enabled": "el servicio no tiene activada esta corrección",
         "no_product": "no se encontró el producto del paquete"
-      }
+      },
+      "dialogTitle": "Cambiar número de sesión",
+      "dialogHelp": "Escriba la sesión de hoy como n/m (por ejemplo 11/12). Se le pedirá confirmar antes de cambiar el paquete.",
+      "current": "Sesión que muestra el sistema:",
+      "field": "Sesión correcta",
+      "fieldHint": "La de hoy, n/m: n es la sesión de hoy y m el total del paquete.",
+      "invalid": "Escriba la sesión como n/m, con n entre 1 y m.",
+      "same": "Es el mismo número que ya muestra el sistema.",
+      "submit": "Cambiar sesión",
+      "close": "Cerrar"
     }
   },
   "programarCitas": {

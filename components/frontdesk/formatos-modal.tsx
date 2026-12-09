@@ -6,12 +6,10 @@ import { FORMAT_PRINTED_EVENT } from "@/components/frontdesk/formato-parts";
 
 import type { LaserTipo } from "@/lib/api/laser";
 import { getDisponibilidadServicio, type PaqueteDisponibilidad } from "@/lib/api/frontdesk";
-import { setLegacySessionNumber } from "@/lib/api/frontdesk-legacy-number";
 import { getSessionSheet, type SessionSheet } from "@/lib/api/frontdesk-sheet";
 import { parseAcciones, type ReportAccion } from "@/lib/frontdesk/acciones";
-import { parseLegacySessionNumber, sessionNumberChange } from "@/lib/frontdesk/legacy-session-number";
-import { apiErrorMessage } from "@/lib/api/errors";
-import { useConfirm } from "@/components/kit/confirm-host";
+import { sessionNumberChange } from "@/lib/frontdesk/legacy-session-number";
+import { useSessionNumberChange, type SessionNotice } from "@/components/frontdesk/use-session-number-change";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
 import { Button } from "@/components/ui/button";
@@ -86,8 +84,8 @@ export function FormatosModal({
   const [areasOverride, setAreasOverride] = React.useState<string | null>(null); // null = usar el de la disponibilidad
   // Enviar el técnico (ya conocido) al impreso, o dejarlo en blanco para llenar a mano como el papel.
   const [enviarTecnico, setEnviarTecnico] = React.useState(true);
-  const [sessionNotice, setSessionNotice] = React.useState<{ ok: boolean; text: string } | null>(null);
-  const confirm = useConfirm();
+  const [sessionNotice, setSessionNotice] = React.useState<SessionNotice | null>(null);
+  const applySessionNumber = useSessionNumberChange();
 
   // Disponibilidad del paciente para ESTE servicio: de aquí salen ÁREAS y DÍAS por formato (MLS/HILT). La
   // factura NO es la fuente — un cambio de protocolo no la genera, solo mueve la disponibilidad. El paquete
@@ -156,30 +154,13 @@ export function FormatosModal({
   // it under their name. The outcome stays on screen (`sessionNotice`), never a toast that vanishes.
   // Cancelling keeps the form open; a refusal or a network error is shown and never blocks printing.
   async function generar() {
-    const change = sessionNumberChange(sesionAuto, sesion);
-    const parsed = parseLegacySessionNumber(sesion);
     setSessionNotice(null);
-    if (change && parsed && sesionId && can("frontdesk.update")) {
-      const ok = await confirm({
-        title: t("sessionChange.title"),
-        description: change.from
-          ? t("sessionChange.body", { from: change.from, to: change.to, before: change.remainingBefore ?? 0, after: change.remainingAfter })
-          : t("sessionChange.bodyNoSession", { to: change.to, after: change.remainingAfter }),
-        confirmLabel: t("sessionChange.confirm"),
-        cancelLabel: t("sessionChange.cancel"),
-      });
-      if (!ok) return;
-      try {
-        const result = await setLegacySessionNumber(sesionId, { ...parsed, reportId: tipo || undefined }, centro);
-        if (result.applied) {
-          setSessionNotice({ ok: true, text: t("sessionChange.applied", { to: change.to, after: change.remainingAfter }) });
-          onApplied?.();
-        } else {
-          const key = `sessionChange.reason.${result.reason ?? ""}`;
-          setSessionNotice({ ok: false, text: t("sessionChange.notApplied", { reason: t.has(key) ? t(key) : (result.reason ?? "—") }) });
-        }
-      } catch (err) {
-        setSessionNotice({ ok: false, text: t("sessionChange.notApplied", { reason: apiErrorMessage(err) }) });
+    if (sesionId && can("frontdesk.update")) {
+      if (sessionNumberChange(sesionAuto, sesion)) {
+        const notice = await applySessionNumber(sesionId, sesionAuto, sesion, { centerId: centro, reportId: tipo || undefined });
+        if (!notice) return; // cancelled: stay on the form
+        setSessionNotice(notice);
+        if (notice.ok) onApplied?.();
       }
     }
     setGenerado(true);

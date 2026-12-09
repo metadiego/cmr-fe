@@ -277,6 +277,8 @@ export function FilaSesion({
             servicio={servicio}
             pacienteId={sesion?.patientId}
             centro={centro}
+            sessionId={sesion?.id}
+            onChanged={onChanged}
           />
           {vial && sesion?.patientId && (
             <VialRemnantChips patientId={sesion.patientId} productId={servicio?.productId} unit={doseUnit} centro={centro} refreshKey={`${sesion.status}-${sesion.quantity}-${sesion.doseAmount}`} />

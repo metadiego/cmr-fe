@@ -1615,23 +1615,13 @@
       "resolved": "{who}: {reason}"
     },
     "duplicate": {
-      "refused": "This patient already exists in the clinic (same name and phone). Open or book the existing one.",
-      "possible": "A patient like this one may already exist in the clinic. Check the list; if it is none of them, create it anyway.",
-      "needs_family_link": "A patient with a very similar name has this phone. Save it as that patient's relative.",
       "liveTitle": "This patient may already exist. If it is one of these, use it instead of creating another:",
       "useExisting": "Open / book this patient",
       "record": "Record {n}",
       "noRecord": "No record",
       "phoneLast4": "Phone …{n}",
       "more": "And {n} more.",
-      "createAnyway": "It is none of these, create anyway",
-      "saveAnyway": "It is none of these, save anyway",
-      "familyHelp": "Choose whose relative this is and the relation; it is saved linked.",
       "familyOf": "Relative of",
-      "relation": "Relation",
-      "relationPlaceholder": "Choose the relation",
-      "saveAsFamily": "Save as relative",
-      "familyMissing": "Choose the relative and the relation.",
       "savedNotice": "Patient saved.",
       "savedMaybe": "They may already have existed. If it is one of these, open it; if it is a relative, link it:",
       "openExisting": "Open this patient",
@@ -3122,7 +3112,16 @@
         "session_has_package": "the session is already tied to a package",
         "service_not_enabled": "this correction is not enabled for the service",
         "no_product": "the package product was not found"
-      }
+      },
+      "dialogTitle": "Change session number",
+      "dialogHelp": "Type today's session as n/m (for example 11/12). You will be asked to confirm before the package changes.",
+      "current": "Session the system shows:",
+      "field": "Correct session",
+      "fieldHint": "Today's, n/m: n is today's session and m the package total.",
+      "invalid": "Type the session as n/m, with n between 1 and m.",
+      "same": "It is the same number the system already shows.",
+      "submit": "Change session",
+      "close": "Close"
     }
   },
   "programarCitas": {
