@@ -1,31 +1,6 @@
-// Pure side of the patient duplicate guard (cmr-be #857): which of the three 409s a save got, what the
-// live check should send, and how a match reads. Tested in duplicate-guard.test.ts.
+// Pure side of the patient duplicate guard (cmr-be #857/#865/#866): what the live check should send, how a
+// match reads, and the warnings a save came back with. Tested in duplicate-guard.test.ts.
 import type { DuplicateMatch } from "../api/patient-duplicates.ts";
-
-export type DuplicateConflict =
-  | { kind: "refused"; labelKey: string; matches: DuplicateMatch[]; total: number }
-  | { kind: "possible"; labelKey: string; matches: DuplicateMatch[]; total: number }
-  | { kind: "family"; labelKey: string; matches: DuplicateMatch[]; total: number };
-
-const KIND: Record<string, DuplicateConflict["kind"]> = {
-  PATIENT_DUPLICATE: "refused",
-  PATIENT_POSSIBLE_DUPLICATE: "possible",
-  PATIENT_NEEDS_FAMILY_LINK: "family",
-};
-const DEFAULT_LABEL: Record<DuplicateConflict["kind"], string> = {
-  refused: "patients.duplicate.refused",
-  possible: "patients.duplicate.possible",
-  family: "patients.duplicate.needs_family_link",
-};
-
-/** The conflict a save's error carries, or null when it is not one of the guard's three 409s. */
-export function duplicateConflict(err: { code?: string; labelKey?: string; data?: Record<string, unknown> } | null | undefined): DuplicateConflict | null {
-  const kind = err?.code ? KIND[err.code] : undefined;
-  if (!kind) return null;
-  const matches = Array.isArray(err?.data?.matches) ? (err!.data!.matches as DuplicateMatch[]) : [];
-  const total = typeof err?.data?.total === "number" ? (err!.data!.total as number) : matches.length;
-  return { kind, labelKey: err?.labelKey || (err?.data?.labelKey as string | undefined) || DEFAULT_LABEL[kind], matches, total };
-}
 
 /** The fields the live check reads; it only runs once there is a name to compare. */
 export function duplicateCheckInput(p: { firstName?: string; lastName?: string; dateOfBirth?: string; sex?: string; phone?: string; whatsapp?: string }) {

@@ -165,9 +165,8 @@ export function PacienteFormSheet({
     checkingRecord: t("checkingRecord"),
   };
 
-  // `guard` = the answer to a duplicate 409: the candidates confirmed («crear igual») or the family link.
-  async function save(guard?: { acknowledgedPatientIds?: string[]; familyLinks?: { relatedPatientId: string; relationTypeId: string }[] }): Promise<Paciente> {
-    const payload = { ...toPayload(form), ...(guard ?? {}) } as ReturnType<typeof toPayload>;
+  async function save(): Promise<Paciente> {
+    const payload = toPayload(form);
     if (isEdit) return updatePaciente(paciente!.id, payload, paciente!.clinicId ?? undefined);
     const saved = await createPaciente(payload, effectiveCentro || undefined);
     // Remember the chosen center so follow-up requests (e.g. opening the
@@ -181,8 +180,6 @@ export function PacienteFormSheet({
     // Saved with duplicateWarnings (cmr-be #865): stay open on the notice; «Continuar» hands it over.
     onSuccess: (saved) => (!isEdit && dup.afterSave(saved) ? undefined : finish(saved)),
     onError: (err) => {
-      // One of the duplicate guard's three 409s: show its step under the fields; the form stays as typed.
-      if (dup.takeError(err)) return true;
       if (rec.takeError(err)) return true;
       if (err instanceof ApiError && err.code === "PACIENTE_CAMPOS_OBLIGATORIOS" && Array.isArray(err.data?.campos)) {
         // Name the fields (a center can require fields this form doesn't show).
@@ -203,7 +200,7 @@ export function PacienteFormSheet({
       size="xl"
       title={isEdit ? t("editTitle") : t("createTitle")}
       description={t("help")}
-      onSubmit={() => (dup.saved ? finish(dup.saved.saved) : submit(undefined))}
+      onSubmit={() => (dup.saved ? finish(dup.saved.saved) : submit())}
       submitLabel={dup.saved ? t("continue") : undefined}
       submitting={submitting}
       missing={dup.saved ? [] : missingKeys.map(label)}
@@ -359,13 +356,9 @@ export function PacienteFormSheet({
         <PatientDuplicatePanel
           live={dup.live?.matches ?? []}
           liveTotal={dup.live?.total ?? 0}
-          conflict={dup.conflict}
           isEdit={isEdit}
-          relationTypes={dup.relationTypes}
           busy={submitting}
           onUseExisting={useExisting}
-          onCreateAnyway={(ids) => submit({ acknowledgedPatientIds: ids })}
-          onSaveAsFamily={(link) => submit({ familyLinks: [link] })}
         />
 
         <Section title={t("sectionClinical")} icon={Stethoscope02Icon}>
