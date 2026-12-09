@@ -3825,7 +3825,6 @@
       "cantidad": "Cantidad",
       "quitar": "Quitar",
       "reponer": "Reponer",
-      "agregado": "agregado",
       "agregarComponente": "Agregar componente",
       "buscarProducto": "Buscar producto…",
       "avisoFrontdesk": "Esto cambia lo que el paciente va a recibir en el frontdesk, no la receta del producto.",
@@ -3841,7 +3840,14 @@
       "notIncluded": "No incluido: {items}.",
       "notIncludedItemPrice": "{name} (+{price})",
       "notIncludedHowDraft": "Se añade con Opcionales.",
-      "notIncludedHowIssued": "Se añade con «Agregar componente»."
+      "notIncludedHowIssued": "Se añade con «Agregar componente».",
+      "optionalIncluded": "✓ Incluye {name}",
+      "optionalLeftOut": "Sin {name} (+{price})",
+      "optionalOpen": "Abrir Opcionales",
+      "addedUnsaved": "Agregado · sin guardar",
+      "unsavedTitle": "Hay cambios sin guardar en el kit",
+      "unsavedBody": "Lo agregado o quitado aún no está en la factura. Si cierra, se pierde. Pulse Guardar para que quede.",
+      "unsavedDiscard": "Cerrar sin guardar"
     },
     "imprimirNoEmitida": "La factura no se emitió al imprimir.",
     "corregirImpuesto": {

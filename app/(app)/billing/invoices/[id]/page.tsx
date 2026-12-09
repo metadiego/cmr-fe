@@ -34,7 +34,7 @@ import {
 } from "@/lib/api/facturas";
 import { listTiposPrecio, listImpuestos, type TipoPrecio, type Impuesto } from "@/lib/api/precios";
 import { PersonalizarKitDialog } from "@/components/facturacion/personalizar-kit-dialog";
-import { AddKitComponent } from "@/components/facturacion/add-kit-component";
+import { KitOptionalChips } from "@/components/facturacion/kit-optional-chips";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
 import { KIT_PRICES_PERMISSION } from "@/hooks/use-can-see-kit-prices";
@@ -633,10 +633,6 @@ function Editor({
                           {t("opcionales")}
                         </button>
                       )}
-                      {/* Closed once anything was refunded (cmr-be #650: the BE refuses it too). */}
-                      {!esBorrador && esKit(it) && can("factura.kit_agregar") && refundStateOf(factura) === "none" && (
-                        <AddKitComponent invoiceId={id} itemId={it.id} centerId={centro} disabled={busy} onDone={() => run(async () => {})} />
-                      )}
                       {esBorrador && esKit(it) && (
                         <button
                           type="button"
@@ -645,6 +641,14 @@ function Editor({
                         >
                           {t("kit.abrir")}
                         </button>
+                      )}
+                      {/* What the kit includes and goes without; adding after issuing closes once anything was refunded (cmr-be #650). */}
+                      {esKit(it) && (
+                        <KitOptionalChips
+                          invoiceId={id} item={it} centerId={centro} issued={!esBorrador} disabled={busy}
+                          canAdd={can("factura.kit_agregar") && refundStateOf(factura) === "none"}
+                          onOpenOptionals={() => setOpcItemId(it.id)} onDone={() => run(async () => {})}
+                        />
                       )}
                       {/* Desglose de multiplicadores/quantityBreakdown (láser: días × áreas) — data-driven */}
                       {lineMultipliers(it) && (esBorrador && !isPackageLine(it) ? (

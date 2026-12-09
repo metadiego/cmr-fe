@@ -9,7 +9,8 @@ import { listColumnasFacturacion, type ColumnaFacturacion } from "@/lib/api/fact
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
 import { customizeKitAddMissing } from "@/lib/facturacion/customize-kit-missing";
-import { kitLineBase, kitLineNotIncluded } from "@/lib/facturacion/kit-recipe-base";
+import { kitDialogDirty, kitLineBase, kitLineNotIncluded } from "@/lib/facturacion/kit-recipe-base";
+import { useConfirm } from "@/components/kit/confirm-host";
 import { money } from "@/lib/caja/totales";
 import { footerState } from "@/lib/forms/missing";
 import { ProductoPicker } from "@/components/inventario/producto-picker";
@@ -50,6 +51,7 @@ export function PersonalizarKitDialog({
   const tc = useTranslations("common");
   const { can } = useCan();
   const puedeAgregar = can("factura.kit_agregar");
+  const confirm = useConfirm();
 
   // Receta base del compuesto (BOM) + nombres de producto. Autocontenido, como ComponentesEditor.
   const recetaRes = useResource<ProductoComponente[]>(() => listComponentes(String(item.productId)), [item.productId]);
@@ -236,7 +238,12 @@ export function PersonalizarKitDialog({
   return (
     <FormDialog
       open={open}
-      onOpenChange={onOpenChange}
+      // «Agregar» only stages a row; nothing is on the invoice until Save. Closing with staged changes asks
+      // first, so nobody walks away believing a component was added (owner, 9-dec-2026).
+      onOpenChange={async (v) => {
+        if (!v && !submitting && kitDialogDirty({ removed, qty, added, mult }) && !(await confirm({ title: t("kit.unsavedTitle"), description: t("kit.unsavedBody"), confirmLabel: t("kit.unsavedDiscard"), tone: "warning" }))) return;
+        onOpenChange(v);
+      }}
       size="2xl"
       title={t("kit.titulo", { nombre: item.description ?? "" })}
       onSubmit={() => submit()}
@@ -282,7 +289,7 @@ export function PersonalizarKitDialog({
                   <li key={r.productoId} className={ROW + " border-primary/40 bg-primary/5"}>
                     <span className="text-sm font-medium break-words">
                       {r.nombre}
-                      <span className="ml-2 rounded bg-primary/10 px-1.5 py-0.5 text-[11px] text-primary">{t("kit.agregado")}</span>
+                      <span className="ml-2 rounded bg-primary/10 px-1.5 py-0.5 text-[11px] text-primary">{t("kit.addedUnsaved")}</span>
                     </span>
                     {cols.length > 0 ? (
                       <MultiplicadoresKit

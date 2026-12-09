@@ -37,3 +37,21 @@ export function kitLineBase<T extends RecipeComponent>(recipe: readonly T[], inc
 export function kitLineNotIncluded<T extends RecipeComponent>(recipe: readonly T[], included: readonly string[] | null | undefined): T[] {
   return recipe.filter((c) => usable(c) && !carried(c, included));
 }
+
+type SavedCustomization = { componentes?: { productId: string }[] } | null | undefined;
+
+/** The component ids «Personalizar kit» lists for a line: its saved customization, else the recipe rule.
+ *  Must equal the ids of the line's `content` (the receipt's «Incluye:»): see the 001784 test. */
+export function kitLineComponentIds(
+  line: { customization?: unknown; optionalItemsIncluded?: readonly string[] | null },
+  recipe: readonly RecipeComponent[],
+): string[] {
+  const saved = (line.customization as SavedCustomization)?.componentes;
+  if (Array.isArray(saved)) return saved.map((c) => c.productId);
+  return kitLineBase(recipe, line.optionalItemsIncluded).map((c) => c.componentId);
+}
+
+/** True when the dialog holds changes not yet saved: closing would lose them. */
+export function kitDialogDirty(s: { removed: Record<string, boolean>; qty: Record<string, string>; added: unknown[]; mult: Record<string, unknown> }): boolean {
+  return s.added.length > 0 || Object.values(s.removed).some(Boolean) || Object.keys(s.qty).length > 0 || Object.keys(s.mult).length > 0;
+}

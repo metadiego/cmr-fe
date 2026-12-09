@@ -3825,7 +3825,6 @@
       "cantidad": "Quantity",
       "quitar": "Remove",
       "reponer": "Restore",
-      "agregado": "added",
       "agregarComponente": "Add component",
       "buscarProducto": "Search product…",
       "avisoFrontdesk": "This changes what the patient will receive at the front desk, not the product recipe.",
@@ -3841,7 +3840,14 @@
       "notIncluded": "Not included: {items}.",
       "notIncludedItemPrice": "{name} (+{price})",
       "notIncludedHowDraft": "Add it with Optionals.",
-      "notIncludedHowIssued": "Add it with «Add component»."
+      "notIncludedHowIssued": "Add it with «Add component».",
+      "optionalIncluded": "✓ Includes {name}",
+      "optionalLeftOut": "Without {name} (+{price})",
+      "optionalOpen": "Open Optionals",
+      "addedUnsaved": "Added · not saved",
+      "unsavedTitle": "The kit has unsaved changes",
+      "unsavedBody": "What you added or removed is not on the invoice yet. Closing loses it. Press Save to keep it.",
+      "unsavedDiscard": "Close without saving"
     },
     "imprimirNoEmitida": "The invoice was not issued when printing.",
     "corregirImpuesto": {
