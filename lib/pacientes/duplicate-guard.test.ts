@@ -35,3 +35,10 @@ test("after a save (cmr-be #865), duplicateWarnings with matches is a notice; no
   assert.equal(savedDuplicateWarnings({ id: "n", duplicateWarnings: { matches: [], total: 0 } }), null);
   assert.equal(savedDuplicateWarnings({ id: "n" }), null);
 });
+
+test("savedDuplicateWarnings puts a same-person match first", async () => {
+  const { savedDuplicateWarnings } = await import("./duplicate-guard.ts");
+  const m = (id: string, rule: string) => ({ id, rule }) as never;
+  const r = savedDuplicateWarnings({ duplicateWarnings: { matches: [m("a", "warn-name"), m("b", "same-person")], total: 2 } });
+  assert.deepEqual(r?.matches.map((x: { id: string }) => x.id), ["b", "a"]);
+});

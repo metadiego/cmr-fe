@@ -1635,7 +1635,8 @@
       "savedNotice": "Patient saved.",
       "savedMaybe": "They may already have existed. If it is one of these, open it; if it is a relative, link it:",
       "openExisting": "Open this patient",
-      "linked": "Linked as a relative"
+      "linked": "Linked as a relative",
+      "samePerson": "Same name and same phone: most likely this patient."
     },
     "relation": {
       "child": "Child",

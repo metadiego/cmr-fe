@@ -10,7 +10,7 @@ export type DuplicateMatch = {
   medicalRecordNumber: string | null;
   dateOfBirth: string | null;
   phoneLast4: string | null;
-  rule: "refuse" | "needs-family-link" | "warn-phone" | "warn-name" | string;
+  rule: "refuse" | "same-person" | "needs-family-link" | "warn-phone" | "warn-name" | string;
   strength?: string | null;
 };
 

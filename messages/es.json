@@ -1635,7 +1635,8 @@
       "savedNotice": "Paciente guardado.",
       "savedMaybe": "Puede que ya existiera. Si es uno de estos, ábralo; si es su familiar, enlácelo:",
       "openExisting": "Abrir este paciente",
-      "linked": "Enlazado como familiar"
+      "linked": "Enlazado como familiar",
+      "samePerson": "Mismo nombre y mismo teléfono: probablemente es este paciente."
     },
     "relation": {
       "child": "Hijo/a",

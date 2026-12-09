@@ -52,7 +52,10 @@ export function matchName(m: Pick<DuplicateMatch, "firstName" | "lastName">): st
  */
 export function savedDuplicateWarnings(saved: unknown): { matches: DuplicateMatch[]; total: number } | null {
   const w = (saved as { duplicateWarnings?: { matches?: unknown; total?: unknown } | null } | null)?.duplicateWarnings;
-  const matches = Array.isArray(w?.matches) ? (w!.matches as DuplicateMatch[]) : [];
+  let matches = Array.isArray(w?.matches) ? (w!.matches as DuplicateMatch[]) : [];
   if (matches.length === 0) return null;
+  // `same-person` (same name AND same phone, cmr-be #866) goes first: it is the one most likely to be a
+  // second record of the same patient. The BE already lists it first; sorting keeps it so regardless.
+  matches = [...matches].sort((a, b) => Number(b.rule === "same-person") - Number(a.rule === "same-person"));
   return { matches, total: typeof w?.total === "number" ? (w!.total as number) : matches.length };
 }

@@ -8,6 +8,7 @@ import { CheckmarkCircle02Icon } from "@hugeicons/core-free-icons";
 import type { DuplicateMatch } from "@/lib/api/patient-duplicates";
 import { matchName } from "@/lib/pacientes/duplicate-guard";
 import { parseDayUTC } from "@/lib/format/fecha";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { AddFamilyLinkDialog } from "@/components/clientes/ficha-familia";
 
@@ -44,7 +45,11 @@ export function PatientSavedDuplicates({
       <p className="text-sm">{t("savedMaybe")}</p>
       <ul className="space-y-1.5">
         {matches.map((m) => (
-          <li key={m.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border bg-card px-3 py-2 text-sm">
+          <li
+            key={m.id}
+            className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border bg-card px-3 py-2 text-sm", m.rule === "same-person" && "border-warning bg-warning/10")}
+          >
+            {m.rule === "same-person" && <span className="w-full text-xs font-medium text-warning-foreground">{t("samePerson")}</span>}
             <span className="font-medium">{matchName(m)}</span>
             <span className="text-xs text-muted-foreground tabular-nums">
               {[m.medicalRecordNumber ? t("record", { n: m.medicalRecordNumber }) : t("noRecord"), born(m.dateOfBirth), m.phoneLast4 ? t("phoneLast4", { n: m.phoneLast4 }) : null]
@@ -59,7 +64,7 @@ export function PatientSavedDuplicates({
                   <Button type="button" variant="outline" size="sm" className="h-7" onClick={() => setFamilyOf(m)}>{t("familyOf")}</Button>
                 )
               )}
-              <Button type="button" variant="outline" size="sm" className="h-7" onClick={() => onOpenExisting(m.id)}>{t("openExisting")}</Button>
+              <Button type="button" variant={m.rule === "same-person" ? "default" : "outline"} size="sm" className="h-7" onClick={() => onOpenExisting(m.id)}>{t("openExisting")}</Button>
             </span>
           </li>
         ))}
