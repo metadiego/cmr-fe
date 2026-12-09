@@ -1546,7 +1546,7 @@
       "refused": "A patient with this name and this phone already exists.",
       "needs_family_link": "An almost identical patient has the same phone: say how they are related.",
       "possible": "This patient may already exist.",
-      "liveTitle": "Similar patients in this center",
+      "liveTitle": "Similar patients",
       "liveHelp": "Check the list before saving: the patient may already exist.",
       "refusedHelp": "It cannot be saved. If it is another person with the same name (father and son), add JR or SR, or the middle name.",
       "needsLinkHelp": "To save, say what this patient is to each one (for example, child).",
@@ -1572,7 +1572,10 @@
       },
       "noRelation": "No relation",
       "blockPossible": "If it is another person, press «It is another person, save»; if it is the same patient, use their record.",
-      "blockRefusedEdit": "This patient already exists: change the name (add JR or SR, or the middle name)."
+      "blockRefusedEdit": "This patient already exists: change the name (add JR or SR, or the middle name).",
+      "anotherCenter": "another center",
+      "maskedPatient": "Patient of {center}",
+      "otherCenterHelp": "This patient is in {center}: they cannot be used from this center. Move them to this center or see them from {center}."
     },
     "family": {
       "title": "Family",

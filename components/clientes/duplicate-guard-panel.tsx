@@ -12,9 +12,14 @@ import { parseDayUTC } from "@/lib/format/fecha";
 import { relationText } from "@/lib/patients/family";
 import {
   activeRelations,
+  isMaskedMatch,
+  matchActions,
+  matchCenter,
+  matchTitle,
   moreCount,
   phoneTail,
   type DuplicateConflict,
+  type DuplicateConflictKind,
   type GuardLink,
 } from "@/lib/patients/duplicate-guard";
 import { useResource } from "@/hooks/use-resource";
@@ -83,7 +88,7 @@ export function DuplicateGuardPanel({
     <div className="space-y-1 rounded-lg border px-4 py-3">
       <p className="text-sm font-semibold text-foreground">{t("liveTitle")}</p>
       <p className="text-xs text-muted-foreground">{t("liveHelp")}</p>
-      <MatchList matches={live.matches} total={live.total} />
+      <MatchList matches={live.matches} total={live.total} code={null} />
     </div>
   );
 }
@@ -142,12 +147,15 @@ function ConflictStep({
         <MatchList
           matches={matches}
           total={conflict.total}
+          code={code}
           renderExtra={(m) => {
             const required = m.rule === "needs-family-link";
             const linkable = required || (code === "possible" && m.rule === "warn-phone");
+            // A masked relative is named «Paciente de {center}» (the BE accepts the link anyway).
+            const person = matchTitle(m, t) || "—";
             return (
               <>
-                {code === "refused" && onPick && (
+                {matchActions(m, code).use && onPick && (
                   <Button type="button" size="sm" variant="outline" disabled={!!picking} onClick={() => void pick(m.id)}>
                     {t("useThis")}
                   </Button>
@@ -162,7 +170,7 @@ function ConflictStep({
                     >
                       <SelectTrigger
                         className="w-full sm:w-64"
-                        aria-label={required ? t("relationLabel") : t("relationOptional")}
+                        aria-label={`${required ? t("relationLabel") : t("relationOptional")} · ${person}`}
                       >
                         <SelectValue placeholder={required ? t("relationLabel") : t("relationOptional")} />
                       </SelectTrigger>
@@ -202,10 +210,13 @@ function ConflictStep({
 function MatchList({
   matches,
   total,
+  code,
   renderExtra,
 }: {
   matches: DuplicateMatch[];
   total: number;
+  /** The 409 step being shown, or null for the live list. */
+  code: DuplicateConflictKind | null;
   renderExtra?: (m: DuplicateMatch) => React.ReactNode;
 }) {
   const t = useTranslations("patients.duplicate");
@@ -214,30 +225,42 @@ function MatchList({
   return (
     <ul className="divide-y">
       {matches.map((m) => {
-        // Names as stored: no re-casing (owner rule, CLAUDE.md rule 10).
-        const name = [m.firstName, m.lastName].filter(Boolean).join(" ");
+        // Names as stored: no re-casing (owner rule, CLAUDE.md rule 10). A masked match (another center
+        // the user cannot read) is «Paciente de {center} · …1234», with no record or birth date line.
+        const masked = isMaskedMatch(m);
+        const name = matchTitle(m, t);
+        const center = matchCenter(m, t);
+        const actions = matchActions(m, code);
         const born = parseDayUTC(m.dateOfBirth);
         const phone = phoneTail(m.phoneLast4);
         return (
           <li key={m.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2">
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm">{name || <span className="text-muted-foreground">—</span>}</p>
-              <p className="text-xs text-muted-foreground tabular-nums">
-                {[
-                  m.medicalRecordNumber ? t("record", { record: m.medicalRecordNumber }) : t("noRecord"),
-                  born ? t("born", { date: format.dateTime(born, "dayMonthYear") }) : null,
-                  phone ? t("phone", { phone }) : null,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
+              <p className="truncate text-sm tabular-nums">{name || <span className="text-muted-foreground">—</span>}</p>
+              {!masked && (
+                <p className="text-xs text-muted-foreground tabular-nums">
+                  {[
+                    center,
+                    m.medicalRecordNumber ? t("record", { record: m.medicalRecordNumber }) : t("noRecord"),
+                    born ? t("born", { date: format.dateTime(born, "dayMonthYear") }) : null,
+                    phone ? t("phone", { phone }) : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              )}
             </div>
             <StatusBadge kind="duplicateRule" value={m.rule} />
-            <Button type="button" size="sm" variant="ghost" asChild>
-              <a href={`/patients/${m.id}`} target="_blank" rel="noopener noreferrer">
-                {t("openRecord")}
-              </a>
-            </Button>
+            {actions.open && (
+              <Button type="button" size="sm" variant="ghost" asChild>
+                <a href={`/patients/${m.id}`} target="_blank" rel="noopener noreferrer">
+                  {t("openRecord")}
+                </a>
+              </Button>
+            )}
+            {actions.otherCenterHelp && (
+              <p className="w-full text-xs text-muted-foreground">{t("otherCenterHelp", { center: center ?? "" })}</p>
+            )}
             {renderExtra?.(m)}
           </li>
         );

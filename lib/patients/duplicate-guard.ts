@@ -160,6 +160,57 @@ export function phoneTail(last4: string | null): string | null {
   return last4 ? `…${last4}` : null
 }
 
+/** A translator scoped to `patients.duplicate` (next-intl's `t`, or a fake in tests). */
+export type GuardTranslate = (
+  key: string,
+  values?: Record<string, string>
+) => string
+
+/**
+ * A match the user may not see (another center they cannot read): the BE nulls its name, record and
+ * birth date. Only a match of another center can be masked.
+ */
+export function isMaskedMatch(m: DuplicateMatch): boolean {
+  return m.otherCenter && !m.firstName && !m.lastName
+}
+
+/** The center a match of another center lives in («otro centro» when the BE sends no name), else null. */
+export function matchCenter(
+  m: DuplicateMatch,
+  t: GuardTranslate
+): string | null {
+  if (!m.otherCenter) return null
+  return m.centerName || t("anotherCenter")
+}
+
+/**
+ * How a match is named on screen: its name as stored (no re-casing), or, masked, «Paciente de {center}
+ * · …1234» (the phone part only when the BE sent it). "" when a readable match has no name at all.
+ */
+export function matchTitle(m: DuplicateMatch, t: GuardTranslate): string {
+  if (!isMaskedMatch(m))
+    return [m.firstName, m.lastName].filter(Boolean).join(" ")
+  const who = t("maskedPatient", { center: matchCenter(m, t)! })
+  const phone = phoneTail(m.phoneLast4)
+  return phone ? `${who} · ${phone}` : who
+}
+
+/**
+ * What a match row offers: «Abrir ficha» unless masked; «Usar este paciente» only in the refused step
+ * and only for a patient of this center (one of another center is moved or seen from there, be#803);
+ * the other-center help on every match of another center.
+ */
+export function matchActions(
+  m: DuplicateMatch,
+  code: DuplicateConflictKind | null
+): { open: boolean; use: boolean; otherCenterHelp: boolean } {
+  return {
+    open: !isMaskedMatch(m),
+    use: code === "refused" && !m.otherCenter,
+    otherCenterHelp: m.otherCenter,
+  }
+}
+
 /** «y N más»: matches the BE counted but did not send. */
 export function moreCount(total: number, shown: number): number {
   return Math.max(0, total - shown)

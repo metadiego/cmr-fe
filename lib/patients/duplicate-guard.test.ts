@@ -13,7 +13,11 @@ import {
   guardReducer,
   guardView,
   guardPayload,
+  isMaskedMatch,
   liveCheckRequest,
+  matchActions,
+  matchCenter,
+  matchTitle,
   mergeAnswers,
   missingRelations,
   moreCount,
@@ -52,6 +56,26 @@ const match = (id: string, rule: DuplicateMatch["rule"]): DuplicateMatch => ({
   phoneLast4: "0101",
   rule,
   strength: null,
+  centerId: "center-here",
+  centerName: "CMR Here",
+  otherCenter: false,
+})
+
+// A match in a center the user cannot read: the BE nulls name, record and birth date.
+const masked = (
+  id: string,
+  rule: DuplicateMatch["rule"],
+  over: Partial<DuplicateMatch> = {}
+): DuplicateMatch => ({
+  ...match(id, rule),
+  firstName: null,
+  lastName: null,
+  medicalRecordNumber: null,
+  dateOfBirth: null,
+  centerId: "center-other",
+  centerName: "CMR Otherton",
+  otherCenter: true,
+  ...over,
 })
 
 const conflict = (code: string, data: Record<string, unknown>, status = 409) =>
@@ -481,4 +505,69 @@ test("guardReducer: switching the center of a create hides the step and drops th
   s = guardReducer(s, { type: "link", relatedPatientId: "a", relationTypeId: "r1", identity: inC1 })
   assert.equal(guardView(s, inC1).answers.links.length, 1)
   assert.deepEqual(guardView(s, inC2), { conflict: null, answers: { acknowledged: [], links: [] } })
+})
+
+// Fake translator: renders the key and its values so the test reads what the screen would get.
+const tr = (key: string, values?: Record<string, string>) =>
+  values ? `${key}(${Object.entries(values).map(([k, v]) => `${k}=${v}`).join(",")})` : key
+
+test("isMaskedMatch: only a match with no name at all from another center", () => {
+  assert.equal(isMaskedMatch(match("a", "refuse")), false)
+  assert.equal(isMaskedMatch(masked("b", "refuse")), true)
+  // readable patient of another center: has a name, not masked
+  assert.equal(isMaskedMatch({ ...match("c", "refuse"), otherCenter: true, centerName: "CMR Otherton" }), false)
+})
+
+test("matchTitle: the stored name for a readable match", () => {
+  assert.equal(matchTitle(match("a", "refuse"), tr), "ANA TEST")
+  assert.equal(matchTitle({ ...match("a", "refuse"), lastName: null }, tr), "ANA")
+})
+
+test("matchTitle: a masked match is «Paciente de {center} · …last4», never a name", () => {
+  assert.equal(matchTitle(masked("a", "refuse"), tr), "maskedPatient(center=CMR Otherton) · …0101")
+})
+
+test("matchTitle: the phone part is omitted when phoneLast4 is null", () => {
+  assert.equal(matchTitle(masked("a", "warn-name", { phoneLast4: null }), tr), "maskedPatient(center=CMR Otherton)")
+})
+
+test("matchTitle: a masked match with no center name falls back to «otro centro»", () => {
+  assert.equal(
+    matchTitle(masked("a", "refuse", { centerName: null, phoneLast4: null }), tr),
+    "maskedPatient(center=anotherCenter)"
+  )
+})
+
+test("matchCenter: the center name only for a match of another center", () => {
+  assert.equal(matchCenter(match("a", "refuse"), tr), null)
+  assert.equal(matchCenter({ ...match("a", "refuse"), otherCenter: true, centerName: "CMR Otherton" }, tr), "CMR Otherton")
+  assert.equal(matchCenter(masked("a", "refuse", { centerName: null }), tr), "anotherCenter")
+})
+
+test("matchActions: same-center refused match can be opened and used", () => {
+  assert.deepEqual(matchActions(match("a", "refuse"), "refused"), { open: true, use: true, otherCenterHelp: false })
+  // «Usar este paciente» only in the refused step
+  assert.deepEqual(matchActions(match("a", "warn-phone"), "possible"), { open: true, use: false, otherCenterHelp: false })
+  assert.deepEqual(matchActions(match("a", "warn-name"), null), { open: true, use: false, otherCenterHelp: false })
+})
+
+test("matchActions: a readable match of another center opens but is never used here", () => {
+  const m = { ...match("a", "refuse"), otherCenter: true, centerName: "CMR Otherton" }
+  assert.deepEqual(matchActions(m, "refused"), { open: true, use: false, otherCenterHelp: true })
+})
+
+test("matchActions: a masked match offers neither open nor use, only the other-center help", () => {
+  for (const code of ["refused", "needs-link", "possible", null] as const)
+    assert.deepEqual(matchActions(masked("a", "refuse"), code), { open: false, use: false, otherCenterHelp: true })
+})
+
+test("masked matches still flow through acknowledge and the family-link step", () => {
+  const ms = [masked("m1", "needs-family-link"), masked("m2", "warn-phone")]
+  assert.deepEqual(missingRelations(ms, []).map((m) => m.id), ["m1"])
+  assert.equal(guardBlock({ code: "needs-link", matches: ms, total: 2 }, []), "needsLink")
+  assert.equal(
+    guardBlock({ code: "needs-link", matches: ms, total: 2 }, [{ relatedPatientId: "m1", relationTypeId: "r" }]),
+    null
+  )
+  assert.deepEqual(acknowledgeAll(ms).acknowledged, ["m1", "m2"])
 })

@@ -10,6 +10,9 @@ export type DuplicateRule =
   | "warn-phone"
   | "warn-name"
 
+// The guard searches every center (cmr-be#864). A match in a center the user cannot read (`patients.read`)
+// is MASKED: firstName, lastName, medicalRecordNumber and dateOfBirth are null, and phoneLast4 is only
+// sent when it is the phone the user typed.
 export interface DuplicateMatch {
   id: string
   firstName: string | null
@@ -20,6 +23,11 @@ export interface DuplicateMatch {
   phoneLast4: string | null
   rule: DuplicateRule
   strength: "exact" | "middle-or-extra" | "typo" | null
+  /** Center the matched patient lives in. */
+  centerId: string
+  centerName: string | null
+  /** True when that center is not the one being written. */
+  otherCenter: boolean
 }
 
 /** The form fields being typed, with the patient body's v2 names. Blank = omitted. */
