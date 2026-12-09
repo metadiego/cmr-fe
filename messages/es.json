@@ -1580,6 +1580,7 @@
       "addDescription": "Vincula este paciente con otro paciente de la clínica.",
       "person": "Familiar",
       "relation": "Este paciente es su…",
+      "relationName": "Relación",
       "chooseRelation": "Elige la relación",
       "relationHint": "La relación de este paciente con el otro. La otra ficha muestra la inversa.",
       "catalogue": "Catálogo",

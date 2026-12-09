@@ -22,6 +22,7 @@ export function FichaFamilyAddDialog({
   open,
   onOpenChange,
   patientId,
+  centerId,
   relations,
   relationsFailed,
   onDone,
@@ -29,6 +30,7 @@ export function FichaFamilyAddDialog({
   open: boolean;
   onOpenChange: (v: boolean) => void;
   patientId: string;
+  centerId?: string;
   relations: RelationType[];
   relationsFailed: boolean;
   onDone: () => void;
@@ -54,7 +56,7 @@ export function FichaFamilyAddDialog({
   );
   const missing = missingFields([
     [t("person"), !!f.other],
-    [t("relation"), !!f.relation],
+    [t("relationName"), !!f.relation],
   ]);
   const label = (r: RelationType) => relationText(r.labelKey, tRoot.has, tRoot) || r.slug;
 
@@ -74,7 +76,7 @@ export function FichaFamilyAddDialog({
       reason={relationsFailed ? t("relationsFailed") : null}
     >
       <Field label={t("person")} htmlFor="family-person" required>
-        <PacienteSelect id="family-person" value={f.other} onChange={(p) => set({ other: p })} excludeId={patientId} />
+        <PacienteSelect id="family-person" value={f.other} onChange={(p) => set({ other: p })} excludeId={patientId} centerIds={centerId ? [centerId] : undefined} />
       </Field>
       <Field label={t("relation")} htmlFor="family-relation" required hint={t("relationHint")}>
         <Select value={f.relation} onValueChange={(v) => set({ relation: v })}>

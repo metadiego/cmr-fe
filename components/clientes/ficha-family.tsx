@@ -31,9 +31,9 @@ export function FichaFamily({ patientId, centerId }: { patientId: string; center
     () => listFamily(patientId, centerId ? [centerId] : undefined),
     [patientId, centerId],
   );
-  // The relation catalogue only matters to the add dialog: read it when the person can add.
-  const relRes = useResource(() => (canEdit ? listRelationTypes() : Promise.resolve([])), [canEdit]);
   const [open, setOpen] = React.useState(false);
+  // The relation catalogue only matters to the add dialog: read it when it opens.
+  const relRes = useResource(() => (canEdit && open ? listRelationTypes() : Promise.resolve([])), [canEdit, open]);
   const confirm = useConfirm();
   const removing = useSubmit((linkId: string) => removeFamilyLink(patientId, linkId), {
     successMessage: t("removed"),
@@ -131,6 +131,7 @@ export function FichaFamily({ patientId, centerId }: { patientId: string; center
           open={open}
           onOpenChange={setOpen}
           patientId={patientId}
+          centerId={centerId}
           relations={relRes.state.kind === "ok" ? activeRelations(relRes.state.data) : []}
           relationsFailed={relRes.state.kind === "fail"}
           onDone={res.reload}

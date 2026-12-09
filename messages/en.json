@@ -1580,6 +1580,7 @@
       "addDescription": "Link this patient to another patient of the clinic.",
       "person": "Relative",
       "relation": "This patient is their…",
+      "relationName": "Relation",
       "chooseRelation": "Choose the relation",
       "relationHint": "The relation of this patient to the other one. The other record shows the inverse.",
       "catalogue": "Catalogue",
