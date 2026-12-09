@@ -5,6 +5,7 @@ import { line, readTotals } from "@/lib/factura/totals";
 import { InvoiceTotalsTail } from "@/components/facturacion/invoice-totals-tail";
 import { invoiceBalance } from "@/lib/factura/balance";
 import { invoiceBadgeStatus, refundStateOf } from "@/lib/factura/refund-status";
+import { isConsultationInvoice } from "@/lib/facturacion/invoice-context";
 import { StatusBadge } from "@/components/kit/status-badge";
 import Link from "next/link";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
@@ -147,7 +148,7 @@ export default function FacturacionPage() {
       .then((f) =>
         Promise.all([
           Promise.resolve(f),
-          getCatalogoFacturacion(urlCentro ?? (f as { clinicId?: string }).clinicId, f.appointmentId ? "consulta" : undefined),
+          getCatalogoFacturacion(urlCentro ?? (f as { clinicId?: string }).clinicId, isConsultationInvoice(f) ? "consulta" : undefined),
           getFormasPago(urlCentro ?? (f as { clinicId?: string }).clinicId),
         ]),
       )
@@ -236,7 +237,7 @@ export default function FacturacionPage() {
   const estado = String(factura.status ?? "");
   // Tipo por la propia factura: con cita = CONSULTA, sin cita = GENERAL (productos/servicios).
   // El encabezado y el "Volver" deben reflejarlo (no mezclar: una venta general NO dice "Facturar consulta").
-  const esGeneral = !factura.appointmentId;
+  const esGeneral = !isConsultationInvoice(factura);
   const nombre = paciente ? (paciente.displayName || [paciente.firstName, paciente.lastName].filter(Boolean).join(" ")) : "";
   const record = paciente?.medicalRecordNumber ?? "";
   // Nombre clicable a la ficha del paciente, igual que en el tablero (components/patient-desk/patient-detail.tsx).
@@ -274,6 +275,7 @@ export default function FacturacionPage() {
         title={tituloNombre}
         description={
           <>
+            {(factura as { isAdditional?: boolean }).isAdditional && <Badge variant="outline" className="mb-1">{tRoot("invoice.additional.badge")}</Badge>}
             {paciente?.documentId && <div className="text-xs text-muted-foreground">ID {paciente.documentId}</div>}
             {/* Usuario responsable (de él salen las estadísticas de quién vende). Corregible con permiso;
                 el BE decide si escribe en creadoPor (borrador) o quién cobró (emitida). Handoff usuario-de-la-factura. */}
@@ -460,7 +462,7 @@ function Editor({
   // General = sin cita (productos/servicios). Consulta = con cita (ya funciona perfecto → no se
   // toca). Las features del POS general (IVU por ítem, exento, hook de sesiones) SOLO aplican a
   // general; el editor de consulta queda idéntico a antes. Comparten motor, separadas al facturar.
-  const esGeneral = !factura.appointmentId;
+  const esGeneral = !isConsultationInvoice(factura);
 
   // Lista de precios de la factura (se fija al crear). El server resuelve cada precio por esta
   // lista (fallback a efectivo). Solo la mostramos; no la recalculamos en el cliente.

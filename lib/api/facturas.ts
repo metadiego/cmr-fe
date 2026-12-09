@@ -149,6 +149,13 @@ export function facturarCita(citaId: string, centroId?: string): Promise<Factura
   return apiFetch<FacturaConItems>(`/invoices/appointment/${citaId}`, { method: "POST" }, centroId);
 }
 
+// «Nueva factura» (cmr-be #862): ANOTHER consultation invoice for the same visit, always a new draft (not
+// idempotent: two clicks = two invoices), tied to the appointment with isAdditional. 409
+// INVOICE_ADDITIONAL_NEEDS_MAIN (invoice.additional.needsMain) while the visit has no main invoice.
+export function nuevaFacturaAdicional(citaId: string, centroId?: string, body?: { productId?: string; notes?: string }): Promise<FacturaConItems> {
+  return apiFetch<FacturaConItems>(`/invoices/appointment/${citaId}/additional`, { method: "POST", body: JSON.stringify(body ?? {}) }, centroId);
+}
+
 // POS GENERAL: crear un borrador desde un paciente (sin cita). El catálogo será el general
 // (sin `context`). El borrador no toca stock hasta emitir.
 export function crearFactura(payload: CrearFacturaPayload, centroId?: string): Promise<FacturaConItems> {

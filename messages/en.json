@@ -6317,6 +6317,11 @@
       "balance": "Balance",
       "payment": "Payment",
       "refund": "Refund"
+    },
+    "additional": {
+      "action": "New invoice",
+      "badge": "Additional",
+      "needsMain": "This visit has no consultation invoice yet: use «Bill» first."
     }
   },
   "picker": {

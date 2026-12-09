@@ -6317,6 +6317,11 @@
       "balance": "Saldo",
       "payment": "Pago",
       "refund": "Reembolso"
+    },
+    "additional": {
+      "action": "Nueva factura",
+      "badge": "Adicional",
+      "needsMain": "Esta visita aún no tiene factura de consulta: use «Facturar» primero."
     }
   },
   "picker": {
