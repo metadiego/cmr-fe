@@ -94,4 +94,6 @@ test("seriesHealth counts free, full and blocked rows", () => {
   const row = (status: "free" | "full" | "blocked") => ({ index: 0, date: "2026-11-19", time: "16:00", status, reason: null, suggestion: null });
   assert.deepEqual(seriesHealth([row("free"), row("free"), row("full"), row("blocked")]), { free: 2, full: 1, blocked: 1 });
   assert.deepEqual(seriesHealth([]), { free: 0, full: 0, blocked: 0 });
+  // A «closed» row books with a warning (warn, never block): counted with the full ones.
+  assert.deepEqual(seriesHealth([{ status: "blocked", reason: "closed" }]), { free: 0, full: 1, blocked: 0 });
 });

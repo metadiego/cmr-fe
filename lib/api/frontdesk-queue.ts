@@ -106,12 +106,42 @@ export type QueueTechnicianToday = {
   inTherapy: boolean;
 };
 
+// Consultations in the queue (cmr-be #782, handoff docs/specs/burbuja-de-consultas.md). Shape copied from
+// the real v2 response, Bayamón, 1-dec-2026: v2 names the chart number `medicalRecordNumber` and the
+// nested ref `patient` (v1 says `record` / `paciente`). `patient` CAN come back null (seen live), so the
+// flat `patientName` is the fallback. waiting: since/minutes are null; triage: since = vitals taken;
+// inConsultation: since = checked in.
+export type QueueConsultationEntry = {
+  appointmentId: string;
+  clinicId: string;
+  patientId: string;
+  patientName: string | null;
+  medicalRecordNumber: string | null;
+  patient: QueuePatientRef | null;
+  doctorId: string | null;
+  doctorName: string | null;
+  arrivedAt: string | null;
+  waitMinutes: number | null;
+  since: string | null;
+  minutes: number | null;
+};
+
+export type QueueConsultation = {
+  /** Distinct patients. All 0 where the user lacks appointments.read. */
+  totals: { waiting: number; triage: number; inConsultation: number };
+  waiting: QueueConsultationEntry[];
+  triage: QueueConsultationEntry[];
+  inConsultation: QueueConsultationEntry[];
+};
+
 export type FrontdeskQueue = {
   date: string;
   totals: { waiting: number; inTherapy: number }; // pacientes DISTINTOS, no sesiones
   services: QueueService[];
   /** Absent until BE #499 is deployed: callers fall back to inTherapy + waiting. */
   techniciansToday?: QueueTechnicianToday[];
+  /** Consultations waiting / in triage / with the doctor (cmr-be #782). Absent on older deploys. */
+  consultation?: QueueConsultation;
 };
 
 // GET /frontdesk/queue?date=&serviceId=&centerIds= — permiso frontdesk.read.

@@ -28,6 +28,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Can } from "@/components/kit/can";
 import { useConfirm } from "@/components/kit/confirm-host";
 import { useSubmit } from "@/components/kit/use-submit";
+import { FichaPortfolioOwner } from "@/components/clientes/ficha-portfolio-owner";
 import { useCan } from "@/hooks/use-can";
 import { cn } from "@/lib/utils";
 import {
@@ -48,6 +49,7 @@ import { OldRecordSuggestionBanner } from "@/components/clientes/old-record-sugg
 import { Panel } from "@/components/kit/panel";
 import { PatientRecordSkeleton } from "@/components/clientes/patient-record-skeleton";
 import { PatientMergeButton } from "@/components/clientes/patient-merge-dialog";
+import { LegacyPackagesPanel } from "@/components/clientes/legacy-packages-panel";
 import {
   fullName,
   initials,
@@ -148,6 +150,9 @@ function PacienteDetail({
   const puedeProtocolo = can("tratamiento.cambio_protocolo");
   const puedeAsistencia = can("estadisticas.read");
   const puedeTransferir = can("invoice.transfer");
+  // One door for moving treatment (owner 2-dec-2026): the tab, with either permission.
+  const puedeCambiarCentro = can("patients.center.transfer");
+  const verTransferir = puedeTransferir || puedeCambiarCentro;
   const [requestedTab, selectTab] = useTabRoute(PATIENT_TABS);
   // A tab this person may not see (e.g. a shared link to /billing) opens the summary instead.
   const allowed: Record<(typeof PATIENT_TABS.tabs)[number], boolean> = {
@@ -158,7 +163,7 @@ function PacienteDetail({
     billing: puedeFactura,
     documents: puedeFactura,
     "protocol-change": puedeProtocolo,
-    "transfer-treatment": puedeTransferir,
+    "transfer-treatment": verTransferir,
   };
   const tab = allowed[requestedTab] ? requestedTab : "summary";
   const age = ageFrom(p.dateOfBirth);
@@ -272,7 +277,7 @@ function PacienteDetail({
 
       {/* The record as a hub. Each tab calls ONLY its own endpoint; tabs are shown by permission. */}
       <Tabs value={tab} onValueChange={selectTab}>
-        <TabsList variant="line" className="mb-5 overflow-x-auto">
+        <TabsList className="mb-5 overflow-x-auto">
           <TabsTrigger value="summary">{t("tabs.summary")}</TabsTrigger>
           {puedeCitas && <TabsTrigger value="appointments">{t("tabs.appointments")}</TabsTrigger>}
           {puedeFrontdesk && <TabsTrigger value="therapies">{t("tabs.therapies")}</TabsTrigger>}
@@ -280,7 +285,7 @@ function PacienteDetail({
           {puedeFactura && <TabsTrigger value="billing">{t("tabs.billing")}</TabsTrigger>}
           {puedeFactura && <TabsTrigger value="documents">{t("tabs.documents")}</TabsTrigger>}
           {puedeProtocolo && <TabsTrigger value="protocol-change">{t("tabs.protocolChange")}</TabsTrigger>}
-          {puedeTransferir && <TabsTrigger value="transfer-treatment">{t("tabs.transferTreatment")}</TabsTrigger>}
+          {verTransferir && <TabsTrigger value="transfer-treatment">{t("tabs.transferTreatment")}</TabsTrigger>}
         </TabsList>
 
         <TabsContent value="summary">
@@ -314,6 +319,8 @@ function PacienteDetail({
                   value={[p.address, p.zipCode].filter(Boolean).join(", ") || null}
                 />
               </DataCard>
+
+              <LegacyPackagesPanel patientId={p.id} centerId={centroId} />
             </div>
 
             <div className="space-y-6">
@@ -323,6 +330,7 @@ function PacienteDetail({
                 <Field label={t("form.medico")} value={doctorName} />
                 <Field label={t("form.aseguradora")} value={p.insurer} />
               </DataCard>
+              <FichaPortfolioOwner patientId={p.id} centerId={centroId} />
               <FichaUltimaVisita pacienteId={p.id} />
             </div>
           </div>
@@ -352,9 +360,9 @@ function PacienteDetail({
             <FichaCambioProtocolo pacienteId={p.id} centro={centroId} />
           </TabsContent>
         )}
-        {puedeTransferir && (
+        {verTransferir && (
           <TabsContent value="transfer-treatment">
-            <FichaTransferirTratamiento pacienteId={p.id} centro={centroId} />
+            <FichaTransferirTratamiento pacienteId={p.id} centro={centroId} onMoved={onChanged} />
           </TabsContent>
         )}
       </Tabs>
@@ -396,7 +404,7 @@ function Field({
     <div className="flex min-w-0 items-start gap-3 border-b px-5 py-3.5">
       {icon && <HugeiconsIcon icon={icon} className="mt-0.5 size-4 shrink-0 text-muted-foreground" />}
       <div className="min-w-0">
-        <dt className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{label}</dt>
+        <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
         <dd className={cn("mt-1 truncate text-sm", !shown && "text-muted-foreground")}>{shown || "—"}</dd>
       </div>
     </div>

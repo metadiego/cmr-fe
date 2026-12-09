@@ -56,11 +56,18 @@ export function PacienteFormSheet({
   paciente,
   onOpenChange,
   onSaved,
+  defaultCentro,
 }: {
   open: boolean;
   paciente?: Paciente | null;
   onOpenChange: (open: boolean) => void;
   onSaved: (saved: Paciente) => void;
+  /** The center this form was opened FROM (e.g. the appointment being booked), so a brand-new
+   * patient lands there instead of the session's active center — those can differ (call-center
+   * staff booking in Caguas while their own top bar still reads Bayamón). Only a default: the
+   * picker below still lets the person change it. Bug cmr-be-76, 30-nov-2026 (Mario Rivera
+   * Geigel, created in Bayamón, booked in Caguas, had to be moved by hand). */
+  defaultCentro?: string;
 }) {
   const t = useTranslations("patients.form");
   const tc = useTranslations("common");
@@ -85,7 +92,7 @@ export function PacienteFormSheet({
   const [centroSel, setCentroSel] = React.useState<string>("");
   // Effective center: choice → top bar's → the only one; on «Ambos» empty, the form asks (lib/create-clinic.ts).
   const viewAll = isClinicViewAll();
-  const effectiveCentro = formCreateClinic({ picked: centroSel, active: getActiveCentro(), centers: centros.map((c) => c.id), viewAll });
+  const effectiveCentro = formCreateClinic({ picked: centroSel, given: defaultCentro, active: getActiveCentro(), centers: centros.map((c) => c.id), viewAll });
   // Tenant every request of THIS form goes to (edit stays in the patient's center).
   const tenant = isEdit
     ? (paciente?.clinicId ?? undefined)

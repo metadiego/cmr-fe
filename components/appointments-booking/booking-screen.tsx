@@ -288,6 +288,9 @@ export function BookingScreen() {
   const calCenter = calendarCenter(center, movingItem);
   const calCenterInfo = [...centro.centros, ...(patientCenters ?? [])].find((c) => c.id === calCenter);
   const calCenterName = movingItem && calCenter !== center ? calCenterInfo?.name : undefined;
+  // The screen's OWN center (not the move target above): what «Imprimir citas» prints on the sheet,
+  // so a reprint mid-move still shows the patient's home clinic, not wherever the move is pointed at.
+  const railCenterInfo = [...centro.centros, ...(patientCenters ?? [])].find((c) => c.id === center);
 
   // ---- Period: Week asks its six days; Month its month (no Day view, owner 2026-11-24).
   const today = todayPR();
@@ -503,6 +506,16 @@ export function BookingScreen() {
               onStopMove={stopMove}
               onEdit={(a) => setEditing(rail.citaOf(a.id) ?? null)}
               onCancelled={(a) => onAppointmentsChanged([a.date])}
+              patient={patient}
+              centerInfo={
+                railCenterInfo && {
+                  id: railCenterInfo.id,
+                  name: railCenterInfo.name,
+                  phone: railCenterInfo.phone ?? null,
+                  address: railCenterInfo.address ?? null,
+                }
+              }
+              centers={[...centro.centros, ...(patientCenters ?? [])]}
             />
           </aside>
         ) : (

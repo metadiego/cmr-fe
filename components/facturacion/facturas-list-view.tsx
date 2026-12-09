@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { getFacturasTablero, getFacturasResumen, editarCabeceraFactura, type FacturaTablero, type FacturaTableroColumna, type FacturaTableroFila, type FacturasResumen } from "@/lib/api/facturas";
 import { getOpciones, type Opcion } from "@/lib/api/tablero";
 import { invoiceListRange } from "@/lib/facturacion/search-range";
+import { countsAsSale } from "@/lib/facturacion/counts-as-sale";
 import { toastError } from "@/lib/api/errors";
 import { useResource } from "@/hooks/use-resource";
 import { useClinicFilter } from "@/hooks/use-clinic-filter";
@@ -49,6 +50,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 
 const ALL = "__all__";
 const ESTADOS = ["borrador", "emitida", "anulada", "devuelta_parcial", "devuelta_total"];
@@ -185,13 +187,21 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
   // Total de la PÁGINA: se suma de las filas que ya tenemos (no se le pide nada al BE). Exenta = la que
   // quedó en cero. Como /tablero hoy trae todo el rango sin paginar, página y rango suelen coincidir →
   // se muestra un solo total (repetir el mismo número confunde). Handoff facturación-totales.
-  const paginaImporte = filas.reduce((acc, f) => acc + Number(f.fac_total ?? 0), 0);
-  const paginaExentas = filas.filter((f) => Number(f.fac_total ?? 0) <= 0).length;
-  const paginaCount = filas.length;
+  // Un borrador no es una venta y una anulada no vale nada (handoff facturación-totales-solo-emitidas,
+  // owner 04-dic-2026): el conteo y las sumas de página van SOLO sobre lo que cuenta como venta.
+  const filasVenta = filas.filter((f) => countsAsSale(String(f.fac_estado ?? "")));
+  const paginaImporte = filasVenta.reduce((acc, f) => acc + Number(f.fac_total ?? 0), 0);
+  const paginaExentas = filasVenta.filter((f) => Number(f.fac_total ?? 0) <= 0).length;
+  const paginaCount = filasVenta.length;
+  const paginaBorradores = filas.filter((f) => String(f.fac_estado ?? "") === "borrador").length;
+  const paginaAnuladas = filas.filter((f) => String(f.fac_estado ?? "") === "anulada").length;
   // Etiqueta de "exentas" por pantalla: en consultas son cortesías; en general, 100% de descuento.
   const labelExentas = esConsulta ? t("totales.cortesias") : t("totales.cienDescuento");
-  // ¿Página == rango? (sin resumen aún, o mismo conteo) → un solo total.
-  const totalUnico = !resumen || paginaCount === resumen.total;
+  // "N facturas" del rango: SOLO lo emitido (resumen.total es meta.pagination.total, cuenta FILAS —
+  // incluye borradores y anuladas).
+  const resumenCount = resumen ? resumen.exentas + resumen.cobradas : paginaCount;
+  // ¿Página == rango? (sin resumen aún, o mismo conteo de ventas) → un solo total.
+  const totalUnico = !resumen || paginaCount === resumenCount;
   // The range total sums the clinics shown: say which (one by name, several by count) to whoever reads
   // more than one clinic.
   const totalScope = filter.showColumn ? rangeTotalScope(filter.choice, readable) : null;
@@ -294,7 +304,7 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
                 <>
                   <span className="font-semibold tabular-nums">{moneyBar.format(resumen?.importe ?? paginaImporte)}</span>
                   <span className="text-muted-foreground">
-                    {t("totales.facturas", { n: resumen?.total ?? paginaCount })}
+                    {t("totales.facturas", { n: resumenCount })}
                     {" · "}
                     <span className="tabular-nums">{resumen?.exentas ?? paginaExentas}</span> {labelExentas}
                     {" · "}
@@ -310,11 +320,20 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
                   <span className="text-muted-foreground">{t("totales.rango")}:</span>
                   <span className="font-semibold tabular-nums">{moneyBar.format(resumen!.importe)}</span>
                   <span className="text-muted-foreground">
-                    (<span className="tabular-nums">{resumen!.total}</span> {t("totales.facturasN")},{" "}
+                    (<span className="tabular-nums">{resumenCount}</span> {t("totales.facturasN")},{" "}
                     <span className="tabular-nums">{resumen!.exentas}</span> {labelExentas},{" "}
                     <span className="tabular-nums">{resumen!.cobradas}</span> {t("totales.cobradas")})
                   </span>
                 </>
+              )}
+              {/* Existen pero no suman: se muestran aparte, en gris (handoff facturación-totales-solo-emitidas). */}
+              {(paginaBorradores > 0 || paginaAnuladas > 0) && (
+                <span className="text-muted-foreground">
+                  {" · "}
+                  {paginaBorradores > 0 && <>{t("totales.borradores", { n: paginaBorradores })}</>}
+                  {paginaBorradores > 0 && paginaAnuladas > 0 && " · "}
+                  {paginaAnuladas > 0 && <>{t("totales.anuladas", { n: paginaAnuladas })}</>}
+                </span>
               )}
             </div>
           )}
@@ -413,14 +432,17 @@ function SelectCelda({
 
   return (
     <div onClick={(e) => e.stopPropagation()}>
-      <Select value={current || undefined} onValueChange={change} disabled={busy || opciones.length === 0}>
+      <Select value={current || undefined} onValueChange={change} disabled={busy || (opciones.length === 0 && !current)}>
         <SelectTrigger size="sm" className="h-8 min-w-[150px] border-transparent bg-transparent px-2 hover:bg-muted/60 focus:bg-background">
           <SelectValue placeholder={display == null || display === "" ? "—" : String(display)} />
         </SelectTrigger>
         <SelectContent>
-          {opciones.map((o) => (
-            <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
-          ))}
+          <StaffSelectItems
+            items={opciones}
+            value={(o) => o.value}
+            label={(o) => o.label}
+            current={{ value: current, label: display == null || display === "" ? current : String(display) }}
+          />
         </SelectContent>
       </Select>
     </div>

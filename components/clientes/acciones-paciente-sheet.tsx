@@ -12,7 +12,7 @@ import { listFacturas, type Factura } from "@/lib/api/facturas";
 import { listCitasEveryCenter, getTiposCita, type Cita, type TipoCita } from "@/lib/api/citas";
 import { listSesionesRango, type Sesion } from "@/lib/api/frontdesk";
 import { getServicios, type Servicio } from "@/lib/api/servicios";
-import { getMedicos, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import { stageLabel } from "@/lib/lifecycle/stage-labels";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
@@ -126,7 +126,7 @@ function Compras({ pid, centro }: { pid: string; centro?: string }) {
   if (facturas.length === 0) return <Vacio>{t("sinCompras")}</Vacio>;
   const numDoc = (f: Factura) => (f as { number?: string }).number || (f as { quoteNumber?: string }).quoteNumber || (f as { legacyNumber?: string }).legacyNumber || "—";
   return (
-    <ul className="divide-y rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)]">
+    <ul className="divide-y rounded-xl border bg-card shadow-xs">
       {facturas.map((f) => (
         <li key={f.id} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
           <span className="min-w-0">
@@ -158,7 +158,7 @@ function Servicios({ pid, centro }: { pid: string; centro?: string }) {
   const ses = res.state.data;
   if (ses.length === 0) return <Vacio>{t("sinServicios")}</Vacio>;
   return (
-    <ul className="divide-y rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)]">
+    <ul className="divide-y rounded-xl border bg-card shadow-xs">
       {ses.map((s) => (
         <li key={s.id} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
           <span className="min-w-0 truncate">{servName.get(s.serviceId) ?? s.serviceId}</span>
@@ -181,7 +181,7 @@ function Citas({ pid }: { pid: string }) {
   const citas = res.state.data;
   if (citas.length === 0) return <Vacio>{t("sinCitas")}</Vacio>;
   return (
-    <ul className="divide-y rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)]">
+    <ul className="divide-y rounded-xl border bg-card shadow-xs">
       {citas.map((c) => (
         <li key={c.id} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
           <span className="tabular-nums">{c.date}{c.time ? ` · ${c.time}` : ""}</span>
@@ -198,7 +198,7 @@ function Citas({ pid }: { pid: string }) {
 // Crea la cita médica reusando el CitaModal (mismo motor que la agenda). Carga tipos + médicos al abrir.
 function CrearCitaLazy({ paciente, centro, onClose }: { paciente: Paciente; centro?: string; onClose: () => void }) {
   const tiposRes = useResource<TipoCita[]>(() => getTiposCita());
-  const medicosRes = useResource<Personal[]>(() => getMedicos(centro), [centro]);
+  const medicosRes = useResource<Personal[]>(() => listStaffByFunction("doctor", centro), [centro]);
   const hoy = `${AÑO}-01-01`;
   const tipos = tiposRes.state.kind === "ok" ? tiposRes.state.data : [];
   const medicos = medicosRes.state.kind === "ok" ? medicosRes.state.data : [];

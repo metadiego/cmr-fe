@@ -26,13 +26,13 @@ export function distinctValues<R>(rows: readonly R[], col: string, text: (r: R, 
 }
 
 /** Totals of the rows on screen (when filtering, the footer and the stats speak for what is shown). */
-export function sumRows(rows: readonly { quantity: number; sealedVials: number; content: number; patient: string | null; medicalRecordNumber?: string | null; record?: string | null }[]) {
+export function sumRows(rows: readonly { quantity: number; vials: number; content: number; patient: string | null; medicalRecordNumber?: string | null; record?: string | null }[]) {
   const r2 = (n: number) => Math.round(n * 100) / 100;
   return {
     sessions: rows.length,
     patients: new Set(rows.map((r) => r.medicalRecordNumber ?? r.record ?? r.patient)).size,
     quantity: r2(rows.reduce((a, r) => a + r.quantity, 0)),
-    sealedVials: r2(rows.reduce((a, r) => a + r.sealedVials, 0)),
+    vials: r2(rows.reduce((a, r) => a + r.vials, 0)),
     content: r2(rows.reduce((a, r) => a + r.content, 0)),
   };
 }

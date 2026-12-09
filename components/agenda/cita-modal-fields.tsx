@@ -14,6 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 
 // Centinela "Sin médico" para que el Select nunca quede en vacío (Radix no admite value="").
 const NONE_MEDICO = "__sin_medico__";
@@ -25,26 +26,38 @@ export function DoctorField({
   onChange,
   medicoRequired,
   medicos,
+  saved,
+  fileDoctorNotListed,
 }: {
   medicoId: string;
   onChange: (id: string) => void;
   medicoRequired: boolean;
   medicos: Personal[];
+  /** The appointment's saved doctor and the name it carries: shown even when not among `medicos`. */
+  saved: { value: string; label: string } | null;
+  /** New appointment: the patient's file doctor is not an active option (not preselected); their name. */
+  fileDoctorNotListed: string | null;
 }) {
   const t = useTranslations("agenda.modal");
   return (
-    <Field label={t("doctor")} required={medicoRequired}>
+    <Field
+      label={t("doctor")}
+      required={medicoRequired}
+      hint={fileDoctorNotListed && !medicoId ? t("fileDoctorInactive", { name: fileDoctorNotListed }) : undefined}
+    >
       <Select value={medicoId || NONE_MEDICO} onValueChange={(v) => onChange(v === NONE_MEDICO ? "" : v)}>
         <SelectTrigger className="w-full" aria-label={t("doctor")}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
           <SelectItem value={NONE_MEDICO}>{t("noDoctor")}</SelectItem>
-          {medicos.map((m) => (
-            <SelectItem key={m.id} value={m.id}>
-              {[m.name, m.lastName].filter(Boolean).join(" ")}
-            </SelectItem>
-          ))}
+          <StaffSelectItems
+            items={medicos}
+            value={(m) => m.id}
+            label={(m) => [m.name, m.lastName].filter(Boolean).join(" ")}
+            afterOtherItems
+            current={saved}
+          />
         </SelectContent>
       </Select>
     </Field>

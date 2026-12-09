@@ -58,7 +58,6 @@ export const NAV_MANIFEST: NavEntry[] = [
   // BE #558: calendar events that read like an absence, to accept or dismiss (BE path /calendario/ausencias).
   { clave: "calendar-absence-review", route: "/scheduling/absences", group: "scheduling", order: 3.5 },
   { clave: "atencion", route: "/boards/atencion", group: "scheduling", order: 4 }, // board surfaced in scheduling
-  { clave: "therapy-day", route: "/scheduling/therapy-day", group: "scheduling", order: 5 },
   // Services: front desk, Patient Center (patient desk) above Patients (owner, 02-nov-2026), Nursing Panel;
   // then the services board and protocol change
   { clave: "frontdesk", route: "/boards/frontdesk", group: "services", order: 1 },
@@ -67,6 +66,8 @@ export const NAV_MANIFEST: NavEntry[] = [
   { clave: "panel-enfermeria", route: "/services/nursing-panel", group: "services", order: 4 },
   { clave: "servicios", route: "/boards/servicios", group: "services", order: 5 },
   { clave: "cambio-de-protocolo", route: "/patients/protocol-change", group: "services", order: 6 },
+  // cmr-be #813: transfers between centers waiting for the destination to accept them (perm invoice.transfer.accept).
+  { clave: "incoming-transfers", route: "/patients/incoming-transfers", group: "services", order: 6.5 },
   { clave: "body-measurements-unlinked", route: "/body-measurements/unlinked", group: "services", order: 7 }, // BE #509
   // Billing
   { clave: "facturacion", route: "/billing/invoices", group: "billing", order: 1 },
@@ -110,6 +111,8 @@ export const NAV_MANIFEST: NavEntry[] = [
   { clave: "inventario-recibir", route: "/inventory/receive-purchase", group: "inventory", order: 6 },
   { clave: "inventario-recetas", route: "/inventory/recipes", group: "inventory", order: 7 },
   { clave: "inventario-transferencias", route: "/inventory/transfers", group: "inventory", order: 8 },
+  // The same inbox for whoever receives stock (inventory.receive, cmr-be #815): its own row, under Inventario.
+  { clave: "incoming-transfers-stock", route: "/patients/incoming-transfers", group: "inventory", order: 8.5 },
   { clave: "inventario-viales", route: "/inventory/vials", group: "inventory", order: 9 },
   { clave: "precios", route: "/inventory/prices", group: "inventory", order: 10 },
   // Sales packages per center (handoff paquetes-de-venta, 14-oct-2026). Seeded by the BE under g-inventario.
@@ -147,7 +150,6 @@ export const NAV_MANIFEST: NavEntry[] = [
   { clave: "configuracion-apariencia", route: "/configuration/appearance", group: "configuration", order: 8 },
   { clave: "auditoria", route: "/configuration/audit", group: "configuration", order: 9 },
   { clave: "personal", route: "/configuration/staff", group: "configuration", order: 10 },
-  { clave: "scheduling-bridge", route: "/configuration/scheduling-bridge", group: "configuration", order: 11 },
   { clave: "ehr-integration", route: "/configuration/ehr-integration", group: "configuration", order: 12 },
   // clave real del BE confirmada en cmr-be/src/scripts/menu-items.ts: "config-panel".
   { clave: "config-panel", route: "/configuration/panel", group: "configuration", order: 13 },

@@ -49,3 +49,44 @@ export function isLiveRowStale(agentReportedAt: string, now: Date, staleAfterMin
   if (!Number.isFinite(ts)) return true;
   return now.getTime() - ts > staleAfterMinutes * 60_000;
 }
+
+export type LiveDirectionFilter = "all" | "entrante" | "saliente" | "interna";
+
+/** Client-side lens over the live panel's own rows (handoff en-vivo-por-llamada) — never a server
+ *  query, the panel already has every row. A row from the old per-extension feed carries no
+ *  `direction` and only ever matches "all". */
+export function filterLiveCalls<T extends { direction: string | null }>(calls: T[], filter: LiveDirectionFilter): T[] {
+  if (filter === "all") return calls;
+  return calls.filter((c) => c.direction === filter);
+}
+
+// Phase 3 (handoff-callcenter-devolver-y-grabaciones): the switchboard split is the main difference
+// from the legacy screen — its KPIs count only the UCM (132, matching exactly); ours used to add the
+// 3CX in by default (198). "all" keeps today's combined behaviour; "ucm-bayamon" is the new default.
+export type CallcenterPbx = "ucm-bayamon" | "3cx" | "all";
+
+/** The `pbx` query param for a selector choice — "all" means "omit it" (today's combined read). */
+export function pbxParam(selection: CallcenterPbx): string | undefined {
+  return selection === "all" ? undefined : selection;
+}
+
+type CallbackCall = { from: string | null; toNumber: string | null; address: string | null; status: string };
+
+/** The patient's own number for "Devolver" — the BE's own split (confirmed by the BE peer, 27-nov):
+ *  on a "saliente" call `from` is OUR extension (we placed it), so the outside party is `toNumber`;
+ *  every other direction has it in `from`. Null when the call has no outside number at all (e.g. "interna"). */
+export function callbackNumberOf(call: CallbackCall): string | null {
+  if (call.address === "interna") return null;
+  const n = call.address === "saliente" ? call.toNumber : call.from;
+  return n?.trim() ? n : null;
+}
+
+/** Whether "Devolver" makes sense for a call: it needs an outside number (never an "interna" call),
+ *  and a completed outbound call ("saliente" + contestada) needs no callback — we already talked to
+ *  them. A MISSED outbound call ("saliente" + not contestada) is exactly "they didn't pick up," so it
+ *  gets the button too (BE peer, 27-nov): the BE dials `toNumber`, the number that was called. */
+export function canCallBack(call: CallbackCall): boolean {
+  if (!callbackNumberOf(call)) return false;
+  if (call.address === "saliente") return call.status !== "contestada";
+  return call.address === "entrante" || call.address === "facebook" || call.address === "marypili";
+}

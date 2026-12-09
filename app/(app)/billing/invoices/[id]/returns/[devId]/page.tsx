@@ -5,11 +5,11 @@ import Link from "next/link";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { PrinterIcon, ArrowLeft01Icon, Cancel01Icon, InvoiceIcon, Edit02Icon } from "@hugeicons/core-free-icons";
+import { PrinterIcon, Cancel01Icon, InvoiceIcon, Edit02Icon } from "@hugeicons/core-free-icons";
 
 import { anularDevolucion, getFormasPago, type FormaPago } from "@/lib/api/facturas";
 import { getRefundDetail, type RefundDetail } from "@/lib/api/refund-detail";
-import { listPersonalAll } from "@/lib/api/personal";
+import { listMoneyPickerStaff } from "@/lib/api/personal";
 import { reassignRefundUser, reassignRefundVoider } from "@/lib/api/reassign-user";
 import { ReassignUserDialog } from "@/components/facturacion/reassign-user-dialog";
 import { invoiceDetailHref } from "@/lib/facturacion/invoice-clinics";
@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { PageContainer, PageHeader } from "@/components/ui/page";
+import { ShellCrumb } from "@/components/shell-crumb";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { ReturnSummarySkeleton } from "@/components/facturacion/invoice-return-skeleton";
 import { RefundEditorBody } from "@/components/facturacion/refund-editor-body";
@@ -49,8 +50,9 @@ export default function DevolucionDetallePage() {
   const { state, refresh } = useResource<RefundDetail>(() => getRefundDetail(id, devId, centro), [id, devId, centro]);
   const formasRes = useResource<FormaPago[]>(() => getFormasPago(centro), [centro]);
   const formas = formasRes.state.kind === "ok" ? formasRes.state.data : [];
-  // «Atendido por» picks STAFF (refunds.user_id → staff.id); inactive ones are fetched so the current one shows.
-  const staffRes = useResource(() => listPersonalAll({ includeInactive: true }, centro), [centro]);
+  // «Atendido por» picks STAFF (refunds.user_id → staff.id) among who may serve a refund (lib/pickers/money-pickers.ts);
+  // inactive ones are fetched; the current one always shows through the picker's `current`.
+  const staffRes = useResource(() => listMoneyPickerStaff("refund", centro, { includeInactive: true }), [centro]);
   const staff = staffRes.state.kind === "ok" ? staffRes.state.data : [];
 
   // Bumped on every save: part of the editor body's `key`, so it remounts and re-seeds every field
@@ -80,10 +82,16 @@ export default function DevolucionDetallePage() {
 
   return (
     <PageContainer>
-      <Link href={backHref} className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
-        {tRoot("facturacion.back")}
-      </Link>
+      {/* Top bar: Facturación general › Factura S… › Devolución D… (no in-page back link). */}
+      <ShellCrumb
+        label={refund ? t("crumb", { number: refund.displayNumber }) : t("verDevolucion")}
+        parents={[
+          {
+            label: [tRoot("receipt.invoice"), refund?.invoiceNumber].filter(Boolean).join(" "),
+            href: backHref,
+          },
+        ]}
+      />
 
       {state.kind === "loading" ? (
         <ReturnSummarySkeleton />
@@ -92,12 +100,7 @@ export default function DevolucionDetallePage() {
       ) : (
         <>
           <PageHeader
-            title={
-              <>
-                <span className="block text-[11px] font-semibold uppercase tracking-wider text-primary/80">{t("verDevolucion")}</span>
-                {refund.displayNumber}
-              </>
-            }
+            title={refund.displayNumber}
             count={<Badge variant={refund.status === "anulada" ? "destructive" : "success"}>{tEstado.has(refund.status) ? tEstado(refund.status) : refund.status || "—"}</Badge>}
             actions={
               <div className="flex flex-wrap gap-2">
@@ -140,11 +143,13 @@ export default function DevolucionDetallePage() {
             </span>
           </p>
           <ReassignUserDialog
+            picker="refund"
             open={reassign}
             onOpenChange={setReassign}
             recordId={refund.id}
             description={`${refund.displayNumber ?? ""} · ${refund.userName || "—"}`}
             currentUserId={refund.userId}
+            currentUserName={refund.userName}
             centerId={centro}
             save={(userId) => reassignRefundUser(id, devId, userId, centro)}
             onDone={onSaved}
@@ -165,11 +170,13 @@ export default function DevolucionDetallePage() {
           )}
           {refund.status === "anulada" && (
             <ReassignUserDialog
+              picker="refund"
               open={reassignVoider}
               onOpenChange={setReassignVoider}
               recordId={`${refund.id}:voider`}
               description={`${refund.displayNumber ?? ""} · ${refund.cancelledByName || "—"}`}
               currentUserId={refund.cancelledBy}
+              currentUserName={refund.cancelledByName}
               centerId={centro}
               hint={tRoot("reassignUser.voiderHint")}
               save={(staffId) => reassignRefundVoider(id, devId, staffId, centro)}

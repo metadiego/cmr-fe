@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { optionOfStaffRow } from "@/lib/pickers/works-here";
 import { cn } from "@/lib/utils";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useTranslations, useFormatter } from "next-intl";
@@ -223,15 +224,14 @@ export function NotificarCell({
     let active = true;
     listPersonalPorCapacidad(capacidad, centroId)
       .then((list) => {
-        if (active) setRoster(list.map((p) => ({ value: p.id, label: `${p.name} ${p.lastName ?? ""}`.trim() })));
+        if (active) setRoster(list.map(optionOfStaffRow));
       })
       .catch(() => {});
     return () => { active = false; };
   }, [open, opcionesColumna.length, asignadoDe, centroId]);
   const enfermeras = opcionesColumna.length ? opcionesColumna : roster;
-  const enfermeraActual =
-    enfermeras.find((o) => o.value === valorAsignado || o.label === nombreAsignado)?.value ??
-    (typeof valorAsignado === "string" ? valorAsignado : undefined);
+  // The saved nurse as the row carries it (name, else id): the picker's `current` resolves it.
+  const enfermeraActual = (typeof nombreAsignado === "string" && nombreAsignado) || (typeof valorAsignado === "string" ? valorAsignado : undefined);
 
   async function asignar(pid: string) {
     if (!tablero) return;

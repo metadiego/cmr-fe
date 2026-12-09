@@ -12,8 +12,7 @@ import {
 } from "@/lib/api/tablero";
 import { listProductos, type Producto } from "@/lib/api/inventario";
 import { listGruposFacturacion } from "@/lib/api/grupos-facturacion";
-import { listPersonalAll, type PersonalEnAlcance } from "@/lib/api/personal";
-import { responsibilityOptions } from "@/lib/personal/responsibilities";
+import { functionWordLabel, functionWordOptions } from "@/lib/personal/responsibilities";
 import { missingFields } from "@/lib/forms/missing";
 import { useResource } from "@/hooks/use-resource";
 import { FormDialog, Field } from "@/components/kit/form-dialog";
@@ -434,10 +433,9 @@ function ProductosGrupoConfig({
   );
 }
 
-// Capacidades del select "personal" (BE #615, handoff select-personal-por-capacidades): las chips
-// son las que YA están en uso por alguien del staff (responsibilityOptions, lib/personal/
-// responsibilities.ts — NO una lista escrita a mano), más las que ya estaban marcadas (si alguien
-// quitó esa capacidad de todo el personal, la chip no desaparece sola de la config).
+// Which staff fill a "personal" select (BE #615, `render.capacidades`): the chips are the task functions,
+// plus any word already ticked that is not one of them (an old word such as "enfermera" stays visible).
+// cmr-be resolves each through `functionOfWord`; staff capabilities were retired in cmr-be PR 4.
 function PersonalCapacidadesConfig({
   capacidades,
   onChange,
@@ -447,13 +445,8 @@ function PersonalCapacidadesConfig({
 }) {
   const t = useTranslations("configuracion.tableros");
   const tRoot = useTranslations();
-  const personalRes = useResource<PersonalEnAlcance[]>(() => listPersonalAll(), []);
-  const personal = React.useMemo(() => (personalRes.state.kind === "ok" ? personalRes.state.data : []), [personalRes.state]);
-  const options = React.useMemo(
-    () => [...new Set([...responsibilityOptions(personal), ...capacidades])],
-    [personal, capacidades],
-  );
-  const label = (slug: string) => (tRoot.has(`personal.cargo.${slug}`) ? tRoot(`personal.cargo.${slug}`) : slug);
+  const options = React.useMemo(() => functionWordOptions(capacidades), [capacidades]);
+  const label = (word: string) => functionWordLabel(word, tRoot);
   const toggle = (c: string) => onChange(capacidades.includes(c) ? capacidades.filter((x) => x !== c) : [...capacidades, c]);
 
   return (

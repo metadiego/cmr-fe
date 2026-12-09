@@ -56,7 +56,7 @@
 }
 
 :root {
-    --radius: 0.5rem;
+    --radius: 0.625rem;
 
     --background: oklch(1 0 0);
     --foreground: oklch(0.24 0.06 262);
@@ -192,7 +192,9 @@
    igual en Chrome y Firefox y con cualquier rollo (80/58mm). Fuente en pt (unidad del papel), no px.
    Ver docs/specs/recibo-termico-sale-en-miniatura.md (corrección 21-ago). */
 @media print {
-  body * {
+  /* Only when a receipt is on the page: hiding EVERYTHING unconditionally made every other screen
+     print blank (Citas /scheduling/booked, reported 01-dec-2026). */
+  body:has(.recibo-print) * {
     visibility: hidden !important;
   }
   .recibo-print,
@@ -227,6 +229,26 @@
      la térmica). Solo quitamos el margen. Imprimir la página directamente (no popup) ya evita el aplastado. */
   @page {
     margin: 0;
+  }
+}
+/* Any other screen printed with the browser (Ctrl+P): the page content, without the app chrome (menu,
+   top bar) and without what a screen marks `no-print` (filters, action buttons). The report bar's
+   «Imprimir» builds its own page instead (lib/reports/print-document.ts). */
+@media print {
+  [data-slot="sidebar"],
+  [data-slot="sidebar-gap"],
+  [data-slot="sidebar-inset"] > header,
+  .no-print {
+    display: none !important;
+  }
+  body,
+  [data-slot="sidebar-inset"],
+  [data-slot="sidebar-inset"] > main {
+    background: #fff !important;
+    backdrop-filter: none !important;
+  }
+  [data-slot="sidebar-inset"] > main {
+    padding: 10mm !important;
   }
 }
 /* Página DEDICADA del recibo (/print/invoice/:id, `#pagina-recibo`): el AppShell no le pinta chrome ahí

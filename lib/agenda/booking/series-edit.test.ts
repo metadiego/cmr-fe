@@ -88,6 +88,17 @@ test("fittedTime: keeps a free time, else the first free one, else keeps it", ()
   assert.equal(fittedTime(null, "09:00"), "09:00");
 });
 
+test("fittedTime: every hour full → a full hour (overbook warns), never a closed or past one", () => {
+  // Bayamón 2-dec-2026: the train was full at every hour and 09:00 had already been dropped as past.
+  const full = day("2026-12-02", [
+    ["10:00", 0, "full"],
+    ["11:00", 0, "full"],
+  ]);
+  assert.equal(fittedTime(full, "09:00"), "10:00");
+  assert.equal(fittedTime(full, "11:00"), "11:00");
+  assert.equal(fittedTime(day("2026-12-02", [["10:00", 0, "unavailable"]]), "09:00"), "09:00");
+});
+
 test("fitLoadedTimes resolves loaded rows only and returns the same array when nothing to do", () => {
   const items: EditableItem[] = [
     { date: "2026-11-10" },

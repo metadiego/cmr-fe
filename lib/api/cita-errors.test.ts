@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { citaBlockingCode } from "./cita-errors.ts"
+import { citaBlockingCode, staffAbsentLabel } from "./cita-errors.ts"
 import { ApiError } from "./types.ts"
 
 test("VISIT_IN_PROGRESS: returns its own code", () => {
@@ -23,4 +23,43 @@ test("a non-ApiError value (network failure, plain Error): null, never throws", 
   assert.equal(citaBlockingCode("boom"), null)
   assert.equal(citaBlockingCode(null), null)
   assert.equal(citaBlockingCode(undefined), null)
+})
+
+// A translator that answers its key and values, so the test reads exactly what reached ICU —
+// never the real intl-messageformat engine, which these fixtures don't exercise.
+const t = (key: string, values?: Record<string, string | number>) =>
+  values ? `${key}(${JSON.stringify(values)})` : key
+
+test("staffAbsentLabel: a partial-day absence uses the bounded key with the real hours", () => {
+  assert.equal(
+    staffAbsentLabel({ from: "12:00", to: "17:00" }, t),
+    'citas.staffAbsent({"from":"12:00","to":"17:00"})',
+  )
+})
+
+test("staffAbsentLabel: both hours null (whole day) uses the all-day key, with no params — never interpolates a literal null", () => {
+  assert.equal(staffAbsentLabel({ from: null, to: null }, t), "citas.staffAbsentAllDay")
+})
+
+// Live-verified 01-dic-2026 (booking Dr. Caraballo past his noon absence): the BE's actual body is
+// {code: "VALIDATION_ERROR", message, labelKey: "citas.staffAbsent"} — no from/to/fecha/reason at
+// all, NOT null ones. That is a different case from "BE explicitly sent null" (a real whole-day
+// absence): without the keys at all, the generic citas.staffAbsentRule is the honest fallback —
+// never a guess at "todo el día" when the real hours are simply missing from the payload.
+test("staffAbsentLabel: from/to keys absent entirely (today's actual BE body) — the generic rule key, not staffAbsentAllDay", () => {
+  assert.equal(
+    staffAbsentLabel({ code: "VALIDATION_ERROR", message: "...", labelKey: "citas.staffAbsent" }, t),
+    "citas.staffAbsentRule",
+  )
+  assert.equal(staffAbsentLabel({}, t), "citas.staffAbsentRule")
+})
+
+// cmr-be-76 (01-dic-2026): from can carry an hour while to is null — "from noon to close" — and
+// vice versa. Each open end is its own key, never "{from}–null".
+test("staffAbsentLabel: open end (from set, to null) — 'desde las {from}', never '{from}–null'", () => {
+  assert.equal(staffAbsentLabel({ from: "12:00", to: null }, t), 'citas.staffAbsentFrom({"from":"12:00"})')
+})
+
+test("staffAbsentLabel: open start (from null, to set) — 'hasta las {to}', never 'null–{to}'", () => {
+  assert.equal(staffAbsentLabel({ from: null, to: "09:00" }, t), 'citas.staffAbsentUntil({"to":"09:00"})')
 })

@@ -17,6 +17,7 @@ import {
 } from "@/lib/api/tablero"
 import { flowColumns, renderColumns } from "@/lib/frontdesk/board-columns"
 import { doseBalanceForRow, patientsNeedingDoseBalance } from "@/lib/frontdesk/dose-balance"
+import { includingVisit } from "@/lib/frontdesk/included-visit"
 import {
   blockColumns,
   hideServiceStatus,
@@ -37,6 +38,7 @@ import { todayISO } from "@/lib/agenda/calendar"
 import { FilaSesion as SessionRow } from "@/components/frontdesk/fila-sesion"
 import type { EhrGateCtx, PackageGateCtx } from "@/components/tablero/flujo-atencion"
 import { useCan } from "@/hooks/use-can"
+import { useCanInCenter } from "@/hooks/use-can-in-center"
 import { cn } from "@/lib/utils"
 import { ServiceTableSkeleton } from "@/components/patient-desk/patient-desk-skeleton"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -51,6 +53,10 @@ interface Props {
   // when the rows stay (dimmed) so they can be reopened (BE #508).
   cancelledOnly?: boolean
   service: Service | undefined
+  // Every service of the center (cmr-be #855, «incluye el servicio»): used to find which OTHER
+  // service, if any, includes this one — so an attended row with no session number can say
+  // "Incluido con <ese servicio>" instead of a bare dash.
+  servicesById: Map<string, Service>
   board: ServiceBoard | undefined
   definition: BoardDefinition | null
   sessionsById: Map<string, Session>
@@ -80,6 +86,7 @@ export function ServiceSessionsTable({
   concluded = false,
   cancelledOnly = false,
   service,
+  servicesById,
   board,
   definition,
   sessionsById,
@@ -96,6 +103,7 @@ export function ServiceSessionsTable({
   const tRoot = useTranslations()
   const tFrontdesk = useTranslations("frontdesk")
   const { can } = useCan()
+  const canCorregir = !!useCanInCenter("frontdesk.sessions.edit_booking", centerId)
   const columns = React.useMemo(() => board?.columns ?? [], [board])
   // Name and record are the detail's title already in patient-desk; the notify bell goes to this
   // block's title either way. A secondary viewer (showPatient) keeps them, first in the row.
@@ -134,6 +142,21 @@ export function ServiceSessionsTable({
   const rows = React.useMemo(
     () => (board?.rows ?? []).filter((r) => ids.has(r.id)),
     [board, ids]
+  )
+
+  // cmr-be #855, «incluye el servicio»: the OTHER service (if any) whose includesServiceSlug points
+  // at this one — e.g. this table is Láser Intravenoso, includingService is Nano AER.
+  const includingService = React.useMemo(
+    () => Array.from(servicesById.values()).find((s) => s.includesServiceSlug === slug) ?? null,
+    [servicesById, slug]
+  )
+  const daySessions = React.useMemo(() => Array.from(sessionsById.values()), [sessionsById])
+  const includedWithFor = React.useCallback(
+    (session: Session | undefined) => {
+      if (!includingService) return null
+      return includingVisit(session ?? null, includingService.id, daySessions) ? includingService.name : null
+    },
+    [includingService, daySessions]
   )
 
   // Options of the editable selects / datalists of THIS service (e.g. the dose products).
@@ -206,11 +229,11 @@ export function ServiceSessionsTable({
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-lg ring-1 ring-foreground/10",
+        "overflow-hidden rounded-xl border bg-card shadow-xs",
         // Concluded keeps its own colors (owner, 12-nov: gray read as disabled or cancelled); a green
         // ring and the «Atendido» badge say it is done. Only a cancelled-only service goes gray.
         cancelledOnly && "bg-muted/50 grayscale",
-        concluded && !cancelledOnly && "ring-2 ring-success/60"
+        concluded && !cancelledOnly && "border-success/60 ring-1 ring-success/60"
       )}
     >
       <header className="flex h-10 items-center gap-2 border-b bg-muted/40 px-3">
@@ -261,7 +284,7 @@ export function ServiceSessionsTable({
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b text-left text-[11px] tracking-wide text-muted-foreground uppercase">
+              <tr className="border-b text-left text-[13px] font-semibold text-foreground">
                 {render.map((item, i) =>
                   // Fixed widths for the leading columns (staff, flow, session) so they line up across
                   // the patient's services.
@@ -309,11 +332,13 @@ export function ServiceSessionsTable({
                   servicio={service}
                   tablero={slug}
                   fecha={date}
+                  includedWith={includedWithFor(sessionsById.get(row.id))}
                   optionsByCol={options}
                   saldoDosis={doseBalanceForRow(pendingByPatient, sessionsById.get(row.id)?.patientId)}
                   centro={centerId}
                   sinSaldo={false}
                   canReparar={can("frontdesk.reparar")}
+                  canCorregir={canCorregir}
                   estados={statuses.map((s) => ({
                     clave: s.slug,
                     label: tRoot(s.labelKey),

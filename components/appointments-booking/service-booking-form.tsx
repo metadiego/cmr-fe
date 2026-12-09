@@ -1,13 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { FormDialog, Field } from "@/components/kit/form-dialog";
 import { PatientPickerWithCreate } from "@/components/citas/patient-picker-with-create";
-import { shortTime } from "@/components/appointments-booking/booking-toolbar";
+import { formatTime12 } from "@/lib/format/time12";
 import { SeriesRows, useDayLabel } from "@/components/appointments-booking/series-rows";
 import { SeriesFrequency, type SeriesMode } from "@/components/appointments-booking/series-frequency";
 import { useCan } from "@/hooks/use-can";
@@ -39,6 +39,7 @@ import { todayPR } from "@/lib/format/fecha";
 import { normalizeTime, type DaySlots } from "@/lib/agenda/booking/availability";
 import type { RecurringPlanItem } from "@/lib/agenda/recurring-plan";
 import { agendarVariosServicios, crearSesion, type BookableService } from "@/lib/api/frontdesk";
+import type { BookingChannel } from "@/lib/api/types";
 import type { ApiWarning } from "@/lib/api/types";
 import type { Paciente } from "@/lib/api/pacientes";
 import type { Centro } from "@/lib/api/centers";
@@ -49,6 +50,7 @@ import {
   type BookingResult,
 } from "@/lib/agenda/booking/booking-result";
 import { apiErrorLabel } from "@/lib/api/errors";
+import { bookableBalanceParts, leftCount } from "@/lib/agenda/service-balance";
 import { warningText } from "@/lib/frontdesk/avisos";
 
 // The service booking dialog, opened by picking a time in the day panel (spec "Booking form", Service),
@@ -57,8 +59,8 @@ import { warningText } from "@/lib/frontdesk/avisos";
 // Frequency Manual (default) = the picked date, plus any date added by hand; Semanal = times per week,
 // which weekdays and how many in total, the dates filled in from the picked date. One row books as a
 // single session; two or more go out as one bulk request per distinct time. A full time is bookable
-// (overbook) with a warning; a blocked row (holiday, closed, already has the service that day) must
-// be fixed or dropped first. Once a row is edited (time, date, suggestion, drop, "+ Add date") the
+// (overbook) with a warning, and so is a time outside the agenda («closed», warn never block); a blocked
+// row (holiday, already has the service that day) must be fixed or dropped first. Once a row is edited (time, date, suggestion, drop, "+ Add date") the
 // rows are that explicit list; changing the mode, days or total regenerates them.
 // The patient's bookable balance for the service caps the rows (Semanal total, "+ Add date") and,
 // with nothing left or more rows than left, blocks booking with a reason (spec §4).
@@ -73,6 +75,10 @@ export interface ServiceBooked {
   /** What was created, skipped and warned about: the success dialog (spec §1). */
   result: BookingResult;
 }
+
+// The booking screen is the call center's: its appointments go as "callcenter" (booking-calendar), and so do
+// its service sessions, so a patient with no owner is claimed by the agent (cmr-be #744).
+const CHANNEL: BookingChannel = "callcenter";
 
 export function ServiceBookingForm({
   center,
@@ -114,6 +120,7 @@ export function ServiceBookingForm({
 }) {
   const t = useTranslations("appointmentsBooking");
   const tRoot = useTranslations();
+  const format = useFormatter();
   const { can, ready: permsReady } = useCan();
   const canBook = can("frontdesk.create");
   // Without `frontdesk.read` the balance is never read (usePatientBookingRules): say so, not "checking".
@@ -154,6 +161,8 @@ export function ServiceBookingForm({
   const balance = bookableState === "ok" ? bookableMap?.get(serviceId) : undefined;
   const bookableLeft = bookableState === "ok" && bookableMap ? (balance?.bookable ?? 0) : undefined;
   const cap = capFor(bookableLeft);
+  // What is LEFT to show (bought − used), never minus bookings (owner 1-dec-2026); the cap above stays bookable.
+  const left = balance ? leftCount(bookableBalanceParts(balance.bought, balance.booked, balance.bookable)) : 0;
   const total = Math.max(1, Math.min(cap.max, totalChoice ?? cap.defaultTotal));
   const boughtElsewhere = balance && center ? otherCenters(balance.sources, center) : [];
 
@@ -270,7 +279,7 @@ export function ServiceBookingForm({
 
   const resultOf = (
     p: Paciente,
-    created: { date: string; time: string }[],
+    created: { date: string; time: string; id?: string }[],
     skipped: string[],
     warnings: ApiWarning[],
   ): BookingResult =>
@@ -288,11 +297,11 @@ export function ServiceBookingForm({
   const bookSingle = async (p: Paciente) => {
     const row = rows[0];
     try {
-      const { warnings } = await crearSesion(
-        { patientId: p.id, serviceId, date: row.date, time: normalizeTime(row.time) },
+      const { data, warnings } = await crearSesion(
+        { patientId: p.id, serviceId, date: row.date, time: normalizeTime(row.time), channel: CHANNEL },
         center,
       );
-      const created = [{ date: row.date, time: row.time }];
+      const created = [{ date: row.date, time: row.time, id: data.id }];
       onBooked({ patient: p, dates: [row.date], done: true, result: resultOf(p, created, [], warnings) });
     } catch (err) {
       toast.error(t("toasts.bookFailed", { message: apiErrorLabel(err, tRoot) }));
@@ -301,7 +310,7 @@ export function ServiceBookingForm({
 
   const bookSeries = async (p: Paciente) => {
     const groups = groupByTime(rows);
-    const created: { date: string; time: string }[] = [];
+    const created: { date: string; time: string; id?: string }[] = [];
     let createdCount = 0;
     const skipped: string[] = [];
     const warnings: ApiWarning[] = [];
@@ -309,11 +318,11 @@ export function ServiceBookingForm({
     for (const g of groups) {
       try {
         const res = await agendarVariosServicios(
-          { patientId: p.id, serviceIds: [serviceId], dates: g.dates, time: g.time },
+          { patientId: p.id, serviceIds: [serviceId], dates: g.dates, time: g.time, channel: CHANNEL },
           center,
         );
         const list = Array.isArray(res.data.creadas) ? res.data.creadas : [];
-        const made = list.flatMap((s) => (s.date ? [{ date: String(s.date).slice(0, 10), time: s.time ?? g.time }] : []));
+        const made = list.flatMap((s) => (s.date ? [{ date: String(s.date).slice(0, 10), time: s.time ?? g.time, id: s.id }] : []));
         createdCount += list.length;
         created.push(...made);
         // The BE only counts what it skipped (a date the patient already has the service on); the dates
@@ -367,7 +376,7 @@ export function ServiceBookingForm({
         if (!open) onBack();
       }}
       size="xl"
-      title={`${serviceName} · ${dayLabel(date)} · ${shortTime(time)}`}
+      title={`${serviceName} · ${dayLabel(date)} · ${formatTime12(format, time)}`}
       onSubmit={book}
       submitLabel={single ? t("series.book") : t("series.bookSeries", { n: items.length })}
       submitting={busy}
@@ -383,9 +392,13 @@ export function ServiceBookingForm({
         ) : (
           <PatientPickerWithCreate value={localPatient} onChange={setLocalPatient} centerIds={patientCenterIds} />
         )}
-        {!!bookableLeft && (
+        {/* What is LEFT (bought − used) with what is booked beside it, never subtracted (owner 1-dec-2026);
+            bookableLeft stays the internal cap. */}
+        {!!left && (
           <span className="block text-xs text-muted-foreground tabular-nums">
-            {t("typePicker.sessionsLeft", { n: bookableLeft })}
+            {balance && balance.booked > 0
+              ? t("typePicker.sessionsLeftBooked", { n: left, booked: balance.booked })
+              : t("typePicker.sessionsLeft", { n: left })}
           </span>
         )}
         {boughtElsewhere.length > 0 && (

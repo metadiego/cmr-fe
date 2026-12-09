@@ -47,9 +47,9 @@ export function PacienteSelect({
       <div className="flex h-9 items-center justify-between gap-2 rounded-md border border-input bg-input/30 pr-1 pl-3">
         <span className="truncate text-sm font-medium">
           {(value.displayName || [value.firstName, value.lastName].filter(Boolean).join(" "))}
-          {value.documentId && (
+          {value.medicalRecordNumber && (
             <span className="ml-2 font-mono text-xs text-muted-foreground">
-              ID {value.documentId}
+              {t("record", { record: value.medicalRecordNumber })}
             </span>
           )}
         </span>
@@ -105,9 +105,9 @@ export function PacienteSelect({
                 <span className="truncate">
                   {(p.displayName || [p.firstName, p.lastName].filter(Boolean).join(" "))}
                 </span>
-                {p.documentId && (
+                {p.medicalRecordNumber && (
                   <span className="font-mono text-xs text-muted-foreground">
-                    {p.documentId}
+                    {p.medicalRecordNumber}
                   </span>
                 )}
               </button>

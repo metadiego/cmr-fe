@@ -11,7 +11,11 @@ import { safeNextPath } from "@/lib/auth/next-path";
 // the session is established client-side (URL hash / PKCE code), so there's no
 // server cookie yet — gating it would bounce them to /login before they can set
 // their password.
-const PUBLIC_PATHS = new Set(["/login", "/auth/set-password"]);
+// /check-in is the public patient self check-in page (cmr-be #798, handoff
+// .personal/handoff-autoregistro-qr-diario.md): a patient scans a front-desk-printed QR with their
+// own phone and has no CMR account at all, so it can never require a session — confirmed with the
+// owner before touching this file (it gates every other route in the app).
+const PUBLIC_PATHS = new Set(["/login", "/auth/set-password", "/check-in"]);
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });

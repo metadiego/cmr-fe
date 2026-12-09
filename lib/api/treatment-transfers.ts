@@ -24,7 +24,7 @@ export type TransferPackagePayload = {
 export type TreatmentTransfer = {
   id: string;
   sourcePackageId: string;
-  destinationPackageId: string;
+  destinationPackageId: string | null;
   sourceClinicId: string;
   destinationClinicId: string;
   patientId: string;
@@ -36,7 +36,8 @@ export type TreatmentTransfer = {
   destinationWarehouseId: string | null;
   reason: string | null;
   actorId: string | null;
-  status: "anulada" | "aplicada";
+  /** cmr-be #813: a transfer to another center is born `pendiente` until the destination accepts it. */
+  status: "anulada" | "aplicada" | "pendiente" | "rechazada" | "cancelada";
   createdAt: string;
   updatedAt: string;
 };

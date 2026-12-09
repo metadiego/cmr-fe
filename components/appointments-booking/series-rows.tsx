@@ -8,9 +8,9 @@ import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DatePicker } from "@/components/ui/date-picker";
-import { shortTime } from "@/components/appointments-booking/booking-toolbar";
+import { formatTime12 } from "@/lib/format/time12";
 import type { SeriesDay } from "@/hooks/use-series-availability";
-import type { SeriesRow } from "@/lib/agenda/booking/series";
+import { rowBlocks, type SeriesRow } from "@/lib/agenda/booking/series";
 import { rowTimeOptions, type TimeOption } from "@/lib/agenda/booking/series-booking";
 import type { DaySlots } from "@/lib/agenda/booking/availability";
 import { rejectDate, type DateRejection } from "@/lib/agenda/booking/series-edit";
@@ -67,6 +67,7 @@ export function SeriesRows({
 }) {
   const t = useTranslations("appointmentsBooking.series");
   const tDay = useTranslations("appointmentsBooking.day");
+  const format = useFormatter();
   const dayLabel = useDayLabel();
   const [refused, setRefused] = React.useState<{ index: number; reason: DateRejection } | null>(null);
   const today = todayPR();
@@ -85,7 +86,7 @@ export function SeriesRows({
         const loading = checking || day === undefined;
         const failed = day === "error";
         const options = timeOptions(day === "error" ? null : day, r.time);
-        const blocked = !loading && !failed && r.status === "blocked";
+        const blocked = !loading && !failed && rowBlocks(r);
         // Free is the normal case: a quiet green dot. Only what needs a look gets a coloured pill.
         const chip = loading
           ? { label: t("checking"), tone: "text-muted-foreground" }
@@ -105,7 +106,8 @@ export function SeriesRows({
                             ? "statusCancelled"
                             : "statusClosed",
                     ),
-                    tone: "bg-destructive/10 text-destructive",
+                    // «closed» books with a warning (rowBlocks); the rest stop the save.
+                    tone: blocked ? "bg-destructive/10 text-destructive" : "bg-warning text-warning-foreground",
                   };
         const custom = !loading && !failed ? statusLabel?.(r) : null;
         if (custom) chip.label = custom;
@@ -146,7 +148,7 @@ export function SeriesRows({
                     <SelectItem key={o.time} value={o.time} disabled={o.disabled}>
                       {/* Each hour with its free places, like the day panel, so another hour is chosen
                           knowing what is open that day. */}
-                      <span className="tabular-nums">{shortTime(o.time)}</span>
+                      <span className="tabular-nums">{formatTime12(format, o.time)}</span>
                       {/* A given hint is also said for an hour that cannot be booked: it is why. */}
                       {(optionHint || !o.disabled) && (
                         <span data-hint className={cn("text-xs", o.full ? "text-warning-foreground" : "text-muted-foreground")}>
@@ -199,8 +201,8 @@ export function SeriesRows({
               <div className="pl-7">
                 <Button type="button" size="xs" variant="outline" disabled={disabled} onClick={() => onSuggestion(r.index, s)}>
                   {s.date === r.date
-                    ? t("useTimeInstead", { time: shortTime(s.time) })
-                    : t("useDateInstead", { date: `${dayLabel(s.date)} · ${shortTime(s.time)}` })}
+                    ? t("useTimeInstead", { time: formatTime12(format, s.time) })
+                    : t("useDateInstead", { date: `${dayLabel(s.date)} · ${formatTime12(format, s.time)}` })}
                 </Button>
               </div>
             )}

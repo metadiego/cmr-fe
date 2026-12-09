@@ -22,6 +22,17 @@ export type Servicio = components["schemas"]["ServicioEntity"] & {
   // entregas numera la visita, p. ej. láser: MLS sobre el ancla HILT). Handoff
   // laser-sesion-del-dia-y-areas-handoff-be.md.
   primaryPackageRule: "row" | "most_delivered";
+  // "Áreas sumadas" de terapias simultáneas (cmr-be #830, handoff areas-sumadas-laser): 'primary'
+  // (default, la casilla cuenta solo el paquete ancla) o 'sum' (p. ej. Láser MLS+HILT: la casilla y
+  // las estadísticas del técnico cuentan la suma). Hand-added: mismo motivo de schema drift que
+  // `primaryPackageRule` arriba.
+  companionAreas: "primary" | "sum";
+  // Slug of another service of the SAME center this one includes (cmr-be #855, handoff
+  // servicio-que-incluye-otro: Nano AER includes Láser Intravenoso). On a day the patient has a live
+  // or attended visit of THIS service, their visit of the included one charges no package and gets no
+  // session number — expected, not a bug. null = includes none. Hand-added: same schema-drift reason
+  // as the fields above (not yet in /api/docs-json).
+  includesServiceSlug: string | null;
 };
 
 function asArray<T>(res: unknown): T[] {
@@ -34,12 +45,17 @@ function asArray<T>(res: unknown): T[] {
 export type CreateServicioPayload = components["schemas"]["CreateServicioDto"] & {
   allowSessionFixWithoutPackage?: boolean;
   primaryPackageRule?: "row" | "most_delivered";
+  includesServiceSlug?: string | null;
 };
 export type UpdateServicioPayload = components["schemas"]["UpdateServicioDto"] & {
   allowSessionFixWithoutPackage?: boolean;
   primaryPackageRule?: "row" | "most_delivered";
+  companionAreas?: "primary" | "sum";
+  includesServiceSlug?: string | null;
 };
-export type UpdateServicioPorClavePayload = components["schemas"]["UpdateServicioPorClaveDto"];
+export type UpdateServicioPorClavePayload = components["schemas"]["UpdateServicioPorClaveDto"] & {
+  includesServiceSlug?: string | null;
+};
 
 // Diff por centro que devuelve la edición "Todos los centros" (BE 2026-07-30). El BE aplica los
 // cambios a la fila del servicio de CADA centro (misma clave) y devuelve, por centro, qué cambió.

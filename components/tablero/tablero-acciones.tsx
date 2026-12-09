@@ -7,7 +7,7 @@ import { MoreHorizontalIcon } from "@hugeicons/core-free-icons";
 
 import { ejecutarAccion, type Transicion } from "@/lib/api/tablero";
 import type { EstadoCitaCatalogo } from "@/lib/api/citas";
-import { listPersonal, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import { boardActionMissing } from "@/lib/board/board-action-missing";
 import { availableTransitions } from "@/lib/board/available-transitions";
 import { refusalRefreshesRow } from "@/lib/lifecycle/board-action-rules";
@@ -33,10 +33,10 @@ import { useSubmit } from "@/components/kit/use-submit";
 import {
   Select,
   SelectContent,
-  SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 
 // Declarative action menu for a board row: buttons come from the tablero's `transiciones`, drawn from
 // the row's `allowedActions` when it carries them (cmr-be 4a) and by state + permission otherwise
@@ -182,7 +182,7 @@ function FieldInput({
   // enfermeraId → select of nurses.
   const isEnfermera = field === "enfermeraId";
   const enfRes = useResource<Personal[]>(
-    () => (isEnfermera ? listPersonal({ capacidad: "enfermera", limit: 100 }).then((p) => p.items) : Promise.resolve([])),
+    () => (isEnfermera ? listStaffByFunction("nurse") : Promise.resolve([])),
     [isEnfermera],
   );
   const enfermeras = enfRes.state.kind === "ok" ? enfRes.state.data : [];
@@ -197,11 +197,12 @@ function FieldInput({
     <Select value={value || undefined} onValueChange={onChange}>
       <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
       <SelectContent>
-        {enfermeras.map((m) => (
-          <SelectItem key={m.id} value={m.id}>
-            {[m.name, m.lastName].filter(Boolean).join(" ")}
-          </SelectItem>
-        ))}
+        <StaffSelectItems
+          items={enfermeras}
+          value={(m) => m.id}
+          label={(m) => [m.name, m.lastName].filter(Boolean).join(" ")}
+          current={null}
+        />
       </SelectContent>
     </Select>
   ) : (

@@ -7,6 +7,8 @@ import { Cancel01Icon, DragDropIcon } from "@hugeicons/core-free-icons";
 import { type Servicio } from "@/lib/api/servicios";
 import { type ServicioConSaldo, type Sesion } from "@/lib/api/frontdesk";
 import { type Paciente } from "@/lib/api/pacientes";
+import { bookedCount, serviceBalanceLabel, toBookCount } from "@/lib/agenda/service-balance";
+import { todayPR } from "@/lib/format/fecha";
 import { cn } from "@/lib/utils";
 import { PacienteSelect } from "@/components/citas/paciente-select";
 import { ExistingSessionsBadge } from "@/components/agenda/existing-sessions-badge";
@@ -122,6 +124,13 @@ export function TherapyDayCards({
           <div className="flex flex-wrap gap-1.5">
             {saldo.map((s) => {
               const on = sel.has(s.serviceId);
+              const booked = bookedCount(upcomingByService.get(s.serviceId) ?? [], todayPR());
+              const toBook = toBookCount(s.pending, booked);
+              const balance = serviceBalanceLabel(
+                t,
+                s.purchased == null || s.used == null ? null : { purchased: s.purchased, used: s.used, booked, toBook },
+                s.pending,
+              );
               return (
                 <button
                   key={s.serviceId}
@@ -133,7 +142,7 @@ export function TherapyDayCards({
                   )}
                 >
                   {s.name}
-                  <span className="ml-1 opacity-70">· {t("remaining", { n: s.pending })}</span>
+                  <span className="ml-1 opacity-70">· {balance}</span>
                 </button>
               );
             })}

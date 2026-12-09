@@ -8,12 +8,16 @@ export interface BookingResultItem {
   doctor?: string | null;
   /** The moved appointment's old day; `time` absent when it had none (the date alone is shown). */
   from?: { date: string; time?: string };
+  /** The appointment (medical) or session (service) id — «Enviar por SMS» needs it; absent on a
+   * moved item (not offered there). */
+  id?: string;
 }
 
 export interface BookingResult {
-  mode: "booked" | "moved";
-  /** `id` lets the printed sheet add the patient's other appointments on the same days. */
-  patient: { id?: string; name: string; record?: string | null };
+  mode: "booked" | "moved" | "upcoming";
+  /** `id` lets the printed sheet add the patient's other appointments on the same days. `phone` is
+   * the one on file — «Enviar por SMS» prefills it, staff can still override before sending. */
+  patient: { id?: string; name: string; record?: string | null; phone?: string | null };
   center: { id?: string; name: string; phone?: string | null; address?: string | null };
   items: BookingResultItem[];
   skipped: { date: string; reason: string }[];
@@ -51,11 +55,18 @@ export function resultTime(time: string): string {
   return `${h.padStart(2, "0")}:${m.slice(0, 2).padStart(2, "0")}`;
 }
 
-/** The patient as the result names them: display name and record (none = null, never invented). */
+/** The patient as the result names them: display name, record and phone (none = null, never invented). */
 export function resultPatient(
-  p: { id?: string; firstName: string; lastName: string | null; displayName?: string | null; medicalRecordNumber?: string | null },
+  p: {
+    id?: string;
+    firstName: string;
+    lastName: string | null;
+    displayName?: string | null;
+    medicalRecordNumber?: string | null;
+    phone?: string | null;
+  },
 ): BookingResult["patient"] {
-  return { ...(p.id ? { id: p.id } : {}), name: patientName(p), record: p.medicalRecordNumber ?? null };
+  return { ...(p.id ? { id: p.id } : {}), name: patientName(p), record: p.medicalRecordNumber ?? null, phone: p.phone ?? null };
 }
 
 /** The booking center's printout header; a missing field is null (omitted), an unknown center blank. */
@@ -65,12 +76,29 @@ export function resultCenter(
   return { ...(c?.id ? { id: c.id } : {}), name: c?.name ?? "", phone: c?.phone ?? null, address: c?.address ?? null };
 }
 
+/**
+ * Whose letterhead a reprint of the patient's appointments carries: the center most of those
+ * appointments belong to (ties: the first one listed), not the center picked on the screen — a Caguas
+ * patient's sheet printed from a Bayamón screen must still say Caguas and its phone. Falls back to the
+ * screen's center when no appointment says where it is.
+ */
+export function printCenterId(
+  appointments: ReadonlyArray<{ centerId?: string | null }>,
+  fallback?: string | null,
+): string | undefined {
+  const count = new Map<string, number>();
+  for (const a of appointments) if (a.centerId) count.set(a.centerId, (count.get(a.centerId) ?? 0) + 1);
+  let best: string | undefined;
+  for (const [id, n] of count) if (best === undefined || n > count.get(best)!) best = id;
+  return best ?? fallback ?? undefined;
+}
+
 /** What a service booking (one session or a series) created, skipped and was warned about. */
 export function serviceBookingResult(input: {
   patient: BookingResult["patient"];
   center: BookingResult["center"];
   serviceName: string;
-  created: { date: string; time: string }[];
+  created: { date: string; time: string; id?: string }[];
   skipped: BookingResult["skipped"];
   warnings: string[];
 }): BookingResult {
@@ -83,9 +111,45 @@ export function serviceBookingResult(input: {
       time: resultTime(c.time),
       typeName: input.serviceName,
       kind: "service",
+      id: c.id,
     })),
     skipped: input.skipped,
     warnings: input.warnings,
+  });
+}
+
+export interface UpcomingAppointmentForPrint {
+  date: string;
+  time: string | null;
+  kind: "medical" | "service";
+  typeName: string;
+  doctor?: string | null;
+  id?: string;
+}
+
+/**
+ * "Imprimir citas" (handoff reimprimir-citas-agendadas): reopens the SAME sheet and dialog a booking
+ * shows, for the patient's own already-booked appointments — not a second printed format.
+ */
+export function upcomingBookingResult(input: {
+  patient: BookingResult["patient"];
+  center: BookingResult["center"];
+  appointments: ReadonlyArray<UpcomingAppointmentForPrint>;
+}): BookingResult {
+  return buildBookingResult({
+    mode: "upcoming",
+    patient: input.patient,
+    center: input.center,
+    items: input.appointments.map((a) => ({
+      date: a.date.slice(0, 10),
+      time: resultTime(a.time ?? "00:00"),
+      typeName: a.typeName,
+      kind: a.kind,
+      doctor: a.kind === "medical" ? (a.doctor ?? null) : undefined,
+      id: a.id,
+    })),
+    skipped: [],
+    warnings: [],
   });
 }
 
@@ -96,7 +160,7 @@ export function serviceBookingResult(input: {
 export function trainBookingResult(input: {
   patient: BookingResult["patient"];
   center: BookingResult["center"];
-  sessions: ReadonlyArray<{ serviceId: string; date: string; time: string | null }>;
+  sessions: ReadonlyArray<{ serviceId: string; date: string; time: string | null; id?: string }>;
   serviceName: (id: string) => string;
   fallbackTime: (date: string) => string;
   warnings: string[];
@@ -112,6 +176,7 @@ export function trainBookingResult(input: {
         time: resultTime(s.time || input.fallbackTime(date)),
         typeName: input.serviceName(s.serviceId),
         kind: "service" as const,
+        id: s.id,
       };
     }),
     skipped: [],

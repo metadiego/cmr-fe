@@ -10,7 +10,8 @@ import { PageContainer } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field } from "@/components/kit/field";
 import { Panel, ErrorState, LoadingPanel } from "@/components/kit/panel";
@@ -24,7 +25,7 @@ import { useCan } from "@/hooks/use-can";
 import { useResource } from "@/hooks/use-resource";
 import { getFormatoArmado, getFormatos, type FormatoArmado, type FormatoCampo } from "@/lib/api/formatos";
 import { getSheetAnswers, saveSheetAnswers, type SheetAnswers } from "@/lib/api/format-answers";
-import { listPersonalAll, type PersonalEnAlcance } from "@/lib/api/personal";
+import { listStaffByFunction, type PersonalEnAlcance } from "@/lib/api/personal";
 import {
   answeredCount,
   fillableSlugsFrom,
@@ -54,8 +55,8 @@ export function SheetEditor({ slug, sessionId }: { slug: string; sessionId: stri
     const answers = await getSheetAnswers(slug, sessionId);
     const [assembly, staff, formatos] = await Promise.all([
       getFormatoArmado(slug, sessionId, answers.clinicId),
-      // Who can sign: active staff with an account in the visit's center (the BE validates nurseId).
-      listPersonalAll({}, answers.clinicId).catch(() => [] as PersonalEnAlcance[]),
+      // Who can sign: the nurses (function) with an account in the visit's center (the BE validates nurseId).
+      listStaffByFunction("nurse", answers.clinicId).catch(() => [] as PersonalEnAlcance[]),
       // Generic per format (cmr-be #665, no FE-side slug list): this screen only renders what GET
       // /formats itself marks `fillable`. A server component can't call the API (no browser
       // session), so this is the one place that check can actually run.
@@ -156,10 +157,9 @@ function SheetForm({ slug, sessionId, data }: { slug: string; sessionId: string;
   const patient = data.answers.suggested?.patient;
   const date = data.answers.suggested?.date;
   const staff = data.staff;
-  const nurseOptions =
-    state.nurseId && !staff.some((p) => p.id === state.nurseId) && data.answers.suggested?.nurse?.id === state.nurseId
-      ? [{ id: state.nurseId, name: data.answers.suggested.nurse.name }]
-      : [];
+  // The saved/suggested nurse, shown by the picker even when she is not among `staff`.
+  const suggestedNurse = data.answers.suggested?.nurse;
+  const nurseCurrent = state.nurseId ? { value: state.nurseId, label: suggestedNurse?.id === state.nurseId ? suggestedNurse.name : state.nurseId } : null;
 
   // Weight that also corrects the scale: out of range is checked here, and the BE's 400 lands on the field.
   const [serverRange, setServerRange] = React.useState<RangeProblem | null>(null);
@@ -350,11 +350,12 @@ function SheetForm({ slug, sessionId, data }: { slug: string; sessionId: string;
                   <SelectValue placeholder={t("nursePlaceholder")} />
                 </SelectTrigger>
                 <SelectContent>
-                  {[...nurseOptions, ...staff.map((p) => ({ id: p.id, name: [p.name, p.lastName].filter(Boolean).join(" ") }))].map((p) => (
-                    <SelectItem key={p.id} value={p.id}>
-                      {p.name}
-                    </SelectItem>
-                  ))}
+                  <StaffSelectItems
+                    items={staff}
+                    value={(p) => p.id}
+                    label={(p) => [p.name, p.lastName].filter(Boolean).join(" ")}
+                    current={nurseCurrent}
+                  />
                 </SelectContent>
               </Select>
             </Field>

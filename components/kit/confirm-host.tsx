@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Alert02Icon } from "@hugeicons/core-free-icons";
 
 import {
   AlertDialog,
@@ -42,9 +44,12 @@ export function ConfirmHost() {
     <AlertDialog open={!!current} onOpenChange={(o) => !o && queue.settle(false)}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{shown?.title}</AlertDialogTitle>
+          <AlertDialogTitle className={shown?.tone === "warning" ? "flex items-center gap-2 text-warning-foreground" : undefined}>
+            {shown?.tone === "warning" && <HugeiconsIcon icon={Alert02Icon} className="size-5 shrink-0" />}
+            {shown?.title}
+          </AlertDialogTitle>
           {shown?.description && (
-            <AlertDialogDescription>{shown.description}</AlertDialogDescription>
+            <AlertDialogDescription className="whitespace-pre-line">{shown.description}</AlertDialogDescription>
           )}
         </AlertDialogHeader>
         <AlertDialogFooter>

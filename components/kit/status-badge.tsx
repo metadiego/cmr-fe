@@ -15,7 +15,7 @@ const TONE: Record<string, Tone> = {
   booked: "info",
   upcoming: "secondary",
   triage: "info",
-  no_show: "warning",
+  no_show: "destructive",
   confirmed: "info",
   arrived: "info",
   waiting: "info",
@@ -34,6 +34,13 @@ const TONE: Record<string, Tone> = {
   anulada: "destructive",
   // treatment transfers
   aplicada: "success",
+  pendiente: "warning",
+  // stock transfers (cmr-be #818)
+  recibida: "success",
+  recibida_parcial: "warning",
+  en_observacion: "warning",
+  rechazada: "destructive",
+  cancelada: "destructive",
   // login sessions
   open: "info",
   closed: "secondary",
@@ -57,11 +64,13 @@ const LABEL_NS = {
   therapyStatus: "lifecycle.label.therapy",
   invoice: "facturacionList.estado",
   transfer: "patients.transferTreatment.status",
+  stockTransfer: "transferencias.estado",
   session: "auditSessions.status",
   sheet: "formSheet.home",
   apiKey: "admin.apiKeys.status",
   lifecycle: "lifecycle.stage",
   call: "callcenter.status",
+  deskListBooking: "deskLists.status",
 } as const;
 
 export function StatusBadge({ kind, value }: { kind: keyof typeof LABEL_NS; value?: string | null }) {

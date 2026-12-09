@@ -11,7 +11,7 @@ import {
   createNurseStatusTipo,
   updateNurseStatusTipo,
   type NurseStatusTipo,
-} from "@/lib/api/frontdesk";
+} from "@/lib/api/nurse-status";
 import { durationOptionsHasInvalidToken, labelKeyFor, parseDurationOptions, slugify } from "@/lib/frontdesk/nurse-status-tipo-form";
 import { toastError } from "@/lib/api/errors";
 import { missingFields } from "@/lib/forms/missing";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Alert02Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
@@ -11,12 +11,13 @@ import { useDialogForm } from "@/components/kit/use-dialog-form";
 import { useSubmit } from "@/components/kit/use-submit";
 import type { DayPanelMoving } from "@/components/appointments-booking/day-panel";
 import { missingFields } from "@/lib/forms/missing";
+import { formatTime12 } from "@/lib/format/time12";
 import { cn } from "@/lib/utils";
-import { shortTime } from "./booking-toolbar";
 import { DateTile } from "./date-tile";
 
 /** One side of the move: a label, the date tile and the time. `next` highlights the new slot. */
 function Slot({ label, date, time, next = false }: { label: string; date: string; time: string | null; next?: boolean }) {
+  const format = useFormatter();
   return (
     <div
       className={cn(
@@ -26,7 +27,7 @@ function Slot({ label, date, time, next = false }: { label: string; date: string
     >
       <span
         className={cn(
-          "text-[11px] font-medium tracking-wide uppercase",
+          "text-xs font-medium",
           next ? "text-primary" : "text-muted-foreground",
         )}
       >
@@ -40,7 +41,7 @@ function Slot({ label, date, time, next = false }: { label: string; date: string
             !next && "text-muted-foreground line-through decoration-1",
           )}
         >
-          {time ? shortTime(time) : "—"}
+          {time ? formatTime12(format, time) : "—"}
         </span>
       </div>
     </div>

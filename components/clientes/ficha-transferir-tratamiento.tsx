@@ -8,7 +8,13 @@ import { ArrowRight01Icon, UserSwitchIcon } from "@hugeicons/core-free-icons";
 
 import { getPendientesEntrega, type PendienteEntrega } from "@/lib/api/frontdesk";
 import { buscarPaciente, type PacienteBusqueda } from "@/lib/api/facturas";
-import { getMyCentros, type Centro } from "@/lib/api/centers";
+import { getCenters, getMyCentros, type Centro } from "@/lib/api/centers";
+import { simulateCenterTransfer, transferToCenter, type CenterTransferSimulation } from "@/lib/api/patient-center-transfer";
+import { centerMoveItems, confirmedRecord, destinationCenters, transferBlock } from "@/lib/patients/center-transfer";
+import { CenterTransferPreview } from "@/components/clientes/center-transfer-preview";
+import { PatientCenterTransfers } from "@/components/clientes/patient-center-transfers";
+import { CloseTransferDialog } from "@/components/transfers/close-transfer-dialog";
+import { respondTreatmentTransfer } from "@/lib/api/incoming-transfers";
 import {
   transferManyPackages,
   voidTransfer,
@@ -47,12 +53,20 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 // a new invoice got made instead of a transfer. The destination is searched ONCE, same as before —
 // picking the SAME patient back is now how you move only the center (no separate "scope" picker:
 // three buttons that could each be left wrong was exactly the confusion being fixed).
+// The ONE door for moving a patient to another center too (owner 2-dec-2026, after rejecting a separate
+// menu action; handoff docs/specs/pasar-paciente-a-otro-centro.md): the same patient + another center +
+// every pending session goes through POST /patients/:id/transfer-to-center (destination chart found or
+// created with the same record, hop ledger), previewed by its simulate first; the hops are listed here.
+// A partial move sends `items[]` (cmr-be #809): the ticked packages with their sessions. With only
+// patients.center.transfer, the destination is always this patient: another patient needs invoice.transfer.
 export function FichaTransferirTratamiento({
   pacienteId,
   centro,
+  onMoved,
 }: {
   pacienteId: string;
   centro?: string;
+  onMoved?: () => void;
 }) {
   const t = useTranslations("patients.transferTreatment");
   const tRoot = useTranslations();
@@ -70,8 +84,20 @@ export function FichaTransferirTratamiento({
   const historyRes = useResource<TreatmentTransfer[]>(() => listTransfers(pacienteId, centro), [pacienteId, centro]);
   const history = historyRes.state.kind === "ok" ? historyRes.state.data : [];
 
-  const centrosRes = useResource<Centro[]>(() => getMyCentros(), []);
-  const destinoCentros = (centrosRes.state.kind === "ok" ? centrosRes.state.data : []).filter((c) => c.id !== centro);
+  const canOtherPatient = can("invoice.transfer");
+  const canCenterMove = can("patients.center.transfer");
+  const selfOnly = !canOtherPatient;
+  const [hopsKey, setHopsKey] = React.useState(0);
+  const [cancelling, setCancelling] = React.useState<TreatmentTransfer | null>(null);
+  const refreshAll = () => {
+    pendRes.refresh();
+    historyRes.refresh();
+    onMoved?.();
+  };
+
+  // Any other active center (GET /centers), else the person's own centers if that list is not theirs to read.
+  const centrosRes = useResource<Centro[]>(() => getCenters(1, 200).catch(() => getMyCentros()), []);
+  const destinoCentros = destinationCenters(centrosRes.state.kind === "ok" ? centrosRes.state.data : [], centro);
 
   const [destPatient, setDestPatient] = React.useState<PacienteBusqueda | null>(null);
   const [patientQuery, setPatientQuery] = React.useState("");
@@ -118,8 +144,8 @@ export function FichaTransferirTratamiento({
     setSessionsByPkg(nextSessions);
   }
 
-  const isSelf = !!destPatient && String(destPatient.id) === String(pacienteId);
-  const destinationPatientId = destPatient?.id ? String(destPatient.id) : "";
+  const isSelf = selfOnly || (!!destPatient && String(destPatient.id) === String(pacienteId));
+  const destinationPatientId = selfOnly ? pacienteId : destPatient?.id ? String(destPatient.id) : "";
 
   // Debounced patient search, only while picking (none chosen yet).
   const [debouncedQuery, setDebouncedQuery] = React.useState("");
@@ -140,6 +166,41 @@ export function FichaTransferirTratamiento({
   const checkedCount = checkedPackages.length;
   const warehousesWanted = mode === "fisica";
 
+  // Same patient, another center: the center move, simulated first. Total → no items; partial → the
+  // ticked packages; nothing ticked → an empty list that is never sent (the packages show as missing).
+  const centerMove = isSelf && canCenterMove;
+  const moveItems = centerMoveItems(
+    pendientes.map((p) => ({ id: p.id, pending: p.pendiente ?? 0 })),
+    checked,
+    sessionsByPkg,
+  );
+  const itemsValid =
+    !moveItems || (moveItems.length > 0 && checkedPackages.every((p) => !transferManyItemInvalid(sessionsByPkg[p.id] ?? "", p.pendiente ?? 0)));
+  const itemsKey = moveItems ? moveItems.map((i) => `${i.packageId}:${i.sessions}`).join(",") : "all";
+  const [debouncedItemsKey, setDebouncedItemsKey] = React.useState(itemsKey);
+  React.useEffect(() => {
+    const h = setTimeout(() => setDebouncedItemsKey(itemsKey), 300);
+    return () => clearTimeout(h);
+  }, [itemsKey]);
+  const simulateNow = centerMove && !!destClinicId && destClinicId !== centro && itemsValid && debouncedItemsKey === itemsKey;
+  const simRes = useResource<CenterTransferSimulation | null>(
+    () => (simulateNow ? simulateCenterTransfer(pacienteId, { centerId: destClinicId, items: moveItems }, centro) : Promise.resolve(null)),
+    [simulateNow, destClinicId, pacienteId, centro, debouncedItemsKey],
+  );
+  const sim = simRes.state.kind === "ok" ? simRes.state.data : null;
+  const simBlock = transferBlock(sim);
+  const centerMoveReason = !centerMove || !destClinicId || !itemsValid
+    ? null
+    : simBlock?.key === "heldByOther"
+      ? tRoot("patients.centerTransfer.heldByOther", { center: simBlock.center, names: simBlock.names })
+      : simBlock?.key === "duplicateCharts"
+        ? tRoot("patients.centerTransfer.duplicateCharts", { center: simBlock.center, n: simBlock.n })
+        : simRes.state.kind === "loading" || (itemsValid && debouncedItemsKey !== itemsKey)
+          ? tRoot("patients.centerTransfer.simulating")
+          : simRes.state.kind === "fail"
+            ? tRoot("patients.centerTransfer.simulateFailed")
+            : null;
+
   const fieldLabel: Record<TransferManyField, string> = {
     destination: t("destinationPatient"),
     clinic: t("destinationClinic"),
@@ -152,15 +213,48 @@ export function FichaTransferirTratamiento({
     destinationClinicId: destClinicId,
     reason,
     checkedCount,
-  }).map((f) => fieldLabel[f]);
+  })
+    // A center move with nothing pending still creates or uses the chart there.
+    .filter((f) => !(f === "packages" && centerMove && pendientes.length === 0))
+    .map((f) => fieldLabel[f]);
   const problem = transferManyInvalid({
     isSelf,
     destinationClinicId: destClinicId,
     currentClinicId: centro,
     checkedItems: checkedPackages.map((p) => ({ sessions: sessionsByPkg[p.id] ?? "", pending: p.pendiente ?? 0 })),
   });
-  const reasonText = problem === "sessionsOutOfRange" ? t("sessionsOutOfRange") : problem === "sameDestination" ? t("sameDestination") : null;
-  const blocked = problem != null || (warehousesWanted && (!sourceWarehouseId || !destWarehouseId));
+  const reasonText =
+    problem === "sessionsOutOfRange" ? t("sessionsOutOfRange") : problem === "sameDestination" ? t("sameDestination") : centerMoveReason;
+  const blocked = problem != null || centerMoveReason != null || (!centerMove && warehousesWanted && (!sourceWarehouseId || !destWarehouseId));
+
+  const centerSubmit = useSubmit(
+    async () => {
+      if (!sim) throw new Error(tRoot("patients.centerTransfer.simulating"));
+      const out = await transferToCenter(pacienteId, { centerId: destClinicId, items: moveItems, reason: reason.trim() }, centro);
+      return { out, center: sim.destination.name };
+    },
+    {
+      onSuccess: ({ out, center }) => {
+        // cmr-be #813: the move now waits for the destination to accept it (status «pendiente»).
+        const pending = out.status === "pendiente";
+        toast.success(tRoot(pending ? "patients.centerTransfer.requested" : "patients.centerTransfer.done", { center, record: confirmedRecord(out.chart) ?? "—" }), {
+          action: !pending && out.chart.id
+            ? { label: tRoot("patients.centerTransfer.openChart"), onClick: () => window.location.assign(`/patients/${out.chart.id}`) }
+            : undefined,
+        });
+        resetDraft();
+        pendRes.refresh();
+        historyRes.refresh();
+        setHopsKey((n) => n + 1);
+        onMoved?.();
+      },
+      onError: (err) => {
+        setError(apiErrorLabel(err, tRoot));
+        setFailedPackageId(err instanceof ApiError && typeof err.data?.packageId === "string" ? err.data.packageId : null);
+        return true;
+      },
+    },
+  );
 
   const { submitting, submit } = useSubmit(
     async () => {
@@ -281,7 +375,8 @@ export function FichaTransferirTratamiento({
 
           {/* Destination: searched once; picking yourself back means "only the center changes" */}
           <section className="space-y-3">
-            <h3 className="text-sm font-semibold">{t("destinationPatient")}</h3>
+            <h3 className="text-sm font-semibold">{selfOnly ? t("destinationClinic") : t("destinationPatient")}</h3>
+            {!selfOnly && (
             <Field label={t("destinationPatient")} htmlFor={destPatient ? undefined : "transfer-patient-search"} required>
               {destPatient ? (
                 <div className="flex items-center justify-between gap-3 rounded-lg border bg-accent/40 px-3 py-2 text-sm">
@@ -328,6 +423,7 @@ export function FichaTransferirTratamiento({
                 </div>
               )}
             </Field>
+            )}
 
             {isSelf && (
               <Field label={t("destinationClinic")} htmlFor="transfer-clinic" hint={t("sameSelfHint")} required>
@@ -342,10 +438,13 @@ export function FichaTransferirTratamiento({
               </Field>
             )}
 
+            {centerMove && destClinicId && sim && <CenterTransferPreview sim={sim} />}
+
             <Field label={t("reason")} htmlFor="transfer-reason" required>
               <Textarea id="transfer-reason" value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t("reasonPlaceholder")} rows={2} />
             </Field>
 
+            {!centerMove && (
             <Collapsible open={advanced} onOpenChange={setAdvanced}>
               <CollapsibleTrigger asChild>
                 <Button type="button" variant="ghost" size="sm" className="h-7 px-0">{t("advancedOptions")}</Button>
@@ -379,18 +478,25 @@ export function FichaTransferirTratamiento({
                 )}
               </CollapsibleContent>
             </Collapsible>
+            )}
 
             <FormError message={error} />
             <FormFooter
-              primary={{ label: t("confirmMany", { n: checkedCount }), onClick: () => submit() }}
+              primary={
+                centerMove
+                  ? { label: tRoot("patients.centerTransfer.confirm"), onClick: () => centerSubmit.submit() }
+                  : { label: t("confirmMany", { n: checkedCount }), onClick: () => submit() }
+              }
               missing={missing}
               reason={reasonText}
               blocked={blocked}
-              submitting={submitting}
+              submitting={submitting || centerSubmit.submitting}
             />
           </section>
         </div>
       </Panel>
+
+      <PatientCenterTransfers patientId={pacienteId} centerId={centro} reloadKey={hopsKey} onChanged={refreshAll} />
 
       <Panel title={t("historyTitle")}>
         {historyRes.state.kind === "loading" ? (
@@ -414,12 +520,29 @@ export function FichaTransferirTratamiento({
                       {t("void")}
                     </Button>
                   )}
+                  {tr.status === "pendiente" && canOtherPatient && (
+                    <Button variant="ghost" size="sm" onClick={() => setCancelling(tr)}>
+                      {tRoot("patients.centerTransfer.cancelMove")}
+                    </Button>
+                  )}
                 </span>
               </li>
             ))}
           </ul>
         )}
       </Panel>
+      <CloseTransferDialog
+        open={!!cancelling}
+        onOpenChange={(o) => !o && setCancelling(null)}
+        title={tRoot("patients.centerTransfer.cancelTitle")}
+        confirmLabel={tRoot("patients.centerTransfer.cancelMove")}
+        recordKey={cancelling?.id ?? null}
+        onConfirm={(r) => (cancelling ? respondTreatmentTransfer(cancelling.id, "cancel", r, cancelling.sourceClinicId) : Promise.reject(new Error("—")))}
+        onDone={() => {
+          toast.success(tRoot("patients.centerTransfer.cancelled"));
+          refreshAll();
+        }}
+      />
     </div>
   );
 }

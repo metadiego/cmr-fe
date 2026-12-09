@@ -7,7 +7,7 @@ import { useNextOpening } from "@/hooks/use-next-opening";
 import type { BookingType } from "@/hooks/use-booking-types";
 import type { BookingKind } from "@/lib/agenda/booking/url-state";
 import { NEXT_OPENING_DAYS } from "@/lib/agenda/booking/type-list";
-import { shortTime } from "@/components/appointments-booking/booking-toolbar";
+import { formatTime12 } from "@/lib/format/time12";
 import { parseDayUTC, todayPR } from "@/lib/format/fecha";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +21,7 @@ export function TypeListRow({
   center,
   holidays,
   sessionsLeft,
+  sessionsBooked = 0,
   otherCenters,
   onPick,
 }: {
@@ -28,6 +29,8 @@ export function TypeListRow({
   center: string | undefined;
   holidays: string[] | null;
   sessionsLeft: number;
+  /** Already booked of what is left: information beside it, never subtracted. */
+  sessionsBooked?: number;
   /** A patient's sessions bought in another center than the booking one: those centers' names. */
   otherCenters?: string[];
   onPick: (kind: BookingKind, typeId: string) => void;
@@ -61,7 +64,7 @@ export function TypeListRow({
     const day = next.date === todayPR() ? t("today") : d ? format.dateTime(d, "dayWeekdayNum") : next.date;
     nextLabel = (
       <span className="font-semibold text-success-foreground first-letter:uppercase">
-        {day} · {shortTime(next.time)}
+        {day} · {formatTime12(format, next.time)}
       </span>
     );
   } else if (next.state === "idle" || next.state === "loading") {
@@ -106,7 +109,7 @@ export function TypeListRow({
             {notConfigured ? <span>{t("notSetUp")}</span> : meta.length > 0 && <span>{meta.join(" · ")}</span>}
             {sessionsLeft > 0 && (
               <span className="rounded-full bg-success/15 px-2 py-0.5 font-medium text-success-foreground">
-                {t("sessionsLeft", { n: sessionsLeft })}
+                {sessionsBooked > 0 ? t("sessionsLeftBooked", { n: sessionsLeft, booked: sessionsBooked }) : t("sessionsLeft", { n: sessionsLeft })}
               </span>
             )}
             {otherCenters && otherCenters.length > 0 && (

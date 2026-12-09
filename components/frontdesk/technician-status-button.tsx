@@ -12,7 +12,7 @@ import {
   setNurseStatus,
   type NurseStatusTipo,
   type NurseStatusActual,
-} from "@/lib/api/frontdesk";
+} from "@/lib/api/nurse-status";
 import { useSubmit } from "@/components/kit/use-submit";
 import { StatusCountButton } from "@/components/frontdesk/status-count-button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";

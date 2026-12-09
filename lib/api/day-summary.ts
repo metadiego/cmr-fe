@@ -14,11 +14,14 @@ export type DaySummaryRow = {
   nurse: string | null;
   attendedBy: string | null;
   attendedAt: string | null;
+  /** Vials APPLIED: content ÷ the vial's capacity (25 g of Vit C = 1), cmr-be #762. What the «Viales» column shows. */
+  vials: number;
+  /** Sealed vials opened for this session (inventory view); kept by the BE, not shown. */
   sealedVials: number;
   content: number;
 };
 
-export type DaySummaryGroupRow = { name: string | null; sessions: number; sealedVials: number; content: number };
+export type DaySummaryGroupRow = { name: string | null; sessions: number; vials: number; sealedVials: number; content: number };
 
 export type DaySummary = {
   service: { id: string; slug: string | null; name: string };
@@ -27,11 +30,16 @@ export type DaySummary = {
   total: number;
   attended: number;
   complete: boolean;
+  /** Vit C, per the column's own data (cmr-be #773): vials IS the quantity (rows[].vials ===
+   * rows[].quantity, totals too) — the VIALES column would just repeat CANTIDAD, so the FE hides
+   * it instead of showing the same number twice under two names. Absent/false everywhere else. */
+  quantityIsVials?: boolean;
   rows: DaySummaryRow[];
   totals: {
     sessions: number;
     patients: number;
     quantity: number;
+    vials: number;
     sealedVials: number;
     content: number;
     proportion: number | null;

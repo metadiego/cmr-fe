@@ -31,7 +31,7 @@ import {
   replaceDate,
   type EditableItem,
 } from "@/lib/agenda/booking/series-edit";
-import { trainBookingResult } from "@/lib/agenda/booking/booking-result";
+import { resultCenter, trainBookingResult } from "@/lib/agenda/booking/booking-result";
 import { exhaustedOff, leftAfterEachDate, otherOnDay } from "@/lib/agenda/booking/train-booked";
 import type { PatientAppointment } from "@/lib/agenda/booking/patient-appointments";
 import { sameDaySessions, trainCap, trainOrder, trainRequest } from "@/lib/agenda/booking/train-rows";
@@ -47,7 +47,8 @@ import {
   type DayOff,
 } from "@/lib/agenda/booking/train-days";
 import { nearestFree, slotWhy, trainTimeOptions } from "@/lib/agenda/booking/train-why";
-import { firstVisitDate, refitRows, seriesKey, trainFormReason, type TrainFormReason } from "@/lib/agenda/booking/train-form";
+import { firstVisitDate, refitRows, seriesKey, trainFormReason } from "@/lib/agenda/booking/train-form";
+import { trainFormReasonText } from "@/lib/agenda/booking/train-form-reason-text";
 import type { DaySlots } from "@/lib/agenda/booking/availability";
 import { weekdayOf } from "@/lib/agenda/recurring-plan";
 import { todayPR } from "@/lib/format/fecha";
@@ -57,10 +58,12 @@ import { getCentrosDondePuedo, getMyCentros, type Centro } from "@/lib/api/cente
 import { getTiposCita, type TipoCita } from "@/lib/api/citas";
 import { ApiError, type ApiWarning } from "@/lib/api/types";
 import { warningText } from "@/lib/frontdesk/avisos";
+import { bookableBalanceParts } from "@/lib/agenda/service-balance";
 import { patientName } from "@/lib/pacientes/display-name";
-import type { Paciente } from "@/lib/api/pacientes";
+import { getPaciente, type Paciente } from "@/lib/api/pacientes";
 import { CONFIRM_PERMISSION, confirmToggleShown, createConfirmed } from "@/lib/lifecycle/confirm-on-create";
 import { useCanInCenter } from "@/hooks/use-can-in-center";
+import { areasPrefill } from "@/lib/agenda/booking/area-field";
 import { Switch } from "@/components/ui/switch";
 
 // «Cita de servicio» on the patient desk: the Citas service form (patient, Frecuencia, one row per date,
@@ -78,7 +81,7 @@ export function TherapyBookingForm({
   onBooked,
 }: {
   /** The desk's patient; absent (the header's «Agendar servicio») = picked here, as in Citas. */
-  patient?: { id: string; name: string; record?: string | null };
+  patient?: { id: string; name: string; record?: string | null; phone?: string | null };
   center: string | undefined;
   defaultDate: string;
   /** Ticked on open when the patient has sessions of it left. */
@@ -95,8 +98,15 @@ export function TherapyBookingForm({
   const dayLabel = useDayLabel();
   const { show: showResult } = useBookingResult();
   const [picked, setPicked] = React.useState<Paciente | null>(null);
+  // The desk's board row (PatientDay) carries no phone — fetched once here so «Enviar por SMS» can
+  // prefill it; the patient-picker path below already has it via `picked`.
+  const givenPhoneRes = useResource<string | null>(
+    () => (givenPatient ? getPaciente(givenPatient.id).then((p) => p.phone ?? null) : Promise.resolve(null)),
+    [givenPatient?.id],
+  );
   const patient =
-    givenPatient ?? (picked ? { id: picked.id, name: patientName(picked), record: picked.medicalRecordNumber ?? null } : null);
+    (givenPatient && { ...givenPatient, phone: givenPhoneRes.state.kind === "ok" ? givenPhoneRes.state.data : null }) ??
+    (picked ? { id: picked.id, name: patientName(picked), record: picked.medicalRecordNumber ?? null, phone: picked.phone ?? null } : null);
 
   // ---- Catalogues: names, per-area services, the booking center, the patient's balance.
   const servRes = useResource<Servicio[]>(() => getServicios(center), [center]);
@@ -187,11 +197,11 @@ export function TherapyBookingForm({
   const loadedDays: Record<string, DaySlots | null> = {};
   for (const [d, v] of Object.entries(avail.days)) if (v !== "error") loadedDays[d] = v;
 
-  // The series time: the one picked, else the first time the whole train fits on the first row's day.
+  // The series time: the one picked, else the first fitting (or, all full, overbookable) time of the first day.
   const [baseTime, setBaseTime] = React.useState("");
   const firstDay = avail.days[baseItems[0]?.date ?? ""];
   const autoTime =
-    firstDay && firstDay !== "error" && firstDay.slots.some((s) => s.free > 0) ? fittedTime(firstDay, "00:00") : "";
+    firstDay && firstDay !== "error" && firstDay.slots.some((s) => s.state !== "unavailable") ? fittedTime(firstDay, "00:00") : "";
   if (!baseTime && autoTime) setBaseTime(autoTime);
   const seriesTime = baseTime || autoTime || "09:00";
 
@@ -200,12 +210,12 @@ export function TherapyBookingForm({
     setEdits({ key: genKey, items: fn(items), off: nextOff });
   // Another train (therapies, areas, order) re-fits hand-edited rows; generated ones fit on their own.
   const trainChanged = () => {
-    const next = refitRows(edited, items);
+    const next = refitRows(edited, items, undefined, todayPR());
     if (next) setEdits({ key: genKey, items: next, off });
   };
   // Taking a therapy off one date (or putting it back) is a hand edit of that row.
   const editDayTherapies = (date: string, nextOff: DayOff) =>
-    setEdits({ key: genKey, items: refitRows(true, items, date) ?? items, off: nextOff });
+    setEdits({ key: genKey, items: refitRows(true, items, date, todayPR()) ?? items, off: nextOff });
 
   const rowDates = selected.length ? items.map((i) => i.date) : [];
   const rows = buildSeriesRows({
@@ -259,33 +269,9 @@ export function TherapyBookingForm({
     startsSunday: false, // Semanal starts on the first ticked day, never on the start's Sunday
     rowsLoaded,
     rowsFailed,
-    rowsBlocked: !canBookSeries(rows),
+    rowsBlocked: !canBookSeries(rows), // warn, never block: only a holiday or a duplicate stops it
   });
-  const reason = why ? reasonText(why) : null;
-  function reasonText(r: TrainFormReason): string {
-    switch (r.key) {
-      case "loading":
-        return tRoot("common.loading");
-      case "noPermission":
-        return tSeries("noPermission");
-      case "catalogueFailed":
-        return t("catalogueFailed");
-      case "balanceHidden":
-        return tType("noBookablePermission");
-      case "balanceFailed":
-        return tType("bookableFailed");
-      case "checking":
-        return tSeries("checking");
-      case "overCap":
-        return t("overCapDays", { therapy: serviceName(r.therapyId), used: r.used, n: r.left });
-      case "dateSunday":
-        return tSeries("dateSunday");
-      case "checkFailed":
-        return tSeries("checkFailed");
-      case "fixRed":
-        return tSeries("fixRed");
-    }
-  }
+  const reason = why ? trainFormReasonText(why, t, tRoot, tSeries, tType, serviceName) : null;
 
   // ---- Booking.
   const centerInfo = centersRes.state.kind === "ok" ? centersRes.state.data.find((c) => c.id === center) : undefined;
@@ -316,9 +302,9 @@ export function TherapyBookingForm({
     onSuccess: ({ sessions, warnings, timeOf }) => {
       showResult(
         trainBookingResult({
-          patient: { id: patient?.id, name: patient?.name ?? "", record: patient?.record ?? null },
+          patient: { id: patient?.id, name: patient?.name ?? "", record: patient?.record ?? null, phone: patient?.phone ?? null },
           center: { id: centerInfo?.id, name: centerInfo?.name ?? "", phone: centerInfo?.phone ?? null, address: centerInfo?.address ?? null },
-          sessions: sessions.map((s) => ({ serviceId: s.serviceId, date: String(s.date), time: s.time })),
+          sessions: sessions.map((s) => ({ serviceId: s.serviceId, date: String(s.date), time: s.time, id: s.id })),
           serviceName,
           fallbackTime: (date) => timeOf.get(date) ?? seriesTime,
           warnings: warnings.map((w: ApiWarning) => warningText(w, tRoot)),
@@ -347,7 +333,7 @@ export function TherapyBookingForm({
         avail.retry();
         return true;
       }
-      if (err.code === "SHEET_SLOT_TAKEN" || err.code === "FRONTDESK_SESSION_SAME_DAY") avail.retry();
+      if (err.code === "FRONTDESK_SESSION_SAME_DAY") avail.retry();
       return false;
     },
   });
@@ -357,18 +343,25 @@ export function TherapyBookingForm({
   if (balanceState === "ok" && rules.bookable) {
     const legs = new Map((firstTrain?.legs ?? []).map((l) => [l.serviceId, l]));
     for (const s of [...servById.values()].sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name))) {
-      const left = rules.bookable.get(s.id)?.bookable ?? 0;
+      const row = rules.bookable.get(s.id);
+      const left = row?.bookable ?? 0;
       if (left <= 0) continue;
       const perArea = perAreaIds.has(s.id);
       const leg = legs.get(s.id);
       // The BE gives a duration only for a planned leg; per-area therapies show it per area.
       const minutes = !leg ? null : perArea && leg.areas > 0 ? Math.round(leg.minutes / leg.areas) : leg.minutes;
-      pickable.push({ id: s.id, name: s.name, bookable: left, perArea, minutes });
+      const balance = row ? bookableBalanceParts(row.bought, row.booked, row.bookable) : null;
+      pickable.push({ id: s.id, name: s.name, bookable: left, balance, perArea, minutes });
     }
   }
   const toggle = (id: string) => {
+    const adding = !selected.includes(id);
     setSelected((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
-    const next = refitRows(edited, items);
+    if (adding) {
+      const prefill = areasPrefill(rules.bookable?.get(id)?.areas);
+      if (prefill != null) setAreas((a) => ({ ...a, [id]: prefill }));
+    }
+    const next = refitRows(edited, items, undefined, todayPR());
     if (next) setEdits({ key: genKey, items: next, off: forgetTherapy(off, id) });
   };
 
@@ -470,7 +463,17 @@ export function TherapyBookingForm({
         {/* lg:pt-4 matches the left panel's padding, so both step labels sit on one line. */}
         <div className="min-w-0 space-y-4 lg:pt-4">
           <StepLabel n={2}>{t("stepDates")}</StepLabel>
-          {patient && <PatientBookedList data={booked} nameOf={appointmentName} visitDates={new Set(rowDates)} />}
+          {patient && (
+            <PatientBookedList
+              data={booked}
+              nameOf={appointmentName}
+              visitDates={new Set(rowDates)}
+              center={center}
+              patient={{ id: patient.id, name: patient.name, record: patient.record ?? null, phone: patient.phone ?? null }}
+              centerInfo={centerInfo && resultCenter(centerInfo)}
+              centers={centersRes.state.kind === "ok" ? centersRes.state.data : undefined}
+            />
+          )}
           <SeriesFrequency
             mode={mode}
             onMode={(m) => {

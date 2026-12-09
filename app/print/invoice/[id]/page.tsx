@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { imprimirFactura, getCatalogoFacturacion, getFormasPago } from "@/lib/api/facturas";
 import { buildRecibo, type Recibo } from "@/lib/factura/build-recibo";
 import { getActiveCentro } from "@/lib/tenant";
+import { useCanSeeKitPrices } from "@/hooks/use-can-see-kit-prices";
 import { ReciboTermico } from "@/components/facturacion/recibo-termico";
 import { apiErrorDetails, apiErrorLabel } from "@/lib/api/errors";
 import { receiptStatusMessage } from "@/lib/print/receipt-status-message";
@@ -30,6 +31,14 @@ export default function PrintInvoicePage() {
   const t = useTranslations("receipt");
   const tRoot = useTranslations();
   const [recibo, setRecibo] = React.useState<Recibo | null>(null);
+  // A ref, not a dependency: the load effect below must not rerun when /me resolves (it would re-emit
+  // the invoice and fire window.print() a second time) — reading .current picks up the final permission
+  // anyway, since buildRecibo() runs after /me has had the whole imprimirFactura+catalog round trip to settle.
+  const canSeeKitPrices = useCanSeeKitPrices();
+  const canSeeKitPricesRef = React.useRef(canSeeKitPrices);
+  React.useEffect(() => {
+    canSeeKitPricesRef.current = canSeeKitPrices;
+  }, [canSeeKitPrices]);
   // The failure itself, never swallowed: a bare "could not load" left nobody able to tell a wrong center
   // from an unprintable invoice. Translated at render (labelKey → errores.<CODE> → the BE's message), so
   // the load effect — which POSTs /print and so ISSUES the invoice — doesn't depend on the translator.
@@ -65,7 +74,7 @@ export default function PrintInvoicePage() {
         formas.forEach((fp) => {
           if (fp.slug) clavePorFormaId[fp.id] = fp.slug;
         });
-        setRecibo(buildRecibo(f, diasCatalogo, clavePorFormaId, r.quoteNumber ?? undefined));
+        setRecibo(buildRecibo(f, diasCatalogo, clavePorFormaId, r.quoteNumber ?? undefined, canSeeKitPricesRef.current));
         if (embed) window.parent.postMessage(receiptStatusMessage("ready"), window.location.origin);
       } catch (err) {
         if (!active) return;

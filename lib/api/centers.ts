@@ -20,6 +20,8 @@ export interface Centro {
   website?: string | null;
   invoiceFooter?: string | null;
   logoUrl?: string | null; // se dice igual (CAMPOS_IGUALES)
+  // Booking channels that claim a patient with no owner (cmr-be #744); default callcenter + webhook.
+  portfolioClaimChannels?: string[] | null;
   // Enganche facturación↔frontdesk: al saldar una factura del día, cada línea a_la_entrega
   // entra sola al frontdesk marcada "presente". Default true; se apaga por centro (PR #172).
   frontdeskAutoPresent?: boolean | null;
@@ -54,6 +56,18 @@ export function updateDatosFiscales(
   );
 }
 
+// How many days AHEAD the patient-desk finder also looks for unconfirmed appointments (cmr-be #785; 0 =
+// today only, the default; max 30). Read from GET /centers/:id/tax-details, same name in v1 and v2
+// (verified live 1-dec-2026, Bayamón and Caguas). Any failure reads as 0: the finder then works as before.
+export async function getDeskUnconfirmedLookahead(centroId: string): Promise<number> {
+  const d = await apiFetch<{ deskUnconfirmedLookaheadDays?: number | null }>(
+    `/centers/${centroId}/tax-details`,
+    {},
+    centroId,
+  ).catch(() => null);
+  return d?.deskUnconfirmedLookaheadDays ?? 0;
+}
+
 export interface CreateCenterPayload {
   name: string;
   code: string;
@@ -71,6 +85,8 @@ export interface UpdateCentroPayload {
   zonaHoraria?: string; // IANA, p. ej. America/Puerto_Rico
   logoUrl?: string;
   activo?: boolean;
+  // Born in English (cmr-be #744): channels that claim a patient with no owner. Never "frontdesk" (400).
+  portfolioClaimChannels?: ("callcenter" | "webhook" | "ia")[];
 }
 
 export function updateCenter(
@@ -105,21 +121,11 @@ export function createCenter(payload: CreateCenterPayload): Promise<Centro> {
   });
 }
 
-// The principal's own centers WITH name (master → all). Use this for the center
-// selector instead of cross-referencing allowedClinicIds against getCenters().
+// The principal's own centers WITH name (admin → all): the centers where they hold a position, home
+// center first (cmr-be positions-and-centers). The one source for the top-bar picker and every "my
+// centers" list; the BE still answers the old `/auth/me/centers/operational` with this same list.
 export async function getMyCentros(): Promise<Centro[]> {
   const res: unknown = await apiFetch(`/auth/me/centers`);
-  if (Array.isArray(res)) return res as Centro[];
-  const items = (res as { items?: unknown } | null)?.items;
-  return Array.isArray(items) ? (items as Centro[]) : [];
-}
-
-// Centros donde la persona TRABAJA DE VERDAD (tiene un rol) → para el selector del NAV, que cambia el
-// contexto de facturar/cobrar/agendar. NO usar getMyCentros aquí: esa trae TODOS los centros asignados,
-// incluidos accesos puntuales (p.ej. mirar el calendario ajeno) → mudarse allí no deja hacer nada. Uno
-// solo → no enseñar el selector del nav. Handoff selector-de-centro-en-la-pantalla §«El selector del NAV».
-export async function getMyCentrosOperativos(): Promise<Centro[]> {
-  const res: unknown = await apiFetch(`/auth/me/centers/operational`);
   if (Array.isArray(res)) return res as Centro[];
   const items = (res as { items?: unknown } | null)?.items;
   return Array.isArray(items) ? (items as Centro[]) : [];

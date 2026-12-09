@@ -53,8 +53,9 @@ export function trainOrder(train: PatientTrain | null | undefined, ticked: reado
 
 /**
  * What the train plan and the booking are both asked with: the ticked therapies (in tick order, which is
- * the order «Mantener mi orden» keeps; the BE reorders by weight otherwise), their areas (ticked only,
- * 1 when untouched) and a cache key that changes exactly when the plan would.
+ * the order «Mantener mi orden» keeps; the BE reorders by weight otherwise), their areas (only the ones
+ * that actually have a value — handoff areas-solo-para-legado: an untouched field sends nothing and the
+ * BE decides, never a default of 1) and a cache key that changes exactly when the plan would.
  */
 export function trainRequest(
   ticked: readonly string[],
@@ -63,9 +64,12 @@ export function trainRequest(
 ): { serviceIds: string[]; areas: Record<string, number>; key: string } {
   const serviceIds = [...ticked];
   const areaMap: Record<string, number> = {};
-  for (const id of serviceIds) areaMap[id] = areas[id] ?? 1;
+  for (const id of serviceIds) {
+    const n = areas[id];
+    if (n != null) areaMap[id] = n;
+  }
   const keyIds = keepOrder ? serviceIds : [...serviceIds].sort();
-  const key = `${keyIds.join(",")}|${keyIds.map((id) => areaMap[id]).join(",")}|${keepOrder ? "asked" : "weight"}`;
+  const key = `${keyIds.join(",")}|${keyIds.map((id) => areaMap[id] ?? "").join(",")}|${keepOrder ? "asked" : "weight"}`;
   return { serviceIds, areas: areaMap, key };
 }
 

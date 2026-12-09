@@ -4,7 +4,8 @@ import type { CenterChoice } from "@/lib/clinic-read-scope";
 
 // Transferencias de inventario entre centros con recepción/aprobación PARCIAL.
 // Contrato verificado contra prod 2026-07-13 (reversible: crear→detalle→recibir/rechazar).
-// Estados: pendiente → recibida | recibida_parcial | rechazada | cancelada.
+// States: pendiente → recibida | recibida_parcial | rechazada | cancelada | en_observacion (cmr-be #818:
+// accepted with something missing, which stays reserved in the origin until it is resolved).
 export type Transferencia = components["schemas"]["TransferenciaInventarioEntity"];
 export type CrearTransferenciaPayload =
   components["schemas"]["CrearTransferenciaInvDto"];
@@ -27,10 +28,32 @@ export interface TransferenciaItem {
   lotId: string | null;
   quantity: number | string;
   receivedQuantity: number | string | null;
+  // cmr-be #818, copied from the real v2 detail (2-dec-2026); numeric, may arrive as strings.
+  rejectedQuantity?: number | string | null;
+  missingQuantity?: number | string | null;
+  lineReason?: string | null;
+  lateReceivedQuantity?: number | string | null;
+  lostQuantity?: number | string | null;
+  resolutionReason?: string | null;
 }
+/** Header fields added by cmr-be #818 (real v2 detail). `receivedBy`/`observationResolvedBy` are not shown:
+ *  their shape (an id or a card) is not settled yet. */
+export type TransferenciaReceptionHeader = {
+  stockLeftAtCreation?: boolean | null;
+  receivedAt?: string | null;
+  observationNote?: string | null;
+  observationResolvedAt?: string | null;
+  observationResolutionNote?: string | null;
+};
 export interface TransferenciaDetalle {
   // The BE resolves both clinic names in the detail too (detalle-de-transferencia.ts).
-  transfer: Transferencia & { originName?: string | null; destinationName?: string | null };
+  // `status` also takes `en_observacion` (cmr-be #818), not yet in the generated schema.
+  transfer: Omit<Transferencia, "status"> &
+    TransferenciaReceptionHeader & {
+      status: Transferencia["status"] | "en_observacion";
+      originName?: string | null;
+      destinationName?: string | null;
+    };
   items: TransferenciaItem[];
 }
 
@@ -93,21 +116,50 @@ export function crearTransferencia(
 }
 // Recibir/Aprobar — SOLO el centro DESTINO (el BE responde 403 si no). `items` omitido =
 // recepción TOTAL; con items = parcial (0 ≤ recibida ≤ enviada). politicaRemanente default devolver_origen.
+// cmr-be #818: per line received + rejected (reason) and an observation note when something is missing
+// (lib/inventario/transfer-reception.ts builds it). Sent to the DESTINATION clinic (`tenant`).
+export type ReceivePayload = {
+  items: { itemId: string; receivedQuantity: number; rejectedQuantity?: number; reason?: string }[];
+  observationNote?: string;
+};
 export function recibirTransferencia(
   id: string,
-  payload: RecibirTransferenciaPayload,
+  payload: RecibirTransferenciaPayload | ReceivePayload,
+  tenant?: string,
 ): Promise<Transferencia> {
   return apiFetch<Transferencia>(`/inventory/transfers/${id}/receive`, {
     method: "POST",
     body: JSON.stringify(payload),
-  });
+  }, tenant);
 }
+// cmr-be #818: close an `en_observacion` transfer: late arrivals move now, losses are written off in the
+// origin (reason), the rest is released. Destination clinic, inventory.receive there.
+export type ResolvePayload = {
+  items: { itemId: string; lateReceivedQuantity: number; lostQuantity: number; reason?: string }[];
+  resolutionNote: string;
+};
+export function resolverTransferencia(id: string, payload: ResolvePayload, tenant?: string): Promise<Transferencia> {
+  return apiFetch<Transferencia>(`/inventory/transfers/${id}/resolve`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }, tenant);
+}
+// `tenant`: the DESTINATION clinic when answered from the inbox (the top bar may show another one).
 export function rechazarTransferencia(
   id: string,
   payload: RechazarTransferenciaPayload,
+  tenant?: string,
 ): Promise<Transferencia> {
   return apiFetch<Transferencia>(`/inventory/transfers/${id}/reject`, {
     method: "POST",
     body: JSON.stringify(payload),
-  });
+  }, tenant);
+}
+// The ORIGIN cancels a pending stock transfer between centers (cmr-be #815, inventory.transfer there): the
+// stock goes back to the source warehouse. Reason required.
+export function cancelarTransferencia(id: string, reason: string, tenant?: string): Promise<Transferencia> {
+  return apiFetch<Transferencia>(`/inventory/transfers/${id}/cancel`, {
+    method: "POST",
+    body: JSON.stringify({ reason }),
+  }, tenant);
 }

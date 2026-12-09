@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { StaffNativeOptions } from "@/components/kit/staff-options";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { StethoscopeIcon, Cancel01Icon } from "@hugeicons/core-free-icons";
@@ -11,8 +12,8 @@ import {
   setNurseStatus,
   type NurseStatusTipo,
   type NurseStatusActual,
-} from "@/lib/api/frontdesk";
-import { listPersonalPorCapacidad } from "@/lib/api/personal";
+} from "@/lib/api/nurse-status";
+import { listStaffByFunction } from "@/lib/api/personal";
 import { useSubmit } from "@/components/kit/use-submit";
 import { StatusCountButton } from "@/components/frontdesk/status-count-button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -50,7 +51,7 @@ export function NurseStatusButton({
   const fechaEf = fecha ?? isoDay(new Date());
   const [open, setOpen] = React.useState(false);
   const [tipos, setTipos] = React.useState<NurseStatusTipo[] | null>(null);
-  const [roster, setRoster] = React.useState<{ id: string; nombre: string }[]>([]);
+  const [roster, setRoster] = React.useState<{ id: string; nombre: string; worksHere?: boolean }[]>([]);
   const [actuales, setActuales] = React.useState<NurseStatusActual[]>([]);
   const [sel, setSel] = React.useState("");
   const [gen, setGen] = React.useState(0);
@@ -72,8 +73,10 @@ export function NurseStatusButton({
   React.useEffect(() => {
     if (!open || !centro) return;
     getNurseStatusTipos(centro).then(setTipos).catch(() => setTipos([]));
-    listPersonalPorCapacidad("enfermera", centro)
-      .then((list) => setRoster(list.map((p) => ({ id: p.id, nombre: `${p.name} ${p.lastName ?? ""}`.trim() }))))
+    listStaffByFunction("nurse", centro)
+      .then((list) =>
+        setRoster(list.map((p) => ({ id: p.id, nombre: `${p.name} ${p.lastName ?? ""}`.trim(), worksHere: p.worksHere }))),
+      )
       .catch(() => setRoster([]));
   }, [open, centro, gen]);
 
@@ -114,9 +117,7 @@ export function NurseStatusButton({
             className="w-full rounded-md border bg-background px-3 py-2 text-sm"
           >
             <option value="">{t("nurseElegir")}</option>
-            {roster.map((p) => (
-              <option key={p.id} value={p.id}>{p.nombre}</option>
-            ))}
+            <StaffNativeOptions items={roster} value={(p) => p.id} label={(p) => p.nombre} current={null} />
           </select>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {[...(tipos ?? [])]

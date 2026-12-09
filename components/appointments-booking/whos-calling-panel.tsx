@@ -18,7 +18,7 @@ import { Panel } from "@/components/kit/panel";
 // "Who's calling?": find the caller among the patients of every center where the user may read
 // patients (`centerIds` = the `pacientes.read` centers; the BE checks the permission in each), or create
 // them. Without `centerIds` the BE would search only the session's center (X-Tenant-ID). Each result shows what the receptionist checks on the phone:
-// name, record, phone and center. Picking one (or saving a new one) hands the patient to the screen.
+// name, record, phone, center and the patient's owner (portfolio owner, cmr-be #744). Picking one (or saving a new one) hands the patient to the screen.
 
 const DEBOUNCE_MS = 250;
 const LIMIT = 8;
@@ -110,6 +110,9 @@ export function WhosCallingPanel({
                       ]
                         .filter(Boolean)
                         .join(" · ")}
+                    </span>
+                    <span className="block truncate text-xs text-muted-foreground">
+                      {p.portfolioOwnerName ? t("owner", { name: p.portfolioOwnerName }) : t("noOwner")}
                     </span>
                   </span>
                 </button>

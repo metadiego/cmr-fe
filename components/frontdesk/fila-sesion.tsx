@@ -47,6 +47,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
+import { currentByName, isSavedName } from "@/lib/pickers/works-here";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Tick02Icon, Notification03Icon, ShoppingCart01Icon } from "@hugeicons/core-free-icons";
 
@@ -68,11 +70,13 @@ export function FilaSesion({
   servicio,
   tablero,
   fecha,
+  includedWith = null,
   optionsByCol,
   saldoDosis,
   centro,
   sinSaldo,
   canReparar,
+  canCorregir = false,
   estados,
   onChanged,
   onProgramar,
@@ -91,11 +95,18 @@ export function FilaSesion({
   servicio?: Servicio;
   tablero: string;
   fecha: string;
+  /** Name of the OTHER service that includes this one (cmr-be #855), when this row's own, blank
+   * session number is because of a live/attended visit of that service the same day — patient-desk
+   * only; defaults off for the deprecated board and other callers that do not pass it. */
+  includedWith?: string | null;
   optionsByCol: Record<string, Opcion[]>;
   saldoDosis: PendienteEntrega[];
   centro?: string;
   sinSaldo: boolean;
   canReparar: boolean;
+  /** Corregir cita (handoff corregir-cita-agendada, #838); optional — default off, the deprecated
+   * board and the secondary viewers do not opt in. */
+  canCorregir?: boolean;
   estados: { clave: string; label: string }[];
   onChanged: () => void;
   onProgramar: (ctx: { pacienteId: string; pacienteNombre?: string; servicioId?: string }) => void;
@@ -250,10 +261,19 @@ export function FilaSesion({
       // shows what is left of the vial opened in their name. The unit comes from the dose column's render.
       const vial = servicio?.sessionUnit === "vial";
       const doseUnit = colsRender.map((x) => (x.kind === "col" ? (x.col.render as { writeBinding?: string; unidad?: string } | null) : null)).find((r) => r?.writeBinding === "sesion.doseAmount")?.unidad;
+      const sinNumero = v == null || v === "";
       return (
         <span className="inline-flex flex-wrap items-center gap-1.5">
           <SesionesCell
-            display={isRemnantVisit(sesion, servicio?.sessionUnit) ? t("vial.remnantVisit") : v == null || v === "" ? "—" : String(v)}
+            display={
+              isRemnantVisit(sesion, servicio?.sessionUnit)
+                ? t("vial.remnantVisit")
+                : sinNumero && includedWith
+                  ? t("included.withService", { service: includedWith })
+                  : sinNumero
+                    ? "—"
+                    : String(v)
+            }
             servicio={servicio}
             pacienteId={sesion?.patientId}
             centro={centro}
@@ -277,7 +297,10 @@ export function FilaSesion({
       // productoAplicadoId) sobre el label (`<col>`), que puede venir null si el BE no resuelve el nombre.
       const rawVal = fila[`${c.clave}__valor`] ?? v;
       const raw = rawVal == null ? "" : String(rawVal);
-      const delBoard = ops.find((o) => o.value === raw || o.label === raw)?.value ?? "";
+      // A staff cell (not DOSIS) whose saved name is not among the options still shows it, through the
+      // picker's `current` (lib/pickers/works-here.ts currentByName); picking that entry changes nothing.
+      const savedCur = (c.render as { optionsSource?: string } | null)?.optionsSource === "productos_grupo" ? null : currentByName(ops, v == null ? raw : String(v));
+      const delBoard = ops.find((o) => o.value === raw || o.label === raw)?.value ?? savedCur?.value ?? "";
       // El valor MOSTRADO: el optimista local si existe, si no el del board (normalizado a opción).
       const shown = pendSelect[c.clave] ?? delBoard;
       // DOSIS (optionsSource productos_grupo): enriquecer las opciones con el SALDO de ESTE paciente.
@@ -309,6 +332,7 @@ export function FilaSesion({
           value={shown}
           disabled={busy || cancelada || ops.length === 0 || estadoNoCumplido}
           onValueChange={(valor) => {
+            if (isSavedName(valor)) return;
             if (valor === SIN_ASIGNAR) { setPendSelect((p) => ({ ...p, [c.clave]: "" })); run(() => guardarCelda(c.clave, null, etiquetaCol(c))); return; }
             setPendSelect((p) => ({ ...p, [c.clave]: valor })); // reflejo instantáneo
             // Eligió una dosis que el paciente NO compró teniendo compradas pendientes → cartel CENTRADO,
@@ -369,9 +393,13 @@ export function FilaSesion({
                 )}
               </>
             ) : (
-              ops.map((o) => (
-                <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
-              ))
+              <StaffSelectItems
+                items={ops}
+                value={(o) => o.value}
+                label={(o) => o.label}
+                afterOtherItems={!!(c.render as { clearable?: boolean } | null)?.clearable}
+                current={savedCur}
+              />
             )}
           </SelectContent>
         </Select>
@@ -632,6 +660,7 @@ export function FilaSesion({
           disabled={busy}
           cancelada={cancelada}
           canReparar={canReparar}
+          canCorregir={canCorregir}
           estados={estados}
           conHistorial={!!sesion?.patientId}
           onHistorial={() => setHistorialOpen(true)}

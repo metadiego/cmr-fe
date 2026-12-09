@@ -3,10 +3,12 @@ import assert from "node:assert/strict";
 
 import {
   buildBookingResult,
+  printCenterId,
   resultCenter,
   resultPatient,
   serviceBookingResult,
   trainBookingResult,
+  upcomingBookingResult,
   type BookingResultItem,
 } from "./booking-result.ts";
 
@@ -62,14 +64,16 @@ test("buildBookingResult: a moved item keeps its `from`", () => {
   assert.deepEqual(r.items[0].from, from);
 });
 
-test("resultPatient: display name and record; no record stays null", () => {
-  assert.deepEqual(resultPatient({ firstName: "Ana", lastName: "Ruiz", medicalRecordNumber: "77" }), {
+test("resultPatient: display name, record and phone; missing ones stay null", () => {
+  assert.deepEqual(resultPatient({ firstName: "Ana", lastName: "Ruiz", medicalRecordNumber: "77", phone: "787-000-0000" }), {
     name: "Ana Ruiz",
     record: "77",
+    phone: "787-000-0000",
   });
   assert.deepEqual(resultPatient({ firstName: "Ana", lastName: null, displayName: "Ana R." }), {
     name: "Ana R.",
     record: null,
+    phone: null,
   });
 });
 
@@ -101,8 +105,8 @@ test("serviceBookingResult: service items with HH:MM times, sorted, skipped and 
   });
   assert.equal(r.mode, "booked");
   assert.deepEqual(r.items, [
-    { date: "2026-12-01", time: "09:30", typeName: "Laser", kind: "service" },
-    { date: "2026-12-08", time: "10:00", typeName: "Laser", kind: "service" },
+    { date: "2026-12-01", time: "09:30", typeName: "Laser", kind: "service", id: undefined },
+    { date: "2026-12-08", time: "10:00", typeName: "Laser", kind: "service", id: undefined },
   ]);
   assert.deepEqual(r.skipped, [{ date: "2026-12-15", reason: "already has it" }]);
   assert.deepEqual(r.warnings, ["over capacity"]);
@@ -142,15 +146,57 @@ test("trainBookingResult lists one row per leg in time order", () => {
   });
   assert.equal(r.mode, "booked");
   assert.deepEqual(r.items, [
-    { date: "2026-11-24", time: "09:00", typeName: "Láser", kind: "service" },
-    { date: "2026-11-24", time: "09:10", typeName: "EMTT", kind: "service" },
+    { date: "2026-11-24", time: "09:00", typeName: "Láser", kind: "service", id: undefined },
+    { date: "2026-11-24", time: "09:10", typeName: "EMTT", kind: "service", id: undefined },
   ]);
   assert.deepEqual(r.skipped, []);
 });
 
 test("trainBookingResult uses the day's entry time when a session has none", () => {
   const r = trainBookingResult({ ...trainBase, sessions: [{ serviceId: "laser", date: "2026-11-25T00:00:00", time: null }] });
-  assert.deepEqual(r.items, [{ date: "2026-11-25", time: "10:00", typeName: "Láser", kind: "service" }]);
+  assert.deepEqual(r.items, [{ date: "2026-11-25", time: "10:00", typeName: "Láser", kind: "service", id: undefined }]);
+});
+
+test("upcomingBookingResult: mode 'upcoming', a medical item keeps its doctor, a service item drops it", () => {
+  const r = upcomingBookingResult({
+    patient: { name: "Ana" },
+    center: { name: "CMR Caguas" },
+    appointments: [
+      { date: "2026-12-08", time: "10:00", kind: "medical", typeName: "Consulta", doctor: "Dr. Ruiz" },
+      { date: "2026-12-01", time: "09:30", kind: "service", typeName: "Láser", doctor: null },
+    ],
+  });
+  assert.equal(r.mode, "upcoming");
+  assert.deepEqual(r.items, [
+    { date: "2026-12-01", time: "09:30", typeName: "Láser", kind: "service", doctor: undefined, id: undefined },
+    { date: "2026-12-08", time: "10:00", typeName: "Consulta", kind: "medical", doctor: "Dr. Ruiz", id: undefined },
+  ]);
+});
+
+test("upcomingBookingResult: an appointment with no time prints at 00:00, never crashes", () => {
+  const r = upcomingBookingResult({
+    patient: { name: "Ana" },
+    center: { name: "CMR Caguas" },
+    appointments: [{ date: "2026-12-01", time: null, kind: "medical", typeName: "Consulta" }],
+  });
+  assert.equal(r.items[0].time, "00:00");
+});
+
+test("serviceBookingResult / trainBookingResult: the session id travels onto the item («Enviar por SMS» needs it)", () => {
+  const svc = serviceBookingResult({
+    patient: { name: "Ana" },
+    center: { name: "CMR Caguas" },
+    serviceName: "Laser",
+    created: [{ date: "2026-12-01", time: "09:30", id: "s1" }],
+    skipped: [],
+    warnings: [],
+  });
+  assert.equal(svc.items[0].id, "s1");
+  const train = trainBookingResult({
+    ...trainBase,
+    sessions: [{ serviceId: "laser", date: "2026-11-24", time: "09:00", id: "s2" }],
+  });
+  assert.equal(train.items[0].id, "s2");
 });
 
 test("trainBookingResult lists a repeated warning once", () => {
@@ -160,4 +206,15 @@ test("trainBookingResult lists a repeated warning once", () => {
     warnings: ["Lleno", "Lleno"],
   });
   assert.deepEqual(r.warnings, ["Lleno"]);
+});
+
+test("printCenterId: the center most of the appointments belong to, not the screen's", () => {
+  const appts = [{ centerId: "caguas" }, { centerId: "bayamon" }, { centerId: "caguas" }];
+  assert.equal(printCenterId(appts, "bayamon"), "caguas");
+});
+
+test("printCenterId: a tie goes to the first listed; no center on any falls back to the screen's", () => {
+  assert.equal(printCenterId([{ centerId: "b" }, { centerId: "a" }], "x"), "b");
+  assert.equal(printCenterId([{ centerId: null }, {}], "x"), "x");
+  assert.equal(printCenterId([], null), undefined);
 });

@@ -50,15 +50,28 @@ const UNRELATED_ENUMS: Readonly<Record<string, { hits: number; reason: string }>
     hits: 1,
     reason: "message key of the unpaid amount ('pendiente'), money, not a visit",
   },
+  // 2-dec: rebuilt for cmr-be #818 (5 hits: pending/cancel checks of the stock transfer).
   "components/inventario/transferencias/transferencia-recibir.tsx": {
     hits: 5,
     reason: "stock transfer states ('pendiente', 'cancelada'), not a visit",
   },
   "components/inventario/transferencias/transferencias-list.tsx": {
-    hits: 4,
+    hits: 2,
     reason: "stock transfer states ('pendiente', 'cancelada'), not a visit",
   },
   "lib/inventario/transfer-clinics.ts": { hits: 1, reason: "stock transfer state ('pendiente'), not a visit" },
+  // cmr-be #813: transfers between centers wait for acceptance ('pendiente', 'cancelada'), not a visit.
+  "components/clientes/ficha-transferir-tratamiento.tsx": { hits: 2, reason: "treatment transfer state, not a visit" },
+  "components/clientes/patient-center-transfers.tsx": { hits: 3, reason: "center move state, not a visit" },
+  "lib/api/patient-center-transfer.ts": { hits: 2, reason: "center move state, not a visit" },
+  "lib/api/treatment-transfers.ts": { hits: 2, reason: "treatment transfer state, not a visit" },
+  // Handoff sms-citas-agendadas (cmr-be #840): the SMS delivery status ('enviada'/'fallida'/'pendiente'),
+  // not a visit.
+  "lib/api/comunicaciones.ts": { hits: 1, reason: "SMS delivery status ('pendiente'), not a visit" },
+  "components/appointments-booking/send-schedule-sms-button.tsx": {
+    hits: 1,
+    reason: "SMS delivery status ('pendiente'), not a visit",
+  },
 }
 
 /**

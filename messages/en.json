@@ -177,6 +177,9 @@
       "empty": "No recorded visits."
     },
     "print": "Print",
+    "printNothingToPrint": "There is nothing to print yet. Wait for the report to load and try again.",
+    "printFailed": "Could not prepare the print. Try again.",
+    "export": "Export",
     "csv": "CSV",
     "printedBy": "Printed by {who} · {when}",
     "email": "Email",
@@ -275,16 +278,16 @@
       "saved": "Consumption saved.",
       "perHelp": "\"Area\" multiplies the minutes by the patient's areas.",
       "blockingHelp": "Without \"occupies the patient\": it holds the station but not the patient (the helmet during the IV).",
-      "staffRole": "Attended by",
-      "staffInherit": "Inherit from resource",
-      "roleTecnico": "Technician",
-      "roleEnfermera": "Nurse",
-      "roleMedico": "Doctor",
+      "staffFunction": "Attended by",
+      "staffInheritFrom": "As the resource ({function})",
+      "noPerson": "Needs no person",
       "patientsPerStaff": "Handles at once",
       "patientsPerStaffHelp": "\"Handles at once\": 1 = one-on-one with the patient; more than 1 = several at once (like the chambers)",
       "laserWarning": "One-on-one with the patient: takes a whole technician; if it shares the role with laser, it steals stations.",
       "everyLineHelp": "Every line must fit at once: if any line lacks its station or its person, the time does not fit.",
-      "staffSuffix": "· staff"
+      "staffSuffix": "· staff",
+      "openFunctions": "Open Functions",
+      "openStaff": "Open Staff"
     },
     "add": "New resource",
     "colName": "Name",
@@ -319,7 +322,8 @@
     "fConcurrency": "Concurrency",
     "fMaxMin": "Max minutes per patient",
     "fMaxMinPlaceholder": "no cap",
-    "fStaffRole": "Role that provides it",
+    "fStaffFunction": "Function that attends it",
+    "noPerson": "Needs no person",
     "fStaffId": "Person",
     "fStaffIdPlaceholder": "No person assigned",
     "fBlocksAgenda": "The resource is a person and blocks their agenda",
@@ -349,7 +353,9 @@
         "sequential": "For the same patient they ADD UP: therapies run one after another (NPT room).",
         "simultaneous": "Several therapies AT ONCE: the station is busy for as long as the longest one (IV chair)."
       }
-    }
+    },
+    "noFunctionForService": "This service has no function yet: nobody can be marked as able to do it. Create it under Functions.",
+    "nobodyWithFunction": "Nobody scheduled at this center does this service: capacity has no staff limit. Give someone the function or schedule them here."
   },
   "therapies": {
     "full": "Full: no stations left at that time.",
@@ -367,7 +373,6 @@
     "seriesStartInThePast": "A series starts today or later.",
     "seriesDayDoesNotFit": "The train of {date} no longer fits at its time. Nothing was booked.",
     "seriesDaysInvalid": "Invalid series days.",
-    "sheetFull": "Full on the call-center sheet",
     "notAStartTime": "This service only starts on the hour: pick a whole hour",
     "outsideHours": "Outside the center's hours",
     "pastClosing": "Ends after the center closes",
@@ -398,6 +403,8 @@
     "change": "Change",
     "bought": "Already purchased",
     "remaining": "{n} left",
+    "balance": "{purchased} purchased · {used} used · {left} left · {booked} already booked",
+    "balanceNoBooked": "{purchased} purchased · {used} used · {left} left",
     "addTherapy": "Add therapy",
     "hoursFor": "Hours · {service}",
     "entryHours": "Entry hours",
@@ -470,6 +477,11 @@
     "calendario": {
       "sinTipo": "No type"
     },
+    "staffAbsentRule": "The doctor has an absence registered at that time",
+    "staffAbsent": "The doctor has an absence during that time ({from}–{to}).",
+    "staffAbsentFrom": "The doctor has an absence starting at {from}.",
+    "staffAbsentUntil": "The doctor has an absence until {to}.",
+    "staffAbsentAllDay": "The doctor has an absence all day.",
     "medico_requerido": "This appointment type requires a doctor (except for first visits).",
     "hora_fin_invalida": "End time must be after the start time.",
     "conflicto_horario": "That time slot clashes with another appointment for the doctor.",
@@ -523,7 +535,95 @@
     "error": {
       "visit_in_progress": "The patient is already in the center with this visit in progress: it cannot be rescheduled. Book the next one once this one is done.",
       "date_in_past": "You can't book a date in the past ({fecha})."
+    },
+    "movedOffClosedDay": "The appointment moved from {from} to {to} ({reason}).",
+    "quickDateReason": {
+      "sunday": "Sunday",
+      "holiday": "holiday",
+      "vacation": "vacation",
+      "leave": "leave",
+      "no_schedule": "no hours"
     }
+  },
+  "deskLists": {
+    "pharmacy": "Waiting for pharmacy",
+    "sinceTooltip": "{label} since {time}",
+    "notFound": "That list doesn't exist.",
+    "slugTaken": "A list with that key already exists.",
+    "bookPharmacy": "Book pharmacy",
+    "viewBookings": "View bookings",
+    "pastDay": "That date has already passed.",
+    "notBookable": "That list isn't bookable at this center.",
+    "alreadyBooked": "That patient already has a booking for that list that day.",
+    "bookingCancelled": "That booking is already cancelled.",
+    "bookingNotFound": "That booking doesn't exist.",
+    "bookingDay": "Day",
+    "bookingTime": "Time",
+    "bookingTimeHint": "Optional — only sorts that day's list.",
+    "bookingNotes": "What are they coming to buy?",
+    "booked": "{label} booking created.",
+    "rescheduled": "Booking rescheduled.",
+    "cancelled": "Booking cancelled.",
+    "onlyTooltip": "{label} — no consult or therapy today",
+    "bookedTooltip": "{label} (scheduled booking)",
+    "cancelBooking": "Cancel booking",
+    "cancelBookingTitle": "Cancel this booking?",
+    "cancelBookingDescription": "{name} comes off today's list for this booking. They can be booked again any time.",
+    "cancelReason": "Reason (optional)",
+    "bookingsTitle": "Scheduled bookings",
+    "bookingsEmpty": "No bookings from today forward.",
+    "bookingsSearchPlaceholder": "Search patient…",
+    "bookingsPatient": "Patient",
+    "bookingsDay": "Day",
+    "bookingsTime": "Time",
+    "bookingsNotes": "Notes",
+    "bookingsStatus": "Status",
+    "bookingsReschedule": "Reschedule",
+    "bookingsCancel": "Cancel",
+    "menu": "More actions",
+    "viewerCount": "{n, plural, one {# patient} other {# patients}}",
+    "viewerEmpty": "Nobody is on this list right now.",
+    "viewerRemove": "Remove from the list",
+    "viewerPharmacyOnly": "Pharmacy only",
+    "viewerBooked": "Booked",
+    "viewerEnteredAt": "Joined at {time}",
+    "status": {
+      "booked": "Booked",
+      "cancelled": "Cancelled"
+    },
+    "offInCenter": "This list is turned off in this center."
+  },
+  "selfCheckIn": {
+    "title": "Self check-in",
+    "searchLabel": "Your phone number",
+    "searchPlaceholder": "787-000-0000",
+    "searchButton": "Search",
+    "noResults": "We don't have anything booked today with that phone number. Check the number or check in at the front desk.",
+    "pickTitle": "Who are you?",
+    "backToSearch": "Search again",
+    "arriveButton": "I'm here",
+    "nothingToday": "You have no appointments today. Check in at the front desk.",
+    "summaryMedical": "You have your consultation today.",
+    "summaryService": "You have your therapies today.",
+    "summaryBoth": "You have your consultation and your therapies today.",
+    "arrivedMedical": "You're now present for your consultation. We'll call you.",
+    "arrivedService": "You're now present for your therapies. We'll call you.",
+    "arrivedBoth": "You're now present for your consultation and your therapies. We'll call you.",
+    "arrivedToast": "{name} checked themselves in ✓",
+    "arrivedIconTooltip": "Checked themselves in at {time}",
+    "alreadyHere": "You were already on the list.",
+    "qrExpired": "This code is no longer valid. Check in at the front desk.",
+    "off": "Self check-in isn't available at this center. Check in at the front desk.",
+    "printQr": "Print today's QR",
+    "filterTooltip": "Show only self-checked in",
+    "qrPrintTitle": "Patient self check-in",
+    "qrPrintHeadline": "¿Ya llegaste? Avísanos aquí",
+    "qrPrintSubheadline": "Arrived? Check in here",
+    "qrPrintStep1": "Scan with your phone's camera.",
+    "qrPrintStep2": "Type in your phone number.",
+    "qrPrintStep3": "Tap \"I'm here\", take a seat and we'll call you.",
+    "qrPrintValidToday": "Valid today only, {date}.",
+    "qrPrintFirstVisit": "If this is your first visit, check in at the front desk."
   },
   "tableroBoard": {
     "live": "Live",
@@ -652,8 +752,8 @@
       "cfgOptionsSource": "Options source",
       "cfgWriteBinding": "Writes to (FK)",
       "cfgWriteBindingHint": "Field saved on select, e.g. cita.medicoId.",
-      "cfgCapacidades": "Capabilities",
-      "cfgCapacidadesHelp": "Who can fill this select: the union of staff with any of these capabilities. None checked, the list comes out empty, on purpose.",
+      "cfgCapacidades": "Functions",
+      "cfgCapacidadesHelp": "Who can fill this select: the union of staff with any of these functions. None checked, the list comes out empty, on purpose.",
       "cfgTransition": "Transition",
       "cfgEstampa": "Stamps time in",
       "cfgEstampaHint": "Sealed-time field, e.g. llegadaEn.",
@@ -717,6 +817,42 @@
         "gray": "Gray"
       }
     },
+    "deskLists": {
+      "title": "Desk lists",
+      "help": "Lists of patients waiting to be handled (pharmacy is the first). Shown in patient-desk: a checkbox on the chart, an icon in the list and a filter bubble.",
+      "new": "New list",
+      "edit": "Edit",
+      "slug": "Key",
+      "slugHint": "Unique identifier, lowercase (e.g. pharmacy). Not repeatable.",
+      "labelKey": "Text key (labelKey)",
+      "labelKeyHint": "E.g. deskLists.pharmacy — add the translation in messages/es.json and en.json.",
+      "bookingLabelKey": "Booking text key (bookingLabelKey)",
+      "bookingLabelKeyHint": "Optional. Blank = this list can never be booked. E.g. deskLists.bookPharmacy — add the translation in messages/es.json and en.json.",
+      "icon": "Icon",
+      "color": "Color",
+      "sortOrder": "Order",
+      "active": "Active",
+      "created": "List created.",
+      "updated": "List updated.",
+      "empty": "No lists in the catalog yet.",
+      "deactivateConfirm": "Deactivate \"{label}\"? It stops showing in patient-desk; patients already on it aren't lost.",
+      "bookable": "Bookable at this center",
+      "bookableHint": "Adds \"Book {label}\" to patient-desk's Citar menu, only at the active center.",
+      "notBookingType": "This list can't be booked (no bookingLabelKey in the catalog).",
+      "billingVisible": "Visible in Billing",
+      "billingVisibleHint": "Shows \"{label}\" on Facturación general's floating viewer, only at the active center.",
+      "colorName": {
+        "violet": "Violet",
+        "blue": "Blue",
+        "green": "Green",
+        "amber": "Amber",
+        "red": "Red",
+        "slate": "Gray"
+      },
+      "patientDeskVisible": "Visible on patient-desk",
+      "patientDeskVisibleHint": "Shows «{label}» on patient-desk (checkbox, icon and bubble), only in the active center.",
+      "patientDeskOffConfirm": "In {center}, «{label}» stops showing on patient-desk and nobody can add patients or book in it. Turn it off?"
+    },
     "panel": {
       "title": "General configuration panel",
       "help": "Everything on or off in the active center, grouped by module, at a glance.",
@@ -736,7 +872,6 @@
         "centro": "Center",
         "personal": "Staff",
         "ehrIntegration": "EHR integration",
-        "schedulingBridge": "Google Sheets bridge",
         "pacientes": "Patients",
         "numeracion": "Numbering",
         "caja": "Cash",
@@ -752,8 +887,6 @@
       "ehr_habilitado_consultas": "EHR integration in Consultations",
       "ehr_habilitado_servicios": "EHR integration in Services",
       "ehr_bloquear_solo_nuevos": "Block Present for new patients only",
-      "scheduling_bridge_enabled": "Google Sheets sync enabled",
-      "scheduling_bridge_reverse_sync": "Reverse sync (write back)",
       "pacientes_sincronizacion_legado": "Legacy sync",
       "pacientes_campos_obligatorios": "Required fields on intake",
       "old_record_suggestion_enabled": "Suggest a new record on inactivity",
@@ -765,7 +898,9 @@
       "agenda_blocking_rules": "What blocks booking",
       "cash_count_mode": "How cash is counted",
       "cash_close_enabled": "Show «Process close»",
-      "inventory_backdate": "Backdated inventory adjustments"
+      "inventory_backdate": "Backdated inventory adjustments",
+      "desk_unconfirmed_lookahead_days": "Days ahead of unconfirmed appointments in the desk finder (0 = today only)",
+      "self_check_in": "Patient self check-in (daily QR)"
     },
     "agendaRules": {
       "title": "What blocks booking",
@@ -948,6 +1083,7 @@
       "updated": "Appointment updated.",
       "created": "Appointment created.",
       "noDoctor": "No doctor",
+      "fileDoctorInactive": "File doctor: {name} (inactive). Pick one.",
       "followUpPatient": "Follow-up patient (already seen)",
       "time": "Time",
       "slotFullWarn": "That time is full; it books anyway (non-blocking).",
@@ -978,8 +1114,7 @@
     "slot": {
       "free": "{n, plural, one {# left} other {# free}}",
       "full": "full",
-      "placeholder": "Pick an available time",
-      "fullInSheet": "full on the sheet"
+      "placeholder": "Pick an available time"
     },
     "rule": {
       "capacity": "No room (stations or staff)",
@@ -987,6 +1122,7 @@
       "startStep": "Outside the service's start step",
       "maxPerPatient": "Exceeds the per-patient minute cap",
       "holiday": "Holiday",
+      "staffAbsence": "Doctor's absence",
       "unknown": "Another schedule rule"
     },
     "showOffStepStarts": "Show times off the start step"
@@ -1040,7 +1176,9 @@
         "reparada": "Repaired",
         "campo_editado": "Field edited"
       },
-      "notServeHelp": "The patient arrived and left without being seen. Give the reason: the appointment is cancelled and the arrival is kept."
+      "notServeHelp": "The patient arrived and left without being seen. Give the reason: the appointment is cancelled and the arrival is kept.",
+      "seRetiroHelp": "The patient arrived, paid and had their vitals taken, but had to leave before the consultation. Give the reason: what they paid stays as a balance for their next visit.",
+      "seRetiroPlaceholder": "They had an emergency and left"
     },
     "filterState": "Status",
     "filterDoctor": "Doctor",
@@ -1068,6 +1206,7 @@
     "searchPatient": "Search patient by name or ID…",
     "searching": "Searching…",
     "noPatients": "No matches.",
+    "record": "Record {record}",
     "form": {
       "title": "New appointment",
       "help": "Pick the patient, type and date. A doctor is requested depending on the type.",
@@ -1271,7 +1410,10 @@
       "voidOk": "Transfer undone",
       "status": {
         "aplicada": "Applied",
-        "anulada": "Voided"
+        "anulada": "Voided",
+        "pendiente": "Awaiting acceptance",
+        "rechazada": "Rejected",
+        "cancelada": "Cancelled"
       }
     },
     "hub": {
@@ -1326,9 +1468,83 @@
       "label": "Clinics",
       "all": "All clinics",
       "some": "{count} clinics"
+    },
+    "portfolio": {
+      "title": "Operator",
+      "change": "Change",
+      "currentOwner": "Operator",
+      "noOwner": "No operator",
+      "history": "History",
+      "noHistory": "No changes recorded.",
+      "showAll": "Show all ({count})",
+      "showLess": "Show less",
+      "fromTo": "{from} → {to}",
+      "by": "by {name}",
+      "unknownStaff": "Staff not found",
+      "loadFailed": "Could not load the patient's operator.",
+      "changeTitle": "Change operator",
+      "currentOwnerLine": "Operator: {name}",
+      "newOwner": "New operator",
+      "chooseOwner": "Choose a person or “No operator”",
+      "loadingStaff": "Loading staff…",
+      "staffFailed": "Could not load the center's staff.",
+      "note": "Reason",
+      "noteHint": "It stays in the history. At least 10 characters.",
+      "noteMinHint": "The reason needs at least {min} characters.",
+      "sameOwnerHint": "That is already the case: choose someone else.",
+      "changed": "Operator updated",
+      "note_required": "Write a reason of at least 10 characters.",
+      "owner_inactive": "That person is not active and cannot be the operator.",
+      "same_owner": "That person is already the operator.",
+      "changed_meanwhile": "Someone changed the operator meanwhile: reload and try again.",
+      "no_center": "You do not have permission to move portfolios in those centers.",
+      "reason": {
+        "first_booking": "First call-center booking",
+        "manual": "Manual change",
+        "bulk_manual": "Portfolio transfer",
+        "owner_deactivated": "Operator deactivated",
+        "merge": "Records merged",
+        "legacy_link": "Legacy system link",
+        "backfill": "Initial assignment",
+        "other": "Other"
+      }
+    },
+    "centerTransfer": {
+      "simulating": "Checking what would happen…",
+      "simulateFailed": "The move could not be checked. Try again.",
+      "chartLabel": "Chart in the destination",
+      "chartUse": "Already has a chart in {center} (record {record}): that one is used.",
+      "chartCreate": "A chart is created in {center} with record {record}.",
+      "packagesLabel": "Treatments that move",
+      "noPackages": "No pending treatments; only their chart in {center} is created or used.",
+      "pending": "This patient already has a move waiting to be accepted. Answer or cancel it before requesting another.",
+      "sessionsTotal": "Sessions in total",
+      "futureBookings": "Has {n, plural, one {# future booking} other {# future bookings}} in the current center: they do not move; cancel or reschedule them.",
+      "heldByOther": "In {center} that record belongs to someone else ({names}). It has to be checked before moving.",
+      "duplicateCharts": "Has {n} charts in {center}: merge them first.",
+      "mergeHint": "Merging is done from the chart, with «Merge».",
+      "confirm": "Move to that center",
+      "done": "Patient moved to {center} (record {record})",
+      "openChart": "Open the chart",
+      "historyTitle": "Center moves",
+      "hopSessions": "{n, plural, one {# session} other {# sessions}}",
+      "hopChartCreated": "new chart",
+      "unnamedTreatment": "Treatment",
+      "movingOf": "{n} of {pending, plural, one {# pending session} other {# pending sessions}}",
+      "itemInvalid": "That treatment only has {available} pending sessions.",
+      "pendingSessions": "{n, plural, one {# session pending} other {# sessions pending}}",
+      "notPending": "That move was already answered. Reload to see how it ended.",
+      "requested": "Move requested: it is waiting for {center} to accept it.",
+      "awaiting": "Waiting for {center} to accept",
+      "cancelMove": "Cancel the move",
+      "cancelTitle": "Cancel the move",
+      "cancelBody": "The move to {center} will not happen. Write why.",
+      "cancelled": "Move cancelled",
+      "resolved": "{who}: {reason}"
     }
   },
   "common": {
+    "sort": "Sort",
     "toggleTheme": "Toggle theme",
     "all": "(all)",
     "loading": "Loading…",
@@ -1373,7 +1589,8 @@
     "forbidden": "You do not have access to this screen.",
     "saved": "Saved.",
     "deleteConfirmTitle": "Delete this item?",
-    "deleteConfirmBody": "This cannot be undone."
+    "deleteConfirmBody": "This cannot be undone.",
+    "othersWithFunction": "Others with this function"
   },
   "pending": {
     "title": "Access pending",
@@ -1503,7 +1720,6 @@
     "alertas": "Alerts",
     "callcenter": "Call Center",
     "atencion": "Patient care",
-    "therapyDay": "Plan therapies",
     "configuracion_tableros": "Board Builder",
     "configuracion_panel": "Configuration Panel",
     "auditoria": "Audit",
@@ -1568,7 +1784,6 @@
     "constructorTableros": "Board builder",
     "appearance": "Appearance",
     "tableroModulos": "Board modules",
-    "schedulingBridge": "Call-center appointment bridge",
     "configFactura": "Invoice (header/footer)",
     "devoluciones": "Returns",
     "cajaConsultas": "Consultation cash",
@@ -1577,6 +1792,8 @@
     "panelEnfermeria": "Nursing panel",
     "panelEnfermeriaConfig": "Nursing panel settings",
     "nurseStatusTypes": "Nurse statuses",
+    "deskLists": "Desk lists",
+    "alertTypes": "Alert types",
     "datosPaciente": "Required patient data",
     "requeridos": "Required fields",
     "requisitos_servicio": "Service requirements",
@@ -1606,8 +1823,8 @@
     "paquetesVenta": "Sales packages",
     "inventory_live_stock": "Live stock (scales)",
     "ahora_mismo": "Right now",
-    "productosExonerados": "Exonerated products (IVU)",
-    "bothCenters": "BOTH",
+    "productosExonerados": "Sales with IVU waived",
+    "bothCenters": "Both",
     "bodyMeasurementsUnlinked": "Unlinked measurements",
     "changeLog": "Change history",
     "confirmationPolicies": "Confirmations",
@@ -1616,7 +1833,12 @@
     "inventory_daily_kardex": "Daily kardex",
     "inventory_adjustments": "Adjustments",
     "inventoryBackdate": "Backdated adjustments",
-    "appointmentsDay": "Appointments"
+    "smsSettings": "SMS",
+    "appointmentsDay": "Appointments",
+    "functions": "Functions",
+    "legacyPackages": "Legacy packages",
+    "incomingTransfers": "Transfers to accept",
+    "incomingTransfersStock": "Transfers to receive"
   },
   "admin": {
     "title": "Administration",
@@ -1680,12 +1902,10 @@
       "editTitle": "Edit role",
       "updated": "Role updated.",
       "confirmDelete": "Delete role {role}? Users holding it will lose it.",
-      "todosLosCentros": "Operates in all centers",
-      "todosLosCentrosAyuda": "Whoever gets this role inherits it; the role is assigned globally (not to a center).",
       "adminRoleFixed": "The Administrator role has full access and cannot be edited."
     },
     "access": {
-      "title": "User access",
+      "title": "What they can open",
       "scope": "Scope",
       "global": "Global (all centers)",
       "tabs": {
@@ -1721,7 +1941,17 @@
       "sinCentros": "No centers assigned.",
       "rolesGlobales": "Roles in ALL centers",
       "sinRolesGlobales": "None",
-      "anadir": "+ Add"
+      "anadir": "+ Add",
+      "allCenters": "All centers",
+      "screensTitle": "Screens",
+      "screensHelp": "What their roles open at this center. A switch adds an exception for this person only; for many people, change the role.",
+      "screensCount": "Screens open: {count}",
+      "overridesTitle": "This person's exceptions ({count})",
+      "overridesNone": "None: everything comes from their roles.",
+      "overrideGrant": "Given",
+      "overrideDeny": "Removed",
+      "overrideRemove": "Remove",
+      "advanced": "Advanced: every permission"
     },
     "menu": {
       "title": "Dynamic menu",
@@ -1813,7 +2043,7 @@
     "cancel": "Cancel",
     "users": {
       "invite": "Invite user",
-      "access": "Access",
+      "access": "What they can open",
       "centros": "Centers",
       "editar": "Edit user",
       "suspender": "Suspend",
@@ -1907,7 +2137,6 @@
         "resumen": "Copied from {origen}:",
         "roles": "{n} roles ({ya} already had)",
         "permisos": "{n} exceptions ({ya} already had)",
-        "centros": "{n} centers ({ya} already had)",
         "ok": "Access copied from {origen}.",
         "falloAviso": "The user was created, but access could not be copied. Retry from their access sheet."
       }
@@ -2075,6 +2304,24 @@
         "copied": "Copied",
         "warning": "Store it in the machine's settings or a password manager, never in a chat or an email."
       }
+    },
+    "claimChannels": {
+      "title": "Claim channels · {name}",
+      "description": "When a patient with no operator is booked through one of these channels, the booker becomes the operator.",
+      "channel": {
+        "callcenter": "Call center",
+        "webhook": "Call-center sheet",
+        "ia": "AI agent"
+      },
+      "hint": {
+        "callcenter": "The call center's booking screens.",
+        "webhook": "Appointments coming from the call-center sheet.",
+        "ia": "Appointments booked by the AI agent."
+      },
+      "frontdeskNever": "Front desk never assigns an operator: it cannot be turned on.",
+      "noneHint": "With no channel, nobody becomes the operator when booking in this center.",
+      "saved": "Channels saved",
+      "edit": "Claim channels"
     }
   },
   "login": {
@@ -2329,6 +2576,7 @@
     "queue": {
       "nobody_free": "No one is free for this therapy right now — pick a technician even if busy, or try again shortly."
     },
+    "staff_needs_presence": "Mark the patient present before assigning a technician or nurse.",
     "fecha": "Date",
     "citar": "Book",
     "todosTab": "All",
@@ -2378,6 +2626,15 @@
     "motivo": "Reason",
     "reparar": "Repair",
     "repararTitle": "Repair session (admin)",
+    "corregir": "Correct",
+    "corregirTitle": "Correct appointment",
+    "editBooking": {
+      "attended": "Already attended: correct it with Repair.",
+      "notLive": "This appointment is cancelled or a no-show: it can no longer be corrected.",
+      "fieldNotEditable": "That field can no longer be corrected.",
+      "valueNotAnOption": "That value is not among the allowed options.",
+      "nothingToChange": "There is nothing to save."
+    },
     "estadoNuevo": "New status (optional)",
     "nurseTitle": "Nursing",
     "nurseEmpty": "No statuses recorded today",
@@ -2587,7 +2844,9 @@
     },
     "medicosLibres": {
       "titulo": "Free doctors",
-      "vacio": "No doctor is free right now."
+      "vacio": "No doctor is free right now.",
+      "inConsultationNow": "In consultation now",
+      "minutes": "{n} min"
     },
     "patientNotFound": "That patient does not exist in this center.",
     "serviceNotFound": "One of the chosen services does not exist in this center.",
@@ -2607,7 +2866,6 @@
       "reopenPackageClosed": "The package is no longer active: invoice voided, refunded or protocol changed",
       "reopenNotCancelled": "The session is not cancelled",
       "sessionSameDay": "There is already another session of this service today",
-      "sheetSlotTaken": "The sheet has no seat at that time",
       "sessionDeleteBlocked": "This visit cannot be deleted: it already has a saved clinical sheet. You can cancel it instead.",
       "no_package_to_attend": "Can't attend: the patient has no available {service} sessions.",
       "invalid_dose": "The dose must be a number greater than 0 (or empty for a whole vial).",
@@ -2686,6 +2944,9 @@
       "expires": "expires {day}",
       "expired": "Vial no. {number} expired: discard",
       "remnantVisit": "Vial remnant"
+    },
+    "included": {
+      "withService": "Included with {service}"
     },
     "notServeHelp": "The patient arrived and left without being seen. Give the reason: the session is cancelled and the arrival is kept."
   },
@@ -2815,7 +3076,10 @@
       "returnTitle": "Invoice return",
       "returnReason": "Return reason",
       "returnRefund": "Refund method",
-      "returnRefundNone": "Unspecified",
+      "returnSplitAsPaid": "As it was paid",
+      "returnSplitAllToOne": "All to one method",
+      "returnSplitGap": "The split adds up to {typed} and the refund is {net}. Sent like this, it all goes to the first method and you split it afterwards in the refund editor.",
+      "returnSplitMismatch": "The split did not add up ({received} of {expected}): it all went to the first method. Split it here.",
       "returnAvail": "Available: {n}",
       "returnDone": "Return recorded",
       "suggested": "suggested",
@@ -2877,7 +3141,9 @@
       "cobradas": "charged",
       "pagina": "Page",
       "rango": "Range",
-      "centros": "Total ({n} clinics)"
+      "centros": "Total ({n} clinics)",
+      "borradores": "{n} drafts",
+      "anuladas": "{n} voided"
     },
     "live": "Live",
     "nuevaVentaEn": "New sale in {centro}",
@@ -3683,6 +3949,11 @@
     "packages": "Packages",
     "packagesHint": "How many packages are sold (usually 1).",
     "sessionsFormula": "Sessions: {qty} × {perUnit}",
+    "sessionsMismatchWarning": "Charging {qty}, but registering {sessions} sessions. The patient's package will be left with {sessions}. Check before issuing.",
+    "sessionsMismatchDialogTitle": "Some lines have sessions that don't match what's charged",
+    "sessionsMismatchDialogLine": "{description}: charging {qty}, registering {sessions} sessions.",
+    "sessionsMismatchFix": "Fix it",
+    "sessionsMismatchIssueAnyway": "Issue anyway",
     "returnedBadge": "Returned",
     "error": {
       "pago_supera_total": "The money taken is above the invoice total ({sobrante} over). Void the extra payment before issuing.",
@@ -3691,7 +3962,10 @@
     },
     "multipliersEditHint": "Fix areas or days here: saved when you leave the field.",
     "lineProduct": "Product/service",
-    "priceLoading": "Looking up the price…"
+    "priceLoading": "Looking up the price…",
+    "division": {
+      "consulta": "Consultation"
+    }
   },
   "precios": {
     "title": "Prices",
@@ -3793,7 +4067,8 @@
       "presente": "Present",
       "en_terapia": "In therapy",
       "asistido": "Attended",
-      "cancelada": "Cancelled"
+      "cancelada": "Cancelled",
+      "no_show": "No-show"
     },
     "help": "Each service is a tab on the frontdesk board. Link a product so every session discounts stock; leave it without a product for a pure service (counts sessions only, e.g. Shock Wave). On create, the tab is born ready.",
     "new": "New service",
@@ -3844,7 +4119,10 @@
       "startStepHint": "60 = on the hour only, like the call-center sheet. Empty = any slot of the day. It does not change the duration.",
       "startStepAny": "Any time",
       "sessionUnit": "What a session is",
-      "sessionUnitHint": "Vial: each visit's dose decides. Opening a vial spends a session; using the patient's remnant spends none."
+      "sessionUnitHint": "Vial: each visit's dose decides. Opening a vial spends a session; using the patient's remnant spends none.",
+      "includesService": "Includes the service",
+      "includesServiceNone": "None",
+      "includesServiceHint": "The day the patient has a live or attended visit of this service, the visit of the included service charges no package and gets no session number."
     },
     "primaryPackageRuleRow": "Per row (each package counts its own session)",
     "primaryPackageRuleMostDelivered": "The one with the most delivered (e.g. MLS over the HILT anchor)",
@@ -3870,14 +4148,14 @@
   },
   "transferencias": {
     "title": "Transfers",
-    "help": "Move stock between centers. Origin decrements on send; destination approves reception (full or partial) and the remainder is reconciled. Only the destination center can receive.",
+    "help": "Moves stock between centers. On creation it is reserved in the origin; the destination accepts it (whole, partly or under observation) and only then does what is received leave the origin and enter the destination.",
     "new": "New transfer",
     "empty": "No pending transfers",
     "porRecibir": "To receive",
     "recibirAprobar": "Receive / Approve",
     "backToList": "Transfers",
     "newTitle": "New transfer",
-    "newHelp": "Stock leaves the origin on create; the destination approves reception.",
+    "newHelp": "On creation the stock is reserved in the origin; it moves when the destination accepts it.",
     "lineas": "Products to transfer",
     "addLinea": "Add product",
     "crear": "Create transfer",
@@ -3894,7 +4172,7 @@
     "confirmAprobarTitle": "Approve reception",
     "confirmAprobarBody": "Received amounts will be recorded and the remainder handled as: {politica}.",
     "rechazarTitle": "Reject transfer",
-    "rechazarBody": "All stock returns to origin. State the reason.",
+    "rechazarBody": "Nothing is received and the stock stays in the origin. Give the reason.",
     "lineQuantityInvalid": "Enter a quantity greater than zero for the chosen product.",
     "motivoPlaceholder": "Rejection reason…",
     "estado": {
@@ -3902,7 +4180,8 @@
       "recibida": "Received",
       "recibida_parcial": "Partially received",
       "rechazada": "Rejected",
-      "cancelada": "Cancelled"
+      "cancelada": "Cancelled",
+      "en_observacion": "Under observation"
     },
     "pol": {
       "devolver": "Return to origin",
@@ -3946,6 +4225,7 @@
     }
   },
   "errores": {
+    "PATIENT_MOVE_NOTHING": "They already have a chart in that center and nothing is left to move.",
     "TENANT_NOT_FOUND": "The specified center does not exist.",
     "VIGENCIA_INVALIDA": "The end date can't be earlier than the start date.",
     "TENANT_REQUIRED": "Choose a center: this view works one center at a time.",
@@ -3958,7 +4238,15 @@
     "LIFECYCLE_UNKNOWN_ACTION": "Unknown action for this record.",
     "LIFECYCLE_REASON_REQUIRED": "This action needs a reason.",
     "LIFECYCLE_STALE": "Someone else just changed this record. Reload and try again.",
-    "TABLERO_ACCION_DENEGADA": "You don't have permission for this action in this record's center."
+    "TABLERO_ACCION_DENEGADA": "You don't have permission for this action in this record's center.",
+    "VIAL_CORRECTION_OUT_OF_RANGE": "The correction goes beyond what the vial holds or fits.",
+    "TRANSFER_REASON_REQUIRED": "The reason is missing.",
+    "PATIENT_MOVE_PENDING": "This patient already has a move waiting to be accepted.",
+    "PATIENT_MOVE_NOT_PENDING": "That move was already answered. Reload to see how it ended.",
+    "TRANSFER_NOT_PENDING": "That transfer was already answered. Reload to see how it ended.",
+    "TRANSFER_SOURCE_NOT_ACTIVE": "The source package is no longer active: it can only be rejected or cancelled.",
+    "TRANSFER_PART_OF_CENTER_MOVE": "This transfer is part of a patient move: answer the move instead.",
+    "TRANSFER_PENDING_ON_PACKAGE": "That package has a pending transfer: resolve it first."
   },
   "transferencia": {
     "sesionesExcedenDisponible": "You asked for more sessions than are still pending on that package.",
@@ -4005,8 +4293,8 @@
     "color": "Color",
     "audio": "Sound",
     "audioHint": "Logical alarm sound name; the FE resolves the file.",
-    "capacidad": "Capability",
-    "capacidadHint": "Who can take the section. Sourced from the center's staff.",
+    "capacidad": "Function",
+    "capacidadHint": "Who can take the section: the staff with this function.",
     "capacidadPlaceholder": "Pick a capability",
     "asignaA": "Assign to",
     "asignaAHint": "Which patient-session field is written on accept. Fixed list (security).",
@@ -4165,6 +4453,10 @@
     "nuevaPlantilla": "New template",
     "nuevaPlantillaHelp": "Create an outbound notification template (WhatsApp, SMS, email or print).",
     "plantillaCreada": "Template created",
+    "editarPlantilla": "Edit template",
+    "plantillaActualizada": "Template updated",
+    "variablesHint": "Click a variable to insert it into the body.",
+    "charCount": "{count, plural, one {# character} other {# characters}}",
     "idiomaHint": "Optional. If left empty, the backend uses the default language.",
     "pageHelp": "Internal channel (live alerts), sent notifications and outbound templates, in one place.",
     "tab": {
@@ -4198,6 +4490,53 @@
     },
     "noClinicToCreate": "You have no center to create templates in."
   },
+  "alerta": {
+    "tipo": {
+      "transferencia_recepcion": "Transfer to receive",
+      "transferencia_enviada": "Transfer sent (pending receipt)",
+      "transferencia_observacion": "Transfer under observation",
+      "transferencia_observacion_origen": "Transfer under observation (shortage held)"
+    }
+  },
+  "alertTypesConfig": {
+    "title": "Alert types",
+    "help": "What alerts the system raises on its own, and whether they still are.",
+    "empty": "No alert types yet.",
+    "active": "Active",
+    "severity": "Severity",
+    "color": "Color",
+    "icon": "Icon",
+    "iconPlaceholder": "e.g. clock",
+    "updated": "Alert type updated",
+    "severidad": {
+      "info": "Informational",
+      "warning": "Warning",
+      "critica": "Critical"
+    },
+    "colores": {
+      "verde": "Green",
+      "ambar": "Amber",
+      "rojo": "Red",
+      "azul": "Blue",
+      "violeta": "Violet",
+      "gris": "Gray"
+    },
+    "dominio": {
+      "frontdesk": "Front desk",
+      "callcenter": "Call center",
+      "inventario": "Inventory",
+      "otras": "Other"
+    },
+    "nombre": {
+      "cola_espera_larga": "Long wait in queue",
+      "cola_siguiente_terapia": "Next therapy in queue",
+      "callcenter_push_behind": "Call pusher agent behind",
+      "transferencia_recepcion": "Transfer to receive",
+      "transferencia_enviada": "Transfer sent",
+      "transferencia_observacion": "Transfer under observation",
+      "transferencia_observacion_origen": "Transfer under observation (origin)"
+    }
+  },
   "fac": {
     "col": {
       "producto": "Product",
@@ -4226,7 +4565,19 @@
       "metodoPago": "Payment"
     },
     "grupo": {
-      "producto": "Product"
+      "producto": "Product",
+      "laser_intravenoso": "Intravenous Laser",
+      "laser": "Laser",
+      "vit_c": "Vitamin C Drip",
+      "transcraneal_laser": "Transcranial Laser",
+      "nano": "Nano",
+      "pemf": "PEMF",
+      "avacen": "Avacen",
+      "energetica": "Energy Chamber",
+      "hiperbarica": "Hyperbaric Chamber",
+      "amnisoma": "Amnisome",
+      "emtt": "EMTT",
+      "npt": "NPT Protocol"
     },
     "breakdown": {
       "sessions": "Sessions",
@@ -4237,6 +4588,8 @@
     "title": "Invoice — Header & footer",
     "help": "Fiscal data printed on the receipt, per center. Each branch keeps its own.",
     "noCentros": "No centers available.",
+    "centroLoadFail": "Could not read the active center from the header",
+    "centroEligeArriba": "Pick a center above (or Both) to view and edit this configuration.",
     "centro": "Center",
     "headerTitle": "Header",
     "footerTitle": "Invoice footer",
@@ -4291,6 +4644,7 @@
     "anularBody": "The return will be voided. Recorded with your user.",
     "anularReason": "Void reason",
     "anuladaOk": "Return voided",
+    "crumb": "Return {number}",
     "verDevolucion": "View return",
     "sectionTitle": "Returns ({count})",
     "fromInvoiceLabel": "Origin invoice",
@@ -4714,6 +5068,7 @@
       "typeNotAllowed": "Only photos (JPG, PNG, WEBP) or PDF are accepted.",
       "tooLarge": "The file is over 20MB.",
       "pickCashier": "Pick a cashier to attach their settlements",
+      "openSheet": "Open sheet",
       "count": "{n, plural, one {# attachment} other {# attachments}}",
       "scan": "Scan",
       "scanDialogTitle": "Scan settlements",
@@ -4951,7 +5306,8 @@
     "guardar": "Save",
     "guardando": "Saving…",
     "guardado": "Saved",
-    "sinPermiso": "You don't have access (formatos.config)."
+    "sinPermiso": "You don't have access (formatos.config).",
+    "needsEveryCenter": "A format is the same in every center: changing it needs the format configuration permission in every active center."
   },
   "pacientes": {
     "record_duplicado": "That record number already belongs to another patient of this center",
@@ -5096,6 +5452,8 @@
     "noAccess": "You do not have access to the corporate appearance. Your personal look is set from your avatar.",
     "overrideRemoveConfirm": "Deactivate “{nombre}”? Everyone goes back to whatever look applies to them.",
     "centroVacio": "No centers available for your user.",
+    "centroLoadFail": "Could not read the active center from the header",
+    "centroEligeArriba": "Pick Bayamón, Caguas or Both above to view and edit its appearance.",
     "hubLabel": "Backup print hub (ESC/POS)",
     "hubHint": "Each branch has its hub on its server; from there it prints on the printers of its stations. Requirement: the machine the printer is plugged into by USB must SHARE it (Windows, Linux or Mac). Below, the center's printers: each machine picks its own on the receipt.",
     "hubPlaceholder": "https://<branch server IP>:8943/print-raw",
@@ -5103,6 +5461,15 @@
     "hubSaved": "Hub printer saved for this center.",
     "lockLabel": "Lock these colors for the whole center",
     "lockHint": "No one at this center will be able to personalize their own color while this is on.",
+    "selfCheckInTitle": "Patient self check-in",
+    "selfCheckInHint": "Let the patient mark their own arrival with a QR code printed at the front desk.",
+    "selfCheckInLabel": "Visible and active for this center",
+    "selfCheckInSaved": "Self check-in updated",
+    "selfCheckInLoadFail": "Could not read self check-in status",
+    "companionAreasTitle": "Add up areas of simultaneous therapies",
+    "companionAreasHint": "Laser MLS 4 + HILT 3 = 7 in the Areas box and in the technician's stats. Room occupancy and actions do not change.",
+    "companionAreasSaved": "Service updated",
+    "companionAreasLoadFail": "Could not read the services",
     "printerHost": "IP of the machine sharing the printer",
     "printerHostPlaceholder": "192.130.80.181",
     "printerPort": "Port",
@@ -5193,6 +5560,8 @@
     "help": "Prefix and zero-padding for each numbering series. The next number is read-only so no gaps open and no correlative repeats.",
     "centro": "Center",
     "noCentros": "You have no assigned centers.",
+    "centroLoadFail": "Could not read the active center from the header",
+    "centroEligeArriba": "Pick a center above (or Both) to view and edit this configuration.",
     "noSeries": "This center has no configured series.",
     "preview": "Will look like",
     "prefijo": "Prefix",
@@ -5258,7 +5627,8 @@
     "vialesSinVista": "Some vial content is in another measure: the total is worked out on saving.",
     "vialesAjustado": "Counted {contado}, the system had {sistema}: adjusted.",
     "vialCount": "What you counted",
-    "quantityInvalid": "The quantity must be greater than zero."
+    "quantityInvalid": "The quantity must be greater than zero.",
+    "countReserved": "Reserved in transfers in transit: {n}."
   },
   "inventarioViales": {
     "titulo": "Vials",
@@ -5293,7 +5663,23 @@
       "agotado": "empty",
       "descartado": "discarded"
     },
-    "verFactura": "View invoice"
+    "verFactura": "View invoice",
+    "correction": {
+      "open": "Correct content",
+      "title": "Correct the content of vial #{n}",
+      "holds": "It holds {left} of {capacity}.",
+      "direction": "What to do",
+      "out": "Take out of the vial",
+      "in": "Put back into the vial",
+      "amount": "Amount",
+      "maxHint": "At most {max}.",
+      "reason": "Reason",
+      "closeVial": "Close the vial (discarded)",
+      "submit": "Correct",
+      "saved": "Vial content corrected",
+      "tooMuchOut": "The vial only holds {max}: you cannot take out more.",
+      "tooMuchIn": "Only {max} more fits in the vial."
+    }
   },
   "compras": {
     "title": "Purchase planning",
@@ -5527,83 +5913,23 @@
       "callcenter": {
         "title": "Call Center",
         "desc": "Lines by channel and the lag-alert hours."
+      },
+      "functions": {
+        "title": "Functions",
+        "desc": "What each person does: services and tasks, in person or for any center."
+      },
+      "legacyPackagesConfig": {
+        "title": "Legacy packages",
+        "desc": "Window to correct legacy-imported packages."
+      },
+      "alertTypes": {
+        "title": "Alert types",
+        "desc": "What alerts the system raises on its own, and whether they still are."
       }
     }
   },
   "configGuard": {
     "sinPermiso": "You do not have access to this setting. Admins only."
-  },
-  "schedulingBridge": {
-    "title": "Call-center appointment bridge",
-    "description": "Automatically syncs medical appointments scheduled by the call-center into our appointments. Status, configuration and doctor/agent mapping per center.",
-    "status": {
-      "reachable": "Connected",
-      "unreachable": "Unreachable",
-      "enabled": "Bridge on",
-      "disabled": "Bridge off",
-      "lastRun": "Last run",
-      "never": "Never run",
-      "ok": "OK",
-      "failed": "Failed",
-      "created": "{n} created",
-      "updated": "{n} updated",
-      "cancelled": "{n} cancelled",
-      "runNow": "Sync now",
-      "runNowTitle": "Sync now",
-      "runNowHelp": "Forces an off-schedule run for this center, over the chosen date range.",
-      "from": "From",
-      "to": "To",
-      "runNowSubmit": "Sync",
-      "runNowNoCode": "This center has no external code configured yet — set it below first.",
-      "runNowRangeInvalid": "Pick a range of 1 to {max} days.",
-      "runNowOk": "Sync launched."
-    },
-    "config": {
-      "title": "Configuration",
-      "enabled": "Bridge on",
-      "pollInterval": "Poll interval (seconds)",
-      "workDays": "Work days",
-      "workStart": "Start time",
-      "workEnd": "End time",
-      "externalCode": "External center code",
-      "selectCode": "Pick a code",
-      "none": "None",
-      "sheetDownPolicy": "If the call-center sheet does not respond",
-      "sheetDownPolicyHelp": "With the sheet reservation on: what to do when booking if the sheet does not answer.",
-      "sheetDownPolicyAllow": "Warn and book",
-      "sheetDownPolicyBlock": "Block"
-    },
-    "doctorMappings": {
-      "title": "Doctor mapping",
-      "add": "+ New mapping",
-      "externalName": "External name",
-      "doctor": "Real doctor",
-      "selectDoctor": "Pick a doctor",
-      "empty": "No doctor mappings yet."
-    },
-    "agentMappings": {
-      "title": "Agent mapping",
-      "add": "+ New mapping",
-      "externalCode": "External code",
-      "agent": "Real agent",
-      "selectAgent": "Pick someone",
-      "provisional": "Provisional",
-      "empty": "No agent mappings yet."
-    },
-    "runs": {
-      "title": "Run log",
-      "started": "Started",
-      "finished": "Finished",
-      "result": "Result",
-      "ok": "OK",
-      "failed": "Failed",
-      "created": "Created",
-      "updated": "Updated",
-      "cancelled": "Cancelled",
-      "skipped": "Skipped",
-      "error": "Error",
-      "empty": "No runs yet."
-    }
   },
   "personalFicha": {
     "title": "Staff",
@@ -5717,6 +6043,9 @@
     "refunds": "Refunds",
     "total": "Total",
     "empty": "No expenses in the range.",
+    "printModel": "Model",
+    "modeGrouped": "Grouped",
+    "modeDetailed": "Detailed",
     "noCuadra": "The breakdown does not match the invoices; it cannot be printed.",
     "record": "record",
     "bodyIntro": "Hereby, at the request of {trato} {persona}, it is certified that:",
@@ -5740,8 +6069,6 @@
       "production": "Production"
     },
     "profile": "Profile",
-    "jobTitle": "Job title",
-    "capabilities": "Capabilities",
     "centers": "Centers",
     "date": "Date",
     "type": "Type",
@@ -5801,7 +6128,8 @@
     "ausencia": {
       "rango_invalido": "The absence range is invalid (end before start).",
       "horas_invalidas": "The end time must be after the start time"
-    }
+    },
+    "horario_imposible": "The end time must be after the start time."
   },
   "printHub": {
     "invalidQueue": "The queue or share name has characters that are not allowed (only letters, digits, space and _ . - $).",
@@ -5928,14 +6256,13 @@
     "searchPlaceholder": "Search patient: name, record or service…",
     "date": "Date",
     "patientsCount": "{n, plural, one {# patient} other {# patients}}",
-    "serviceAppointments": "Service appointments",
     "book": "Book",
     "noMatches": "No patient matches the search.",
     "empty": "No patients with services or consultations on this day.",
     "patients": "Patients of the day",
     "pickPatient": "Pick a patient from the list to see their services.",
     "record": "Record",
-    "firstAt": "first booking {time}",
+    "firstAt": "First booking {time}",
     "markPresent": "Not present",
     "undoPresent": "Undo",
     "sessionsCount": "{n, plural, one {# session} other {# sessions}}",
@@ -5948,6 +6275,7 @@
     "allTypes": "All types",
     "filteringBy": "{name}",
     "filteringByPending": "unattended: {name}",
+    "filteringBySelfCheckIn": "Self-checked in",
     "serviceArrivedPendingHint": "See who's still unattended for this service",
     "clearSearch": "Clear search",
     "enSala": "In the room",
@@ -5980,10 +6308,25 @@
       "busyIn": "Busy in {service}",
       "free": "Free: {names}",
       "noneFree": "No one free right now",
-      "skillsNotConfigured": "No one is set up for this therapy — go to Staff → capabilities",
+      "skillsNotConfigured": "No one is set up for this therapy — go to Staff → Functions",
       "chipFull": "{service} {turn} · {min} min",
       "overdueBadge": "{n} overdue in therapy — past the estimated time without being marked attended",
-      "overdueFilterToggle": "Overdue ({n})"
+      "overdueFilterToggle": "Overdue ({n})",
+      "consultation": {
+        "name": "Consultations",
+        "openView": "Open the Consultation view",
+        "waiting": "{n} in the room",
+        "inTriage": "{n} in triage",
+        "panelTitle": "Consultations",
+        "panelDescription": "In the room by arrival, in triage, and with the doctor now.",
+        "section": {
+          "waiting": "In the room",
+          "triage": "Triage",
+          "inConsultation": "With the doctor"
+        },
+        "noDoctor": "No doctor assigned",
+        "inConsultationBadge": "{n} in consultation: still to be marked attended"
+      }
     },
     "bookService": "Book a service",
     "bookConsultation": "Book a consultation",
@@ -5991,6 +6334,12 @@
     "presentAt": "Present {time}",
     "markPendingPresent": "Mark present (pending: {n})",
     "markPresentHint": "Click to mark present",
+    "undoPresentConfirmTitle": "Undo the arrival?",
+    "undoPresentConfirmBody": "«Present» is removed from this patient's sessions and consultation today that are still waiting or in triage (vitals already taken are kept). Those already in therapy, in consultation or attended do not change.",
+    "undoPresentNothing": "Nothing to undo: it already moved past waiting/triage.",
+    "markPendingConfirmTitle": "Mark the pending ones present ({n})?",
+    "markPendingConfirmBody": "Today's sessions and consultation that have no arrival yet are marked present.",
+    "markPendingConfirmAction": "Mark present",
     "filteredSections": {
       "showingOnly": "Showing only: {service}",
       "showingAll": "Showing all therapies",
@@ -6028,8 +6377,7 @@
         "patients": "Patients",
         "sessions": "{n, plural, one {# session} other {# sessions}}",
         "vials": "Vials applied",
-        "content": "Content",
-        "proportion": "Proportion"
+        "content": "Content"
       },
       "byNurse": "By nurse",
       "byUser": "By user (attended by)",
@@ -6069,6 +6417,17 @@
         "amount": "Amount",
         "paymentMethod": "Payment method"
       }
+    },
+    "unconfirmed": {
+      "title": "Unconfirmed",
+      "hint": "Booked appointments and services nobody confirmed: they stay off the desk until confirmed. Other days can only be confirmed.",
+      "new": "New",
+      "followUp": "Follow-up",
+      "confirmAndPresent": "Confirm and check in",
+      "confirm": "Confirm",
+      "working": "Working…",
+      "donePresent": "Appointment confirmed and patient checked in",
+      "doneConfirm": "Appointment confirmed"
     }
   },
   "salesPackages": {
@@ -6151,7 +6510,8 @@
       "book": "Book",
       "scales": "Scales",
       "lastReading": "Last reading",
-      "liveColumn": "Live (scale)"
+      "liveColumn": "Live (scale)",
+      "reserved": "Reserved"
     },
     "kind": {
       "change": "Change",
@@ -6163,7 +6523,8 @@
     "retireTitle": "Retire scale {deviceId}?",
     "retireBody": "Every event of scale {deviceId} in this center is deleted and it stops showing here. Book stock does not change. This cannot be undone.",
     "retired": "Scale {deviceId} retired ({n} events deleted)",
-    "liveShort": "Live"
+    "liveShort": "Live",
+    "reservedHint": "In open transfers to another center: the shelf should hold book minus reserved."
   },
   "nextAppointment": {
     "title": "Next appointment",
@@ -6387,15 +6748,6 @@
       "visitTakesNoReadings": "Can only link to a GLP-1 visit"
     }
   },
-  "sheet": {
-    "slotTaken": "That hour no longer has a seat on the call-center sheet",
-    "unavailable": "The call-center sheet is not answering; nothing was booked",
-    "unavailableWarn": "The call-center sheet did not answer; the appointment was saved here but not on the sheet",
-    "noOwnerCode": "The patient has no portfolio owner with a code on the sheet",
-    "ownerNoteFailed": "The portfolio owner could not be noted on the sheet",
-    "down": "The call-center sheet is not answering: availability may be out of date",
-    "noSeatDays": "No seat on the sheet: {days}"
-  },
   "oauthConsent": {
     "loading": "Loading…",
     "invalidLink": "Invalid authorization link",
@@ -6434,7 +6786,9 @@
       "modifyPastCashDay": "You're about to change the {day} cash sheet",
       "backdatedInventoryAdjustment": "Backdated inventory adjustment",
       "apiKeyRevoke": "Revoke the API key “{name}”",
-      "voidFormatSheet": "Void the saved sheet"
+      "voidFormatSheet": "Void the saved sheet",
+      "vialContentCorrection": "Correct the vial content",
+      "portfolioTransfer": "Change the patient's operator"
     },
     "effect": {
       "returnsPackageSession": "Returns the session to the package",
@@ -6513,7 +6867,13 @@
       "invoice_line_edit": "Line edited",
       "invoice_line_multipliers": "Areas / days changed",
       "invoice_line_remove": "Line removed",
-      "invoice_line_component_added": "Component added to the kit"
+      "invoice_line_component_added": "Component added to the kit",
+      "confirm": "Confirmed",
+      "unconfirm": "Unconfirmed",
+      "start_triage": "In triage",
+      "start_consultation": "In consultation",
+      "no_show": "No-show",
+      "portfolio_fill": "Portfolio filled"
     },
     "field": {
       "estado": "Status",
@@ -6529,19 +6889,42 @@
       "fecha": "Date",
       "hora": "Time",
       "paqueteId": "Package",
-      "vialAbiertoId": "Open vial"
+      "vialAbiertoId": "Open vial",
+      "llegadaEn": "Arrival",
+      "vitalesEn": "Vitals",
+      "horaInEn": "Consultation start",
+      "horaOutEn": "Consultation end",
+      "confirmadaEn": "Confirmed at",
+      "enfermeraVitalesId": "Vitals nurse",
+      "callcenterId": "Agent",
+      "tipoCitaId": "Appointment type",
+      "motivo": "Reason",
+      "notas": "Notes",
+      "horaFin": "End time",
+      "esPrimeraVez": "First visit",
+      "registradaTardeEn": "Recorded late"
     },
     "status": {
       "pendiente": "Pending",
       "presente": "Present",
       "en_terapia": "In therapy",
       "asistido": "Attended",
-      "cancelada": "Cancelled"
+      "cancelada": "Cancelled",
+      "programada": "Scheduled",
+      "confirmada": "Confirmed",
+      "triage": "Triage",
+      "en_consulta": "In consultation",
+      "atendida": "Attended",
+      "no_show": "No-show",
+      "reprogramada": "Rescheduled"
     },
     "error": {
       "superseded": "Someone changed those fields later: undo the later change first",
       "alreadyUndone": "That change was already undone",
       "notUndoable": "That change cannot be undone"
+    },
+    "entity": {
+      "appointment": "Consultation"
     }
   },
   "calendar": {
@@ -6781,6 +7164,34 @@
         "physical": "In warehouse",
         "freeStock": "Free"
       }
+    },
+    "tabPurchasesRefunds": "Purchases & refunds",
+    "purchasesRefunds": {
+      "sectionPurchases": "Purchases",
+      "sectionRefunds": "Refunds",
+      "emptyPurchases": "No purchases in the range.",
+      "emptyRefunds": "No refunds in the range.",
+      "col": {
+        "date": "Date",
+        "record": "Record",
+        "patient": "Patient",
+        "invoice": "Invoice",
+        "channel": "Channel",
+        "quantity": "Quantity",
+        "refundNumber": "Refund #"
+      },
+      "channel": {
+        "direct": "Direct",
+        "kit": "In a kit",
+        "kitNamed": "In kit “{kit}”",
+        "legacy": "Legacy"
+      },
+      "viaKit": "via kit",
+      "totalPurchased": "Total purchased",
+      "totalRefunded": "Total refunded",
+      "totalNet": "Net",
+      "totalsTitle": "Period totals",
+      "undatedLegacy": "{packages} legacy load(s) with no invoice ({quantity} units): they land in no month."
     }
   },
   "inventoryReceipts": {
@@ -6952,14 +7363,17 @@
       "newPatient": "New patient",
       "record": "Record {record}",
       "noRecord": "No record",
-      "noPhone": "No phone"
+      "noPhone": "No phone",
+      "owner": "Operator: {name}",
+      "noOwner": "No operator"
     },
     "typePicker": {
       "title": "What are we booking?",
       "titleFor": "Book for {name}: what?",
       "medicalGroup": "Medical appointment",
       "serviceGroup": "Service",
-      "sessionsLeft": "{n, plural, one {# session left} other {# sessions left}}",
+      "sessionsLeft": "{n} left",
+      "sessionsLeftBooked": "{n} left · {booked} already booked",
       "noMedical": "There are no appointment types.",
       "noServicesPermission": "You do not have permission to see services (servicios.read).",
       "noServices": "This center has no services.",
@@ -7005,7 +7419,10 @@
       "loadFailedMedical": "Could not load the medical appointments.",
       "loadFailedService": "Could not load the service sessions.",
       "cancelTitle": "Cancel appointment",
-      "moreActions": "More actions"
+      "moreActions": "More actions",
+      "owner": "Operator: {name}",
+      "noOwner": "No operator",
+      "printUpcoming": "Print appointments"
     },
     "toolbar": {
       "booking": "Booking",
@@ -7097,7 +7514,7 @@
       "healthFull": "{n, plural, one {# full (overbook)} other {# full (overbook)}}",
       "healthBlocked": "{n, plural, one {# to fix} other {# to fix}}",
       "noBalanceReason": "No sessions of this service left. Send them to billing to add one.",
-      "overBalanceReason": "Only {n, plural, one {# session} other {# sessions}} left to book.",
+      "overBalanceReason": "Only {n, plural, one {# more session} other {# more sessions}} can be booked: the rest are already booked or used.",
       "otherCenterWarning": "This package was bought at {center}; you are booking at {here}.",
       "fullShort": "full",
       "perWeekSummary": "{n, plural, one {# time a week} other {# times a week}}",
@@ -7145,7 +7562,18 @@
       "movedFrom": "Was: {date} · {time}",
       "movedFromDate": "Was: {date}",
       "skippedHasService": "already has this service that day",
-      "bookedCount": "{n, plural, one {# appointment booked} other {# appointments booked}}"
+      "bookedCount": "{n, plural, one {# appointment booked} other {# appointments booked}}",
+      "upcomingTitle": "{n, plural, one {# upcoming appointment} other {# upcoming appointments}}",
+      "sendSms": "Send by SMS",
+      "smsPhone": "Numbers (the patient's is prefilled)",
+      "smsPhonesHint": "Add others separated by commas; the patient's number is not changed.",
+      "smsQrValid": "Valid for QR self check-in",
+      "sendSmsTo": "Send to {n} numbers",
+      "smsPhonePlaceholder": "787-000-0000",
+      "smsSent": "SMS sent to {phone}",
+      "smsQueued": "The SMS was queued to send",
+      "smsFailed": "Could not send the SMS: {message}",
+      "smsSkipped": "{n, plural, one {# appointment not sent (not this center's)} other {# appointments not sent (not this center's)}}"
     }
   },
   "inventory": {
@@ -7184,6 +7612,21 @@
     "noChanges": "No changes.",
     "readOnly": "Read only: changing it needs the inventory.backdate_settings permission.",
     "daysShort": "{n} days"
+  },
+  "smsSettings": {
+    "title": "SMS",
+    "pageHelp": "The sender number and the allowed countries for «Send by SMS», per center.",
+    "help": "Applies to scheduled-appointment SMS.",
+    "none": "This center has no settings.",
+    "fromNumber": "Own sender number",
+    "fromNumberHint": "Empty = the server's own number is used.",
+    "allowedCountryCodes": "Allowed countries",
+    "allowedCountryCodesHint": "Comma-separated codes, e.g. US, PR.",
+    "providerNotConfigured": "The SMS provider is not configured for this center: sends will fail.",
+    "save": "Save",
+    "saved": "Settings saved",
+    "noChanges": "No changes.",
+    "readOnly": "Read only: changing it needs the notifications.config permission."
   },
   "formSheet": {
     "sheet": {
@@ -7244,6 +7687,25 @@
     }
   },
   "therapyBooking": {
+    "move": {
+      "open": "Change date and time",
+      "title": "Change date and time",
+      "date": "New date",
+      "submit": "Move",
+      "moved": "Appointment moved",
+      "reasonPh": "Reason for the change (optional)",
+      "defaultReason": "Date changed from Schedule therapies",
+      "rejected": {
+        "past": "That day has passed.",
+        "sunday": "The center is closed on Sundays.",
+        "taken": "That day is already taken."
+      }
+    },
+    "history": {
+      "open": "Who booked it",
+      "title": "Who booked it",
+      "empty": "No history."
+    },
     "title": "Book therapies",
     "therapies": "Therapies",
     "noneBookable": "No therapies with sessions left. Send them to billing to add one.",
@@ -7262,10 +7724,12 @@
       "done": "attended"
     },
     "daySchedule": "The day's schedule",
-    "overCapDays": "{therapy} is on {used} dates but only {n, plural, one {# session} other {# sessions}} left: take it off some.",
+    "overCapDays": "{therapy} is on {used} dates and only {n} more can be booked: remove it from one.",
     "removeFromDay": "Remove {therapy} from this day",
     "restoreToDay": "Put {therapy} back on this day",
-    "left": "{n} left",
+    "remaining": "{n} left",
+    "balance": "{purchased} purchased · {used} used · {left} left · {booked} already booked",
+    "balanceNoBooked": "{purchased} purchased · {used} used · {left} left",
     "orderAuto": "Automatic order: scarcest rooms first.",
     "orderKept": "Your order.",
     "alreadyBooked": "{n} already booked",
@@ -7299,10 +7763,12 @@
     "notThisDay": "Not on this day:",
     "runOutBefore": "No sessions left for this day: {list}",
     "lastOne": "the last one",
+    "leftAfterVisit": "after this visit, {n} will remain",
     "bookedTitle": "Already booked",
     "sameDateAsVisit": "same date",
     "sameDayOthers": "Already that day: {list}",
-    "bornConfirmed": "Book as confirmed"
+    "bornConfirmed": "Book as confirmed",
+    "printAppointments": "Print appointments"
   },
   "lifecycle": {
     "bookedUnconfirmed": "Appointment booked unconfirmed: you can't confirm in this center. It needs confirming before it shows on the care board.",
@@ -7337,7 +7803,8 @@
       "unknown": "Unknown action for this record.",
       "reasonRequired": "This action needs a reason.",
       "stale": "Someone else just changed this record. Reload and try again.",
-      "futureDate": "A no-show can only be recorded for today or a past date ({fecha})."
+      "futureDate": "A no-show can only be recorded for today or a past date ({fecha}).",
+      "pastDate": "An appointment of a day that is over cannot be confirmed ({fecha})."
     },
     "stage": {
       "booked": "Booked",
@@ -7346,12 +7813,12 @@
       "cancelled": "Cancelled",
       "no_show": "No-show",
       "rescheduled": "Rescheduled",
-      "waiting": "Waiting",
+      "waiting": "Present",
       "triage": "Triage",
       "in_consultation": "In consultation",
       "called": "Called",
       "in_therapy": "In therapy",
-      "done": "Done",
+      "done": "Attended",
       "not_served": "Left without being served"
     },
     "label": {
@@ -7373,18 +7840,25 @@
         "in_therapy": "In therapy",
         "done": "Attended",
         "cancelled": "Cancelled",
-        "not_served": "Left without being served"
+        "not_served": "Left without being served",
+        "no_show": "No-show"
       }
     },
     "repair": {
       "stagesInvalid": "That status does not match the row’s times (for example, “booked” with a confirmation time). Fix the times first."
+    },
+    "door": {
+      "se_retiro": "Left"
     }
   },
-  "appointmentsDay": {
-    "title": "Appointments",
+  "dayStepper": {
     "prevDay": "Previous day",
     "nextDay": "Next day",
     "today": "Today",
+    "date": "Day"
+  },
+  "appointmentsDay": {
+    "title": "Appointments",
     "type": {
       "new": "New",
       "followUp": "Follow-up",
@@ -7409,34 +7883,91 @@
       "all": "Everyone"
     },
     "owner": {
-      "label": "Portfolio"
+      "label": "Operator"
     },
     "showCancelled": "Show cancelled",
+    "statusFilter": {
+      "label": "Status",
+      "any": "All",
+      "count": "{count} statuses",
+      "clear": "Clear filter",
+      "empty": "No statuses"
+    },
+    "confirmedFilter": {
+      "label": "Confirmed",
+      "any": "All",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "patientDialog": {
+      "title": "Patient",
+      "open": "View patient and notes: {name}",
+      "record": "Record {n}",
+      "openRecord": "Open record",
+      "phone": "Phone",
+      "email": "Email",
+      "owner": "Operator",
+      "clinic": "Clinic",
+      "notes": "Notes",
+      "thisVisit": "This appointment",
+      "otherVisits": "Other appointments",
+      "noNotes": "No notes yet.",
+      "placeholder": "Write a note about the patient…",
+      "hint": "{n}/{max} · ⌘/Ctrl + Enter to add",
+      "tooLong": "At most {max} characters.",
+      "add": "Add note",
+      "adding": "Adding…",
+      "added": "Note added.",
+      "cannotAdd": "You can't add notes in this clinic.",
+      "visits": "Appointments",
+      "upcoming": "Upcoming",
+      "recent": "Recent",
+      "noVisits": "None.",
+      "partial": "Some appointments could not be loaded; the rest are shown.",
+      "aboutThisVisit": "About this appointment",
+      "system": "System",
+      "visitOf": "Appointment of {date}",
+      "otherVisit": "Another appointment",
+      "olderNotes": "Earlier appointment notes ({n})"
+    },
     "kpi": {
       "booked": "Booked",
       "confirmed": "Confirmed",
       "arrived": "Arrived",
+      "attended": "Attended",
       "late": "Not arrived (late)",
       "upcoming": "Upcoming"
     },
     "col": {
       "time": "Time",
       "clinic": "Clinic",
+      "record": "Record",
       "patient": "Patient",
+      "phone": "Phone",
       "type": "Type",
-      "bookedBy": "Booked by",
+      "attendedBy": "Attended by",
+      "bookedBy": "Operator",
+      "bookedAt": "Booked on",
       "status": "Status",
+      "notes": "Notes",
       "confirm": "Confirm",
       "actions": "Actions"
     },
+    "search": "Search by name, phone or record…",
+    "csv": {
+      "confirmation": "Confirmation"
+    },
     "empty": "No appointments for this day with these filters.",
-    "portfolio": "Portfolio: {name}",
     "loadFailed": "Could not open the appointment: {message}",
     "status": {
       "late": "Late (not arrived)",
       "confirmedBy": "Confirmed · by {name}",
       "confirmedSheet": "Confirmed · call-center sheet",
-      "confirmedImport": "Confirmed · imported from the old system"
+      "confirmedImport": "Confirmed · imported from the old system",
+      "short": {
+        "sheet": "Call center sheet",
+        "import": "Previous system"
+      }
     },
     "actions": {
       "menu": "Appointment actions",
@@ -7451,7 +7982,9 @@
       "time": "Time",
       "timeHint": "Optional. Leave empty to keep the current time.",
       "submit": "Move"
-    }
+    },
+    "noPortfolio": "No operator",
+    "bookedByName": "Booked by: {name}"
   },
   "nurseStatusTypes": {
     "title": "Nurse statuses",
@@ -7545,6 +8078,9 @@
     "extension": "Extension {extension}",
     "liveStatus": "{status} · {seconds}s",
     "liveNoData": "No data",
+    "liveFilterAll": "All",
+    "liveOnHold": "On hold",
+    "liveRings": "{count, plural, one {# ring} other {# rings}}",
     "lagBehind": "hasn't sent calls in {minutes} min",
     "lagOk": "up to date · last call {minutes} min ago",
     "status": {
@@ -7554,7 +8090,31 @@
       "ocupada": "Busy",
       "desconocido": "Unknown"
     },
-    "push_behind": "PBX {pbx} hasn't sent calls in {minutesBehind} min."
+    "push_behind": "PBX {pbx} hasn't sent calls in {minutesBehind} min.",
+    "pbxLabel": "Switchboard",
+    "pbxUcm": "UCM Bayamón",
+    "pbx3cx": "3CX",
+    "pbxAll": "All",
+    "threecxTitle": "3CX panel",
+    "threecxEmpty": "No 3CX calls today.",
+    "callback": "Call back",
+    "callbackExtension": "Extension",
+    "callbackExtensionMine": "My extension ({extension})",
+    "callbackExtensionCall": "The call's own ({extension})",
+    "callbackConfirmTitle": "Call back",
+    "callbackConfirmBody": "You're about to call {number} from extension {extension}.",
+    "callbackConfirm": "Call back",
+    "callbackDialing": "Calling {number} from ext. {extension}",
+    "callbackDone": "Done",
+    "callbackFailed": "Couldn't call back.",
+    "callbackTimeout": "The switchboard's agent isn't responding.",
+    "recordingPlay": "Listen",
+    "recordingLoading": "Fetching the recording…",
+    "recordingTimeout": "Couldn't fetch the recording.",
+    "no_recording": "The switchboard has no recording.",
+    "callback_no_number": "This call is internal — there's no number to call back.",
+    "callback_no_extension": "There's no extension to call this back from.",
+    "settings_invalid": "Check the hours, the threshold or the time zone."
   },
   "callcenterConfig": {
     "title": "Call Center — settings",
@@ -7598,5 +8158,373 @@
     "timeZoneHint": "E.g. America/Puerto_Rico.",
     "save": "Save",
     "settingsSaved": "Settings saved."
+  },
+  "positions": {
+    "admin": "Administrator",
+    "manager": "Manager",
+    "appointments": "Operator",
+    "frontdesk": "Front desk",
+    "billing": "Billing",
+    "inventory": "Inventory",
+    "doctor": "Doctor",
+    "nurse": "Nurse",
+    "technician": "Technician",
+    "cashier": "Cashier",
+    "accounting": "Accounting",
+    "other": "Other",
+    "clinical": "Clinical",
+    "nursing": "Nursing",
+    "nursing_panel": "Nursing panel",
+    "facturacion-inventario": "Billing and inventory",
+    "accessChangeNeedsAdmin": "Only an administrator can change positions that carry permissions, or the centers of someone with system access.",
+    "centersRequired": "Each position needs at least one center.",
+    "primaryNotHeld": "The primary position must be one the person holds.",
+    "unknown": "That position does not exist.",
+    "noDateWindows": "Positions have no end date: the access was given without one.",
+    "nursing_station": "Nursing station",
+    "noPositionToCarry": "That person has no role to carry to that center: give them a role there first."
+  },
+  "staffPositions": {
+    "title": "Roles per center",
+    "help": "What they can open at each center. What they do goes in «Functions».",
+    "primary": "Primary",
+    "makePrimary": "Make primary position",
+    "primaryHelp": "The primary one is the person's label in lists and reports.",
+    "carriesPermissions": "Gives system access",
+    "adminSwitch": "Administrator (full access in every center)",
+    "adminSwitchHelp": "Asks for confirmation on save.",
+    "none": "No positions at this center.",
+    "noneAtAll": "No positions: the person shows up at no center.",
+    "blocked": {
+      "carriesPermissions": "Positions with a lock give system access: only an administrator changes them.",
+      "loginCenterNeedsAdmin": "This person has system access: adding them to a center, or removing the last position at a center, is done by an administrator.",
+      "noCenterAccess": "You cannot edit staff at this center."
+    },
+    "inviteTitle": "Positions",
+    "inviteHelp": "Choose at least one position at a center.",
+    "inviteMissing": "a position",
+    "positionsFailed": "The account was created, but the positions were not saved. Open it and assign them from its record.",
+    "giveAccessNeedsAdmin": "Giving system access is done by an administrator."
+  },
+  "centerAccess": {
+    "title": "{screen}: only at {centers}",
+    "description": "You have no access to {screen} at the active center. Switch centers to use it.",
+    "switchTo": "Go to {center}"
+  },
+  "functions": {
+    "doctor": "Doctor",
+    "nurse": "Nurse",
+    "technician": "Technician",
+    "front_desk": "Front desk",
+    "cashier": "Cashier",
+    "operator": "Operator",
+    "billing": "Billing",
+    "accounting": "Accounting",
+    "manager": "Manager",
+    "unknown": "That function does not exist or is hidden: it cannot be added.",
+    "backedByPosition": "A position the person still holds backs that function: remove the position first.",
+    "duplicate": "A function with that identifier already exists.",
+    "unknownService": "That service does not exist.",
+    "kindServiceMismatch": "A service function needs its service, and a task has none.",
+    "notFound": "That function does not exist."
+  },
+  "staff": {
+    "unknownCenter": "That center does not exist or is inactive."
+  },
+  "dayChanges": {
+    "pastDay": "A past day cannot be set or removed.",
+    "notFound": "That change no longer exists."
+  },
+  "staffFunctions": {
+    "title": "Functions",
+    "help": "What the person does, with no center. It opens no screens: that is the access role. All are in person except those marked «Any center». Removing Doctor, Nurse, Technician, Cashier or Accounting also removes its position.",
+    "readOnly": "What the person does. Changing it needs permission to edit staff at their home center.",
+    "group": {
+      "tasks": "Tasks",
+      "services": "Services"
+    },
+    "emptyGroup": "No functions of this kind.",
+    "place": {
+      "in_person": "In person",
+      "any_center": "For any center"
+    },
+    "placeShort": {
+      "in_person": "In person",
+      "any_center": "Any center"
+    },
+    "inactive": "hidden",
+    "none": "No functions: they will not appear in any picker once pickers read from here.",
+    "selectedCount": "{count} of {total}",
+    "groupHelp": {
+      "tasks": "Their job at the clinic (doctor, nurse, front desk…).",
+      "services": "The services they can deliver. Used to list them in pickers and to count available staff when booking that service (once bookings read from here)."
+    }
+  },
+  "homeCenter": {
+    "label": "Home center",
+    "help": "The record's center. Not where they work each day (that is the schedule) nor what they can open (that is the access role).",
+    "blocked": {
+      "noUpdateAtCurrent": "Changing it needs permission to edit staff at the current center and the new one.",
+      "noOtherCenter": "There is no other center where you can edit staff."
+    }
+  },
+  "staffSchedule": {
+    "tab": "Schedule",
+    "title": "Schedule",
+    "help": "Where and when they work each week. Tap an entry to change or remove it, or an empty cell to add that day.",
+    "readOnly": "The days they work, each at its center. Changing it needs permission to edit staff at that center.",
+    "empty": "No schedule of their own. Add it with «Add».",
+    "add": "Add",
+    "edit": "Change or remove",
+    "noEditHere": "You cannot edit staff at this center.",
+    "addTitle": "Add hours",
+    "addHelp": "The same hours on the ticked days, at the chosen center. A day they already had at that center is replaced.",
+    "editTitle": "{day} hours",
+    "center": "Center",
+    "pickCenter": "Pick the center",
+    "days": "Days",
+    "start": "Start",
+    "end": "End",
+    "save": "Save",
+    "saved": "Schedule saved",
+    "remove": "Remove",
+    "removed": "Day removed",
+    "removeConfirm": "Remove this day from the schedule?",
+    "removeHelp": "They will no longer work that day at this center.",
+    "unchanged": "Nothing has changed.",
+    "problem": {
+      "format": "Type the hours as HH:mm.",
+      "endBeforeStart": "The end must be after the start."
+    },
+    "dowShort": {
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat",
+      "0": "Sun"
+    },
+    "addDay": "Add {day} at {center}",
+    "generalWhenNone": "Until they have their own, each center's general hours count:",
+    "generalOtherDays": "On days without their own hours at a center, its general hours count:",
+    "repeatedHelp": "Saved {count} times: shown once.",
+    "repeatedFix": "This entry is saved {count} times (from the previous screen). «Save» keeps a single copy; «Remove» removes them all."
+  },
+  "staffDayChanges": {
+    "title": "One-day changes",
+    "help": "One day at another center, other hours or not coming. They do not change bookings yet.",
+    "empty": "No changes from today.",
+    "add": "Add",
+    "addTitle": "One-day change",
+    "addHelp": "A change already set for that day is replaced.",
+    "day": "Day",
+    "where": "Where",
+    "pickWhere": "Pick the center or «Not coming»",
+    "notComing": "Not coming",
+    "hours": "Hours",
+    "usualHours": "their usual hours",
+    "start": "Start",
+    "end": "End",
+    "hoursHint": "Empty = their usual hours.",
+    "note": "Note",
+    "save": "Save",
+    "saved": "Change saved",
+    "remove": "Remove",
+    "removed": "Change removed",
+    "removeConfirm": "Remove this day's change?",
+    "problem": {
+      "pastDay": "A past day cannot be set.",
+      "bothHours": "Set both hours or neither.",
+      "endBeforeStart": "The end must be after the start.",
+      "noHoursWhenAway": "When not coming, no hours.",
+      "format": "Type the hours as HH:mm."
+    }
+  },
+  "functionsConfig": {
+    "title": "Functions",
+    "help": "What each person does: services and tasks. «In person» counts only at their center; «For any center» works from any. Hiding a function does not take it from whoever holds it.",
+    "new": "New function",
+    "tasks": "Tasks",
+    "services": "Services",
+    "empty": "No functions of this kind.",
+    "name": "Name",
+    "place": "Place",
+    "placeHint": "In person = counts only where they work that day.",
+    "order": "Order",
+    "orderInvalid": "The order is a whole number from 0 up.",
+    "active": "Offered",
+    "edit": "Edit",
+    "editTitle": "Edit «{name}»",
+    "kind": "Kind",
+    "kindTask": "Task",
+    "kindService": "Service",
+    "kindFixed": "The kind and the service do not change.",
+    "service": "Service",
+    "pickService": "Pick the service",
+    "slugPreview": "Identifier: {slug}",
+    "slugTaken": "There is already a function «{slug}».",
+    "created": "Function created",
+    "updated": "Function updated"
+  },
+  "staffAccess": {
+    "help": "What the person can open: their login and, for an administrator, their roles per center."
+  },
+  "availability": {
+    "schedule": {
+      "duplicate": "That person already has those same hours that day at this center."
+    }
+  },
+  "legacyPackages": {
+    "title": "Legacy packages",
+    "product": "Product",
+    "deliveredOfTotal": "Delivered/Total",
+    "pending": "Pending",
+    "correct": "Correct",
+    "total": "Total",
+    "delivered": "Delivered",
+    "reason": "Reason",
+    "reasonPlaceholder": "The legacy system says 6/12",
+    "closePackage": "Close this package",
+    "correctDone": "Package corrected.",
+    "invalidDeliveredOverTotal": "Delivered cannot be more than total.",
+    "invalidNegative": "Numbers cannot be negative.",
+    "invalidNotInteger": "Use whole numbers.",
+    "correctionClosed": "The legacy package correction window is closed.",
+    "notLegacy": "This package is not a legacy one; it cannot be corrected here.",
+    "nothingPending": "This package has nothing pending to correct.",
+    "outOfRange": "Those numbers are not valid for this package.",
+    "reasonRequired": "Give the reason for the correction.",
+    "transferred": "Transferred",
+    "pendingAfter": "{n} would stay pending.",
+    "windowClosed": "The center's correction window is closed.",
+    "openWindow": "Open it in Settings",
+    "transferredBelowLedger": "Transferred cannot go below what the transfer records already show."
+  },
+  "legacyPackagesConfig": {
+    "title": "Legacy packages — configuration",
+    "help": "Temporary window to correct legacy-imported packages from patient-desk.",
+    "sinCentro": "You have no centers assigned.",
+    "windowTitle": "Correction window",
+    "until": "Legacy package correction until",
+    "untilHint": "31 days max. Empty or past = closed.",
+    "statusOpen": "Open until {until}.",
+    "statusClosed": "Closed. No one can correct legacy packages right now.",
+    "save": "Save",
+    "closeNow": "Close",
+    "saved": "Window updated.",
+    "closed": "Window closed."
+  },
+  "transfers": {
+    "notPending": "That transfer was already answered. Reload to see how it ended.",
+    "sourceNotActive": "The source package is no longer active: it can only be rejected or cancelled.",
+    "partOfCenterMove": "This transfer is part of a patient move: answer the move instead.",
+    "pendingOnPackage": "That package has a pending transfer: resolve it first.",
+    "incoming": {
+      "title": "Transfers to accept",
+      "help": "Patient moves, treatments and stock another center sent to one of yours. They only count once accepted or received.",
+      "listTitle": "{n, plural, one {# pending} other {# pending}}",
+      "empty": "No transfers are waiting for your centers.",
+      "loadFailed": "The inbox could not be loaded.",
+      "kindPatientMove": "Patient move",
+      "kindTreatment": "Treatment",
+      "sessions": "{n, plural, one {# session} other {# sessions}}",
+      "requested": "Requested {when} by {who}",
+      "accept": "Accept",
+      "reject": "Reject",
+      "acceptTitle": "Accept the transfer?",
+      "acceptBody": "{patient} moves to {center} and their sessions become available there.",
+      "accepted": "Transfer accepted",
+      "rejectTitle": "Reject the transfer",
+      "rejectBody": "The transfer of {patient} will not happen. Write why.",
+      "rejected": "Transfer rejected",
+      "reason": "Reason",
+      "reasonPlaceholder": "Why…",
+      "patientMoveNotice": "A patient move is waiting for you to accept it",
+      "treatmentNotice": "A treatment transfer is waiting for you to accept it",
+      "kindInventory": "Stock",
+      "quantity": "× {n}",
+      "receive": "Receive",
+      "cancelStock": "Cancel the shipment",
+      "cancelStockTitle": "Cancel the shipment",
+      "cancelStockBody": "The shipment will not reach the destination and the stock goes back to the source warehouse. Write why.",
+      "cancelledStock": "Shipment cancelled",
+      "resolve": "Resolve",
+      "outgoingTitle": "Sent · waiting on the other center to accept",
+      "outgoingPending": "Waiting on the other center to accept"
+    }
+  },
+  "stockReception": {
+    "receiveTitle": "Reception",
+    "receiveHelp": "Mark what arrived. What is received enters this center and leaves the origin on acceptance; what is rejected does not move.",
+    "sent": "Sent",
+    "received": "Received",
+    "rejected": "Rejected",
+    "reason": "Reason",
+    "missing": "Missing",
+    "reasonPh": "Why",
+    "reasonFor": "Reason for rejecting {product}",
+    "noteLabel": "Observation note",
+    "notePh": "What was missing and what is known",
+    "shortfallWarn": "Units missing: {n}. The transfer stays under observation and the missing part stays reserved in the origin until it is resolved.",
+    "exceeds": "Received and rejected add up to more than was sent",
+    "notNumber": "Not a number",
+    "fixQuantities": "Check the quantities marked in red.",
+    "accept": "Accept reception",
+    "rejectAll": "Reject all",
+    "confirmTitle": "Accept the reception?",
+    "outcome": {
+      "recibida": "Everything is received: it enters this center and leaves the origin.",
+      "recibida_parcial": "What is marked is received; what is rejected does not move and keeps its reason.",
+      "rechazada": "Nothing is received: it ends rejected, with its reasons.",
+      "en_observacion": "What is marked is received and the transfer stays under observation for what is missing."
+    },
+    "done": {
+      "recibida": "Reception accepted",
+      "recibida_parcial": "Reception partly accepted",
+      "rechazada": "Transfer rejected",
+      "en_observacion": "Reception accepted, under observation"
+    },
+    "resolveTitle": "Resolve the observation",
+    "resolveHelp": "For each missing product: what arrived late enters now, what was lost is written off in the origin and the rest is released.",
+    "late": "Arrived late",
+    "lost": "Lost",
+    "released": "Released",
+    "lostReasonFor": "Reason for losing {product}",
+    "exceedsMissing": "They add up to more than was missing",
+    "resolutionNote": "Resolution note",
+    "resolutionPh": "What happened to what was missing",
+    "resolve": "Resolve",
+    "resolveConfirm": "What arrived late moves now and what was lost is written off in the origin.",
+    "resolved": "Observation resolved",
+    "trailTitle": "Trail",
+    "receivedAt": "Received",
+    "resolvedAt": "Observation resolved"
+  },
+  "whatsapp": {
+    "dialogTitle": "Send by WhatsApp",
+    "recipients": "Recipients",
+    "emptyRecipients": "No recipients yet",
+    "noRecipients": "Add at least one recipient",
+    "numberPlaceholder": "Number (e.g. 17875551234)",
+    "add": "Add",
+    "remove": "Remove",
+    "group": "Group",
+    "groupPlaceholder": "Pick a group",
+    "caption": "Caption",
+    "remember": "Remember for this center",
+    "send": "Send",
+    "sentOk": "Sent by WhatsApp",
+    "stillQueued": "Queued — it'll go out once WhatsApp is available",
+    "sendFailed": "Could not send by WhatsApp",
+    "noImage": "Could not capture the image",
+    "badRecipient": "That number or group isn't valid",
+    "badImage": "Could not prepare the image to send",
+    "messageNotFound": "That send was not found",
+    "unavailable": {
+      "noRelay": "The WhatsApp server isn't connected",
+      "stale": "The WhatsApp server isn't responding",
+      "sessionDown": "The WhatsApp session is closed; it needs to be relinked"
+    }
   }
 }

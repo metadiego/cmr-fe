@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { getMedicos, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import { useResource } from "@/hooks/use-resource";
 import {
   Select,
@@ -12,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 
 const NONE = "__none__";
 
@@ -33,10 +34,8 @@ export function MedicoSelectField({
   invalid?: boolean;
 }) {
   const t = useTranslations("patients.form");
-  const { state } = useResource<Personal[]>(() => getMedicos(centro), [centro]);
+  const { state } = useResource<Personal[]>(() => listStaffByFunction("doctor", centro), [centro]);
   const medicos = state.kind === "ok" ? state.data : [];
-  const foraneo =
-    value && !medicos.some((m) => m.id === value) ? { id: value, name: doctorName || value } : null;
   return (
     <Select value={value || NONE} onValueChange={(v) => onChange(v === NONE ? "" : v)}>
       <SelectTrigger className="w-full" aria-invalid={invalid || undefined}>
@@ -44,16 +43,13 @@ export function MedicoSelectField({
       </SelectTrigger>
       <SelectContent>
         <SelectItem value={NONE}>{t("sinMedico")}</SelectItem>
-        {foraneo && (
-          <SelectItem value={foraneo.id}>
-            {foraneo.name} · {t("otroCentro")}
-          </SelectItem>
-        )}
-        {medicos.map((m) => (
-          <SelectItem key={m.id} value={m.id}>
-            {[m.name, m.lastName].filter(Boolean).join(" ")}
-          </SelectItem>
-        ))}
+        <StaffSelectItems
+          items={medicos}
+          value={(m) => m.id}
+          label={(m) => [m.name, m.lastName].filter(Boolean).join(" ")}
+          afterOtherItems
+          current={value ? { value, label: `${doctorName || value} · ${t("otroCentro")}` } : null}
+        />
       </SelectContent>
     </Select>
   );

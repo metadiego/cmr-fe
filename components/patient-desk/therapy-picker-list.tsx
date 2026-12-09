@@ -8,13 +8,18 @@ import { ArrowDown01Icon, ArrowUp01Icon, Cancel01Icon, DragDropVerticalIcon } fr
 import { Button } from "@/components/ui/button";
 import { Stepper } from "@/components/appointments-booking/series-frequency";
 import { moveItem } from "@/lib/agenda/booking/train-why";
+import { serviceBalanceLabel, type ServiceBalanceParts } from "@/lib/agenda/service-balance";
 import { cn } from "@/lib/utils";
 
 export interface PickableTherapy {
   id: string;
   name: string;
-  /** Sessions left to book (only therapies with some are listed). */
+  /** Sessions left to book (only therapies with some are listed) — the bare count, used only when
+   * `balance` is null (the source hasn't sent purchased/used/booked yet). */
   bookable: number;
+  /** compradas/usadas/agendadas/por-agendar, for the ONE shared label (lib/agenda/service-balance.ts)
+   * — never a bare "quedan N" once the caller can compute these (owner, 30-nov-2026). */
+  balance: ServiceBalanceParts | null;
   /** Charged per area (the laser): a therapy in the visit shows the areas stepper. */
   perArea: boolean;
   /** Per visit, or per area when `perArea`; null = not known yet (the BE plans it once in the visit). */
@@ -38,7 +43,7 @@ function Meta({ s }: { s: PickableTherapy }) {
           <span aria-hidden> · </span>
         </>
       )}
-      <span className="font-medium text-success-foreground">{t("left", { n: s.bookable })}</span>
+      <span className="font-medium text-success-foreground">{serviceBalanceLabel(t, s.balance, s.bookable)}</span>
     </span>
   );
 }
