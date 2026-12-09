@@ -355,7 +355,72 @@
       }
     },
     "noFunctionForService": "Este servicio no tiene función: nadie puede marcarse como capaz de hacerlo. Créala en Funciones.",
-    "nobodyWithFunction": "Nadie con horario en este centro hace este servicio: el cupo no tiene techo de personal. Dale la función a alguien o ponle horario aquí."
+    "nobodyWithFunction": "Nadie con horario en este centro hace este servicio: el cupo no tiene techo de personal. Dale la función a alguien o ponle horario aquí.",
+    "timeWindows": {
+      "tab": "Franjas horarias",
+      "resource": "Recurso",
+      "resourceStations": "{n} puestos normalmente",
+      "showRetired": "Ver retiradas",
+      "add": "Nueva franja",
+      "noResources": "Este centro no tiene recursos activos.",
+      "dayLine": "El día del centro ({from}–{to})",
+      "dayLineHint": "Cada bloque es una franja. Pulse uno para editarlo.",
+      "listTitle": "Franjas de {resource}",
+      "empty": "Este recurso no tiene franjas: opera igual todo el día.",
+      "everyDay": "Todos",
+      "stationsSplit": "{therapy} + {held} nuevos",
+      "day": {
+        "1": "L",
+        "2": "M",
+        "3": "X",
+        "4": "J",
+        "5": "V",
+        "6": "S",
+        "7": "D"
+      },
+      "col": {
+        "name": "Nombre",
+        "days": "Días",
+        "hours": "Horario",
+        "stations": "Puestos",
+        "maxAreas": "Máx. áreas",
+        "active": "Activa",
+        "actions": "Acciones"
+      },
+      "edit": "Editar",
+      "retire": "Retirar",
+      "retireTitle": "¿Retirar la franja «{name}»?",
+      "retireBody": "Deja de aplicarse al agendar. No se borra: se puede volver a activar.",
+      "createTitle": "Nueva franja horaria",
+      "editTitle": "Editar franja horaria",
+      "sheetHint": "Pasarse de una franja avisa al agendar; si bloquea lo decide el centro en las reglas de la agenda.",
+      "created": "Franja creada",
+      "updated": "Franja guardada",
+      "f": {
+        "name": "Nombre",
+        "namePlaceholder": "Almuerzo de técnicos",
+        "days": "Días",
+        "daysHint": "Ninguno marcado = todos los días.",
+        "startsAt": "Desde",
+        "endsAt": "Hasta (no incluida)",
+        "capacity": "Puestos en total en esta franja",
+        "capacityHint": "Vacío = los del recurso ({n}).",
+        "reserved": "De esos, reservados para pacientes nuevos",
+        "reservedHint": "Solo un paciente nuevo puede tomarlos.",
+        "maxAreas": "Máximo de áreas por paciente",
+        "maxAreasHint": "Para quien empieza en esta franja. Vacío = sin máximo."
+      },
+      "summary": {
+        "base": "De {from} a {to}, {total} puestos.",
+        "split": "{therapy} para terapia y {held} guardados para pacientes nuevos.",
+        "maxAreas": "Máximo {n} áreas por paciente."
+      }
+    },
+    "timeWindow": {
+      "badRange": "La franja debe terminar después de empezar",
+      "reservedOverCapacity": "No se pueden reservar más puestos de los que hay",
+      "wholeNumbers": "Los puestos y las áreas van en números enteros (áreas desde 1)"
+    }
   },
   "therapies": {
     "full": "Lleno: no quedan puestos a esa hora.",
@@ -377,7 +442,10 @@
     "outsideHours": "Fuera del horario del centro",
     "pastClosing": "Termina después del cierre del centro",
     "notConfigured": "Servicio sin recurso configurado",
-    "endsAfterClosing": "Termina después del cierre: la sesión no acabaría antes de que termine la última franja."
+    "endsAfterClosing": "Termina después del cierre: la sesión no acabaría antes de que termine la última franja.",
+    "windowFull": "Franja llena: en esta hora operan menos puestos",
+    "reservedForNewPatients": "Puesto reservado para pacientes nuevos",
+    "overWindowMaxAreas": "Pasa del máximo de áreas de esta franja"
   },
   "therapyPlanner": {
     "title": "Programar el día",
@@ -1123,7 +1191,10 @@
       "maxPerPatient": "Pasa el tope de minutos por paciente",
       "holiday": "Día feriado",
       "staffAbsence": "Ausencia del médico",
-      "unknown": "Otra regla de la agenda"
+      "unknown": "Otra regla de la agenda",
+      "windowCapacity": "Capacidad de la franja horaria",
+      "windowMaxAreas": "Máximo de áreas por paciente en la franja",
+      "reservedForNewPatients": "Puestos reservados para pacientes nuevos"
     },
     "showOffStepStarts": "Enseñar horas fuera del paso"
   },

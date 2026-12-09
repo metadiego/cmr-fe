@@ -19,6 +19,7 @@ import { useCentroPantalla, type CentroPantalla } from "@/hooks/use-centro-panta
 import { ConfigGuard } from "@/components/configuracion/config-guard";
 import { CentroPantallaSelector } from "@/components/centro-pantalla-selector";
 import { ServiceResourcesEditor } from "@/components/configuracion/service-resources-editor";
+import { TimeWindowsSection } from "@/components/configuracion/time-windows-section";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -52,12 +53,16 @@ export function ResourcesConfig() {
         <TabsList className="mb-4">
           <TabsTrigger value="resources">{t("tabResources")}</TabsTrigger>
           <TabsTrigger value="consumption">{t("tabConsumo")}</TabsTrigger>
+          <TabsTrigger value="time-windows">{t("timeWindows.tab")}</TabsTrigger>
         </TabsList>
         <TabsContent value="resources">
           <ResourcesSection estado={estado} section="resources" />
         </TabsContent>
         <TabsContent value="consumption">
           <ResourcesSection estado={estado} section="consumption" />
+        </TabsContent>
+        <TabsContent value="time-windows">
+          <ResourcesSection estado={estado} section="timeWindows" />
         </TabsContent>
       </Tabs>
     </ConfigGuard>
@@ -71,13 +76,15 @@ export function ResourcesSection({
   section,
 }: {
   estado: CentroPantalla;
-  section: "resources" | "consumption";
+  section: "resources" | "consumption" | "timeWindows";
 }) {
   const t = useTranslations("resources");
   // While the centre gate resolves, the list tab already shows its table frame (write access is not
   // known yet, so no actions column); the consumption editor keeps its own loading.
   if (estado.cargando) return section === "resources" ? <ResourcesTableSkeleton puedeEscribir={false} /> : null;
   if (!estado.centroActivo) return <p className="text-sm text-muted-foreground">{t("elegirCentro")}</p>;
+  if (section === "timeWindows")
+    return <TimeWindowsSection centroId={estado.fetchCentroId} centerId={estado.centroActivo} puedeEscribir={estado.puedeEscribir} />;
   return section === "resources" ? (
     <ResourcesList centroId={estado.fetchCentroId} puedeEscribir={estado.puedeEscribir} />
   ) : (

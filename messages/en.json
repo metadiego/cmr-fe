@@ -355,7 +355,72 @@
       }
     },
     "noFunctionForService": "This service has no function yet: nobody can be marked as able to do it. Create it under Functions.",
-    "nobodyWithFunction": "Nobody scheduled at this center does this service: capacity has no staff limit. Give someone the function or schedule them here."
+    "nobodyWithFunction": "Nobody scheduled at this center does this service: capacity has no staff limit. Give someone the function or schedule them here.",
+    "timeWindows": {
+      "tab": "Time windows",
+      "resource": "Resource",
+      "resourceStations": "{n} stations normally",
+      "showRetired": "Show retired",
+      "add": "New window",
+      "noResources": "This clinic has no active resources.",
+      "dayLine": "The clinic's day ({from}–{to})",
+      "dayLineHint": "Each block is a window. Click one to edit it.",
+      "listTitle": "Windows of {resource}",
+      "empty": "This resource has no windows: it runs the same all day.",
+      "everyDay": "Every day",
+      "stationsSplit": "{therapy} + {held} new",
+      "day": {
+        "1": "M",
+        "2": "T",
+        "3": "W",
+        "4": "T",
+        "5": "F",
+        "6": "S",
+        "7": "S"
+      },
+      "col": {
+        "name": "Name",
+        "days": "Days",
+        "hours": "Hours",
+        "stations": "Stations",
+        "maxAreas": "Max areas",
+        "active": "Active",
+        "actions": "Actions"
+      },
+      "edit": "Edit",
+      "retire": "Retire",
+      "retireTitle": "Retire the window «{name}»?",
+      "retireBody": "It stops applying when booking. Nothing is deleted: it can be turned back on.",
+      "createTitle": "New time window",
+      "editTitle": "Edit time window",
+      "sheetHint": "Going over a window warns when booking; whether it blocks is the clinic's call in the agenda rules.",
+      "created": "Window created",
+      "updated": "Window saved",
+      "f": {
+        "name": "Name",
+        "namePlaceholder": "Technicians' lunch",
+        "days": "Days",
+        "daysHint": "None ticked = every day.",
+        "startsAt": "From",
+        "endsAt": "To (not included)",
+        "capacity": "Total stations in this window",
+        "capacityHint": "Empty = the resource's ({n}).",
+        "reserved": "Of those, held for new patients",
+        "reservedHint": "Only a new patient can take them.",
+        "maxAreas": "Max areas per patient",
+        "maxAreasHint": "For whoever starts in this window. Empty = no max."
+      },
+      "summary": {
+        "base": "From {from} to {to}, {total} stations.",
+        "split": "{therapy} for therapy and {held} held for new patients.",
+        "maxAreas": "Max {n} areas per patient."
+      }
+    },
+    "timeWindow": {
+      "badRange": "The window must end after it starts",
+      "reservedOverCapacity": "Cannot hold more stations than there are",
+      "wholeNumbers": "Stations and areas are whole numbers (areas from 1)"
+    }
   },
   "therapies": {
     "full": "Full: no stations left at that time.",
@@ -377,7 +442,10 @@
     "outsideHours": "Outside the center's hours",
     "pastClosing": "Ends after the center closes",
     "notConfigured": "Service has no resource configured",
-    "endsAfterClosing": "Ends after closing: the session would not finish before the last time slot ends."
+    "endsAfterClosing": "Ends after closing: the session would not finish before the last time slot ends.",
+    "windowFull": "Time window full: fewer stations operate at this hour",
+    "reservedForNewPatients": "Station held for new patients",
+    "overWindowMaxAreas": "Over this time window's max areas"
   },
   "therapyPlanner": {
     "title": "Plan the day",
@@ -1123,7 +1191,10 @@
       "maxPerPatient": "Exceeds the per-patient minute cap",
       "holiday": "Holiday",
       "staffAbsence": "Doctor's absence",
-      "unknown": "Another schedule rule"
+      "unknown": "Another schedule rule",
+      "windowCapacity": "Time-window capacity",
+      "windowMaxAreas": "Max areas per patient in the window",
+      "reservedForNewPatients": "Stations held for new patients"
     },
     "showOffStepStarts": "Show times off the start step"
   },
