@@ -116,7 +116,7 @@ export function PacienteFormSheet({
   });
   const initial = React.useMemo(() => (paciente ? fromPaciente(paciente) : undefined), [paciente]);
   const dup = useDuplicateCheck({ open, form, initial, patientId: paciente?.id, tenant });
-  const guard = useGuardSteps(form);
+  const guard = useGuardSteps(form, open, paciente?.id);
 
   function set<K extends keyof FormState>(k: K, v: FormState[K]) {
     setForm({ [k]: v } as Partial<FormState>);
@@ -165,7 +165,6 @@ export function PacienteFormSheet({
     checkingRecord: t("checkingRecord"),
   };
   const tDup = useTranslations("patients.duplicate");
-  const guardReason = guard.block === "refused" ? tDup("blockRefused") : guard.block ? tDup("blockNeedsLink") : null;
 
   // «Usar este paciente» after a refused duplicate: the host gets the EXISTING patient (create only).
   async function pickExisting(id: string) {
@@ -230,7 +229,7 @@ export function PacienteFormSheet({
       submitting={submitting}
       missing={missingKeys.map(label)}
       blocked={!!block || !!guard.block}
-      reason={block ? blockReason[block] : guardReason}
+      reason={block ? blockReason[block] : guard.reasonKey && tDup(guard.reasonKey)}
       extra={<RequiredLegend className="text-xs text-muted-foreground sm:mr-auto" />}
     >
       <div className="space-y-6 py-4">
@@ -374,7 +373,7 @@ export function PacienteFormSheet({
             </Field>
           </Grid>
           <DuplicateGuardPanel
-            live={dup.result} conflict={guard.conflict} links={guard.answers.links} onLink={guard.link}
+            live={dup.result} conflict={guard.conflict} links={guard.answers.links} onLink={guard.link} onUnlink={guard.unlink}
             onAcknowledge={() => void submit(guard.acknowledgeShown())}
             acknowledgeDisabled={submitting || missingKeys.length > 0 || !!block}
             onPick={isEdit ? undefined : pickExisting}

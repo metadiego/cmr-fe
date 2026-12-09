@@ -5,15 +5,18 @@ import * as React from "react";
 import { checkDuplicates, type DuplicateCheckResult } from "@/lib/api/patient-duplicates";
 import type { FormState } from "@/components/clientes/paciente-form-model";
 import { getActiveCentro, isClinicViewAll } from "@/lib/tenant";
+import { useDialogForm } from "@/components/kit/use-dialog-form";
 import {
-  acknowledgeAll,
+  GUARD_EMPTY,
   duplicateConflict,
   guardBlock,
   guardIdentity,
+  guardReducer,
+  guardView,
   liveCheckRequest,
-  mergeAnswers,
-  type DuplicateConflict,
+  type GuardAction,
   type GuardAnswers,
+  type GuardState,
 } from "@/lib/patients/duplicate-guard";
 
 // The patient duplicate guard of the shared patient form (docs/specs/patient-duplicate-guard-handoff-fe.md).
@@ -69,54 +72,48 @@ export function useDuplicateCheck(o: {
   };
 }
 
-const NO_ANSWERS: GuardAnswers = { acknowledged: [], links: [] };
+const BLOCK_REASON = {
+  refused: "blockRefused",
+  needsLink: "blockNeedsLink",
+  possible: "blockPossible",
+  none: null,
+} as const;
 
 /**
- * The three 409 steps: the conflict on screen and the answers the person gave. Acknowledgements
- * accumulate across retries (the BE keeps honouring them). The shown 409 and the chosen family links
- * belong to the name and phones they were answered for: changing either hides the panel and drops the
- * links (the BE adds every link it is sent, so a link chosen for another name must not ride along).
+ * The three 409 steps: the conflict on screen and the answers the person gave. Every transition is
+ * `guardReducer` (lib/patients/duplicate-guard.ts). The state is re-initialised on every open and on
+ * another patient by `useDialogForm`, the same way the form itself is, so answers given for one
+ * patient can never ride on the next one's save, however the host closes or swaps the sheet.
  */
-export function useGuardSteps(form: FormState) {
+export function useGuardSteps(form: FormState, open: boolean, recordKey: unknown) {
   const identity = guardIdentity(form);
-  const [shown, setShown] = React.useState<{ identity: string; conflict: DuplicateConflict } | null>(null);
-  const [acknowledged, setAcknowledged] = React.useState<string[]>([]);
-  const [links, setLinks] = React.useState<{ identity: string; links: GuardAnswers["links"] }>({
-    identity: "",
-    links: [],
-  });
-
-  const conflict = shown?.identity === identity ? shown.conflict : null;
-  const answers: GuardAnswers = {
-    acknowledged,
-    links: links.identity === identity ? links.links : [],
-  };
+  const [state, setState] = useDialogForm<GuardState>(() => GUARD_EMPTY, open, recordKey);
+  const { conflict, answers } = guardView(state, identity);
+  const dispatch = (a: GuardAction) => setState((s) => guardReducer(s, a));
+  const block = guardBlock(conflict, answers.links);
 
   return {
     conflict,
     answers,
-    block: guardBlock(conflict, answers.links),
+    block,
+    /** The `patients.duplicate.*` key of the reason shown with `block` (blocked always comes with one). */
+    reasonKey: BLOCK_REASON[block ?? "none"],
     /** onError of the save: true when the error was one of the guard's 409s (now on screen). */
     onError(err: unknown): boolean {
       const c = duplicateConflict(err);
       if (!c) return false;
-      setShown({ identity, conflict: c });
+      dispatch({ type: "conflict", conflict: c, identity });
       return true;
     },
-    link(relatedPatientId: string, relationTypeId: string) {
-      const next = mergeAnswers(answers, { acknowledged: [], links: [{ relatedPatientId, relationTypeId }] });
-      setLinks({ identity, links: next.links });
-    },
+    link: (relatedPatientId: string, relationTypeId: string) =>
+      dispatch({ type: "link", relatedPatientId, relationTypeId, identity }),
+    unlink: (relatedPatientId: string) => dispatch({ type: "unlink", relatedPatientId, identity }),
     /** «Es otra persona»: confirms every shown match; returns the answers to send right away. */
     acknowledgeShown(): GuardAnswers {
-      const next = mergeAnswers(answers, acknowledgeAll(conflict?.matches ?? []));
-      setAcknowledged(next.acknowledged);
-      return next;
+      const next = guardReducer(state, { type: "acknowledgeShown", identity });
+      setState(() => next);
+      return guardView(next, identity).answers;
     },
-    reset() {
-      setShown(null);
-      setAcknowledged(NO_ANSWERS.acknowledged);
-      setLinks({ identity: "", links: [] });
-    },
+    reset: () => dispatch({ type: "reset" }),
   };
 }

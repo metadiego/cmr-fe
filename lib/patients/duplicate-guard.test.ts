@@ -7,8 +7,11 @@ import {
   duplicateCheckInput,
   duplicateCheckKey,
   duplicateConflict,
+  GUARD_EMPTY,
   guardBlock,
   guardIdentity,
+  guardReducer,
+  guardView,
   guardPayload,
   liveCheckRequest,
   mergeAnswers,
@@ -346,7 +349,7 @@ test("guardIdentity changes with names and phones only", () => {
   assert.notEqual(guardIdentity(a), guardIdentity({ ...a, telefono: "3" }))
 })
 
-test("guardBlock: refused blocks, needs-link blocks until every relation is chosen", () => {
+test("guardBlock: refused and possible block, needs-link blocks until every relation is chosen", () => {
   assert.equal(guardBlock(null, []), null)
   assert.equal(
     guardBlock({ code: "refused", matches: [match("a", "refuse")], total: 1 }, []),
@@ -362,10 +365,10 @@ test("guardBlock: refused blocks, needs-link blocks until every relation is chos
     guardBlock(needs, [{ relatedPatientId: "a", relationTypeId: "r" }]),
     null
   )
-  // a possible duplicate never blocks the save button (its own button re-sends)
+  // a possible duplicate holds the footer Save: only «Es otra persona, guardar» can move it on
   assert.equal(
     guardBlock({ code: "possible", matches: [match("a", "warn-name")], total: 1 }, []),
-    null
+    "possible"
   )
 })
 
@@ -395,4 +398,70 @@ test("phoneTail shows only the last four digits", () => {
   assert.equal(phoneTail("1234"), "…1234")
   assert.equal(phoneTail(null), null)
   assert.equal(phoneTail(""), null)
+})
+
+const ID1 = "id-1"
+const ID2 = "id-2"
+const possible = (ids: string[]) => ({
+  code: "possible" as const,
+  matches: ids.map((id) => match(id, "warn-phone")),
+  total: ids.length,
+})
+
+test("guardReducer: a 409 is shown for the identity it answered; a new 409 replaces it", () => {
+  let s = guardReducer(GUARD_EMPTY, { type: "conflict", conflict: possible(["a"]), identity: ID1 })
+  assert.deepEqual(guardView(s, ID1).conflict?.matches.map((m) => m.id), ["a"])
+  // another name/phone → the panel is stale
+  assert.equal(guardView(s, ID2).conflict, null)
+  s = guardReducer(s, { type: "conflict", conflict: possible(["b"]), identity: ID1 })
+  assert.deepEqual(guardView(s, ID1).conflict?.matches.map((m) => m.id), ["b"])
+})
+
+test("guardReducer: acknowledgements accumulate and survive a name/phone change", () => {
+  let s = guardReducer(GUARD_EMPTY, { type: "conflict", conflict: possible(["a"]), identity: ID1 })
+  s = guardReducer(s, { type: "acknowledgeShown", identity: ID1 })
+  s = guardReducer(s, { type: "conflict", conflict: possible(["b"]), identity: ID1 })
+  s = guardReducer(s, { type: "acknowledgeShown", identity: ID1 })
+  assert.deepEqual(guardView(s, ID1).answers.acknowledged, ["a", "b"])
+  assert.deepEqual(guardView(s, ID2).answers.acknowledged, ["a", "b"])
+  // nothing shown for this identity → nothing new is acknowledged
+  s = guardReducer(s, { type: "acknowledgeShown", identity: ID2 })
+  assert.deepEqual(guardView(s, ID2).answers.acknowledged, ["a", "b"])
+})
+
+test("guardReducer: links belong to the identity they were chosen for", () => {
+  let s = guardReducer(GUARD_EMPTY, { type: "link", relatedPatientId: "a", relationTypeId: "r1", identity: ID1 })
+  s = guardReducer(s, { type: "link", relatedPatientId: "b", relationTypeId: "r2", identity: ID1 })
+  s = guardReducer(s, { type: "link", relatedPatientId: "a", relationTypeId: "r3", identity: ID1 })
+  assert.deepEqual(guardView(s, ID1).answers.links, [
+    { relatedPatientId: "a", relationTypeId: "r3" },
+    { relatedPatientId: "b", relationTypeId: "r2" },
+  ])
+  // name/phones changed → those links are not sent
+  assert.deepEqual(guardView(s, ID2).answers.links, [])
+  // a link chosen for the new identity starts a fresh list
+  s = guardReducer(s, { type: "link", relatedPatientId: "c", relationTypeId: "r1", identity: ID2 })
+  assert.deepEqual(guardView(s, ID2).answers.links, [{ relatedPatientId: "c", relationTypeId: "r1" }])
+  assert.deepEqual(guardView(s, ID1).answers.links, [])
+})
+
+test("guardReducer: unlink clears a chosen relation", () => {
+  let s = guardReducer(GUARD_EMPTY, { type: "link", relatedPatientId: "a", relationTypeId: "r1", identity: ID1 })
+  s = guardReducer(s, { type: "link", relatedPatientId: "b", relationTypeId: "r1", identity: ID1 })
+  s = guardReducer(s, { type: "unlink", relatedPatientId: "a", identity: ID1 })
+  assert.deepEqual(guardView(s, ID1).answers.links, [{ relatedPatientId: "b", relationTypeId: "r1" }])
+  // unlinking something never linked is a no-op
+  assert.deepEqual(guardReducer(s, { type: "unlink", relatedPatientId: "zz", identity: ID1 }), s)
+})
+
+test("guardReducer: reset empties everything and inputs are not mutated", () => {
+  const before = guardReducer(GUARD_EMPTY, { type: "conflict", conflict: possible(["a"]), identity: ID1 })
+  const snapshot = JSON.stringify(before)
+  const after = guardReducer(before, { type: "acknowledgeShown", identity: ID1 })
+  assert.equal(JSON.stringify(before), snapshot)
+  assert.deepEqual(guardReducer(after, { type: "reset" }), GUARD_EMPTY)
+  assert.deepEqual(guardView(GUARD_EMPTY, ID1), {
+    conflict: null,
+    answers: { acknowledged: [], links: [] },
+  })
 })

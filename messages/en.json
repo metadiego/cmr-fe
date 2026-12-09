@@ -1569,7 +1569,9 @@
         "needs-family-link": "Relative",
         "warn-phone": "Same phone",
         "warn-name": "Similar name"
-      }
+      },
+      "noRelation": "No relation",
+      "blockPossible": "If it is another person, press «It is another person, save»; if it is the same patient, use their record."
     },
     "relation": {
       "child": "Child",

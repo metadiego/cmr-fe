@@ -179,24 +179,112 @@ export function acknowledgeAll(matches: DuplicateMatch[]): GuardAnswers {
   return { acknowledged: matches.map((m) => m.id), links: [] }
 }
 
-export type GuardBlock = "refused" | "needsLink" | null
+export type GuardBlock = "refused" | "needsLink" | "possible" | null
 
 /**
- * Why the save button is held after a 409: a refused duplicate (the person must change the name or
- * use the existing patient) or a family link still to choose. A possible duplicate never blocks: its
- * own button re-sends.
+ * Why the footer Save is held after a 409 (each comes with its reason on screen): a refused duplicate
+ * (change the name or use the existing patient), a family link still to choose, or a possible
+ * duplicate (the same data can only get the same 409: «Es otra persona, guardar» is the way on).
  */
 export function guardBlock(
   conflict: DuplicateConflict | null,
   links: GuardLink[]
 ): GuardBlock {
   if (conflict?.code === "refused") return "refused"
+  if (conflict?.code === "possible") return "possible"
   if (
     conflict?.code === "needs-link" &&
     missingRelations(conflict.matches, links).length
   )
     return "needsLink"
   return null
+}
+
+/**
+ * The 409 steps' state. The shown 409 and the chosen links are tied to the `guardIdentity` (names +
+ * phones) they were answered for: the BE adds every link it is sent, so a link chosen for one name
+ * must not ride on a save of another. Acknowledgements accumulate and stay (the BE keeps honouring
+ * them). The form resets this on every open and on another patient.
+ */
+export interface GuardState {
+  shown: { identity: string; conflict: DuplicateConflict } | null
+  acknowledged: string[]
+  links: { identity: string; links: GuardLink[] }
+}
+
+export const GUARD_EMPTY: GuardState = {
+  shown: null,
+  acknowledged: [],
+  links: { identity: "", links: [] },
+}
+
+export type GuardAction =
+  | { type: "conflict"; conflict: DuplicateConflict; identity: string }
+  | {
+      type: "link"
+      relatedPatientId: string
+      relationTypeId: string
+      identity: string
+    }
+  | { type: "unlink"; relatedPatientId: string; identity: string }
+  | { type: "acknowledgeShown"; identity: string }
+  | { type: "reset" }
+
+/** What the form shows and sends for the current names and phones. */
+export function guardView(
+  s: GuardState,
+  identity: string
+): { conflict: DuplicateConflict | null; answers: GuardAnswers } {
+  return {
+    conflict: s.shown?.identity === identity ? s.shown.conflict : null,
+    answers: {
+      acknowledged: s.acknowledged,
+      links: s.links.identity === identity ? s.links.links : [],
+    },
+  }
+}
+
+export function guardReducer(s: GuardState, a: GuardAction): GuardState {
+  switch (a.type) {
+    case "reset":
+      return GUARD_EMPTY
+    case "conflict":
+      return { ...s, shown: { identity: a.identity, conflict: a.conflict } }
+    case "link": {
+      const { answers } = guardView(s, a.identity)
+      const next = mergeAnswers(answers, {
+        acknowledged: [],
+        links: [
+          {
+            relatedPatientId: a.relatedPatientId,
+            relationTypeId: a.relationTypeId,
+          },
+        ],
+      })
+      return { ...s, links: { identity: a.identity, links: next.links } }
+    }
+    case "unlink": {
+      const current = guardView(s, a.identity).answers.links
+      if (!current.some((l) => l.relatedPatientId === a.relatedPatientId))
+        return s
+      return {
+        ...s,
+        links: {
+          identity: a.identity,
+          links: current.filter((l) => l.relatedPatientId !== a.relatedPatientId),
+        },
+      }
+    }
+    case "acknowledgeShown": {
+      const { conflict, answers } = guardView(s, a.identity)
+      if (!conflict) return s
+      return {
+        ...s,
+        acknowledged: mergeAnswers(answers, acknowledgeAll(conflict.matches))
+          .acknowledged,
+      }
+    }
+  }
 }
 
 /** The relations a picker offers: active ones, in the catalogue's `sortOrder`. */

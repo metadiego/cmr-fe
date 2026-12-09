@@ -17,6 +17,7 @@ import {
   type GuardLink,
 } from "@/lib/patients/duplicate-guard";
 import { useResource } from "@/hooks/use-resource";
+import { ErrorState } from "@/components/kit/panel";
 import { StatusBadge } from "@/components/kit/status-badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -25,6 +26,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 // The duplicate guard inside the shared patient form (docs/specs/patient-duplicate-guard-handoff-fe.md):
 // the live list while typing, or, after a save answered 409, the step that 409 asks for. Render only;
 // the decisions are in lib/patients/duplicate-guard.ts and the state in hooks/use-duplicate-check.ts.
+
+// Value of the «Sin relación» option of an optional relation (never a relation type id: those are uuids).
+const NO_RELATION = "none";
 
 const TITLE_KEY = {
   refused: "refused",
@@ -43,6 +47,7 @@ export function DuplicateGuardPanel({
   conflict,
   links,
   onLink,
+  onUnlink,
   onAcknowledge,
   acknowledgeDisabled,
   onPick,
@@ -51,6 +56,7 @@ export function DuplicateGuardPanel({
   conflict: DuplicateConflict | null;
   links: GuardLink[];
   onLink: (relatedPatientId: string, relationTypeId: string) => void;
+  onUnlink: (relatedPatientId: string) => void;
   /** «Es otra persona, guardar»: acknowledge every shown match and save again. */
   onAcknowledge: () => void;
   acknowledgeDisabled: boolean;
@@ -64,6 +70,7 @@ export function DuplicateGuardPanel({
         conflict={conflict}
         links={links}
         onLink={onLink}
+        onUnlink={onUnlink}
         onAcknowledge={onAcknowledge}
         acknowledgeDisabled={acknowledgeDisabled}
         onPick={onPick}
@@ -84,6 +91,7 @@ function ConflictStep({
   conflict,
   links,
   onLink,
+  onUnlink,
   onAcknowledge,
   acknowledgeDisabled,
   onPick,
@@ -91,6 +99,7 @@ function ConflictStep({
   conflict: DuplicateConflict;
   links: GuardLink[];
   onLink: (relatedPatientId: string, relationTypeId: string) => void;
+  onUnlink: (relatedPatientId: string) => void;
   onAcknowledge: () => void;
   acknowledgeDisabled: boolean;
   onPick?: (id: string) => Promise<void>;
@@ -102,7 +111,7 @@ function ConflictStep({
   // The relation catalogue is only needed where a relation can be chosen.
   const wantsRelations =
     code === "needs-link" || (code === "possible" && matches.some((m) => m.rule === "warn-phone"));
-  const { state: relState } = useResource<RelationType[] | null>(
+  const { state: relState, reload: reloadRelations } = useResource<RelationType[] | null>(
     () => (wantsRelations ? listRelationTypes() : Promise.resolve(null)),
     [wantsRelations],
   );
@@ -133,7 +142,8 @@ function ConflictStep({
           matches={matches}
           total={conflict.total}
           renderExtra={(m) => {
-            const linkable = m.rule === "needs-family-link" || (code === "possible" && m.rule === "warn-phone");
+            const required = m.rule === "needs-family-link";
+            const linkable = required || (code === "possible" && m.rule === "warn-phone");
             return (
               <>
                 {code === "refused" && onPick && (
@@ -144,19 +154,19 @@ function ConflictStep({
                 {linkable && code !== "refused" && (
                   <div className="w-full">
                     <Select
-                      value={links.find((l) => l.relatedPatientId === m.id)?.relationTypeId}
-                      onValueChange={(v) => onLink(m.id, v)}
+                      // An optional relation can be taken back: a mis-click must not become a real family link.
+                      value={links.find((l) => l.relatedPatientId === m.id)?.relationTypeId ?? (required ? undefined : NO_RELATION)}
+                      onValueChange={(v) => (v === NO_RELATION ? onUnlink(m.id) : onLink(m.id, v))}
                       disabled={relState.kind !== "ok"}
                     >
                       <SelectTrigger
                         className="w-full sm:w-64"
-                        aria-label={m.rule === "needs-family-link" ? t("relationLabel") : t("relationOptional")}
+                        aria-label={required ? t("relationLabel") : t("relationOptional")}
                       >
-                        <SelectValue
-                          placeholder={m.rule === "needs-family-link" ? t("relationLabel") : t("relationOptional")}
-                        />
+                        <SelectValue placeholder={required ? t("relationLabel") : t("relationOptional")} />
                       </SelectTrigger>
                       <SelectContent>
+                        {!required && <SelectItem value={NO_RELATION}>{t("noRelation")}</SelectItem>}
                         {relations.map((r) => (
                           <SelectItem key={r.id} value={r.id}>
                             {relationLabel(r)}
@@ -165,7 +175,12 @@ function ConflictStep({
                       </SelectContent>
                     </Select>
                     {relState.kind === "fail" && (
-                      <p className="mt-1 text-xs text-destructive">{t("relationsFailed")}</p>
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <ErrorState message={t("relationsFailed")} />
+                        <Button type="button" size="sm" variant="outline" onClick={reloadRelations}>
+                          {tRoot("common.retry")}
+                        </Button>
+                      </div>
                     )}
                   </div>
                 )}
