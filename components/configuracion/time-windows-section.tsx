@@ -57,7 +57,11 @@ export function TimeWindowsSection({ centroId, centerId, puedeEscribir }: { cent
     [resources.state],
   );
   const [picked, setPicked] = React.useState<string | null>(null);
-  const resource = rooms.find((r) => r.id === picked) ?? rooms.find((r) => r.kind === "room") ?? rooms[0] ?? null;
+  // Opens on the resource that already has windows (Bayamón's laser rooms), else the first room.
+  const allWindows = useResource<TimeWindow[]>(() => listTimeWindows(null, false, centroId), [centroId]);
+  const withWindows = allWindows.state.kind === "ok" ? new Set(allWindows.state.data.map((w) => w.resourceId)) : new Set<string>();
+  const resource =
+    rooms.find((r) => r.id === picked) ?? rooms.find((r) => withWindows.has(r.id)) ?? rooms.find((r) => r.kind === "room") ?? rooms[0] ?? null;
   const [showRetired, setShowRetired] = React.useState(false);
   const windows = useResource<TimeWindow[]>(
     () => (resource ? listTimeWindows(resource.id, showRetired, centroId) : Promise.resolve([])),
@@ -84,7 +88,7 @@ export function TimeWindowsSection({ centroId, centerId, puedeEscribir }: { cent
     await toggle.submit(w);
   }
 
-  if (resources.state.kind === "loading") return <LoadingPanel rows={3} />;
+  if (resources.state.kind === "loading" || allWindows.state.kind === "loading") return <LoadingPanel rows={3} />;
   if (resources.state.kind === "fail") return <ErrorState message={resources.state.message} />;
   if (!resource) return <EmptyState bare>{t("noResources")}</EmptyState>;
 

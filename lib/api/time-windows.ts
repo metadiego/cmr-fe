@@ -43,8 +43,10 @@ function asArray<T>(res: unknown): T[] {
   return Array.isArray(items) ? (items as T[]) : [];
 }
 
-export async function listTimeWindows(resourceId: string, includeInactive: boolean, centroId?: string): Promise<TimeWindow[]> {
-  const sp = new URLSearchParams({ resourceId, includeInactive: String(includeInactive) });
+/** Without `resourceId`, every window of the clinic (verified live). */
+export async function listTimeWindows(resourceId: string | null, includeInactive: boolean, centroId?: string): Promise<TimeWindow[]> {
+  const sp = new URLSearchParams({ includeInactive: String(includeInactive) });
+  if (resourceId) sp.set("resourceId", resourceId);
   return asArray<TimeWindow>(await apiFetch(`/resources/time-windows?${sp.toString()}`, {}, centroId));
 }
 
