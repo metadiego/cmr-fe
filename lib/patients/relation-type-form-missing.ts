@@ -4,19 +4,25 @@
 export const SLUG_PATTERN = /^[a-z0-9_-]+$/
 const WHOLE_NUMBER = /^-?\d+$/
 
-export type RelationTypeField = "slug" | "labelKey" | "inverseSlug"
+export type RelationTypeField = "slug" | "labelKey" | "inverseSlug" | "sortOrder"
 
-/** Required fields still empty, in on-screen order. The slug is fixed after creation. */
+/**
+ * Required fields still empty, in on-screen order. The slug is fixed after creation. The sort order is
+ * optional on create (the BE default applies) but required on edit: a cleared value would be dropped
+ * and the save would succeed with no change.
+ */
 export function relationTypeMissing(s: {
   isNew: boolean
   slug: string
   labelKey: string
   inverseSlug: string
+  sortOrder?: string
 }): RelationTypeField[] {
   const out: RelationTypeField[] = []
   if (s.isNew && !s.slug.trim()) out.push("slug")
   if (!s.labelKey.trim()) out.push("labelKey")
   if (!s.inverseSlug) out.push("inverseSlug")
+  if (!s.isNew && !(s.sortOrder ?? "").trim()) out.push("sortOrder")
   return out
 }
 

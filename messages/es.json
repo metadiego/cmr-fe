@@ -1623,9 +1623,11 @@
       "chooseInverse": "Elige la inversa",
       "inverseSelf": "{slug} (esta misma)",
       "sortOrder": "Orden",
-      "sortOrderHint": "Los números menores salen primero en las listas. Opcional.",
+      "sortOrderHint": "Los números menores salen primero en las listas. Opcional al crear.",
       "sortOrderInvalid": "El orden debe ser un número entero.",
       "active": "Activa",
+      "actions": "Acciones",
+      "status": { "active": "Activa", "inactive": "Inactiva" },
       "created": "Relación creada.",
       "updated": "Relación actualizada."
     },

@@ -24,7 +24,7 @@ test("relationTypeMissing: on create an empty slug is listed, in screen order", 
 })
 
 test("relationTypeMissing: on edit the slug is never required", () => {
-  assert.deepEqual(relationTypeMissing({ ...full, isNew: false, slug: "" }), [])
+  assert.deepEqual(relationTypeMissing({ ...full, isNew: false, slug: "", sortOrder: "10" }), [])
 })
 
 test("relationTypeMissing: an INVALID slug is not missing (it is a reason)", () => {
@@ -61,4 +61,26 @@ test("inverseOptions: existing slugs plus the one being created, once, sorted", 
   assert.deepEqual(inverseOptions(["parent", "child"], "parent"), ["child", "parent"])
   assert.deepEqual(inverseOptions(["parent"], ""), ["parent"])
   assert.deepEqual(inverseOptions(["parent"], "Bad Slug"), ["parent"])
+})
+
+test("relationTypeReason: uppercase letters alone make the slug invalid", () => {
+  assert.equal(relationTypeReason({ isNew: true, slug: "GreatAunt" }), "slug")
+})
+
+test("relationTypeMissing: a label key of only spaces is missing", () => {
+  assert.deepEqual(relationTypeMissing({ ...full, labelKey: "   " }), ["labelKey"])
+})
+
+test("relationTypeReason: slug and sort order both invalid reports the slug first", () => {
+  assert.equal(relationTypeReason({ isNew: true, slug: "Bad Slug", sortOrder: "x" }), "slug")
+})
+
+test("inverseOptions: the creating slug is trimmed before it is offered", () => {
+  assert.deepEqual(inverseOptions(["parent"], "  spouse "), ["parent", "spouse"])
+})
+
+test("relationTypeMissing: on edit an empty sort order is missing; on create it is optional", () => {
+  assert.deepEqual(relationTypeMissing({ ...full, isNew: false, sortOrder: " " }), ["sortOrder"])
+  assert.deepEqual(relationTypeMissing({ ...full, isNew: false, sortOrder: "0" }), [])
+  assert.deepEqual(relationTypeMissing({ ...full, isNew: true, sortOrder: "" }), [])
 })

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Add01Icon } from "@hugeicons/core-free-icons";
+import { Add01Icon, MoreHorizontalIcon } from "@hugeicons/core-free-icons";
 
 import {
   createRelationType,
@@ -24,12 +24,15 @@ import { ConfigGuard } from "@/components/configuracion/config-guard";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FormSheet } from "@/components/kit/form-sheet";
 import { Field } from "@/components/kit/field";
 import { useSubmit } from "@/components/kit/use-submit";
 import { useDialogForm } from "@/components/kit/use-dialog-form";
+import { RequiredLegend } from "@/components/kit/required-mark";
+import { StatusBadge } from "@/components/kit/status-badge";
 import { EmptyState, ErrorState, LoadingPanel, Panel, RecordTable, Td, Th } from "@/components/kit/panel";
 
 // Catalogue of family relation types (BE: /patients/relation-types). Global, not per center. No hard
@@ -68,7 +71,7 @@ export default function RelationTypesPage() {
                     <Th>{t("colInverse")}</Th>
                     <Th right>{t("colOrder")}</Th>
                     <Th>{t("colActive")}</Th>
-                    <Th />
+                    <Th><span className="sr-only">{t("actions")}</span></Th>
                   </>
                 }
               >
@@ -124,12 +127,22 @@ function RelationRow({
       <Td>{item.inverseSlug}</Td>
       <Td className="text-right tabular-nums">{item.sortOrder}</Td>
       <Td>
-        <Switch checked={item.active} disabled={submitting} onCheckedChange={(v) => submit(v)} aria-label={t("active")} />
+        <div className="flex items-center gap-3">
+          <Switch checked={item.active} disabled={submitting} onCheckedChange={(v) => submit(v)} aria-label={t("active")} />
+          <StatusBadge kind="relationType" value={item.active ? "active" : "inactive"} />
+        </div>
       </Td>
       <Td className="text-right">
-        <Button variant="outline" size="sm" onClick={onEdit}>
-          {t("edit")}
-        </Button>
+        <DropdownMenu modal={false}>
+          <DropdownMenuTrigger asChild>
+            <Button size="icon-sm" variant="ghost" aria-label={t("actions")} title={t("actions")}>
+              <HugeiconsIcon icon={MoreHorizontalIcon} strokeWidth={2} />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={onEdit}>{t("edit")}</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </Td>
     </tr>
   );
@@ -161,7 +174,7 @@ function RelationFormSheet({
   );
   const labelKey = f.labelKey ?? defaultLabelKey(f.slug);
 
-  const missing = relationTypeMissing({ isNew, slug: f.slug, labelKey, inverseSlug: f.inverseSlug }).map((k) => t(k));
+  const missing = relationTypeMissing({ isNew, slug: f.slug, labelKey, inverseSlug: f.inverseSlug, sortOrder: f.sortOrder }).map((k) => t(k));
   const reasonKey = relationTypeReason({ isNew, slug: f.slug, sortOrder: f.sortOrder });
   const reason = reasonKey === "slug" ? t("slugInvalid") : reasonKey === "sortOrder" ? t("sortOrderInvalid") : null;
   const slug = f.slug.trim();
@@ -189,6 +202,7 @@ function RelationFormSheet({
       missing={missing}
       reason={reason}
       submitting={submitting}
+      extra={isNew ? <RequiredLegend className="text-xs text-muted-foreground sm:mr-auto" /> : undefined}
       onSubmit={() => submit()}
     >
       <Field label={t("slug")} htmlFor="rt-slug" hint={t("slugHint")} required={isNew}>
@@ -225,7 +239,7 @@ function RelationFormSheet({
         </Select>
       </Field>
 
-      <Field label={t("sortOrder")} htmlFor="rt-order" hint={t("sortOrderHint")}>
+      <Field label={t("sortOrder")} htmlFor="rt-order" hint={t("sortOrderHint")} required={!isNew}>
         <Input
           id="rt-order"
           aria-describedby="rt-order-hint"
