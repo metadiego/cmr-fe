@@ -160,6 +160,10 @@ export const NAV_MANIFEST: NavEntry[] = [
   // de prioridad (components/clientes/priority-flags-badges.tsx), no por el menú lateral. Cuando el
   // BE siembre `menu_items` para esto, confirmar la clave real aquí (handoff pendiente a BE).
   { clave: "config-prioridad-flags", route: "/configuration/priority-flags", group: "configuration", order: 13.5 },
+  // FE-side key: the BE has no `menu_items` row for this screen yet. It is reached from the «Catalogue»
+  // link in the family dialog on the patient record (components/clientes/ficha-family-add-dialog.tsx),
+  // not from the side menu. When the BE seeds a row, confirm the real key here.
+  { clave: "config-relation-types", route: "/configuration/relation-types", group: "configuration", order: 13.7 },
   // "resources" sigue siendo su propio renglón del menú (clave real del catálogo del BE — quitarla
   // de aquí sin tocar la fila en el BE la manda a un bucket huérfano, no la borra). Ahora TAMBIÉN
   // vive como pestaña de "cupos" (/scheduling/slots), así que las dos rutas llevan a la misma
