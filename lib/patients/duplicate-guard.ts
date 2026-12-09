@@ -78,11 +78,42 @@ export function duplicateCheckKey(
   return JSON.stringify([tenant ?? null, entries])
 }
 
+// Mirrors of the BE's comparisons (cmr-be duplicate-guard/guarded-save.ts `nameValue`,
+// duplicate-rules.ts `phoneDigitsSet`): a name trimmed with inner spaces collapsed; a phone as its last
+// 10 digits, dropped when shorter than 7 or one repeated digit (filler).
+const nameValue = (v: string) => v.trim().replace(/\s+/g, " ")
+const phoneDigits = (v: string) => {
+  const d = v.replace(/\D/g, "").slice(-10)
+  return d.length < 7 || /^(\d)\1*$/.test(d) ? "" : d
+}
+const phoneSet = (f: FormState) =>
+  new Set([f.telefono, f.whatsapp].map(phoneDigits).filter(Boolean))
+
+/**
+ * Whether an edit changes what the BE guard reads on save (`changesGuardedFields`): a name, or the
+ * set of usable phone digits. Birth date and sex alone never run the guard on an edit. The form has no
+ * home/office phone fields; the BE adds the stored ones to both sides, so leaving them out here can at
+ * worst run one extra (advisory) check, never skip one the save would make.
+ */
+export function guardedFieldsChanged(
+  initial: FormState,
+  form: FormState
+): boolean {
+  if (
+    nameValue(initial.nombres) !== nameValue(form.nombres) ||
+    nameValue(initial.apellidos) !== nameValue(form.apellidos)
+  )
+    return true
+  const before = phoneSet(initial)
+  const after = phoneSet(form)
+  return before.size !== after.size || [...after].some((d) => !before.has(d))
+}
+
 /**
  * The live check the form should run now, or null: no center to check in (multi-center create before
- * one is picked), nothing typed, or an edit whose guarded fields (names, birth date, sex, phones) are
- * the stored ones. `sessionHasCenter` false (no active center, or the top bar on «Ambos») → the request
- * names the form's center in `centerIds`.
+ * one is picked), nothing typed, or an edit that changes no name and no phone (the BE does not guard
+ * that save either). `sessionHasCenter` false (no active center, or the top bar on «Ambos») → the
+ * request names the form's center in `centerIds`.
  */
 export function liveCheckRequest(o: {
   form: FormState
@@ -92,13 +123,9 @@ export function liveCheckRequest(o: {
   sessionHasCenter: boolean
 }): { input: DuplicateCheckInput; key: string } | null {
   if (!o.tenant) return null
-  const bare = duplicateCheckInput(o.form)
-  if (!bare) return null
-  if (o.patientId && o.initial) {
-    const before = duplicateCheckInput(o.initial)
-    if (before && duplicateCheckKey(before, null) === duplicateCheckKey(bare, null))
-      return null
-  }
+  if (!duplicateCheckInput(o.form)) return null
+  if (o.patientId && o.initial && !guardedFieldsChanged(o.initial, o.form))
+    return null
   const input = duplicateCheckInput(
     o.form,
     o.patientId,
@@ -107,13 +134,25 @@ export function liveCheckRequest(o: {
   return { input, key: duplicateCheckKey(input, o.tenant) }
 }
 
-/** What a 409 panel is about: changing a name or a phone makes it stale. */
-export function guardIdentity(form: FormState): string {
-  return JSON.stringify(
-    [form.nombres, form.apellidos, form.telefono, form.whatsapp].map((s) =>
-      s.trim()
-    )
-  )
+/**
+ * What a 409 step is about: the center it was checked in and what the guard reads (names, phones, and
+ * birth date and sex, which the warn-name vetoes use). Changing any of them makes the step stale and
+ * drops the links chosen in it. Same in create and edit: an edit's 409 only exists once a name or a
+ * phone changed, and from then on the BE judges it with the birth date and sex too.
+ */
+export function guardIdentity(
+  form: FormState,
+  tenant?: string | null
+): string {
+  return JSON.stringify([
+    tenant ?? null,
+    nameValue(form.nombres),
+    nameValue(form.apellidos),
+    form.telefono.trim(),
+    form.whatsapp.trim(),
+    form.fechaNacimiento,
+    form.sexo,
+  ])
 }
 
 /** The phone that matched, as «…1234» (the BE only ever sends the last four digits). */

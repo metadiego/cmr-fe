@@ -9,6 +9,7 @@ import type { DuplicateCheckResult, DuplicateMatch } from "@/lib/api/patient-dup
 import { listRelationTypes, type RelationType } from "@/lib/api/patient-family";
 import { toastError } from "@/lib/api/errors";
 import { parseDayUTC } from "@/lib/format/fecha";
+import { relationText } from "@/lib/patients/family";
 import {
   activeRelations,
   moreCount,
@@ -116,7 +117,7 @@ function ConflictStep({
     [wantsRelations],
   );
   const relations = relState.kind === "ok" && relState.data ? activeRelations(relState.data) : [];
-  const relationLabel = (r: RelationType) => (tRoot.has(r.labelKey) ? tRoot(r.labelKey) : r.slug);
+  const relationLabel = (r: RelationType) => relationText(r.labelKey, tRoot.has, tRoot) || r.slug;
 
   async function pick(id: string) {
     if (!onPick) return;

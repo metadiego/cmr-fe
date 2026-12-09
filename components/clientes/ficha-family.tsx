@@ -13,7 +13,7 @@ import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
 import { useConfirm } from "@/components/kit/confirm-host";
 import { useSubmit } from "@/components/kit/use-submit";
-import { ErrorState, Panel } from "@/components/kit/panel";
+import { EmptyState, ErrorState, Panel } from "@/components/kit/panel";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -76,10 +76,10 @@ export function FichaFamily({ patientId, centerId }: { patientId: string; center
         </div>
       )}
       {rows && rows.length === 0 && (
-        <div className="px-5 py-4">
-          <p className="text-sm">{t("empty")}</p>
-          <p className="mt-1 text-xs text-muted-foreground">{t("emptyHelp")}</p>
-        </div>
+        <EmptyState>
+          {t("empty")}
+          <span className="mt-1 block text-xs">{t("emptyHelp")}</span>
+        </EmptyState>
       )}
       {rows && rows.length > 0 && (
         <ul className="divide-y divide-border/70">

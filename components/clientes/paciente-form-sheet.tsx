@@ -111,12 +111,11 @@ export function PacienteFormSheet({
   const req = (campo: keyof FormState) => requeridos.has(campo);
 
   // Live duplicate check of the record number, and of the patient itself (names, phones) with its 409 steps.
-  const { recordLimpio, dueno, checkingRecord, recordDisponible, flagOwner, reset: resetRecord } = useRecordNumberCheck({
-    open, record: form.record, tenant, isEdit, own: paciente ? { id: paciente.id, record: paciente.medicalRecordNumber ?? null } : undefined,
-  });
+  const rec = useRecordNumberCheck({ open, record: form.record, tenant, isEdit, own: paciente ?? undefined });
+  const { recordLimpio, dueno, checkingRecord, recordDisponible } = rec;
   const initial = React.useMemo(() => (paciente ? fromPaciente(paciente) : undefined), [paciente]);
   const dup = useDuplicateCheck({ open, form, initial, patientId: paciente?.id, tenant });
-  const guard = useGuardSteps(form, open, paciente?.id);
+  const guard = useGuardSteps(form, open, paciente?.id, tenant, isEdit);
 
   function set<K extends keyof FormState>(k: K, v: FormState[K]) {
     setForm({ [k]: v } as Partial<FormState>);
@@ -131,7 +130,7 @@ export function PacienteFormSheet({
 
   // The form itself resets on open (useDialogForm); these are cleared on every close.
   function resetFormState() {
-    resetRecord();
+    rec.reset();
     dup.reset();
     guard.reset();
     setEmailTouched(false);
@@ -166,9 +165,10 @@ export function PacienteFormSheet({
   };
   const tDup = useTranslations("patients.duplicate");
 
-  // «Usar este paciente» after a refused duplicate: the host gets the EXISTING patient (create only).
+  // «Usar este paciente» (create only): the host gets the EXISTING patient; like save(), its center goes active.
   async function pickExisting(id: string) {
     const existing = await getPaciente(id, tenant);
+    if (effectiveCentro) setActiveCentro(effectiveCentro);
     onSaved(existing);
     resetFormState();
     onOpenChange(false);
@@ -201,7 +201,7 @@ export function PacienteFormSheet({
       if (dueno && typeof dueno === "object" && "firstName" in dueno) {
         // Race fallback: someone took the record between the live check and
         // the save — same big alert, keyed to this tenant+record.
-        flagOwner(dueno);
+        rec.flagOwner(dueno);
         return true;
       }
       // The duplicate guard's 409s: the step is shown in the form, no toast, nothing typed is lost.

@@ -1571,7 +1571,8 @@
         "warn-name": "Similar name"
       },
       "noRelation": "No relation",
-      "blockPossible": "If it is another person, press «It is another person, save»; if it is the same patient, use their record."
+      "blockPossible": "If it is another person, press «It is another person, save»; if it is the same patient, use their record.",
+      "blockRefusedEdit": "This patient already exists: change the name (add JR or SR, or the middle name)."
     },
     "family": {
       "title": "Family",
@@ -1627,7 +1628,10 @@
       "sortOrderInvalid": "The order must be a whole number.",
       "active": "Active",
       "actions": "Actions",
-      "status": { "active": "Active", "inactive": "Inactive" },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
       "created": "Relation created.",
       "updated": "Relation updated."
     },

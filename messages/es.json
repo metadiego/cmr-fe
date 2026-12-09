@@ -1571,7 +1571,8 @@
         "warn-name": "Nombre parecido"
       },
       "noRelation": "Sin relación",
-      "blockPossible": "Si es otra persona, pulsa «Es otra persona, guardar»; si es el mismo paciente, usa su ficha."
+      "blockPossible": "Si es otra persona, pulsa «Es otra persona, guardar»; si es el mismo paciente, usa su ficha.",
+      "blockRefusedEdit": "Este paciente ya existe: cambia el nombre (añade JR o SR, o el segundo nombre)."
     },
     "family": {
       "title": "Familia",
@@ -1627,7 +1628,10 @@
       "sortOrderInvalid": "El orden debe ser un número entero.",
       "active": "Activa",
       "actions": "Acciones",
-      "status": { "active": "Activa", "inactive": "Inactiva" },
+      "status": {
+        "active": "Activa",
+        "inactive": "Inactiva"
+      },
       "created": "Relación creada.",
       "updated": "Relación actualizada."
     },

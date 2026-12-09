@@ -18,7 +18,7 @@ export function useRecordNumberCheck(o: {
   tenant: string | undefined;
   isEdit: boolean;
   /** The edited patient: its own record and id never count as a duplicate. */
-  own?: { id: string; record: string | null };
+  own?: { id: string; medicalRecordNumber?: string | null };
 }) {
   const { open, tenant, isEdit, own } = o;
   const recordLimpio = o.record.trim();
@@ -26,7 +26,7 @@ export function useRecordNumberCheck(o: {
   // No tenant yet (multi-center create): checking unscoped 400s / could accuse a duplicate from another
   // center. recordKey includes the tenant (re-checks on centro change). Own record on edit: nothing to check.
   const needsCheck =
-    open && !!recordLimpio && !!tenant && !(isEdit && recordLimpio === (own?.record ?? ""));
+    open && !!recordLimpio && !!tenant && !(isEdit && recordLimpio === (own?.medicalRecordNumber ?? ""));
   // res null = the check failed (silent: the BE re-validates on save with 409).
   const [recordCheck, setRecordCheck] = React.useState<{ key: string; res: RecordDueno | null } | null>(null);
   React.useEffect(() => {

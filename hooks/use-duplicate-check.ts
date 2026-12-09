@@ -74,6 +74,7 @@ export function useDuplicateCheck(o: {
 
 const BLOCK_REASON = {
   refused: "blockRefused",
+  refusedEdit: "blockRefusedEdit",
   needsLink: "blockNeedsLink",
   possible: "blockPossible",
   none: null,
@@ -85,8 +86,9 @@ const BLOCK_REASON = {
  * another patient by `useDialogForm`, the same way the form itself is, so answers given for one
  * patient can never ride on the next one's save, however the host closes or swaps the sheet.
  */
-export function useGuardSteps(form: FormState, open: boolean, recordKey: unknown) {
-  const identity = guardIdentity(form);
+export function useGuardSteps(form: FormState, open: boolean, recordKey: unknown, tenant: string | undefined, isEdit: boolean) {
+  // The center is part of it: switching center in a multi-center create hides the step and its links.
+  const identity = guardIdentity(form, tenant);
   const [state, setState] = useDialogForm<GuardState>(() => GUARD_EMPTY, open, recordKey);
   const { conflict, answers } = guardView(state, identity);
   const dispatch = (a: GuardAction) => setState((s) => guardReducer(s, a));
@@ -97,7 +99,8 @@ export function useGuardSteps(form: FormState, open: boolean, recordKey: unknown
     answers,
     block,
     /** The `patients.duplicate.*` key of the reason shown with `block` (blocked always comes with one). */
-    reasonKey: BLOCK_REASON[block ?? "none"],
+    // On an edit there is no «Usar este paciente»: the reason only says to change the name.
+    reasonKey: BLOCK_REASON[block === "refused" && isEdit ? "refusedEdit" : (block ?? "none")],
     /** onError of the save: true when the error was one of the guard's 409s (now on screen). */
     onError(err: unknown): boolean {
       const c = duplicateConflict(err);

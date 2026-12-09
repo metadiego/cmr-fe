@@ -14,6 +14,7 @@ import { Field } from "@/components/kit/field";
 import { useDialogForm } from "@/components/kit/use-dialog-form";
 import { useSubmit } from "@/components/kit/use-submit";
 import { PacienteSelect } from "@/components/citas/paciente-select";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 // «Añadir familiar»: the existing patient search + the relation of THIS patient to the other one.
@@ -98,9 +99,9 @@ export function FichaFamilyAddDialog({
         </Link>
       )}
       {f.error && (
-        <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-          {f.error}
-        </p>
+        <Alert variant="destructive">
+          <AlertDescription>{f.error}</AlertDescription>
+        </Alert>
       )}
     </FormDialog>
   );

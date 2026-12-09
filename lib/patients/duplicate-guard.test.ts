@@ -295,58 +295,61 @@ test("liveCheckRequest sends centerIds = [tenant] only when the session has no a
   assert.notEqual(withCenter?.key, other?.key)
 })
 
-test("liveCheckRequest on an edit: sends patientId, skips when no guarded field changed", () => {
+test("liveCheckRequest on an edit: sends patientId, runs only when a name or a phone changed (BE changesGuardedFields)", () => {
   const initial = {
     ...EMPTY,
     nombres: "Ana",
     apellidos: "Test",
     telefono: "7875550101",
+    fechaNacimiento: "1980-01-01",
+    sexo: "femenino" as const,
     email: "a@example.test",
   }
-  // only a non-guarded field changed (email, record) → nothing to check
-  assert.equal(
-    liveCheckRequest({
-      form: { ...initial, email: "b@example.test", record: "99" },
-      initial,
-      patientId: "p1",
-      tenant: "c1",
-      sessionHasCenter: true,
-    }),
-    null
-  )
-  // whitespace only is not a change
-  assert.equal(
-    liveCheckRequest({
-      form: { ...initial, nombres: " Ana " },
-      initial,
-      patientId: "p1",
-      tenant: "c1",
-      sessionHasCenter: true,
-    }),
-    null
-  )
-  const changed = liveCheckRequest({
-    form: { ...initial, telefono: "7875550199" },
-    initial,
-    patientId: "p1",
-    tenant: "c1",
-    sessionHasCenter: true,
-  })
+  const edit = (form: FormState) =>
+    liveCheckRequest({ form, initial, patientId: "p1", tenant: "c1", sessionHasCenter: true })
+  // nothing the BE guards on an edit: email, record, birth date, sex
+  assert.equal(edit({ ...initial, email: "b@example.test", record: "99" }), null)
+  assert.equal(edit({ ...initial, fechaNacimiento: "1981-02-02" }), null)
+  assert.equal(edit({ ...initial, sexo: "masculino" }), null)
+  // a name with other spacing is the same name
+  assert.equal(edit({ ...initial, nombres: " Ana ", apellidos: "Test  " }), null)
+  // the same phone written another way, or moved to the other field, is the same phone set
+  assert.equal(edit({ ...initial, telefono: "(787) 555-0101" }), null)
+  assert.equal(edit({ ...initial, telefono: "", whatsapp: "+1 787 555 0101" }), null)
+  // a filler number is no phone: adding one changes nothing
+  assert.equal(edit({ ...initial, whatsapp: "0000000000" }), null)
+  const changed = edit({ ...initial, telefono: "7875550199" })
   assert.deepEqual(changed?.input, {
     patientId: "p1",
     firstName: "Ana",
     lastName: "Test",
+    dateOfBirth: "1980-01-01",
+    sex: "femenino",
     phone: "7875550199",
   })
+  assert.ok(edit({ ...initial, apellidos: "Test Jr" }))
+  assert.ok(edit({ ...initial, whatsapp: "7875550202" }))
 })
 
-test("guardIdentity changes with names and phones only", () => {
-  const a = { ...EMPTY, nombres: "Ana", telefono: "1" }
-  assert.equal(guardIdentity(a), guardIdentity({ ...a, email: "x", record: "2" }))
-  assert.equal(guardIdentity(a), guardIdentity({ ...a, nombres: " Ana " }))
-  assert.notEqual(guardIdentity(a), guardIdentity({ ...a, apellidos: "Jr" }))
-  assert.notEqual(guardIdentity(a), guardIdentity({ ...a, whatsapp: "2" }))
-  assert.notEqual(guardIdentity(a), guardIdentity({ ...a, telefono: "3" }))
+test("guardIdentity covers names, phones, birth date, sex and the center", () => {
+  const a = { ...EMPTY, nombres: "Ana", telefono: "1", fechaNacimiento: "1980-01-01", sexo: "femenino" as const }
+  const id = guardIdentity(a, "c1")
+  // not guarded: email, record; whitespace in a name is not a change
+  assert.equal(id, guardIdentity({ ...a, email: "x", record: "2" }, "c1"))
+  assert.equal(id, guardIdentity({ ...a, nombres: " Ana " }, "c1"))
+  assert.equal(id, guardIdentity({ ...a, apellidos: "  " }, "c1"))
+  for (const changed of [
+    { ...a, apellidos: "Jr" },
+    { ...a, whatsapp: "2" },
+    { ...a, telefono: "3" },
+    // the warn-name vetoes read birth date and sex: correcting them makes a «possible» step stale
+    { ...a, fechaNacimiento: "1981-01-01" },
+    { ...a, sexo: "masculino" as const },
+  ])
+    assert.notEqual(id, guardIdentity(changed, "c1"))
+  // another center (multi-center create) is another check
+  assert.notEqual(id, guardIdentity(a, "c2"))
+  assert.notEqual(id, guardIdentity(a, undefined))
 })
 
 test("guardBlock: refused and possible block, needs-link blocks until every relation is chosen", () => {
@@ -464,4 +467,18 @@ test("guardReducer: reset empties everything and inputs are not mutated", () => 
     conflict: null,
     answers: { acknowledged: [], links: [] },
   })
+})
+
+test("guardReducer: switching the center of a create hides the step and drops the links", () => {
+  const form = { ...EMPTY, nombres: "Ana", telefono: "7875550101" }
+  const inC1 = guardIdentity(form, "c1")
+  const inC2 = guardIdentity(form, "c2")
+  let s = guardReducer(GUARD_EMPTY, {
+    type: "conflict",
+    conflict: { code: "needs-link", matches: [match("a", "needs-family-link")], total: 1 },
+    identity: inC1,
+  })
+  s = guardReducer(s, { type: "link", relatedPatientId: "a", relationTypeId: "r1", identity: inC1 })
+  assert.equal(guardView(s, inC1).answers.links.length, 1)
+  assert.deepEqual(guardView(s, inC2), { conflict: null, answers: { acknowledged: [], links: [] } })
 })
