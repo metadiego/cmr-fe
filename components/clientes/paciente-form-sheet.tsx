@@ -25,6 +25,7 @@ import {
 import { getMyCentros, type Centro } from "@/lib/api/centers";
 import { usePatientDuplicateGuard } from "@/components/clientes/use-patient-duplicate-guard";
 import { useRecordOwnerCheck } from "@/components/clientes/use-record-owner-check";
+import { PatientSavedDuplicates } from "@/components/clientes/patient-saved-duplicates";
 import { PatientDuplicatePanel } from "@/components/clientes/patient-duplicate-panel";
 import { MedicoSelectField } from "@/components/clientes/medico-select-field";
 import { getActiveCentro, isClinicViewAll, setActiveCentro } from "@/lib/tenant";
@@ -95,23 +96,12 @@ export function PacienteFormSheet({
   const viewAll = isClinicViewAll();
   const effectiveCentro = formCreateClinic({ picked: centroSel, given: defaultCentro, active: getActiveCentro(), centers: centros.map((c) => c.id), viewAll });
   // Tenant every request of THIS form goes to (edit stays in the patient's center).
-  const tenant = isEdit
-    ? (paciente?.clinicId ?? undefined)
-    : effectiveCentro || undefined;
+  const tenant = isEdit ? (paciente?.clinicId ?? undefined) : effectiveCentro || undefined;
 
   // Required fields come from the BE per-center config (nothing hardcoded); the BE enforces on save
   // either way. If the config can't load we mark nothing and let the BE answer with `campos`.
-  const { state: configState } = useResource(
-    () => getConfigAltaPacientes(tenant),
-    [tenant, open],
-  );
-  const requeridos = React.useMemo(
-    () =>
-      new Set(
-        configState.kind === "ok" ? configState.data.requiredFields : [],
-      ),
-    [configState],
-  );
+  const { state: configState } = useResource(() => getConfigAltaPacientes(tenant), [tenant, open]);
+  const requeridos = React.useMemo(() => new Set(configState.kind === "ok" ? configState.data.requiredFields : []), [configState]);
   const req = (campo: keyof FormState) => requeridos.has(campo);
 
   // Live owner check of a typed record number, plus the 409 race fallback (use-record-owner-check).
@@ -120,13 +110,13 @@ export function PacienteFormSheet({
 
   // Duplicate guard (cmr-be #857): live look-alikes and the step a 409 asks for (use-patient-duplicate-guard).
   const dup = usePatientDuplicateGuard({ open, tenant, patientId: paciente?.id, payload: toPayload(form) });
-  async function useExisting(id: string) {
-    const existing = await dup.loadExisting(id);
-    if (!existing) return;
-    onSaved(existing);
-    resetFormState();
+  // Hand a patient to the caller and close (the one just saved, or an existing one picked instead).
+  function finish(p: Paciente) {
+    onSaved(p);
+    resetFormState(); // Radix controlled sheets don't fire onOpenChange for programmatic prop changes
     onOpenChange(false);
   }
+  const useExisting = async (id: string) => { const e = await dup.loadExisting(id); if (e) finish(e); };
 
   function set<K extends keyof FormState>(k: K, v: FormState[K]) {
     setForm({ [k]: v } as Partial<FormState>);
@@ -147,6 +137,7 @@ export function PacienteFormSheet({
   }
 
   function handleOpenChange(next: boolean) {
+    if (!next && dup.saved) return finish(dup.saved.saved); // already saved: the caller still gets it
     if (!next) resetFormState();
     onOpenChange(next);
   }
@@ -187,12 +178,8 @@ export function PacienteFormSheet({
 
   const { submitting, submit } = useSubmit(save, {
     successMessage: isEdit ? t("updated") : t("created"),
-    onSuccess: (saved) => {
-      onSaved(saved);
-      // Radix controlled sheets don't fire onOpenChange for programmatic prop changes: clear here too.
-      resetFormState();
-      onOpenChange(false);
-    },
+    // Saved with duplicateWarnings (cmr-be #865): stay open on the notice; «Continuar» hands it over.
+    onSuccess: (saved) => (!isEdit && dup.afterSave(saved) ? undefined : finish(saved)),
     onError: (err) => {
       // One of the duplicate guard's three 409s: show its step under the fields; the form stays as typed.
       if (dup.takeError(err)) return true;
@@ -216,13 +203,17 @@ export function PacienteFormSheet({
       size="xl"
       title={isEdit ? t("editTitle") : t("createTitle")}
       description={t("help")}
-      onSubmit={() => submit(undefined)}
+      onSubmit={() => (dup.saved ? finish(dup.saved.saved) : submit(undefined))}
+      submitLabel={dup.saved ? t("continue") : undefined}
       submitting={submitting}
-      missing={missingKeys.map(label)}
-      blocked={!!block}
-      reason={block ? blockReason[block] : null}
-      extra={<RequiredLegend className="text-xs text-muted-foreground sm:mr-auto" />}
+      missing={dup.saved ? [] : missingKeys.map(label)}
+      blocked={!dup.saved && !!block}
+      reason={!dup.saved && block ? blockReason[block] : null}
+      extra={!dup.saved && <RequiredLegend className="text-xs text-muted-foreground sm:mr-auto" />}
     >
+      {dup.saved ? (
+        <PatientSavedDuplicates savedId={dup.saved.saved.id} centerId={tenant} matches={dup.saved.matches} total={dup.saved.total} onOpenExisting={useExisting} />
+      ) : (
       <div className="space-y-6 py-4">
         {needsCentro && (
           <Section title={t("sectionCentro")} icon={Building06Icon}>
@@ -439,6 +430,7 @@ export function PacienteFormSheet({
           )}
         </Section>
       </div>
+      )}
     </FormSheet>
   );
 }

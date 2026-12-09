@@ -3,9 +3,9 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { checkPatientDuplicates, listRelationTypes, type DuplicateCheck, type RelationType } from "@/lib/api/patient-duplicates";
+import { checkPatientDuplicates, listRelationTypes, type DuplicateCheck, type DuplicateMatch, type RelationType } from "@/lib/api/patient-duplicates";
 import { getPaciente, type Paciente } from "@/lib/api/pacientes";
-import { duplicateCheckInput, duplicateConflict, type DuplicateConflict } from "@/lib/pacientes/duplicate-guard";
+import { duplicateCheckInput, duplicateConflict, savedDuplicateWarnings, type DuplicateConflict } from "@/lib/pacientes/duplicate-guard";
 import { ApiError } from "@/lib/api/types";
 import { toastError } from "@/lib/api/errors";
 import { useResource } from "@/hooks/use-resource";
@@ -47,6 +47,8 @@ export function usePatientDuplicateGuard({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, key, patientId]);
 
+  // A save that went through with duplicateWarnings (cmr-be #865): the form shows the notice before closing.
+  const [savedState, setSavedState] = React.useState<{ saved: Paciente; matches: DuplicateMatch[]; total: number } | null>(null);
   const [conflictState, setConflictState] = React.useState<{ key: string; c: DuplicateConflict } | null>(null);
   const conflict = conflictState && conflictState.key === key ? conflictState.c : null;
   const { state: relTypes } = useResource<RelationType[]>(
@@ -58,6 +60,14 @@ export function usePatientDuplicateGuard({
     live: liveRes && liveRes.key === key ? liveRes.res : null,
     conflict,
     relationTypes: relTypes.kind === "ok" ? relTypes.data : [],
+    saved: savedState,
+    /** True when the save came back with duplicateWarnings: keep the form open on the notice. */
+    afterSave(saved: Paciente): boolean {
+      const w = savedDuplicateWarnings(saved);
+      if (!w) return false;
+      setSavedState({ saved, ...w });
+      return true;
+    },
     /** True when `err` is one of the guard's 409s (now shown as a step): the form keeps what was typed. */
     takeError(err: unknown): boolean {
       const c = err instanceof ApiError ? duplicateConflict(err) : null;
@@ -76,6 +86,7 @@ export function usePatientDuplicateGuard({
     reset() {
       setLiveRes(null);
       setConflictState(null);
+      setSavedState(null);
     },
   };
 }

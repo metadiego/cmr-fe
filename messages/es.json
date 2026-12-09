@@ -1429,7 +1429,8 @@
       "sinMedico": "Sin médico",
       "otroCentro": "otro centro",
       "idTypeFirst": "Elige primero el tipo de ID",
-      "checkingRecord": "Comprobando el número de récord…"
+      "checkingRecord": "Comprobando el número de récord…",
+      "continue": "Continuar"
     },
     "acciones": "Acciones",
     "tabs": {
@@ -1630,7 +1631,11 @@
       "relation": "Relación",
       "relationPlaceholder": "Elija la relación",
       "saveAsFamily": "Guardar como familiar",
-      "familyMissing": "Falta elegir el familiar y la relación."
+      "familyMissing": "Falta elegir el familiar y la relación.",
+      "savedNotice": "Paciente guardado.",
+      "savedMaybe": "Puede que ya existiera. Si es uno de estos, ábralo; si es su familiar, enlácelo:",
+      "openExisting": "Abrir este paciente",
+      "linked": "Enlazado como familiar"
     },
     "relation": {
       "child": "Hijo/a",
@@ -1640,6 +1645,56 @@
       "grandchild": "Nieto/a",
       "grandparent": "Abuelo/a",
       "other": "Otro"
+    },
+    "family": {
+      "title": "Familia",
+      "add": "Añadir familiar",
+      "empty": "Sin familiares enlazados.",
+      "otherCenter": "Paciente de otro centro",
+      "actions": "Acciones",
+      "remove": "Quitar",
+      "removeTitle": "¿Quitar este enlace familiar?",
+      "removeBody": "Solo se quita el enlace; los dos pacientes siguen igual y se puede volver a añadir.",
+      "removed": "Enlace quitado",
+      "added": "Familiar enlazado",
+      "addTitle": "Añadir familiar",
+      "search": "Buscar paciente",
+      "searchPlaceholder": "Nombre, récord o teléfono",
+      "typeToSearch": "Escriba al menos 2 letras.",
+      "noResults": "Sin resultados.",
+      "relative": "Familiar",
+      "relation": "Relación",
+      "relationHint": "Lo que este paciente es del otro.",
+      "relationPlaceholder": "Elija la relación"
+    },
+    "relationTypes": {
+      "title": "Relaciones familiares",
+      "help": "Las relaciones que se pueden usar al enlazar familiares. Valen para todos los centros; una relación no se borra, se retira.",
+      "add": "Añadir relación",
+      "empty": "No hay relaciones en el catálogo.",
+      "name": "Nombre",
+      "nameHint": "El texto que se ve, o una clave de traducción (p. ej. patients.relation.cousin).",
+      "slug": "Código",
+      "slugHint": "Palabra corta en minúsculas, sin espacios (p. ej. cousin). No se puede cambiar después.",
+      "slugLocked": "El código no se puede cambiar.",
+      "inverse": "Relación inversa",
+      "inverseHint": "El código de la relación vista desde el otro lado (hijo ↔ padre). Si es la misma, repita el código.",
+      "order": "Orden",
+      "orderHint": "Número entero; las de menor número salen primero.",
+      "status": "Estado",
+      "active": "Activa",
+      "retired": "Retirada",
+      "actions": "Acciones",
+      "edit": "Editar",
+      "retire": "Retirar",
+      "restore": "Reactivar",
+      "retireTitle": "¿Retirar esta relación?",
+      "retireBody": "«{name}» deja de ofrecerse al enlazar familiares. Los enlaces que ya la usan se quedan como están y se puede reactivar.",
+      "addTitle": "Nueva relación",
+      "editTitle": "Editar relación",
+      "saved": "Relación guardada",
+      "duplicateSlug": "Ya hay una relación con ese código.",
+      "badOrder": "El orden debe ser un número entero."
     }
   },
   "common": {

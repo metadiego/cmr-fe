@@ -28,3 +28,10 @@ test("a match's name collapses legacy double spaces", () => {
   assert.equal(matchName(m), "EDWIN RAMOS ROMAN");
   assert.equal(matchName({ firstName: null, lastName: null }), "—");
 });
+
+test("after a save (cmr-be #865), duplicateWarnings with matches is a notice; none or empty is nothing", async () => {
+  const { savedDuplicateWarnings } = await import("./duplicate-guard.ts");
+  assert.deepEqual(savedDuplicateWarnings({ id: "n", duplicateWarnings: { matches: [m], total: 3 } }), { matches: [m], total: 3 });
+  assert.equal(savedDuplicateWarnings({ id: "n", duplicateWarnings: { matches: [], total: 0 } }), null);
+  assert.equal(savedDuplicateWarnings({ id: "n" }), null);
+});

@@ -45,3 +45,14 @@ export function duplicateCheckInput(p: { firstName?: string; lastName?: string; 
 export function matchName(m: Pick<DuplicateMatch, "firstName" | "lastName">): string {
   return [m.firstName, m.lastName].filter(Boolean).join(" ").replace(/\s+/g, " ").trim() || "—";
 }
+
+/**
+ * cmr-be #865: a possible duplicate or a needed family link no longer blocks; the patient is saved and the
+ * response carries `duplicateWarnings { matches, total }`. Null when there is nothing to tell.
+ */
+export function savedDuplicateWarnings(saved: unknown): { matches: DuplicateMatch[]; total: number } | null {
+  const w = (saved as { duplicateWarnings?: { matches?: unknown; total?: unknown } | null } | null)?.duplicateWarnings;
+  const matches = Array.isArray(w?.matches) ? (w!.matches as DuplicateMatch[]) : [];
+  if (matches.length === 0) return null;
+  return { matches, total: typeof w?.total === "number" ? (w!.total as number) : matches.length };
+}

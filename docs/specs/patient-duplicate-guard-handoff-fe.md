@@ -34,7 +34,24 @@ Respuesta real, verificada en producción:
 Muestra la lista bajo los campos con nombre, récord, fecha de nacimiento y los últimos 4 del teléfono.
 Cada fila tiene «Abrir / agendar este paciente», que usa el existente en lugar de crear uno.
 
-## 2. Al guardar, los tres 409
+## 2. Al guardar
+
+> **Cambio del 9-dic-2026 (BE PR #865, cuando esté en producción).** Decisión del dueño: «el software
+> tiene que andar solo». Solo `PATIENT_DUPLICATE` sigue siendo 409. Los otros dos códigos dejan de
+> salir: el paciente **se guarda** (201 al crear, 200 al editar) y la respuesta trae, junto al paciente,
+> `duplicateWarnings: { matches, total }` (mismo formato que la verificación; el campo no aparece si no
+> hay avisos). En cada `match`, `rule` dice qué mostrar:
+> - `needs-family-link`: «Mismo teléfono y nombre muy parecido: ¿es familiar?». Ofrecer el paso
+>   «Familiar de» sobre el paciente YA creado: `POST /api/v1/pacientes/:id/familia`
+>   `{ relatedPatientId, relationTypeId }`.
+> - `warn-phone` / `warn-name`: aviso de posible duplicado, con «Abrir este paciente» por si se
+>   equivocaron (el nuevo ya está creado).
+>
+> Nada bloquea. `acknowledgedPatientIds` y `familyLinks` se siguen aceptando: los ids reconocidos no
+> vuelven en `duplicateWarnings`. La tabla de abajo describe el comportamiento ANTERIOR y solo sirve
+> mientras #865 no esté desplegado.
+
+Antes del 9-dic, los tres 409:
 
 El cuerpo del error trae `code`, `labelKey`, `message` y `matches` (mismo formato que arriba).
 

@@ -1429,7 +1429,8 @@
       "sinMedico": "No doctor",
       "otroCentro": "other center",
       "idTypeFirst": "Pick the ID type first",
-      "checkingRecord": "Checking the record number…"
+      "checkingRecord": "Checking the record number…",
+      "continue": "Continue"
     },
     "acciones": "Actions",
     "tabs": {
@@ -1630,7 +1631,11 @@
       "relation": "Relation",
       "relationPlaceholder": "Choose the relation",
       "saveAsFamily": "Save as relative",
-      "familyMissing": "Choose the relative and the relation."
+      "familyMissing": "Choose the relative and the relation.",
+      "savedNotice": "Patient saved.",
+      "savedMaybe": "They may already have existed. If it is one of these, open it; if it is a relative, link it:",
+      "openExisting": "Open this patient",
+      "linked": "Linked as a relative"
     },
     "relation": {
       "child": "Child",
@@ -1640,6 +1645,56 @@
       "grandchild": "Grandchild",
       "grandparent": "Grandparent",
       "other": "Other"
+    },
+    "family": {
+      "title": "Family",
+      "add": "Add relative",
+      "empty": "No linked relatives.",
+      "otherCenter": "Patient of another clinic",
+      "actions": "Actions",
+      "remove": "Remove",
+      "removeTitle": "Remove this family link?",
+      "removeBody": "Only the link goes; both patients stay as they are and it can be added again.",
+      "removed": "Link removed",
+      "added": "Relative linked",
+      "addTitle": "Add relative",
+      "search": "Search patient",
+      "searchPlaceholder": "Name, record or phone",
+      "typeToSearch": "Type at least 2 letters.",
+      "noResults": "No results.",
+      "relative": "Relative",
+      "relation": "Relation",
+      "relationHint": "What this patient is to the other.",
+      "relationPlaceholder": "Choose the relation"
+    },
+    "relationTypes": {
+      "title": "Family relations",
+      "help": "The relations available when linking relatives. They apply to every clinic; a relation is never deleted, it is retired.",
+      "add": "Add relation",
+      "empty": "There are no relations in the catalog.",
+      "name": "Name",
+      "nameHint": "The text shown, or a translation key (e.g. patients.relation.cousin).",
+      "slug": "Code",
+      "slugHint": "A short lowercase word with no spaces (e.g. cousin). It cannot be changed later.",
+      "slugLocked": "The code cannot be changed.",
+      "inverse": "Inverse relation",
+      "inverseHint": "The code of the relation seen from the other side (child ↔ parent). If it is the same, repeat the code.",
+      "order": "Order",
+      "orderHint": "A whole number; lower numbers come first.",
+      "status": "Status",
+      "active": "Active",
+      "retired": "Retired",
+      "actions": "Actions",
+      "edit": "Edit",
+      "retire": "Retire",
+      "restore": "Restore",
+      "retireTitle": "Retire this relation?",
+      "retireBody": "“{name}” is no longer offered when linking relatives. Links that already use it stay as they are, and it can be restored.",
+      "addTitle": "New relation",
+      "editTitle": "Edit relation",
+      "saved": "Relation saved",
+      "duplicateSlug": "There is already a relation with that code.",
+      "badOrder": "The order must be a whole number."
     }
   },
   "common": {
