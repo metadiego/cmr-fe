@@ -333,8 +333,8 @@ function PacienteDetail({
                 <Field label={t("form.aseguradora")} value={p.insurer} />
               </DataCard>
               <FichaPortfolioOwner patientId={p.id} centerId={centroId} />
-              <FichaFamily patientId={p.id} centerId={centroId} />
-              <FichaDuplicateReasons patientId={p.id} centerId={centroId} />
+              <FichaFamily patientId={p.id} />
+              <FichaDuplicateReasons patientId={p.id} />
               <FichaUltimaVisita pacienteId={p.id} />
             </div>
           </div>

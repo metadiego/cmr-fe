@@ -148,8 +148,8 @@ export function guardIdentity(
     tenant ?? null,
     nameValue(form.nombres),
     nameValue(form.apellidos),
-    form.telefono.trim(),
-    form.whatsapp.trim(),
+    // The phones as the BE compares them: one set of usable digits, whatever the formatting or field.
+    [...phoneSet(form)].sort(),
     form.fechaNacimiento,
     form.sexo,
   ])

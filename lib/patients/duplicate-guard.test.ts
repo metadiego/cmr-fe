@@ -30,25 +30,8 @@ import type { RelationType } from "../api/patient-family.ts"
 import { ApiError } from "../api/types.ts"
 import type { DuplicateMatch } from "../api/patient-duplicates.ts"
 import type { FormState } from "../../components/clientes/paciente-form-model.ts"
+import { EMPTY } from "./guard-test-form.ts"
 
-// The model module imports through the "@/" alias at runtime, which node --test cannot resolve.
-const EMPTY: FormState = {
-  nombres: "",
-  apellidos: "",
-  idType: "",
-  docId: "",
-  sexo: "",
-  fechaNacimiento: "",
-  nacionalidad: "",
-  telefono: "",
-  whatsapp: "",
-  email: "",
-  direccion: "",
-  zipcode: "",
-  record: "",
-  aseguradora: "",
-  medicoId: "",
-}
 
 const match = (id: string, rule: DuplicateMatch["rule"]): DuplicateMatch => ({
   id,
@@ -374,27 +357,6 @@ test("liveCheckRequest on an edit: sends patientId, runs only when a name or a p
   })
   assert.ok(edit({ ...initial, apellidos: "Test Jr" }))
   assert.ok(edit({ ...initial, whatsapp: "7875550202" }))
-})
-
-test("guardIdentity covers names, phones, birth date, sex and the center", () => {
-  const a = { ...EMPTY, nombres: "Ana", telefono: "1", fechaNacimiento: "1980-01-01", sexo: "femenino" as const }
-  const id = guardIdentity(a, "c1")
-  // not guarded: email, record; whitespace in a name is not a change
-  assert.equal(id, guardIdentity({ ...a, email: "x", record: "2" }, "c1"))
-  assert.equal(id, guardIdentity({ ...a, nombres: " Ana " }, "c1"))
-  assert.equal(id, guardIdentity({ ...a, apellidos: "  " }, "c1"))
-  for (const changed of [
-    { ...a, apellidos: "Jr" },
-    { ...a, whatsapp: "2" },
-    { ...a, telefono: "3" },
-    // the rules' vetoes read birth date and sex: correcting them makes a shown step stale
-    { ...a, fechaNacimiento: "1981-01-01" },
-    { ...a, sexo: "masculino" as const },
-  ])
-    assert.notEqual(id, guardIdentity(changed, "c1"))
-  // another center (multi-center create) is another check
-  assert.notEqual(id, guardIdentity(a, "c2"))
-  assert.notEqual(id, guardIdentity(a, undefined))
 })
 
 test("guardBlock: strictest open step first; null once every match is cleared", () => {

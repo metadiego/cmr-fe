@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 
-import { familyRow, relationText, withoutPatient } from "./family.ts"
+import { familyRow, mixesCenters, relationText, withoutPatient } from "./family.ts"
 import type { FamilyLink } from "../api/patient-family.ts"
 
 const link = (over: Partial<FamilyLink> = {}): FamilyLink => ({
@@ -54,4 +54,12 @@ test("withoutPatient: drops the current patient and keeps the order", () => {
   const items = [{ id: "a" }, { id: "b" }, { id: "c" }]
   assert.deepEqual(withoutPatient(items, "b"), [{ id: "a" }, { id: "c" }])
   assert.deepEqual(withoutPatient(items, undefined), items)
+})
+
+test("mixesCenters: a result list names each row's center only when the rows come from several", () => {
+  assert.equal(mixesCenters([]), false)
+  assert.equal(mixesCenters([{ clinicId: "c1" }, { clinicId: "c1" }]), false)
+  assert.equal(mixesCenters([{ clinicId: "c1" }, { clinicId: "c2" }]), true)
+  // a row without a center does not make a second center
+  assert.equal(mixesCenters([{ clinicId: "c1" }, { clinicId: null }, {}]), false)
 })

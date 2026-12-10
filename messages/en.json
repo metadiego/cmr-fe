@@ -2038,6 +2038,8 @@
     "bodyMeasurementsUnlinked": "Unlinked measurements",
     "changeLog": "Change history",
     "confirmationPolicies": "Confirmations",
+    "relationTypes": "Family relations",
+    "priorityFlags": "Patient priorities",
     "calendarAbsenceReview": "Absences to review",
     "paymentMethods": "Payment methods",
     "inventory_daily_kardex": "Daily kardex",

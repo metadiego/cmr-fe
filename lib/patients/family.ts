@@ -40,3 +40,11 @@ export function relationText(
 export function withoutPatient<T extends { id: string }>(items: T[], patientId: string | undefined): T[] {
   return patientId ? items.filter((p) => p.id !== patientId) : items
 }
+
+/**
+ * Whether a patient search answered with patients of more than one center (the BE searches every center
+ * the person can read), so each row must say its center: two «María Rivera» are otherwise the same row.
+ */
+export function mixesCenters(items: { clinicId?: string | null }[]): boolean {
+  return new Set(items.map((p) => p.clinicId).filter(Boolean)).size > 1
+}

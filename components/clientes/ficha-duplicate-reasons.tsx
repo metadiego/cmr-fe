@@ -11,12 +11,13 @@ import { ErrorState, Panel } from "@/components/kit/panel";
 // «Comparte teléfono» on the patient record: the reasons written when a patient was saved although
 // another patient has the same phone (cmr-be `patient_duplicate_reasons`; the save form tells staff the
 // reason is kept with their name on both records). Shown only when there is one: most patients have none.
-export function FichaDuplicateReasons({ patientId, centerId }: { patientId: string; centerId?: string }) {
+// Read over every center the person can read, like the record (a readable other patient shows by name).
+export function FichaDuplicateReasons({ patientId }: { patientId: string }) {
   const t = useTranslations("patients.duplicateReasons");
   const format = useFormatter();
   const res = useResource(
-    () => listDuplicateReasons(patientId, centerId ? [centerId] : undefined),
-    [patientId, centerId],
+    () => listDuplicateReasons(patientId),
+    [patientId],
   );
   if (res.state.kind === "loading") return null;
   if (res.state.kind === "fail")
