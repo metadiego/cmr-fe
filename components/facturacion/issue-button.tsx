@@ -21,6 +21,10 @@ interface Props {
   // Resolves to false to abort the issue (e.g. the cashier picked "Corregir" on a warning dialog).
   // Never blocks on its own — only a caller that itself returns false does.
   onBeforeIssue?: () => Promise<boolean>;
+  // cmr-be #870: a line lowered straight to $0 (vs. a 100% discount) only the BE can tell apart from
+  // a genuinely free catalog item — so this case is caught here, reactively, not by the page's own
+  // proactive check. Surfaces the reason selector; the toast with the BE's message still fires too.
+  onCourtesyRequired?: () => void;
 }
 
 // Local calendar day, YYYY-MM-DD: the latest date an invoice may be issued on (backwards only).
@@ -32,7 +36,7 @@ function today(): string {
 // «Emitir». A REOPENED draft (it already has its number) can be re-issued on another day: the date
 // field shows its own date, and only a changed date is sent. The BE checks it fits between the
 // neighbouring numbers and, if not, answers with the range that does — shown as is.
-export function IssueButton({ invoice, invoiceId, centro, disabled, label, run, onBeforeIssue }: Props) {
+export function IssueButton({ invoice, invoiceId, centro, disabled, label, run, onBeforeIssue, onCourtesyRequired }: Props) {
   const t = useTranslations("invoiceReopen");
   const tRoot = useTranslations();
   const reopened = invoice.number != null && invoice.number !== "";
@@ -59,6 +63,7 @@ export function IssueButton({ invoice, invoiceId, centro, disabled, label, run, 
           );
           return;
         }
+        if (err instanceof ApiError && err.code === "COURTESY_REASON_REQUIRED") onCourtesyRequired?.();
         throw err;
       }
     });

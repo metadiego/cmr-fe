@@ -90,8 +90,8 @@ export default function CourtesyReportPage() {
                       }
                     >
                       {data.byReason.map((r, i) => (
-                        <tr key={r.courtesyReasonId ?? `r-${i}`}>
-                          <Td>{r.name ?? t("none")}</Td>
+                        <tr key={r.courtesyReasonId ?? `r-${i}`} className={r.courtesyReasonId ? undefined : "text-muted-foreground italic"}>
+                          <Td>{r.name ?? tRoot("courtesy_reason.unclassified")}</Td>
                           <Td className="text-right tabular-nums">{r.quantity}</Td>
                           <Td className="text-right tabular-nums">{money(r.value)}</Td>
                         </tr>
@@ -163,19 +163,21 @@ export default function CourtesyReportPage() {
                         <Th right>{t("col.quantity")}</Th>
                         <Th right>{t("col.value")}</Th>
                         <Th>{t("col.reason")}</Th>
+                        <Th>{t("col.note")}</Th>
                         <Th>{t("col.createdBy")}</Th>
                       </>
                     }
                   >
                     {data.lines.map((l) => (
-                      <tr key={l.invoiceItemId}>
+                      <tr key={l.invoiceItemId} className={l.classified ? undefined : "text-muted-foreground italic"}>
                         <Td>{l.number ?? "—"}</Td>
                         <Td>{l.date ? formatFechaSolo(l.date) : "—"}</Td>
                         <Td>{l.patientName ?? "—"}</Td>
                         <Td>{l.description ?? "—"}</Td>
                         <Td className="text-right tabular-nums">{l.quantity}</Td>
                         <Td className="text-right tabular-nums">{money(l.value)}</Td>
-                        <Td>{l.reason ?? "—"}</Td>
+                        <Td>{l.classified ? (l.reason ?? "—") : tRoot("courtesy_reason.unclassified")}</Td>
+                        <Td>{l.note ?? "—"}</Td>
                         <Td>{l.createdByName ?? "—"}</Td>
                       </tr>
                     ))}

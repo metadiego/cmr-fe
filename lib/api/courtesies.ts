@@ -44,10 +44,12 @@ export function updateCourtesyReason(id: string, payload: UpdateCourtesyReasonPa
   return apiFetch<CourtesyReason>(`/courtesies/reasons/${id}`, { method: "PUT", body: JSON.stringify(payload) }, centroId);
 }
 
-// Sets (or clears, with null) the invoice's reason — any state but voided. `invoice.update`. The
-// BE accepts an id or the reason's slug; the config/invoice screens always send the id.
-export function setInvoiceCourtesyReason(invoiceId: string, motivoCortesiaId: string | null, centroId?: string): Promise<unknown> {
-  return apiFetch(`/courtesies/invoices/${invoiceId}/reason`, { method: "PUT", body: JSON.stringify({ motivoCortesiaId }) }, centroId);
+// Sets the invoice's reason and/or note — any state but voided. `invoice.update`. The BE accepts an
+// id or the reason's slug; the config/invoice screens always send the id. Either field omitted
+// keeps what the invoice already had (cmr-be #870: SetCourtesyReasonDto, both truly optional).
+export type SetCourtesyReasonPayload = { motivoCortesiaId?: string | null; nota?: string | null };
+export function setInvoiceCourtesyReason(invoiceId: string, payload: SetCourtesyReasonPayload, centroId?: string): Promise<unknown> {
+  return apiFetch(`/courtesies/invoices/${invoiceId}/reason`, { method: "PUT", body: JSON.stringify(payload) }, centroId);
 }
 
 // What was given away at 100% in the issued invoices of the range and centers (`statistics.read`).
@@ -65,6 +67,10 @@ export type CourtesyReportLine = {
   value: number;
   courtesyReasonId: string | null;
   reason: string | null;
+  // cmr-be #870: a 100%/zeroed line with no reason still appears, unclassified — never dropped.
+  classified: boolean;
+  reasonLabelKey: string | null;
+  note: string | null;
   createdBy: string | null;
   createdByName: string | null;
   issuedBy: string | null;

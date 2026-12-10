@@ -4068,6 +4068,8 @@
     "courtesyReason": "Courtesy reason",
     "courtesyReasonHint": "This invoice has a line at 100% discount: say why (courtesy, gift, exoneration…) so it can be measured. No approval: who issued it is already on the invoice.",
     "courtesyReasonPlaceholder": "Pick a reason",
+    "courtesyNote": "Explanation (optional)",
+    "courtesyNoteHint": "Never required, not even with «Other». Max 500 characters.",
     "kit": {
       "abrir": "Components",
       "titulo": "Components of {nombre}",
@@ -8844,13 +8846,16 @@
       "invoice": "Invoice",
       "date": "Date",
       "patient": "Patient",
+      "note": "Note",
       "createdBy": "Created by"
     }
   },
   "courtesy_reason": {
     "cortesia": "Courtesy",
     "regalo": "Gift",
-    "exoneracion": "Exoneration"
+    "exoneracion": "Exoneration",
+    "otro": "Other",
+    "unclassified": "Unclassified"
   },
   "serviceBalance": {
     "title": "Service balance",

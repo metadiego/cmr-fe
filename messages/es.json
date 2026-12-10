@@ -4068,6 +4068,8 @@
     "courtesyReason": "Motivo de cortesía",
     "courtesyReasonHint": "Esta factura tiene una línea al 100% de descuento: di por qué (cortesía, regalo, exoneración…) para poder medirlo. Sin aprobaciones: quién la facturó ya queda en la factura.",
     "courtesyReasonPlaceholder": "Elige un motivo",
+    "courtesyNote": "Explicación (opcional)",
+    "courtesyNoteHint": "Nunca obligatoria, ni con «Otro». Máximo 500 caracteres.",
     "kit": {
       "abrir": "Componentes",
       "titulo": "Componentes de {nombre}",
@@ -8844,13 +8846,16 @@
       "invoice": "Factura",
       "date": "Fecha",
       "patient": "Paciente",
+      "note": "Nota",
       "createdBy": "Creado por"
     }
   },
   "courtesy_reason": {
     "cortesia": "Cortesía",
     "regalo": "Regalo",
-    "exoneracion": "Exoneración"
+    "exoneracion": "Exoneración",
+    "otro": "Otro",
+    "unclassified": "No clasificada"
   },
   "serviceBalance": {
     "title": "Saldo de servicios",

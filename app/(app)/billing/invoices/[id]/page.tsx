@@ -467,6 +467,10 @@ function Editor({
   // invoice can be tagged after the fact too (not only a draft about to be issued).
   const tieneLineaAlCien = serverItems.some((it) => givenAtFullDiscount(it));
   const faltaMotivoCortesia = courtesyReasonRequired(serverItems, factura.courtesyReasonId);
+  // cmr-be #870: a line lowered straight to $0 against a catalog price > 0 also needs a reason, but
+  // only the BE can tell that apart from a genuinely free catalog item (it alone has the price list)
+  // — so that case surfaces the selector reactively, off the 400 at emit, not via `tieneLineaAlCien`.
+  const [forceCourtesy, setForceCourtesy] = React.useState(false);
   // General = sin cita (productos/servicios). Consulta = con cita (ya funciona perfecto → no se
   // toca). Las features del POS general (IVU por ítem, exento, hook de sesiones) SOLO aplican a
   // general; el editor de consulta queda idéntico a antes. Comparten motor, separadas al facturar.
@@ -802,11 +806,12 @@ function Editor({
           <CardSection><div className="rounded-md border border-info/40 bg-info px-4 py-3 text-sm text-info-foreground">{t("sesionesPorEntregar", { n: sesionesPorEntregar })}</div></CardSection>
         )}
 
-        {tieneLineaAlCien && !esAnulada && (
+        {(tieneLineaAlCien || forceCourtesy) && !esAnulada && (
           <CardSection>
             <CourtesyReasonField
               invoiceId={id}
               value={factura.courtesyReasonId}
+              note={factura.courtesyNote}
               centro={centro}
               disabled={busy || !puedeUpdate}
               onSaved={() => run(() => Promise.resolve())}
@@ -836,6 +841,7 @@ function Editor({
               disabled={busy || serverItems.length === 0 || saldo > 0.005 || faltaMotivoCortesia}
               label={saldo > 0.005 ? t("emitFaltaCobrar", { monto: money(saldo) }) : faltaMotivoCortesia ? t("emitFaltaMotivo") : t("emit")}
               onBeforeIssue={avisarSesionesAntesDeEmitir}
+              onCourtesyRequired={() => setForceCourtesy(true)}
             />
           </CardFooter>
           </>
