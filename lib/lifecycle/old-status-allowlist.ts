@@ -31,7 +31,9 @@ export const OLD_STATUS_ALLOWLIST: Readonly<Record<string, OldStatusAllowance>> 
   // 1-dec: 179 -> 185 = the therapy no-show (cmr-be#793): session status, event type and bookingStatus filter.
   // 4-dec: 185 -> 187 = regenerated against prod for the booked-session edit endpoint (cmr-be #838,
   // handoff corregir-cita-agendada); the new hits are elsewhere in the same generated schema, not this feature.
-  "lib/api/schema.d.ts": { reason: "piece 6: schema", hits: 187 },
+  // 10-dec: 187 -> 190 = regenerated against prod for the duplicate-guard types: the BE's repair DTOs
+  // (RepararCitaDto, RepararSesionDto) now list their new-model enums, which spell `no_show` and `triage`.
+  "lib/api/schema.d.ts": { reason: "piece 6: schema", hits: 190 },
   // The live-location response type (`status`, the API contract; its reader `claveUbicacion` decides by
   // group). Also the legacy-availability row state ('pendiente', unrelated).
   "lib/api/pacientes.ts": { reason: "piece 6: schema", hits: 5 },

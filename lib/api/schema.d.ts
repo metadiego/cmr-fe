@@ -4611,6 +4611,350 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/facturas/cita/{citaId}/adicional": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Nueva factura ADICIONAL de consulta para la misma visita. / New ADDITIONAL consultation invoice for the same visit.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/cita/{citaId}/adicional`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Crea SIEMPRE un borrador nuevo ligado a la cita, en la caja de consultas, con el médico de la cita, marcado `isAdditional`. Exige que la visita ya tenga su factura principal (409 INVOICE_ADDITIONAL_NEEDS_MAIN, labelKey invoice.additional.needsMain). La principal y el saldo de consulta no cambian. Se escribe en el centro de la cita; `centerIds` acota dónde se busca. / Always a NEW draft of the visit (consultation cash box, same doctor); the main invoice and the consultation credit are untouched.
+         */
+        post: operations["AdditionalConsultationInvoiceController_create[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/appointment/{citaId}/additional": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Nueva factura ADICIONAL de consulta para la misma visita. / New ADDITIONAL consultation invoice for the same visit.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/appointment/{citaId}/additional`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Crea SIEMPRE un borrador nuevo ligado a la cita, en la caja de consultas, con el médico de la cita, marcado `isAdditional`. Exige que la visita ya tenga su factura principal (409 INVOICE_ADDITIONAL_NEEDS_MAIN, labelKey invoice.additional.needsMain). La principal y el saldo de consulta no cambian. Se escribe en el centro de la cita; `centerIds` acota dónde se busca. / Always a NEW draft of the visit (consultation cash box, same doctor); the main invoice and the consultation credit are untouched.
+         */
+        post: operations["AdditionalConsultationInvoiceController_create[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/cita/{citaId}/adicional": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Nueva factura ADICIONAL de consulta para la misma visita. / New ADDITIONAL consultation invoice for the same visit.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/cita/{citaId}/adicional`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Crea SIEMPRE un borrador nuevo ligado a la cita, en la caja de consultas, con el médico de la cita, marcado `isAdditional`. Exige que la visita ya tenga su factura principal (409 INVOICE_ADDITIONAL_NEEDS_MAIN, labelKey invoice.additional.needsMain). La principal y el saldo de consulta no cambian. Se escribe en el centro de la cita; `centerIds` acota dónde se busca. / Always a NEW draft of the visit (consultation cash box, same doctor); the main invoice and the consultation credit are untouched.
+         */
+        post: operations["AdditionalConsultationInvoiceController_create[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/appointment/{citaId}/additional": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Nueva factura ADICIONAL de consulta para la misma visita. / New ADDITIONAL consultation invoice for the same visit.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/appointment/{citaId}/additional`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Crea SIEMPRE un borrador nuevo ligado a la cita, en la caja de consultas, con el médico de la cita, marcado `isAdditional`. Exige que la visita ya tenga su factura principal (409 INVOICE_ADDITIONAL_NEEDS_MAIN, labelKey invoice.additional.needsMain). La principal y el saldo de consulta no cambian. Se escribe en el centro de la cita; `centerIds` acota dónde se busca. / Always a NEW draft of the visit (consultation cash box, same doctor); the main invoice and the consultation credit are untouched.
+         */
+        post: operations["AdditionalConsultationInvoiceController_create[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/cita/{citaId}/adicional": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Nueva factura ADICIONAL de consulta para la misma visita. / New ADDITIONAL consultation invoice for the same visit.
+         * @description Crea SIEMPRE un borrador nuevo ligado a la cita, en la caja de consultas, con el médico de la cita, marcado `isAdditional`. Exige que la visita ya tenga su factura principal (409 INVOICE_ADDITIONAL_NEEDS_MAIN, labelKey invoice.additional.needsMain). La principal y el saldo de consulta no cambian. Se escribe en el centro de la cita; `centerIds` acota dónde se busca. / Always a NEW draft of the visit (consultation cash box, same doctor); the main invoice and the consultation credit are untouched.
+         */
+        post: operations["AdditionalConsultationInvoiceController_create[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/appointment/{citaId}/additional": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Nueva factura ADICIONAL de consulta para la misma visita. / New ADDITIONAL consultation invoice for the same visit.
+         * @description Crea SIEMPRE un borrador nuevo ligado a la cita, en la caja de consultas, con el médico de la cita, marcado `isAdditional`. Exige que la visita ya tenga su factura principal (409 INVOICE_ADDITIONAL_NEEDS_MAIN, labelKey invoice.additional.needsMain). La principal y el saldo de consulta no cambian. Se escribe en el centro de la cita; `centerIds` acota dónde se busca. / Always a NEW draft of the visit (consultation cash box, same doctor); the main invoice and the consultation credit are untouched.
+         */
+        post: operations["AdditionalConsultationInvoiceController_create[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/cita/{citaId}/adicional": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Nueva factura ADICIONAL de consulta para la misma visita. / New ADDITIONAL consultation invoice for the same visit.
+         * @description Crea SIEMPRE un borrador nuevo ligado a la cita, en la caja de consultas, con el médico de la cita, marcado `isAdditional`. Exige que la visita ya tenga su factura principal (409 INVOICE_ADDITIONAL_NEEDS_MAIN, labelKey invoice.additional.needsMain). La principal y el saldo de consulta no cambian. Se escribe en el centro de la cita; `centerIds` acota dónde se busca. / Always a NEW draft of the visit (consultation cash box, same doctor); the main invoice and the consultation credit are untouched.
+         */
+        post: operations["AdditionalConsultationInvoiceController_create[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/appointment/{citaId}/additional": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Nueva factura ADICIONAL de consulta para la misma visita. / New ADDITIONAL consultation invoice for the same visit.
+         * @description Crea SIEMPRE un borrador nuevo ligado a la cita, en la caja de consultas, con el médico de la cita, marcado `isAdditional`. Exige que la visita ya tenga su factura principal (409 INVOICE_ADDITIONAL_NEEDS_MAIN, labelKey invoice.additional.needsMain). La principal y el saldo de consulta no cambian. Se escribe en el centro de la cita; `centerIds` acota dónde se busca. / Always a NEW draft of the visit (consultation cash box, same doctor); the main invoice and the consultation credit are untouched.
+         */
+        post: operations["AdditionalConsultationInvoiceController_create[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/cita/{citaId}/facturas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Facturas de una visita: la principal y las adicionales. / Invoices of a visit: the main one and the additional ones.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/cita/{citaId}/facturas`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     En orden de creación, cada una con `isAdditional`. Se lee en el centro de la cita; `centerIds` acota. / In creation order, each with isAdditional.
+         */
+        get: operations["AdditionalConsultationInvoiceController_list[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/appointment/{citaId}/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Facturas de una visita: la principal y las adicionales. / Invoices of a visit: the main one and the additional ones.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/appointment/{citaId}/invoices`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     En orden de creación, cada una con `isAdditional`. Se lee en el centro de la cita; `centerIds` acota. / In creation order, each with isAdditional.
+         */
+        get: operations["AdditionalConsultationInvoiceController_list[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/cita/{citaId}/facturas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Facturas de una visita: la principal y las adicionales. / Invoices of a visit: the main one and the additional ones.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/cita/{citaId}/facturas`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     En orden de creación, cada una con `isAdditional`. Se lee en el centro de la cita; `centerIds` acota. / In creation order, each with isAdditional.
+         */
+        get: operations["AdditionalConsultationInvoiceController_list[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/appointment/{citaId}/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Facturas de una visita: la principal y las adicionales. / Invoices of a visit: the main one and the additional ones.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/appointment/{citaId}/invoices`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     En orden de creación, cada una con `isAdditional`. Se lee en el centro de la cita; `centerIds` acota. / In creation order, each with isAdditional.
+         */
+        get: operations["AdditionalConsultationInvoiceController_list[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/cita/{citaId}/facturas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Facturas de una visita: la principal y las adicionales. / Invoices of a visit: the main one and the additional ones.
+         * @description En orden de creación, cada una con `isAdditional`. Se lee en el centro de la cita; `centerIds` acota. / In creation order, each with isAdditional.
+         */
+        get: operations["AdditionalConsultationInvoiceController_list[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/appointment/{citaId}/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Facturas de una visita: la principal y las adicionales. / Invoices of a visit: the main one and the additional ones.
+         * @description En orden de creación, cada una con `isAdditional`. Se lee en el centro de la cita; `centerIds` acota. / In creation order, each with isAdditional.
+         */
+        get: operations["AdditionalConsultationInvoiceController_list[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/cita/{citaId}/facturas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Facturas de una visita: la principal y las adicionales. / Invoices of a visit: the main one and the additional ones.
+         * @description En orden de creación, cada una con `isAdditional`. Se lee en el centro de la cita; `centerIds` acota. / In creation order, each with isAdditional.
+         */
+        get: operations["AdditionalConsultationInvoiceController_list[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/appointment/{citaId}/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Facturas de una visita: la principal y las adicionales. / Invoices of a visit: the main one and the additional ones.
+         * @description En orden de creación, cada una con `isAdditional`. Se lee en el centro de la cita; `centerIds` acota. / In creation order, each with isAdditional.
+         */
+        get: operations["AdditionalConsultationInvoiceController_list[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/facturas/paquetes/excepcion": {
         parameters: {
             query?: never;
@@ -13819,6 +14163,350 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/facturacion/reportes/saldo-servicios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios: comprado, aplicado, por aplicar, devuelto y transferido
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturacion/reportes/saldo-servicios`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Una fila por servicio × centro y el total. Por aplicar = saldo de los paquetes activos (total − aplicadas − devueltas − transferidas); `received` = lo recibido por transferencia de otro centro; `replaced` = lo que un cambio de protocolo pasó a otra terapia. Cubre los centros donde se tiene el permiso; `centerIds` acota. / One row per service × center, and the total.
+         */
+        get: operations["ServiceBalanceController_summary[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturacion/reportes/service-balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios: comprado, aplicado, por aplicar, devuelto y transferido
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturacion/reportes/service-balance`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Una fila por servicio × centro y el total. Por aplicar = saldo de los paquetes activos (total − aplicadas − devueltas − transferidas); `received` = lo recibido por transferencia de otro centro; `replaced` = lo que un cambio de protocolo pasó a otra terapia. Cubre los centros donde se tiene el permiso; `centerIds` acota. / One row per service × center, and the total.
+         */
+        get: operations["ServiceBalanceController_summary[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/reports/saldo-servicios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios: comprado, aplicado, por aplicar, devuelto y transferido
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/billing/reports/saldo-servicios`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Una fila por servicio × centro y el total. Por aplicar = saldo de los paquetes activos (total − aplicadas − devueltas − transferidas); `received` = lo recibido por transferencia de otro centro; `replaced` = lo que un cambio de protocolo pasó a otra terapia. Cubre los centros donde se tiene el permiso; `centerIds` acota. / One row per service × center, and the total.
+         */
+        get: operations["ServiceBalanceController_summary[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/reports/service-balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios: comprado, aplicado, por aplicar, devuelto y transferido
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/billing/reports/service-balance`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Una fila por servicio × centro y el total. Por aplicar = saldo de los paquetes activos (total − aplicadas − devueltas − transferidas); `received` = lo recibido por transferencia de otro centro; `replaced` = lo que un cambio de protocolo pasó a otra terapia. Cubre los centros donde se tiene el permiso; `centerIds` acota. / One row per service × center, and the total.
+         */
+        get: operations["ServiceBalanceController_summary[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturacion/reportes/saldo-servicios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios: comprado, aplicado, por aplicar, devuelto y transferido
+         * @description Una fila por servicio × centro y el total. Por aplicar = saldo de los paquetes activos (total − aplicadas − devueltas − transferidas); `received` = lo recibido por transferencia de otro centro; `replaced` = lo que un cambio de protocolo pasó a otra terapia. Cubre los centros donde se tiene el permiso; `centerIds` acota. / One row per service × center, and the total.
+         */
+        get: operations["ServiceBalanceController_summary[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturacion/reportes/service-balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios: comprado, aplicado, por aplicar, devuelto y transferido
+         * @description Una fila por servicio × centro y el total. Por aplicar = saldo de los paquetes activos (total − aplicadas − devueltas − transferidas); `received` = lo recibido por transferencia de otro centro; `replaced` = lo que un cambio de protocolo pasó a otra terapia. Cubre los centros donde se tiene el permiso; `centerIds` acota. / One row per service × center, and the total.
+         */
+        get: operations["ServiceBalanceController_summary[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/billing/reports/saldo-servicios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios: comprado, aplicado, por aplicar, devuelto y transferido
+         * @description Una fila por servicio × centro y el total. Por aplicar = saldo de los paquetes activos (total − aplicadas − devueltas − transferidas); `received` = lo recibido por transferencia de otro centro; `replaced` = lo que un cambio de protocolo pasó a otra terapia. Cubre los centros donde se tiene el permiso; `centerIds` acota. / One row per service × center, and the total.
+         */
+        get: operations["ServiceBalanceController_summary[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/billing/reports/service-balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios: comprado, aplicado, por aplicar, devuelto y transferido
+         * @description Una fila por servicio × centro y el total. Por aplicar = saldo de los paquetes activos (total − aplicadas − devueltas − transferidas); `received` = lo recibido por transferencia de otro centro; `replaced` = lo que un cambio de protocolo pasó a otra terapia. Cubre los centros donde se tiene el permiso; `centerIds` acota. / One row per service × center, and the total.
+         */
+        get: operations["ServiceBalanceController_summary[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturacion/reportes/saldo-servicios/pacientes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios por paciente (paginado)
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturacion/reportes/saldo-servicios/pacientes`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Una línea por compra: paciente (nombre + récord) × servicio × factura × centro, con comprado / aplicado / por aplicar / devuelto / transferido y la fecha de la última aplicación. Mismos filtros que el resumen; `limit` hasta 500. / One line per purchase, paginated.
+         */
+        get: operations["ServiceBalanceController_patients[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturacion/reportes/service-balance/patients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios por paciente (paginado)
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturacion/reportes/service-balance/patients`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Una línea por compra: paciente (nombre + récord) × servicio × factura × centro, con comprado / aplicado / por aplicar / devuelto / transferido y la fecha de la última aplicación. Mismos filtros que el resumen; `limit` hasta 500. / One line per purchase, paginated.
+         */
+        get: operations["ServiceBalanceController_patients[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/reports/saldo-servicios/pacientes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios por paciente (paginado)
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/billing/reports/saldo-servicios/pacientes`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Una línea por compra: paciente (nombre + récord) × servicio × factura × centro, con comprado / aplicado / por aplicar / devuelto / transferido y la fecha de la última aplicación. Mismos filtros que el resumen; `limit` hasta 500. / One line per purchase, paginated.
+         */
+        get: operations["ServiceBalanceController_patients[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/reports/service-balance/patients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios por paciente (paginado)
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/billing/reports/service-balance/patients`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Una línea por compra: paciente (nombre + récord) × servicio × factura × centro, con comprado / aplicado / por aplicar / devuelto / transferido y la fecha de la última aplicación. Mismos filtros que el resumen; `limit` hasta 500. / One line per purchase, paginated.
+         */
+        get: operations["ServiceBalanceController_patients[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturacion/reportes/saldo-servicios/pacientes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios por paciente (paginado)
+         * @description Una línea por compra: paciente (nombre + récord) × servicio × factura × centro, con comprado / aplicado / por aplicar / devuelto / transferido y la fecha de la última aplicación. Mismos filtros que el resumen; `limit` hasta 500. / One line per purchase, paginated.
+         */
+        get: operations["ServiceBalanceController_patients[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturacion/reportes/service-balance/patients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios por paciente (paginado)
+         * @description Una línea por compra: paciente (nombre + récord) × servicio × factura × centro, con comprado / aplicado / por aplicar / devuelto / transferido y la fecha de la última aplicación. Mismos filtros que el resumen; `limit` hasta 500. / One line per purchase, paginated.
+         */
+        get: operations["ServiceBalanceController_patients[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/billing/reports/saldo-servicios/pacientes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios por paciente (paginado)
+         * @description Una línea por compra: paciente (nombre + récord) × servicio × factura × centro, con comprado / aplicado / por aplicar / devuelto / transferido y la fecha de la última aplicación. Mismos filtros que el resumen; `limit` hasta 500. / One line per purchase, paginated.
+         */
+        get: operations["ServiceBalanceController_patients[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/billing/reports/service-balance/patients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Saldo de servicios por paciente (paginado)
+         * @description Una línea por compra: paciente (nombre + récord) × servicio × factura × centro, con comprado / aplicado / por aplicar / devuelto / transferido y la fecha de la última aplicación. Mismos filtros que el resumen; `limit` hasta 500. / One line per purchase, paginated.
+         */
+        get: operations["ServiceBalanceController_patients[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/facturacion/medios": {
         parameters: {
             query?: never;
@@ -14058,6 +14746,830 @@ export interface paths {
         post?: never;
         /** Desactiva (soft) — nunca borra: hay pagos históricos que la referencian. */
         delete: operations["FormasPagoController_desactivar[3]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cortesias/motivos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Courtesy reasons (active ones; ?all=true includes the inactive)
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/cortesias/motivos`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["CourtesyController_listReasons[0]_v1"];
+        put?: never;
+        /**
+         * Add a courtesy reason (data, never code)
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/cortesias/motivos`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["CourtesyController_createReason[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cortesias/reasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Courtesy reasons (active ones; ?all=true includes the inactive)
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/cortesias/reasons`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["CourtesyController_listReasons[1]_v1"];
+        put?: never;
+        /**
+         * Add a courtesy reason (data, never code)
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/cortesias/reasons`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["CourtesyController_createReason[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courtesies/motivos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Courtesy reasons (active ones; ?all=true includes the inactive)
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/courtesies/motivos`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["CourtesyController_listReasons[2]_v1"];
+        put?: never;
+        /**
+         * Add a courtesy reason (data, never code)
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/courtesies/motivos`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["CourtesyController_createReason[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courtesies/reasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Courtesy reasons (active ones; ?all=true includes the inactive)
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/courtesies/reasons`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["CourtesyController_listReasons[3]_v1"];
+        put?: never;
+        /**
+         * Add a courtesy reason (data, never code)
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/courtesies/reasons`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["CourtesyController_createReason[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/cortesias/motivos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Courtesy reasons (active ones; ?all=true includes the inactive) */
+        get: operations["CourtesyController_listReasons[4]_v2"];
+        put?: never;
+        /** Add a courtesy reason (data, never code) */
+        post: operations["CourtesyController_createReason[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/cortesias/reasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Courtesy reasons (active ones; ?all=true includes the inactive) */
+        get: operations["CourtesyController_listReasons[5]_v2"];
+        put?: never;
+        /** Add a courtesy reason (data, never code) */
+        post: operations["CourtesyController_createReason[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/courtesies/motivos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Courtesy reasons (active ones; ?all=true includes the inactive) */
+        get: operations["CourtesyController_listReasons[6]_v2"];
+        put?: never;
+        /** Add a courtesy reason (data, never code) */
+        post: operations["CourtesyController_createReason[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/courtesies/reasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Courtesy reasons (active ones; ?all=true includes the inactive) */
+        get: operations["CourtesyController_listReasons[7]_v2"];
+        put?: never;
+        /** Add a courtesy reason (data, never code) */
+        post: operations["CourtesyController_createReason[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cortesias/motivos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edit or deactivate a courtesy reason
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/cortesias/motivos/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["CourtesyController_updateReason[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cortesias/reasons/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edit or deactivate a courtesy reason
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/cortesias/reasons/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["CourtesyController_updateReason[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courtesies/motivos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edit or deactivate a courtesy reason
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/courtesies/motivos/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["CourtesyController_updateReason[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courtesies/reasons/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edit or deactivate a courtesy reason
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/courtesies/reasons/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["CourtesyController_updateReason[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/cortesias/motivos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edit or deactivate a courtesy reason */
+        put: operations["CourtesyController_updateReason[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/cortesias/reasons/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edit or deactivate a courtesy reason */
+        put: operations["CourtesyController_updateReason[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/courtesies/motivos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edit or deactivate a courtesy reason */
+        put: operations["CourtesyController_updateReason[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/courtesies/reasons/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edit or deactivate a courtesy reason */
+        put: operations["CourtesyController_updateReason[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cortesias/facturas/{invoiceId}/motivo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set (id or slug) or clear (null) the courtesy reason of an invoice
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/cortesias/facturas/{invoiceId}/motivo`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Needed to issue an invoice with a priced line at 100%. Any state but voided. No approval: who did it is on the invoice.
+         */
+        put: operations["CourtesyController_setInvoiceReason[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cortesias/invoices/{invoiceId}/reason": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set (id or slug) or clear (null) the courtesy reason of an invoice
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/cortesias/invoices/{invoiceId}/reason`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Needed to issue an invoice with a priced line at 100%. Any state but voided. No approval: who did it is on the invoice.
+         */
+        put: operations["CourtesyController_setInvoiceReason[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courtesies/facturas/{invoiceId}/motivo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set (id or slug) or clear (null) the courtesy reason of an invoice
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/courtesies/facturas/{invoiceId}/motivo`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Needed to issue an invoice with a priced line at 100%. Any state but voided. No approval: who did it is on the invoice.
+         */
+        put: operations["CourtesyController_setInvoiceReason[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courtesies/invoices/{invoiceId}/reason": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set (id or slug) or clear (null) the courtesy reason of an invoice
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/courtesies/invoices/{invoiceId}/reason`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Needed to issue an invoice with a priced line at 100%. Any state but voided. No approval: who did it is on the invoice.
+         */
+        put: operations["CourtesyController_setInvoiceReason[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/cortesias/facturas/{invoiceId}/motivo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set (id or slug) or clear (null) the courtesy reason of an invoice
+         * @description Needed to issue an invoice with a priced line at 100%. Any state but voided. No approval: who did it is on the invoice.
+         */
+        put: operations["CourtesyController_setInvoiceReason[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/cortesias/invoices/{invoiceId}/reason": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set (id or slug) or clear (null) the courtesy reason of an invoice
+         * @description Needed to issue an invoice with a priced line at 100%. Any state but voided. No approval: who did it is on the invoice.
+         */
+        put: operations["CourtesyController_setInvoiceReason[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/courtesies/facturas/{invoiceId}/motivo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set (id or slug) or clear (null) the courtesy reason of an invoice
+         * @description Needed to issue an invoice with a priced line at 100%. Any state but voided. No approval: who did it is on the invoice.
+         */
+        put: operations["CourtesyController_setInvoiceReason[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/courtesies/invoices/{invoiceId}/reason": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set (id or slug) or clear (null) the courtesy reason of an invoice
+         * @description Needed to issue an invoice with a priced line at 100%. Any state but voided. No approval: who did it is on the invoice.
+         */
+        put: operations["CourtesyController_setInvoiceReason[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cortesias/facturas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * One call: courtesy invoice at 100% + reason + issue = the availability at once
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/cortesias/facturas`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Creates the invoice in the chosen center (centroId), else the active one, else the patient's; adds every line at 100% discount; stamps the reason (id or slug); issues it, so its packages exist. A failure discards the draft.
+         */
+        post: operations["CourtesyController_createCourtesyInvoice[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cortesias/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * One call: courtesy invoice at 100% + reason + issue = the availability at once
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/cortesias/invoices`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Creates the invoice in the chosen center (centroId), else the active one, else the patient's; adds every line at 100% discount; stamps the reason (id or slug); issues it, so its packages exist. A failure discards the draft.
+         */
+        post: operations["CourtesyController_createCourtesyInvoice[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courtesies/facturas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * One call: courtesy invoice at 100% + reason + issue = the availability at once
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/courtesies/facturas`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Creates the invoice in the chosen center (centroId), else the active one, else the patient's; adds every line at 100% discount; stamps the reason (id or slug); issues it, so its packages exist. A failure discards the draft.
+         */
+        post: operations["CourtesyController_createCourtesyInvoice[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courtesies/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * One call: courtesy invoice at 100% + reason + issue = the availability at once
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/courtesies/invoices`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Creates the invoice in the chosen center (centroId), else the active one, else the patient's; adds every line at 100% discount; stamps the reason (id or slug); issues it, so its packages exist. A failure discards the draft.
+         */
+        post: operations["CourtesyController_createCourtesyInvoice[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/cortesias/facturas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * One call: courtesy invoice at 100% + reason + issue = the availability at once
+         * @description Creates the invoice in the chosen center (centroId), else the active one, else the patient's; adds every line at 100% discount; stamps the reason (id or slug); issues it, so its packages exist. A failure discards the draft.
+         */
+        post: operations["CourtesyController_createCourtesyInvoice[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/cortesias/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * One call: courtesy invoice at 100% + reason + issue = the availability at once
+         * @description Creates the invoice in the chosen center (centroId), else the active one, else the patient's; adds every line at 100% discount; stamps the reason (id or slug); issues it, so its packages exist. A failure discards the draft.
+         */
+        post: operations["CourtesyController_createCourtesyInvoice[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/courtesies/facturas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * One call: courtesy invoice at 100% + reason + issue = the availability at once
+         * @description Creates the invoice in the chosen center (centroId), else the active one, else the patient's; adds every line at 100% discount; stamps the reason (id or slug); issues it, so its packages exist. A failure discards the draft.
+         */
+        post: operations["CourtesyController_createCourtesyInvoice[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/courtesies/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * One call: courtesy invoice at 100% + reason + issue = the availability at once
+         * @description Creates the invoice in the chosen center (centroId), else the active one, else the patient's; adds every line at 100% discount; stamps the reason (id or slug); issues it, so its packages exist. A failure discards the draft.
+         */
+        post: operations["CourtesyController_createCourtesyInvoice[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cortesias/reporte": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What was given at 100%: lines valued at list price, by reason, product and person
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/cortesias/reporte`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["CourtesyController_report[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cortesias/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What was given at 100%: lines valued at list price, by reason, product and person
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/cortesias/report`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["CourtesyController_report[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courtesies/reporte": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What was given at 100%: lines valued at list price, by reason, product and person
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/courtesies/reporte`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["CourtesyController_report[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courtesies/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What was given at 100%: lines valued at list price, by reason, product and person
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/courtesies/report`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["CourtesyController_report[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/cortesias/reporte": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What was given at 100%: lines valued at list price, by reason, product and person */
+        get: operations["CourtesyController_report[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/cortesias/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What was given at 100%: lines valued at list price, by reason, product and person */
+        get: operations["CourtesyController_report[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/courtesies/reporte": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What was given at 100%: lines valued at list price, by reason, product and person */
+        get: operations["CourtesyController_report[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/courtesies/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What was given at 100%: lines valued at list price, by reason, product and person */
+        get: operations["CourtesyController_report[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -18545,6 +20057,1046 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/pacientes/relation-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Catalog of family relations between patients.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/relation-types`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["PatientFamilyController_listTypes[0]_v1"];
+        put?: never;
+        /**
+         * Adds a family relation to the catalog.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/relation-types`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientFamilyController_createType[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/tipos-de-relacion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Catalog of family relations between patients.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/tipos-de-relacion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["PatientFamilyController_listTypes[1]_v1"];
+        put?: never;
+        /**
+         * Adds a family relation to the catalog.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/tipos-de-relacion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientFamilyController_createType[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/relation-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Catalog of family relations between patients.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/relation-types`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["PatientFamilyController_listTypes[2]_v1"];
+        put?: never;
+        /**
+         * Adds a family relation to the catalog.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/relation-types`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientFamilyController_createType[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/tipos-de-relacion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Catalog of family relations between patients.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/tipos-de-relacion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["PatientFamilyController_listTypes[3]_v1"];
+        put?: never;
+        /**
+         * Adds a family relation to the catalog.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/tipos-de-relacion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["PatientFamilyController_createType[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/relation-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Catalog of family relations between patients. */
+        get: operations["PatientFamilyController_listTypes[4]_v2"];
+        put?: never;
+        /** Adds a family relation to the catalog. */
+        post: operations["PatientFamilyController_createType[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/tipos-de-relacion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Catalog of family relations between patients. */
+        get: operations["PatientFamilyController_listTypes[5]_v2"];
+        put?: never;
+        /** Adds a family relation to the catalog. */
+        post: operations["PatientFamilyController_createType[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/relation-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Catalog of family relations between patients. */
+        get: operations["PatientFamilyController_listTypes[6]_v2"];
+        put?: never;
+        /** Adds a family relation to the catalog. */
+        post: operations["PatientFamilyController_createType[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/tipos-de-relacion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Catalog of family relations between patients. */
+        get: operations["PatientFamilyController_listTypes[7]_v2"];
+        put?: never;
+        /** Adds a family relation to the catalog. */
+        post: operations["PatientFamilyController_createType[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/relation-types/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edits a family relation (includes retiring it; no hard delete).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/relation-types/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["PatientFamilyController_updateType[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/tipos-de-relacion/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edits a family relation (includes retiring it; no hard delete).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/tipos-de-relacion/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["PatientFamilyController_updateType[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/relation-types/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edits a family relation (includes retiring it; no hard delete).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/relation-types/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["PatientFamilyController_updateType[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/tipos-de-relacion/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edits a family relation (includes retiring it; no hard delete).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/tipos-de-relacion/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["PatientFamilyController_updateType[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/relation-types/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edits a family relation (includes retiring it; no hard delete). */
+        put: operations["PatientFamilyController_updateType[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/tipos-de-relacion/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edits a family relation (includes retiring it; no hard delete). */
+        put: operations["PatientFamilyController_updateType[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/relation-types/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edits a family relation (includes retiring it; no hard delete). */
+        put: operations["PatientFamilyController_updateType[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/tipos-de-relacion/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edits a family relation (includes retiring it; no hard delete). */
+        put: operations["PatientFamilyController_updateType[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/family": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A patient's family links, said from this patient's side.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/family`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Each: { id, relationLabelKey, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter }. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientFamilyController_list[0]_v1"];
+        put?: never;
+        /**
+         * Links this patient to a relative (a patient of any readable center).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/family`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Body { relatedPatientId, relationTypeId }: the relation of THIS patient to the other. 400 PATIENT_FAMILY_LINK_INVALID for a self link or a retired relation; 409 when the pair is already linked (either direction); 404 when the other patient is not readable.
+         */
+        post: operations["PatientFamilyController_add[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/familia": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A patient's family links, said from this patient's side.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/familia`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Each: { id, relationLabelKey, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter }. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientFamilyController_list[1]_v1"];
+        put?: never;
+        /**
+         * Links this patient to a relative (a patient of any readable center).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/familia`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Body { relatedPatientId, relationTypeId }: the relation of THIS patient to the other. 400 PATIENT_FAMILY_LINK_INVALID for a self link or a retired relation; 409 when the pair is already linked (either direction); 404 when the other patient is not readable.
+         */
+        post: operations["PatientFamilyController_add[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/family": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A patient's family links, said from this patient's side.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/family`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Each: { id, relationLabelKey, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter }. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientFamilyController_list[2]_v1"];
+        put?: never;
+        /**
+         * Links this patient to a relative (a patient of any readable center).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/family`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Body { relatedPatientId, relationTypeId }: the relation of THIS patient to the other. 400 PATIENT_FAMILY_LINK_INVALID for a self link or a retired relation; 409 when the pair is already linked (either direction); 404 when the other patient is not readable.
+         */
+        post: operations["PatientFamilyController_add[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/familia": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A patient's family links, said from this patient's side.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/familia`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Each: { id, relationLabelKey, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter }. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientFamilyController_list[3]_v1"];
+        put?: never;
+        /**
+         * Links this patient to a relative (a patient of any readable center).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/familia`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Body { relatedPatientId, relationTypeId }: the relation of THIS patient to the other. 400 PATIENT_FAMILY_LINK_INVALID for a self link or a retired relation; 409 when the pair is already linked (either direction); 404 when the other patient is not readable.
+         */
+        post: operations["PatientFamilyController_add[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/family": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A patient's family links, said from this patient's side.
+         * @description Each: { id, relationLabelKey, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter }. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientFamilyController_list[4]_v2"];
+        put?: never;
+        /**
+         * Links this patient to a relative (a patient of any readable center).
+         * @description Body { relatedPatientId, relationTypeId }: the relation of THIS patient to the other. 400 PATIENT_FAMILY_LINK_INVALID for a self link or a retired relation; 409 when the pair is already linked (either direction); 404 when the other patient is not readable.
+         */
+        post: operations["PatientFamilyController_add[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/familia": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A patient's family links, said from this patient's side.
+         * @description Each: { id, relationLabelKey, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter }. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientFamilyController_list[5]_v2"];
+        put?: never;
+        /**
+         * Links this patient to a relative (a patient of any readable center).
+         * @description Body { relatedPatientId, relationTypeId }: the relation of THIS patient to the other. 400 PATIENT_FAMILY_LINK_INVALID for a self link or a retired relation; 409 when the pair is already linked (either direction); 404 when the other patient is not readable.
+         */
+        post: operations["PatientFamilyController_add[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/family": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A patient's family links, said from this patient's side.
+         * @description Each: { id, relationLabelKey, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter }. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientFamilyController_list[6]_v2"];
+        put?: never;
+        /**
+         * Links this patient to a relative (a patient of any readable center).
+         * @description Body { relatedPatientId, relationTypeId }: the relation of THIS patient to the other. 400 PATIENT_FAMILY_LINK_INVALID for a self link or a retired relation; 409 when the pair is already linked (either direction); 404 when the other patient is not readable.
+         */
+        post: operations["PatientFamilyController_add[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/familia": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A patient's family links, said from this patient's side.
+         * @description Each: { id, relationLabelKey, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter }. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientFamilyController_list[7]_v2"];
+        put?: never;
+        /**
+         * Links this patient to a relative (a patient of any readable center).
+         * @description Body { relatedPatientId, relationTypeId }: the relation of THIS patient to the other. 400 PATIENT_FAMILY_LINK_INVALID for a self link or a retired relation; 409 when the pair is already linked (either direction); 404 when the other patient is not readable.
+         */
+        post: operations["PatientFamilyController_add[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/family/{linkId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Removes a family link (no confirmation: it can be re-added or undone).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/family/{linkId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["PatientFamilyController_remove[0]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/familia/{linkId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Removes a family link (no confirmation: it can be re-added or undone).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/familia/{linkId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["PatientFamilyController_remove[1]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/family/{linkId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Removes a family link (no confirmation: it can be re-added or undone).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/family/{linkId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["PatientFamilyController_remove[2]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/familia/{linkId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Removes a family link (no confirmation: it can be re-added or undone).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/familia/{linkId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["PatientFamilyController_remove[3]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/family/{linkId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Removes a family link (no confirmation: it can be re-added or undone). */
+        delete: operations["PatientFamilyController_remove[4]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/familia/{linkId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Removes a family link (no confirmation: it can be re-added or undone). */
+        delete: operations["PatientFamilyController_remove[5]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/family/{linkId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Removes a family link (no confirmation: it can be re-added or undone). */
+        delete: operations["PatientFamilyController_remove[6]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/familia/{linkId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Removes a family link (no confirmation: it can be re-added or undone). */
+        delete: operations["PatientFamilyController_remove[7]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/duplicate-reasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Why this patient was saved although it shares a phone with another patient under another name (rule warn-phone).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/duplicate-reasons`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Newest first. Each: { id, rule, reason, savedPatient, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter, createdByStaffId, createdAt }. savedPatient = this patient is the one saved with the reason. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["DuplicateGuardController_listReasons[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/motivos-de-duplicado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Why this patient was saved although it shares a phone with another patient under another name (rule warn-phone).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/motivos-de-duplicado`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Newest first. Each: { id, rule, reason, savedPatient, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter, createdByStaffId, createdAt }. savedPatient = this patient is the one saved with the reason. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["DuplicateGuardController_listReasons[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/duplicate-reasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Why this patient was saved although it shares a phone with another patient under another name (rule warn-phone).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/duplicate-reasons`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Newest first. Each: { id, rule, reason, savedPatient, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter, createdByStaffId, createdAt }. savedPatient = this patient is the one saved with the reason. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["DuplicateGuardController_listReasons[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/motivos-de-duplicado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Why this patient was saved although it shares a phone with another patient under another name (rule warn-phone).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/motivos-de-duplicado`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Newest first. Each: { id, rule, reason, savedPatient, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter, createdByStaffId, createdAt }. savedPatient = this patient is the one saved with the reason. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["DuplicateGuardController_listReasons[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/duplicate-reasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Why this patient was saved although it shares a phone with another patient under another name (rule warn-phone).
+         * @description Newest first. Each: { id, rule, reason, savedPatient, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter, createdByStaffId, createdAt }. savedPatient = this patient is the one saved with the reason. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["DuplicateGuardController_listReasons[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/motivos-de-duplicado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Why this patient was saved although it shares a phone with another patient under another name (rule warn-phone).
+         * @description Newest first. Each: { id, rule, reason, savedPatient, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter, createdByStaffId, createdAt }. savedPatient = this patient is the one saved with the reason. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["DuplicateGuardController_listReasons[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/duplicate-reasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Why this patient was saved although it shares a phone with another patient under another name (rule warn-phone).
+         * @description Newest first. Each: { id, rule, reason, savedPatient, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter, createdByStaffId, createdAt }. savedPatient = this patient is the one saved with the reason. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["DuplicateGuardController_listReasons[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/motivos-de-duplicado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Why this patient was saved although it shares a phone with another patient under another name (rule warn-phone).
+         * @description Newest first. Each: { id, rule, reason, savedPatient, other: { id, firstName, lastName, medicalRecordNumber } | null, otherCenter, createdByStaffId, createdAt }. savedPatient = this patient is the one saved with the reason. `other` is null (otherCenter true) when the other patient is in a center the caller cannot read. A patient outside the read scope is a 404.
+         */
+        get: operations["DuplicateGuardController_listReasons[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/duplicate-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Existing patients of EVERY center the typed patient may duplicate, judged for ONE center (nothing is saved).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/duplicate-check`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         */
+        post: operations["DuplicateGuardController_check[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/verificar-duplicado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Existing patients of EVERY center the typed patient may duplicate, judged for ONE center (nothing is saved).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/verificar-duplicado`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         */
+        post: operations["DuplicateGuardController_check[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/duplicate-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Existing patients of EVERY center the typed patient may duplicate, judged for ONE center (nothing is saved).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/duplicate-check`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         */
+        post: operations["DuplicateGuardController_check[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/verificar-duplicado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Existing patients of EVERY center the typed patient may duplicate, judged for ONE center (nothing is saved).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/verificar-duplicado`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         */
+        post: operations["DuplicateGuardController_check[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/duplicate-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Existing patients of EVERY center the typed patient may duplicate, judged for ONE center (nothing is saved).
+         * @description Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         */
+        post: operations["DuplicateGuardController_check[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/verificar-duplicado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Existing patients of EVERY center the typed patient may duplicate, judged for ONE center (nothing is saved).
+         * @description Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         */
+        post: operations["DuplicateGuardController_check[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/duplicate-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Existing patients of EVERY center the typed patient may duplicate, judged for ONE center (nothing is saved).
+         * @description Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         */
+        post: operations["DuplicateGuardController_check[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/verificar-duplicado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Existing patients of EVERY center the typed patient may duplicate, judged for ONE center (nothing is saved).
+         * @description Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         */
+        post: operations["DuplicateGuardController_check[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/pacientes": {
         parameters: {
             query?: never;
@@ -18561,10 +21113,11 @@ export interface paths {
         get: operations["PacientesController_list[0]_v1"];
         put?: never;
         /**
-         * Al crear se sella QUIÉN lo captó (su ficha de personal). Es la cartera del call center y de ella
-         *     cobran: el paciente es de quien lo trajo. See docs/specs/quien-capto-al-paciente.md.
+         * Create a patient
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Duplicate guard (docs/specs/patient-duplicate-guard.md; owner, 9-dec-2026 evening: a duplicate is not saved). Matches come from every center. 409 PATIENT_DUPLICATE: same name and phone, or same exact name and birth date (nothing clears it; open the existing patient). 409 PATIENT_NEEDS_FAMILY_LINK: similar name on the same phone (retry with `familyLinks`). 409 PATIENT_POSSIBLE_DUPLICATE: same phone, another name (retry with `familyLinks` or `duplicateReasons`, kept in patient_duplicate_reasons). The 409 carries `matches` (first 10, masked for unreadable centers) and `total`. Any other name match on a different phone is another person.
          */
         post: operations["PacientesController_create[0]_v1"];
         delete?: never;
@@ -18589,10 +21142,11 @@ export interface paths {
         get: operations["PacientesController_list[1]_v1"];
         put?: never;
         /**
-         * Al crear se sella QUIÉN lo captó (su ficha de personal). Es la cartera del call center y de ella
-         *     cobran: el paciente es de quien lo trajo. See docs/specs/quien-capto-al-paciente.md.
+         * Create a patient
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Duplicate guard (docs/specs/patient-duplicate-guard.md; owner, 9-dec-2026 evening: a duplicate is not saved). Matches come from every center. 409 PATIENT_DUPLICATE: same name and phone, or same exact name and birth date (nothing clears it; open the existing patient). 409 PATIENT_NEEDS_FAMILY_LINK: similar name on the same phone (retry with `familyLinks`). 409 PATIENT_POSSIBLE_DUPLICATE: same phone, another name (retry with `familyLinks` or `duplicateReasons`, kept in patient_duplicate_reasons). The 409 carries `matches` (first 10, masked for unreadable centers) and `total`. Any other name match on a different phone is another person.
          */
         post: operations["PacientesController_create[1]_v1"];
         delete?: never;
@@ -18615,8 +21169,8 @@ export interface paths {
         get: operations["PacientesController_list[2]_v2"];
         put?: never;
         /**
-         * Al crear se sella QUIÉN lo captó (su ficha de personal). Es la cartera del call center y de ella
-         *     cobran: el paciente es de quien lo trajo. See docs/specs/quien-capto-al-paciente.md.
+         * Create a patient
+         * @description Duplicate guard (docs/specs/patient-duplicate-guard.md; owner, 9-dec-2026 evening: a duplicate is not saved). Matches come from every center. 409 PATIENT_DUPLICATE: same name and phone, or same exact name and birth date (nothing clears it; open the existing patient). 409 PATIENT_NEEDS_FAMILY_LINK: similar name on the same phone (retry with `familyLinks`). 409 PATIENT_POSSIBLE_DUPLICATE: same phone, another name (retry with `familyLinks` or `duplicateReasons`, kept in patient_duplicate_reasons). The 409 carries `matches` (first 10, masked for unreadable centers) and `total`. Any other name match on a different phone is another person.
          */
         post: operations["PacientesController_create[2]_v2"];
         delete?: never;
@@ -18639,8 +21193,8 @@ export interface paths {
         get: operations["PacientesController_list[3]_v2"];
         put?: never;
         /**
-         * Al crear se sella QUIÉN lo captó (su ficha de personal). Es la cartera del call center y de ella
-         *     cobran: el paciente es de quien lo trajo. See docs/specs/quien-capto-al-paciente.md.
+         * Create a patient
+         * @description Duplicate guard (docs/specs/patient-duplicate-guard.md; owner, 9-dec-2026 evening: a duplicate is not saved). Matches come from every center. 409 PATIENT_DUPLICATE: same name and phone, or same exact name and birth date (nothing clears it; open the existing patient). 409 PATIENT_NEEDS_FAMILY_LINK: similar name on the same phone (retry with `familyLinks`). 409 PATIENT_POSSIBLE_DUPLICATE: same phone, another name (retry with `familyLinks` or `duplicateReasons`, kept in patient_duplicate_reasons). The 409 carries `matches` (first 10, masked for unreadable centers) and `total`. Any other name match on a different phone is another person.
          */
         post: operations["PacientesController_create[3]_v2"];
         delete?: never;
@@ -19394,182 +21948,6 @@ export interface paths {
          * @description Es lo que permite continuar la numeración de récords del legado. El arranque no puede quedar por debajo del récord más alto ya asignado en el centro, y exige motivo.
          */
         put: operations["PacientesController_configurarSerieDeRecord[7]_v2"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/pacientes/sincronizacion-legado": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Estado de la traída de pacientes del legado en este centro: encendido, cadencia y última pasada.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/sincronizacion-legado`, que devuelve lo mismo con los nombres en inglés.
-         */
-        get: operations["PacientesController_estadoSincronizacionLegado[0]_v1"];
-        /**
-         * Enciende/apaga la traída de pacientes del legado en este centro, o cambia su cadencia. Se APAGA el día del corte.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/sincronizacion-legado`, que devuelve lo mismo con los nombres en inglés.
-         */
-        put: operations["PacientesController_configurarSincronizacionLegado[0]_v1"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/pacientes/legacy-sync": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Estado de la traída de pacientes del legado en este centro: encendido, cadencia y última pasada.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/legacy-sync`, que devuelve lo mismo con los nombres en inglés.
-         */
-        get: operations["PacientesController_estadoSincronizacionLegado[1]_v1"];
-        /**
-         * Enciende/apaga la traída de pacientes del legado en este centro, o cambia su cadencia. Se APAGA el día del corte.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/legacy-sync`, que devuelve lo mismo con los nombres en inglés.
-         */
-        put: operations["PacientesController_configurarSincronizacionLegado[1]_v1"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/patients/sincronizacion-legado": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Estado de la traída de pacientes del legado en este centro: encendido, cadencia y última pasada.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/sincronizacion-legado`, que devuelve lo mismo con los nombres en inglés.
-         */
-        get: operations["PacientesController_estadoSincronizacionLegado[2]_v1"];
-        /**
-         * Enciende/apaga la traída de pacientes del legado en este centro, o cambia su cadencia. Se APAGA el día del corte.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/sincronizacion-legado`, que devuelve lo mismo con los nombres en inglés.
-         */
-        put: operations["PacientesController_configurarSincronizacionLegado[2]_v1"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/patients/legacy-sync": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Estado de la traída de pacientes del legado en este centro: encendido, cadencia y última pasada.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/legacy-sync`, que devuelve lo mismo con los nombres en inglés.
-         */
-        get: operations["PacientesController_estadoSincronizacionLegado[3]_v1"];
-        /**
-         * Enciende/apaga la traída de pacientes del legado en este centro, o cambia su cadencia. Se APAGA el día del corte.
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/legacy-sync`, que devuelve lo mismo con los nombres en inglés.
-         */
-        put: operations["PacientesController_configurarSincronizacionLegado[3]_v1"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/pacientes/sincronizacion-legado": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Estado de la traída de pacientes del legado en este centro: encendido, cadencia y última pasada. */
-        get: operations["PacientesController_estadoSincronizacionLegado[4]_v2"];
-        /** Enciende/apaga la traída de pacientes del legado en este centro, o cambia su cadencia. Se APAGA el día del corte. */
-        put: operations["PacientesController_configurarSincronizacionLegado[4]_v2"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/pacientes/legacy-sync": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Estado de la traída de pacientes del legado en este centro: encendido, cadencia y última pasada. */
-        get: operations["PacientesController_estadoSincronizacionLegado[5]_v2"];
-        /** Enciende/apaga la traída de pacientes del legado en este centro, o cambia su cadencia. Se APAGA el día del corte. */
-        put: operations["PacientesController_configurarSincronizacionLegado[5]_v2"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/patients/sincronizacion-legado": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Estado de la traída de pacientes del legado en este centro: encendido, cadencia y última pasada. */
-        get: operations["PacientesController_estadoSincronizacionLegado[6]_v2"];
-        /** Enciende/apaga la traída de pacientes del legado en este centro, o cambia su cadencia. Se APAGA el día del corte. */
-        put: operations["PacientesController_configurarSincronizacionLegado[6]_v2"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/patients/legacy-sync": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Estado de la traída de pacientes del legado en este centro: encendido, cadencia y última pasada. */
-        get: operations["PacientesController_estadoSincronizacionLegado[7]_v2"];
-        /** Enciende/apaga la traída de pacientes del legado en este centro, o cambia su cadencia. Se APAGA el día del corte. */
-        put: operations["PacientesController_configurarSincronizacionLegado[7]_v2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -20666,8 +23044,11 @@ export interface paths {
          */
         get: operations["PacientesController_get[0]_v1"];
         /**
+         * Edit a patient
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Duplicate guard (docs/specs/patient-duplicate-guard.md; owner, 9-dec-2026 evening: a duplicate is not saved). Matches come from every center. 409 PATIENT_DUPLICATE: same name and phone, or same exact name and birth date (nothing clears it; open the existing patient). 409 PATIENT_NEEDS_FAMILY_LINK: similar name on the same phone (retry with `familyLinks`). 409 PATIENT_POSSIBLE_DUPLICATE: same phone, another name (retry with `familyLinks` or `duplicateReasons`, kept in patient_duplicate_reasons). The 409 carries `matches` (first 10, masked for unreadable centers) and `total`. Any other name match on a different phone is another person.
          */
         put: operations["PacientesController_update[0]_v1"];
         post?: never;
@@ -20694,8 +23075,11 @@ export interface paths {
          */
         get: operations["PacientesController_get[1]_v1"];
         /**
+         * Edit a patient
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Duplicate guard (docs/specs/patient-duplicate-guard.md; owner, 9-dec-2026 evening: a duplicate is not saved). Matches come from every center. 409 PATIENT_DUPLICATE: same name and phone, or same exact name and birth date (nothing clears it; open the existing patient). 409 PATIENT_NEEDS_FAMILY_LINK: similar name on the same phone (retry with `familyLinks`). 409 PATIENT_POSSIBLE_DUPLICATE: same phone, another name (retry with `familyLinks` or `duplicateReasons`, kept in patient_duplicate_reasons). The 409 carries `matches` (first 10, masked for unreadable centers) and `total`. Any other name match on a different phone is another person.
          */
         put: operations["PacientesController_update[1]_v1"];
         post?: never;
@@ -20717,6 +23101,10 @@ export interface paths {
             cookie?: never;
         };
         get: operations["PacientesController_get[2]_v2"];
+        /**
+         * Edit a patient
+         * @description Duplicate guard (docs/specs/patient-duplicate-guard.md; owner, 9-dec-2026 evening: a duplicate is not saved). Matches come from every center. 409 PATIENT_DUPLICATE: same name and phone, or same exact name and birth date (nothing clears it; open the existing patient). 409 PATIENT_NEEDS_FAMILY_LINK: similar name on the same phone (retry with `familyLinks`). 409 PATIENT_POSSIBLE_DUPLICATE: same phone, another name (retry with `familyLinks` or `duplicateReasons`, kept in patient_duplicate_reasons). The 409 carries `matches` (first 10, masked for unreadable centers) and `total`. Any other name match on a different phone is another person.
+         */
         put: operations["PacientesController_update[2]_v2"];
         post?: never;
         delete: operations["PacientesController_remove[2]_v2"];
@@ -20733,6 +23121,10 @@ export interface paths {
             cookie?: never;
         };
         get: operations["PacientesController_get[3]_v2"];
+        /**
+         * Edit a patient
+         * @description Duplicate guard (docs/specs/patient-duplicate-guard.md; owner, 9-dec-2026 evening: a duplicate is not saved). Matches come from every center. 409 PATIENT_DUPLICATE: same name and phone, or same exact name and birth date (nothing clears it; open the existing patient). 409 PATIENT_NEEDS_FAMILY_LINK: similar name on the same phone (retry with `familyLinks`). 409 PATIENT_POSSIBLE_DUPLICATE: same phone, another name (retry with `familyLinks` or `duplicateReasons`, kept in patient_duplicate_reasons). The 409 carries `matches` (first 10, masked for unreadable centers) and `total`. Any other name match on a different phone is another person.
+         */
         put: operations["PacientesController_update[3]_v2"];
         post?: never;
         delete: operations["PacientesController_remove[3]_v2"];
@@ -35813,6 +38205,158 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/inventario/cierres/{id}/anular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Voids a wrong snapshot in ITS center (never deleted; it stays listed as anulado).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/cierres/{id}/anular`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["CierresController_anular[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventario/cierres/{id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Voids a wrong snapshot in ITS center (never deleted; it stays listed as anulado).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/cierres/{id}/void`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["CierresController_anular[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/closings/{id}/anular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Voids a wrong snapshot in ITS center (never deleted; it stays listed as anulado).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/closings/{id}/anular`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["CierresController_anular[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/closings/{id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Voids a wrong snapshot in ITS center (never deleted; it stays listed as anulado).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/closings/{id}/void`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["CierresController_anular[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventario/cierres/{id}/anular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Voids a wrong snapshot in ITS center (never deleted; it stays listed as anulado). */
+        post: operations["CierresController_anular[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventario/cierres/{id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Voids a wrong snapshot in ITS center (never deleted; it stays listed as anulado). */
+        post: operations["CierresController_anular[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventory/closings/{id}/anular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Voids a wrong snapshot in ITS center (never deleted; it stays listed as anulado). */
+        post: operations["CierresController_anular[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventory/closings/{id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Voids a wrong snapshot in ITS center (never deleted; it stays listed as anulado). */
+        post: operations["CierresController_anular[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/inventario/operaciones/recibir-compra": {
         parameters: {
             query?: never;
@@ -42579,6 +45123,334 @@ export interface paths {
         put?: never;
         /** Crea una plantilla de notificación para el centro. */
         post: operations["ComunicacionesController_crearPlantilla[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/notificaciones/plantillas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edita una plantilla (cuerpo, asunto, activa) en SU centro; notifications.config allí. Devuelve { previous, current } para revertir.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/notificaciones/plantillas/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["ComunicacionesController_updatePlantilla[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/notifications/templates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edita una plantilla (cuerpo, asunto, activa) en SU centro; notifications.config allí. Devuelve { previous, current } para revertir.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/notifications/templates/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["ComunicacionesController_updatePlantilla[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/notificaciones/plantillas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edita una plantilla (cuerpo, asunto, activa) en SU centro; notifications.config allí. Devuelve { previous, current } para revertir.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/notificaciones/plantillas/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["ComunicacionesController_updatePlantilla[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/notifications/templates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edita una plantilla (cuerpo, asunto, activa) en SU centro; notifications.config allí. Devuelve { previous, current } para revertir.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/notifications/templates/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["ComunicacionesController_updatePlantilla[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/notificaciones/plantillas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edita una plantilla (cuerpo, asunto, activa) en SU centro; notifications.config allí. Devuelve { previous, current } para revertir. */
+        put: operations["ComunicacionesController_updatePlantilla[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/notifications/templates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edita una plantilla (cuerpo, asunto, activa) en SU centro; notifications.config allí. Devuelve { previous, current } para revertir. */
+        put: operations["ComunicacionesController_updatePlantilla[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/notificaciones/plantillas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edita una plantilla (cuerpo, asunto, activa) en SU centro; notifications.config allí. Devuelve { previous, current } para revertir. */
+        put: operations["ComunicacionesController_updatePlantilla[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/notifications/templates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edita una plantilla (cuerpo, asunto, activa) en SU centro; notifications.config allí. Devuelve { previous, current } para revertir. */
+        put: operations["ComunicacionesController_updatePlantilla[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/sms/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Configuración de SMS de cada centro visible: emisor propio, emisor efectivo, países permitidos y si el proveedor está configurado. / SMS settings per center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/sms/configuracion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["SmsSettingsController_list[0]_v1"];
+        /**
+         * Cambia la configuración de SMS de UN centro (clinicId o el de la sesión), con notifications.config allí; fusiona la capa del centro. Devuelve { clinicId, previous, current }. / Sets one center SMS settings.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/sms/configuracion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["SmsSettingsController_set[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicaciones/sms/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Configuración de SMS de cada centro visible: emisor propio, emisor efectivo, países permitidos y si el proveedor está configurado. / SMS settings per center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/sms/settings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["SmsSettingsController_list[1]_v1"];
+        /**
+         * Cambia la configuración de SMS de UN centro (clinicId o el de la sesión), con notifications.config allí; fusiona la capa del centro. Devuelve { clinicId, previous, current }. / Sets one center SMS settings.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/comunicaciones/sms/settings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["SmsSettingsController_set[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/sms/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Configuración de SMS de cada centro visible: emisor propio, emisor efectivo, países permitidos y si el proveedor está configurado. / SMS settings per center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/sms/configuracion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["SmsSettingsController_list[2]_v1"];
+        /**
+         * Cambia la configuración de SMS de UN centro (clinicId o el de la sesión), con notifications.config allí; fusiona la capa del centro. Devuelve { clinicId, previous, current }. / Sets one center SMS settings.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/sms/configuracion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["SmsSettingsController_set[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/communications/sms/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Configuración de SMS de cada centro visible: emisor propio, emisor efectivo, países permitidos y si el proveedor está configurado. / SMS settings per center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/sms/settings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["SmsSettingsController_list[3]_v1"];
+        /**
+         * Cambia la configuración de SMS de UN centro (clinicId o el de la sesión), con notifications.config allí; fusiona la capa del centro. Devuelve { clinicId, previous, current }. / Sets one center SMS settings.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/communications/sms/settings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["SmsSettingsController_set[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/sms/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Configuración de SMS de cada centro visible: emisor propio, emisor efectivo, países permitidos y si el proveedor está configurado. / SMS settings per center. */
+        get: operations["SmsSettingsController_list[4]_v2"];
+        /** Cambia la configuración de SMS de UN centro (clinicId o el de la sesión), con notifications.config allí; fusiona la capa del centro. Devuelve { clinicId, previous, current }. / Sets one center SMS settings. */
+        put: operations["SmsSettingsController_set[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/comunicaciones/sms/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Configuración de SMS de cada centro visible: emisor propio, emisor efectivo, países permitidos y si el proveedor está configurado. / SMS settings per center. */
+        get: operations["SmsSettingsController_list[5]_v2"];
+        /** Cambia la configuración de SMS de UN centro (clinicId o el de la sesión), con notifications.config allí; fusiona la capa del centro. Devuelve { clinicId, previous, current }. / Sets one center SMS settings. */
+        put: operations["SmsSettingsController_set[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/sms/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Configuración de SMS de cada centro visible: emisor propio, emisor efectivo, países permitidos y si el proveedor está configurado. / SMS settings per center. */
+        get: operations["SmsSettingsController_list[6]_v2"];
+        /** Cambia la configuración de SMS de UN centro (clinicId o el de la sesión), con notifications.config allí; fusiona la capa del centro. Devuelve { clinicId, previous, current }. / Sets one center SMS settings. */
+        put: operations["SmsSettingsController_set[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/communications/sms/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Configuración de SMS de cada centro visible: emisor propio, emisor efectivo, países permitidos y si el proveedor está configurado. / SMS settings per center. */
+        get: operations["SmsSettingsController_list[7]_v2"];
+        /** Cambia la configuración de SMS de UN centro (clinicId o el de la sesión), con notifications.config allí; fusiona la capa del centro. Devuelve { clinicId, previous, current }. / Sets one center SMS settings. */
+        put: operations["SmsSettingsController_set[7]_v2"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -51640,7 +54512,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * Autoregistro encendido o apagado por centro (los centros donde leo frontdesk; centerIds acota). / Self check-in switch per center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/autoregistro/configuracion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["SelfCheckInController_getSettings[0]_v1"];
         /**
          * Enciende o apaga el autoregistro de UN centro (centerIds[0] o el de la sesión). Devuelve el valor anterior para revertir. / Switch self check-in for one center.
          * @deprecated
@@ -51661,7 +54538,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * Autoregistro encendido o apagado por centro (los centros donde leo frontdesk; centerIds acota). / Self check-in switch per center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/autoregistro/settings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["SelfCheckInController_getSettings[1]_v1"];
         /**
          * Enciende o apaga el autoregistro de UN centro (centerIds[0] o el de la sesión). Devuelve el valor anterior para revertir. / Switch self check-in for one center.
          * @deprecated
@@ -51682,7 +54564,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * Autoregistro encendido o apagado por centro (los centros donde leo frontdesk; centerIds acota). / Self check-in switch per center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/self-check-in/configuracion`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["SelfCheckInController_getSettings[2]_v1"];
         /**
          * Enciende o apaga el autoregistro de UN centro (centerIds[0] o el de la sesión). Devuelve el valor anterior para revertir. / Switch self check-in for one center.
          * @deprecated
@@ -51703,7 +54590,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * Autoregistro encendido o apagado por centro (los centros donde leo frontdesk; centerIds acota). / Self check-in switch per center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/self-check-in/settings`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["SelfCheckInController_getSettings[3]_v1"];
         /**
          * Enciende o apaga el autoregistro de UN centro (centerIds[0] o el de la sesión). Devuelve el valor anterior para revertir. / Switch self check-in for one center.
          * @deprecated
@@ -51724,7 +54616,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Autoregistro encendido o apagado por centro (los centros donde leo frontdesk; centerIds acota). / Self check-in switch per center. */
+        get: operations["SelfCheckInController_getSettings[4]_v2"];
         /** Enciende o apaga el autoregistro de UN centro (centerIds[0] o el de la sesión). Devuelve el valor anterior para revertir. / Switch self check-in for one center. */
         put: operations["SelfCheckInController_setSettings[4]_v2"];
         post?: never;
@@ -51741,7 +54634,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Autoregistro encendido o apagado por centro (los centros donde leo frontdesk; centerIds acota). / Self check-in switch per center. */
+        get: operations["SelfCheckInController_getSettings[5]_v2"];
         /** Enciende o apaga el autoregistro de UN centro (centerIds[0] o el de la sesión). Devuelve el valor anterior para revertir. / Switch self check-in for one center. */
         put: operations["SelfCheckInController_setSettings[5]_v2"];
         post?: never;
@@ -51758,7 +54652,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Autoregistro encendido o apagado por centro (los centros donde leo frontdesk; centerIds acota). / Self check-in switch per center. */
+        get: operations["SelfCheckInController_getSettings[6]_v2"];
         /** Enciende o apaga el autoregistro de UN centro (centerIds[0] o el de la sesión). Devuelve el valor anterior para revertir. / Switch self check-in for one center. */
         put: operations["SelfCheckInController_setSettings[6]_v2"];
         post?: never;
@@ -51775,7 +54670,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Autoregistro encendido o apagado por centro (los centros donde leo frontdesk; centerIds acota). / Self check-in switch per center. */
+        get: operations["SelfCheckInController_getSettings[7]_v2"];
         /** Enciende o apaga el autoregistro de UN centro (centerIds[0] o el de la sesión). Devuelve el valor anterior para revertir. / Switch self check-in for one center. */
         put: operations["SelfCheckInController_setSettings[7]_v2"];
         post?: never;
@@ -56297,7 +59193,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * For a patient with NO invoice of the new system (straight from the legacy): the session number typed on the printed format (n of total) creates or adjusts an invoice-less package of the format product (reports[].productSku, else the service product), with n−1 lived in the legacy plus this visit if attended. Only if the service allows fixing sessions without a package. Never blocks printing: 200 with applied=false and the reason otherwise.
+         * «Sesión n/m» typed on a printed format ALWAYS corrects the package the visit consumes: n−1 delivered before this visit (plus this visit if it is attended and consumes it, plus later attended visits) and m in total. Legacy-loaded or billed here, no correction window, recorded under the signed-in person (or the person an API key acts for) with an automatic reason, in the change log and undoable from it. A visit with no package corrects the patient oldest ACTIVE package of the format product, else the service product, else the billing group; a legacy-only patient on a service that allows it gets one created. Refused only for an invalid number (invalid_number) or unsafe arithmetic (unsafe: exceeds_total | package_closed; below_recorded). Never blocks printing: 200 with applied=false and the reason. dryRun=true previews it for the confirmation.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sesiones/{id}/numero-legado`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -56318,7 +59214,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * For a patient with NO invoice of the new system (straight from the legacy): the session number typed on the printed format (n of total) creates or adjusts an invoice-less package of the format product (reports[].productSku, else the service product), with n−1 lived in the legacy plus this visit if attended. Only if the service allows fixing sessions without a package. Never blocks printing: 200 with applied=false and the reason otherwise.
+         * «Sesión n/m» typed on a printed format ALWAYS corrects the package the visit consumes: n−1 delivered before this visit (plus this visit if it is attended and consumes it, plus later attended visits) and m in total. Legacy-loaded or billed here, no correction window, recorded under the signed-in person (or the person an API key acts for) with an automatic reason, in the change log and undoable from it. A visit with no package corrects the patient oldest ACTIVE package of the format product, else the service product, else the billing group; a legacy-only patient on a service that allows it gets one created. Refused only for an invalid number (invalid_number) or unsafe arithmetic (unsafe: exceeds_total | package_closed; below_recorded). Never blocks printing: 200 with applied=false and the reason. dryRun=true previews it for the confirmation.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sessions/{id}/legacy-number`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -56338,7 +59234,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** For a patient with NO invoice of the new system (straight from the legacy): the session number typed on the printed format (n of total) creates or adjusts an invoice-less package of the format product (reports[].productSku, else the service product), with n−1 lived in the legacy plus this visit if attended. Only if the service allows fixing sessions without a package. Never blocks printing: 200 with applied=false and the reason otherwise. */
+        /** «Sesión n/m» typed on a printed format ALWAYS corrects the package the visit consumes: n−1 delivered before this visit (plus this visit if it is attended and consumes it, plus later attended visits) and m in total. Legacy-loaded or billed here, no correction window, recorded under the signed-in person (or the person an API key acts for) with an automatic reason, in the change log and undoable from it. A visit with no package corrects the patient oldest ACTIVE package of the format product, else the service product, else the billing group; a legacy-only patient on a service that allows it gets one created. Refused only for an invalid number (invalid_number) or unsafe arithmetic (unsafe: exceeds_total | package_closed; below_recorded). Never blocks printing: 200 with applied=false and the reason. dryRun=true previews it for the confirmation. */
         post: operations["SessionSheetController_legacyNumber[2]_v2"];
         delete?: never;
         options?: never;
@@ -56355,7 +59251,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** For a patient with NO invoice of the new system (straight from the legacy): the session number typed on the printed format (n of total) creates or adjusts an invoice-less package of the format product (reports[].productSku, else the service product), with n−1 lived in the legacy plus this visit if attended. Only if the service allows fixing sessions without a package. Never blocks printing: 200 with applied=false and the reason otherwise. */
+        /** «Sesión n/m» typed on a printed format ALWAYS corrects the package the visit consumes: n−1 delivered before this visit (plus this visit if it is attended and consumes it, plus later attended visits) and m in total. Legacy-loaded or billed here, no correction window, recorded under the signed-in person (or the person an API key acts for) with an automatic reason, in the change log and undoable from it. A visit with no package corrects the patient oldest ACTIVE package of the format product, else the service product, else the billing group; a legacy-only patient on a service that allows it gets one created. Refused only for an invalid number (invalid_number) or unsafe arithmetic (unsafe: exceeds_total | package_closed; below_recorded). Never blocks printing: 200 with applied=false and the reason. dryRun=true previews it for the confirmation. */
         post: operations["SessionSheetController_legacyNumber[3]_v2"];
         delete?: never;
         options?: never;
@@ -58366,6 +61262,358 @@ export interface paths {
         post?: never;
         /** DESACTIVA el recurso. Nunca se borra: su historial se queda legible (regla del dueño). */
         delete: operations["ResourcesController_deactivate[3]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/franjas-horarias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The time windows of every center the caller reads with resources.read (narrowed by centerIds), by resource and start: { id, clinicId, resourceId, name, weekdays (ISO 1–7, null = every day), startsAt, endsAt (HH:mm, end excluded), capacity (null = the resource's), maxAreasPerPatient (null = no max), reservedForNewPatients, active }. Retired ones only with includeInactive=true.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/franjas-horarias`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["ResourceTimeWindowsController_list[0]_v1"];
+        put?: never;
+        /**
+         * Creates a time window on a resource, in the resource's center (resources.config there). 400 VALIDATION_ERROR resources.timeWindow.badRange (end not after start) or resources.timeWindow.reservedOverCapacity (more held for new patients than stations); 404 when the resource is not visible.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/franjas-horarias`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["ResourceTimeWindowsController_create[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/time-windows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The time windows of every center the caller reads with resources.read (narrowed by centerIds), by resource and start: { id, clinicId, resourceId, name, weekdays (ISO 1–7, null = every day), startsAt, endsAt (HH:mm, end excluded), capacity (null = the resource's), maxAreasPerPatient (null = no max), reservedForNewPatients, active }. Retired ones only with includeInactive=true.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/time-windows`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["ResourceTimeWindowsController_list[1]_v1"];
+        put?: never;
+        /**
+         * Creates a time window on a resource, in the resource's center (resources.config there). 400 VALIDATION_ERROR resources.timeWindow.badRange (end not after start) or resources.timeWindow.reservedOverCapacity (more held for new patients than stations); 404 when the resource is not visible.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/time-windows`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["ResourceTimeWindowsController_create[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/franjas-horarias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The time windows of every center the caller reads with resources.read (narrowed by centerIds), by resource and start: { id, clinicId, resourceId, name, weekdays (ISO 1–7, null = every day), startsAt, endsAt (HH:mm, end excluded), capacity (null = the resource's), maxAreasPerPatient (null = no max), reservedForNewPatients, active }. Retired ones only with includeInactive=true.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/franjas-horarias`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["ResourceTimeWindowsController_list[2]_v1"];
+        put?: never;
+        /**
+         * Creates a time window on a resource, in the resource's center (resources.config there). 400 VALIDATION_ERROR resources.timeWindow.badRange (end not after start) or resources.timeWindow.reservedOverCapacity (more held for new patients than stations); 404 when the resource is not visible.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/franjas-horarias`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["ResourceTimeWindowsController_create[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/time-windows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The time windows of every center the caller reads with resources.read (narrowed by centerIds), by resource and start: { id, clinicId, resourceId, name, weekdays (ISO 1–7, null = every day), startsAt, endsAt (HH:mm, end excluded), capacity (null = the resource's), maxAreasPerPatient (null = no max), reservedForNewPatients, active }. Retired ones only with includeInactive=true.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/time-windows`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["ResourceTimeWindowsController_list[3]_v1"];
+        put?: never;
+        /**
+         * Creates a time window on a resource, in the resource's center (resources.config there). 400 VALIDATION_ERROR resources.timeWindow.badRange (end not after start) or resources.timeWindow.reservedOverCapacity (more held for new patients than stations); 404 when the resource is not visible.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/time-windows`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["ResourceTimeWindowsController_create[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/franjas-horarias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The time windows of every center the caller reads with resources.read (narrowed by centerIds), by resource and start: { id, clinicId, resourceId, name, weekdays (ISO 1–7, null = every day), startsAt, endsAt (HH:mm, end excluded), capacity (null = the resource's), maxAreasPerPatient (null = no max), reservedForNewPatients, active }. Retired ones only with includeInactive=true. */
+        get: operations["ResourceTimeWindowsController_list[4]_v2"];
+        put?: never;
+        /** Creates a time window on a resource, in the resource's center (resources.config there). 400 VALIDATION_ERROR resources.timeWindow.badRange (end not after start) or resources.timeWindow.reservedOverCapacity (more held for new patients than stations); 404 when the resource is not visible. */
+        post: operations["ResourceTimeWindowsController_create[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/time-windows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The time windows of every center the caller reads with resources.read (narrowed by centerIds), by resource and start: { id, clinicId, resourceId, name, weekdays (ISO 1–7, null = every day), startsAt, endsAt (HH:mm, end excluded), capacity (null = the resource's), maxAreasPerPatient (null = no max), reservedForNewPatients, active }. Retired ones only with includeInactive=true. */
+        get: operations["ResourceTimeWindowsController_list[5]_v2"];
+        put?: never;
+        /** Creates a time window on a resource, in the resource's center (resources.config there). 400 VALIDATION_ERROR resources.timeWindow.badRange (end not after start) or resources.timeWindow.reservedOverCapacity (more held for new patients than stations); 404 when the resource is not visible. */
+        post: operations["ResourceTimeWindowsController_create[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/franjas-horarias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The time windows of every center the caller reads with resources.read (narrowed by centerIds), by resource and start: { id, clinicId, resourceId, name, weekdays (ISO 1–7, null = every day), startsAt, endsAt (HH:mm, end excluded), capacity (null = the resource's), maxAreasPerPatient (null = no max), reservedForNewPatients, active }. Retired ones only with includeInactive=true. */
+        get: operations["ResourceTimeWindowsController_list[6]_v2"];
+        put?: never;
+        /** Creates a time window on a resource, in the resource's center (resources.config there). 400 VALIDATION_ERROR resources.timeWindow.badRange (end not after start) or resources.timeWindow.reservedOverCapacity (more held for new patients than stations); 404 when the resource is not visible. */
+        post: operations["ResourceTimeWindowsController_create[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/time-windows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The time windows of every center the caller reads with resources.read (narrowed by centerIds), by resource and start: { id, clinicId, resourceId, name, weekdays (ISO 1–7, null = every day), startsAt, endsAt (HH:mm, end excluded), capacity (null = the resource's), maxAreasPerPatient (null = no max), reservedForNewPatients, active }. Retired ones only with includeInactive=true. */
+        get: operations["ResourceTimeWindowsController_list[7]_v2"];
+        put?: never;
+        /** Creates a time window on a resource, in the resource's center (resources.config there). 400 VALIDATION_ERROR resources.timeWindow.badRange (end not after start) or resources.timeWindow.reservedOverCapacity (more held for new patients than stations); 404 when the resource is not visible. */
+        post: operations["ResourceTimeWindowsController_create[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/franjas-horarias/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edits a time window in its center. Only what is sent changes; null lifts a limit (capacity, maxAreasPerPatient, weekdays). The result is validated as a whole (same 400s as create).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/franjas-horarias/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["ResourceTimeWindowsController_update[0]_v1"];
+        post?: never;
+        /**
+         * RETIRES a time window (active=false): it stops applying and stays readable. Never deleted.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/franjas-horarias/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["ResourceTimeWindowsController_deactivate[0]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/time-windows/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edits a time window in its center. Only what is sent changes; null lifts a limit (capacity, maxAreasPerPatient, weekdays). The result is validated as a whole (same 400s as create).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/time-windows/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["ResourceTimeWindowsController_update[1]_v1"];
+        post?: never;
+        /**
+         * RETIRES a time window (active=false): it stops applying and stays readable. Never deleted.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/time-windows/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["ResourceTimeWindowsController_deactivate[1]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/franjas-horarias/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edits a time window in its center. Only what is sent changes; null lifts a limit (capacity, maxAreasPerPatient, weekdays). The result is validated as a whole (same 400s as create).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/franjas-horarias/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["ResourceTimeWindowsController_update[2]_v1"];
+        post?: never;
+        /**
+         * RETIRES a time window (active=false): it stops applying and stays readable. Never deleted.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/franjas-horarias/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["ResourceTimeWindowsController_deactivate[2]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/time-windows/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edits a time window in its center. Only what is sent changes; null lifts a limit (capacity, maxAreasPerPatient, weekdays). The result is validated as a whole (same 400s as create).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/time-windows/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["ResourceTimeWindowsController_update[3]_v1"];
+        post?: never;
+        /**
+         * RETIRES a time window (active=false): it stops applying and stays readable. Never deleted.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/time-windows/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["ResourceTimeWindowsController_deactivate[3]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/franjas-horarias/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edits a time window in its center. Only what is sent changes; null lifts a limit (capacity, maxAreasPerPatient, weekdays). The result is validated as a whole (same 400s as create). */
+        put: operations["ResourceTimeWindowsController_update[4]_v2"];
+        post?: never;
+        /** RETIRES a time window (active=false): it stops applying and stays readable. Never deleted. */
+        delete: operations["ResourceTimeWindowsController_deactivate[4]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/time-windows/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edits a time window in its center. Only what is sent changes; null lifts a limit (capacity, maxAreasPerPatient, weekdays). The result is validated as a whole (same 400s as create). */
+        put: operations["ResourceTimeWindowsController_update[5]_v2"];
+        post?: never;
+        /** RETIRES a time window (active=false): it stops applying and stays readable. Never deleted. */
+        delete: operations["ResourceTimeWindowsController_deactivate[5]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/franjas-horarias/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edits a time window in its center. Only what is sent changes; null lifts a limit (capacity, maxAreasPerPatient, weekdays). The result is validated as a whole (same 400s as create). */
+        put: operations["ResourceTimeWindowsController_update[6]_v2"];
+        post?: never;
+        /** RETIRES a time window (active=false): it stops applying and stays readable. Never deleted. */
+        delete: operations["ResourceTimeWindowsController_deactivate[6]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/time-windows/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edits a time window in its center. Only what is sent changes; null lifts a limit (capacity, maxAreasPerPatient, weekdays). The result is validated as a whole (same 400s as create). */
+        put: operations["ResourceTimeWindowsController_update[7]_v2"];
+        post?: never;
+        /** RETIRES a time window (active=false): it stops applying and stays readable. Never deleted. */
+        delete: operations["ResourceTimeWindowsController_deactivate[7]_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -62487,7 +65735,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/en-vivo`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Una fila por extensión, sobrescrita por el último latido del agente. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con callcenter.read en algún centro (los de centerIds, si vienen) se ve todo; cada fila con clinicName.
+         *     Una fila por LLAMADA (callKey) de cada central, con canal (normal/facebook/tv, de call_channels), dirección, operador y paciente por nombre; las filas sin callKey son del feed viejo por extensión. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con callcenter.read en algún centro (los de centerIds, si vienen) se ve todo; cada fila con clinicName.
          */
         get: operations["CallcenterController_enVivo[0]_v1"];
         put?: never;
@@ -62510,7 +65758,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/live-at`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Una fila por extensión, sobrescrita por el último latido del agente. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con callcenter.read en algún centro (los de centerIds, si vienen) se ve todo; cada fila con clinicName.
+         *     Una fila por LLAMADA (callKey) de cada central, con canal (normal/facebook/tv, de call_channels), dirección, operador y paciente por nombre; las filas sin callKey son del feed viejo por extensión. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con callcenter.read en algún centro (los de centerIds, si vienen) se ve todo; cada fila con clinicName.
          */
         get: operations["CallcenterController_enVivo[1]_v1"];
         put?: never;
@@ -62530,7 +65778,7 @@ export interface paths {
         };
         /**
          * Estado actual de cada extensión.
-         * @description Una fila por extensión, sobrescrita por el último latido del agente. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con callcenter.read en algún centro (los de centerIds, si vienen) se ve todo; cada fila con clinicName.
+         * @description Una fila por LLAMADA (callKey) de cada central, con canal (normal/facebook/tv, de call_channels), dirección, operador y paciente por nombre; las filas sin callKey son del feed viejo por extensión. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con callcenter.read en algún centro (los de centerIds, si vienen) se ve todo; cada fila con clinicName.
          */
         get: operations["CallcenterController_enVivo[2]_v2"];
         put?: never;
@@ -62550,7 +65798,7 @@ export interface paths {
         };
         /**
          * Estado actual de cada extensión.
-         * @description Una fila por extensión, sobrescrita por el último latido del agente. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con callcenter.read en algún centro (los de centerIds, si vienen) se ve todo; cada fila con clinicName.
+         * @description Una fila por LLAMADA (callKey) de cada central, con canal (normal/facebook/tv, de call_channels), dirección, operador y paciente por nombre; las filas sin callKey son del feed viejo por extensión. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con callcenter.read en algún centro (los de centerIds, si vienen) se ve todo; cada fila con clinicName.
          */
         get: operations["CallcenterController_enVivo[3]_v2"];
         put?: never;
@@ -62903,8 +66151,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * SSE of the ONE call center: `llamada` for every call that entered or changed, and
-         *     `{ tipo: 'heartbeat' }` every 15 s. An organization topic, never a center channel.
+         * SSE of the ONE call center: `llamada` for every call that entered or changed, `llamada_en_vivo`
+         *     when the live picture of a PBX changed (id = the pbx), and `{ tipo: 'heartbeat' }` every 15 s. An organization topic, never a center channel.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/stream`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -62925,8 +66173,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * SSE of the ONE call center: `llamada` for every call that entered or changed, and
-         *     `{ tipo: 'heartbeat' }` every 15 s. An organization topic, never a center channel.
+         * SSE of the ONE call center: `llamada` for every call that entered or changed, `llamada_en_vivo`
+         *     when the live picture of a PBX changed (id = the pbx), and `{ tipo: 'heartbeat' }` every 15 s. An organization topic, never a center channel.
          */
         get: operations["CallcenterController_stream_v2"];
         put?: never;
@@ -78669,6 +81917,81 @@ export interface components {
              */
             consultationAsNewAfterMonths: number | null;
         };
+        AdditionalConsultationInvoiceDto: {
+            /**
+             * Format: uuid
+             * @description Producto de la primera línea (p. ej. la copia de récord). Sin él, la factura nace vacía. / Product of the first line (v2: productId); without it the draft is born empty.
+             */
+            productId?: string;
+            /** @description Notas de la factura. / Invoice notes (v2: notes). */
+            notes?: string;
+        };
+        FacturaEntity: {
+            clinicRef?: Record<string, never>;
+            number: string | null;
+            series: string | null;
+            quoteNumber: string | null;
+            legacyNumber: string | null;
+            legacyOrigin: string | null;
+            patientId: string;
+            pacienteIdRef?: Record<string, never>;
+            billToName: string | null;
+            billToDocumentId: string | null;
+            billToType: string | null;
+            doctorId: string | null;
+            medicoIdRef?: Record<string, never>;
+            issuerId: string | null;
+            emisorIdRef?: Record<string, never>;
+            createdBy: string | null;
+            creadoPorRef?: Record<string, never>;
+            courtesyReasonId: string | null;
+            notaCortesia: string | null;
+            motivoCortesiaRef?: Record<string, never>;
+            issuedBy: string | null;
+            emitidoPorRef?: Record<string, never>;
+            appointmentId: string | null;
+            citaIdRef?: Record<string, never>;
+            priceTypeId: string | null;
+            tipoPrecioIdRef?: Record<string, never>;
+            sourceId: string | null;
+            medioIdRef?: Record<string, never>;
+            /** @enum {string} */
+            status: "borrador" | "emitida" | "anulada" | "devuelta_parcial" | "devuelta_total";
+            subtotal: number;
+            globalDiscountType: string;
+            globalDiscountValue: number;
+            discount: number;
+            exempt: boolean;
+            exemptionReason: string | null;
+            tax: number;
+            total: number;
+            shipping: number;
+            warehouseId: string | null;
+            almacenIdRef?: Record<string, never>;
+            paidAmount: number;
+            cancelled: boolean;
+            date: string | null;
+            notes: string | null;
+            /** Format: date-time */
+            cancelledAt: string | null;
+            cancelledBy: string | null;
+            anuladaPorRef?: Record<string, never>;
+            cancellationReason: string | null;
+            /**
+             * @description Se declara aquí abajo, lejos de `citaId`, a propósito: TypeORM ha leído una columna nueva
+             *     vecina de otra como un RENAME (casi tiró `staff.active`), y esta convive con la que sustituye.
+             * @enum {string}
+             */
+            context: "general" | "consulta";
+            /** @description See docs/specs/factura-adicional-de-consulta.md and visit-invoice.ts. */
+            isAdditional: boolean;
+            id: string;
+            clinicId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
         ExceptionalAvailabilityDto: {
             /**
              * Format: uuid
@@ -78903,6 +82226,9 @@ export interface components {
             emisorIdRef?: Record<string, never>;
             createdBy: string | null;
             creadoPorRef?: Record<string, never>;
+            courtesyReasonId: string | null;
+            notaCortesia: string | null;
+            motivoCortesiaRef?: Record<string, never>;
             issuedBy: string | null;
             emitidoPorRef?: Record<string, never>;
             appointmentId: string | null;
@@ -78939,6 +82265,8 @@ export interface components {
              * @enum {string}
              */
             context: "general" | "consulta";
+            /** @description See docs/specs/factura-adicional-de-consulta.md and visit-invoice.ts. */
+            isAdditional: boolean;
             /**
              * @description DERIVED from the active refunds: none = no active refund; full = nothing left to refund or the whole total given back; partial otherwise. The stored status is not written by refunds any more.
              * @enum {string}
@@ -79052,67 +82380,6 @@ export interface components {
              */
             legacyNumber?: string;
             legacyOrigin?: string;
-        };
-        FacturaEntity: {
-            clinicRef?: Record<string, never>;
-            number: string | null;
-            series: string | null;
-            quoteNumber: string | null;
-            legacyNumber: string | null;
-            legacyOrigin: string | null;
-            patientId: string;
-            pacienteIdRef?: Record<string, never>;
-            billToName: string | null;
-            billToDocumentId: string | null;
-            billToType: string | null;
-            doctorId: string | null;
-            medicoIdRef?: Record<string, never>;
-            issuerId: string | null;
-            emisorIdRef?: Record<string, never>;
-            createdBy: string | null;
-            creadoPorRef?: Record<string, never>;
-            issuedBy: string | null;
-            emitidoPorRef?: Record<string, never>;
-            appointmentId: string | null;
-            citaIdRef?: Record<string, never>;
-            priceTypeId: string | null;
-            tipoPrecioIdRef?: Record<string, never>;
-            sourceId: string | null;
-            medioIdRef?: Record<string, never>;
-            /** @enum {string} */
-            status: "borrador" | "emitida" | "anulada" | "devuelta_parcial" | "devuelta_total";
-            subtotal: number;
-            globalDiscountType: string;
-            globalDiscountValue: number;
-            discount: number;
-            exempt: boolean;
-            exemptionReason: string | null;
-            tax: number;
-            total: number;
-            shipping: number;
-            warehouseId: string | null;
-            almacenIdRef?: Record<string, never>;
-            paidAmount: number;
-            cancelled: boolean;
-            date: string | null;
-            notes: string | null;
-            /** Format: date-time */
-            cancelledAt: string | null;
-            cancelledBy: string | null;
-            anuladaPorRef?: Record<string, never>;
-            cancellationReason: string | null;
-            /**
-             * @description Se declara aquí abajo, lejos de `citaId`, a propósito: TypeORM ha leído una columna nueva
-             *     vecina de otra como un RENAME (casi tiró `staff.active`), y esta convive con la que sustituye.
-             * @enum {string}
-             */
-            context: "general" | "consulta";
-            id: string;
-            clinicId: string | null;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
         };
         CambiarPacienteDto: {
             /** Format: uuid */
@@ -79567,6 +82834,85 @@ export interface components {
             /** @description False = carries no money (e.g. Exonerada). */
             carriesMoney?: boolean;
             active?: boolean;
+        };
+        CourtesyReasonEntity: {
+            slug: string;
+            labelKey: string;
+            name: string;
+            active: boolean;
+            sortOrder: number;
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        CreateCourtesyReasonDto: {
+            /** @example cortesia */
+            slug: string;
+            /** @example Cortesía */
+            name: string;
+            /** @example courtesy_reason.cortesia */
+            labelKey?: string;
+            active?: boolean;
+            sortOrder?: number;
+        };
+        UpdateCourtesyReasonDto: {
+            name?: string;
+            labelKey?: string;
+            active?: boolean;
+            sortOrder?: number;
+        };
+        SetCourtesyReasonDto: {
+            /**
+             * @description Reason id or slug; null clears it.
+             * @example cortesia
+             */
+            courtesyReasonId: string | null;
+            /**
+             * @description Optional free-text explanation (e.g. with the reason «otro»). Never required; omitted keeps the current one.
+             * @example Paciente esperó 2 horas
+             */
+            note?: string | null;
+        };
+        CourtesyLineDto: {
+            /** Format: uuid */
+            productId: string;
+            /** Format: uuid */
+            presentationId?: string;
+            /** @default 1 */
+            quantity?: number;
+            /** @description Sessions of the line, when the product sells sessions. */
+            sessions?: number;
+            description?: string;
+            /** @description Kit customization, as on a normal invoice line. */
+            customization?: Record<string, never>;
+        };
+        CourtesyInvoiceDto: {
+            /** Format: uuid */
+            patientId: string;
+            /**
+             * @description Courtesy reason id or slug.
+             * @example cortesia
+             */
+            reason: string;
+            /**
+             * @description Optional free-text explanation (e.g. with the reason «otro»). Never required; omitted keeps the current one.
+             * @example Paciente esperó 2 horas
+             */
+            note?: string | null;
+            lines: components["schemas"]["CourtesyLineDto"][];
+            /**
+             * Format: uuid
+             * @description Center of the invoice; default: the active one, else the patient's.
+             */
+            centerId?: string;
+            /** Format: uuid */
+            doctorId?: string;
+            /** Format: uuid */
+            warehouseId?: string;
+            /** @description Issue date (YYYY-MM-DD); default today in the center. */
+            date?: string;
         };
         UpdateGrupoFacturacionDto: {
             /**
@@ -80268,6 +83614,90 @@ export interface components {
             priority?: number;
             active?: boolean;
         };
+        PatientRelationTypeEntity: {
+            slug: string;
+            labelKey: string;
+            inverseSlug: string;
+            active: boolean;
+            sortOrder: number;
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        CreatePatientRelationTypeDto: {
+            /** @example cousin */
+            slug: string;
+            /** @example patients.relation.cousin */
+            labelKey: string;
+            /** @description Slug of the relation seen from the other side. */
+            inverseSlug: string;
+            sortOrder?: number;
+        };
+        UpdatePatientRelationTypeDto: {
+            labelKey?: string;
+            inverseSlug?: string;
+            active?: boolean;
+            sortOrder?: number;
+        };
+        AddPatientFamilyLinkDto: {
+            /**
+             * Format: uuid
+             * @description The other patient of the link.
+             */
+            relatedPatientId: string;
+            /**
+             * Format: uuid
+             * @description The relation of THIS patient to the other one (this patient is the child of the other).
+             */
+            relationTypeId: string;
+        };
+        PatientFamilyLinkEntity: {
+            clinicRef?: Record<string, never>;
+            patientId: string;
+            patientIdRef?: Record<string, never>;
+            relatedPatientId: string;
+            relatedPatientIdRef?: Record<string, never>;
+            relationTypeId: string;
+            relationTypeIdRef?: Record<string, never>;
+            createdByStaffId: string | null;
+            active: boolean;
+            id: string;
+            clinicId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        DuplicateCheckDto: {
+            /**
+             * Format: uuid
+             * @description The patient being edited (v2 `patientId`). The check then runs in its center, and only matches the change creates count.
+             */
+            patientId?: string;
+            /** @description Center to check in instead of the session one (the house `centerIds`). The check reads ONE center: the list must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several). Default: the session center. An admin with no session center must send it. Ignored for the center on an edit (`patientId`): the patient's center is used. */
+            centerIds?: string[];
+            /** @description Given names (v2 `firstName`). */
+            firstName?: string | null;
+            /** @description Surnames (v2 `lastName`). */
+            lastName?: string | null;
+            /** @description YYYY-MM-DD (v2 `dateOfBirth`). */
+            dateOfBirth?: string | null;
+            /**
+             * @description v2 `sex`.
+             * @enum {string|null}
+             */
+            sex?: "femenino" | "masculino" | "otro" | "desconocido" | null;
+            /** @description Any format (v2 `phone`). */
+            phone?: string | null;
+            /** @description Any format. */
+            whatsapp?: string | null;
+            /** @description Any format (v2 `homePhone`). */
+            homePhone?: string | null;
+            /** @description Any format (v2 `officePhone`). */
+            officePhone?: string | null;
+        };
         UpdateAltaConfigDto: {
             /**
              * @description 'centro' (por defecto) aplica sólo al centro activo; 'todos' aplica a todos los centros y exige un principal admin. La respuesta dice siempre a cuántos centros se aplicó.
@@ -80311,28 +83741,6 @@ export interface components {
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
-        };
-        LegacyPatientSyncConfigEntity: {
-            clinicRef?: Record<string, never>;
-            enabled: boolean;
-            intervalMinutes: number;
-            /** Format: date-time */
-            lastRunAt: string | null;
-            lastRunInserted: number | null;
-            lastRunRecordsFilled: number | null;
-            lastRunError: string | null;
-            id: string;
-            clinicId: string | null;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-        };
-        SetLegacyPatientSyncDto: {
-            /** @description Si el importador puede traer los pacientes de este centro desde el legado. Se APAGA el día del corte: desde ahí el paciente nace aquí. */
-            enabled?: boolean;
-            /** @description Minutos entre pasadas. Configuración, no un número en el fuente: si un día hacen falta 5, se cambia desde la pantalla. */
-            intervalMinutes?: number;
         };
         PatientRecordHistoryEntity: {
             clinicRef?: Record<string, never>;
@@ -80384,7 +83792,34 @@ export interface components {
             color?: "green" | "amber" | "red" | "blue" | "violet" | "gray";
             active?: boolean;
         };
+        FamilyLinkInputDto: {
+            /**
+             * Format: uuid
+             * @description The other patient of the link.
+             */
+            relatedPatientId: string;
+            /**
+             * Format: uuid
+             * @description The relation of THIS patient to the other one (this patient is the child of the other).
+             */
+            relationTypeId: string;
+        };
+        DuplicateReasonInputDto: {
+            /**
+             * Format: uuid
+             * @description The matched patient (warn-phone) this reason is about.
+             */
+            relatedPatientId: string;
+            /** @description Why the two are different people (5 to 500 characters, trimmed). Kept in patient_duplicate_reasons. */
+            reason: string;
+        };
         CreatePacienteDto: {
+            /** @description Accepted from older clients; clears nothing since 9-dec-2026 evening (a same-phone match needs familyLinks or duplicateReasons). */
+            acknowledgedPatientIds?: string[];
+            /** @description Family links created in the same transaction as the save: clears needs-family-link and warn-phone for that patient. At most 10. */
+            familyLinks?: components["schemas"]["FamilyLinkInputDto"][];
+            /** @description Written reasons: clear warn-phone (same phone, another name) for that patient and are kept. Never clear same-person, same-name-and-birth-date or needs-family-link. At most 10. */
+            duplicateReasons?: components["schemas"]["DuplicateReasonInputDto"][];
             firstName: string;
             lastName?: string;
             documentId?: string;
@@ -80400,7 +83835,11 @@ export interface components {
             whatsapp?: string;
             /** @enum {string} */
             preferredPhone?: "principal" | "casa" | "oficina" | "whatsapp";
-            /** Format: email */
+            /**
+             * @description The email FORMAT is checked by the service, not here: the legacy left non-emails in this field
+             *     ("YGO", "NO TIENE") and the edit form sends them back unchanged, so a check here refused the
+             *     whole edit. Create always checks it; update checks it only when the value changes.
+             */
             email?: string;
             address?: string;
             zipCode?: string;
@@ -80504,6 +83943,12 @@ export interface components {
             updatedAt: string;
         };
         UpdatePacienteDto: {
+            /** @description Accepted from older clients; clears nothing since 9-dec-2026 evening (a same-phone match needs familyLinks or duplicateReasons). */
+            acknowledgedPatientIds?: string[];
+            /** @description Family links created in the same transaction as the save: clears needs-family-link and warn-phone for that patient. At most 10. */
+            familyLinks?: components["schemas"]["FamilyLinkInputDto"][];
+            /** @description Written reasons: clear warn-phone (same phone, another name) for that patient and are kept. Never clear same-person, same-name-and-birth-date or needs-family-link. At most 10. */
+            duplicateReasons?: components["schemas"]["DuplicateReasonInputDto"][];
             firstName?: string;
             active?: boolean;
             lastName?: string;
@@ -80520,7 +83965,11 @@ export interface components {
             whatsapp?: string;
             /** @enum {string} */
             preferredPhone?: "principal" | "casa" | "oficina" | "whatsapp";
-            /** Format: email */
+            /**
+             * @description The email FORMAT is checked by the service, not here: the legacy left non-emails in this field
+             *     ("YGO", "NO TIENE") and the edit form sends them back unchanged, so a check here refused the
+             *     whole edit. Create always checks it; update checks it only when the value changes.
+             */
             email?: string;
             address?: string;
             zipCode?: string;
@@ -81241,7 +84690,7 @@ export interface components {
              *       "holiday"
              *     ]
              */
-            blockingRules: ("capacity" | "closing" | "startStep" | "maxPerPatient" | "holiday" | "staffAbsence")[];
+            blockingRules: ("capacity" | "closing" | "startStep" | "maxPerPatient" | "holiday" | "staffAbsence" | "windowCapacity" | "windowMaxAreas" | "reservedForNewPatients")[];
             /** @description Whether the availability views (grid, train, day overview) list the starts off a service's start step, marked fits:false + therapies.notAStartTime + selectable. Default false (hidden). A booking at such a time books with the startStep warning either way. Left out = it keeps its value. */
             showOffStepStarts?: boolean;
         };
@@ -82662,6 +86111,9 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
         };
+        VoidCierreDto: {
+            reason: string;
+        };
         RecibirCompraDto: {
             /** Format: uuid */
             productId: string;
@@ -83200,6 +86652,26 @@ export interface components {
             subject?: string;
             body: string;
         };
+        UpdatePlantillaDto: {
+            /** @description Subject (email only). */
+            subject?: string;
+            /** @description Body with {{vars}}. */
+            body?: string;
+            active?: boolean;
+        };
+        SmsSettingsDto: {
+            /** @description The center to set; else the session center. */
+            clinicId?: string;
+            /** @description The center's own SMS sender (E.164 or any phone that converts to it); null = the server's. */
+            smsFromNumber?: Record<string, never> | null;
+            /**
+             * @description Country codes the center texts (digits, no +). Default ["1"].
+             * @example [
+             *       "1"
+             *     ]
+             */
+            allowedCountryCodes?: string[];
+        };
         WhatsappRecipientDto: {
             /**
              * @description Number with country code (a 10-digit local number takes the center default code) or a group id (…@g.us). / Number or group id.
@@ -83684,9 +87156,23 @@ export interface components {
              * @description Ignored. Who did it is the authenticated principal (an API key may name a person with X-On-Behalf-Of).
              */
             actorId?: string;
-            reason: string;
-            /** @enum {string} */
+            /**
+             * @deprecated
+             * @description Deprecated: use bookingStatus/careStatus. The old status word, translated to stages with the row stamps.
+             * @enum {string}
+             */
             status?: "programada" | "confirmada" | "presente" | "triage" | "en_consulta" | "atendida" | "no_show" | "cancelada" | "reprogramada";
+            /**
+             * @description Booking stage to repair to (with careStatus for an arrived row). Not served (arrived/not_served) needs the arrival stamp (llegadaEn).
+             * @enum {string}
+             */
+            bookingStatus?: "booked" | "confirmed" | "arrived" | "cancelled" | "no_show" | "rescheduled";
+            /**
+             * @description Care stage to repair to (only with bookingStatus=arrived).
+             * @enum {string|null}
+             */
+            careStatus?: "waiting" | "triage" | "in_consultation" | "done" | "not_served" | null;
+            reason: string;
             /** Format: uuid */
             doctorId?: string;
             /** Format: uuid */
@@ -83937,6 +87423,7 @@ export interface components {
             primaryPackageRule: string;
             sessionNumberScope: string;
             companionAreas: string;
+            includesServiceSlug: string | null;
             badge: boolean;
             formActions: Record<string, never> | null;
             active: boolean;
@@ -83981,6 +87468,11 @@ export interface components {
              * @enum {string}
              */
             companionAreas?: "primary" | "sum";
+            /**
+             * @description Slug of a service of the center this one includes (NANO AER → 'laser_intravenoso'); null = none. docs/specs/servicio-que-incluye-otro.md.
+             * @example laser_intravenoso
+             */
+            includesServiceSlug?: string | null;
             slug: string;
             name: string;
             color?: string;
@@ -84040,6 +87532,11 @@ export interface components {
              * @enum {string}
              */
             companionAreas?: "primary" | "sum";
+            /**
+             * @description Slug of a service of the center this one includes (NANO AER → 'laser_intravenoso'); null = none. docs/specs/servicio-que-incluye-otro.md.
+             * @example laser_intravenoso
+             */
+            includesServiceSlug?: string | null;
             name?: string;
             color?: string | null;
             icon?: string | null;
@@ -84104,6 +87601,11 @@ export interface components {
              * @enum {string}
              */
             companionAreas?: "primary" | "sum";
+            /**
+             * @description Slug of a service of the center this one includes (NANO AER → 'laser_intravenoso'); null = none. docs/specs/servicio-que-incluye-otro.md.
+             * @example laser_intravenoso
+             */
+            includesServiceSlug?: string | null;
             name?: string;
             color?: string;
             icon?: string;
@@ -84390,6 +87892,21 @@ export interface components {
         };
         RepararSesionDto: {
             /**
+             * @deprecated
+             * @description Deprecated: use bookingStatus/careStatus. The old status word, translated to stages with the row stamps.
+             */
+            status?: string;
+            /**
+             * @description Booking stage to repair to (with careStatus for an arrived session). Not served (arrived/not_served) needs the row to already carry its arrival stamp (this repair cannot set one).
+             * @enum {string}
+             */
+            bookingStatus?: "booked" | "confirmed" | "arrived" | "no_show" | "cancelled";
+            /**
+             * @description Care stage to repair to (only with bookingStatus=arrived).
+             * @enum {string|null}
+             */
+            careStatus?: "waiting" | "called" | "in_therapy" | "done" | "not_served" | null;
+            /**
              * Format: uuid
              * @deprecated
              * @description Ignored. Who did it is the authenticated principal (an API key may name a person with X-On-Behalf-Of).
@@ -84403,7 +87920,6 @@ export interface components {
             openVialId?: string;
             /** @description Dose of a 'vial' service visit, in the vial's unit (mg); null = a whole vial. docs/specs/vial-dividido-entre-visitas.md. */
             doseAmount?: number | null;
-            status?: string;
             effectiveDate?: string;
             /** Format: uuid */
             warehouseId?: string;
@@ -84481,6 +87997,8 @@ export interface components {
             total: number;
             /** @description Id of the printed format (form_actions.reports[].id, e.g. hilt, mls): its productSku anchors the package. */
             reportId?: string;
+            /** @description Preview: answer what would change (before/after, product, actor, labelKey) and write nothing. For the confirmation shown before sending. */
+            dryRun?: boolean;
         };
         CorrectLegacyLabelDto: {
             /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
@@ -84768,6 +88286,67 @@ export interface components {
             maxMinutesPerPatient?: number | null;
             /** @description Heavier resources anchor the patient train: their legs go first (docs/specs/tren-de-terapias.md). */
             trainWeight?: number;
+            active?: boolean;
+        };
+        ResourceTimeWindowEntity: {
+            clinicRef?: Record<string, never>;
+            resourceId: string;
+            resourceRef?: Record<string, never>;
+            name: string | null;
+            weekdays: number[] | null;
+            startsAt: string;
+            endsAt: string;
+            capacity: number | null;
+            maxAreasPerPatient: number | null;
+            reservedForNewPatients: number;
+            active: boolean;
+            id: string;
+            clinicId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        CreateResourceTimeWindowDto: {
+            /**
+             * Format: uuid
+             * @description The resource (laser_rooms) the window applies to.
+             */
+            resourceId: string;
+            /** @description Name on screen ("Technicians lunch"). */
+            name?: string | null;
+            /** @description ISO weekdays (1 = Monday … 7 = Sunday). Null or absent = every day. */
+            weekdays?: number[] | null;
+            /**
+             * @description HH:mm, included.
+             * @example 11:00
+             */
+            startsAt: string;
+            /**
+             * @description HH:mm, excluded; later than startsAt.
+             * @example 12:00
+             */
+            endsAt: string;
+            /** @description Stations operating in the window, in total. Null = the resource capacity. */
+            capacity?: number | null;
+            /** @description Max areas of a patient starting in the window. Null = no max. */
+            maxAreasPerPatient?: number | null;
+            /** @description Of the window stations, how many only a new patient may take. Default 0. */
+            reservedForNewPatients?: number;
+            /** @description The centers to resolve resources.config against (house rule); the window lands in its resource center. */
+            centerIds?: string[];
+        };
+        UpdateResourceTimeWindowDto: {
+            name?: string | null;
+            weekdays?: number[] | null;
+            /** @example 11:00 */
+            startsAt?: string;
+            /** @example 12:00 */
+            endsAt?: string;
+            capacity?: number | null;
+            maxAreasPerPatient?: number | null;
+            reservedForNewPatients?: number;
+            /** @description false retires it (same as DELETE); true brings it back. */
             active?: boolean;
         };
         DeskListSurfaceDto: {
@@ -85096,11 +88675,23 @@ export interface components {
             eventos: {
                 [key: string]: unknown;
             }[];
+            /** @description true = los `en_vivo` de este lote son TODAS las llamadas activas de esta central ahora: las que vienen se actualizan o crean por su idExterno y las de esta central que no vienen se borran (terminaron). Nunca toca otra central. Sin el flag, cada `en_vivo` sobrescribe la foto de su extensión, como antes. */
+            enVivoCompleto?: boolean;
         };
         LlamadaEnVivoEntity: {
             clinicRef?: Record<string, never>;
             pbx: string;
             extension: string;
+            callKey: string | null;
+            toNumber: string | null;
+            direction: string | null;
+            channel: string;
+            staffId: string | null;
+            patientId: string | null;
+            /** Format: date-time */
+            startedAt: string | null;
+            rings: number;
+            onHold: boolean;
             status: string;
             from: string | null;
             elapsedSeconds: number;
@@ -93937,6 +97528,422 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_create[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdditionalConsultationInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_create[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdditionalConsultationInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_create[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdditionalConsultationInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_create[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdditionalConsultationInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_create[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdditionalConsultationInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_create[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdditionalConsultationInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_create[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdditionalConsultationInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_create[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdditionalConsultationInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_list[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"][];
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_list[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"][];
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_list[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"][];
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_list[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"][];
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_list[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"][];
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_list[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"][];
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_list[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"][];
+                };
+            };
+        };
+    };
+    "AdditionalConsultationInvoiceController_list[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"][];
+                };
             };
         };
     };
@@ -106072,6 +110079,470 @@ export interface operations {
             };
         };
     };
+    "ServiceBalanceController_summary[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_summary[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_summary[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_summary[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_summary[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_summary[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_summary[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_summary[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_patients[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_patients[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_patients[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_patients[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_patients[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_patients[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_patients[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ServiceBalanceController_patients[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Servicios/productos, separados por coma; sin él, todos los que tengan paquetes. / Products, comma separated; omitted = every product with packages. */
+                productIds?: string[];
+                /** @description Fecha de compra desde (inclusive). / Purchase date from (v2: `from`). */
+                from?: string;
+                /** @description Fecha de compra hasta (inclusive). / Purchase date to (v2: `to`). */
+                to?: string;
+                /** @description true = solo las compras con algo por aplicar. / Only the purchases with something left to apply. */
+                onlyPending?: boolean;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     "MediosController_list[0]_v1": {
         parameters: {
             query?: never;
@@ -106573,6 +111044,1118 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["FormaPagoEntity"];
                 };
+            };
+        };
+    };
+    "CourtesyController_listReasons[0]_v1": {
+        parameters: {
+            query?: {
+                all?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"][];
+                };
+            };
+        };
+    };
+    "CourtesyController_createReason[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_listReasons[1]_v1": {
+        parameters: {
+            query?: {
+                all?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"][];
+                };
+            };
+        };
+    };
+    "CourtesyController_createReason[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_listReasons[2]_v1": {
+        parameters: {
+            query?: {
+                all?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"][];
+                };
+            };
+        };
+    };
+    "CourtesyController_createReason[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_listReasons[3]_v1": {
+        parameters: {
+            query?: {
+                all?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"][];
+                };
+            };
+        };
+    };
+    "CourtesyController_createReason[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_listReasons[4]_v2": {
+        parameters: {
+            query?: {
+                all?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"][];
+                };
+            };
+        };
+    };
+    "CourtesyController_createReason[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_listReasons[5]_v2": {
+        parameters: {
+            query?: {
+                all?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"][];
+                };
+            };
+        };
+    };
+    "CourtesyController_createReason[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_listReasons[6]_v2": {
+        parameters: {
+            query?: {
+                all?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"][];
+                };
+            };
+        };
+    };
+    "CourtesyController_createReason[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_listReasons[7]_v2": {
+        parameters: {
+            query?: {
+                all?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"][];
+                };
+            };
+        };
+    };
+    "CourtesyController_createReason[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_updateReason[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_updateReason[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_updateReason[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_updateReason[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_updateReason[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_updateReason[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_updateReason[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_updateReason[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourtesyReasonEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_setInvoiceReason[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_setInvoiceReason[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_setInvoiceReason[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_setInvoiceReason[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_setInvoiceReason[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_setInvoiceReason[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_setInvoiceReason[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_setInvoiceReason[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCourtesyReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacturaEntity"];
+                };
+            };
+        };
+    };
+    "CourtesyController_createCourtesyInvoice[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourtesyInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CourtesyController_createCourtesyInvoice[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourtesyInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CourtesyController_createCourtesyInvoice[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourtesyInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CourtesyController_createCourtesyInvoice[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourtesyInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CourtesyController_createCourtesyInvoice[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourtesyInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CourtesyController_createCourtesyInvoice[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourtesyInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CourtesyController_createCourtesyInvoice[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourtesyInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CourtesyController_createCourtesyInvoice[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourtesyInvoiceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CourtesyController_report[0]_v1": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "CourtesyController_report[1]_v1": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "CourtesyController_report[2]_v1": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "CourtesyController_report[3]_v1": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "CourtesyController_report[4]_v2": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "CourtesyController_report[5]_v2": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "CourtesyController_report[6]_v2": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "CourtesyController_report[7]_v2": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -113756,6 +119339,1470 @@ export interface operations {
             };
         };
     };
+    "PatientFamilyController_listTypes[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"][];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_createType[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_listTypes[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"][];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_createType[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_listTypes[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"][];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_createType[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_listTypes[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"][];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_createType[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_listTypes[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"][];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_createType[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_listTypes[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"][];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_createType[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_listTypes[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"][];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_createType[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_listTypes[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"][];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_createType[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_updateType[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_updateType[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_updateType[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_updateType[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_updateType[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_updateType[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_updateType[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_updateType[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePatientRelationTypeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientRelationTypeEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_list[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_add[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddPatientFamilyLinkDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientFamilyLinkEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_list[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_add[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddPatientFamilyLinkDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientFamilyLinkEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_list[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_add[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddPatientFamilyLinkDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientFamilyLinkEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_list[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_add[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddPatientFamilyLinkDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientFamilyLinkEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_list[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_add[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddPatientFamilyLinkDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientFamilyLinkEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_list[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_add[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddPatientFamilyLinkDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientFamilyLinkEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_list[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_add[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddPatientFamilyLinkDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientFamilyLinkEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_list[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_add[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddPatientFamilyLinkDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientFamilyLinkEntity"];
+                };
+            };
+        };
+    };
+    "PatientFamilyController_remove[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                linkId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientFamilyController_remove[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                linkId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientFamilyController_remove[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                linkId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientFamilyController_remove[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                linkId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientFamilyController_remove[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                linkId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientFamilyController_remove[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                linkId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientFamilyController_remove[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                linkId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientFamilyController_remove[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                linkId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DuplicateGuardController_listReasons[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_listReasons[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_listReasons[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_listReasons[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_listReasons[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_listReasons[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_listReasons[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_listReasons[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros donde buscar al paciente en vez del de la sesión; cada uno exige pacientes.read EN él. / Centers to look the patient up in; each needs pacientes.read there. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_check[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DuplicateCheckDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_check[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DuplicateCheckDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_check[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DuplicateCheckDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_check[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DuplicateCheckDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_check[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DuplicateCheckDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_check[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DuplicateCheckDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_check[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DuplicateCheckDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "DuplicateGuardController_check[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DuplicateCheckDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
     "PacientesController_list[0]_v1": {
         parameters: {
             query: {
@@ -114976,342 +122023,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SecuenciaRecordPacienteEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_estadoSincronizacionLegado[0]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_configurarSincronizacionLegado[0]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SetLegacyPatientSyncDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_estadoSincronizacionLegado[1]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_configurarSincronizacionLegado[1]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SetLegacyPatientSyncDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_estadoSincronizacionLegado[2]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_configurarSincronizacionLegado[2]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SetLegacyPatientSyncDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_estadoSincronizacionLegado[3]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_configurarSincronizacionLegado[3]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SetLegacyPatientSyncDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_estadoSincronizacionLegado[4]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_configurarSincronizacionLegado[4]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SetLegacyPatientSyncDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_estadoSincronizacionLegado[5]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_configurarSincronizacionLegado[5]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SetLegacyPatientSyncDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_estadoSincronizacionLegado[6]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_configurarSincronizacionLegado[6]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SetLegacyPatientSyncDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_estadoSincronizacionLegado[7]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
-                };
-            };
-        };
-    };
-    "PacientesController_configurarSincronizacionLegado[7]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SetLegacyPatientSyncDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegacyPatientSyncConfigEntity"];
                 };
             };
         };
@@ -117620,7 +124331,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, pastReports. */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -117641,7 +124352,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, pastReports. */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -117662,7 +124373,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, pastReports. */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -117683,7 +124394,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, pastReports. */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -117704,7 +124415,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, pastReports. */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -117725,7 +124436,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, pastReports. */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -117746,7 +124457,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, pastReports. */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -117767,7 +124478,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, pastReports. */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -140536,6 +147247,206 @@ export interface operations {
             };
         };
     };
+    "CierresController_anular[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoidCierreDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CierreInventarioEntity"];
+                };
+            };
+        };
+    };
+    "CierresController_anular[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoidCierreDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CierreInventarioEntity"];
+                };
+            };
+        };
+    };
+    "CierresController_anular[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoidCierreDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CierreInventarioEntity"];
+                };
+            };
+        };
+    };
+    "CierresController_anular[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoidCierreDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CierreInventarioEntity"];
+                };
+            };
+        };
+    };
+    "CierresController_anular[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoidCierreDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CierreInventarioEntity"];
+                };
+            };
+        };
+    };
+    "CierresController_anular[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoidCierreDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CierreInventarioEntity"];
+                };
+            };
+        };
+    };
+    "CierresController_anular[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoidCierreDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CierreInventarioEntity"];
+                };
+            };
+        };
+    };
+    "CierresController_anular[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoidCierreDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CierreInventarioEntity"];
+                };
+            };
+        };
+    };
     "OperacionesController_recibirCompra[0]_v1": {
         parameters: {
             query?: never;
@@ -149333,6 +156244,518 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["PlantillaNotificacionEntity"];
                 };
+            };
+        };
+    };
+    "ComunicacionesController_updatePlantilla[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePlantillaDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ComunicacionesController_updatePlantilla[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePlantillaDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ComunicacionesController_updatePlantilla[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePlantillaDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ComunicacionesController_updatePlantilla[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePlantillaDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ComunicacionesController_updatePlantilla[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePlantillaDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ComunicacionesController_updatePlantilla[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePlantillaDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ComunicacionesController_updatePlantilla[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePlantillaDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "ComunicacionesController_updatePlantilla[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePlantillaDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_list[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_set[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SmsSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_list[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_set[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SmsSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_list[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_set[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SmsSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_list[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_set[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SmsSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_list[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_set[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SmsSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_list[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_set[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SmsSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_list[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_set[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SmsSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_list[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SmsSettingsController_set[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SmsSettingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -162144,6 +169567,26 @@ export interface operations {
             };
         };
     };
+    "SelfCheckInController_getSettings[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     "SelfCheckInController_setSettings[0]_v1": {
         parameters: {
             query?: {
@@ -162159,6 +169602,26 @@ export interface operations {
                 "application/json": components["schemas"]["SetSelfCheckInEnabledDto"];
             };
         };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SelfCheckInController_getSettings[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             200: {
                 headers: {
@@ -162192,6 +169655,26 @@ export interface operations {
             };
         };
     };
+    "SelfCheckInController_getSettings[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     "SelfCheckInController_setSettings[2]_v1": {
         parameters: {
             query?: {
@@ -162207,6 +169690,26 @@ export interface operations {
                 "application/json": components["schemas"]["SetSelfCheckInEnabledDto"];
             };
         };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SelfCheckInController_getSettings[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             200: {
                 headers: {
@@ -162240,6 +169743,26 @@ export interface operations {
             };
         };
     };
+    "SelfCheckInController_getSettings[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     "SelfCheckInController_setSettings[4]_v2": {
         parameters: {
             query?: {
@@ -162255,6 +169778,26 @@ export interface operations {
                 "application/json": components["schemas"]["SetSelfCheckInEnabledDto"];
             };
         };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SelfCheckInController_getSettings[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             200: {
                 headers: {
@@ -162288,6 +169831,26 @@ export interface operations {
             };
         };
     };
+    "SelfCheckInController_getSettings[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     "SelfCheckInController_setSettings[6]_v2": {
         parameters: {
             query?: {
@@ -162303,6 +169866,26 @@ export interface operations {
                 "application/json": components["schemas"]["SetSelfCheckInEnabledDto"];
             };
         };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SelfCheckInController_getSettings[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             200: {
                 headers: {
@@ -168481,7 +176064,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description { applied, reason, packageId } */
+            /** @description { applied, dryRun, wouldApply, reason, detail, labelKey, labelParams, packageId, packageSource, productId, productName, sku, from, to, before: {total, delivered, refunded, transferred, remaining}, after, created, sessionLinked, actor: {staffId, name}, motivo } */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -168505,7 +176088,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description { applied, reason, packageId } */
+            /** @description { applied, dryRun, wouldApply, reason, detail, labelKey, labelParams, packageId, packageSource, productId, productName, sku, from, to, before: {total, delivered, refunded, transferred, remaining}, after, created, sessionLinked, actor: {staffId, name}, motivo } */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -168529,7 +176112,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description { applied, reason, packageId } */
+            /** @description { applied, dryRun, wouldApply, reason, detail, labelKey, labelParams, packageId, packageSource, productId, productName, sku, from, to, before: {total, delivered, refunded, transferred, remaining}, after, created, sessionLinked, actor: {staffId, name}, motivo } */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -168553,7 +176136,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description { applied, reason, packageId } */
+            /** @description { applied, dryRun, wouldApply, reason, detail, labelKey, labelParams, packageId, packageSource, productId, productName, sku, from, to, before: {total, delivered, refunded, transferred, remaining}, after, created, sessionLinked, actor: {staffId, name}, motivo } */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -171762,6 +179345,814 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ResourceEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_list[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the windows of this resource. */
+                resourceId?: string;
+                /** @description Also the retired (inactive) windows. Default false. */
+                includeInactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"][];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_create[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_list[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the windows of this resource. */
+                resourceId?: string;
+                /** @description Also the retired (inactive) windows. Default false. */
+                includeInactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"][];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_create[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_list[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the windows of this resource. */
+                resourceId?: string;
+                /** @description Also the retired (inactive) windows. Default false. */
+                includeInactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"][];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_create[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_list[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the windows of this resource. */
+                resourceId?: string;
+                /** @description Also the retired (inactive) windows. Default false. */
+                includeInactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"][];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_create[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_list[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the windows of this resource. */
+                resourceId?: string;
+                /** @description Also the retired (inactive) windows. Default false. */
+                includeInactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"][];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_create[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_list[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the windows of this resource. */
+                resourceId?: string;
+                /** @description Also the retired (inactive) windows. Default false. */
+                includeInactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"][];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_create[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_list[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the windows of this resource. */
+                resourceId?: string;
+                /** @description Also the retired (inactive) windows. Default false. */
+                includeInactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"][];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_create[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_list[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the windows of this resource. */
+                resourceId?: string;
+                /** @description Also the retired (inactive) windows. Default false. */
+                includeInactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"][];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_create[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_update[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_deactivate[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_update[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_deactivate[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_update[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_deactivate[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_update[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_deactivate[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_update[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_deactivate[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_update[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_deactivate[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_update[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_deactivate[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_update[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateResourceTimeWindowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
+                };
+            };
+        };
+    };
+    "ResourceTimeWindowsController_deactivate[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceTimeWindowEntity"];
                 };
             };
         };

@@ -1,7 +1,9 @@
+import type { components } from "./schema"
 import { apiFetch } from "./client"
 
-// POST /patients/duplicate-check (cmr-be, docs/specs/patient-duplicate-guard.md). Types are hand-written:
-// `npm run gen:api` could not run here (see the task report); they mirror the BE's GuardMatchView.
+// POST /patients/duplicate-check (cmr-be, docs/specs/patient-duplicate-guard.md). The request body is
+// generated (`npm run gen:api`). The RESPONSES are hand-written: the BE does not describe them in its
+// OpenAPI (the schema says `Record<string, never>`); they mirror its GuardMatchView / reason view.
 
 /**
  * Which rule a match triggered (strictest first; cmr-be duplicate-rules.ts). Every match blocks the save
@@ -34,21 +36,9 @@ export interface DuplicateMatch {
   otherCenter: boolean
 }
 
-/** The form fields being typed, with the patient body's v2 names. Blank = omitted. */
-export interface DuplicateCheckInput {
-  /** The patient being edited: the check then runs in its center. */
-  patientId?: string
-  firstName?: string
-  lastName?: string
-  dateOfBirth?: string
-  sex?: string
-  phone?: string
-  whatsapp?: string
-  homePhone?: string
-  officePhone?: string
-  /** Center to check in instead of the session one (exactly one readable center). */
-  centerIds?: string[]
-}
+/** The form fields being typed, with the patient body's v2 names. Blank = omitted. `patientId` = the
+ * patient being edited; `centerIds` = the one center to check in instead of the session one. */
+export type DuplicateCheckInput = components["schemas"]["DuplicateCheckDto"]
 
 export interface DuplicateCheckResult {
   /** The first 10 matches, strictest first. */
@@ -72,7 +62,7 @@ export function checkDuplicates(
 
 /**
  * A written reason why a patient was saved although another patient has the same phone (cmr-be
- * `patient_duplicate_reasons`). Hand-written like the rest of this file.
+ * `patient_duplicate_reasons`). Hand-written: a response (see the top of this file).
  */
 export interface DuplicateReason {
   id: string
