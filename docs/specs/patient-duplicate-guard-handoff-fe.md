@@ -1,7 +1,30 @@
 # Handoff FE: control de pacientes duplicados y vínculos familiares
 
-Estado: handoff, 8-dic-2026; actualizado 9-dic-2026 (búsqueda en todos los centros, cmr-be#864). Spec del BE: `cmr-be/docs/specs/patient-duplicate-guard.md` (PR del BE:
+Estado: handoff, 8-dic-2026; actualizado 9-dic-2026 (búsqueda en todos los centros, cmr-be#864) y 9-dic-2026 noche (vuelve a bloquear; motivos). Spec del BE: `cmr-be/docs/specs/patient-duplicate-guard.md` (PR del BE:
 rama `feat/patient-duplicate-guard`). Se construye **después** de que el BE esté en producción.
+
+## Actualización 9-dic-2026, noche (cmr-be#864): se vuelve a bloquear
+
+Ese día main tuvo dos cambios del BE (be#865, be#866) que dejaron de bloquear: todo se guardaba y volvía en
+`duplicateWarnings`. El dueño lo revirtió por la noche, manteniendo los arreglos de coincidencia:
+**un duplicado no se guarda**. Lo que cambia para el FE respecto a lo que construyó fe#185:
+
+| Código 409 | Reglas (`rule`) | Qué hace la pantalla |
+|---|---|---|
+| `PATIENT_DUPLICATE` | `same-person` (mismo nombre y teléfono) **y** `same-name-and-birth-date` (mismo nombre exacto y misma fecha de nacimiento, **aunque el teléfono sea distinto**) | No se puede guardar, con nada. «Abrir ficha» / «Usar este paciente» (solo si es de este centro), como ya hacía `refused`. |
+| `PATIENT_NEEDS_FAMILY_LINK` | `needs-family-link` | Igual que antes: paso «Familiar de», reenviar con `familyLinks`. Un motivo no basta. |
+| `PATIENT_POSSIBLE_DUPLICATE` | `warn-phone` (mismo teléfono, otro nombre) | **Cambia:** ya no basta «Es otra persona, guardar». Por cada paciente listado: vincularlo como familiar (`familyLinks`) **o escribir un motivo** (5 a 500 caracteres): `duplicateReasons: [{ relatedPatientId, reason }]`. `acknowledgedPatientIds` se acepta pero **no aclara nada**. |
+
+- Nombres de reglas: `refuse` pasa a ser `same-person`; `warn-name` pasa a ser `same-name-and-birth-date`
+  (y ahora rechaza). Ya no existe `duplicateWarnings` en la respuesta del guardado.
+- Todo lo que no se aclara bloquea, aunque no se muestre: si `total` > 10, el siguiente 409 trae los
+  demás. Aquí `total` sí es «faltan N».
+- Nuevo: `GET /patients/:id/duplicate-reasons` → `[{ id, rule, reason, savedPatient, other, otherCenter, createdByStaffId, createdAt }]`
+  (más reciente primero; `other` null = paciente de otro centro que no se puede leer). Mostrarlo en la
+  ficha del paciente, junto a Familia («Comparte teléfono con … · motivo: …»).
+- Textos nuevos: el campo del motivo y su ayuda («¿Por qué es otra persona?»), el error de longitud,
+  `patients.duplicate.needs_link_or_reason` y el título de la sección de motivos en la ficha.
+- Las tablas de abajo describen el contrato anterior a esta actualización; donde choquen, manda esta.
 
 ## Para qué
 
