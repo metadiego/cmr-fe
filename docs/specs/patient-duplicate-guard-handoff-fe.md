@@ -25,6 +25,10 @@ Ese día main tuvo dos cambios del BE (be#865, be#866) que dejaron de bloquear: 
 - Textos nuevos: el campo del motivo y su ayuda («¿Por qué es otra persona?»), el error de longitud,
   `patients.duplicate.needs_link_or_reason` y el título de la sección de motivos en la ficha.
 - Las tablas de abajo describen el contrato anterior a esta actualización; donde choquen, manda esta.
+- **Regla de textos (dueño, 9-dic noche):** los textos nunca sugieren cómo pasar el control cambiando datos:
+  ni añadir JR/SR o un segundo nombre, ni «corregir» el teléfono, ni cambiar la fecha de otro paciente. Los
+  usuarios lo harían en todas partes. La única salida que se explica es escribir la fecha de nacimiento real
+  cuando falta (padre e hijo), y elegir paso a paso: mismo paciente / familiar / otra persona.
 
 ## Para qué
 
@@ -77,7 +81,7 @@ Errores 409 al guardar: `{ error: { code, message, labelKey, matches, total } }`
 
 | Código | Qué hace la pantalla |
 |---|---|
-| `PATIENT_DUPLICATE` | No se puede guardar. Muestra el paciente existente con **Abrir ficha** y **Usar este paciente** (solo si es de este centro; ver «Pacientes de otro centro» abajo). Texto de ayuda: si es otra persona con el mismo nombre (padre e hijo), añadir JR/SR o el segundo nombre. |
+| `PATIENT_DUPLICATE` | No se puede guardar. Muestra el paciente existente con **Abrir ficha** y **Usar este paciente** (solo si es de este centro; ver «Pacientes de otro centro» abajo). Texto de ayuda: ver la regla de textos abajo (nunca sugerir JR/SR). |
 | `PATIENT_NEEDS_FAMILY_LINK` | Paso «Familiar de»: por cada paciente listado, elegir la relación (selector del catálogo, en el orden `sortOrder`). Reenviar con `familyLinks`. |
 | `PATIENT_POSSIBLE_DUPLICATE` | Aviso con la lista y dos acciones: **Es este paciente** (abrirlo) o **Es otra persona, guardar** (reenviar con `acknowledgedPatientIds` = los ids mostrados; basta con los 10 que llegan, los avisos más allá de 10 no bloquean). Los ids confirmados **se acumulan** entre reintentos (reenviar los de antes más los nuevos). En un 409, `total` cuenta lo que queda sin resolver, también lo que no bloquea: no mostrarlo como «faltan N por confirmar». En `warn-phone` se ofrece, opcional, marcarlo como familiar. |
 

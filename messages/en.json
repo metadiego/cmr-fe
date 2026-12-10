@@ -1553,7 +1553,7 @@
       "noRecord": "No record",
       "born": "Born {date}",
       "phone": "Phone {phone}",
-      "blockRefused": "This patient already exists: use the existing one or correct the details.",
+      "blockRefused": "This patient already exists: use the existing patient.",
       "blockNeedsLink": "Choose the family relation in the match.",
       "rule": {
         "same-person": "Same patient",
@@ -1561,7 +1561,7 @@
         "needs-family-link": "Relative",
         "warn-phone": "Same phone"
       },
-      "blockRefusedEdit": "These details belong to another existing patient: correct them.",
+      "blockRefusedEdit": "These details already belong to another patient: undo the change or use that patient.",
       "anotherCenter": "another center",
       "maskedPatient": "Patient of {center}",
       "otherCenterHelp": "This patient is in {center}: they cannot be used from this center. Move them to this center or see them from {center}.",
@@ -1578,10 +1578,10 @@
       "reasonNote": "We will keep this reason, with your name, the date and the time, on both patients' records. Write the real reason: if it is the same patient, do not create it again.",
       "advice": {
         "samePersonProblem": "{name} already exists with the same name and the same phone. It is the same patient.",
-        "samePersonSolutionAddDate": "If it is this patient, open and use it: do not create another. If it is another person with the same name (e.g. father and son), type their birth date above: if it differs, you can save them linked as family. If the phone is mistyped, correct it.",
-        "samePersonSolutionDated": "If it is this patient, open and use it: do not create another. The birth date does not tell them apart (the existing one has none, or the same). If it really is another person, put the right date on the existing patient's record, or add JR or SR to the last name. If the phone is mistyped, correct it.",
+        "samePersonSolutionAddDate": "If it is this patient, open and use it: do not create another. If it is another person with the same name (e.g. father and son), type their real birth date above.",
+        "samePersonSolutionDated": "It is the same patient: open and use it. Another patient with the same name and the same phone cannot be created.",
         "sameNameDateProblem": "{name} already exists with the same name and the same birth date. It is the same patient, even with another phone.",
-        "sameNameDateSolution": "Open and use it; if their phone changed, update it on their record. Another one cannot be created. If the name or the date is mistyped, correct it.",
+        "sameNameDateSolution": "It is the same patient: open and use it; if their phone changed, update it on their record. Another one cannot be created.",
         "familyProblem": "{name} has an almost identical name and the same phone: usually a relative (e.g. a mother and her daughter on the mother's phone).",
         "familySolution": "Answer below, step by step: if it is the same patient, do not create it; if it is a relative, choose the relation.",
         "phoneProblem": "{name} already has this phone.",

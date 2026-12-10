@@ -1553,7 +1553,7 @@
       "noRecord": "Sin récord",
       "born": "Nació el {date}",
       "phone": "Tel. {phone}",
-      "blockRefused": "Este paciente ya existe: usa el existente o corrige los datos.",
+      "blockRefused": "Este paciente ya existe: usa el paciente existente.",
       "blockNeedsLink": "Falta elegir la relación familiar en la coincidencia.",
       "rule": {
         "same-person": "Mismo paciente",
@@ -1561,7 +1561,7 @@
         "needs-family-link": "Familiar",
         "warn-phone": "Mismo teléfono"
       },
-      "blockRefusedEdit": "Estos datos son de otro paciente que ya existe: corrígelos.",
+      "blockRefusedEdit": "Estos datos ya son de otro paciente: deshaz el cambio o usa ese paciente.",
       "anotherCenter": "otro centro",
       "maskedPatient": "Paciente de {center}",
       "otherCenterHelp": "Este paciente está en {center}: no se puede usar desde este centro. Hay que moverlo a este centro o atenderlo desde {center}.",
@@ -1578,10 +1578,10 @@
       "reasonNote": "Guardaremos este motivo, con tu nombre, la fecha y la hora, en la ficha de los dos pacientes. Escribe la razón real: si es el mismo paciente, no lo crees otra vez.",
       "advice": {
         "samePersonProblem": "{name} ya existe con el mismo nombre y el mismo teléfono. Es el mismo paciente.",
-        "samePersonSolutionAddDate": "Si es este paciente, ábrelo y úsalo: no crees otro. Si es otra persona con el mismo nombre (por ejemplo, padre e hijo), escribe su fecha de nacimiento arriba: si es distinta, podrás guardarlo vinculándolo como familiar. Si el teléfono está mal escrito, corrígelo.",
-        "samePersonSolutionDated": "Si es este paciente, ábrelo y úsalo: no crees otro. La fecha de nacimiento no los distingue (el existente no tiene fecha, o es la misma). Si de verdad es otra persona, pon la fecha correcta en la ficha del existente, o añade JR o SR al apellido. Si el teléfono está mal escrito, corrígelo.",
+        "samePersonSolutionAddDate": "Si es este paciente, ábrelo y úsalo: no crees otro. Si es otra persona con el mismo nombre (por ejemplo, padre e hijo), escribe su fecha de nacimiento real arriba.",
+        "samePersonSolutionDated": "Es el mismo paciente: ábrelo y úsalo. No se puede crear otro paciente con el mismo nombre y el mismo teléfono.",
         "sameNameDateProblem": "{name} ya existe con el mismo nombre y la misma fecha de nacimiento. Es el mismo paciente, aunque el teléfono sea otro.",
-        "sameNameDateSolution": "Ábrelo y úsalo; si cambió de teléfono, actualízalo en su ficha. No se puede crear otro. Si el nombre o la fecha están mal escritos, corrígelos.",
+        "sameNameDateSolution": "Es el mismo paciente: ábrelo y úsalo; si cambió de teléfono, actualízalo en su ficha. No se puede crear otro.",
         "familyProblem": "{name} tiene un nombre casi igual y el mismo teléfono: suele ser un familiar (por ejemplo, la madre y su hija con el teléfono de la madre).",
         "familySolution": "Responde abajo, paso a paso: si es el mismo paciente, no lo crees; si es un familiar, elige la relación.",
         "phoneProblem": "{name} ya tiene este teléfono.",

@@ -345,8 +345,9 @@ export function guardBlock(
  * The problem and the way out of one match, as `patients.duplicate.advice.*` keys (owner, 9-dec-2026
  * night: say why it is refused and what to do). Same name + same phone is the same patient unless both
  * birth dates are known and differ (then the BE asks for a family link): with no birth date typed, the
- * way out is to type it; with one typed, the stored one is unknown or equal, so only a JR/SR suffix or
- * a corrected phone tells them apart.
+ * way out is to type it; with one typed, it is the same patient. Owner, 9-dec-2026 night: the texts
+ * never suggest a way to get past the guard by changing data (a JR/SR suffix, a second name, «fix» a
+ * phone or another patient's date): staff would start doing it everywhere.
  */
 export function matchAdvice(
   m: DuplicateMatch,
