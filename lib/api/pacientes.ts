@@ -18,14 +18,8 @@ export type Paciente = components["schemas"]["PacienteEntity"] & {
 // until `npm run gen:api` runs against the new BE: the family links created with the save, and the
 // written reasons why a same-phone match is someone else (kept in patient_duplicate_reasons).
 // `acknowledgedPatientIds` is not sent: since 9-dec-2026 evening it clears nothing.
-export type PatientGuardFields = {
-  familyLinks?: { relatedPatientId: string; relationTypeId: string }[]
-  duplicateReasons?: { relatedPatientId: string; reason: string }[]
-}
-export type CreatePacientePayload = components["schemas"]["CreatePacienteDto"] &
-  PatientGuardFields
-export type UpdatePacientePayload = components["schemas"]["UpdatePacienteDto"] &
-  PatientGuardFields
+export type CreatePacientePayload = components["schemas"]["CreatePacienteDto"]
+export type UpdatePacientePayload = components["schemas"]["UpdatePacienteDto"]
 
 export interface ListPacientesParams {
   page?: number

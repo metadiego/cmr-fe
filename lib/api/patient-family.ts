@@ -1,7 +1,9 @@
+import type { components } from "./schema"
 import { apiFetch } from "./client"
 
 // Family links between patients and the relation catalog (cmr-be, docs/specs/patient-duplicate-guard.md).
-// Hand-written types: `npm run gen:api` could not run here (see the task report).
+// Request bodies are generated (`npm run gen:api`); FamilyLink and RelationType are hand-written because
+// the BE does not describe its responses in OpenAPI (the schema says `Record<string, never>`).
 
 export interface FamilyLink {
   id: string
@@ -26,22 +28,10 @@ export interface RelationType {
   sortOrder: number
 }
 
-export interface AddFamilyLinkBody {
-  relatedPatientId: string
-  /** The relation of THIS patient to the other one. */
-  relationTypeId: string
-}
-
-export interface CreateRelationTypeBody {
-  slug: string
-  labelKey: string
-  inverseSlug: string
-  sortOrder?: number
-}
-
-export type UpdateRelationTypeBody = Partial<
-  Pick<RelationType, "labelKey" | "inverseSlug" | "active" | "sortOrder">
->
+/** `relationTypeId` = the relation of THIS patient to the other one. */
+export type AddFamilyLinkBody = components["schemas"]["AddPatientFamilyLinkDto"]
+export type CreateRelationTypeBody = components["schemas"]["CreatePatientRelationTypeDto"]
+export type UpdateRelationTypeBody = components["schemas"]["UpdatePatientRelationTypeDto"]
 
 // `centerIds` narrows the centers read (house convention); omitted = every center the person can read.
 export function listFamily(
