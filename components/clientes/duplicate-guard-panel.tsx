@@ -235,16 +235,21 @@ function MatchCard({
         )}
       </div>
 
-      <dl className="space-y-1.5 text-sm">
-        <div>
-          <dt className="inline font-semibold text-destructive">{t("problemLabel")}: </dt>
-          <dd className="inline">{t(`advice.${advice.problem}`, { name })}</dd>
-        </div>
-        <div>
-          <dt className="inline font-semibold">{t("solutionLabel")}: </dt>
-          <dd className="inline">{t(`advice.${advice.solution}`, { name })}</dd>
-        </div>
-      </dl>
+      {choices.length > 0 ? (
+        // A match that can be cleared: the problem in one line; the question below is the instruction.
+        <p className="text-sm font-medium text-destructive">{t(`advice.${advice.problem}`, { name })}</p>
+      ) : (
+        <dl className="space-y-1.5 text-sm">
+          <div>
+            <dt className="inline font-semibold text-destructive">{t("problemLabel")}: </dt>
+            <dd className="inline">{t(`advice.${advice.problem}`, { name })}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold">{t("solutionLabel")}: </dt>
+            <dd className="inline">{advice.solution && t(`advice.${advice.solution}`, { name })}</dd>
+          </div>
+        </dl>
+      )}
 
       {choices.length > 0 && (
         <div className="space-y-3 rounded-md border bg-muted/40 p-3">
@@ -320,7 +325,8 @@ function MatchCard({
           )}
         </div>
       )}
-      {actions.otherCenterHelp && (
+      {/* Where it matters: a match that is the same patient (it cannot be used from this center). */}
+      {actions.otherCenterHelp && (choices.length === 0 || choice === "same") && (
         <p className="text-xs text-muted-foreground">{t("otherCenterHelp", { center: center ?? "" })}</p>
       )}
     </li>

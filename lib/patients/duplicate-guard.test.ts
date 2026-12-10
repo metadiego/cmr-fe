@@ -424,8 +424,9 @@ test("matchAdvice: a problem and a way out for every rule; same person asks for 
     problem: "sameNameDateProblem",
     solution: "sameNameDateSolution",
   })
-  assert.equal(matchAdvice(match("a", "needs-family-link"), noDate).solution, "familySolution")
-  assert.equal(matchAdvice(match("a", "warn-phone"), noDate).solution, "phoneSolution")
+  // the cards that can be cleared ask the step-by-step question instead of a second text
+  assert.deepEqual(matchAdvice(match("a", "needs-family-link"), noDate), { problem: "familyProblem", solution: null })
+  assert.deepEqual(matchAdvice(match("a", "warn-phone"), noDate), { problem: "phoneProblem", solution: null })
 })
 
 test("activeRelations keeps active types in sortOrder", () => {

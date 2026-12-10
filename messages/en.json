@@ -1583,20 +1583,18 @@
         "sameNameDateProblem": "{name} already exists with the same name and the same birth date. It is the same patient, even with another phone.",
         "sameNameDateSolution": "It is the same patient: open and use it; if their phone changed, update it on their record. Another one cannot be created.",
         "familyProblem": "{name} has an almost identical name and the same phone: usually a relative (e.g. a mother and her daughter on the mother's phone).",
-        "familySolution": "Answer below, step by step: if it is the same patient, do not create it; if it is a relative, choose the relation.",
-        "phoneProblem": "{name} already has this phone.",
-        "phoneSolution": "Answer below, step by step: if it is the same patient, do not create it; if a relative, choose the relation; if someone else, write why."
+        "phoneProblem": "{name} already has this phone."
       },
       "showMatches": "Show matches",
-      "step1": "1. Who is the patient you are creating?",
+      "step1": "Who is the patient you are creating?",
       "choice": {
-        "same": "It is this same patient",
+        "same": "The same patient",
         "family": "A relative",
-        "other": "Someone else (not family)"
+        "other": "Someone else"
       },
-      "choiceSameHelp": "Then do not create it: use the existing patient (button above) and close this form.",
-      "step2Family": "2. What is the patient you are creating to {name}?",
-      "step2Other": "2. Why is this someone else?",
+      "choiceSameHelp": "Then do not create it: use the existing patient.",
+      "step2Family": "What are they to {name}?",
+      "step2Other": "Why is this someone else?",
       "blockNeedsChoice": "Answer «Who is the patient you are creating?» in the match.",
       "blockNeedsReason": "Write why this is someone else."
     },

@@ -1583,20 +1583,18 @@
         "sameNameDateProblem": "{name} ya existe con el mismo nombre y la misma fecha de nacimiento. Es el mismo paciente, aunque el teléfono sea otro.",
         "sameNameDateSolution": "Es el mismo paciente: ábrelo y úsalo; si cambió de teléfono, actualízalo en su ficha. No se puede crear otro.",
         "familyProblem": "{name} tiene un nombre casi igual y el mismo teléfono: suele ser un familiar (por ejemplo, la madre y su hija con el teléfono de la madre).",
-        "familySolution": "Responde abajo, paso a paso: si es el mismo paciente, no lo crees; si es un familiar, elige la relación.",
-        "phoneProblem": "{name} ya tiene este teléfono.",
-        "phoneSolution": "Responde abajo, paso a paso: si es el mismo paciente, no lo crees; si es un familiar, elige la relación; si es otra persona, escribe por qué."
+        "phoneProblem": "{name} ya tiene este teléfono."
       },
       "showMatches": "Ver coincidencias",
-      "step1": "1. ¿Quién es el paciente que estás creando?",
+      "step1": "¿Quién es el paciente que estás creando?",
       "choice": {
-        "same": "Es este mismo paciente",
-        "family": "Es un familiar",
-        "other": "Es otra persona (no familiar)"
+        "same": "El mismo paciente",
+        "family": "Un familiar",
+        "other": "Otra persona"
       },
-      "choiceSameHelp": "Entonces no lo crees: usa el paciente existente (botón de arriba) y cierra este formulario.",
-      "step2Family": "2. ¿Qué es el paciente que estás creando de {name}?",
-      "step2Other": "2. ¿Por qué es otra persona?",
+      "choiceSameHelp": "Entonces no lo crees: usa el paciente existente.",
+      "step2Family": "¿Qué es de {name}?",
+      "step2Other": "¿Por qué es otra persona?",
       "blockNeedsChoice": "Falta responder «¿Quién es el paciente que estás creando?» en la coincidencia.",
       "blockNeedsReason": "Falta escribir por qué es otra persona."
     },

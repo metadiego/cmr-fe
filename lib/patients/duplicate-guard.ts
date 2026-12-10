@@ -352,7 +352,7 @@ export function guardBlock(
 export function matchAdvice(
   m: DuplicateMatch,
   form: Pick<FormState, "fechaNacimiento">
-): { problem: string; solution: string } {
+): { problem: string; solution: string | null } {
   switch (m.rule) {
     case "same-person":
       return {
@@ -364,9 +364,10 @@ export function matchAdvice(
     case "same-name-and-birth-date":
       return { problem: "sameNameDateProblem", solution: "sameNameDateSolution" }
     case "needs-family-link":
-      return { problem: "familyProblem", solution: "familySolution" }
+      // A match that can be cleared: the step-by-step question is the instruction (no second text).
+      return { problem: "familyProblem", solution: null }
     case "warn-phone":
-      return { problem: "phoneProblem", solution: "phoneSolution" }
+      return { problem: "phoneProblem", solution: null }
   }
 }
 
