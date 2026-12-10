@@ -40,17 +40,28 @@ import { Textarea } from "@/components/ui/textarea";
  */
 export function DuplicateGuardNotice({ reason }: { reason: string | null }) {
   const t = useTranslations("patients.duplicate");
+  // Compact on purpose: the footer is always in view, so it must leave the form its room.
   return (
-    <div role="alert" className="flex gap-3 rounded-lg border-2 border-destructive bg-destructive/5 px-4 py-3">
-      <HugeiconsIcon icon={Alert02Icon} strokeWidth={2} className="mt-0.5 size-5 shrink-0 text-destructive" />
-      <div className="space-y-1">
+    <div role="alert" className="flex items-center gap-3 rounded-lg border-2 border-destructive bg-destructive/5 px-3 py-2">
+      <HugeiconsIcon icon={Alert02Icon} strokeWidth={2} className="size-5 shrink-0 text-destructive" />
+      <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-destructive">{t("panelTitle")}</p>
-        <p className="text-xs text-foreground">{t("panelHelp")}</p>
-        {reason && <p className="text-xs font-medium text-foreground">{reason}</p>}
+        {reason && <p className="text-xs text-foreground">{reason}</p>}
       </div>
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        onClick={() => document.getElementById(PANEL_ID)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+      >
+        {t("showMatches")}
+      </Button>
     </div>
   );
 }
+
+/** Anchor of the panel, for the footer's «Ver coincidencias». */
+const PANEL_ID = "duplicate-guard-panel";
 
 // The duplicate guard at the bottom of the shared patient form, right above the buttons
 // (docs/specs/patient-duplicate-guard-handoff-fe.md; owner, 9-dec-2026 night). Every match blocks the
@@ -110,7 +121,8 @@ export function DuplicateGuardPanel({
   }
 
   return (
-    <section aria-label={t("panelTitle")} className="space-y-3 rounded-xl border-2 border-destructive bg-destructive/5 px-5 py-4">
+    <section id={PANEL_ID} aria-label={t("panelTitle")} className="scroll-mt-4 space-y-3 rounded-xl border-2 border-destructive bg-destructive/5 px-5 py-4">
+      <p className="text-sm text-foreground">{t("panelHelp")}</p>
       <ul className="space-y-3">
         {matches.map((m) => (
           <MatchCard
@@ -237,9 +249,6 @@ function MatchCard({
           <dd className="inline">{t(`advice.${advice.solution}`, { name })}</dd>
         </div>
       </dl>
-      {actions.otherCenterHelp && (
-        <p className="text-xs text-muted-foreground">{t("otherCenterHelp", { center: center ?? "" })}</p>
-      )}
 
       {need !== "refused" && (
         <div className="grid gap-3 sm:grid-cols-2">
@@ -289,6 +298,9 @@ function MatchCard({
             </Field>
           )}
         </div>
+      )}
+      {actions.otherCenterHelp && (
+        <p className="text-xs text-muted-foreground">{t("otherCenterHelp", { center: center ?? "" })}</p>
       )}
     </li>
   );

@@ -1555,8 +1555,8 @@
       "noRecord": "No record",
       "born": "Born {date}",
       "phone": "Phone {phone}",
-      "blockRefused": "This patient already exists: use the existing one or correct the details (see «What to do» below).",
-      "blockNeedsLink": "The family relation is missing (below).",
+      "blockRefused": "This patient already exists: use the existing one or correct the details.",
+      "blockNeedsLink": "Choose the family relation in the match.",
       "rule": {
         "same-person": "Same patient",
         "same-name-and-birth-date": "Same patient",
@@ -1564,13 +1564,13 @@
         "warn-phone": "Same phone"
       },
       "noRelation": "No relation",
-      "blockRefusedEdit": "These details belong to another existing patient: correct them (see «What to do» below).",
+      "blockRefusedEdit": "These details belong to another existing patient: correct them.",
       "anotherCenter": "another center",
       "maskedPatient": "Patient of {center}",
       "otherCenterHelp": "This patient is in {center}: they cannot be used from this center. Move them to this center or see them from {center}.",
       "needs_link_or_reason": "Another patient already has this phone: link them as family or write why this is someone else.",
       "panelTitle": "Cannot save: this patient may be a duplicate",
-      "panelHelp": "A duplicate patient splits their history, appointments and payments in two. Resolve every match in the form (at the bottom, in red) to be able to save.",
+      "panelHelp": "A duplicate patient splits their history, appointments and payments in two. Resolve every match to be able to save.",
       "problemLabel": "Problem",
       "solutionLabel": "What to do",
       "noBirthDate": "No birth date",
@@ -1580,7 +1580,7 @@
       "reasonPlaceholder": "E.g.: her husband; they share the home cell phone.",
       "reasonTooShort": "Write at least {min} characters.",
       "reasonNote": "We will keep this reason, with your name, the date and the time, on both patients' records. Write the real reason: if it is the same patient, do not create it again.",
-      "blockNeedsLinkOrReason": "Link as family or write why this is someone else (below).",
+      "blockNeedsLinkOrReason": "Link as family or write why this is someone else.",
       "advice": {
         "samePersonProblem": "{name} already exists with the same name and the same phone. It is the same patient.",
         "samePersonSolutionAddDate": "If it is this patient, open and use it: do not create another. If it is another person with the same name (e.g. father and son), type their birth date above: if it differs, you can save them linked as family. If the phone is mistyped, correct it.",
@@ -1591,7 +1591,8 @@
         "familySolution": "If it is this patient, open and use it. If it is a relative, choose the relation below: they will be linked on both records.",
         "phoneProblem": "{name} already has this phone.",
         "phoneSolution": "If it is the same patient, open and use it. If it is someone else, link them as family or write why they share the phone."
-      }
+      },
+      "showMatches": "Show matches"
     },
     "family": {
       "title": "Family",

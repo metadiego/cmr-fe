@@ -1555,8 +1555,8 @@
       "noRecord": "Sin récord",
       "born": "Nació el {date}",
       "phone": "Tel. {phone}",
-      "blockRefused": "Este paciente ya existe: usa el existente o corrige los datos (mira «Qué hacer» abajo).",
-      "blockNeedsLink": "Falta indicar la relación familiar (abajo).",
+      "blockRefused": "Este paciente ya existe: usa el existente o corrige los datos.",
+      "blockNeedsLink": "Falta elegir la relación familiar en la coincidencia.",
       "rule": {
         "same-person": "Mismo paciente",
         "same-name-and-birth-date": "Mismo paciente",
@@ -1564,13 +1564,13 @@
         "warn-phone": "Mismo teléfono"
       },
       "noRelation": "Sin relación",
-      "blockRefusedEdit": "Estos datos son de otro paciente que ya existe: corrígelos (mira «Qué hacer» abajo).",
+      "blockRefusedEdit": "Estos datos son de otro paciente que ya existe: corrígelos.",
       "anotherCenter": "otro centro",
       "maskedPatient": "Paciente de {center}",
       "otherCenterHelp": "Este paciente está en {center}: no se puede usar desde este centro. Hay que moverlo a este centro o atenderlo desde {center}.",
       "needs_link_or_reason": "Este teléfono ya lo tiene otro paciente: vincúlalo como familiar o escribe por qué es otra persona.",
       "panelTitle": "No se puede guardar: este paciente podría estar duplicado",
-      "panelHelp": "Un paciente duplicado parte en dos su historial, sus citas y sus pagos. Resuelve cada coincidencia del formulario (abajo, en rojo) para poder guardar.",
+      "panelHelp": "Un paciente duplicado parte en dos su historial, sus citas y sus pagos. Resuelve cada coincidencia para poder guardar.",
       "problemLabel": "Problema",
       "solutionLabel": "Qué hacer",
       "noBirthDate": "Sin fecha de nacimiento",
@@ -1580,7 +1580,7 @@
       "reasonPlaceholder": "Ej.: es su esposo; comparten el celular de la casa.",
       "reasonTooShort": "Escribe al menos {min} caracteres.",
       "reasonNote": "Guardaremos este motivo, con tu nombre, la fecha y la hora, en la ficha de los dos pacientes. Escribe la razón real: si es el mismo paciente, no lo crees otra vez.",
-      "blockNeedsLinkOrReason": "Falta vincular como familiar o escribir por qué es otra persona (abajo).",
+      "blockNeedsLinkOrReason": "Falta vincular como familiar o escribir por qué es otra persona.",
       "advice": {
         "samePersonProblem": "{name} ya existe con el mismo nombre y el mismo teléfono. Es el mismo paciente.",
         "samePersonSolutionAddDate": "Si es este paciente, ábrelo y úsalo: no crees otro. Si es otra persona con el mismo nombre (por ejemplo, padre e hijo), escribe su fecha de nacimiento arriba: si es distinta, podrás guardarlo vinculándolo como familiar. Si el teléfono está mal escrito, corrígelo.",
@@ -1591,7 +1591,8 @@
         "familySolution": "Si es este paciente, ábrelo y úsalo. Si es un familiar, elige abajo qué relación tienen: quedarán vinculados en la ficha de los dos.",
         "phoneProblem": "{name} ya tiene este teléfono.",
         "phoneSolution": "Si es el mismo paciente, ábrelo y úsalo. Si es otra persona, vincúlalo como familiar o escribe por qué comparten el teléfono."
-      }
+      },
+      "showMatches": "Ver coincidencias"
     },
     "family": {
       "title": "Familia",
