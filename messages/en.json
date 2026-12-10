@@ -1545,8 +1545,6 @@
     "duplicate": {
       "refused": "A patient with these details already exists: another one cannot be created.",
       "needs_family_link": "An almost identical patient has the same phone: say how they are related.",
-      "relationLabel": "This patient is their… (required)",
-      "relationOptional": "If family, this patient is their…",
       "relationsFailed": "The family relations could not be loaded.",
       "openRecord": "Open record",
       "useThis": "Use this patient",
@@ -1563,7 +1561,6 @@
         "needs-family-link": "Relative",
         "warn-phone": "Same phone"
       },
-      "noRelation": "No relation",
       "blockRefusedEdit": "These details belong to another existing patient: correct them.",
       "anotherCenter": "another center",
       "maskedPatient": "Patient of {center}",
@@ -1576,11 +1573,9 @@
       "noBirthDate": "No birth date",
       "resolved": "Resolved",
       "relationPlaceholder": "Choose the relation",
-      "reasonLabel": "Why is this someone else?",
       "reasonPlaceholder": "E.g.: her husband; they share the home cell phone.",
       "reasonTooShort": "Write at least {min} characters.",
       "reasonNote": "We will keep this reason, with your name, the date and the time, on both patients' records. Write the real reason: if it is the same patient, do not create it again.",
-      "blockNeedsLinkOrReason": "Link as family or write why this is someone else.",
       "advice": {
         "samePersonProblem": "{name} already exists with the same name and the same phone. It is the same patient.",
         "samePersonSolutionAddDate": "If it is this patient, open and use it: do not create another. If it is another person with the same name (e.g. father and son), type their birth date above: if it differs, you can save them linked as family. If the phone is mistyped, correct it.",
@@ -1588,11 +1583,22 @@
         "sameNameDateProblem": "{name} already exists with the same name and the same birth date. It is the same patient, even with another phone.",
         "sameNameDateSolution": "Open and use it; if their phone changed, update it on their record. Another one cannot be created. If the name or the date is mistyped, correct it.",
         "familyProblem": "{name} has an almost identical name and the same phone: usually a relative (e.g. a mother and her daughter on the mother's phone).",
-        "familySolution": "If it is this patient, open and use it. If it is a relative, choose the relation below: they will be linked on both records.",
+        "familySolution": "Answer below, step by step: if it is the same patient, do not create it; if it is a relative, choose the relation.",
         "phoneProblem": "{name} already has this phone.",
-        "phoneSolution": "If it is the same patient, open and use it. If it is someone else, link them as family or write why they share the phone."
+        "phoneSolution": "Answer below, step by step: if it is the same patient, do not create it; if a relative, choose the relation; if someone else, write why."
       },
-      "showMatches": "Show matches"
+      "showMatches": "Show matches",
+      "step1": "1. Who is the patient you are creating?",
+      "choice": {
+        "same": "It is this same patient",
+        "family": "A relative",
+        "other": "Someone else (not family)"
+      },
+      "choiceSameHelp": "Then do not create it: use the existing patient (button above) and close this form.",
+      "step2Family": "2. What is the patient you are creating to {name}?",
+      "step2Other": "2. Why is this someone else?",
+      "blockNeedsChoice": "Answer «Who is the patient you are creating?» in the match.",
+      "blockNeedsReason": "Write why this is someone else."
     },
     "family": {
       "title": "Family",

@@ -1545,8 +1545,6 @@
     "duplicate": {
       "refused": "Ya existe un paciente con estos datos: no se puede crear otro.",
       "needs_family_link": "Hay un paciente casi igual con el mismo teléfono: indica qué relación tienen.",
-      "relationLabel": "Este paciente es su… (obligatorio)",
-      "relationOptional": "Si es familiar, este paciente es su…",
       "relationsFailed": "No se pudieron cargar las relaciones familiares.",
       "openRecord": "Abrir ficha",
       "useThis": "Usar este paciente",
@@ -1563,7 +1561,6 @@
         "needs-family-link": "Familiar",
         "warn-phone": "Mismo teléfono"
       },
-      "noRelation": "Sin relación",
       "blockRefusedEdit": "Estos datos son de otro paciente que ya existe: corrígelos.",
       "anotherCenter": "otro centro",
       "maskedPatient": "Paciente de {center}",
@@ -1576,11 +1573,9 @@
       "noBirthDate": "Sin fecha de nacimiento",
       "resolved": "Resuelto",
       "relationPlaceholder": "Elige la relación",
-      "reasonLabel": "¿Por qué es otra persona?",
       "reasonPlaceholder": "Ej.: es su esposo; comparten el celular de la casa.",
       "reasonTooShort": "Escribe al menos {min} caracteres.",
       "reasonNote": "Guardaremos este motivo, con tu nombre, la fecha y la hora, en la ficha de los dos pacientes. Escribe la razón real: si es el mismo paciente, no lo crees otra vez.",
-      "blockNeedsLinkOrReason": "Falta vincular como familiar o escribir por qué es otra persona.",
       "advice": {
         "samePersonProblem": "{name} ya existe con el mismo nombre y el mismo teléfono. Es el mismo paciente.",
         "samePersonSolutionAddDate": "Si es este paciente, ábrelo y úsalo: no crees otro. Si es otra persona con el mismo nombre (por ejemplo, padre e hijo), escribe su fecha de nacimiento arriba: si es distinta, podrás guardarlo vinculándolo como familiar. Si el teléfono está mal escrito, corrígelo.",
@@ -1588,11 +1583,22 @@
         "sameNameDateProblem": "{name} ya existe con el mismo nombre y la misma fecha de nacimiento. Es el mismo paciente, aunque el teléfono sea otro.",
         "sameNameDateSolution": "Ábrelo y úsalo; si cambió de teléfono, actualízalo en su ficha. No se puede crear otro. Si el nombre o la fecha están mal escritos, corrígelos.",
         "familyProblem": "{name} tiene un nombre casi igual y el mismo teléfono: suele ser un familiar (por ejemplo, la madre y su hija con el teléfono de la madre).",
-        "familySolution": "Si es este paciente, ábrelo y úsalo. Si es un familiar, elige abajo qué relación tienen: quedarán vinculados en la ficha de los dos.",
+        "familySolution": "Responde abajo, paso a paso: si es el mismo paciente, no lo crees; si es un familiar, elige la relación.",
         "phoneProblem": "{name} ya tiene este teléfono.",
-        "phoneSolution": "Si es el mismo paciente, ábrelo y úsalo. Si es otra persona, vincúlalo como familiar o escribe por qué comparten el teléfono."
+        "phoneSolution": "Responde abajo, paso a paso: si es el mismo paciente, no lo crees; si es un familiar, elige la relación; si es otra persona, escribe por qué."
       },
-      "showMatches": "Ver coincidencias"
+      "showMatches": "Ver coincidencias",
+      "step1": "1. ¿Quién es el paciente que estás creando?",
+      "choice": {
+        "same": "Es este mismo paciente",
+        "family": "Es un familiar",
+        "other": "Es otra persona (no familiar)"
+      },
+      "choiceSameHelp": "Entonces no lo crees: usa el paciente existente (botón de arriba) y cierra este formulario.",
+      "step2Family": "2. ¿Qué es el paciente que estás creando de {name}?",
+      "step2Other": "2. ¿Por qué es otra persona?",
+      "blockNeedsChoice": "Falta responder «¿Quién es el paciente que estás creando?» en la coincidencia.",
+      "blockNeedsReason": "Falta escribir por qué es otra persona."
     },
     "family": {
       "title": "Familia",

@@ -18,6 +18,7 @@ import {
   matchActions,
   matchAdvice,
   matchCenter,
+  matchChoices,
   matchNeed,
   matchResolved,
   matchTitle,
@@ -25,6 +26,7 @@ import {
   phoneTail,
   reasonValid,
   type GuardAnswers,
+  type MatchChoice,
 } from "@/lib/patients/duplicate-guard";
 import { useResource } from "@/hooks/use-resource";
 import { Field } from "@/components/kit/field";
@@ -69,16 +71,14 @@ const PANEL_ID = "duplicate-guard-panel";
 // patient, type a birth date, link as family, or write a reason (kept with the user's name). Render only;
 // the decisions are in lib/patients/duplicate-guard.ts and the state in hooks/use-duplicate-check.ts.
 
-// Value of the «Sin relación» option of an optional relation (never a relation type id: those are uuids).
-const NO_RELATION = "none";
 
 export function DuplicateGuardPanel({
   shown,
   answers,
   fechaNacimiento,
   onLink,
-  onUnlink,
   onReason,
+  onChoose,
   onPick,
 }: {
   /** The matches on screen (the save's 409 or the live check), or null. */
@@ -87,8 +87,8 @@ export function DuplicateGuardPanel({
   /** The birth date typed in the form: the way out of «same person» depends on it. */
   fechaNacimiento: string;
   onLink: (relatedPatientId: string, relationTypeId: string) => void;
-  onUnlink: (relatedPatientId: string) => void;
   onReason: (relatedPatientId: string, reason: string) => void;
+  onChoose: (relatedPatientId: string, choice: MatchChoice) => void;
   /** «Usar este paciente» (create only): hand the existing patient to the host instead. */
   onPick?: (id: string) => Promise<void>;
 }) {
@@ -105,7 +105,6 @@ export function DuplicateGuardPanel({
   if (!shown || !matches.length) return null;
   const relations = relState.kind === "ok" && relState.data ? activeRelations(relState.data) : [];
   const relationLabel = (r: RelationType) => relationText(r.labelKey, tRoot.has, tRoot) || r.slug;
-  const asksReason = matches.some((m) => matchNeed(m) === "linkOrReason");
   const more = moreCount(shown.total, matches.length);
 
   async function pick(id: string) {
@@ -135,8 +134,8 @@ export function DuplicateGuardPanel({
             relationLabel={relationLabel}
             reloadRelations={reloadRelations}
             onLink={onLink}
-            onUnlink={onUnlink}
             onReason={onReason}
+            onChoose={onChoose}
             onPick={onPick ? () => void pick(m.id) : undefined}
             picking={!!picking}
           />
@@ -144,11 +143,6 @@ export function DuplicateGuardPanel({
       </ul>
       {more > 0 && <p className="text-xs text-muted-foreground tabular-nums">{t("more", { count: more })}</p>}
 
-      {asksReason && (
-        <p className="rounded-md border border-destructive/40 bg-card px-3 py-2 text-xs font-medium text-foreground">
-          {t("reasonNote")}
-        </p>
-      )}
     </section>
   );
 }
@@ -162,8 +156,8 @@ function MatchCard({
   relationLabel,
   reloadRelations,
   onLink,
-  onUnlink,
   onReason,
+  onChoose,
   onPick,
   picking,
 }: {
@@ -175,8 +169,8 @@ function MatchCard({
   relationLabel: (r: RelationType) => string;
   reloadRelations: () => void;
   onLink: (relatedPatientId: string, relationTypeId: string) => void;
-  onUnlink: (relatedPatientId: string) => void;
   onReason: (relatedPatientId: string, reason: string) => void;
+  onChoose: (relatedPatientId: string, choice: MatchChoice) => void;
   onPick?: () => void;
   picking: boolean;
 }) {
@@ -189,7 +183,8 @@ function MatchCard({
   const name = matchTitle(m, t) || "—";
   const center = matchCenter(m, t);
   const actions = matchActions(m);
-  const need = matchNeed(m);
+  const choices = matchChoices(m);
+  const choice = answers.choices[m.id];
   const advice = matchAdvice(m, { fechaNacimiento });
   const resolved = matchResolved(m, answers);
   const born = parseDayUTC(m.dateOfBirth);
@@ -197,6 +192,7 @@ function MatchCard({
   const link = answers.links.find((l) => l.relatedPatientId === m.id);
   const reason = answers.reasons[m.id] ?? "";
   const reasonId = `duplicate-reason-${m.id}`;
+  const stepId = `duplicate-step-${m.id}`;
   const reasonError = reason.trim() && !reasonValid(reason) ? t("reasonTooShort", { min: String(REASON_MIN) }) : undefined;
 
   return (
@@ -232,7 +228,7 @@ function MatchCard({
             </a>
           </Button>
         )}
-        {actions.use && onPick && (
+        {(actions.use || (choice === "same" && !m.otherCenter)) && onPick && (
           <Button type="button" size="sm" disabled={picking} onClick={onPick}>
             {t("useThis")}
           </Button>
@@ -250,52 +246,77 @@ function MatchCard({
         </div>
       </dl>
 
-      {need !== "refused" && (
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="space-y-1.5">
-            <p className="text-xs font-medium text-muted-foreground">
-              {need === "link" ? t("relationLabel") : t("relationOptional")}
-            </p>
-            <Select
-              // An optional relation can be taken back: a mis-click must not become a real family link.
-              value={link?.relationTypeId ?? (need === "link" ? undefined : NO_RELATION)}
-              onValueChange={(v) => (v === NO_RELATION ? onUnlink(m.id) : onLink(m.id, v))}
-              disabled={relationsState !== "ok"}
-            >
-              <SelectTrigger className="w-full" aria-label={`${need === "link" ? t("relationLabel") : t("relationOptional")} · ${name}`}>
-                <SelectValue placeholder={t("relationPlaceholder")} />
-              </SelectTrigger>
-              <SelectContent>
-                {need !== "link" && <SelectItem value={NO_RELATION}>{t("noRelation")}</SelectItem>}
-                {relations.map((r) => (
-                  <SelectItem key={r.id} value={r.id}>
-                    {relationLabel(r)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            {relationsState === "fail" && (
-              <div className="mt-2 flex flex-wrap items-center gap-2">
-                <ErrorState message={t("relationsFailed")} />
-                <Button type="button" size="sm" variant="outline" onClick={reloadRelations}>
-                  {tRoot("common.retry")}
-                </Button>
-              </div>
-            )}
+      {choices.length > 0 && (
+        <div className="space-y-3 rounded-md border bg-muted/40 p-3">
+          {/* Step 1 (owner, 9-dec-2026 night: step by step, fool-proof): who is the new patient? */}
+          <p id={`${stepId}-1`} className="text-sm font-semibold">{t("step1")}</p>
+          <div role="radiogroup" aria-labelledby={`${stepId}-1`} className={`grid gap-2 ${choices.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+            {choices.map((c) => (
+              <Button
+                key={c}
+                type="button"
+                role="radio"
+                aria-checked={choice === c}
+                variant={choice === c ? "default" : "outline"}
+                className="h-auto whitespace-normal py-2"
+                onClick={() => onChoose(m.id, c)}
+              >
+                {t(`choice.${c}`)}
+              </Button>
+            ))}
           </div>
-          {need === "linkOrReason" && !link && (
-            <Field label={t("reasonLabel")} htmlFor={reasonId} required error={reasonError}>
-              <Textarea
-                id={reasonId}
-                value={reason}
-                maxLength={REASON_MAX}
-                rows={2}
-                placeholder={t("reasonPlaceholder")}
-                aria-invalid={!!reasonError || undefined}
-                aria-describedby={reasonError ? `${reasonId}-error` : undefined}
-                onChange={(e) => onReason(m.id, e.target.value)}
-              />
-            </Field>
+
+          {/* Step 2: only what the answer needs. */}
+          {choice === "same" && (
+            <p className="text-sm font-medium text-destructive">{t("choiceSameHelp")}</p>
+          )}
+          {choice === "family" && (
+            <div className="space-y-1.5">
+              <p id={`${stepId}-2`} className="text-sm font-semibold">{t("step2Family", { name })}</p>
+              <Select
+                value={link?.relationTypeId}
+                onValueChange={(v) => onLink(m.id, v)}
+                disabled={relationsState !== "ok"}
+              >
+                <SelectTrigger className="w-full sm:w-72" aria-labelledby={`${stepId}-2`}>
+                  <SelectValue placeholder={t("relationPlaceholder")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {relations.map((r) => (
+                    <SelectItem key={r.id} value={r.id}>
+                      {relationLabel(r)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {relationsState === "fail" && (
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <ErrorState message={t("relationsFailed")} />
+                  <Button type="button" size="sm" variant="outline" onClick={reloadRelations}>
+                    {tRoot("common.retry")}
+                  </Button>
+                </div>
+              )}
+            </div>
+          )}
+          {choice === "other" && (
+            <div className="space-y-2">
+              <Field label={t("step2Other")} htmlFor={reasonId} required error={reasonError}>
+                <Textarea
+                  id={reasonId}
+                  value={reason}
+                  maxLength={REASON_MAX}
+                  rows={2}
+                  placeholder={t("reasonPlaceholder")}
+                  aria-invalid={!!reasonError || undefined}
+                  aria-describedby={reasonError ? `${reasonId}-error` : undefined}
+                  onChange={(e) => onReason(m.id, e.target.value)}
+                />
+              </Field>
+              <p className="rounded-md border border-destructive/40 bg-card px-3 py-2 text-xs font-medium text-foreground">
+                {t("reasonNote")}
+              </p>
+            </div>
           )}
         </div>
       )}

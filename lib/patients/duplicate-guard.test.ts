@@ -19,6 +19,7 @@ import {
   matchTitle,
   matchAdvice,
   matchNeed,
+  matchChoices,
   matchResolved,
   moreCount,
   phoneTail,
@@ -219,30 +220,59 @@ test("reasonValid: 5 to 500 characters after trimming", () => {
   assert.equal(reasonValid("x".repeat(501)), false)
 })
 
-test("matchResolved: nothing clears a refused match; a link clears the rest; a valid reason only same-phone", () => {
-  const link = (id: string) => ({ links: [{ relatedPatientId: id, relationTypeId: "r" }], reasons: {} })
-  const reason = (id: string, text: string) => ({ links: [], reasons: { [id]: text } })
-  assert.equal(matchResolved(match("a", "same-person"), link("a")), false)
-  assert.equal(matchResolved(match("a", "same-name-and-birth-date"), reason("a", "otra persona")), false)
-  assert.equal(matchResolved(match("a", "needs-family-link"), link("a")), true)
-  assert.equal(matchResolved(match("a", "needs-family-link"), reason("a", "otra persona")), false)
-  assert.equal(matchResolved(match("a", "warn-phone"), link("a")), true)
-  assert.equal(matchResolved(match("a", "warn-phone"), reason("a", "su esposo")), true)
-  assert.equal(matchResolved(match("a", "warn-phone"), reason("a", "no")), false)
-  assert.equal(matchResolved(match("a", "warn-phone"), link("b")), false)
+test("matchChoices: same-phone offers same/family/other; similar name same/family; refused none", () => {
+  assert.deepEqual(matchChoices(match("a", "warn-phone")), ["same", "family", "other"])
+  assert.deepEqual(matchChoices(match("a", "needs-family-link")), ["same", "family"])
+  assert.deepEqual(matchChoices(match("a", "same-person")), [])
+  assert.deepEqual(matchChoices(match("a", "same-name-and-birth-date")), [])
 })
 
-test("guardPayload: links as given; reasons only for unlinked same-phone matches on screen, trimmed and valid; never acknowledgements", () => {
-  assert.deepEqual(guardPayload({ links: [], reasons: {} }, []), {})
-  const links = [{ relatedPatientId: "b", relationTypeId: "r" }]
-  const ms = [match("a", "warn-phone"), match("b", "warn-phone"), match("c", "needs-family-link"), match("d", "warn-phone")]
+const ans = (o: Partial<{ links: { relatedPatientId: string; relationTypeId: string }[]; reasons: Record<string, string>; choices: Record<string, "same" | "family" | "other"> }> = {}) => ({
+  links: [],
+  reasons: {},
+  choices: {},
+  ...o,
+})
+const linkTo = (id: string) => [{ relatedPatientId: id, relationTypeId: "r" }]
+
+test("matchResolved: step 1 first; then family needs a relation, other a valid reason; same or refused never", () => {
+  // nothing clears a refused match
+  assert.equal(matchResolved(match("a", "same-person"), ans({ links: linkTo("a"), choices: { a: "family" } })), false)
+  // no choice yet: not resolved, even with a link or a reason typed
+  assert.equal(matchResolved(match("a", "warn-phone"), ans({ reasons: { a: "su esposo" } })), false)
+  assert.equal(matchResolved(match("a", "needs-family-link"), ans({ links: linkTo("a") })), false)
+  // «es el mismo paciente»: stays blocked
+  assert.equal(matchResolved(match("a", "warn-phone"), ans({ choices: { a: "same" } })), false)
+  // «es familiar»: needs the relation
+  assert.equal(matchResolved(match("a", "needs-family-link"), ans({ choices: { a: "family" } })), false)
+  assert.equal(matchResolved(match("a", "needs-family-link"), ans({ choices: { a: "family" }, links: linkTo("a") })), true)
+  assert.equal(matchResolved(match("a", "warn-phone"), ans({ choices: { a: "family" }, links: linkTo("a") })), true)
+  // the reason does not count when the choice is family
+  assert.equal(matchResolved(match("a", "warn-phone"), ans({ choices: { a: "family" }, reasons: { a: "su esposo" } })), false)
+  // «es otra persona»: needs a valid reason; not offered for a similar name
+  assert.equal(matchResolved(match("a", "warn-phone"), ans({ choices: { a: "other" }, reasons: { a: "no" } })), false)
+  assert.equal(matchResolved(match("a", "warn-phone"), ans({ choices: { a: "other" }, reasons: { a: "su esposo" } })), true)
+  assert.equal(matchResolved(match("a", "needs-family-link"), ans({ choices: { a: "other" }, reasons: { a: "su esposo" } })), false)
+})
+
+test("guardPayload: links only where the choice is family, reasons only where it is other (trimmed, valid, on screen); never acknowledgements", () => {
+  assert.deepEqual(guardPayload(ans(), []), {})
+  const ms = [match("a", "warn-phone"), match("b", "warn-phone"), match("c", "needs-family-link"), match("d", "warn-phone"), match("e", "warn-phone")]
   const out = guardPayload(
-    { links, reasons: { a: "  su esposo  ", b: "linked anyway", c: "not a phone match", d: "no", z: "not on screen" } },
+    ans({
+      links: [...linkTo("b"), ...linkTo("c"), ...linkTo("e")],
+      reasons: { a: "  su esposo  ", b: "linked instead", d: "no", e: "changed mind", z: "not on screen" },
+      choices: { a: "other", b: "family", c: "family", d: "other", e: "other" },
+    }),
     ms
   )
   assert.deepEqual(out, {
-    familyLinks: links,
-    duplicateReasons: [{ relatedPatientId: "a", reason: "su esposo" }],
+    familyLinks: [...linkTo("b"), ...linkTo("c")],
+    // e switched from «familiar» to «otra persona»: its reason goes, its old link does not
+    duplicateReasons: [
+      { relatedPatientId: "a", reason: "su esposo" },
+      { relatedPatientId: "e", reason: "changed mind" },
+    ],
   })
   assert.equal("acknowledgedPatientIds" in out, false)
 })
@@ -367,18 +397,18 @@ test("guardIdentity covers names, phones, birth date, sex and the center", () =>
   assert.notEqual(id, guardIdentity(a, undefined))
 })
 
-test("guardBlock: strictest open need first; null once every match is cleared", () => {
-  assert.equal(guardBlock([], { links: [], reasons: {} }), null)
+test("guardBlock: strictest open step first; null once every match is cleared", () => {
+  assert.equal(guardBlock([], ans()), null)
   const ms = [match("a", "needs-family-link"), match("b", "warn-phone")]
-  assert.equal(guardBlock([match("x", "same-person"), ...ms], { links: [], reasons: {} }), "refused")
-  assert.equal(guardBlock(ms, { links: [], reasons: {} }), "needsLink")
-  const linkA = [{ relatedPatientId: "a", relationTypeId: "r" }]
-  assert.equal(guardBlock(ms, { links: linkA, reasons: {} }), "needsLinkOrReason")
-  assert.equal(guardBlock(ms, { links: linkA, reasons: { b: "comparten celular" } }), null)
-  // a link chosen for a refused match changes nothing
+  assert.equal(guardBlock([match("x", "same-person"), ...ms], ans()), "refused")
+  // «es el mismo paciente» blocks like a refusal
+  assert.equal(guardBlock(ms, ans({ choices: { a: "same" } })), "refused")
+  assert.equal(guardBlock(ms, ans()), "needsChoice")
+  assert.equal(guardBlock(ms, ans({ choices: { a: "family", b: "other" } })), "needsLink")
+  assert.equal(guardBlock(ms, ans({ choices: { a: "family", b: "other" }, links: linkTo("a") })), "needsReason")
   assert.equal(
-    guardBlock([match("x", "same-name-and-birth-date")], { links: [{ relatedPatientId: "x", relationTypeId: "r" }], reasons: {} }),
-    "refused"
+    guardBlock(ms, ans({ choices: { a: "family", b: "other" }, links: linkTo("a"), reasons: { b: "comparten celular" } })),
+    null
   )
 })
 
@@ -444,6 +474,14 @@ test("guardReducer: reasons are kept by patient id and survive a name/phone/birt
   assert.deepEqual(guardView(s, ID2).answers.reasons, guardView(s, ID1).answers.reasons)
 })
 
+test("guardReducer: the step-1 choice is kept by patient id; choosing again replaces it", () => {
+  let s = guardReducer(GUARD_EMPTY, { type: "choose", relatedPatientId: "a", choice: "family" })
+  s = guardReducer(s, { type: "choose", relatedPatientId: "b", choice: "other" })
+  s = guardReducer(s, { type: "choose", relatedPatientId: "a", choice: "same" })
+  assert.deepEqual(guardView(s, ID1).answers.choices, { a: "same", b: "other" })
+  assert.deepEqual(guardView(s, ID2).answers.choices, { a: "same", b: "other" })
+})
+
 test("guardReducer: links belong to the identity they were chosen for", () => {
   let s = guardReducer(GUARD_EMPTY, { type: "link", relatedPatientId: "a", relationTypeId: "r1", identity: ID1 })
   s = guardReducer(s, { type: "link", relatedPatientId: "b", relationTypeId: "r2", identity: ID1 })
@@ -477,7 +515,7 @@ test("guardReducer: reset empties everything and inputs are not mutated", () => 
   assert.deepEqual(guardReducer(after, { type: "reset" }), GUARD_EMPTY)
   assert.deepEqual(guardView(GUARD_EMPTY, ID1), {
     conflict: null,
-    answers: { links: [], reasons: {} },
+    answers: { links: [], reasons: {}, choices: {} },
   })
 })
 
@@ -492,7 +530,7 @@ test("guardReducer: switching the center of a create hides the step and drops th
   })
   s = guardReducer(s, { type: "link", relatedPatientId: "a", relationTypeId: "r1", identity: inC1 })
   assert.equal(guardView(s, inC1).answers.links.length, 1)
-  assert.deepEqual(guardView(s, inC2), { conflict: null, answers: { links: [], reasons: {} } })
+  assert.deepEqual(guardView(s, inC2), { conflict: null, answers: { links: [], reasons: {}, choices: {} } })
 })
 
 // Fake translator: renders the key and its values so the test reads what the screen would get.
@@ -552,13 +590,8 @@ test("matchActions: a masked match offers neither open nor use, only the other-c
 
 test("masked matches still flow through the family-link and reason steps", () => {
   const ms = [masked("m1", "needs-family-link"), masked("m2", "warn-phone")]
-  assert.equal(guardBlock(ms, { links: [], reasons: {} }), "needsLink")
-  assert.equal(
-    guardBlock(ms, { links: [{ relatedPatientId: "m1", relationTypeId: "r" }], reasons: { m2: "su esposo" } }),
-    null
-  )
-  assert.deepEqual(
-    guardPayload({ links: [], reasons: { m2: "su esposo" } }, ms).duplicateReasons,
-    [{ relatedPatientId: "m2", reason: "su esposo" }]
-  )
+  assert.equal(guardBlock(ms, ans()), "needsChoice")
+  const done = ans({ links: linkTo("m1"), reasons: { m2: "su esposo" }, choices: { m1: "family", m2: "other" } })
+  assert.equal(guardBlock(ms, done), null)
+  assert.deepEqual(guardPayload(done, ms).duplicateReasons, [{ relatedPatientId: "m2", reason: "su esposo" }])
 })

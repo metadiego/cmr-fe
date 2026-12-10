@@ -17,6 +17,7 @@ import {
   liveCheckRequest,
   shownMatches,
   type GuardAction,
+  type MatchChoice,
   type GuardState,
 } from "@/lib/patients/duplicate-guard";
 
@@ -76,8 +77,9 @@ export function useDuplicateCheck(o: {
 const BLOCK_REASON = {
   refused: "blockRefused",
   refusedEdit: "blockRefusedEdit",
+  needsChoice: "blockNeedsChoice",
   needsLink: "blockNeedsLink",
-  needsLinkOrReason: "blockNeedsLinkOrReason",
+  needsReason: "blockNeedsReason",
   none: null,
 } as const;
 
@@ -125,6 +127,8 @@ export function useGuardSteps(
       dispatch({ type: "link", relatedPatientId, relationTypeId, identity }),
     unlink: (relatedPatientId: string) => dispatch({ type: "unlink", relatedPatientId, identity }),
     setReason: (relatedPatientId: string, reason: string) => dispatch({ type: "reason", relatedPatientId, reason }),
+    /** Step 1 of a match: who the new patient is (same / family / other). */
+    choose: (relatedPatientId: string, choice: MatchChoice) => dispatch({ type: "choose", relatedPatientId, choice }),
     reset: () => dispatch({ type: "reset" }),
   };
 }
