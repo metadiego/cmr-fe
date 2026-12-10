@@ -3,12 +3,16 @@ import { apiFetch } from "./client"
 // POST /patients/duplicate-check (cmr-be, docs/specs/patient-duplicate-guard.md). Types are hand-written:
 // `npm run gen:api` could not run here (see the task report); they mirror the BE's GuardMatchView.
 
-/** Which rule a match triggered (strictest first): refuse > needs-family-link > warn-phone > warn-name. */
+/**
+ * Which rule a match triggered (strictest first; cmr-be duplicate-rules.ts). Every match blocks the save
+ * (owner, 9-dec-2026 evening): same-person and same-name-and-birth-date are refused, needs-family-link
+ * needs a family link, warn-phone a family link or a written reason.
+ */
 export type DuplicateRule =
-  | "refuse"
+  | "same-person"
+  | "same-name-and-birth-date"
   | "needs-family-link"
   | "warn-phone"
-  | "warn-name"
 
 // The guard searches every center (cmr-be#864). A match in a center the user cannot read (`patients.read`)
 // is MASKED: firstName, lastName, medicalRecordNumber and dateOfBirth are null, and phoneLast4 is only
@@ -64,4 +68,39 @@ export function checkDuplicates(
     { method: "POST", body: JSON.stringify(input) },
     tenant
   )
+}
+
+/**
+ * A written reason why a patient was saved although another patient has the same phone (cmr-be
+ * `patient_duplicate_reasons`). Hand-written like the rest of this file.
+ */
+export interface DuplicateReason {
+  id: string
+  rule: string
+  reason: string
+  /** True when the asked patient is the one that was saved with the reason. */
+  savedPatient: boolean
+  /** null = the other patient is in a center the caller cannot read (`otherCenter` is then true). */
+  other: {
+    id: string
+    firstName: string | null
+    lastName: string | null
+    medicalRecordNumber: string | null
+  } | null
+  otherCenter: boolean
+  createdByStaffId: string | null
+  /** Full name of who wrote it; null for an API key. */
+  createdByName: string | null
+  createdAt: string
+}
+
+/** GET /patients/:id/duplicate-reasons: both sides, newest first. */
+export function listDuplicateReasons(
+  patientId: string,
+  centerIds?: string[]
+): Promise<DuplicateReason[]> {
+  const qs = centerIds?.length
+    ? `?${new URLSearchParams({ centerIds: centerIds.join(",") })}`
+    : ""
+  return apiFetch<DuplicateReason[]>(`/patients/${patientId}/duplicate-reasons${qs}`)
 }

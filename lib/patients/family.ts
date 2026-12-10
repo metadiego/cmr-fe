@@ -11,7 +11,7 @@ export interface FamilyRow {
   otherCenter: boolean
 }
 
-export function familyRow(link: FamilyLink): FamilyRow {
+export function familyRow(link: Pick<FamilyLink, "other" | "otherCenter">): FamilyRow {
   if (!link.other) return { name: null, record: null, href: null, otherCenter: true }
   const name = [link.other.firstName, link.other.lastName].filter(Boolean).join(" ").trim()
   return {

@@ -59,11 +59,11 @@ const TONE: Record<string, Tone> = {
   fallida: "destructive",
   ocupada: "warning",
   desconocido: "secondary",
-  // patient duplicate guard rules (cmr-be #857): refused = red, the rest need a look = amber
-  refuse: "destructive",
+  // patient duplicate guard rules (cmr-be #864): the same patient = red, the rest need a link or a reason = amber
+  "same-person": "destructive",
+  "same-name-and-birth-date": "destructive",
   "needs-family-link": "warning",
   "warn-phone": "warning",
-  "warn-name": "warning",
 };
 const LABEL_NS = {
   medicalStatus: "lifecycle.label.medical",

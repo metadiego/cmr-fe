@@ -26,7 +26,6 @@ import { patientFormBlock, patientFormMissing, type PatientFormField } from "@/l
 import { useResource } from "@/hooks/use-resource";
 import { useRecordNumberCheck } from "@/hooks/use-record-number-check";
 import { useDuplicateCheck, useGuardSteps } from "@/hooks/use-duplicate-check";
-import { guardPayload, type GuardAnswers } from "@/lib/patients/duplicate-guard";
 import { DuplicateGuardPanel } from "./duplicate-guard-panel";
 import { Field } from "@/components/kit/field";
 import { FormSheet } from "@/components/kit/form-sheet";
@@ -115,7 +114,7 @@ export function PacienteFormSheet({
   const { recordLimpio, dueno, checkingRecord, recordDisponible } = rec;
   const initial = React.useMemo(() => (paciente ? fromPaciente(paciente) : undefined), [paciente]);
   const dup = useDuplicateCheck({ open, form, initial, patientId: paciente?.id, tenant });
-  const guard = useGuardSteps(form, open, paciente?.id, tenant, isEdit);
+  const guard = useGuardSteps(form, open, paciente?.id, tenant, isEdit, dup.result);
 
   function set<K extends keyof FormState>(k: K, v: FormState[K]) {
     setForm({ [k]: v } as Partial<FormState>);
@@ -174,9 +173,9 @@ export function PacienteFormSheet({
     onOpenChange(false);
   }
 
-  // `answers` = the guard answers to send (defaults to the ones on screen; «Es otra persona» passes its own).
-  async function save(answers?: GuardAnswers): Promise<Paciente> {
-    const payload = { ...toPayload(form), ...guardPayload(answers ?? guard.answers) };
+  async function save(): Promise<Paciente> {
+    // The guard's family links and written reasons ride on the same save.
+    const payload = { ...toPayload(form), ...guard.payload() };
     if (isEdit) return updatePaciente(paciente!.id, payload, paciente!.clinicId ?? undefined);
     const saved = await createPaciente(payload, effectiveCentro || undefined);
     // Remember the chosen center so follow-up requests (e.g. opening the
@@ -372,12 +371,6 @@ export function PacienteFormSheet({
               />
             </Field>
           </Grid>
-          <DuplicateGuardPanel
-            live={dup.result} conflict={guard.conflict} links={guard.answers.links} onLink={guard.link} onUnlink={guard.unlink}
-            onAcknowledge={() => void submit(guard.acknowledgeShown())}
-            acknowledgeDisabled={submitting || missingKeys.length > 0 || !!block}
-            onPick={isEdit ? undefined : pickExisting}
-          />
         </Section>
 
         <Section title={t("sectionClinical")} icon={Stethoscope02Icon}>
@@ -441,6 +434,10 @@ export function PacienteFormSheet({
             </Alert>
           )}
         </Section>
+
+        {/* Last thing before the buttons (owner, 9-dec-2026): what blocks the save and how to clear it. */}
+        <DuplicateGuardPanel shown={guard.shown} answers={guard.answers} fechaNacimiento={form.fechaNacimiento}
+          onLink={guard.link} onUnlink={guard.unlink} onReason={guard.setReason} onPick={isEdit ? undefined : pickExisting} />
       </div>
     </FormSheet>
   );

@@ -2,7 +2,6 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 
 import {
-  acknowledgeAll,
   activeRelations,
   duplicateCheckInput,
   duplicateCheckKey,
@@ -18,10 +17,13 @@ import {
   matchActions,
   matchCenter,
   matchTitle,
-  mergeAnswers,
-  missingRelations,
+  matchAdvice,
+  matchNeed,
+  matchResolved,
   moreCount,
   phoneTail,
+  reasonValid,
+  shownMatches,
 } from "./duplicate-guard.ts"
 import type { RelationType } from "../api/patient-family.ts"
 import { ApiError } from "../api/types.ts"
@@ -87,7 +89,7 @@ test("duplicateConflict reads the three 409 codes", () => {
     ["PATIENT_NEEDS_FAMILY_LINK", "needs-link"],
     ["PATIENT_POSSIBLE_DUPLICATE", "possible"],
   ] as const) {
-    const m = [match("a", "refuse")]
+    const m = [match("a", "same-person")]
     assert.deepEqual(
       duplicateConflict(conflict(code, { matches: m, total: 14 })),
       {
@@ -121,7 +123,7 @@ test("duplicateConflict ignores anything else", () => {
 })
 
 test("duplicateConflict falls back to matches.length when total is missing", () => {
-  const m = [match("a", "refuse"), match("b", "refuse")]
+  const m = [match("a", "same-person"), match("b", "same-person")]
   assert.equal(
     duplicateConflict(conflict("PATIENT_DUPLICATE", { matches: m }))?.total,
     2
@@ -202,68 +204,57 @@ test("moreCount never goes negative", () => {
   assert.equal(moreCount(10, 10), 0)
 })
 
-test("mergeAnswers unions acknowledgements without repeats", () => {
-  const out = mergeAnswers(
-    { acknowledged: ["a", "b"], links: [] },
-    { acknowledged: ["b", "c"], links: [] }
+test("matchNeed: same patient refused, similar name needs a link, same phone a link or a reason", () => {
+  assert.equal(matchNeed(match("a", "same-person")), "refused")
+  assert.equal(matchNeed(match("a", "same-name-and-birth-date")), "refused")
+  assert.equal(matchNeed(match("a", "needs-family-link")), "link")
+  assert.equal(matchNeed(match("a", "warn-phone")), "linkOrReason")
+})
+
+test("reasonValid: 5 to 500 characters after trimming", () => {
+  assert.equal(reasonValid(undefined), false)
+  assert.equal(reasonValid("  abcd  "), false)
+  assert.equal(reasonValid(" abcde "), true)
+  assert.equal(reasonValid("x".repeat(500)), true)
+  assert.equal(reasonValid("x".repeat(501)), false)
+})
+
+test("matchResolved: nothing clears a refused match; a link clears the rest; a valid reason only same-phone", () => {
+  const link = (id: string) => ({ links: [{ relatedPatientId: id, relationTypeId: "r" }], reasons: {} })
+  const reason = (id: string, text: string) => ({ links: [], reasons: { [id]: text } })
+  assert.equal(matchResolved(match("a", "same-person"), link("a")), false)
+  assert.equal(matchResolved(match("a", "same-name-and-birth-date"), reason("a", "otra persona")), false)
+  assert.equal(matchResolved(match("a", "needs-family-link"), link("a")), true)
+  assert.equal(matchResolved(match("a", "needs-family-link"), reason("a", "otra persona")), false)
+  assert.equal(matchResolved(match("a", "warn-phone"), link("a")), true)
+  assert.equal(matchResolved(match("a", "warn-phone"), reason("a", "su esposo")), true)
+  assert.equal(matchResolved(match("a", "warn-phone"), reason("a", "no")), false)
+  assert.equal(matchResolved(match("a", "warn-phone"), link("b")), false)
+})
+
+test("guardPayload: links as given; reasons only for unlinked same-phone matches on screen, trimmed and valid; never acknowledgements", () => {
+  assert.deepEqual(guardPayload({ links: [], reasons: {} }, []), {})
+  const links = [{ relatedPatientId: "b", relationTypeId: "r" }]
+  const ms = [match("a", "warn-phone"), match("b", "warn-phone"), match("c", "needs-family-link"), match("d", "warn-phone")]
+  const out = guardPayload(
+    { links, reasons: { a: "  su esposo  ", b: "linked anyway", c: "not a phone match", d: "no", z: "not on screen" } },
+    ms
   )
-  assert.deepEqual(out.acknowledged, ["a", "b", "c"])
-})
-
-test("mergeAnswers: a later link for the same patient replaces the earlier one", () => {
-  const out = mergeAnswers(
-    {
-      acknowledged: [],
-      links: [
-        { relatedPatientId: "p1", relationTypeId: "r1" },
-        { relatedPatientId: "p2", relationTypeId: "r1" },
-      ],
-    },
-    {
-      acknowledged: [],
-      links: [{ relatedPatientId: "p1", relationTypeId: "r2" }],
-    }
-  )
-  assert.deepEqual(out.links, [
-    { relatedPatientId: "p1", relationTypeId: "r2" },
-    { relatedPatientId: "p2", relationTypeId: "r1" },
-  ])
-})
-
-test("mergeAnswers does not mutate its inputs", () => {
-  const prev = { acknowledged: ["a"], links: [] }
-  mergeAnswers(prev, { acknowledged: ["b"], links: [] })
-  assert.deepEqual(prev, { acknowledged: ["a"], links: [] })
-})
-
-test("guardPayload omits empty arrays", () => {
-  assert.deepEqual(guardPayload({ acknowledged: [], links: [] }), {})
-  assert.deepEqual(guardPayload({ acknowledged: ["a"], links: [] }), {
-    acknowledgedPatientIds: ["a"],
-  })
-  const links = [{ relatedPatientId: "p", relationTypeId: "r" }]
-  assert.deepEqual(guardPayload({ acknowledged: [], links }), {
+  assert.deepEqual(out, {
     familyLinks: links,
+    duplicateReasons: [{ relatedPatientId: "a", reason: "su esposo" }],
   })
+  assert.equal("acknowledgedPatientIds" in out, false)
 })
 
-test("missingRelations keeps needs-family-link matches with no link", () => {
-  const ms = [
-    match("a", "needs-family-link"),
-    match("b", "needs-family-link"),
-    match("c", "warn-phone"),
-    match("d", "refuse"),
-  ]
-  const out = missingRelations(ms, [
-    { relatedPatientId: "a", relationTypeId: "r" },
-  ])
+test("shownMatches: the 409 for this input wins over the live check; an empty live list is nothing", () => {
+  const live = { matches: [match("a", "warn-phone")], total: 1 }
+  assert.equal(shownMatches(null, null), null)
+  assert.equal(shownMatches(null, { matches: [], total: 0 }), null)
+  assert.deepEqual(shownMatches(null, live), live)
   assert.deepEqual(
-    out.map((m) => m.id),
-    ["b"]
-  )
-  assert.deepEqual(
-    missingRelations(ms, []).map((m) => m.id),
-    ["a", "b"]
+    shownMatches({ code: "refused", matches: [match("b", "same-person")], total: 3 }, live),
+    { matches: [match("b", "same-person")], total: 3 }
   )
 })
 
@@ -366,7 +357,7 @@ test("guardIdentity covers names, phones, birth date, sex and the center", () =>
     { ...a, apellidos: "Jr" },
     { ...a, whatsapp: "2" },
     { ...a, telefono: "3" },
-    // the warn-name vetoes read birth date and sex: correcting them makes a «possible» step stale
+    // the rules' vetoes read birth date and sex: correcting them makes a shown step stale
     { ...a, fechaNacimiento: "1981-01-01" },
     { ...a, sexo: "masculino" as const },
   ])
@@ -376,34 +367,35 @@ test("guardIdentity covers names, phones, birth date, sex and the center", () =>
   assert.notEqual(id, guardIdentity(a, undefined))
 })
 
-test("guardBlock: refused and possible block, needs-link blocks until every relation is chosen", () => {
-  assert.equal(guardBlock(null, []), null)
+test("guardBlock: strictest open need first; null once every match is cleared", () => {
+  assert.equal(guardBlock([], { links: [], reasons: {} }), null)
+  const ms = [match("a", "needs-family-link"), match("b", "warn-phone")]
+  assert.equal(guardBlock([match("x", "same-person"), ...ms], { links: [], reasons: {} }), "refused")
+  assert.equal(guardBlock(ms, { links: [], reasons: {} }), "needsLink")
+  const linkA = [{ relatedPatientId: "a", relationTypeId: "r" }]
+  assert.equal(guardBlock(ms, { links: linkA, reasons: {} }), "needsLinkOrReason")
+  assert.equal(guardBlock(ms, { links: linkA, reasons: { b: "comparten celular" } }), null)
+  // a link chosen for a refused match changes nothing
   assert.equal(
-    guardBlock({ code: "refused", matches: [match("a", "refuse")], total: 1 }, []),
+    guardBlock([match("x", "same-name-and-birth-date")], { links: [{ relatedPatientId: "x", relationTypeId: "r" }], reasons: {} }),
     "refused"
-  )
-  const needs = {
-    code: "needs-link" as const,
-    matches: [match("a", "needs-family-link"), match("b", "warn-phone")],
-    total: 2,
-  }
-  assert.equal(guardBlock(needs, []), "needsLink")
-  assert.equal(
-    guardBlock(needs, [{ relatedPatientId: "a", relationTypeId: "r" }]),
-    null
-  )
-  // a possible duplicate holds the footer Save: only «Es otra persona, guardar» can move it on
-  assert.equal(
-    guardBlock({ code: "possible", matches: [match("a", "warn-name")], total: 1 }, []),
-    "possible"
   )
 })
 
-test("acknowledgeAll acknowledges every shown match", () => {
-  assert.deepEqual(acknowledgeAll([match("a", "warn-name"), match("b", "warn-phone")]), {
-    acknowledged: ["a", "b"],
-    links: [],
+test("matchAdvice: a problem and a way out for every rule; same person asks for the birth date until one is typed", () => {
+  const noDate = { fechaNacimiento: "" }
+  const dated = { fechaNacimiento: "1992-12-03" }
+  assert.deepEqual(matchAdvice(match("a", "same-person"), noDate), {
+    problem: "samePersonProblem",
+    solution: "samePersonSolutionAddDate",
   })
+  assert.equal(matchAdvice(match("a", "same-person"), dated).solution, "samePersonSolutionDated")
+  assert.deepEqual(matchAdvice(match("a", "same-name-and-birth-date"), dated), {
+    problem: "sameNameDateProblem",
+    solution: "sameNameDateSolution",
+  })
+  assert.equal(matchAdvice(match("a", "needs-family-link"), noDate).solution, "familySolution")
+  assert.equal(matchAdvice(match("a", "warn-phone"), noDate).solution, "phoneSolution")
 })
 
 test("activeRelations keeps active types in sortOrder", () => {
@@ -444,16 +436,12 @@ test("guardReducer: a 409 is shown for the identity it answered; a new 409 repla
   assert.deepEqual(guardView(s, ID1).conflict?.matches.map((m) => m.id), ["b"])
 })
 
-test("guardReducer: acknowledgements accumulate and survive a name/phone change", () => {
-  let s = guardReducer(GUARD_EMPTY, { type: "conflict", conflict: possible(["a"]), identity: ID1 })
-  s = guardReducer(s, { type: "acknowledgeShown", identity: ID1 })
-  s = guardReducer(s, { type: "conflict", conflict: possible(["b"]), identity: ID1 })
-  s = guardReducer(s, { type: "acknowledgeShown", identity: ID1 })
-  assert.deepEqual(guardView(s, ID1).answers.acknowledged, ["a", "b"])
-  assert.deepEqual(guardView(s, ID2).answers.acknowledged, ["a", "b"])
-  // nothing shown for this identity → nothing new is acknowledged
-  s = guardReducer(s, { type: "acknowledgeShown", identity: ID2 })
-  assert.deepEqual(guardView(s, ID2).answers.acknowledged, ["a", "b"])
+test("guardReducer: reasons are kept by patient id and survive a name/phone/birth-date change", () => {
+  let s = guardReducer(GUARD_EMPTY, { type: "reason", relatedPatientId: "a", reason: "su esposo" })
+  s = guardReducer(s, { type: "reason", relatedPatientId: "b", reason: "su hija" })
+  s = guardReducer(s, { type: "reason", relatedPatientId: "a", reason: "su esposo, comparten celular" })
+  assert.deepEqual(guardView(s, ID1).answers.reasons, { a: "su esposo, comparten celular", b: "su hija" })
+  assert.deepEqual(guardView(s, ID2).answers.reasons, guardView(s, ID1).answers.reasons)
 })
 
 test("guardReducer: links belong to the identity they were chosen for", () => {
@@ -484,12 +472,12 @@ test("guardReducer: unlink clears a chosen relation", () => {
 test("guardReducer: reset empties everything and inputs are not mutated", () => {
   const before = guardReducer(GUARD_EMPTY, { type: "conflict", conflict: possible(["a"]), identity: ID1 })
   const snapshot = JSON.stringify(before)
-  const after = guardReducer(before, { type: "acknowledgeShown", identity: ID1 })
+  const after = guardReducer(before, { type: "reason", relatedPatientId: "a", reason: "su esposo" })
   assert.equal(JSON.stringify(before), snapshot)
   assert.deepEqual(guardReducer(after, { type: "reset" }), GUARD_EMPTY)
   assert.deepEqual(guardView(GUARD_EMPTY, ID1), {
     conflict: null,
-    answers: { acknowledged: [], links: [] },
+    answers: { links: [], reasons: {} },
   })
 })
 
@@ -504,7 +492,7 @@ test("guardReducer: switching the center of a create hides the step and drops th
   })
   s = guardReducer(s, { type: "link", relatedPatientId: "a", relationTypeId: "r1", identity: inC1 })
   assert.equal(guardView(s, inC1).answers.links.length, 1)
-  assert.deepEqual(guardView(s, inC2), { conflict: null, answers: { acknowledged: [], links: [] } })
+  assert.deepEqual(guardView(s, inC2), { conflict: null, answers: { links: [], reasons: {} } })
 })
 
 // Fake translator: renders the key and its values so the test reads what the screen would get.
@@ -512,62 +500,65 @@ const tr = (key: string, values?: Record<string, string>) =>
   values ? `${key}(${Object.entries(values).map(([k, v]) => `${k}=${v}`).join(",")})` : key
 
 test("isMaskedMatch: only a match with no name at all from another center", () => {
-  assert.equal(isMaskedMatch(match("a", "refuse")), false)
-  assert.equal(isMaskedMatch(masked("b", "refuse")), true)
+  assert.equal(isMaskedMatch(match("a", "same-person")), false)
+  assert.equal(isMaskedMatch(masked("b", "same-person")), true)
   // readable patient of another center: has a name, not masked
-  assert.equal(isMaskedMatch({ ...match("c", "refuse"), otherCenter: true, centerName: "CMR Otherton" }), false)
+  assert.equal(isMaskedMatch({ ...match("c", "same-person"), otherCenter: true, centerName: "CMR Otherton" }), false)
 })
 
 test("matchTitle: the stored name for a readable match", () => {
-  assert.equal(matchTitle(match("a", "refuse"), tr), "ANA TEST")
-  assert.equal(matchTitle({ ...match("a", "refuse"), lastName: null }, tr), "ANA")
+  assert.equal(matchTitle(match("a", "same-person"), tr), "ANA TEST")
+  assert.equal(matchTitle({ ...match("a", "same-person"), lastName: null }, tr), "ANA")
 })
 
 test("matchTitle: a masked match is «Paciente de {center} · …last4», never a name", () => {
-  assert.equal(matchTitle(masked("a", "refuse"), tr), "maskedPatient(center=CMR Otherton) · …0101")
+  assert.equal(matchTitle(masked("a", "same-person"), tr), "maskedPatient(center=CMR Otherton) · …0101")
 })
 
 test("matchTitle: the phone part is omitted when phoneLast4 is null", () => {
-  assert.equal(matchTitle(masked("a", "warn-name", { phoneLast4: null }), tr), "maskedPatient(center=CMR Otherton)")
+  assert.equal(matchTitle(masked("a", "same-name-and-birth-date", { phoneLast4: null }), tr), "maskedPatient(center=CMR Otherton)")
 })
 
 test("matchTitle: a masked match with no center name falls back to «otro centro»", () => {
   assert.equal(
-    matchTitle(masked("a", "refuse", { centerName: null, phoneLast4: null }), tr),
+    matchTitle(masked("a", "same-person", { centerName: null, phoneLast4: null }), tr),
     "maskedPatient(center=anotherCenter)"
   )
 })
 
 test("matchCenter: the center name only for a match of another center", () => {
-  assert.equal(matchCenter(match("a", "refuse"), tr), null)
-  assert.equal(matchCenter({ ...match("a", "refuse"), otherCenter: true, centerName: "CMR Otherton" }, tr), "CMR Otherton")
-  assert.equal(matchCenter(masked("a", "refuse", { centerName: null }), tr), "anotherCenter")
+  assert.equal(matchCenter(match("a", "same-person"), tr), null)
+  assert.equal(matchCenter({ ...match("a", "same-person"), otherCenter: true, centerName: "CMR Otherton" }, tr), "CMR Otherton")
+  assert.equal(matchCenter(masked("a", "same-person", { centerName: null }), tr), "anotherCenter")
 })
 
 test("matchActions: same-center refused match can be opened and used", () => {
-  assert.deepEqual(matchActions(match("a", "refuse"), "refused"), { open: true, use: true, otherCenterHelp: false })
-  // «Usar este paciente» only in the refused step
-  assert.deepEqual(matchActions(match("a", "warn-phone"), "possible"), { open: true, use: false, otherCenterHelp: false })
-  assert.deepEqual(matchActions(match("a", "warn-name"), null), { open: true, use: false, otherCenterHelp: false })
+  assert.deepEqual(matchActions(match("a", "same-person")), { open: true, use: true, otherCenterHelp: false })
+  assert.deepEqual(matchActions(match("a", "same-name-and-birth-date")), { open: true, use: true, otherCenterHelp: false })
+  // «Usar este paciente» only when it is the same patient
+  assert.deepEqual(matchActions(match("a", "warn-phone")), { open: true, use: false, otherCenterHelp: false })
+  assert.deepEqual(matchActions(match("a", "needs-family-link")), { open: true, use: false, otherCenterHelp: false })
 })
 
 test("matchActions: a readable match of another center opens but is never used here", () => {
-  const m = { ...match("a", "refuse"), otherCenter: true, centerName: "CMR Otherton" }
-  assert.deepEqual(matchActions(m, "refused"), { open: true, use: false, otherCenterHelp: true })
+  const m = { ...match("a", "same-person"), otherCenter: true, centerName: "CMR Otherton" }
+  assert.deepEqual(matchActions(m), { open: true, use: false, otherCenterHelp: true })
 })
 
 test("matchActions: a masked match offers neither open nor use, only the other-center help", () => {
-  for (const code of ["refused", "needs-link", "possible", null] as const)
-    assert.deepEqual(matchActions(masked("a", "refuse"), code), { open: false, use: false, otherCenterHelp: true })
+  for (const rule of ["same-person", "same-name-and-birth-date", "needs-family-link", "warn-phone"] as const)
+    assert.deepEqual(matchActions(masked("a", rule)), { open: false, use: false, otherCenterHelp: true })
 })
 
-test("masked matches still flow through acknowledge and the family-link step", () => {
+test("masked matches still flow through the family-link and reason steps", () => {
   const ms = [masked("m1", "needs-family-link"), masked("m2", "warn-phone")]
-  assert.deepEqual(missingRelations(ms, []).map((m) => m.id), ["m1"])
-  assert.equal(guardBlock({ code: "needs-link", matches: ms, total: 2 }, []), "needsLink")
+  assert.equal(guardBlock(ms, { links: [], reasons: {} }), "needsLink")
   assert.equal(
-    guardBlock({ code: "needs-link", matches: ms, total: 2 }, [{ relatedPatientId: "m1", relationTypeId: "r" }]),
+    guardBlock(ms, { links: [{ relatedPatientId: "m1", relationTypeId: "r" }], reasons: { m2: "su esposo" } }),
     null
   )
-  assert.deepEqual(acknowledgeAll(ms).acknowledged, ["m1", "m2"])
+  assert.deepEqual(
+    guardPayload({ links: [], reasons: { m2: "su esposo" } }, ms).duplicateReasons,
+    [{ relatedPatientId: "m2", reason: "su esposo" }]
+  )
 })

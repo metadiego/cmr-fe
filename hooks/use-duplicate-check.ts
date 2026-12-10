@@ -12,10 +12,11 @@ import {
   guardBlock,
   guardIdentity,
   guardReducer,
+  guardPayload,
   guardView,
   liveCheckRequest,
+  shownMatches,
   type GuardAction,
-  type GuardAnswers,
   type GuardState,
 } from "@/lib/patients/duplicate-guard";
 
@@ -76,31 +77,43 @@ const BLOCK_REASON = {
   refused: "blockRefused",
   refusedEdit: "blockRefusedEdit",
   needsLink: "blockNeedsLink",
-  possible: "blockPossible",
+  needsLinkOrReason: "blockNeedsLinkOrReason",
   none: null,
 } as const;
 
 /**
- * The three 409 steps: the conflict on screen and the answers the person gave. Every transition is
- * `guardReducer` (lib/patients/duplicate-guard.ts). The state is re-initialised on every open and on
- * another patient by `useDialogForm`, the same way the form itself is, so answers given for one
- * patient can never ride on the next one's save, however the host closes or swaps the sheet.
+ * The guard's matches and answers. Every match blocks the save (owner, 9-dec-2026 evening), so the
+ * panel acts on the live check as soon as it answers; a save's 409 (a race, or more than 10 matches)
+ * takes its place for the same input. Every transition is `guardReducer` (lib/patients/duplicate-guard.ts).
+ * The state is re-initialised on every open and on another patient by `useDialogForm`, the same way the
+ * form itself is, so answers given for one patient can never ride on the next one's save.
  */
-export function useGuardSteps(form: FormState, open: boolean, recordKey: unknown, tenant: string | undefined, isEdit: boolean) {
+export function useGuardSteps(
+  form: FormState,
+  open: boolean,
+  recordKey: unknown,
+  tenant: string | undefined,
+  isEdit: boolean,
+  live: DuplicateCheckResult | null,
+) {
   // The center is part of it: switching center in a multi-center create hides the step and its links.
   const identity = guardIdentity(form, tenant);
   const [state, setState] = useDialogForm<GuardState>(() => GUARD_EMPTY, open, recordKey);
   const { conflict, answers } = guardView(state, identity);
   const dispatch = (a: GuardAction) => setState((s) => guardReducer(s, a));
-  const block = guardBlock(conflict, answers.links);
+  const shown = shownMatches(conflict, live);
+  const block = guardBlock(shown?.matches ?? [], answers);
 
   return {
-    conflict,
+    /** The matches on screen (409 or live), or null. */
+    shown,
     answers,
     block,
     /** The `patients.duplicate.*` key of the reason shown with `block` (blocked always comes with one). */
-    // On an edit there is no «Usar este paciente»: the reason only says to change the name.
+    // On an edit there is no «Usar este paciente»: the reason only says to change the data.
     reasonKey: BLOCK_REASON[block === "refused" && isEdit ? "refusedEdit" : (block ?? "none")],
+    /** The guard fields of the save body. */
+    payload: () => guardPayload(answers, shown?.matches ?? []),
     /** onError of the save: true when the error was one of the guard's 409s (now on screen). */
     onError(err: unknown): boolean {
       const c = duplicateConflict(err);
@@ -111,12 +124,7 @@ export function useGuardSteps(form: FormState, open: boolean, recordKey: unknown
     link: (relatedPatientId: string, relationTypeId: string) =>
       dispatch({ type: "link", relatedPatientId, relationTypeId, identity }),
     unlink: (relatedPatientId: string) => dispatch({ type: "unlink", relatedPatientId, identity }),
-    /** «Es otra persona»: confirms every shown match; returns the answers to send right away. */
-    acknowledgeShown(): GuardAnswers {
-      const next = guardReducer(state, { type: "acknowledgeShown", identity });
-      setState(() => next);
-      return guardView(next, identity).answers;
-    },
+    setReason: (relatedPatientId: string, reason: string) => dispatch({ type: "reason", relatedPatientId, reason }),
     reset: () => dispatch({ type: "reset" }),
   };
 }

@@ -14,12 +14,13 @@ export type Paciente = components["schemas"]["PacienteEntity"] & {
   doctorName?: string | null
   doctorCenterName?: string | null
 }
-// The duplicate guard's two request fields (cmr-be, docs/specs/patient-duplicate-guard.md) are hand-added
-// until `npm run gen:api` runs against the new BE: the ids the person confirmed after a warning, and the
-// family links created with the save.
+// The duplicate guard's request fields (cmr-be, docs/specs/patient-duplicate-guard.md) are hand-added
+// until `npm run gen:api` runs against the new BE: the family links created with the save, and the
+// written reasons why a same-phone match is someone else (kept in patient_duplicate_reasons).
+// `acknowledgedPatientIds` is not sent: since 9-dec-2026 evening it clears nothing.
 export type PatientGuardFields = {
-  acknowledgedPatientIds?: string[]
   familyLinks?: { relatedPatientId: string; relationTypeId: string }[]
+  duplicateReasons?: { relatedPatientId: string; reason: string }[]
 }
 export type CreatePacientePayload = components["schemas"]["CreatePacienteDto"] &
   PatientGuardFields

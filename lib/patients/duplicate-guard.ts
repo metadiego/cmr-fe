@@ -136,7 +136,7 @@ export function liveCheckRequest(o: {
 
 /**
  * What a 409 step is about: the center it was checked in and what the guard reads (names, phones, and
- * birth date and sex, which the warn-name vetoes use). Changing any of them makes the step stale and
+ * birth date and sex, which the rules' vetoes use). Changing any of them makes the step stale and
  * drops the links chosen in it. Same in create and edit: an edit's 409 only exists once a name or a
  * phone changed, and from then on the BE judges it with the birth date and sex too.
  */
@@ -196,17 +196,18 @@ export function matchTitle(m: DuplicateMatch, t: GuardTranslate): string {
 }
 
 /**
- * What a match row offers: «Abrir ficha» unless masked; «Usar este paciente» only in the refused step
- * and only for a patient of this center (one of another center is moved or seen from there, be#803);
+ * What a match row offers: «Abrir ficha» unless masked; «Usar este paciente» only for a refused match
+ * (the same patient) of this center (one of another center is moved or seen from there, be#803);
  * the other-center help on every match of another center.
  */
-export function matchActions(
-  m: DuplicateMatch,
-  code: DuplicateConflictKind | null
-): { open: boolean; use: boolean; otherCenterHelp: boolean } {
+export function matchActions(m: DuplicateMatch): {
+  open: boolean
+  use: boolean
+  otherCenterHelp: boolean
+} {
   return {
     open: !isMaskedMatch(m),
-    use: code === "refused" && !m.otherCenter,
+    use: matchNeed(m) === "refused" && !m.otherCenter,
     otherCenterHelp: m.otherCenter,
   }
 }
@@ -221,91 +222,151 @@ export interface GuardLink {
   relationTypeId: string
 }
 
-export interface GuardAnswers {
-  acknowledged: string[]
-  links: GuardLink[]
+/** A written reason why the new patient is someone else (cmr-be `duplicateReasons`). */
+export interface GuardReason {
+  relatedPatientId: string
+  reason: string
 }
 
-/** Union of two answer sets; a later link for the same patient replaces the earlier one. */
-export function mergeAnswers(
-  prev: GuardAnswers,
-  next: GuardAnswers
-): GuardAnswers {
-  const links = new Map<string, GuardLink>()
-  for (const l of [...prev.links, ...next.links])
-    links.set(l.relatedPatientId, l)
-  return {
-    acknowledged: [...new Set([...prev.acknowledged, ...next.acknowledged])],
-    links: [...links.values()],
-  }
-}
+/** Length the BE accepts for a reason, after trimming (cmr-be DuplicateReasonInputDto). */
+export const REASON_MIN = 5
+export const REASON_MAX = 500
 
-/** The two body fields of POST/PUT /patients; empty arrays are left out. */
-export function guardPayload(answers: GuardAnswers): {
-  acknowledgedPatientIds?: string[]
-  familyLinks?: GuardLink[]
-} {
-  return {
-    ...(answers.acknowledged.length
-      ? { acknowledgedPatientIds: answers.acknowledged }
-      : {}),
-    ...(answers.links.length ? { familyLinks: answers.links } : {}),
-  }
+export function reasonValid(text: string | undefined): boolean {
+  const n = (text ?? "").trim().length
+  return n >= REASON_MIN && n <= REASON_MAX
 }
-
-/** The needs-family-link matches the person has not linked yet. */
-export function missingRelations(
-  matches: DuplicateMatch[],
-  links: GuardLink[]
-): DuplicateMatch[] {
-  const linked = new Set(links.map((l) => l.relatedPatientId))
-  return matches.filter(
-    (m) => m.rule === "needs-family-link" && !linked.has(m.id)
-  )
-}
-
-/** «Es otra persona, guardar»: every shown match is confirmed as someone else. */
-export function acknowledgeAll(matches: DuplicateMatch[]): GuardAnswers {
-  return { acknowledged: matches.map((m) => m.id), links: [] }
-}
-
-export type GuardBlock = "refused" | "needsLink" | "possible" | null
 
 /**
- * Why the footer Save is held after a 409 (each comes with its reason on screen): a refused duplicate
- * (change the name or use the existing patient), a family link still to choose, or a possible
- * duplicate (the same data can only get the same 409: «Es otra persona, guardar» is the way on).
+ * What a match needs before the patient can be saved (owner, 9-dec-2026 night; every match blocks):
+ * refused = nothing clears it (it is the same patient); link = only a family link clears it;
+ * linkOrReason = a family link or a written reason.
+ */
+export type MatchNeed = "refused" | "link" | "linkOrReason"
+
+export function matchNeed(m: DuplicateMatch): MatchNeed {
+  if (m.rule === "needs-family-link") return "link"
+  if (m.rule === "warn-phone") return "linkOrReason"
+  return "refused"
+}
+
+/** The answers the person gave: family links (per identity) and reasons (by patient id). */
+export interface GuardAnswers {
+  links: GuardLink[]
+  /** Typed text per matched patient id (may be too short: see `reasonValid`). */
+  reasons: Record<string, string>
+}
+
+/** True once this match no longer blocks with these answers. */
+export function matchResolved(m: DuplicateMatch, a: GuardAnswers): boolean {
+  const need = matchNeed(m)
+  if (need === "refused") return false
+  if (a.links.some((l) => l.relatedPatientId === m.id)) return true
+  return need === "linkOrReason" && reasonValid(a.reasons[m.id])
+}
+
+/** The matches on screen: the save's 409 when there is one for this input, else the live check. */
+export function shownMatches(
+  conflict: DuplicateConflict | null,
+  live: { matches: DuplicateMatch[]; total: number } | null
+): { matches: DuplicateMatch[]; total: number } | null {
+  if (conflict) return { matches: conflict.matches, total: conflict.total }
+  return live && live.matches.length ? live : null
+}
+
+/**
+ * The two body fields of POST/PUT /patients. Only matches on screen count: a reason is sent for a
+ * same-phone match that has no link (trimmed, only when valid); empty arrays are left out. Nothing is
+ * ever sent as `acknowledgedPatientIds`: since 9-dec-2026 evening it clears nothing.
+ */
+export function guardPayload(
+  answers: GuardAnswers,
+  matches: DuplicateMatch[]
+): { familyLinks?: GuardLink[]; duplicateReasons?: GuardReason[] } {
+  const linked = new Set(answers.links.map((l) => l.relatedPatientId))
+  const reasons = matches
+    .filter(
+      (m) =>
+        matchNeed(m) === "linkOrReason" &&
+        !linked.has(m.id) &&
+        reasonValid(answers.reasons[m.id])
+    )
+    .map((m) => ({
+      relatedPatientId: m.id,
+      reason: answers.reasons[m.id].trim(),
+    }))
+  return {
+    ...(answers.links.length ? { familyLinks: answers.links } : {}),
+    ...(reasons.length ? { duplicateReasons: reasons } : {}),
+  }
+}
+
+export type GuardBlock = "refused" | "needsLink" | "needsLinkOrReason" | null
+
+/**
+ * Why the footer Save is held (each comes with its reason on screen), strictest first: a match that is
+ * the same patient, a family link still to choose, or a same-phone match with neither link nor reason.
+ * Only what is beyond the 10 shown is left to the BE (its next 409 shows the rest).
  */
 export function guardBlock(
-  conflict: DuplicateConflict | null,
-  links: GuardLink[]
+  matches: DuplicateMatch[],
+  answers: GuardAnswers
 ): GuardBlock {
-  if (conflict?.code === "refused") return "refused"
-  if (conflict?.code === "possible") return "possible"
-  if (
-    conflict?.code === "needs-link" &&
-    missingRelations(conflict.matches, links).length
-  )
-    return "needsLink"
+  const open = matches.filter((m) => !matchResolved(m, answers))
+  if (open.some((m) => matchNeed(m) === "refused")) return "refused"
+  if (open.some((m) => matchNeed(m) === "link")) return "needsLink"
+  if (open.length) return "needsLinkOrReason"
   return null
 }
 
 /**
- * The 409 steps' state. The shown 409 and the chosen links are tied to the `guardIdentity` (names +
- * phones) they were answered for: the BE adds every link it is sent, so a link chosen for one name
- * must not ride on a save of another. Acknowledgements accumulate and stay (the BE keeps honouring
- * them). The form resets this on every open and on another patient.
+ * The problem and the way out of one match, as `patients.duplicate.advice.*` keys (owner, 9-dec-2026
+ * night: say why it is refused and what to do). Same name + same phone is the same patient unless both
+ * birth dates are known and differ (then the BE asks for a family link): with no birth date typed, the
+ * way out is to type it; with one typed, the stored one is unknown or equal, so only a JR/SR suffix or
+ * a corrected phone tells them apart.
+ */
+export function matchAdvice(
+  m: DuplicateMatch,
+  form: Pick<FormState, "fechaNacimiento">
+): { problem: string; solution: string } {
+  switch (m.rule) {
+    case "same-person":
+      return {
+        problem: "samePersonProblem",
+        solution: form.fechaNacimiento.trim()
+          ? "samePersonSolutionDated"
+          : "samePersonSolutionAddDate",
+      }
+    case "same-name-and-birth-date":
+      return {
+        problem: "sameNameDateProblem",
+        solution: "sameNameDateSolution",
+      }
+    case "needs-family-link":
+      return { problem: "familyProblem", solution: "familySolution" }
+    case "warn-phone":
+      return { problem: "phoneProblem", solution: "phoneSolution" }
+  }
+}
+
+/**
+ * The guard's state. The shown 409 and the chosen links are tied to the `guardIdentity` (names +
+ * phones + birth date + sex + center) they were answered for: the BE adds every link it is sent, so a
+ * link chosen for one name must not ride on a save of another. Reasons are kept by patient id (typing a
+ * birth date must not erase a paragraph) and only the ones for matches on screen are sent. The form
+ * resets this on every open and on another patient.
  */
 export interface GuardState {
   shown: { identity: string; conflict: DuplicateConflict } | null
-  acknowledged: string[]
   links: { identity: string; links: GuardLink[] }
+  reasons: Record<string, string>
 }
 
 export const GUARD_EMPTY: GuardState = {
   shown: null,
-  acknowledged: [],
   links: { identity: "", links: [] },
+  reasons: {},
 }
 
 export type GuardAction =
@@ -317,7 +378,7 @@ export type GuardAction =
       identity: string
     }
   | { type: "unlink"; relatedPatientId: string; identity: string }
-  | { type: "acknowledgeShown"; identity: string }
+  | { type: "reason"; relatedPatientId: string; reason: string }
   | { type: "reset" }
 
 /** What the form shows and sends for the current names and phones. */
@@ -328,8 +389,8 @@ export function guardView(
   return {
     conflict: s.shown?.identity === identity ? s.shown.conflict : null,
     answers: {
-      acknowledged: s.acknowledged,
       links: s.links.identity === identity ? s.links.links : [],
+      reasons: s.reasons,
     },
   }
 }
@@ -341,17 +402,13 @@ export function guardReducer(s: GuardState, a: GuardAction): GuardState {
     case "conflict":
       return { ...s, shown: { identity: a.identity, conflict: a.conflict } }
     case "link": {
-      const { answers } = guardView(s, a.identity)
-      const next = mergeAnswers(answers, {
-        acknowledged: [],
-        links: [
-          {
-            relatedPatientId: a.relatedPatientId,
-            relationTypeId: a.relationTypeId,
-          },
-        ],
-      })
-      return { ...s, links: { identity: a.identity, links: next.links } }
+      const current = guardView(s, a.identity).answers.links
+      // A later relation for the same patient replaces the earlier one, in place.
+      const link = { relatedPatientId: a.relatedPatientId, relationTypeId: a.relationTypeId }
+      const links = current.some((l) => l.relatedPatientId === a.relatedPatientId)
+        ? current.map((l) => (l.relatedPatientId === a.relatedPatientId ? link : l))
+        : [...current, link]
+      return { ...s, links: { identity: a.identity, links } }
     }
     case "unlink": {
       const current = guardView(s, a.identity).answers.links
@@ -365,15 +422,8 @@ export function guardReducer(s: GuardState, a: GuardAction): GuardState {
         },
       }
     }
-    case "acknowledgeShown": {
-      const { conflict, answers } = guardView(s, a.identity)
-      if (!conflict) return s
-      return {
-        ...s,
-        acknowledged: mergeAnswers(answers, acknowledgeAll(conflict.matches))
-          .acknowledged,
-      }
-    }
+    case "reason":
+      return { ...s, reasons: { ...s.reasons, [a.relatedPatientId]: a.reason } }
   }
 }
 
