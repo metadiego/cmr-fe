@@ -229,7 +229,7 @@ function MatchCard({
           </Button>
         )}
         {(actions.use || (choice === "same" && !m.otherCenter)) && onPick && (
-          <Button type="button" size="sm" disabled={picking} onClick={onPick}>
+          <Button type="button" size="sm" className="bg-destructive text-destructive-foreground hover:bg-destructive/90" disabled={picking} onClick={onPick}>
             {t("useThis")}
           </Button>
         )}
@@ -262,8 +262,9 @@ function MatchCard({
                 type="button"
                 role="radio"
                 aria-checked={choice === c}
-                variant={choice === c ? "default" : "outline"}
-                className="h-auto whitespace-normal py-2"
+                // Red like the rest of the panel (owner, 9-dec-2026), not the app's blue primary.
+                variant="outline"
+                className={`h-auto whitespace-normal py-2 ${choice === c ? "border-destructive bg-destructive text-destructive-foreground hover:bg-destructive/90 hover:text-destructive-foreground" : ""}`}
                 onClick={() => onChoose(m.id, c)}
               >
                 {t(`choice.${c}`)}
