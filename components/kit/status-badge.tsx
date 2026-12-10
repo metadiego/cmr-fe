@@ -49,6 +49,7 @@ const TONE: Record<string, Tone> = {
   pending: "warning",
   // API keys (lib/api-keys/key-status.ts): never used = needs attention (the cleanup target)
   active: "success",
+  inactive: "secondary",
   neverUsed: "warning",
   expired: "secondary",
   revoked: "destructive",
@@ -58,6 +59,11 @@ const TONE: Record<string, Tone> = {
   fallida: "destructive",
   ocupada: "warning",
   desconocido: "secondary",
+  // patient duplicate guard rules (cmr-be #864): the same patient = red, the rest need a link or a reason = amber
+  "same-person": "destructive",
+  "same-name-and-birth-date": "destructive",
+  "needs-family-link": "warning",
+  "warn-phone": "warning",
 };
 const LABEL_NS = {
   medicalStatus: "lifecycle.label.medical",
@@ -71,6 +77,8 @@ const LABEL_NS = {
   lifecycle: "lifecycle.stage",
   call: "callcenter.status",
   deskListBooking: "deskLists.status",
+  duplicateRule: "patients.duplicate.rule",
+  relationType: "patients.relationTypes.status",
 } as const;
 
 export function StatusBadge({ kind, value }: { kind: keyof typeof LABEL_NS; value?: string | null }) {

@@ -1615,18 +1615,121 @@
       "resolved": "{who}: {reason}"
     },
     "duplicate": {
-      "liveTitle": "This patient may already exist. If it is one of these, use it instead of creating another:",
-      "useExisting": "Open / book this patient",
-      "record": "Record {n}",
+      "refused": "A patient with these details already exists: another one cannot be created.",
+      "needs_family_link": "An almost identical patient has the same phone: say how they are related.",
+      "relationsFailed": "The family relations could not be loaded.",
+      "openRecord": "Open record",
+      "useThis": "Use this patient",
+      "more": "and {count} more",
+      "record": "Record {record}",
       "noRecord": "No record",
-      "phoneLast4": "Phone …{n}",
-      "more": "And {n} more.",
-      "familyOf": "Relative of",
-      "savedNotice": "Patient saved.",
-      "savedMaybe": "They may already have existed. If it is one of these, open it; if it is a relative, link it:",
-      "openExisting": "Open this patient",
-      "linked": "Linked as a relative",
-      "samePerson": "Same name and same phone: most likely this patient."
+      "born": "Born {date}",
+      "phone": "Phone {phone}",
+      "blockRefused": "This patient already exists: use the existing patient.",
+      "blockNeedsLink": "Choose the family relation in the match.",
+      "rule": {
+        "same-person": "Same patient",
+        "same-name-and-birth-date": "Same patient",
+        "needs-family-link": "Relative",
+        "warn-phone": "Same phone"
+      },
+      "blockRefusedEdit": "These details already belong to another patient: undo the change or use that patient.",
+      "anotherCenter": "another center",
+      "maskedPatient": "Patient of {center}",
+      "otherCenterHelp": "This patient is in {center}: they cannot be used from this center. Move them to this center or see them from {center}.",
+      "needs_link_or_reason": "Another patient already has this phone: link them as family or write why this is someone else.",
+      "panelTitle": "Cannot save: this patient may be a duplicate",
+      "panelHelp": "A duplicate patient splits their history, appointments and payments in two. Resolve every match to be able to save.",
+      "problemLabel": "Problem",
+      "solutionLabel": "What to do",
+      "noBirthDate": "No birth date",
+      "resolved": "Resolved",
+      "relationPlaceholder": "Choose the relation",
+      "reasonPlaceholder": "E.g.: her husband; they share the home cell phone.",
+      "reasonTooShort": "Write at least {min} characters.",
+      "reasonNote": "We will keep this reason, with your name, the date and the time, on both patients' records. Write the real reason: if it is the same patient, do not create it again.",
+      "advice": {
+        "samePersonProblem": "{name} already exists with the same name and the same phone. It is the same patient.",
+        "samePersonSolutionAddDate": "If it is this patient, open and use it: do not create another. If it is another person with the same name (e.g. father and son), type their real birth date above.",
+        "samePersonSolutionDated": "It is the same patient: open and use it. Another patient with the same name and the same phone cannot be created.",
+        "sameNameDateProblem": "{name} already exists with the same name and the same birth date. It is the same patient, even with another phone.",
+        "sameNameDateSolution": "It is the same patient: open and use it; if their phone changed, update it on their record. Another one cannot be created.",
+        "familyProblem": "{name} has an almost identical name and the same phone: usually a relative (e.g. a mother and her daughter on the mother's phone).",
+        "phoneProblem": "{name} already has this phone."
+      },
+      "showMatches": "Show matches",
+      "step1": "Who is the patient you are creating?",
+      "choice": {
+        "same": "The same patient",
+        "family": "A relative",
+        "other": "Someone else"
+      },
+      "choiceSameHelp": "Then do not create it: use the existing patient.",
+      "step2Family": "What are they to {name}?",
+      "step2Other": "Why is this someone else?",
+      "blockNeedsChoice": "Answer «Who is the patient you are creating?» in the match.",
+      "blockNeedsReason": "Write why this is someone else."
+    },
+    "family": {
+      "title": "Family",
+      "add": "Add relative",
+      "addTitle": "Add a relative",
+      "addDescription": "Link this patient to another patient of the clinic.",
+      "person": "Relative",
+      "relation": "This patient is their…",
+      "relationName": "Relation",
+      "chooseRelation": "Choose the relation",
+      "relationHint": "The relation of this patient to the other one. The other record shows the inverse.",
+      "catalogue": "Catalogue",
+      "empty": "No relatives linked.",
+      "emptyHelp": "Add the parents, children or spouse so the records can be found from each other.",
+      "otherCenter": "Patient of another center",
+      "record": "record {record}",
+      "noName": "No name",
+      "loadFailed": "The family could not be loaded.",
+      "relationsFailed": "The relations could not be loaded.",
+      "rowActions": "Relative actions",
+      "remove": "Remove",
+      "removeTitle": "Remove this relative?",
+      "removeBody": "The link with {name} is removed from both records. It can be added again.",
+      "removed": "Relative removed.",
+      "added": "Relative added."
+    },
+    "familyLink": {
+      "invalid": "These two patients cannot be linked."
+    },
+    "relationTypes": {
+      "title": "Family relations",
+      "help": "The relations offered when linking two patients. Nothing is deleted: a relation in use is retired with the switch.",
+      "labelHelp": "A new relation shows its key until its text key is translated in messages/es.json and en.json.",
+      "new": "New relation",
+      "edit": "Edit",
+      "empty": "No relations in the catalogue yet.",
+      "loadFailed": "The relations could not be loaded.",
+      "colRelation": "Relation",
+      "colInverse": "Inverse",
+      "colOrder": "Order",
+      "colActive": "Active",
+      "slug": "Key",
+      "slugHint": "Lowercase letters, digits, - and _ (for example great_aunt). It cannot be changed later.",
+      "slugInvalid": "The key may only have lowercase letters, digits, - and _.",
+      "labelKey": "Text key",
+      "labelKeyHint": "Defaults to patients.relation.<key>. Add its translation in messages/es.json and en.json.",
+      "inverseSlug": "Inverse relation",
+      "inverseHint": "What the other patient is called. Choose the relation itself when it is symmetric (spouse, sibling).",
+      "chooseInverse": "Choose the inverse",
+      "inverseSelf": "{slug} (this one)",
+      "sortOrder": "Order",
+      "sortOrderHint": "Smaller numbers come first in the lists. Optional when creating.",
+      "sortOrderInvalid": "The order must be a whole number.",
+      "active": "Active",
+      "actions": "Actions",
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "created": "Relation created.",
+      "updated": "Relation updated."
     },
     "relation": {
       "child": "Child",
@@ -1637,55 +1740,15 @@
       "grandparent": "Grandparent",
       "other": "Other"
     },
-    "family": {
-      "title": "Family",
-      "add": "Add relative",
-      "empty": "No linked relatives.",
-      "otherCenter": "Patient of another clinic",
-      "actions": "Actions",
-      "remove": "Remove",
-      "removeTitle": "Remove this family link?",
-      "removeBody": "Only the link goes; both patients stay as they are and it can be added again.",
-      "removed": "Link removed",
-      "added": "Relative linked",
-      "addTitle": "Add relative",
-      "search": "Search patient",
-      "searchPlaceholder": "Name, record or phone",
-      "typeToSearch": "Type at least 2 letters.",
-      "noResults": "No results.",
-      "relative": "Relative",
-      "relation": "Relation",
-      "relationHint": "What this patient is to the other.",
-      "relationPlaceholder": "Choose the relation"
-    },
-    "relationTypes": {
-      "title": "Family relations",
-      "help": "The relations available when linking relatives. They apply to every clinic; a relation is never deleted, it is retired.",
-      "add": "Add relation",
-      "empty": "There are no relations in the catalog.",
-      "name": "Name",
-      "nameHint": "The text shown, or a translation key (e.g. patients.relation.cousin).",
-      "slug": "Code",
-      "slugHint": "A short lowercase word with no spaces (e.g. cousin). It cannot be changed later.",
-      "slugLocked": "The code cannot be changed.",
-      "inverse": "Inverse relation",
-      "inverseHint": "The code of the relation seen from the other side (child ↔ parent). If it is the same, repeat the code.",
-      "order": "Order",
-      "orderHint": "A whole number; lower numbers come first.",
-      "status": "Status",
-      "active": "Active",
-      "retired": "Retired",
-      "actions": "Actions",
-      "edit": "Edit",
-      "retire": "Retire",
-      "restore": "Restore",
-      "retireTitle": "Retire this relation?",
-      "retireBody": "“{name}” is no longer offered when linking relatives. Links that already use it stay as they are, and it can be restored.",
-      "addTitle": "New relation",
-      "editTitle": "Edit relation",
-      "saved": "Relation saved",
-      "duplicateSlug": "There is already a relation with that code.",
-      "badOrder": "The order must be a whole number."
+    "duplicateReasons": {
+      "title": "Shares a phone",
+      "sharesPhone": "Shares a phone with",
+      "otherCenter": "a patient of another center",
+      "noName": "No name",
+      "loadFailed": "Could not load the reasons.",
+      "writtenSaving": "Reason written by {who} when creating this patient · {when}",
+      "writtenSavingOther": "Reason written by {who} when creating the other patient · {when}",
+      "unknownWriter": "an integration"
     }
   },
   "common": {
@@ -5333,57 +5396,6 @@
       "unregistered": "an unregistered user"
     }
   },
-  "courtesyReasons": {
-    "title": "Courtesy reasons",
-    "help": "The catalog that fills the invoice's «Courtesy reason» selector. Adding one is a row, never code.",
-    "panelTitle": "Reasons",
-    "new": "New reason",
-    "newTitle": "New courtesy reason",
-    "editTitle": "Edit courtesy reason",
-    "empty": "No reasons yet.",
-    "created": "Reason created.",
-    "updated": "Reason updated.",
-    "col": {
-      "name": "Name",
-      "slug": "Slug",
-      "order": "Order",
-      "active": "Active"
-    },
-    "field": {
-      "name": "Name",
-      "slug": "Slug",
-      "slugLocked": "The slug cannot change once created.",
-      "order": "Order",
-      "active": "Active"
-    }
-  },
-  "courtesyReport": {
-    "title": "Courtesies",
-    "help": "What was given away at 100% in the range, by reason, by product and by person.",
-    "from": "From",
-    "to": "To",
-    "generate": "Generate",
-    "totalValue": "Total value",
-    "totalLines": "Lines",
-    "totalReasons": "Reasons used",
-    "byReason": "By reason",
-    "byProduct": "By product",
-    "byPerson": "By person",
-    "detail": "Detail",
-    "empty": "No courtesies in this range.",
-    "none": "—",
-    "col": {
-      "reason": "Reason",
-      "product": "Product",
-      "person": "Person",
-      "quantity": "Quantity",
-      "value": "Value",
-      "invoice": "Invoice",
-      "date": "Date",
-      "patient": "Patient",
-      "createdBy": "Created by"
-    }
-  },
   "gruposFacturacion": {
     "title": "Billing groups",
     "help": "Create and edit groups (with their division) and assign products to each group.",
@@ -6489,11 +6501,6 @@
       "badge": "Additional",
       "needsMain": "This visit has no consultation invoice yet: use «Bill» first."
     }
-  },
-  "courtesy_reason": {
-    "cortesia": "Courtesy",
-    "regalo": "Gift",
-    "exoneracion": "Exoneration"
   },
   "picker": {
     "pickDate": "Pick a date",
@@ -8788,6 +8795,62 @@
       "stale": "The WhatsApp server isn't responding",
       "sessionDown": "The WhatsApp session is closed; it needs to be relinked"
     }
+  },
+  "courtesyReasons": {
+    "title": "Courtesy reasons",
+    "help": "The catalog that fills the invoice's «Courtesy reason» selector. Adding one is a row, never code.",
+    "panelTitle": "Reasons",
+    "new": "New reason",
+    "newTitle": "New courtesy reason",
+    "editTitle": "Edit courtesy reason",
+    "empty": "No reasons yet.",
+    "created": "Reason created.",
+    "updated": "Reason updated.",
+    "col": {
+      "name": "Name",
+      "slug": "Slug",
+      "order": "Order",
+      "active": "Active"
+    },
+    "field": {
+      "name": "Name",
+      "slug": "Slug",
+      "slugLocked": "The slug cannot change once created.",
+      "order": "Order",
+      "active": "Active"
+    }
+  },
+  "courtesyReport": {
+    "title": "Courtesies",
+    "help": "What was given away at 100% in the range, by reason, by product and by person.",
+    "from": "From",
+    "to": "To",
+    "generate": "Generate",
+    "totalValue": "Total value",
+    "totalLines": "Lines",
+    "totalReasons": "Reasons used",
+    "byReason": "By reason",
+    "byProduct": "By product",
+    "byPerson": "By person",
+    "detail": "Detail",
+    "empty": "No courtesies in this range.",
+    "none": "—",
+    "col": {
+      "reason": "Reason",
+      "product": "Product",
+      "person": "Person",
+      "quantity": "Quantity",
+      "value": "Value",
+      "invoice": "Invoice",
+      "date": "Date",
+      "patient": "Patient",
+      "createdBy": "Created by"
+    }
+  },
+  "courtesy_reason": {
+    "cortesia": "Courtesy",
+    "regalo": "Gift",
+    "exoneracion": "Exoneration"
   },
   "serviceBalance": {
     "title": "Service balance",

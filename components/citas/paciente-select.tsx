@@ -4,6 +4,7 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { listPacientes, type Paciente } from "@/lib/api/pacientes";
+import { withoutPatient } from "@/lib/patients/family";
 import { useResource } from "@/hooks/use-resource";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,16 +12,19 @@ import { Input } from "@/components/ui/input";
 // Async patient picker: type to search (server-side `q`), click a result to
 // select. Once selected, shows the patient with a "change" affordance.
 // `centerIds`: search in those centers instead of only the session's (X-Tenant-ID).
+// `excludeId`: a patient that must not be offered (e.g. the record being edited).
 export function PacienteSelect({
   id,
   value,
   onChange,
   centerIds,
+  excludeId,
 }: {
   id?: string;
   value: Paciente | null;
   onChange: (p: Paciente | null) => void;
   centerIds?: string[];
+  excludeId?: string;
 }) {
   const t = useTranslations("appointments");
   const [query, setQuery] = React.useState("");
@@ -88,11 +92,11 @@ export function PacienteSelect({
           {state.kind === "loading" && (
             <p className="px-2 py-1.5 text-sm text-muted-foreground">{t("searching")}</p>
           )}
-          {state.kind === "ok" && state.data.items.length === 0 && (
+          {state.kind === "ok" && withoutPatient(state.data.items, excludeId).length === 0 && (
             <p className="px-2 py-1.5 text-sm text-muted-foreground">{t("noPatients")}</p>
           )}
           {state.kind === "ok" &&
-            state.data.items.map((p) => (
+            withoutPatient(state.data.items, excludeId).map((p) => (
               <button
                 key={p.id}
                 type="button"
