@@ -48,7 +48,7 @@ export function ReportActions({
   title: string
   subtitle?: string
   /** Rows of the CSV (header first); omit to hide the button. */
-  csv?: () => ReadonlyArray<ReadonlyArray<string | number>>
+  csv?: () => ReadonlyArray<ReadonlyArray<string | number>> | Promise<ReadonlyArray<ReadonlyArray<string | number>>>
   /** Pieces of the file name, e.g. [title, product, from, to]. */
   fileParts: string[]
   disabled?: boolean
@@ -157,11 +157,22 @@ export function ReportActions({
     }
   }
 
-  function downloadCsv() {
+  async function downloadCsv() {
     if (exporter) return void exportCsv()
     if (!csv) return
+    // `csv` may fetch (every page of a paginated detail): a failure is a visible error, never a silent no-op.
+    let rows: ReadonlyArray<ReadonlyArray<string | number>>
+    setExporting(true)
+    try {
+      rows = await csv()
+    } catch (err) {
+      toastError(err, tRoot)
+      return
+    } finally {
+      setExporting(false)
+    }
     // BOM so Excel reads the accents as UTF-8.
-    const blob = new Blob(["\uFEFF" + toCsv(csv())], {
+    const blob = new Blob(["\uFEFF" + toCsv(rows)], {
       type: "text/csv;charset=utf-8;",
     })
     const url = URL.createObjectURL(blob)
@@ -202,7 +213,7 @@ export function ReportActions({
               {t("print")}
             </DropdownMenuItem>
             {(csv || exporter) && (
-              <DropdownMenuItem onSelect={downloadCsv}>
+              <DropdownMenuItem onSelect={() => void downloadCsv()}>
                 <HugeiconsIcon icon={Download04Icon} className="size-4" />{" "}
                 {t("csv")}
               </DropdownMenuItem>
@@ -225,7 +236,7 @@ export function ReportActions({
         <Button
           variant="outline"
           size="sm"
-          onClick={downloadCsv}
+          onClick={() => void downloadCsv()}
           disabled={disabled || exporting}
         >
           <HugeiconsIcon icon={Download04Icon} className="size-4" /> {t("csv")}

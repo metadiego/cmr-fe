@@ -355,7 +355,72 @@
       }
     },
     "noFunctionForService": "This service has no function yet: nobody can be marked as able to do it. Create it under Functions.",
-    "nobodyWithFunction": "Nobody scheduled at this center does this service: capacity has no staff limit. Give someone the function or schedule them here."
+    "nobodyWithFunction": "Nobody scheduled at this center does this service: capacity has no staff limit. Give someone the function or schedule them here.",
+    "timeWindows": {
+      "tab": "Time windows",
+      "resource": "Resource",
+      "resourceStations": "{n} stations normally",
+      "showRetired": "Show retired",
+      "add": "New window",
+      "noResources": "This clinic has no active resources.",
+      "dayLine": "The clinic's day ({from}–{to})",
+      "dayLineHint": "Each block is a window. Click one to edit it.",
+      "listTitle": "Windows of {resource}",
+      "empty": "This resource has no windows: it runs the same all day.",
+      "everyDay": "Every day",
+      "stationsSplit": "{therapy} + {held} new",
+      "day": {
+        "1": "M",
+        "2": "T",
+        "3": "W",
+        "4": "T",
+        "5": "F",
+        "6": "S",
+        "7": "S"
+      },
+      "col": {
+        "name": "Name",
+        "days": "Days",
+        "hours": "Hours",
+        "stations": "Stations",
+        "maxAreas": "Max areas",
+        "active": "Active",
+        "actions": "Actions"
+      },
+      "edit": "Edit",
+      "retire": "Retire",
+      "retireTitle": "Retire the window «{name}»?",
+      "retireBody": "It stops applying when booking. Nothing is deleted: it can be turned back on.",
+      "createTitle": "New time window",
+      "editTitle": "Edit time window",
+      "sheetHint": "Going over a window warns when booking; whether it blocks is the clinic's call in the agenda rules.",
+      "created": "Window created",
+      "updated": "Window saved",
+      "f": {
+        "name": "Name",
+        "namePlaceholder": "Technicians' lunch",
+        "days": "Days",
+        "daysHint": "None ticked = every day.",
+        "startsAt": "From",
+        "endsAt": "To (not included)",
+        "capacity": "Total stations in this window",
+        "capacityHint": "Empty = the resource's ({n}).",
+        "reserved": "Of those, held for new patients",
+        "reservedHint": "Only a new patient can take them.",
+        "maxAreas": "Max areas per patient",
+        "maxAreasHint": "For whoever starts in this window. Empty = no max."
+      },
+      "summary": {
+        "base": "From {from} to {to}, {total} stations.",
+        "split": "{therapy} for therapy and {held} held for new patients.",
+        "maxAreas": "Max {n} areas per patient."
+      }
+    },
+    "timeWindow": {
+      "badRange": "The window must end after it starts",
+      "reservedOverCapacity": "Cannot hold more stations than there are",
+      "wholeNumbers": "Stations and areas are whole numbers (areas from 1)"
+    }
   },
   "therapies": {
     "full": "Full: no stations left at that time.",
@@ -377,7 +442,10 @@
     "outsideHours": "Outside the center's hours",
     "pastClosing": "Ends after the center closes",
     "notConfigured": "Service has no resource configured",
-    "endsAfterClosing": "Ends after closing: the session would not finish before the last time slot ends."
+    "endsAfterClosing": "Ends after closing: the session would not finish before the last time slot ends.",
+    "windowFull": "Time window full: fewer stations operate at this hour",
+    "reservedForNewPatients": "Station held for new patients",
+    "overWindowMaxAreas": "Over this time window's max areas"
   },
   "therapyPlanner": {
     "title": "Plan the day",
@@ -1123,7 +1191,10 @@
       "maxPerPatient": "Exceeds the per-patient minute cap",
       "holiday": "Holiday",
       "staffAbsence": "Doctor's absence",
-      "unknown": "Another schedule rule"
+      "unknown": "Another schedule rule",
+      "windowCapacity": "Time-window capacity",
+      "windowMaxAreas": "Max areas per patient in the window",
+      "reservedForNewPatients": "Stations held for new patients"
     },
     "showOffStepStarts": "Show times off the start step"
   },
@@ -1358,7 +1429,8 @@
       "sinMedico": "No doctor",
       "otroCentro": "other center",
       "idTypeFirst": "Pick the ID type first",
-      "checkingRecord": "Checking the record number…"
+      "checkingRecord": "Checking the record number…",
+      "continue": "Continue"
     },
     "acciones": "Actions",
     "tabs": {
@@ -1925,6 +1997,8 @@
     "cajaConsultas": "Consultation cash",
     "cajaGeneral": "General cash",
     "gruposFacturacion": "Billing groups",
+    "motivosCortesia": "Courtesy reasons",
+    "reporteCortesias": "Courtesies",
     "panelEnfermeria": "Nursing panel",
     "panelEnfermeriaConfig": "Nursing panel settings",
     "nurseStatusTypes": "Nurse statuses",
@@ -1974,7 +2048,8 @@
     "functions": "Functions",
     "legacyPackages": "Legacy packages",
     "incomingTransfers": "Transfers to accept",
-    "incomingTransfersStock": "Transfers to receive"
+    "incomingTransfersStock": "Transfers to receive",
+    "serviceBalance": "Service balance"
   },
   "admin": {
     "title": "Administration",
@@ -3084,7 +3159,41 @@
     "included": {
       "withService": "Included with {service}"
     },
-    "notServeHelp": "The patient arrived and left without being seen. Give the reason: the session is cancelled and the arrival is kept."
+    "notServeHelp": "The patient arrived and left without being seen. Give the reason: the session is cancelled and the arrival is kept.",
+    "sessionChange": {
+      "dialogTitle": "Change session number",
+      "dialogHelp": "Type today's session as n/m (for example 11/12). You will be asked to confirm before the package changes.",
+      "current": "Session the system shows:",
+      "field": "Correct session",
+      "fieldHint": "Today's, n/m: n is today's session and m the package total.",
+      "invalid": "Type the session as n/m, with n between 1 and m.",
+      "same": "It is the same number the system already shows.",
+      "submit": "Change session",
+      "close": "Close"
+    },
+    "sessionNumber": {
+      "title": "Change the session?",
+      "confirmButton": "Yes, change the session",
+      "cancel": "Cancel",
+      "confirm": "You are changing the session from {from} to {to}. This corrects the sessions left in their package {product} (from {remainingBefore} to {remainingAfter}) and is recorded under your name ({actorName}). Confirm?",
+      "confirmNoFrom": "You are setting the session to {to}. This corrects the sessions left in their package {product} (from {remainingBefore} to {remainingAfter}) and is recorded under your name ({actorName}). Confirm?",
+      "confirmCreate": "You are recording session {to}: package {product} is created with {totalAfter} sessions, {deliveredAfter} already used ({remainingAfter} left), recorded under your name ({actorName}). Confirm?",
+      "applied": "You changed the session from {from} to {to}. Package {product} has {remainingAfter} sessions left (before {remainingBefore}). Recorded under {actorName}.",
+      "appliedNoFrom": "You set the session to {to}. Package {product} has {remainingAfter} sessions left (before {remainingBefore}). Recorded under {actorName}.",
+      "created": "You recorded session {to}: package {product} was created with {totalAfter} sessions; {remainingAfter} left. Recorded under {actorName}.",
+      "failed": "The session was NOT changed: {reason}.",
+      "reason": {
+        "invalid_number": "The session number is not valid: it must be between 1 and the total.",
+        "unsafe": {
+          "exceeds_total": "Not changed: with refunds or transfers, package {product} would have more sessions used than bought.",
+          "package_closed": "Not changed: package {product} is voided, refunded or replaced."
+        },
+        "below_recorded": "Not changed: the system already recorded more attended sessions in package {product} than the number says.",
+        "no_package": "Not changed: the patient has no active package for this service.",
+        "unchanged": "The package already says {to}; nothing to change.",
+        "generic": "The session was NOT changed."
+      }
+    }
   },
   "programarCitas": {
     "title": "Schedule sessions",
@@ -3291,7 +3400,8 @@
     "devoluciones": "Returns",
     "caja": "Cash count",
     "estadisticas": "Statistics",
-    "cuadreTotal": "Day total"
+    "cuadreTotal": "Day total",
+    "serviceBalance": "Service balance"
   },
   "inventario": {
     "prov": {
@@ -3954,6 +4064,10 @@
     "opcionalesExtra": "Options extra",
     "cantEfectivaHint": "Effective quantity (base × multipliers)",
     "emitFaltaCobrar": "Collect {monto} first to issue",
+    "emitFaltaMotivo": "Pick the courtesy reason to issue",
+    "courtesyReason": "Courtesy reason",
+    "courtesyReasonHint": "This invoice has a line at 100% discount: say why (courtesy, gift, exoneration…) so it can be measured. No approval: who issued it is already on the invoice.",
+    "courtesyReasonPlaceholder": "Pick a reason",
     "kit": {
       "abrir": "Components",
       "titulo": "Components of {nombre}",
@@ -3961,7 +4075,6 @@
       "cantidad": "Quantity",
       "quitar": "Remove",
       "reponer": "Restore",
-      "agregado": "added",
       "agregarComponente": "Add component",
       "buscarProducto": "Search product…",
       "avisoFrontdesk": "This changes what the patient will receive at the front desk, not the product recipe.",
@@ -3977,7 +4090,14 @@
       "notIncluded": "Not included: {items}.",
       "notIncludedItemPrice": "{name} (+{price})",
       "notIncludedHowDraft": "Add it with Optionals.",
-      "notIncludedHowIssued": "Add it with «Add component»."
+      "notIncludedHowIssued": "Add it with «Add component».",
+      "optionalIncluded": "✓ Includes {name}",
+      "optionalLeftOut": "Without {name} (+{price})",
+      "optionalOpen": "Open Optionals",
+      "addedUnsaved": "Added · not saved",
+      "unsavedTitle": "The kit has unsaved changes",
+      "unsavedBody": "What you added or removed is not on the invoice yet. Closing loses it. Press Save to keep it.",
+      "unsavedDiscard": "Close without saving"
     },
     "imprimirNoEmitida": "The invoice was not issued when printing.",
     "corregirImpuesto": {
@@ -6348,6 +6468,7 @@
   },
   "invoice": {
     "notFound": "The invoice does not exist.",
+    "courtesy_reason_required": "This invoice has a line at 100%: pick the courtesy reason before issuing.",
     "reopen": {
       "disabled": "This center does not allow reopening invoices.",
       "notEmitted": "Only an issued invoice can be reopened (not a draft, a voided one or one with returns).",
@@ -6374,6 +6495,11 @@
       "balance": "Balance",
       "payment": "Payment",
       "refund": "Refund"
+    },
+    "additional": {
+      "action": "New invoice",
+      "badge": "Additional",
+      "needsMain": "This visit has no consultation invoice yet: use «Bill» first."
     }
   },
   "picker": {
@@ -7013,7 +7139,12 @@
       "start_triage": "In triage",
       "start_consultation": "In consultation",
       "no_show": "No-show",
-      "portfolio_fill": "Portfolio filled"
+      "portfolio_fill": "Portfolio filled",
+      "package_session_number": "Session number typed",
+      "package_session_number_undo": "Typed session number undone",
+      "package_legacy_correction": "Legacy package correction",
+      "package_legacy_purchase": "Legacy invoice noted on the package",
+      "package_correction": "Package correction"
     },
     "field": {
       "estado": "Status",
@@ -7064,7 +7195,8 @@
       "notUndoable": "That change cannot be undone"
     },
     "entity": {
-      "appointment": "Consultation"
+      "appointment": "Consultation",
+      "session_package": "Session package"
     }
   },
   "calendar": {
@@ -8663,5 +8795,116 @@
       "stale": "The WhatsApp server isn't responding",
       "sessionDown": "The WhatsApp session is closed; it needs to be relinked"
     }
+  },
+  "courtesyReasons": {
+    "title": "Courtesy reasons",
+    "help": "The catalog that fills the invoice's «Courtesy reason» selector. Adding one is a row, never code.",
+    "panelTitle": "Reasons",
+    "new": "New reason",
+    "newTitle": "New courtesy reason",
+    "editTitle": "Edit courtesy reason",
+    "empty": "No reasons yet.",
+    "created": "Reason created.",
+    "updated": "Reason updated.",
+    "col": {
+      "name": "Name",
+      "slug": "Slug",
+      "order": "Order",
+      "active": "Active"
+    },
+    "field": {
+      "name": "Name",
+      "slug": "Slug",
+      "slugLocked": "The slug cannot change once created.",
+      "order": "Order",
+      "active": "Active"
+    }
+  },
+  "courtesyReport": {
+    "title": "Courtesies",
+    "help": "What was given away at 100% in the range, by reason, by product and by person.",
+    "from": "From",
+    "to": "To",
+    "generate": "Generate",
+    "totalValue": "Total value",
+    "totalLines": "Lines",
+    "totalReasons": "Reasons used",
+    "byReason": "By reason",
+    "byProduct": "By product",
+    "byPerson": "By person",
+    "detail": "Detail",
+    "empty": "No courtesies in this range.",
+    "none": "—",
+    "col": {
+      "reason": "Reason",
+      "product": "Product",
+      "person": "Person",
+      "quantity": "Quantity",
+      "value": "Value",
+      "invoice": "Invoice",
+      "date": "Date",
+      "patient": "Patient",
+      "createdBy": "Created by"
+    }
+  },
+  "courtesy_reason": {
+    "cortesia": "Courtesy",
+    "regalo": "Gift",
+    "exoneracion": "Exoneration"
+  },
+  "serviceBalance": {
+    "title": "Service balance",
+    "help": "Sessions bought, applied, pending, refunded and transferred per service, clinic and patient.",
+    "filters": {
+      "services": "Services",
+      "allServices": "All services",
+      "addService": "Add another service",
+      "removeService": "Remove {name}",
+      "from": "Bought from",
+      "to": "Bought to",
+      "onlyPending": "Only with pending"
+    },
+    "col": {
+      "service": "Service",
+      "sku": "SKU",
+      "clinic": "Clinic",
+      "patients": "Patients",
+      "purchases": "Purchases",
+      "purchased": "Bought",
+      "received": "Received",
+      "applied": "Applied",
+      "pending": "Pending",
+      "refunded": "Refunded",
+      "transferred": "Transferred",
+      "replaced": "Replaced",
+      "record": "Record",
+      "patient": "Patient",
+      "invoice": "Invoice",
+      "purchaseDate": "Purchase date",
+      "lastApplied": "Last applied"
+    },
+    "tip": {
+      "purchased": "Sessions bought at that clinic",
+      "received": "Sessions that arrived by transfer from another clinic (not added to Bought, so the same purchase is not counted twice)",
+      "applied": "Sessions delivered or applied",
+      "pending": "What the patient has left (active packages only, as on the desk)",
+      "refunded": "Sessions refunded",
+      "transferred": "Sessions sent to another clinic",
+      "replaced": "What a protocol change moved to another therapy",
+      "lastApplied": "Last desk visit that used the purchase; empty if it was never applied here (e.g. applied in the legacy system)"
+    },
+    "summary": {
+      "title": "By service and clinic",
+      "hint": "Click a row to see only its patients."
+    },
+    "detail": {
+      "title": "By patient",
+      "titleFor": "By patient · {service} · {clinic}",
+      "showAll": "Show all"
+    },
+    "totals": "Totals",
+    "empty": "No purchases match these filters.",
+    "legacy": "Legacy",
+    "noClinic": "You do not have this report's permission at any clinic."
   }
 }

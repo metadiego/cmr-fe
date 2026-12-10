@@ -36,6 +36,7 @@ import { FormDialog, Field } from "@/components/kit/form-dialog";
 import { RequiredLegend } from "@/components/kit/required-mark";
 import { useDialogForm } from "@/components/kit/use-dialog-form";
 import { useSubmit } from "@/components/kit/use-submit";
+import { SessionNumberDialog } from "@/components/frontdesk/session-number-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -344,15 +345,22 @@ export function SesionesCell({
   servicio,
   pacienteId,
   centro,
+  sessionId,
+  onChanged,
 }: {
   display: string;
   servicio?: Servicio;
   pacienteId?: string;
   centro?: string;
+  /** The visit's session: lets anyone with frontdesk.update correct its n/m (every service). */
+  sessionId?: string;
+  onChanged?: () => void;
 }) {
   const t = useTranslations("frontdesk");
   const { can } = useCan();
   const puedeCorregir = can("frontdesk.disponibilidad.editar");
+  const canChangeNumber = !!sessionId && can("frontdesk.update");
+  const [changingNumber, setChangingNumber] = React.useState(false);
   const servicioId = servicio?.id;
   const [open, setOpen] = React.useState(false);
   const [disp, setDisp] = React.useState<DisponibilidadServicio | null>(null);
@@ -442,8 +450,23 @@ export function SesionesCell({
             {agotado && <Badge variant="destructive" className="mt-1">{t("sinSaldo")}</Badge>}
           </div>
         )}
+        {canChangeNumber && (
+          <Button size="sm" variant="outline" className="mt-3 h-8 w-full" onClick={() => { setOpen(false); setChangingNumber(true); }}>
+            {t("sessionChange.dialogTitle")}
+          </Button>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
+    {canChangeNumber && (
+      <SessionNumberDialog
+        open={changingNumber}
+        onOpenChange={setChangingNumber}
+        sessionId={sessionId!}
+        shown={display}
+        centerId={centro}
+        onChanged={() => { recargar(); onChanged?.(); }}
+      />
+    )}
     {puedeCorregir && (
       <CorregirDisponibilidadDialog
         paquete={corrigiendo}

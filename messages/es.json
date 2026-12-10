@@ -355,7 +355,72 @@
       }
     },
     "noFunctionForService": "Este servicio no tiene función: nadie puede marcarse como capaz de hacerlo. Créala en Funciones.",
-    "nobodyWithFunction": "Nadie con horario en este centro hace este servicio: el cupo no tiene techo de personal. Dale la función a alguien o ponle horario aquí."
+    "nobodyWithFunction": "Nadie con horario en este centro hace este servicio: el cupo no tiene techo de personal. Dale la función a alguien o ponle horario aquí.",
+    "timeWindows": {
+      "tab": "Franjas horarias",
+      "resource": "Recurso",
+      "resourceStations": "{n} puestos normalmente",
+      "showRetired": "Ver retiradas",
+      "add": "Nueva franja",
+      "noResources": "Este centro no tiene recursos activos.",
+      "dayLine": "El día del centro ({from}–{to})",
+      "dayLineHint": "Cada bloque es una franja. Pulse uno para editarlo.",
+      "listTitle": "Franjas de {resource}",
+      "empty": "Este recurso no tiene franjas: opera igual todo el día.",
+      "everyDay": "Todos",
+      "stationsSplit": "{therapy} + {held} nuevos",
+      "day": {
+        "1": "L",
+        "2": "M",
+        "3": "X",
+        "4": "J",
+        "5": "V",
+        "6": "S",
+        "7": "D"
+      },
+      "col": {
+        "name": "Nombre",
+        "days": "Días",
+        "hours": "Horario",
+        "stations": "Puestos",
+        "maxAreas": "Máx. áreas",
+        "active": "Activa",
+        "actions": "Acciones"
+      },
+      "edit": "Editar",
+      "retire": "Retirar",
+      "retireTitle": "¿Retirar la franja «{name}»?",
+      "retireBody": "Deja de aplicarse al agendar. No se borra: se puede volver a activar.",
+      "createTitle": "Nueva franja horaria",
+      "editTitle": "Editar franja horaria",
+      "sheetHint": "Pasarse de una franja avisa al agendar; si bloquea lo decide el centro en las reglas de la agenda.",
+      "created": "Franja creada",
+      "updated": "Franja guardada",
+      "f": {
+        "name": "Nombre",
+        "namePlaceholder": "Almuerzo de técnicos",
+        "days": "Días",
+        "daysHint": "Ninguno marcado = todos los días.",
+        "startsAt": "Desde",
+        "endsAt": "Hasta (no incluida)",
+        "capacity": "Puestos en total en esta franja",
+        "capacityHint": "Vacío = los del recurso ({n}).",
+        "reserved": "De esos, reservados para pacientes nuevos",
+        "reservedHint": "Solo un paciente nuevo puede tomarlos.",
+        "maxAreas": "Máximo de áreas por paciente",
+        "maxAreasHint": "Para quien empieza en esta franja. Vacío = sin máximo."
+      },
+      "summary": {
+        "base": "De {from} a {to}, {total} puestos.",
+        "split": "{therapy} para terapia y {held} guardados para pacientes nuevos.",
+        "maxAreas": "Máximo {n} áreas por paciente."
+      }
+    },
+    "timeWindow": {
+      "badRange": "La franja debe terminar después de empezar",
+      "reservedOverCapacity": "No se pueden reservar más puestos de los que hay",
+      "wholeNumbers": "Los puestos y las áreas van en números enteros (áreas desde 1)"
+    }
   },
   "therapies": {
     "full": "Lleno: no quedan puestos a esa hora.",
@@ -377,7 +442,10 @@
     "outsideHours": "Fuera del horario del centro",
     "pastClosing": "Termina después del cierre del centro",
     "notConfigured": "Servicio sin recurso configurado",
-    "endsAfterClosing": "Termina después del cierre: la sesión no acabaría antes de que termine la última franja."
+    "endsAfterClosing": "Termina después del cierre: la sesión no acabaría antes de que termine la última franja.",
+    "windowFull": "Franja llena: en esta hora operan menos puestos",
+    "reservedForNewPatients": "Puesto reservado para pacientes nuevos",
+    "overWindowMaxAreas": "Pasa del máximo de áreas de esta franja"
   },
   "therapyPlanner": {
     "title": "Programar el día",
@@ -1123,7 +1191,10 @@
       "maxPerPatient": "Pasa el tope de minutos por paciente",
       "holiday": "Día feriado",
       "staffAbsence": "Ausencia del médico",
-      "unknown": "Otra regla de la agenda"
+      "unknown": "Otra regla de la agenda",
+      "windowCapacity": "Capacidad de la franja horaria",
+      "windowMaxAreas": "Máximo de áreas por paciente en la franja",
+      "reservedForNewPatients": "Puestos reservados para pacientes nuevos"
     },
     "showOffStepStarts": "Enseñar horas fuera del paso"
   },
@@ -1358,7 +1429,8 @@
       "sinMedico": "Sin médico",
       "otroCentro": "otro centro",
       "idTypeFirst": "Elige primero el tipo de ID",
-      "checkingRecord": "Comprobando el número de récord…"
+      "checkingRecord": "Comprobando el número de récord…",
+      "continue": "Continuar"
     },
     "acciones": "Acciones",
     "tabs": {
@@ -1925,6 +1997,8 @@
     "cajaConsultas": "Caja de consultas",
     "cajaGeneral": "Caja general",
     "gruposFacturacion": "Grupos de facturación",
+    "motivosCortesia": "Motivos de cortesía",
+    "reporteCortesias": "Cortesías",
     "panelEnfermeria": "Panel de Enfermería",
     "panelEnfermeriaConfig": "Config. Panel de Enfermería",
     "nurseStatusTypes": "Estatus de enfermería",
@@ -1974,7 +2048,8 @@
     "functions": "Funciones",
     "legacyPackages": "Paquetes del legado",
     "incomingTransfers": "Transferencias por aceptar",
-    "incomingTransfersStock": "Transferencias por recibir"
+    "incomingTransfersStock": "Transferencias por recibir",
+    "serviceBalance": "Saldo de servicios"
   },
   "admin": {
     "title": "Administración",
@@ -3084,7 +3159,41 @@
     "included": {
       "withService": "Incluido con {service}"
     },
-    "notServeHelp": "El paciente llegó y se fue sin ser atendido. Indica el motivo: la sesión queda cancelada y la llegada se conserva."
+    "notServeHelp": "El paciente llegó y se fue sin ser atendido. Indica el motivo: la sesión queda cancelada y la llegada se conserva.",
+    "sessionChange": {
+      "dialogTitle": "Cambiar número de sesión",
+      "dialogHelp": "Escriba la sesión de hoy como n/m (por ejemplo 11/12). Se le pedirá confirmar antes de cambiar el paquete.",
+      "current": "Sesión que muestra el sistema:",
+      "field": "Sesión correcta",
+      "fieldHint": "La de hoy, n/m: n es la sesión de hoy y m el total del paquete.",
+      "invalid": "Escriba la sesión como n/m, con n entre 1 y m.",
+      "same": "Es el mismo número que ya muestra el sistema.",
+      "submit": "Cambiar sesión",
+      "close": "Cerrar"
+    },
+    "sessionNumber": {
+      "title": "¿Cambiar la sesión?",
+      "confirmButton": "Sí, cambiar la sesión",
+      "cancel": "Cancelar",
+      "confirm": "Vas a cambiar la sesión de {from} a {to}. Esto corrige las sesiones que le quedan en su paquete {product} (de {remainingBefore} a {remainingAfter}) y quedará registrado a tu nombre ({actorName}). ¿Confirmas?",
+      "confirmNoFrom": "Vas a poner la sesión en {to}. Esto corrige las sesiones que le quedan en su paquete {product} (de {remainingBefore} a {remainingAfter}) y quedará registrado a tu nombre ({actorName}). ¿Confirmas?",
+      "confirmCreate": "Vas a registrar la sesión {to}: se crea el paquete {product} con {totalAfter} sesiones, {deliveredAfter} ya usadas (le quedan {remainingAfter}), y quedará registrado a tu nombre ({actorName}). ¿Confirmas?",
+      "applied": "Cambiaste la sesión de {from} a {to}. Al paquete {product} le quedan {remainingAfter} sesiones (antes {remainingBefore}). Quedó registrado a nombre de {actorName}.",
+      "appliedNoFrom": "Pusiste la sesión en {to}. Al paquete {product} le quedan {remainingAfter} sesiones (antes {remainingBefore}). Quedó registrado a nombre de {actorName}.",
+      "created": "Registraste la sesión {to}: se creó el paquete {product} con {totalAfter} sesiones; le quedan {remainingAfter}. Quedó registrado a nombre de {actorName}.",
+      "failed": "La sesión NO se cambió: {reason}.",
+      "reason": {
+        "invalid_number": "El número de sesión no es válido: debe ser entre 1 y el total.",
+        "unsafe": {
+          "exceeds_total": "No se cambió: con devoluciones o transferencias el paquete {product} quedaría con más sesiones usadas que compradas.",
+          "package_closed": "No se cambió: el paquete {product} está anulado, devuelto o reemplazado."
+        },
+        "below_recorded": "No se cambió: el sistema ya registró más sesiones atendidas en el paquete {product} que las que dice el número.",
+        "no_package": "No se cambió: el paciente no tiene un paquete activo de este servicio.",
+        "unchanged": "El paquete ya dice {to}; no hay nada que cambiar.",
+        "generic": "La sesión NO se cambió."
+      }
+    }
   },
   "programarCitas": {
     "title": "Programar citas",
@@ -3291,7 +3400,8 @@
     "devoluciones": "Devoluciones",
     "caja": "Cuadre de caja",
     "estadisticas": "Estadísticas",
-    "cuadreTotal": "Cuadre total"
+    "cuadreTotal": "Cuadre total",
+    "serviceBalance": "Saldo de servicios"
   },
   "inventario": {
     "prov": {
@@ -3954,6 +4064,10 @@
     "opcionalesExtra": "Extra por opcionales",
     "cantEfectivaHint": "Cantidad efectiva (base × multiplicadores)",
     "emitFaltaCobrar": "Falta cobrar {monto} para emitir",
+    "emitFaltaMotivo": "Elige el motivo de cortesía para emitir",
+    "courtesyReason": "Motivo de cortesía",
+    "courtesyReasonHint": "Esta factura tiene una línea al 100% de descuento: di por qué (cortesía, regalo, exoneración…) para poder medirlo. Sin aprobaciones: quién la facturó ya queda en la factura.",
+    "courtesyReasonPlaceholder": "Elige un motivo",
     "kit": {
       "abrir": "Componentes",
       "titulo": "Componentes de {nombre}",
@@ -3961,7 +4075,6 @@
       "cantidad": "Cantidad",
       "quitar": "Quitar",
       "reponer": "Reponer",
-      "agregado": "agregado",
       "agregarComponente": "Agregar componente",
       "buscarProducto": "Buscar producto…",
       "avisoFrontdesk": "Esto cambia lo que el paciente va a recibir en el frontdesk, no la receta del producto.",
@@ -3977,7 +4090,14 @@
       "notIncluded": "No incluido: {items}.",
       "notIncludedItemPrice": "{name} (+{price})",
       "notIncludedHowDraft": "Se añade con Opcionales.",
-      "notIncludedHowIssued": "Se añade con «Agregar componente»."
+      "notIncludedHowIssued": "Se añade con «Agregar componente».",
+      "optionalIncluded": "✓ Incluye {name}",
+      "optionalLeftOut": "Sin {name} (+{price})",
+      "optionalOpen": "Abrir Opcionales",
+      "addedUnsaved": "Agregado · sin guardar",
+      "unsavedTitle": "Hay cambios sin guardar en el kit",
+      "unsavedBody": "Lo agregado o quitado aún no está en la factura. Si cierra, se pierde. Pulse Guardar para que quede.",
+      "unsavedDiscard": "Cerrar sin guardar"
     },
     "imprimirNoEmitida": "La factura no se emitió al imprimir.",
     "corregirImpuesto": {
@@ -6348,6 +6468,7 @@
   },
   "invoice": {
     "notFound": "La factura no existe.",
+    "courtesy_reason_required": "Esta factura tiene una línea al 100%: elige el motivo de cortesía antes de emitir.",
     "reopen": {
       "disabled": "Este centro no permite reabrir facturas.",
       "notEmitted": "Solo se reabre una factura emitida (no un borrador, una anulada ni una con devoluciones).",
@@ -6374,6 +6495,11 @@
       "balance": "Saldo",
       "payment": "Pago",
       "refund": "Reembolso"
+    },
+    "additional": {
+      "action": "Nueva factura",
+      "badge": "Adicional",
+      "needsMain": "Esta visita aún no tiene factura de consulta: use «Facturar» primero."
     }
   },
   "picker": {
@@ -7013,7 +7139,12 @@
       "start_triage": "En triage",
       "start_consultation": "En consulta",
       "no_show": "No se presentó",
-      "portfolio_fill": "Cartera asignada"
+      "portfolio_fill": "Cartera asignada",
+      "package_session_number": "Sesión tecleada en el formato",
+      "package_session_number_undo": "Se deshizo la sesión tecleada",
+      "package_legacy_correction": "Corrección de paquete del legado",
+      "package_legacy_purchase": "Factura del legado anotada en el paquete",
+      "package_correction": "Corrección del paquete"
     },
     "field": {
       "estado": "Estado",
@@ -7064,7 +7195,8 @@
       "notUndoable": "Ese cambio no se puede deshacer"
     },
     "entity": {
-      "appointment": "Consulta"
+      "appointment": "Consulta",
+      "session_package": "Paquete de sesiones"
     }
   },
   "calendar": {
@@ -8663,5 +8795,116 @@
       "stale": "El servidor de WhatsApp no responde",
       "sessionDown": "La sesión de WhatsApp está cerrada: hay que volver a vincularla"
     }
+  },
+  "courtesyReasons": {
+    "title": "Motivos de cortesía",
+    "help": "El catálogo que llena el selector «Motivo de cortesía» de la factura. Agregar uno es un dato, nunca código.",
+    "panelTitle": "Motivos",
+    "new": "Nuevo motivo",
+    "newTitle": "Nuevo motivo de cortesía",
+    "editTitle": "Editar motivo de cortesía",
+    "empty": "No hay motivos todavía.",
+    "created": "Motivo creado.",
+    "updated": "Motivo actualizado.",
+    "col": {
+      "name": "Nombre",
+      "slug": "Clave",
+      "order": "Orden",
+      "active": "Activo"
+    },
+    "field": {
+      "name": "Nombre",
+      "slug": "Clave",
+      "slugLocked": "La clave no se puede cambiar una vez creada.",
+      "order": "Orden",
+      "active": "Activo"
+    }
+  },
+  "courtesyReport": {
+    "title": "Cortesías",
+    "help": "Lo que se regaló al 100% en el rango, por motivo, por producto y por persona.",
+    "from": "Desde",
+    "to": "Hasta",
+    "generate": "Generar",
+    "totalValue": "Valor total",
+    "totalLines": "Líneas",
+    "totalReasons": "Motivos usados",
+    "byReason": "Por motivo",
+    "byProduct": "Por producto",
+    "byPerson": "Por persona",
+    "detail": "Detalle",
+    "empty": "No hay cortesías en este rango.",
+    "none": "—",
+    "col": {
+      "reason": "Motivo",
+      "product": "Producto",
+      "person": "Persona",
+      "quantity": "Cantidad",
+      "value": "Valor",
+      "invoice": "Factura",
+      "date": "Fecha",
+      "patient": "Paciente",
+      "createdBy": "Creado por"
+    }
+  },
+  "courtesy_reason": {
+    "cortesia": "Cortesía",
+    "regalo": "Regalo",
+    "exoneracion": "Exoneración"
+  },
+  "serviceBalance": {
+    "title": "Saldo de servicios",
+    "help": "Sesiones compradas, aplicadas, por aplicar, devueltas y transferidas por servicio, centro y paciente.",
+    "filters": {
+      "services": "Servicios",
+      "allServices": "Todos los servicios",
+      "addService": "Añadir otro servicio",
+      "removeService": "Quitar {name}",
+      "from": "Compra desde",
+      "to": "Compra hasta",
+      "onlyPending": "Solo con pendiente"
+    },
+    "col": {
+      "service": "Servicio",
+      "sku": "SKU",
+      "clinic": "Centro",
+      "patients": "Pacientes",
+      "purchases": "Compras",
+      "purchased": "Comprado",
+      "received": "Recibido",
+      "applied": "Aplicado",
+      "pending": "Por aplicar",
+      "refunded": "Devuelto",
+      "transferred": "Transferido",
+      "replaced": "Reemplazado",
+      "record": "Récord",
+      "patient": "Paciente",
+      "invoice": "Factura",
+      "purchaseDate": "Fecha de compra",
+      "lastApplied": "Última aplicación"
+    },
+    "tip": {
+      "purchased": "Sesiones compradas en ese centro",
+      "received": "Sesiones que llegaron por transferencia desde otro centro (no se suman a Comprado para no contar dos veces la misma compra)",
+      "applied": "Sesiones entregadas o aplicadas",
+      "pending": "Lo que le queda al paciente (solo paquetes activos, igual que el mostrador)",
+      "refunded": "Sesiones devueltas",
+      "transferred": "Sesiones enviadas a otro centro",
+      "replaced": "Lo que un cambio de protocolo pasó a otra terapia",
+      "lastApplied": "Última visita atendida en el mostrador que consumió la compra; vacío si nunca se aplicó aquí (por ejemplo, lo aplicado en el legado)"
+    },
+    "summary": {
+      "title": "Por servicio y centro",
+      "hint": "Pulse una fila para ver solo sus pacientes."
+    },
+    "detail": {
+      "title": "Por paciente",
+      "titleFor": "Por paciente · {service} · {clinic}",
+      "showAll": "Ver todos"
+    },
+    "totals": "Totales",
+    "empty": "No hay compras con estos filtros.",
+    "legacy": "Legado",
+    "noClinic": "No tiene el permiso de este reporte en ningún centro."
   }
 }

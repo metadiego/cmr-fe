@@ -5,6 +5,7 @@ import { line, readTotals } from "@/lib/factura/totals";
 import { InvoiceTotalsTail } from "@/components/facturacion/invoice-totals-tail";
 import { invoiceBalance } from "@/lib/factura/balance";
 import { invoiceBadgeStatus, refundStateOf } from "@/lib/factura/refund-status";
+import { isConsultationInvoice } from "@/lib/facturacion/invoice-context";
 import { StatusBadge } from "@/components/kit/status-badge";
 import Link from "next/link";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
@@ -34,7 +35,7 @@ import {
 } from "@/lib/api/facturas";
 import { listTiposPrecio, listImpuestos, type TipoPrecio, type Impuesto } from "@/lib/api/precios";
 import { PersonalizarKitDialog } from "@/components/facturacion/personalizar-kit-dialog";
-import { AddKitComponent } from "@/components/facturacion/add-kit-component";
+import { KitOptionalChips } from "@/components/facturacion/kit-optional-chips";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
 import { KIT_PRICES_PERMISSION } from "@/hooks/use-can-see-kit-prices";
@@ -43,6 +44,8 @@ import { PatientTodaySummaryButton } from "@/components/facturacion/resumen-paci
 import { toastError } from "@/lib/api/errors";
 import { buildRecibo } from "@/lib/factura/build-recibo";
 import { effectiveQuantity, lineLegend, lineMultipliers } from "@/lib/facturacion/line-quantity";
+import { courtesyReasonRequired, givenAtFullDiscount } from "@/lib/facturacion/courtesy-reason-required";
+import { CourtesyReasonField } from "@/components/facturacion/courtesy-reason-field";
 import { useSessionsMismatchGate } from "@/hooks/use-sessions-mismatch-gate";
 import { CorregirImpuestoDialog } from "@/components/facturacion/corregir-impuesto-dialog";
 import { ReceiptPrintDialog } from "@/components/facturacion/receipt-print-dialog";
@@ -147,7 +150,7 @@ export default function FacturacionPage() {
       .then((f) =>
         Promise.all([
           Promise.resolve(f),
-          getCatalogoFacturacion(urlCentro ?? (f as { clinicId?: string }).clinicId, f.appointmentId ? "consulta" : undefined),
+          getCatalogoFacturacion(urlCentro ?? (f as { clinicId?: string }).clinicId, isConsultationInvoice(f) ? "consulta" : undefined),
           getFormasPago(urlCentro ?? (f as { clinicId?: string }).clinicId),
         ]),
       )
@@ -236,7 +239,7 @@ export default function FacturacionPage() {
   const estado = String(factura.status ?? "");
   // Tipo por la propia factura: con cita = CONSULTA, sin cita = GENERAL (productos/servicios).
   // El encabezado y el "Volver" deben reflejarlo (no mezclar: una venta general NO dice "Facturar consulta").
-  const esGeneral = !factura.appointmentId;
+  const esGeneral = !isConsultationInvoice(factura);
   const nombre = paciente ? (paciente.displayName || [paciente.firstName, paciente.lastName].filter(Boolean).join(" ")) : "";
   const record = paciente?.medicalRecordNumber ?? "";
   // Nombre clicable a la ficha del paciente, igual que en el tablero (components/patient-desk/patient-detail.tsx).
@@ -274,6 +277,7 @@ export default function FacturacionPage() {
         title={tituloNombre}
         description={
           <>
+            {(factura as { isAdditional?: boolean }).isAdditional && <Badge variant="outline" className="mb-1">{tRoot("invoice.additional.badge")}</Badge>}
             {paciente?.documentId && <div className="text-xs text-muted-foreground">ID {paciente.documentId}</div>}
             {/* Usuario responsable (de él salen las estadísticas de quién vende). Corregible con permiso;
                 el BE decide si escribe en creadoPor (borrador) o quién cobró (emitida). Handoff usuario-de-la-factura. */}
@@ -457,10 +461,16 @@ function Editor({
   const serverItems = React.useMemo(() => factura.items ?? [], [factura.items]);
   const estado = String(factura.status ?? "");
   const esBorrador = estado === "borrador";
+  const esAnulada = estado === "anulada";
+  // cmr-be #868: a priced line given away at 100% (line, group or global discount) needs a courtesy
+  // reason before issuing — shown whenever that is true, any state but voided, so an already-issued
+  // invoice can be tagged after the fact too (not only a draft about to be issued).
+  const tieneLineaAlCien = serverItems.some((it) => givenAtFullDiscount(it));
+  const faltaMotivoCortesia = courtesyReasonRequired(serverItems, factura.courtesyReasonId);
   // General = sin cita (productos/servicios). Consulta = con cita (ya funciona perfecto → no se
   // toca). Las features del POS general (IVU por ítem, exento, hook de sesiones) SOLO aplican a
   // general; el editor de consulta queda idéntico a antes. Comparten motor, separadas al facturar.
-  const esGeneral = !factura.appointmentId;
+  const esGeneral = !isConsultationInvoice(factura);
 
   // Lista de precios de la factura (se fija al crear). El server resuelve cada precio por esta
   // lista (fallback a efectivo). Solo la mostramos; no la recalculamos en el cliente.
@@ -633,10 +643,6 @@ function Editor({
                           {t("opcionales")}
                         </button>
                       )}
-                      {/* Closed once anything was refunded (cmr-be #650: the BE refuses it too). */}
-                      {!esBorrador && esKit(it) && can("factura.kit_agregar") && refundStateOf(factura) === "none" && (
-                        <AddKitComponent invoiceId={id} itemId={it.id} centerId={centro} disabled={busy} onDone={() => run(async () => {})} />
-                      )}
                       {esBorrador && esKit(it) && (
                         <button
                           type="button"
@@ -645,6 +651,14 @@ function Editor({
                         >
                           {t("kit.abrir")}
                         </button>
+                      )}
+                      {/* What the kit includes and goes without; adding after issuing closes once anything was refunded (cmr-be #650). */}
+                      {esKit(it) && (
+                        <KitOptionalChips
+                          invoiceId={id} item={it} centerId={centro} issued={!esBorrador} disabled={busy}
+                          canAdd={can("factura.kit_agregar") && refundStateOf(factura) === "none"}
+                          onOpenOptionals={() => setOpcItemId(it.id)} onDone={() => run(async () => {})}
+                        />
                       )}
                       {/* Desglose de multiplicadores/quantityBreakdown (láser: días × áreas) — data-driven */}
                       {lineMultipliers(it) && (esBorrador && !isPackageLine(it) ? (
@@ -788,6 +802,18 @@ function Editor({
           <CardSection><div className="rounded-md border border-info/40 bg-info px-4 py-3 text-sm text-info-foreground">{t("sesionesPorEntregar", { n: sesionesPorEntregar })}</div></CardSection>
         )}
 
+        {tieneLineaAlCien && !esAnulada && (
+          <CardSection>
+            <CourtesyReasonField
+              invoiceId={id}
+              value={factura.courtesyReasonId}
+              centro={centro}
+              disabled={busy || !puedeUpdate}
+              onSaved={() => run(() => Promise.resolve())}
+            />
+          </CardSection>
+        )}
+
         {esBorrador ? (
           <>
           <CardSection>
@@ -799,14 +825,16 @@ function Editor({
             {/* Emitir solo cuando está SALDADA (nada por cobrar). Cortesía / 100% de descuento = total 0
                 → saldo 0 → habilitado de un clic. Con saldo pendiente, deshabilitado y con el importe que
                 falta a la vista (no hay que pulsarlo para enterarse). El BE es la autoridad: si igual llega
-                sin saldar responde 400 FACTURA_NO_SALDADA y se muestra su mensaje (toastError). */}
+                sin saldar responde 400 FACTURA_NO_SALDADA y se muestra su mensaje (toastError). cmr-be #868:
+                una línea al 100% sin motivo tampoco emite — el selector de arriba ya lo deja elegido antes
+                de llegar aquí; si de todos modos llegara sin él, el 400 COURTESY_REASON_REQUIRED lo dice. */}
             <IssueButton
               invoice={factura}
               invoiceId={id}
               centro={centro}
               run={run}
-              disabled={busy || serverItems.length === 0 || saldo > 0.005}
-              label={saldo > 0.005 ? t("emitFaltaCobrar", { monto: money(saldo) }) : t("emit")}
+              disabled={busy || serverItems.length === 0 || saldo > 0.005 || faltaMotivoCortesia}
+              label={saldo > 0.005 ? t("emitFaltaCobrar", { monto: money(saldo) }) : faltaMotivoCortesia ? t("emitFaltaMotivo") : t("emit")}
               onBeforeIssue={avisarSesionesAntesDeEmitir}
             />
           </CardFooter>

@@ -174,8 +174,7 @@ export function PacienteFormSheet({
   }
 
   async function save(): Promise<Paciente> {
-    // The guard's family links and written reasons ride on the same save.
-    const payload = { ...toPayload(form), ...guard.payload() };
+    const payload = { ...toPayload(form), ...guard.payload() }; // + the guard's family links and reasons
     if (isEdit) return updatePaciente(paciente!.id, payload, paciente!.clinicId ?? undefined);
     const saved = await createPaciente(payload, effectiveCentro || undefined);
     // Remember the chosen center so follow-up requests (e.g. opening the

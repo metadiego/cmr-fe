@@ -35,6 +35,28 @@ Por eso la pantalla y el papel no coincidían.
 4. Una prueba que lo impida otra vez: una receta con un opcional no incluido no aparece en la base, y
    el mismo opcional, una vez incluido, sí aparece.
 
+## Lo que pide el dueño: que la cajera lo VEA en la línea (9-dic, prioritario)
+
+No basta con corregir la ventana. Lo que pide el dueño: «un color, un mensaje que exista y avise
+claramente que incluye la infiltración».
+
+1. **En la propia línea de la factura** (`app/(app)/billing/invoices/[id]/page.tsx`, debajo de la
+   descripción), toda línea de kit con opcionales muestra un chip por cada opcional. Vale para
+   cualquier kit y cualquier opcional, no solo la infiltración:
+   - **Incluido**: chip verde, «✓ Incluye Infiltración Intraarticular».
+   - **No incluido**: chip neutro e informativo (gris o azul, **no** ámbar ni rojo), «Sin Infiltración
+     Intraarticular (+$3,000)», con un clic que abre Opcionales (en borrador) o «Agregar componente»
+     (en emitida, si tiene el permiso).
+
+   Se ve en borrador y en emitida, sin abrir nada. Datos: `GET /invoices/:id/items/:itemId/optional-items`
+   (`incluido`, `nombre`, `precioIncremental`).
+2. **Excluir un opcional es NORMAL**, no un error (dueño, 9-dic: «muchas veces NO debe incluir la
+   infiltración… se excluye, pero es bueno informar»). Por eso **no hay ninguna pregunta ni aviso
+   que interrumpa el cobro o la emisión**. La información está siempre visible en la línea y en
+   «Personalizar kit»: la cajera ve qué lleva y qué no, y nada le pide confirmar.
+3. Textos por `labelKey`; colores por los tokens semánticos del tema (éxito / advertencia), no
+   literales.
+
 ## Datos del BE (verificados en producción el 9-dic)
 
 - `GET /api/v1/invoices/:id/items/:itemId/optional-items` devuelve

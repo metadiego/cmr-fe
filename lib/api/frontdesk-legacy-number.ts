@@ -1,22 +1,41 @@
 import { apiFetch } from "./client";
 
-// A legacy patient (no invoice/package of the new system yet) has their session number typed off
-// the printed Láser format (n/m) pushed here so their availability catches up with it. Always 200:
-// `applied:false` with a `reason` (patient_has_invoices, session_has_package, service_not_enabled,
-// no_product, patient_has_package, invalid_number) means the BE decided not to touch anything —
-// never an error. The format dialog calls this itself and never lets it block printing. BE #625.
-export interface LegacySessionNumberResult {
+// «Sesión n/m» typed by staff (format dialog or the session cell): the BE corrects the package the visit
+// draws from, on any service (cmr-be #867, docs/specs/session-number-always-applies-handoff.md). Always
+// 200 (400 only for a malformed body): `applied:false` + `reason` is a refusal, never an error.
+// `dryRun:true` previews the same answer without writing, for the confirmation shown first.
+export interface SessionNumberPackageState {
+  total: number;
+  delivered: number;
+  refunded: number;
+  transferred: number;
+  remaining: number;
+}
+
+export interface SessionNumberResult {
   applied: boolean;
+  dryRun?: boolean;
+  wouldApply?: boolean;
   reason?: string | null;
+  detail?: string | null;
   packageId?: string | null;
+  from?: string | null;
+  to?: string | null;
+  before?: SessionNumberPackageState | null;
+  after?: SessionNumberPackageState | null;
+  created?: boolean;
+  productName?: string | null;
+  actor?: { staffId: string | null; name: string | null } | null;
+  labelKey?: string | null;
+  labelParams?: Record<string, string | number | null> | null;
 }
 
 export function setLegacySessionNumber(
   sessionId: string,
-  payload: { number: number; total: number; reportId?: string },
+  payload: { number: number; total: number; reportId?: string; dryRun?: boolean },
   centroId?: string,
-): Promise<LegacySessionNumberResult> {
-  return apiFetch<LegacySessionNumberResult>(
+): Promise<SessionNumberResult> {
+  return apiFetch<SessionNumberResult>(
     `/frontdesk/sessions/${sessionId}/legacy-number`,
     { method: "POST", body: JSON.stringify(payload) },
     centroId,
