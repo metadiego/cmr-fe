@@ -3392,6 +3392,8 @@
     },
     "live": "En vivo",
     "nuevaVentaEn": "Nueva venta en {centro}",
+    "nuevaFacturaConsulta": "Nueva factura de consulta",
+    "nuevaFacturaConsultaEn": "Nueva factura de consulta en {centro}",
     "colCentro": "Centro",
     "searchAllDates": "Buscando en todas las fechas"
   },
@@ -4000,11 +4002,14 @@
     "general": {
       "title": "Facturación general",
       "help": "Venta de productos, láser y suero. Busca el paciente para iniciar la factura.",
+      "titleConsulta": "Nueva factura de consulta",
+      "helpConsulta": "Factura una consulta sin cita. Busca el paciente para iniciar.",
       "searchPlaceholder": "Nombre, record o ID…",
       "searching": "Buscando…",
       "hint": "Escribe al menos 2 caracteres.",
       "noResults": "Sin resultados",
       "iniciar": "Iniciar venta",
+      "iniciarConsulta": "Iniciar factura",
       "creando": "Creando…",
       "sinNombre": "(sin nombre)",
       "recordLabel": "Record",

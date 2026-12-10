@@ -70,4 +70,6 @@ test("links carry the row's clinic", () => {
   assert.equal(invoiceDetailHref("f1", null), "/billing/invoices/f1");
   assert.equal(newSaleHref(BAY), "/billing/invoices/new?nuevo=1&centro=bay");
   assert.equal(newSaleHref(null), "/billing/invoices/new?nuevo=1");
+  assert.equal(newSaleHref(BAY, "consulta"), "/billing/invoices/new?nuevo=1&centro=bay&contexto=consulta");
+  assert.equal(newSaleHref(null, "consulta"), "/billing/invoices/new?nuevo=1&contexto=consulta");
 });

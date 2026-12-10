@@ -7,11 +7,11 @@ import { VentaGeneral } from "@/components/facturacion/venta-general";
 export default async function FacturacionGeneralPage({
   searchParams,
 }: {
-  searchParams: Promise<{ nuevo?: string; centro?: string }>;
+  searchParams: Promise<{ nuevo?: string; centro?: string; contexto?: string }>;
 }) {
   const sp = await searchParams;
   if (sp?.nuevo !== "1") {
     redirect(`/billing/invoices${sp?.centro ? `?centro=${sp.centro}` : ""}`);
   }
-  return <VentaGeneral />;
+  return <VentaGeneral contexto={sp?.contexto === "consulta" ? "consulta" : "general"} />;
 }

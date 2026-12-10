@@ -52,7 +52,9 @@ export function invoiceDetailHref(invoiceId: string, clinicId: string | null | u
   return `/billing/invoices/${invoiceId}${clinicId ? `?centro=${encodeURIComponent(clinicId)}` : ""}`;
 }
 
-/** "New sale" link: in the decided clinic, or without one (the sale screen asks). */
-export function newSaleHref(clinicId: string | null): string {
-  return `/billing/invoices/new?nuevo=1${clinicId ? `&centro=${encodeURIComponent(clinicId)}` : ""}`;
+/** "New sale" link: in the decided clinic, or without one (the sale screen asks). `contexto`
+ * (cmr-be #?, handoff nueva-factura-de-consulta) carries "consulta" so the shared finder creates the
+ * draft with that context instead of "general". */
+export function newSaleHref(clinicId: string | null, contexto?: "consulta"): string {
+  return `/billing/invoices/new?nuevo=1${clinicId ? `&centro=${encodeURIComponent(clinicId)}` : ""}${contexto ? `&contexto=${contexto}` : ""}`;
 }

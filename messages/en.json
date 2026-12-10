@@ -3392,6 +3392,8 @@
     },
     "live": "Live",
     "nuevaVentaEn": "New sale in {centro}",
+    "nuevaFacturaConsulta": "New consultation invoice",
+    "nuevaFacturaConsultaEn": "New consultation invoice in {centro}",
     "colCentro": "Clinic",
     "searchAllDates": "Searching every date"
   },
@@ -4000,11 +4002,14 @@
     "general": {
       "title": "General billing",
       "help": "Sale of products, laser and IV therapy. Search the patient to start the invoice.",
+      "titleConsulta": "New consultation invoice",
+      "helpConsulta": "Invoice a consultation with no appointment. Search the patient to start.",
       "searchPlaceholder": "Name, record or ID…",
       "searching": "Searching…",
       "hint": "Type at least 2 characters.",
       "noResults": "No results",
       "iniciar": "Start sale",
+      "iniciarConsulta": "Start invoice",
       "creando": "Creating…",
       "sinNombre": "(no name)",
       "recordLabel": "Record",

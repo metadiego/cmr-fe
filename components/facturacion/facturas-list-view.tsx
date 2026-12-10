@@ -13,6 +13,7 @@ import { toastError } from "@/lib/api/errors";
 import { useResource } from "@/hooks/use-resource";
 import { useClinicFilter } from "@/hooks/use-clinic-filter";
 import { useActiveClinic } from "@/hooks/use-active-clinic";
+import { useCan } from "@/hooks/use-can";
 import { LiveBadge } from "@/components/live-badge";
 import { InvoiceLiveFeeds, useInvoiceLiveFeeds } from "@/components/facturacion/invoice-live-feeds";
 import { FacturaRowActions } from "@/components/facturacion/factura-row-actions";
@@ -81,8 +82,10 @@ function EstadoBadge({ estado }: { estado: string }) {
 }
 
 // Lista de facturas UNIFORME para General y Consultas (mismo motor de tablero del BE). Solo cambia el
-// `contexto` y los enlaces/acciones específicos (Nueva venta/Consumo insumos = solo General; las de
-// consulta se crean desde el AP-board). Reuso — sin lógica nueva. Handoff fe-facturacion-consultas-uniforme.
+// `contexto` y los enlaces/acciones específicos (Consumo insumos = solo General). «Nueva venta»/«Nueva
+// factura de consulta» crean ambas con el mismo finder (venta-general.tsx), pasando `contexto`; una
+// consulta también puede seguir creándose desde el AP-board (handoff nueva-factura-de-consulta,
+// 10-dic-2026). Reuso — sin lógica nueva. Handoff fe-facturacion-consultas-uniforme.
 export function FacturasListView({ contexto }: { contexto: "general" | "consulta" }) {
   const esConsulta = contexto === "consulta";
   const t = useTranslations("facturacionList");
@@ -216,6 +219,8 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
   const active = useActiveClinic();
   const saleClinic = clinicForNewSale(filter.choice, readable, active, filter.viewAll);
   const saleClinicName = filter.multiClinic && saleClinic ? filter.nameOf(saleClinic) : "";
+  const { can } = useCan();
+  const puedeCrear = can("invoice.create");
 
   function cell(clave: string, value: unknown) {
     if (clave === "fac_estado") return <EstadoBadge estado={String(value ?? "")} />;
@@ -232,9 +237,17 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
   const headerActions = (
     <>
       {live && <LiveBadge label={t("live")} />}
-      {!esConsulta && (
+      {puedeCrear && !esConsulta && (
         <Button size="sm" asChild>
           <Link href={newSaleHref(saleClinic)}>{saleClinicName ? t("nuevaVentaEn", { centro: saleClinicName }) : t("nuevaVenta")}</Link>
+        </Button>
+      )}
+      {/* cmr-be #— handoff nueva-factura-de-consulta: create one without going through the AP board. */}
+      {puedeCrear && esConsulta && (
+        <Button size="sm" asChild>
+          <Link href={newSaleHref(saleClinic, "consulta")}>
+            {saleClinicName ? t("nuevaFacturaConsultaEn", { centro: saleClinicName }) : t("nuevaFacturaConsulta")}
+          </Link>
         </Button>
       )}
     </>
