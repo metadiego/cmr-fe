@@ -21,15 +21,16 @@ import { FichaFamilyAddDialog } from "@/components/clientes/ficha-family-add-dia
 
 // «Familia» on the patient record: the patient's family links, from THIS patient's side (the BE already
 // picked the inverse label). Add and remove only with patients.update. Spec
-// docs/specs/patient-duplicate-guard-handoff-fe.md.
-export function FichaFamily({ patientId, centerId }: { patientId: string; centerId?: string }) {
+// docs/specs/patient-duplicate-guard-handoff-fe.md. Read over every center the person can read, like the
+// record itself: a relative in another center they can read shows by name, not masked.
+export function FichaFamily({ patientId }: { patientId: string }) {
   const t = useTranslations("patients.family");
   const tRoot = useTranslations();
   const { can } = useCan();
   const canEdit = can("patients.update");
   const res = useResource(
-    () => listFamily(patientId, centerId ? [centerId] : undefined),
-    [patientId, centerId],
+    () => listFamily(patientId),
+    [patientId],
   );
   const [open, setOpen] = React.useState(false);
   // The relation catalogue only matters to the add dialog: read it when it opens.
@@ -131,7 +132,6 @@ export function FichaFamily({ patientId, centerId }: { patientId: string; center
           open={open}
           onOpenChange={setOpen}
           patientId={patientId}
-          centerId={centerId}
           relations={relRes.state.kind === "ok" ? activeRelations(relRes.state.data) : []}
           relationsFailed={relRes.state.kind === "fail"}
           onDone={res.reload}

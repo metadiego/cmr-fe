@@ -4,14 +4,15 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { listPacientes, type Paciente } from "@/lib/api/pacientes";
-import { withoutPatient } from "@/lib/patients/family";
+import { mixesCenters, withoutPatient } from "@/lib/patients/family";
 import { useResource } from "@/hooks/use-resource";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 // Async patient picker: type to search (server-side `q`), click a result to
 // select. Once selected, shows the patient with a "change" affordance.
-// `centerIds`: search in those centers instead of only the session's (X-Tenant-ID).
+// `centerIds`: narrow the search to those centers; omitted = every center the person can read (the BE's
+// read scope). When the results come from more than one center, each row says its center.
 // `excludeId`: a patient that must not be offered (e.g. the record being edited).
 export function PacienteSelect({
   id,
@@ -96,7 +97,7 @@ export function PacienteSelect({
             <p className="px-2 py-1.5 text-sm text-muted-foreground">{t("noPatients")}</p>
           )}
           {state.kind === "ok" &&
-            withoutPatient(state.data.items, excludeId).map((p) => (
+            withoutPatient(state.data.items, excludeId).map((p, _i, rows) => (
               <button
                 key={p.id}
                 type="button"
@@ -106,8 +107,11 @@ export function PacienteSelect({
                 }}
                 className="flex w-full items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-left text-sm hover:bg-accent"
               >
-                <span className="truncate">
+                <span className="min-w-0 truncate">
                   {(p.displayName || [p.firstName, p.lastName].filter(Boolean).join(" "))}
+                  {mixesCenters(rows) && p.clinicName && (
+                    <span className="text-muted-foreground"> · {p.clinicName}</span>
+                  )}
                 </span>
                 {p.medicalRecordNumber && (
                   <span className="font-mono text-xs text-muted-foreground">
