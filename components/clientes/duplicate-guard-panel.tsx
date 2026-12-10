@@ -34,6 +34,24 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 
+/**
+ * The guard's notice inside the form's footer (owner, 9-dec-2026 night): always in view next to Save,
+ * while the matches and their fixes are in the panel at the bottom of the form.
+ */
+export function DuplicateGuardNotice({ reason }: { reason: string | null }) {
+  const t = useTranslations("patients.duplicate");
+  return (
+    <div role="alert" className="flex gap-3 rounded-lg border-2 border-destructive bg-destructive/5 px-4 py-3">
+      <HugeiconsIcon icon={Alert02Icon} strokeWidth={2} className="mt-0.5 size-5 shrink-0 text-destructive" />
+      <div className="space-y-1">
+        <p className="text-sm font-semibold text-destructive">{t("panelTitle")}</p>
+        <p className="text-xs text-foreground">{t("panelHelp")}</p>
+        {reason && <p className="text-xs font-medium text-foreground">{reason}</p>}
+      </div>
+    </div>
+  );
+}
+
 // The duplicate guard at the bottom of the shared patient form, right above the buttons
 // (docs/specs/patient-duplicate-guard-handoff-fe.md; owner, 9-dec-2026 night). Every match blocks the
 // save, so the panel is red and, for each match, says the problem and the way out: open the existing
@@ -92,17 +110,7 @@ export function DuplicateGuardPanel({
   }
 
   return (
-    <section role="alert" aria-labelledby="duplicate-guard-title" className="space-y-4 rounded-xl border-2 border-destructive bg-destructive/5 px-5 py-4">
-      <div className="flex gap-3">
-        <HugeiconsIcon icon={Alert02Icon} strokeWidth={2} className="mt-0.5 size-5 shrink-0 text-destructive" />
-        <div className="space-y-1">
-          <h3 id="duplicate-guard-title" className="text-base font-semibold text-destructive">
-            {t("panelTitle")}
-          </h3>
-          <p className="text-sm text-foreground">{t("panelHelp")}</p>
-        </div>
-      </div>
-
+    <section aria-label={t("panelTitle")} className="space-y-3 rounded-xl border-2 border-destructive bg-destructive/5 px-5 py-4">
       <ul className="space-y-3">
         {matches.map((m) => (
           <MatchCard

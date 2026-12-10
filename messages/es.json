@@ -1570,7 +1570,7 @@
       "otherCenterHelp": "Este paciente está en {center}: no se puede usar desde este centro. Hay que moverlo a este centro o atenderlo desde {center}.",
       "needs_link_or_reason": "Este teléfono ya lo tiene otro paciente: vincúlalo como familiar o escribe por qué es otra persona.",
       "panelTitle": "No se puede guardar: este paciente podría estar duplicado",
-      "panelHelp": "Un paciente duplicado parte en dos su historial, sus citas y sus pagos. Resuelve cada coincidencia de abajo para poder guardar.",
+      "panelHelp": "Un paciente duplicado parte en dos su historial, sus citas y sus pagos. Resuelve cada coincidencia del formulario (abajo, en rojo) para poder guardar.",
       "problemLabel": "Problema",
       "solutionLabel": "Qué hacer",
       "noBirthDate": "Sin fecha de nacimiento",

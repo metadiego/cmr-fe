@@ -26,7 +26,7 @@ import { patientFormBlock, patientFormMissing, type PatientFormField } from "@/l
 import { useResource } from "@/hooks/use-resource";
 import { useRecordNumberCheck } from "@/hooks/use-record-number-check";
 import { useDuplicateCheck, useGuardSteps } from "@/hooks/use-duplicate-check";
-import { DuplicateGuardPanel } from "./duplicate-guard-panel";
+import { DuplicateGuardNotice, DuplicateGuardPanel } from "./duplicate-guard-panel";
 import { Field } from "@/components/kit/field";
 import { FormSheet } from "@/components/kit/form-sheet";
 import { RequiredLegend } from "@/components/kit/required-mark";
@@ -228,7 +228,8 @@ export function PacienteFormSheet({
       submitting={submitting}
       missing={missingKeys.map(label)}
       blocked={!!block || !!guard.block}
-      reason={block ? blockReason[block] : guard.reasonKey && tDup(guard.reasonKey)}
+      reason={block ? blockReason[block] : null}
+      notice={guard.block ? <DuplicateGuardNotice reason={guard.reasonKey && tDup(guard.reasonKey)} /> : undefined}
       extra={<RequiredLegend className="text-xs text-muted-foreground sm:mr-auto" />}
     >
       <div className="space-y-6 py-4">

@@ -1570,7 +1570,7 @@
       "otherCenterHelp": "This patient is in {center}: they cannot be used from this center. Move them to this center or see them from {center}.",
       "needs_link_or_reason": "Another patient already has this phone: link them as family or write why this is someone else.",
       "panelTitle": "Cannot save: this patient may be a duplicate",
-      "panelHelp": "A duplicate patient splits their history, appointments and payments in two. Resolve every match below to be able to save.",
+      "panelHelp": "A duplicate patient splits their history, appointments and payments in two. Resolve every match in the form (at the bottom, in red) to be able to save.",
       "problemLabel": "Problem",
       "solutionLabel": "What to do",
       "noBirthDate": "No birth date",
