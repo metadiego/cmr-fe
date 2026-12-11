@@ -449,7 +449,6 @@
     "endsAfterClosing": "Termina después del cierre: la sesión no acabaría antes de que termine la última franja.",
     "windowFull": "Franja llena: en esta hora operan menos puestos",
     "reservedForNewPatients": "Puesto reservado para pacientes nuevos",
-    "overWindowMaxAreas": "Pasa del máximo de áreas de esta franja",
     "windowBookerCapReached": "Franja llena para el call center: pídela a recepción o a la gerencia.",
     "windowBookerCapReachedNamed": "La franja {name} ({from}–{to}) ya tiene {booked} citas, el máximo que puede agendar el call center. Pídele a recepción o a la gerencia que la agende.",
     "windowBookerCapReachedHours": "La franja de {from} a {to} ya tiene {booked} citas, el máximo que puede agendar el call center. Pídele a recepción o a la gerencia que la agende."
@@ -1200,7 +1199,6 @@
       "staffAbsence": "Ausencia del médico",
       "unknown": "Otra regla de la agenda",
       "windowCapacity": "Capacidad de la franja horaria",
-      "windowMaxAreas": "Máximo de áreas por paciente en la franja",
       "reservedForNewPatients": "Puestos reservados para pacientes nuevos"
     },
     "showOffStepStarts": "Enseñar horas fuera del paso"

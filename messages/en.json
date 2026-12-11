@@ -449,7 +449,6 @@
     "endsAfterClosing": "Ends after closing: the session would not finish before the last time slot ends.",
     "windowFull": "Time window full: fewer stations operate at this hour",
     "reservedForNewPatients": "Station held for new patients",
-    "overWindowMaxAreas": "Over this time window's max areas",
     "windowBookerCapReached": "Window full for the call center: ask reception or a manager to book it.",
     "windowBookerCapReachedNamed": "The {name} window ({from}–{to}) already has {booked} bookings, the most the call center can book. Ask reception or a manager to book it.",
     "windowBookerCapReachedHours": "The {from}–{to} window already has {booked} bookings, the most the call center can book. Ask reception or a manager to book it."
@@ -1200,7 +1199,6 @@
       "staffAbsence": "Doctor's absence",
       "unknown": "Another schedule rule",
       "windowCapacity": "Time-window capacity",
-      "windowMaxAreas": "Max areas per patient in the window",
       "reservedForNewPatients": "Stations held for new patients"
     },
     "showOffStepStarts": "Show times off the start step"
