@@ -385,7 +385,8 @@
         "stations": "Puestos",
         "maxAreas": "Máx. áreas",
         "active": "Activa",
-        "actions": "Acciones"
+        "actions": "Acciones",
+        "bookerCap": "Máx. call center"
       },
       "edit": "Editar",
       "retire": "Retirar",
@@ -408,12 +409,15 @@
         "reserved": "De esos, reservados para pacientes nuevos",
         "reservedHint": "Solo un paciente nuevo puede tomarlos.",
         "maxAreas": "Máximo de áreas por paciente",
-        "maxAreasHint": "Para quien empieza en esta franja. Vacío = sin máximo."
+        "maxAreasHint": "Para quien empieza en esta franja. Vacío = sin máximo.",
+        "bookerCap": "Máximo de citas del call center en esta franja",
+        "bookerCapHint": "Cuando la franja ya tiene esta cantidad de citas, quien no es recepción ni gerencia no puede agendar otra. Vacío = sin máximo."
       },
       "summary": {
         "base": "De {from} a {to}, {total} puestos.",
         "split": "{therapy} para terapia y {held} guardados para pacientes nuevos.",
-        "maxAreas": "Máximo {n} áreas por paciente."
+        "maxAreas": "Máximo {n} áreas por paciente.",
+        "bookerCap": "El call center agenda como máximo {n} citas en la franja."
       }
     },
     "timeWindow": {
@@ -445,7 +449,10 @@
     "endsAfterClosing": "Termina después del cierre: la sesión no acabaría antes de que termine la última franja.",
     "windowFull": "Franja llena: en esta hora operan menos puestos",
     "reservedForNewPatients": "Puesto reservado para pacientes nuevos",
-    "overWindowMaxAreas": "Pasa del máximo de áreas de esta franja"
+    "overWindowMaxAreas": "Pasa del máximo de áreas de esta franja",
+    "windowBookerCapReached": "Franja llena para el call center: pídela a recepción o a la gerencia.",
+    "windowBookerCapReachedNamed": "La franja {name} ({from}–{to}) ya tiene {booked} citas, el máximo que puede agendar el call center. Pídele a recepción o a la gerencia que la agende.",
+    "windowBookerCapReachedHours": "La franja de {from} a {to} ya tiene {booked} citas, el máximo que puede agendar el call center. Pídele a recepción o a la gerencia que la agende."
   },
   "therapyPlanner": {
     "title": "Programar el día",

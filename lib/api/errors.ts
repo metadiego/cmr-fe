@@ -2,7 +2,7 @@ import { toast } from "sonner";
 
 import { ApiError } from "./types";
 import { CONFIRMATION_DECLINED } from "./confirm-action";
-import { staffAbsentLabel } from "./cita-errors";
+import { staffAbsentLabel, windowBookerCapLabel } from "./cita-errors";
 
 // Minimal shape of a next-intl translator: t(key) → string. Kept loose so any
 // namespace's `useTranslations(...)` result can be passed.
@@ -55,7 +55,12 @@ function baseErrorLabel(err: unknown, t?: Translate): string {
       // Dispatched by labelKey, not code: the BE's actual staff-absence rejection carries the
       // generic VALIDATION_ERROR code (verified live 01-dic-2026), so code-matching never fires.
       // staffAbsentLabel also copes with from/to missing from the body entirely (see its comment).
-      translated = err.labelKey === "citas.staffAbsent" ? staffAbsentLabel(err.data ?? {}, t) : t(err.labelKey, errorValues(err));
+      translated =
+        err.labelKey === "citas.staffAbsent"
+          ? staffAbsentLabel(err.data ?? {}, t)
+          : err.labelKey === "therapies.windowBookerCapReached"
+            ? windowBookerCapLabel(err.data ?? {}, t)
+            : t(err.labelKey, errorValues(err));
     } catch {
       translated = err.labelKey;
     }

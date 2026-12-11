@@ -165,6 +165,7 @@ export function TimeWindowsSection({ centroId, centerId, puedeEscribir }: { cent
                 <Th>{t("col.hours")}</Th>
                 <Th right>{t("col.stations")}</Th>
                 <Th right>{t("col.maxAreas")}</Th>
+                <Th right>{t("col.bookerCap")}</Th>
                 <Th>{t("col.active")}</Th>
                 {puedeEscribir && <Th><span className="sr-only">{t("col.actions")}</span></Th>}
               </>
@@ -177,6 +178,7 @@ export function TimeWindowsSection({ centroId, centerId, puedeEscribir }: { cent
                 <Td className="tabular-nums">{w.startsAt}–{w.endsAt}</Td>
                 <Td className="text-right tabular-nums">{stationsText(w)}</Td>
                 <Td className="text-right tabular-nums">{w.maxAreasPerPatient ?? <span className="text-muted-foreground">—</span>}</Td>
+                <Td className="text-right tabular-nums">{w.limitedBookerCap ?? <span className="text-muted-foreground">—</span>}</Td>
                 <Td>
                   <Switch
                     checked={w.active}
@@ -247,6 +249,7 @@ function TimeWindowSheet({
       capacity: record?.capacity != null ? String(record.capacity) : "",
       reserved: record && record.reservedForNewPatients > 0 ? String(record.reservedForNewPatients) : "",
       maxAreas: record?.maxAreasPerPatient != null ? String(record.maxAreasPerPatient) : "",
+      bookerCap: record?.limitedBookerCap != null ? String(record.limitedBookerCap) : "",
     }),
     true,
     record?.id,
@@ -273,6 +276,7 @@ function TimeWindowSheet({
           t("summary.base", { from: form.startsAt, to: form.endsAt, total: s.total }),
           s.held > 0 ? t("summary.split", { therapy: s.therapy, held: s.held }) : null,
           form.maxAreas.trim() ? t("summary.maxAreas", { n: form.maxAreas }) : null,
+          form.bookerCap.trim() ? t("summary.bookerCap", { n: form.bookerCap }) : null,
         ].filter(Boolean).join(" ")
       : null;
 
@@ -333,6 +337,9 @@ function TimeWindowSheet({
       </Field>
       <Field label={t("f.maxAreas")} htmlFor="tw-areas" hint={t("f.maxAreasHint")}>
         <Input id="tw-areas" value={form.maxAreas} onChange={(e) => setForm({ maxAreas: e.target.value })} inputMode="numeric" placeholder="—" className="w-28 tabular-nums" />
+      </Field>
+      <Field label={t("f.bookerCap")} htmlFor="tw-booker-cap" hint={t("f.bookerCapHint")}>
+        <Input id="tw-booker-cap" value={form.bookerCap} onChange={(e) => setForm({ bookerCap: e.target.value })} inputMode="numeric" placeholder="—" className="w-28 tabular-nums" />
       </Field>
       {summary && <p className="rounded-lg bg-muted/60 px-3 py-2 text-sm">{summary}</p>}
     </FormSheet>

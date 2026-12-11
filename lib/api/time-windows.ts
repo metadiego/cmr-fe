@@ -21,6 +21,9 @@ export type TimeWindow = {
   maxAreasPerPatient: number | null;
   /** Of those stations, how many only a new patient may take. */
   reservedForNewPatients: number;
+  /** Bookings in the window that someone without resources.time_windows.book_beyond_cap (the call
+   *  center) may make; null = no cap (cmr-be #874). */
+  limitedBookerCap: number | null;
   active: boolean;
   createdAt: string;
   updatedAt: string;
@@ -35,6 +38,7 @@ export type TimeWindowPayload = {
   capacity: number | null;
   maxAreasPerPatient: number | null;
   reservedForNewPatients: number;
+  limitedBookerCap: number | null;
 };
 
 function asArray<T>(res: unknown): T[] {

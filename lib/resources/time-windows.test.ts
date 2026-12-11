@@ -13,7 +13,7 @@ import {
 } from "./time-windows.ts";
 
 const form = (p: Partial<TimeWindowForm> = {}): TimeWindowForm => ({
-  name: "Almuerzo de técnicos", weekdays: [], startsAt: "11:00", endsAt: "12:00", capacity: "5", reserved: "2", maxAreas: "3", ...p,
+  name: "Almuerzo de técnicos", weekdays: [], startsAt: "11:00", endsAt: "12:00", capacity: "5", reserved: "2", maxAreas: "3", bookerCap: "", ...p,
 });
 
 test("half-hour options run from opening to closing, both included", () => {
@@ -54,8 +54,17 @@ test("invalid: end not after start, holding more than there are, non-whole numbe
 test("body: empty numbers are null (no limit), no days or all seven = every day", () => {
   assert.deepEqual(timeWindowBody(form({ capacity: "", maxAreas: "", reserved: "" }), "r"), {
     resourceId: "r", name: "Almuerzo de técnicos", weekdays: null, startsAt: "11:00", endsAt: "12:00",
-    capacity: null, maxAreasPerPatient: null, reservedForNewPatients: 0,
+    capacity: null, maxAreasPerPatient: null, reservedForNewPatients: 0, limitedBookerCap: null,
   });
   assert.deepEqual(timeWindowBody(form({ weekdays: [5, 1, 3] }), "r").weekdays, [1, 3, 5]);
   assert.equal(timeWindowBody(form({ weekdays: [1, 2, 3, 4, 5, 6, 7] }), "r").weekdays, null);
+});
+
+test("call-center cap: empty = no cap (null), 0 allowed, non-whole rejected", () => {
+  assert.equal(timeWindowBody(form({ bookerCap: "2" }), "r").limitedBookerCap, 2);
+  assert.equal(timeWindowBody(form({ bookerCap: "0" }), "r").limitedBookerCap, 0);
+  assert.equal(timeWindowBody(form({ bookerCap: " " }), "r").limitedBookerCap, null);
+  assert.equal(timeWindowInvalid(form({ bookerCap: "0" }), 8), null);
+  assert.equal(timeWindowInvalid(form({ bookerCap: "1.5" }), 8), "resources.timeWindow.wholeNumbers");
+  assert.equal(timeWindowInvalid(form({ bookerCap: "-1" }), 8), "resources.timeWindow.wholeNumbers");
 });

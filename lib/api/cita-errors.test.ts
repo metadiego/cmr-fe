@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { citaBlockingCode, staffAbsentLabel } from "./cita-errors.ts"
+import { citaBlockingCode, staffAbsentLabel, windowBookerCapLabel } from "./cita-errors.ts"
 import { ApiError } from "./types.ts"
 
 test("VISIT_IN_PROGRESS: returns its own code", () => {
@@ -62,4 +62,21 @@ test("staffAbsentLabel: open end (from set, to null) — 'desde las {from}', nev
 
 test("staffAbsentLabel: open start (from null, to set) — 'hasta las {to}', never 'null–{to}'", () => {
   assert.equal(staffAbsentLabel({ from: null, to: "09:00" }, t), 'citas.staffAbsentUntil({"to":"09:00"})')
+})
+
+// The 409 body copied from docs/specs/time-window-call-center-cap-handoff-fe.md (cmr-be #874).
+test("windowBookerCapLabel: named window, hours and count from the 409 body", () => {
+  const data = { window: { id: "w", name: "Almuerzo de técnicos", startsAt: "11:00", endsAt: "12:00" }, cap: 2, booked: 2 }
+  assert.equal(
+    windowBookerCapLabel(data, t),
+    t("therapies.windowBookerCapReachedNamed", { name: "Almuerzo de técnicos", from: "11:00", to: "12:00", booked: 2 }),
+  )
+})
+
+test("windowBookerCapLabel: no name says the hours; no window falls back to the short text", () => {
+  assert.equal(
+    windowBookerCapLabel({ window: { name: null, startsAt: "11:00", endsAt: "12:00" }, booked: 3 }, t),
+    t("therapies.windowBookerCapReachedHours", { from: "11:00", to: "12:00", booked: 3 }),
+  )
+  assert.equal(windowBookerCapLabel({ cap: 2 }, t), "therapies.windowBookerCapReached")
 })

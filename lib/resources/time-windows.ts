@@ -50,6 +50,8 @@ export type TimeWindowForm = {
   capacity: string;
   reserved: string;
   maxAreas: string;
+  /** Call-center cap; "" = no cap. */
+  bookerCap: string;
 };
 
 /** Required fields still empty, in on-screen order (labels resolved by the caller). */
@@ -66,7 +68,7 @@ const wholeOrEmpty = (v: string) => v.trim() === "" || /^\d+$/.test(v.trim());
 /** Filled but invalid: the same labelKeys the BE answers with, so the screen says it before saving. */
 export function timeWindowInvalid(f: TimeWindowForm, resourceCapacity: number): string | null {
   if (f.startsAt && f.endsAt && toMin(f.endsAt) <= toMin(f.startsAt)) return "resources.timeWindow.badRange";
-  if (!wholeOrEmpty(f.capacity) || !wholeOrEmpty(f.reserved) || !wholeOrEmpty(f.maxAreas)) return "resources.timeWindow.wholeNumbers";
+  if (!wholeOrEmpty(f.capacity) || !wholeOrEmpty(f.reserved) || !wholeOrEmpty(f.maxAreas) || !wholeOrEmpty(f.bookerCap)) return "resources.timeWindow.wholeNumbers";
   if (f.maxAreas.trim() !== "" && Number(f.maxAreas) < 1) return "resources.timeWindow.wholeNumbers";
   const total = f.capacity.trim() === "" ? resourceCapacity : Number(f.capacity);
   if (Number(f.reserved || 0) > total) return "resources.timeWindow.reservedOverCapacity";
@@ -85,5 +87,6 @@ export function timeWindowBody(f: TimeWindowForm, resourceId: string) {
     capacity: num(f.capacity),
     maxAreasPerPatient: num(f.maxAreas),
     reservedForNewPatients: Number(f.reserved || 0),
+    limitedBookerCap: num(f.bookerCap),
   };
 }

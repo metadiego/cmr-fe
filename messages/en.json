@@ -385,7 +385,8 @@
         "stations": "Stations",
         "maxAreas": "Max areas",
         "active": "Active",
-        "actions": "Actions"
+        "actions": "Actions",
+        "bookerCap": "Call-center max."
       },
       "edit": "Edit",
       "retire": "Retire",
@@ -408,12 +409,15 @@
         "reserved": "Of those, held for new patients",
         "reservedHint": "Only a new patient can take them.",
         "maxAreas": "Max areas per patient",
-        "maxAreasHint": "For whoever starts in this window. Empty = no max."
+        "maxAreasHint": "For whoever starts in this window. Empty = no max.",
+        "bookerCap": "Most call-center bookings in this window",
+        "bookerCapHint": "Once the window has this many bookings, anyone who is not reception or a manager cannot book another. Empty = no max."
       },
       "summary": {
         "base": "From {from} to {to}, {total} stations.",
         "split": "{therapy} for therapy and {held} held for new patients.",
-        "maxAreas": "Max {n} areas per patient."
+        "maxAreas": "Max {n} areas per patient.",
+        "bookerCap": "The call center books at most {n} appointments in the window."
       }
     },
     "timeWindow": {
@@ -445,7 +449,10 @@
     "endsAfterClosing": "Ends after closing: the session would not finish before the last time slot ends.",
     "windowFull": "Time window full: fewer stations operate at this hour",
     "reservedForNewPatients": "Station held for new patients",
-    "overWindowMaxAreas": "Over this time window's max areas"
+    "overWindowMaxAreas": "Over this time window's max areas",
+    "windowBookerCapReached": "Window full for the call center: ask reception or a manager to book it.",
+    "windowBookerCapReachedNamed": "The {name} window ({from}–{to}) already has {booked} bookings, the most the call center can book. Ask reception or a manager to book it.",
+    "windowBookerCapReachedHours": "The {from}–{to} window already has {booked} bookings, the most the call center can book. Ask reception or a manager to book it."
   },
   "therapyPlanner": {
     "title": "Plan the day",
