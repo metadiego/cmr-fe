@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { listCalls } from "@/lib/api/callcenter";
+import { pbxParam, type CallcenterPbx } from "@/lib/comunicaciones/callcenter-dashboard";
 import { useResource } from "@/hooks/use-resource";
 import { Panel, EmptyState, LoadingPanel, ErrorState } from "@/components/kit/panel";
 import { CallcenterRecordingButton } from "./callcenter-recording-button";
@@ -12,18 +13,30 @@ function fmtTime(iso: string | null): string {
   return new Date(iso).toLocaleTimeString("es-PR", { hour: "2-digit", minute: "2-digit" });
 }
 
-// Handoff §1: the 3CX gets its own small panel, like the legacy screen — always today's 3CX calls,
-// independent of the main dashboard's "Central" selector above it.
-export function Callcenter3cxPanel({ from, refreshKey }: { from: string; refreshKey: number }) {
+const TITLE_KEY: Record<CallcenterPbx, string> = {
+  "ucm-bayamon": "todayPanelTitleUcm",
+  "3cx": "todayPanelTitle3cx",
+  all: "todayPanelTitleAll",
+};
+
+const TAG_KEY: Record<string, string> = {
+  "ucm-bayamon": "pbxUcm",
+  "3cx": "pbx3cx",
+};
+
+// Handoff "panel lateral sigue a la central": the panel used to always show 3CX, independent of the
+// dashboard's "Central" selector above it. Now it follows that selector — "Todas" shows both PBXs
+// and tags each row with its own.
+export function CallcenterTodayPanel({ from, pbx, refreshKey }: { from: string; pbx: CallcenterPbx; refreshKey: number }) {
   const t = useTranslations("callcenter");
-  const key = `${from}|${refreshKey}`;
-  const { state } = useResource(() => listCalls({ from, to: from, pbx: "3cx", limit: 50 }, null), [key]);
+  const key = `${from}|${pbx}|${refreshKey}`;
+  const { state } = useResource(() => listCalls({ from, to: from, pbx: pbxParam(pbx), limit: 50 }, null), [key]);
 
   return (
-    <Panel title={t("threecxTitle")}>
+    <Panel title={t(TITLE_KEY[pbx])}>
       {state.kind === "loading" && <LoadingPanel rows={3} />}
       {state.kind === "fail" && <ErrorState message={state.message} />}
-      {state.kind === "ok" && state.data.items.length === 0 && <EmptyState>{t("threecxEmpty")}</EmptyState>}
+      {state.kind === "ok" && state.data.items.length === 0 && <EmptyState>{t("todayPanelEmpty")}</EmptyState>}
       {state.kind === "ok" && state.data.items.length > 0 && (
         <ul className="divide-y">
           {state.data.items.map((c) => (
@@ -31,6 +44,7 @@ export function Callcenter3cxPanel({ from, refreshKey }: { from: string; refresh
               <span className="min-w-0">
                 <span className="block font-medium">
                   {fmtTime(c.startedAt)} · {c.address ? t(`direction.${c.address}`) : "—"}
+                  {pbx === "all" && TAG_KEY[c.pbx] && <> · {t(TAG_KEY[c.pbx])}</>}
                 </span>
                 <span className="block truncate text-muted-foreground">
                   {c.extension ?? "—"} · {c.from ?? "—"} → {c.toNumber ?? "—"} · {c.status}

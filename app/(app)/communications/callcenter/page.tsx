@@ -16,7 +16,7 @@ import { SegmentedControl } from "@/components/kit/segmented-control";
 import { LoadingPanel, ErrorState } from "@/components/kit/panel";
 import { CallcenterLagBanner } from "@/components/comunicaciones/callcenter/callcenter-lag-banner";
 import { CallcenterLivePanel } from "@/components/comunicaciones/callcenter/callcenter-live-panel";
-import { Callcenter3cxPanel } from "@/components/comunicaciones/callcenter/callcenter-3cx-panel";
+import { CallcenterTodayPanel } from "@/components/comunicaciones/callcenter/callcenter-today-panel";
 import { CallcenterPbxSelector } from "@/components/comunicaciones/callcenter/callcenter-pbx-selector";
 import { CallcenterStatsSection } from "@/components/comunicaciones/callcenter/callcenter-stats-section";
 import { CallcenterCallsTable } from "@/components/comunicaciones/callcenter/callcenter-calls-table";
@@ -37,7 +37,8 @@ export default function CallcenterPage() {
   const { from, to } = rangeKind === "range" ? { from: customFrom, to: customTo } : quickRange(rangeKind, new Date());
 
   // Default UCM Bayamón (handoff §1): it matches the legacy screen's own count exactly; "Todas" is
-  // today's prior combined behaviour. The 3CX panel below is independent of this — always 3CX, always today.
+  // today's prior combined behaviour. The side panel below follows this same selection (handoff
+  // "panel lateral sigue a la central") — it is always "today", unlike the main table above it.
   const [pbx, setPbx] = React.useState<CallcenterPbx>("ucm-bayamon");
   const [section, setSection] = React.useState<Section>("calls");
   const [refreshKey, setRefreshKey] = React.useState(0);
@@ -138,7 +139,7 @@ export default function CallcenterPage() {
         </div>
 
         <div className="space-y-4 lg:sticky lg:top-4 lg:self-start">
-          <Callcenter3cxPanel from={today.from} refreshKey={refreshKey} />
+          <CallcenterTodayPanel from={today.from} pbx={pbx} refreshKey={refreshKey} />
         </div>
       </div>
     </PageContainer>
