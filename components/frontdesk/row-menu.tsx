@@ -10,6 +10,8 @@ import { cancelarSesion, confirmSession, unconfirmSession } from "@/lib/api/fron
 import { noShowSession } from "@/lib/api/session-no-show";
 import { confirmToggle } from "@/lib/lifecycle/allowed-actions";
 import { useCan } from "@/hooks/use-can";
+import { useCanInCenter } from "@/hooks/use-can-in-center";
+import { SessionNumberDialog } from "@/components/frontdesk/session-number-dialog";
 import { ChangeLogSheet } from "@/components/change-log/change-log-sheet";
 import { cancelPatientDay, reopenPatientDay, reopenSession } from "@/lib/api/frontdesk-day";
 import { ApiError } from "@/lib/api/types";
@@ -60,6 +62,7 @@ export function RowMenu({
   day,
   onDone,
   onReparar,
+  sessionNumber,
 }: {
   /** The row's `allowedActions` (live Patient desk, cmr-be 4a): Cancel / not-served and Confirm /
    * Unconfirm follow it. null/undefined: today's rule (Cancel on any open session, no confirm). */
@@ -85,6 +88,9 @@ export function RowMenu({
   day: { sessionId: string; row: StagedRow; patientId?: string | null; date?: string | null; centerId?: string };
   onDone: () => void;
   onReparar: (payload: { reason: string; status?: string }) => void;
+  /** «Cambiar número de sesión» also here, where staff look first (Milka, 11-dec-2026, went to «Reparar»):
+   * the number the row shows now; omitted for a row with no session number column. */
+  sessionNumber?: { shown: string };
 }) {
   const t = useTranslations("frontdesk");
   const tRoot = useTranslations();
@@ -96,6 +102,9 @@ export function RowMenu({
   const [motivo, setMotivo] = React.useState("");
   const [estadoNuevo, setEstadoNuevo] = React.useState("");
   const [changesOpen, setChangesOpen] = React.useState(false); // «Historial de cambios» of this session
+  const [numberOpen, setNumberOpen] = React.useState(false);
+  const holdsUpdate = useCanInCenter("frontdesk.update", day.centerId);
+  const canChangeNumber = !!sessionNumber && !!holdsUpdate;
 
   // Reopen is offered only on a cancelled session of TODAY; the BE re-checks it (409 otherwise).
   const reopenable = canReopen(day.row, day.date, todayISO());
@@ -253,6 +262,11 @@ export function RowMenu({
               {t("cancelAll")}
             </DropdownMenuItem>
           )}
+          {canChangeNumber && (
+            <DropdownMenuItem onSelect={(e) => { e.preventDefault(); setNumberOpen(true); }}>
+              {t("sessionChange.dialogTitle")}
+            </DropdownMenuItem>
+          )}
           {canReparar && (
             <DropdownMenuItem onSelect={(e) => { e.preventDefault(); setMotivo(""); setEstadoNuevo(""); setRepararOpen(true); }}>
               {t("reparar")}
@@ -265,6 +279,17 @@ export function RowMenu({
           )}
         </DropdownMenuContent>
       </DropdownMenu>
+
+      {canChangeNumber && (
+        <SessionNumberDialog
+          open={numberOpen}
+          onOpenChange={setNumberOpen}
+          sessionId={day.sessionId}
+          shown={sessionNumber!.shown}
+          centerId={day.centerId}
+          onChanged={onDone}
+        />
+      )}
 
       <ChangeLogSheet
         open={changesOpen}

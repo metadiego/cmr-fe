@@ -674,6 +674,7 @@ export function FilaSesion({
           day={{ sessionId: fila.id, row: filaStaged, patientId: sesion?.patientId, date: sesion?.date, centerId: centro }}
           onDone={onChanged}
           onReparar={(payload) => run(() => repararSesion(fila.id, payload, centro))}
+          sessionNumber={"fd_sesiones" in fila ? { shown: String(fila["fd_sesiones"] ?? "—") } : undefined}
         />
         <FilaSesionModales
           fila={fila}

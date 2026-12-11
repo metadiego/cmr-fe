@@ -19,7 +19,7 @@ import { getMyCentros, type Centro } from "@/lib/api/centers";
 import { listAlmacenes, type Almacen, type Producto } from "@/lib/api/inventario";
 import { listProductosDeGrupo } from "@/lib/api/inventario-grupos";
 import { useResource } from "@/hooks/use-resource";
-import { useCan } from "@/hooks/use-can";
+import { useCanInCenter } from "@/hooks/use-can-in-center";
 import { legendMultiplicadores } from "@/lib/frontdesk/multiplicadores";
 import {
   transferTreatmentInvalid,
@@ -357,9 +357,12 @@ export function SesionesCell({
   onChanged?: () => void;
 }) {
   const t = useTranslations("frontdesk");
-  const { can } = useCan();
-  const puedeCorregir = can("frontdesk.disponibilidad.editar");
-  const canChangeNumber = !!sessionId && can("frontdesk.update");
+  // Permissions in the SESSION's center, not the top bar's: a receptionist whose top bar sits on another
+  // center (or «Ambos») holds no position there, and /auth/me then lists none of her frontdesk keys. That
+  // hid «Cambiar número de sesión» from Milka in Bayamón (11-dec-2026). The BE stays the authority.
+  const puedeCorregir = !!useCanInCenter("frontdesk.availability.edit", centro);
+  const holdsUpdate = useCanInCenter("frontdesk.update", centro);
+  const canChangeNumber = !!sessionId && !!holdsUpdate;
   const [changingNumber, setChangingNumber] = React.useState(false);
   const servicioId = servicio?.id;
   const [open, setOpen] = React.useState(false);
