@@ -65,7 +65,7 @@ function sheetHtml(result: BookingResult, items: BookingResultItem[], t: ReturnT
     center,
     heading: t("printHeading"),
     patientName: patient.name,
-    record: patient.record ? t("record", { n: patient.record }) : null,
+    record: patient.record ? t("recordTag", { n: patient.record }) : null,
     rows: items.map((i) => {
       const d = parseDayUTC(i.date);
       return {
@@ -135,7 +135,7 @@ export function BookingResultDialog({ result, onClose }: { result: BookingResult
             <DialogTitle className="text-lg">{title}</DialogTitle>
             <DialogDescription className="truncate">
               <span className="font-medium text-foreground">{patient.name}</span>
-              {patient.record && <> · {t("record", { n: patient.record })}</>}
+              {patient.record && <> · {t("recordTag", { n: patient.record })}</>}
               {center.name && <> · {center.name}</>}
             </DialogDescription>
           </div>

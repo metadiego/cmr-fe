@@ -7840,6 +7840,7 @@
       "printCallUs": "Si no puede asistir, llame al {phone}.",
       "printPrintedOn": "Impreso el {date}",
       "record": "Récord {n}",
+      "recordTag": "R#{n}",
       "movedFrom": "Antes: {date} · {time}",
       "movedFromDate": "Antes: {date}",
       "skippedHasService": "ya tiene este servicio ese día",
