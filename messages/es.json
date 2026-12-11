@@ -3407,6 +3407,17 @@
       "borradores": "{n} borradores",
       "anuladas": "{n} anuladas"
     },
+    "resumenPagos": {
+      "facturas": "Facturas",
+      "facturado": "Facturado",
+      "cobrado": "Cobrado",
+      "pendiente": "Pendiente",
+      "pagadas": "Pagadas",
+      "parciales": "Parciales",
+      "sinPago": "Sin pago",
+      "anuladas": "Anuladas",
+      "paymentsIn": "{pagos} pagos en {facturas} facturas"
+    },
     "live": "En vivo",
     "nuevaVentaEn": "Nueva venta en {centro}",
     "nuevaFacturaConsulta": "Nueva factura de consulta",

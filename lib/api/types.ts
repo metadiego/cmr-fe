@@ -5,10 +5,23 @@ export interface ApiMeta {
   timestamp: string;
   requestId: string;
   pagination?: { total: number; page: number; limit: number };
-  // Resumen del RANGO filtrado que el BE calcula server-side (mismos filtros que la lista):
-  // importe facturado, cuántas quedaron exentas (en cero) y cuántas cobradas. GET /facturas.
-  // Es la fuente de verdad del total del rango (no sumar la página). Handoff facturación-totales.
-  resumen?: { importe: number; exentas: number; cobradas: number };
+  // Resumen del RANGO filtrado que el BE calcula server-side (mismos filtros que la lista). GET /facturas.
+  // Es la fuente de verdad del total del rango (no sumar la página). Handoff facturación-totales,
+  // ampliado por cmr-be #880 (handoff resumen-de-pagos-en-la-lista-de-facturas): pagado/pendiente/
+  // pagadas/parciales/sinPago/anuladas/porFormaDePago, siempre sobre facturas vivas (sin borradores).
+  resumen?: {
+    facturas: number;
+    importe: number;
+    pagado: number;
+    pendiente: number;
+    pagadas: number;
+    parciales: number;
+    sinPago: number;
+    exentas: number;
+    anuladas: number;
+    cobradas: number;
+    porFormaDePago: { formaPagoId: string; nombre: string; facturas: number; pagos: number; monto: number }[];
+  };
   // Non-fatal warnings the BE attaches to a successful write (e.g. an
   // appointment created despite an overlap when the policy is "advertir").
   advertencias?: ApiWarning[];

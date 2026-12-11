@@ -3407,6 +3407,17 @@
       "borradores": "{n} drafts",
       "anuladas": "{n} voided"
     },
+    "resumenPagos": {
+      "facturas": "Invoices",
+      "facturado": "Billed",
+      "cobrado": "Collected",
+      "pendiente": "Pending",
+      "pagadas": "Paid",
+      "parciales": "Partial",
+      "sinPago": "Unpaid",
+      "anuladas": "Voided",
+      "paymentsIn": "{pagos} payments on {facturas} invoices"
+    },
     "live": "Live",
     "nuevaVentaEn": "New sale in {centro}",
     "nuevaFacturaConsulta": "New consultation invoice",

@@ -41,14 +41,31 @@ export async function getFacturasTablero(
   return apiFetch<FacturaTablero>(await oneCenterPath(`/invoices/board?${sp.toString()}`, choice), {}, tenantOf(choice));
 }
 
-// Summary of the filtered RANGE (server total, not the page's): importe/exentas/cobradas from the
-// `meta.resumen` of GET /invoices + the total count from `meta.pagination`. Same filters as the list, and
-// it sums the SAME clinics as the rows. `meta` is an OPAQUE bag: its keys stay in Spanish.
+// Summary of the filtered RANGE (server total, not the page's), from the `meta.resumen` of GET
+// /invoices + the total row count from `meta.pagination`. Same filters as the list, and it sums the
+// SAME clinics as the rows. `meta` is an OPAQUE bag: its keys stay in Spanish. cmr-be #880, handoff
+// resumen-de-pagos-en-la-lista-de-facturas: everything but `total` is over LIVE invoices only (no
+// drafts, no voided) — `anuladas` is its own count, apart from the rest.
+export interface FacturaFormaPagoResumen {
+  formaPagoId: string;
+  nombre: string;
+  facturas: number;
+  pagos: number;
+  monto: number;
+}
 export interface FacturasResumen {
+  facturas: number;
   importe: number;
+  pagado: number;
+  pendiente: number;
+  pagadas: number;
+  parciales: number;
+  sinPago: number;
   exentas: number;
+  anuladas: number;
   cobradas: number;
-  total: number; // invoices in the range (meta.pagination.total)
+  porFormaDePago: FacturaFormaPagoResumen[];
+  total: number; // raw row count in the range (meta.pagination.total): drafts and voided included
 }
 export async function getFacturasResumen(
   params: ListFacturasParams = {},
@@ -65,11 +82,26 @@ export async function getFacturasResumen(
   }
   const env = await apiFetchEnvelope<unknown>(await oneCenterPath(`/invoices?${sp.toString()}`, choice), {}, tenantOf(choice));
   const r = env.meta.resumen;
+  const n = (v: number | undefined) => Number(v ?? 0);
   return {
-    importe: Number(r?.importe ?? 0),
-    exentas: Number(r?.exentas ?? 0),
-    cobradas: Number(r?.cobradas ?? 0),
-    total: Number(env.meta.pagination?.total ?? 0),
+    facturas: n(r?.facturas),
+    importe: n(r?.importe),
+    pagado: n(r?.pagado),
+    pendiente: n(r?.pendiente),
+    pagadas: n(r?.pagadas),
+    parciales: n(r?.parciales),
+    sinPago: n(r?.sinPago),
+    exentas: n(r?.exentas),
+    anuladas: n(r?.anuladas),
+    cobradas: n(r?.cobradas),
+    porFormaDePago: (r?.porFormaDePago ?? []).map((p) => ({
+      formaPagoId: String(p.formaPagoId),
+      nombre: p.nombre,
+      facturas: n(p.facturas),
+      pagos: n(p.pagos),
+      monto: n(p.monto),
+    })),
+    total: n(env.meta.pagination?.total),
   };
 }
 

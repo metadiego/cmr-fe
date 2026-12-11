@@ -8,7 +8,6 @@ import { useTranslations } from "next-intl";
 import { getFacturasTablero, getFacturasResumen, editarCabeceraFactura, type FacturaTablero, type FacturaTableroColumna, type FacturaTableroFila, type FacturasResumen } from "@/lib/api/facturas";
 import { getOpciones, type Opcion } from "@/lib/api/tablero";
 import { invoiceListRange } from "@/lib/facturacion/search-range";
-import { countsAsSale } from "@/lib/facturacion/counts-as-sale";
 import { toastError } from "@/lib/api/errors";
 import { useResource } from "@/hooks/use-resource";
 import { useClinicFilter } from "@/hooks/use-clinic-filter";
@@ -25,7 +24,6 @@ import { Badge } from "@/components/ui/badge";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 import { TabsActions, useTabsActionsSlot } from "@/components/kit/tabs-actions-slot";
 import { DataTable, TableEmpty, TableError } from "@/components/ui/data-table";
-import { Skeleton } from "@/components/ui/skeleton";
 import { TableRowsSkeleton } from "@/components/kit/skeletons";
 import { DEFAULT_INVOICE_COLUMNS, invoiceColumnShape } from "@/lib/facturacion/invoice-board-defaults";
 import {
@@ -53,12 +51,11 @@ import {
 } from "@/components/ui/select";
 import { StaffSelectItems } from "@/components/kit/staff-options";
 import { FacturasFiltros, type FacturasFiltrosValue } from "@/components/facturacion/facturas-filtros";
+import { FacturasResumenPagos } from "@/components/facturacion/facturas-resumen-pagos";
 
 const ALL = "__all__";
 const ESTADOS = ["borrador", "emitida", "anulada", "devuelta_parcial", "devuelta_total"];
 const money = (v: unknown) => `$${Number(v ?? 0).toFixed(2)}`;
-// Montos grandes de la barra de totales: en-US con separador de miles (negocio USA/PR).
-const moneyBar = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 // Fecha LOCAL del navegador (Puerto Rico), no UTC: a las 20:00 PR ya es el día siguiente en UTC y la
 // pantalla mostraría el día equivocado. getFullYear/Month/Date usan la zona del navegador.
 function isoDay(d: Date) {
@@ -218,24 +215,9 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
     return cell(col.clave, fila[col.clave]);
   }
 
-  // Total de la PÁGINA: se suma de las filas que ya tenemos (no se le pide nada al BE). Exenta = la que
-  // quedó en cero. Como /tablero hoy trae todo el rango sin paginar, página y rango suelen coincidir →
-  // se muestra un solo total (repetir el mismo número confunde). Handoff facturación-totales.
-  // Un borrador no es una venta y una anulada no vale nada (handoff facturación-totales-solo-emitidas,
-  // owner 04-dic-2026): el conteo y las sumas de página van SOLO sobre lo que cuenta como venta.
-  const filasVenta = filas.filter((f) => countsAsSale(String(f.fac_estado ?? "")));
-  const paginaImporte = filasVenta.reduce((acc, f) => acc + Number(f.fac_total ?? 0), 0);
-  const paginaExentas = filasVenta.filter((f) => Number(f.fac_total ?? 0) <= 0).length;
-  const paginaCount = filasVenta.length;
+  // Drafts don't count as a sale, and the BE's resumen (cmr-be #880) deliberately excludes them: a
+  // small aside the range total doesn't otherwise show. Handoff resumen-de-pagos-en-lista-de-facturas.
   const paginaBorradores = filas.filter((f) => String(f.fac_estado ?? "") === "borrador").length;
-  const paginaAnuladas = filas.filter((f) => String(f.fac_estado ?? "") === "anulada").length;
-  // Etiqueta de "exentas" por pantalla: en consultas son cortesías; en general, 100% de descuento.
-  const labelExentas = esConsulta ? t("totales.cortesias") : t("totales.cienDescuento");
-  // "N facturas" del rango: SOLO lo emitido (resumen.total es meta.pagination.total, cuenta FILAS —
-  // incluye borradores y anuladas).
-  const resumenCount = resumen ? resumen.exentas + resumen.cobradas : paginaCount;
-  // ¿Página == rango? (sin resumen aún, o mismo conteo de ventas) → un solo total.
-  const totalUnico = !resumen || paginaCount === resumenCount;
   // The range total sums the clinics shown: say which (one by name, several by count) to whoever reads
   // more than one clinic.
   const totalScope = filter.showColumn ? rangeTotalScope(filter.choice, readable) : null;
@@ -333,55 +315,16 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
             )}
           </ListToolbar>
 
-          {/* Barra de totales: RANGO del servidor (meta.resumen) + PÁGINA sumada de las filas. Un solo
-              total si coinciden; dos niveles si hay paginación (página ≠ rango). No resta devoluciones
-              (regla contable del dueño: la devolución resta el día en que ocurre, no el mes facturado). */}
-          {loading && (
-            <div aria-hidden className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border bg-muted/30 px-3 py-2 text-sm">
-              <Skeleton className="my-0.5 h-4 w-20" />
-              <Skeleton className="my-0.5 h-4 w-72 max-w-full" />
-            </div>
-          )}
-          {state.kind === "ok" && filas.length > 0 && (
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border bg-muted/30 px-3 py-2 text-sm">
-              {totalScopeLabel && <span className="font-medium text-muted-foreground">{totalScopeLabel}:</span>}
-              {totalUnico ? (
-                <>
-                  <span className="font-semibold tabular-nums">{moneyBar.format(resumen?.importe ?? paginaImporte)}</span>
-                  <span className="text-muted-foreground">
-                    {t("totales.facturas", { n: resumenCount })}
-                    {" · "}
-                    <span className="tabular-nums">{resumen?.exentas ?? paginaExentas}</span> {labelExentas}
-                    {" · "}
-                    <span className="tabular-nums">{resumen?.cobradas ?? (paginaCount - paginaExentas)}</span> {t("totales.cobradas")}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="text-muted-foreground">{t("totales.pagina")}:</span>
-                  <span className="font-medium tabular-nums">{moneyBar.format(paginaImporte)}</span>
-                  <span className="text-muted-foreground tabular-nums">({paginaCount})</span>
-                  <span className="text-muted-foreground">·</span>
-                  <span className="text-muted-foreground">{t("totales.rango")}:</span>
-                  <span className="font-semibold tabular-nums">{moneyBar.format(resumen!.importe)}</span>
-                  <span className="text-muted-foreground">
-                    (<span className="tabular-nums">{resumenCount}</span> {t("totales.facturasN")},{" "}
-                    <span className="tabular-nums">{resumen!.exentas}</span> {labelExentas},{" "}
-                    <span className="tabular-nums">{resumen!.cobradas}</span> {t("totales.cobradas")})
-                  </span>
-                </>
-              )}
-              {/* Existen pero no suman: se muestran aparte, en gris (handoff facturación-totales-solo-emitidas). */}
-              {(paginaBorradores > 0 || paginaAnuladas > 0) && (
-                <span className="text-muted-foreground">
-                  {" · "}
-                  {paginaBorradores > 0 && <>{t("totales.borradores", { n: paginaBorradores })}</>}
-                  {paginaBorradores > 0 && paginaAnuladas > 0 && " · "}
-                  {paginaAnuladas > 0 && <>{t("totales.anuladas", { n: paginaAnuladas })}</>}
-                </span>
-              )}
-            </div>
-          )}
+          {/* Resumen de pagos del RANGO filtrado completo (meta.resumen, cmr-be #880), no solo la
+              página en pantalla. No resta devoluciones (regla contable del dueño: la devolución resta
+              el día en que ocurre, no el mes facturado). */}
+          <FacturasResumenPagos
+            resumen={resumen}
+            loading={loading || resumenRes.state.kind === "loading"}
+            esConsulta={esConsulta}
+            totalScopeLabel={totalScopeLabel}
+            borradores={paginaBorradores}
+          />
 
           <DataTable fill>
             <TableHeader>
