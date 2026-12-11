@@ -127,19 +127,19 @@ export interface ListFacturasParams {
   to?: string; // YYYY-MM-DD
   patientId?: string;
   context?: "general" | "consulta"; // general excluye consultas médicas; omitido = todas (valor inválido → 400)
+  // cmr-be #879, filtros-de-facturas: combinables entre sí y con fecha/centro, solo reducen resultados.
+  userId?: string; doctorId?: string; sourceId?: string; // "referido" = catálogo de medios (listMedios)
+  record?: string; // récord del paciente, coincidencia exacta
 }
 export function listFacturas(
   params: ListFacturasParams = {},
   centroId?: string,
 ): Promise<Paginated<Factura>> {
-  const { page = 1, limit = 20, q, status, from, to, patientId, context } = params;
+  const { page = 1, limit = 20, q, record, ...rest } = params;
   const sp = new URLSearchParams({ page: String(page), limit: String(limit) });
   if (q?.trim()) sp.set("q", q.trim());
-  if (status) sp.set("status", status);
-  if (from) sp.set("from", from);
-  if (to) sp.set("to", to);
-  if (patientId) sp.set("patientId", patientId);
-  if (context) sp.set("context", context);
+  if (record?.trim()) sp.set("medicalRecordNumber", record.trim());
+  for (const [k, v] of Object.entries(rest)) if (v) sp.set(k, String(v));
   return apiFetchPaged<Factura>(`/invoices?${sp.toString()}`, {}, centroId);
 }
 

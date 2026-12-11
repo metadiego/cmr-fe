@@ -33,13 +33,11 @@ export async function getFacturasTablero(
   params: ListFacturasParams = {},
   choice?: CenterChoice,
 ): Promise<FacturaTablero> {
-  const { page = 1, limit = 20, q, status, from, to, context } = params;
+  const { page = 1, limit = 20, q, record, ...rest } = params;
   const sp = new URLSearchParams({ page: String(page), limit: String(limit) });
   if (q?.trim()) sp.set("q", q.trim());
-  if (status) sp.set("status", status);
-  if (from) sp.set("from", from);
-  if (to) sp.set("to", to);
-  if (context) sp.set("context", context);
+  if (record?.trim()) sp.set("medicalRecordNumber", record.trim());
+  for (const [k, v] of Object.entries(rest)) if (v) sp.set(k, String(v));
   return apiFetch<FacturaTablero>(await oneCenterPath(`/invoices/board?${sp.toString()}`, choice), {}, tenantOf(choice));
 }
 
@@ -56,14 +54,15 @@ export async function getFacturasResumen(
   params: ListFacturasParams = {},
   choice?: CenterChoice,
 ): Promise<FacturasResumen> {
-  const { q, status, from, to, context } = params;
-  // limit=1: only the meta (summary + total) matters.
+  const { q, record } = params;
+  // limit=1: only the meta (summary + total) matters — page/limit from params are ignored on purpose.
   const sp = new URLSearchParams({ page: "1", limit: "1" });
   if (q?.trim()) sp.set("q", q.trim());
-  if (status) sp.set("status", status);
-  if (from) sp.set("from", from);
-  if (to) sp.set("to", to);
-  if (context) sp.set("context", context);
+  if (record?.trim()) sp.set("medicalRecordNumber", record.trim());
+  for (const [k, v] of Object.entries(params)) {
+    if (k === "page" || k === "limit" || k === "q" || k === "record") continue;
+    if (v) sp.set(k, String(v));
+  }
   const env = await apiFetchEnvelope<unknown>(await oneCenterPath(`/invoices?${sp.toString()}`, choice), {}, tenantOf(choice));
   const r = env.meta.resumen;
   return {

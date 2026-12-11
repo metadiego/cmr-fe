@@ -3315,6 +3315,16 @@
     "verTodo": "All dates",
     "hoyBtn": "Today",
     "emptyHoy": "No billing recorded today.",
+    "filtros": {
+      "user": "User",
+      "allUsers": "All users",
+      "doctor": "Doctor",
+      "allDoctors": "All doctors",
+      "source": "Referral",
+      "allSources": "All referrals",
+      "record": "Record",
+      "patient": "Search patient…"
+    },
     "actions": {
       "menu": "Actions",
       "view": "View / print",

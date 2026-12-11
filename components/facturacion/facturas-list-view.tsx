@@ -52,6 +52,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { StaffSelectItems } from "@/components/kit/staff-options";
+import { FacturasFiltros, type FacturasFiltrosValue } from "@/components/facturacion/facturas-filtros";
 
 const ALL = "__all__";
 const ESTADOS = ["borrador", "emitida", "anulada", "devuelta_parcial", "devuelta_total"];
@@ -101,6 +102,15 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
   const [estado, setEstado] = React.useState(params.get("estado") ?? "");
   const [desde, setDesde] = React.useState(params.get("desde") ?? hoy);
   const [hasta, setHasta] = React.useState(params.get("hasta") ?? hoy);
+  // Handoff filtros-de-facturas: usuario/paciente/récord/médico/referido, combinables con lo de arriba.
+  const [filtros, setFiltros] = React.useState<FacturasFiltrosValue>(() => ({
+    userId: params.get("usuario") ?? "",
+    doctorId: params.get("medico") ?? "",
+    sourceId: params.get("medio") ?? "",
+    record: params.get("record") ?? "",
+    patient: params.get("pacienteId") ? { id: params.get("pacienteId")!, name: params.get("pacienteNombre") ?? "" } : null,
+  }));
+  const onFiltrosChange = React.useCallback((patch: Partial<FacturasFiltrosValue>) => setFiltros((f) => ({ ...f, ...patch })), []);
   // A search looks in every date (lib/facturacion/search-range.ts); the range applies only without one.
   const rango = invoiceListRange(q, desde, hasta);
   const rangoEsHoy = !rango.allDates && desde === hoy && hasta === hoy;
@@ -111,24 +121,45 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
     if (estado) sp.set("estado", estado);
     if (desde) sp.set("desde", desde);
     if (hasta) sp.set("hasta", hasta);
+    if (filtros.userId) sp.set("usuario", filtros.userId);
+    if (filtros.doctorId) sp.set("medico", filtros.doctorId);
+    if (filtros.sourceId) sp.set("medio", filtros.sourceId);
+    if (filtros.record) sp.set("record", filtros.record);
+    if (filtros.patient) {
+      sp.set("pacienteId", filtros.patient.id);
+      sp.set("pacienteNombre", filtros.patient.name);
+    }
     const qs = sp.toString();
     router.replace(qs ? `?${qs}` : "?", { scroll: false });
-  }, [q, estado, desde, hasta, router]);
+  }, [q, estado, desde, hasta, filtros, router]);
 
   // Every clinic where the person reads invoices, narrowed by the filter (clinic-read-scope). No screen
   // clinic any more: each row carries its own, and every action on a row runs in the ROW's clinic.
   const filter = useClinicFilter("factura.read");
   const readable = React.useMemo(() => filter.centers.map((c) => c.id), [filter.centers]);
+  const filterClinicIds = filter.choice ?? readable;
+  const facturasParams = {
+    q,
+    status: estado,
+    from: rango.from,
+    to: rango.to,
+    context: contexto,
+    userId: filtros.userId || undefined,
+    doctorId: filtros.doctorId || undefined,
+    sourceId: filtros.sourceId || undefined,
+    record: filtros.record || undefined,
+    patientId: filtros.patient?.id,
+  };
   const { state, refresh } = useResource<FacturaTablero>(
-    () => getFacturasTablero({ q, status: estado, from: rango.from, to: rango.to, context: contexto }, filter.choice),
-    [q, estado, desde, hasta, filter.choiceKey, contexto],
+    () => getFacturasTablero(facturasParams, filter.choice),
+    [q, estado, desde, hasta, filtros, filter.choiceKey, contexto],
   );
 
   // Summary of the RANGE (server total): same filters and the same clinics as the list. The list paints
   // /invoices/board (resolved rows, no summary) → this is the only one with importe/exentas/cobradas.
   const resumenRes = useResource<FacturasResumen>(
-    () => getFacturasResumen({ q, status: estado, from: rango.from, to: rango.to, context: contexto }, filter.choice),
-    [q, estado, desde, hasta, filter.choiceKey, contexto],
+    () => getFacturasResumen(facturasParams, filter.choice),
+    [q, estado, desde, hasta, filtros, filter.choiceKey, contexto],
   );
   const resumen = resumenRes.state.kind === "ok" ? resumenRes.state.data : null;
 
@@ -280,6 +311,7 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
             </Select>
             <DatePicker value={desde} onChange={setDesde} aria-label={t("from")} className="h-8 w-[150px]" clearable />
             <DatePicker value={hasta} onChange={setHasta} aria-label={t("to")} className="h-8 w-[150px]" clearable />
+            <FacturasFiltros clinicIds={filterClinicIds} value={filtros} onChange={onFiltrosChange} />
             {rango.allDates ? (
               <span className="inline-flex items-center rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
                 {t("searchAllDates")}

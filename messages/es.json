@@ -3315,6 +3315,16 @@
     "verTodo": "Todas las fechas",
     "hoyBtn": "Hoy",
     "emptyHoy": "No hay facturación registrada hoy.",
+    "filtros": {
+      "user": "Usuario",
+      "allUsers": "Todos los usuarios",
+      "doctor": "Médico",
+      "allDoctors": "Todos los médicos",
+      "source": "Referido",
+      "allSources": "Todos los referidos",
+      "record": "Récord",
+      "patient": "Buscar paciente…"
+    },
     "actions": {
       "menu": "Acciones",
       "view": "Ver / imprimir",

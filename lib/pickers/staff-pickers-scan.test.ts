@@ -89,6 +89,7 @@ type Exemption = {
 const NOT_BY_FUNCTION: Readonly<Record<string, Exemption>> = {
   "app/(app)/configuration/staff/page.tsx": { kind: "not-a-picker", reason: "the staff list screen itself" },
   "components/change-log/change-log-screen.tsx": { kind: "all-staff", reason: "«who changed it» filter: anyone can change data" },
+  "components/facturacion/facturas-filtros.tsx": { kind: "all-staff", reason: "«usuario» filter: who created/charged it, anyone can bill" },
   "components/change-log/change-log-list.tsx": { kind: "not-a-picker", reason: "names of the log's actors" },
   "components/frontdesk/en-terapia-sin-asistir-banner.tsx": { kind: "not-a-picker", reason: "names of who left the sessions" },
   "components/admin/invite-dialog.tsx": { kind: "all-staff", reason: "links a login to ANY staff record without one" },
