@@ -5139,7 +5139,14 @@
       "total": "Total",
       "paid": "Paid",
       "pending": "Pending",
-      "empty": "No pending invoices."
+      "empty": "No pending invoices.",
+      "closeTitle": "What's missing to close the day",
+      "noSheet": "{name} ({division}) collected {expected} in cash and never opened their sheet.",
+      "notCounted": "{name} ({division}) didn't count their drawer: it should have {expected} in cash plus the {fund} fund.",
+      "doesNotBalance": "{name} ({division}) counted {counted}; should have had {total} (fund {fund} + cash {expected}). {shortfall}.",
+      "notSigned": "{name} ({division}) didn't sign their sheet.",
+      "short": "Short {amount}",
+      "over": "Over {amount}"
     },
     "applyOpening": "Apply",
     "detalle": {

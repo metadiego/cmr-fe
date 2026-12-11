@@ -5139,7 +5139,14 @@
       "total": "Total",
       "paid": "Pagado",
       "pending": "Pendiente",
-      "empty": "No hay facturas pendientes."
+      "empty": "No hay facturas pendientes.",
+      "closeTitle": "Lo que falta para cerrar el día",
+      "noSheet": "{name} ({division}) cobró {expected} en efectivo y no abrió su cuadre.",
+      "notCounted": "{name} ({division}) no contó su caja: debe tener {expected} en efectivo más {fund} de fondo.",
+      "doesNotBalance": "{name} ({division}) contó {counted}; debía {total} (fondo {fund} + efectivo {expected}). {shortfall}.",
+      "notSigned": "{name} ({division}) no firmó su cuadre.",
+      "short": "Faltan {amount}",
+      "over": "Sobran {amount}"
     },
     "applyOpening": "Aplicar",
     "detalle": {
