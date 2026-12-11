@@ -1,6 +1,6 @@
 import type { Cita } from "../../api/citas.ts";
 import type { Sesion } from "../../api/frontdesk.ts";
-import { LIVE, rowInGroups } from "../../lifecycle/stage-groups.ts";
+import { LIVE, SHOWED_UP, rowInGroups } from "../../lifecycle/stage-groups.ts";
 import { stageLabel, type StageLabel } from "../../lifecycle/stage-labels.ts";
 import { normalizeTime } from "./availability.ts";
 
@@ -18,6 +18,8 @@ export interface PatientAppointment {
   isLive: boolean;
   /** A medical row moved to another date (group `rescheduled`): its successor carries it forward. */
   rescheduled: boolean;
+  /** The patient arrived (waiting/triage/in consult/in therapy) or was already seen (done). */
+  showedUp: boolean;
   /** The status label, from the stage (`lifecycle.label.*`); null for an unknown status, shown raw. */
   stageLabel: StageLabel | null;
   /** The appointment's own center: the tenant (X-Tenant-ID) for its cancel and move. */
@@ -35,6 +37,7 @@ export function fromCita(c: Cita): PatientAppointment {
     withLabel: c.doctorName ?? null,
     isLive: rowInGroups("medical", c, LIVE.medical),
     rescheduled: rowInGroups("medical", c, ["rescheduled"]),
+    showedUp: rowInGroups("medical", c, SHOWED_UP.medical),
     stageLabel: stageLabel("medical", c),
     centerId: c.clinicId ?? null,
   };
@@ -53,6 +56,7 @@ export function fromSesion(s: Sesion): PatientAppointment {
     withLabel: null,
     isLive: rowInGroups("therapy", s, LIVE.therapy),
     rescheduled: false, // therapy has no rescheduled stage
+    showedUp: rowInGroups("therapy", s, SHOWED_UP.therapy),
     stageLabel: stageLabel("therapy", s),
     centerId: s.clinicId ?? null,
   };
@@ -101,14 +105,15 @@ export interface RailActions {
  *   medical edit (PUT): citas.update.
  * - service cancel (POST …/sessions/:id/cancel): frontdesk.create AND frontdesk.update;
  *   service move (PATCH …/agenda): frontdesk.update. Services have no edit here.
- * Past appointments and today's that already started offer nothing.
+ * Past appointments offer nothing. Today's that already started offer nothing ONLY once the patient
+ * showed up (arrived or done) — one still pending or confirmed has not been missed, it can still move.
  */
 export function railActions(
   a: PatientAppointment,
   opts: { past: boolean; can: (permission: string) => boolean; todayIso: string; nowTime: string },
 ): RailActions {
   const none = { move: false, edit: false, cancel: false };
-  if (opts.past || startedToday(a, opts.todayIso, opts.nowTime)) return none;
+  if (opts.past || (a.showedUp && startedToday(a, opts.todayIso, opts.nowTime))) return none;
   const { can } = opts;
   if (a.kind === "medical") {
     const update = can("citas.update");

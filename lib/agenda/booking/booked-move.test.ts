@@ -14,6 +14,7 @@ const row = (p: Partial<PatientAppointment>): PatientAppointment => ({
   withLabel: null,
   isLive: true,
   rescheduled: false,
+  showedUp: false,
   stageLabel: null,
   centerId: "bay",
   ...p,
@@ -70,7 +71,7 @@ test("a consultation needs appointments.create AND .update there (the rail's rul
   )
 })
 
-test("past days and today's started rows stay read-only", () => {
+test("past days stay read-only; today's started row only once the patient showed up", () => {
   const held = { "frontdesk.update": ["bay"] }
   assert.equal(
     canMoveBooked(
@@ -82,9 +83,21 @@ test("past days and today's started rows stay read-only", () => {
     ),
     false
   )
+  // Not shown up (still pending/confirmed): the hour already passed, but it was never missed
+  // (cmr-be owner report, 11-dic-2026 — a today row with no arrival still moves).
   assert.equal(
     canMoveBooked(
       row({ date: "2026-12-01", time: "09:00" }),
+      held,
+      undefined,
+      "2026-12-01",
+      "10:00"
+    ),
+    true
+  )
+  assert.equal(
+    canMoveBooked(
+      row({ date: "2026-12-01", time: "09:00", showedUp: true, status: "en_terapia" }),
       held,
       undefined,
       "2026-12-01",
