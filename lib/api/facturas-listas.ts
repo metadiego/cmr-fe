@@ -105,6 +105,40 @@ export async function getFacturasResumen(
   };
 }
 
+// Filter options NARROWED to who/what actually has invoices in this range (cmr-be #881, handoff
+// filtros-solo-con-lo-que-hay): the list's Usuario/Médico/Referido/Estado selectors stop offering
+// someone with zero invoices here, and show the count next to the name. Same filters as the list
+// (desde/hasta/contexto are the BE's own Spanish param names on this one endpoint, unlike the rest of
+// /invoices which is English); re-fetched on every range/clinic/tab change.
+export interface FacturaFilterOption {
+  id: string;
+  name: string | null;
+  invoices: number;
+}
+export interface FacturaFilterStatusOption {
+  status: string;
+  invoices: number;
+}
+export interface FacturasFilterOptions {
+  users: FacturaFilterOption[];
+  doctors: FacturaFilterOption[];
+  sources: FacturaFilterOption[];
+  statuses: FacturaFilterStatusOption[];
+}
+export async function getFacturasFilterOptions(
+  params: { desde?: string; hasta?: string; contexto: "general" | "consulta" },
+  choice?: CenterChoice,
+): Promise<FacturasFilterOptions> {
+  const sp = new URLSearchParams({ contexto: params.contexto });
+  if (params.desde) sp.set("desde", params.desde);
+  if (params.hasta) sp.set("hasta", params.hasta);
+  return apiFetch<FacturasFilterOptions>(
+    await oneCenterPath(`/billing/reports/filter-options?${sp.toString()}`, choice),
+    {},
+    tenantOf(choice),
+  );
+}
+
 // GLOBAL refund list, paged + filters. Each row = DevolucionEntity (invoiceNumber included) with its
 // clinic (`clinicId`, `clinicName`).
 export interface ListDevolucionesParams {

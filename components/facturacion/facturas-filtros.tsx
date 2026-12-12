@@ -4,20 +4,15 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { buscarPaciente, type PacienteBusqueda } from "@/lib/api/facturas";
-import { listPersonalAll, listStaffByFunction, type PersonalEnAlcance } from "@/lib/api/personal";
-import { listMedios, type MedioFacturacion } from "@/lib/api/facturacion-config";
-import { useResource } from "@/hooks/use-resource";
+import type { FacturaFilterOption, FacturasFilterOptions } from "@/lib/api/facturas-listas";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { StaffSelectItems } from "@/components/kit/staff-options";
 
 const ALL = "__all__";
 
-/** A filter's own selection isn't a saved record field, but still needs its name shown even once the
- *  loaded roster no longer carries it (narrowed centers) — same `current` contract as a record picker. */
-function currentFor(id: string, items: readonly PersonalEnAlcance[]): { value: string; label: string } | null {
-  return id ? { value: id, label: items.find((s) => s.id === id)?.name ?? id } : null;
+function optionLabel(o: FacturaFilterOption): string {
+  return `${o.name ?? "—"} (${o.invoices})`;
 }
 
 export type FacturasFiltrosValue = {
@@ -33,38 +28,24 @@ function patientLabel(p: PacienteBusqueda): string {
 }
 
 // Handoff filtros-de-facturas (owner, 11-dic-2026): usuario/paciente/récord/médico/referido, en la
-// misma barra que estado y fecha (ya en facturas-list-view.tsx), combinables entre sí.
+// misma barra que estado y fecha (ya en facturas-list-view.tsx), combinables entre sí. Handoff
+// filtros-solo-con-lo-que-hay (cmr-be #881, owner 11-dic-2026): usuario/médico/referido ya no listan
+// TODO el personal/catálogo — el padre trae solo quienes tienen facturas en este rango, con su conteo
+// (options null mientras carga); si la selección actual no está en las opciones nuevas (cambio de
+// pestaña o de fecha), el padre la limpia, no esta vista.
 export function FacturasFiltros({
-  clinicIds,
+  options,
   value,
   onChange,
 }: {
-  clinicIds: string[];
+  options: FacturasFilterOptions | null;
   value: FacturasFiltrosValue;
   onChange: (patch: Partial<FacturasFiltrosValue>) => void;
 }) {
   const t = useTranslations("facturacionList.filtros");
-  const clinicsKey = clinicIds.join(",");
-
-  // «Usuario»: quien creó o cobró la factura — CUALQUIER personal, no un rol (como el filtro «quién
-  // cambió» de change-log-screen.tsx: exención RAW_STAFF_READ en lib/pickers/staff-pickers-scan.test.ts).
-  const staffRes = useResource(() => listPersonalAll({}, clinicIds), [clinicsKey]);
-  const staff: PersonalEnAlcance[] = staffRes.state.kind === "ok" ? staffRes.state.data : [];
-
-  // «Médico»: por función, como cualquier picker de médicos (listStaffByFunction).
-  const doctorsRes = useResource(() => listStaffByFunction("doctor", clinicIds), [clinicsKey]);
-  const doctors: PersonalEnAlcance[] = doctorsRes.state.kind === "ok" ? doctorsRes.state.data : [];
-
-  // «Referido»: catálogo de medios, por centro (lib/api/facturacion-config.ts); se unen y deduplican
-  // los de cada centro visible — igual que las opciones de columna más abajo en facturas-list-view.tsx.
-  const mediosRes = useResource(async () => {
-    if (clinicIds.length === 0) return [];
-    const lists = await Promise.all(clinicIds.map((c) => listMedios(c)));
-    const byId = new Map<string, MedioFacturacion>();
-    for (const list of lists) for (const m of list) byId.set(m.id, m);
-    return [...byId.values()];
-  }, [clinicsKey]);
-  const medios = mediosRes.state.kind === "ok" ? mediosRes.state.data : [];
+  const users = options?.users ?? [];
+  const doctorOptions = options?.doctors ?? [];
+  const sources = options?.sources ?? [];
 
   const [q, setQ] = React.useState("");
   const [found, setFound] = React.useState<PacienteBusqueda[]>([]);
@@ -81,26 +62,26 @@ export function FacturasFiltros({
   return (
     <>
       <Select value={value.userId || ALL} onValueChange={(v) => onChange({ userId: v === ALL ? "" : v })}>
-        <SelectTrigger size="sm" className="h-8 w-[160px]"><SelectValue placeholder={t("user")} /></SelectTrigger>
+        <SelectTrigger size="sm" className="h-8 w-[180px]"><SelectValue placeholder={t("user")} /></SelectTrigger>
         <SelectContent>
           <SelectItem value={ALL}>{t("allUsers")}</SelectItem>
-          <StaffSelectItems items={staff} value={(s) => s.id} label={(s) => s.name} afterOtherItems current={currentFor(value.userId, staff)} />
+          {users.map((u) => <SelectItem key={u.id} value={u.id}>{optionLabel(u)}</SelectItem>)}
         </SelectContent>
       </Select>
 
       <Select value={value.doctorId || ALL} onValueChange={(v) => onChange({ doctorId: v === ALL ? "" : v })}>
-        <SelectTrigger size="sm" className="h-8 w-[160px]"><SelectValue placeholder={t("doctor")} /></SelectTrigger>
+        <SelectTrigger size="sm" className="h-8 w-[180px]"><SelectValue placeholder={t("doctor")} /></SelectTrigger>
         <SelectContent>
           <SelectItem value={ALL}>{t("allDoctors")}</SelectItem>
-          <StaffSelectItems items={doctors} value={(s) => s.id} label={(s) => s.name} afterOtherItems current={currentFor(value.doctorId, doctors)} />
+          {doctorOptions.map((d) => <SelectItem key={d.id} value={d.id}>{optionLabel(d)}</SelectItem>)}
         </SelectContent>
       </Select>
 
       <Select value={value.sourceId || ALL} onValueChange={(v) => onChange({ sourceId: v === ALL ? "" : v })}>
-        <SelectTrigger size="sm" className="h-8 w-[160px]"><SelectValue placeholder={t("source")} /></SelectTrigger>
+        <SelectTrigger size="sm" className="h-8 w-[180px]"><SelectValue placeholder={t("source")} /></SelectTrigger>
         <SelectContent>
           <SelectItem value={ALL}>{t("allSources")}</SelectItem>
-          {medios.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
+          {sources.map((s) => <SelectItem key={s.id} value={s.id}>{optionLabel(s)}</SelectItem>)}
         </SelectContent>
       </Select>
 

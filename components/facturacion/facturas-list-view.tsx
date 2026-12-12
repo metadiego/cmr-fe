@@ -5,7 +5,17 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-import { getFacturasTablero, getFacturasResumen, editarCabeceraFactura, type FacturaTablero, type FacturaTableroColumna, type FacturaTableroFila, type FacturasResumen } from "@/lib/api/facturas";
+import {
+  getFacturasTablero,
+  getFacturasResumen,
+  getFacturasFilterOptions,
+  editarCabeceraFactura,
+  type FacturaTablero,
+  type FacturaTableroColumna,
+  type FacturaTableroFila,
+  type FacturasResumen,
+  type FacturasFilterOptions,
+} from "@/lib/api/facturas";
 import { getOpciones, type Opcion } from "@/lib/api/tablero";
 import { invoiceListRange } from "@/lib/facturacion/search-range";
 import { toastError } from "@/lib/api/errors";
@@ -134,7 +144,6 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
   // clinic any more: each row carries its own, and every action on a row runs in the ROW's clinic.
   const filter = useClinicFilter("factura.read");
   const readable = React.useMemo(() => filter.centers.map((c) => c.id), [filter.centers]);
-  const filterClinicIds = filter.choice ?? readable;
   const facturasParams = {
     q,
     status: estado,
@@ -159,6 +168,26 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
     [q, estado, desde, hasta, filtros, filter.choiceKey, contexto],
   );
   const resumen = resumenRes.state.kind === "ok" ? resumenRes.state.data : null;
+
+  // Handoff filtros-solo-con-lo-que-hay (cmr-be #881): Usuario/Médico/Referido/Estado narrowed to
+  // whoever has invoices in THIS range, clinics and contexto (not the search text or the other
+  // filters — picking a doctor shouldn't shrink the user list and vice versa).
+  const filterOptionsRes = useResource<FacturasFilterOptions>(
+    () => getFacturasFilterOptions({ desde: rango.from, hasta: rango.to, contexto }, filter.choice),
+    [rango.from, rango.to, filter.choiceKey, contexto],
+  );
+  const filterOptions = filterOptionsRes.state.kind === "ok" ? filterOptionsRes.state.data : null;
+  // A value no longer among the fresh options (changed tab/date since it was picked) would otherwise
+  // leave the list silently empty with no explanation (the bug the handoff opened on) — clear it instead.
+  React.useEffect(() => {
+    if (!filterOptions) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing selections against options that just arrived from the server
+    if (filtros.userId && !filterOptions.users.some((u) => u.id === filtros.userId)) onFiltrosChange({ userId: "" });
+    if (filtros.doctorId && !filterOptions.doctors.some((d) => d.id === filtros.doctorId)) onFiltrosChange({ doctorId: "" });
+    if (filtros.sourceId && !filterOptions.sources.some((s) => s.id === filtros.sourceId)) onFiltrosChange({ sourceId: "" });
+    if (estado && !filterOptions.statuses.some((s) => s.status === estado)) setEstado("");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only react to the OPTIONS changing, not to the values this clears
+  }, [filterOptions]);
 
   // Live: the BE publishes invoice events (issued, paid, …) on each clinic's SSE bus; we listen to every
   // clinic shown. Any event refreshes the list and its range total in place.
@@ -288,12 +317,20 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
               <SelectTrigger size="sm" className="w-[170px]"><SelectValue placeholder={t("allStates")} /></SelectTrigger>
               <SelectContent>
                 <SelectItem value={ALL}>{t("allStates")}</SelectItem>
-                {ESTADOS.map((e) => <SelectItem key={e} value={e}>{t(`estado.${e}`)}</SelectItem>)}
+                {/* Handoff filtros-solo-con-lo-que-hay: solo estados con facturas en este rango, con conteo.
+                    Mientras carga, la lista completa sin conteo (nunca "(0)" engañoso). */}
+                {filterOptions
+                  ? filterOptions.statuses.map((s) => (
+                      <SelectItem key={s.status} value={s.status}>
+                        {t(`estado.${s.status}`)} ({s.invoices})
+                      </SelectItem>
+                    ))
+                  : ESTADOS.map((e) => <SelectItem key={e} value={e}>{t(`estado.${e}`)}</SelectItem>)}
               </SelectContent>
             </Select>
             <DatePicker value={desde} onChange={setDesde} aria-label={t("from")} className="h-8 w-[150px]" clearable />
             <DatePicker value={hasta} onChange={setHasta} aria-label={t("to")} className="h-8 w-[150px]" clearable />
-            <FacturasFiltros clinicIds={filterClinicIds} value={filtros} onChange={onFiltrosChange} />
+            <FacturasFiltros options={filterOptions} value={filtros} onChange={onFiltrosChange} />
             {rango.allDates ? (
               <span className="inline-flex items-center rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
                 {t("searchAllDates")}
