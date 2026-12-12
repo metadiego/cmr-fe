@@ -50,6 +50,10 @@ const UNRELATED_ENUMS: Readonly<Record<string, { hits: number; reason: string }>
     hits: 1,
     reason: "message key of the unpaid amount ('pendiente'), money, not a visit",
   },
+  "components/facturacion/facturas-resumen-pagos.tsx": {
+    hits: 1,
+    reason: "stat key of the unpaid amount ('pendiente'), money, not a visit",
+  },
   // 2-dec: rebuilt for cmr-be #818 (5 hits: pending/cancel checks of the stock transfer).
   "components/inventario/transferencias/transferencia-recibir.tsx": {
     hits: 5,
