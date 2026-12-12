@@ -8,7 +8,7 @@ export const AUTO_ACCEPT_FAILED = "TRANSFER_AUTO_ACCEPT_FAILED"
 
 export type TransferOutcome = "applied" | "pending" | "autoAcceptFailed"
 
-type Warning = { code?: string | null }
+type Warning = { code?: string | null; reason?: unknown }
 
 /** One transfer (or a batch: any pending one makes the batch pending). */
 export function transferOutcome(
@@ -17,4 +17,10 @@ export function transferOutcome(
 ): TransferOutcome {
   if (warnings?.some((w) => w?.code === AUTO_ACCEPT_FAILED)) return "autoAcceptFailed"
   return statuses.some((s) => s === "pendiente") ? "pending" : "applied"
+}
+
+/** The cause the BE gives with TRANSFER_AUTO_ACCEPT_FAILED (`reason`), shown under the notice; null if none. */
+export function autoAcceptFailedReason(warnings: Warning[] | null | undefined): string | null {
+  const w = warnings?.find((x) => x?.code === AUTO_ACCEPT_FAILED)
+  return typeof w?.reason === "string" && w.reason.trim() ? w.reason.trim() : null
 }

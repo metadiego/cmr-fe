@@ -30,7 +30,7 @@ import {
 } from "@/lib/facturacion/transfer-many-missing";
 import { ApiError } from "@/lib/api/types";
 import { apiErrorLabel, toastError } from "@/lib/api/errors";
-import { transferOutcome } from "@/lib/transfers/transfer-outcome";
+import { autoAcceptFailedReason, transferOutcome } from "@/lib/transfers/transfer-outcome";
 import { callIfPermitted } from "@/lib/rbac/call-if-permitted";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
@@ -240,7 +240,7 @@ export function FichaTransferirTratamiento({
         // destination decides, and «aplicada» means done now. A failed auto-accept is a notice, not an error.
         const outcome = transferOutcome([out.status], out.warnings);
         const pending = outcome !== "applied";
-        if (outcome === "autoAcceptFailed") toast.warning(tRoot("transfers.autoAcceptFailed"));
+        if (outcome === "autoAcceptFailed") toast.warning(tRoot("transfers.autoAcceptFailed"), { description: autoAcceptFailedReason(out.warnings) ?? undefined });
         else toast.success(tRoot(pending ? "patients.centerTransfer.requested" : "patients.centerTransfer.done", { center, record: confirmedRecord(out.chart) ?? "—" }), {
           action: !pending && out.chart.id
             ? { label: tRoot("patients.centerTransfer.openChart"), onClick: () => window.location.assign(`/patients/${out.chart.id}`) }
@@ -277,7 +277,7 @@ export function FichaTransferirTratamiento({
         const outcome = transferOutcome((r.transferencias ?? []).map((x) => x.status), r.warnings);
         const n = r.transferencias?.length ?? checkedCount;
         const patient = destPatient ? patientName(destPatient) : "";
-        if (outcome === "autoAcceptFailed") toast.warning(tRoot("transfers.autoAcceptFailed"));
+        if (outcome === "autoAcceptFailed") toast.warning(tRoot("transfers.autoAcceptFailed"), { description: autoAcceptFailedReason(r.warnings) ?? undefined });
         else toast.success(t(outcome === "pending" ? "doneManyPending" : "doneMany", { n, patient }));
         resetDraft();
         pendRes.refresh();
