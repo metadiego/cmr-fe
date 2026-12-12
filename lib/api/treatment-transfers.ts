@@ -1,4 +1,5 @@
-import { apiFetch } from "./client";
+import { apiFetch, apiFetchEnvelope } from "./client";
+import type { ApiWarning } from "./types";
 
 // Transfer a package's pending sessions to another patient and/or another center (cmr-be #639/#640,
 // handoff docs/specs/transferir-tratamiento-a-otro-paciente-handoff-be.md). Generalizes the existing
@@ -98,12 +99,15 @@ export type TransferManyPayload = {
 
 export type TransferManyResult = {
   transferencias: TreatmentTransfer[];
+  /** meta.advertencias of the answer (cmr-be #882: TRANSFER_AUTO_ACCEPT_FAILED). */
+  warnings?: ApiWarning[];
 };
 
-export function transferManyPackages(payload: TransferManyPayload, centroId?: string): Promise<TransferManyResult> {
-  return apiFetch<TransferManyResult>(
+export async function transferManyPackages(payload: TransferManyPayload, centroId?: string): Promise<TransferManyResult> {
+  const env = await apiFetchEnvelope<TransferManyResult>(
     `/invoices/packages/transfer-many`,
     { method: "POST", body: JSON.stringify(payload) },
     centroId,
   );
+  return { ...env.data, warnings: env.meta?.advertencias ?? [] };
 }

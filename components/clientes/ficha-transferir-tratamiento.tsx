@@ -30,6 +30,7 @@ import {
 } from "@/lib/facturacion/transfer-many-missing";
 import { ApiError } from "@/lib/api/types";
 import { apiErrorLabel, toastError } from "@/lib/api/errors";
+import { transferOutcome } from "@/lib/transfers/transfer-outcome";
 import { callIfPermitted } from "@/lib/rbac/call-if-permitted";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
@@ -235,9 +236,12 @@ export function FichaTransferirTratamiento({
     },
     {
       onSuccess: ({ out, center }) => {
-        // cmr-be #813: the move now waits for the destination to accept it (status «pendiente»).
-        const pending = out.status === "pendiente";
-        toast.success(tRoot(pending ? "patients.centerTransfer.requested" : "patients.centerTransfer.done", { center, record: confirmedRecord(out.chart) ?? "—" }), {
+        // cmr-be #813: the move may wait for the destination to accept it (status «pendiente»); since #882 the
+        // destination decides, and «aplicada» means done now. A failed auto-accept is a notice, not an error.
+        const outcome = transferOutcome([out.status], out.warnings);
+        const pending = outcome !== "applied";
+        if (outcome === "autoAcceptFailed") toast.warning(tRoot("transfers.autoAcceptFailed"));
+        else toast.success(tRoot(pending ? "patients.centerTransfer.requested" : "patients.centerTransfer.done", { center, record: confirmedRecord(out.chart) ?? "—" }), {
           action: !pending && out.chart.id
             ? { label: tRoot("patients.centerTransfer.openChart"), onClick: () => window.location.assign(`/patients/${out.chart.id}`) }
             : undefined,
@@ -270,7 +274,11 @@ export function FichaTransferirTratamiento({
     },
     {
       onSuccess: (r) => {
-        toast.success(t("doneMany", { n: r.transferencias?.length ?? checkedCount, patient: destPatient ? patientName(destPatient) : "" }));
+        const outcome = transferOutcome((r.transferencias ?? []).map((x) => x.status), r.warnings);
+        const n = r.transferencias?.length ?? checkedCount;
+        const patient = destPatient ? patientName(destPatient) : "";
+        if (outcome === "autoAcceptFailed") toast.warning(tRoot("transfers.autoAcceptFailed"));
+        else toast.success(t(outcome === "pending" ? "doneManyPending" : "doneMany", { n, patient }));
         resetDraft();
         pendRes.refresh();
         historyRes.refresh();

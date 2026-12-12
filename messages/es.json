@@ -1491,7 +1491,8 @@
         "pendiente": "Pendiente de aceptar",
         "rechazada": "Rechazada",
         "cancelada": "Cancelada"
-      }
+      },
+      "doneManyPending": "{n, plural, one {# paquete quedó} other {# paquetes quedaron}} pendiente de aceptar por el otro centro ({patient})."
     },
     "hub": {
       "appointmentsUpcoming": "Próximas",
@@ -4921,7 +4922,10 @@
     "reopenHelp": "Una factura emitida vuelve a borrador con su mismo número para corregirla (precio, líneas, pagos, fecha).",
     "reopenWindow": "Plazo en días",
     "reopenWindowHint": "Vacío = sin límite · 0 = solo el mismo día",
-    "reopenWindowPlaceholder": "Sin límite"
+    "reopenWindowPlaceholder": "Sin límite",
+    "transfersTitle": "Transferencias que llegan",
+    "transfersRequireAcceptance": "Las transferencias que llegan a este centro requieren aceptación",
+    "transfersRequireAcceptanceHelp": "Si está apagado, un paciente o tratamiento que otro centro pasa aquí queda aplicado al momento, sin esperar a que alguien lo acepte."
   },
   "devoluciones": {
     "title": "Devoluciones",
@@ -8766,7 +8770,8 @@
       "resolve": "Resolver",
       "outgoingTitle": "Enviadas · pendiente de aceptar la recepción",
       "outgoingPending": "Pendiente de aceptar la recepción"
-    }
+    },
+    "autoAcceptFailed": "No se pudo aplicar sola: quedó esperando en Transferencias por aceptar del otro centro."
   },
   "stockReception": {
     "receiveTitle": "Recepción",

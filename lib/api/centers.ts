@@ -39,6 +39,9 @@ export interface Centro {
   // limit, 0 = same day only). Handoff reabrir-factura-handoff-fe.
   invoiceReopenEnabled?: components["schemas"]["CentroEntity"]["invoiceReopenEnabled"] | null;
   invoiceReopenWindowDays?: components["schemas"]["CentroEntity"]["invoiceReopenWindowDays"];
+  // Incoming transfers wait for acceptance (default true); the DESTINATION decides (cmr-be #882). Absent
+  // until that BE is deployed, so the settings screen hides the switch then.
+  transfersRequireAcceptance?: boolean | null;
 }
 
 // PUT /centers/:id/tax-details — patch parcial (todos opcionales). La dirección

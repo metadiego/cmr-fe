@@ -1,4 +1,5 @@
-import { apiFetch } from "./client"
+import { apiFetch, apiFetchEnvelope } from "./client"
+import type { ApiWarning } from "./types"
 
 // Move a patient to another center from their record (owner 2-dec-2026, handoff
 // docs/specs/pasar-paciente-a-otro-centro.md). `simulate` writes nothing; the real call creates or reuses
@@ -51,6 +52,8 @@ export type CenterTransferSimulation = {
  *  then) and only takes effect when the destination accepts it. Shape from the BE code, not captured live. */
 export type CenterTransferResult = {
   status?: CenterMoveStatus
+  /** meta.advertencias of the answer (cmr-be #882: TRANSFER_AUTO_ACCEPT_FAILED). */
+  warnings?: ApiWarning[]
   moveId?: string
   chart: {
     id: string | null
@@ -107,16 +110,17 @@ export function simulateCenterTransfer(
   )
 }
 
-export function transferToCenter(
+export async function transferToCenter(
   patientId: string,
   body: CenterTransferBody & { reason?: string },
   tenant?: string
 ): Promise<CenterTransferResult> {
-  return apiFetch<CenterTransferResult>(
+  const env = await apiFetchEnvelope<CenterTransferResult>(
     `/patients/${patientId}/transfer-to-center`,
     { method: "POST", body: JSON.stringify(body) },
     tenant
   )
+  return { ...env.data, warnings: env.meta?.advertencias ?? [] }
 }
 
 export async function listCenterTransfers(

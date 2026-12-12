@@ -1491,7 +1491,8 @@
         "pendiente": "Awaiting acceptance",
         "rechazada": "Rejected",
         "cancelada": "Cancelled"
-      }
+      },
+      "doneManyPending": "{n, plural, one {# package is} other {# packages are}} waiting for the other center to accept ({patient})."
     },
     "hub": {
       "appointmentsUpcoming": "Upcoming",
@@ -4921,7 +4922,10 @@
     "reopenHelp": "An issued invoice goes back to draft with its same number to correct it (price, lines, payments, date).",
     "reopenWindow": "Time limit in days",
     "reopenWindowHint": "Empty = no limit · 0 = same day only",
-    "reopenWindowPlaceholder": "No limit"
+    "reopenWindowPlaceholder": "No limit",
+    "transfersTitle": "Incoming transfers",
+    "transfersRequireAcceptance": "Transfers coming into this center need acceptance",
+    "transfersRequireAcceptanceHelp": "When off, a patient or treatment another center moves here is applied at once, without waiting for anyone to accept it."
   },
   "devoluciones": {
     "title": "Returns",
@@ -8766,7 +8770,8 @@
       "resolve": "Resolve",
       "outgoingTitle": "Sent · waiting on the other center to accept",
       "outgoingPending": "Waiting on the other center to accept"
-    }
+    },
+    "autoAcceptFailed": "It could not be applied automatically: it is waiting in the other center's transfers to accept."
   },
   "stockReception": {
     "receiveTitle": "Reception",

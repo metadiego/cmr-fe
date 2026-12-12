@@ -13,6 +13,7 @@ import { PageContainer, PageHeader } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Panel } from "@/components/kit/panel";
 import { Switch } from "@/components/ui/switch";
 import { Field } from "@/components/kit/field";
 
@@ -92,6 +93,8 @@ type FormState = {
   frontdeskOrdenConsulta: string;
   reopenEnabled: boolean;
   reopenWindowDays: string;
+  /** null = the BE does not send the setting yet (cmr-be #882 not deployed): hidden and never sent. */
+  transfersRequireAcceptance: boolean | null;
 };
 
 function seed(c: Centro): FormState {
@@ -117,6 +120,7 @@ function seed(c: Centro): FormState {
     // Reopen an issued invoice to correct it (same number). BE defaults: on, no time limit (null).
     reopenEnabled: c.invoiceReopenEnabled ?? true,
     reopenWindowDays: c.invoiceReopenWindowDays != null ? String(c.invoiceReopenWindowDays) : "",
+    transfersRequireAcceptance: typeof c.transfersRequireAcceptance === "boolean" ? c.transfersRequireAcceptance : null,
   };
 }
 
@@ -150,7 +154,9 @@ function FiscalForm({ centro, onSaved }: { centro: Centro; onSaved: () => void }
       frontdeskConsultationOrder: form.frontdeskOrdenConsulta.trim() === "" ? null : Number(form.frontdeskOrdenConsulta),
       invoiceReopenEnabled: form.reopenEnabled,
       invoiceReopenWindowDays: form.reopenWindowDays.trim() === "" ? null : Number(form.reopenWindowDays),
-    };
+      // Only when the BE sent it: an unknown field would make the whole save fail before cmr-be #882.
+      ...(form.transfersRequireAcceptance != null ? { transfersRequireAcceptance: form.transfersRequireAcceptance } : {}),
+    } as DatosFiscalesPayload;
     try {
       await updateDatosFiscales(centro.id, payload);
       toast.success(t("saved"));
@@ -284,6 +290,24 @@ function FiscalForm({ centro, onSaved }: { centro: Centro; onSaved: () => void }
             </Field>
           )}
         </section>
+
+        {/* Incoming transfers: the DESTINATION center decides whether they wait for acceptance (cmr-be #882). */}
+        {form.transfersRequireAcceptance != null && (
+          <Panel title={t("transfersTitle")}>
+            <div className="flex items-start justify-between gap-4 px-5 py-4">
+              <div className="space-y-0.5">
+                <label htmlFor="invoice-transfersRequireAcceptance" className="text-sm font-medium">{t("transfersRequireAcceptance")}</label>
+                <p className="text-xs text-muted-foreground">{t("transfersRequireAcceptanceHelp")}</p>
+              </div>
+              <Switch
+                id="invoice-transfersRequireAcceptance"
+                checked={form.transfersRequireAcceptance}
+                disabled={!canWrite}
+                onCheckedChange={(v) => setForm((p) => ({ ...p, transfersRequireAcceptance: v }))}
+              />
+            </div>
+          </Panel>
+        )}
 
         <div className="flex items-center gap-3">
           <Button onClick={guardar} disabled={saving || !canWrite}>{saving ? tc("saving") : tc("save")}</Button>
