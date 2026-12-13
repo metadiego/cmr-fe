@@ -35,6 +35,16 @@ export interface ApiMeta {
   persistencia?: Persistencia;
   // Which centers a read covered (cmr-be clinic-read-scope). `filtered`: narrowed with `centerIds`.
   clinicScope?: ClinicScope;
+  // The date window the BE actually resolved (cmr-be #891), e.g. GET /callcenter/calls: may differ
+  // from what was asked (`defaultedToToday`: no from/to given at all; `allHistory`: to omit the filter).
+  window?: {
+    from: string;
+    to: string;
+    zone: string;
+    days: number;
+    defaultedToToday: boolean;
+    allHistory: boolean;
+  };
 }
 
 export interface ClinicScope {
@@ -71,6 +81,7 @@ export interface Paginated<T> {
   items: T[];
   pagination: { total: number; page: number; limit: number };
   clinicScope?: ClinicScope;
+  window?: ApiMeta["window"];
 }
 
 export interface ApiErrorDetail {

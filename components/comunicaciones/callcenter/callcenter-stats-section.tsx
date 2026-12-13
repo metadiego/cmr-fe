@@ -1,22 +1,40 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useTranslations, useFormatter } from "next-intl";
 
 import type { CallBreakdown, CallStatistics } from "@/lib/api/callcenter";
 import { formatMinSec } from "@/lib/comunicaciones/callcenter-dashboard";
+import { isSparseCard, isZeroCard } from "@/lib/comunicaciones/callcenter-rate";
 import { Panel, StatGrid, Stat, RecordTable, Th, Td } from "@/components/kit/panel";
+import { Tooltip } from "@/components/ui/tooltip";
+import { CallcenterOutcomeCard } from "./callcenter-outcome-card";
+
+// A rate is `null` below `minCallsForRate` calls (cmr-be #891 §2): "—" with a tooltip explaining why,
+// never a misleading 0%/100% off a handful of calls.
+function AnswerRate({ rate, minCallsForRate }: { rate: number | null; minCallsForRate: number }) {
+  const t = useTranslations("callcenter");
+  if (rate === null) {
+    return (
+      <Tooltip content={t("answerRateSparseTooltip", { min: minCallsForRate })}>
+        <span>—</span>
+      </Tooltip>
+    );
+  }
+  return <>{rate}%</>;
+}
 
 // Handoff §1: KPI row + cards by type (direction/channel) + an hourly chart + an operator table.
 // No charting library exists in this app (confirmed before building) — the hourly chart is plain
 // divs scaled against the busiest hour, not a canvas/SVG lib.
 export function CallcenterStatsSection({ stats }: { stats: CallStatistics }) {
   const t = useTranslations("callcenter");
+  const format = useFormatter();
 
   // Fixed 6 cards, by the owner's own naming (handoff §1): Entrante/Saliente/Interno/Marypili come
   // from byDirection, Facebook/TV from byChannel — direction ALSO has a "facebook" value (its own
   // origin, not the channel dimension), so it is deliberately left out of the direction cards to
   // avoid double-counting the same calls under two different "Facebook" tiles.
-  const zero: CallBreakdown = { total: 0, answered: 0, missed: 0, answerRate: 0, avgTalkSeconds: 0 };
+  const zero: CallBreakdown = { total: 0, answered: 0, missed: 0, answerRate: 0, avgTalkSeconds: 0, firstCallAt: null, lastCallAt: null };
   const byDirection = new Map(stats.byDirection.map((d) => [d.direction, d]));
   const byChannel = new Map(stats.byChannel.map((c) => [c.channel, c]));
   const cards: { key: string; label: string; data: CallBreakdown }[] = [
@@ -34,20 +52,43 @@ export function CallcenterStatsSection({ stats }: { stats: CallStatistics }) {
     <div className="space-y-4">
       <StatGrid variant="cards" cols={4}>
         <Stat label={t("kpiTotal")} value={stats.totals.total} />
-        <Stat label={t("kpiAnswered")} value={`${stats.totals.answered} (${stats.totals.answerRate}%)`} tone="primary" />
+        <Stat
+          label={t("kpiAnswered")}
+          value={
+            <>
+              {stats.totals.answered} (<AnswerRate rate={stats.totals.answerRate} minCallsForRate={stats.minCallsForRate} />)
+            </>
+          }
+          tone="primary"
+        />
         <Stat label={t("kpiMissed")} value={stats.totals.missed} tone={stats.totals.missed > 0 ? "danger" : undefined} />
         <Stat label={t("kpiAvgTalk")} value={formatMinSec(stats.totals.avgTalkSeconds)} />
       </StatGrid>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {cards.map((c) => (
-          <div key={c.key} className="rounded-xl border bg-card p-4 shadow-xs">
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{c.label}</p>
-            <p className="mt-1 text-xl font-semibold tabular-nums">{c.data.total}</p>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              {t("cardBreakdown", { answered: c.data.answered, missed: c.data.missed, rate: c.data.answerRate })}
-            </p>
-          </div>
-        ))}
+        {cards.map((c) => {
+          if (isZeroCard(c.data)) {
+            return (
+              <div key={c.key} className="rounded-xl border bg-card p-4 opacity-40 shadow-xs">
+                <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{c.label}</p>
+                <p className="mt-1 text-xl font-semibold tabular-nums">0</p>
+              </div>
+            );
+          }
+          return (
+            <div key={c.key} className="rounded-xl border bg-card p-4 shadow-xs">
+              <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{c.label}</p>
+              <p className="mt-1 text-xl font-semibold tabular-nums">{c.data.total}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                {isSparseCard(c.data)
+                  ? t("cardSparse", {
+                      count: c.data.total,
+                      date: c.data.firstCallAt ? format.dateTime(new Date(c.data.firstCallAt), { day: "numeric", month: "short" }) : "—",
+                    })
+                  : t("cardBreakdown", { answered: c.data.answered, missed: c.data.missed, rate: c.data.answerRate ?? 0 })}
+              </p>
+            </div>
+          );
+        })}
       </div>
 
       <Panel title={t("hourlyTitle")}>
@@ -65,6 +106,8 @@ export function CallcenterStatsSection({ stats }: { stats: CallStatistics }) {
           ))}
         </div>
       </Panel>
+
+      <CallcenterOutcomeCard byOutcome={stats.byOutcome} />
 
       <Panel title={t("operatorTitle")}>
         {stats.byOperator.length === 0 ? (
@@ -90,7 +133,9 @@ export function CallcenterStatsSection({ stats }: { stats: CallStatistics }) {
                 <Td className="text-right tabular-nums">{o.total}</Td>
                 <Td className="text-right tabular-nums">{o.answered}</Td>
                 <Td className="text-right tabular-nums">{o.missed}</Td>
-                <Td className="text-right tabular-nums">{o.answerRate}%</Td>
+                <Td className="text-right tabular-nums">
+                  <AnswerRate rate={o.answerRate} minCallsForRate={stats.minCallsForRate} />
+                </Td>
                 <Td className="text-right tabular-nums">{formatMinSec(o.avgTalkSeconds)}</Td>
               </tr>
             ))}

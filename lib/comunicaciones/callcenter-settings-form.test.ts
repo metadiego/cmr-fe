@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { isValidDayRange, isValidHHMM, isValidLagAlertMinutes } from "./callcenter-settings-form.ts";
+import { isValidDayRange, isValidHHMM, isValidLagAlertMinutes, isValidMinCallsForRate } from "./callcenter-settings-form.ts";
 
 test("isValidHHMM: accepts zero-padded 24h times", () => {
   assert.equal(isValidHHMM("08:00"), true);
@@ -42,4 +42,17 @@ test("isValidLagAlertMinutes: outside the range, or not a whole minute, is inval
   assert.equal(isValidLagAlertMinutes(721), false);
   assert.equal(isValidLagAlertMinutes(30.5), false);
   assert.equal(isValidLagAlertMinutes(NaN), false);
+});
+
+test("isValidMinCallsForRate: within 1-1000 whole calls", () => {
+  assert.equal(isValidMinCallsForRate(10), true);
+  assert.equal(isValidMinCallsForRate(1), true);
+  assert.equal(isValidMinCallsForRate(1000), true);
+});
+
+test("isValidMinCallsForRate: outside the range, or not a whole call, is invalid", () => {
+  assert.equal(isValidMinCallsForRate(0), false);
+  assert.equal(isValidMinCallsForRate(1001), false);
+  assert.equal(isValidMinCallsForRate(5.5), false);
+  assert.equal(isValidMinCallsForRate(NaN), false);
 });

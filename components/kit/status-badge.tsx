@@ -64,6 +64,10 @@ const TONE: Record<string, Tone> = {
   "same-name-and-birth-date": "destructive",
   "needs-family-link": "warning",
   "warn-phone": "warning",
+  // Marypili (IA) call outcomes (cmr-be #892): "cancelled"/"confirmed"/"booked"/"rescheduled" already
+  // have a tone above (appointment lifecycle); "transferred"/"ended" are neutral hand-offs.
+  transferred: "secondary",
+  ended: "secondary",
 };
 const LABEL_NS = {
   medicalStatus: "lifecycle.label.medical",
@@ -76,6 +80,7 @@ const LABEL_NS = {
   apiKey: "admin.apiKeys.status",
   lifecycle: "lifecycle.stage",
   call: "callcenter.status",
+  callOutcome: "callcenter.outcome",
   deskListBooking: "deskLists.status",
   duplicateRule: "patients.duplicate.rule",
   relationType: "patients.relationTypes.status",

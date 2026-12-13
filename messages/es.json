@@ -2086,7 +2086,8 @@
     "legacyPackages": "Paquetes del legado",
     "incomingTransfers": "Transferencias por aceptar",
     "incomingTransfersStock": "Transferencias por recibir",
-    "serviceBalance": "Saldo de servicios"
+    "serviceBalance": "Saldo de servicios",
+    "callcenterCaptures": "Capturas de operadora"
   },
   "admin": {
     "title": "Administración",
@@ -8367,8 +8368,11 @@
     "noPermission": "No tienes permiso para ver el Call Center.",
     "range": {
       "today": "Hoy",
-      "week": "Semana",
-      "range": "Rango"
+      "yesterday": "Ayer",
+      "last7": "Últimos 7 días",
+      "thisMonth": "Este mes",
+      "lastMonth": "Mes pasado",
+      "custom": "Rango"
     },
     "kpiTotal": "Total",
     "kpiAnswered": "Atendidas",
@@ -8445,8 +8449,8 @@
     "pbxUcm": "UCM Bayamón",
     "pbx3cx": "3CX",
     "pbxAll": "Todas",
-    "todayPanelTitleUcm": "Panel UCM Bayamón",
-    "todayPanelTitle3cx": "Panel 3CX",
+    "todayPanelTitleUcm": "Hoy · UCM Bayamón",
+    "todayPanelTitle3cx": "Hoy · 3CX",
     "todayPanelTitleAll": "Llamadas de hoy",
     "todayPanelEmpty": "Sin llamadas hoy.",
     "callback": "Devolver",
@@ -8466,7 +8470,28 @@
     "no_recording": "La central no tiene grabación.",
     "callback_no_number": "Esta llamada es interna, no tiene número a quien devolver.",
     "callback_no_extension": "No hay una extensión para devolver esta llamada.",
-    "settings_invalid": "Revisa el horario, el umbral o la zona horaria."
+    "settings_invalid": "Revisa el horario, el umbral o la zona horaria.",
+    "rangeTo": "a",
+    "rangeAriaLabel": "Rango de fechas",
+    "windowToday": "Hoy",
+    "windowRange": "Del {from} al {to} ({days, plural, one {# día} other {# días}})",
+    "answerRateSparseTooltip": "Pocas llamadas para un porcentaje (mínimo {min})",
+    "cardSparse": "{count, plural, one {# llamada} other {# llamadas}} · {date}",
+    "outcome": {
+      "booked": "Agendó",
+      "rescheduled": "Reagendó",
+      "cancelled": "Canceló",
+      "confirmed": "Confirmó",
+      "transferred": "Transfirió",
+      "ended": "Terminó"
+    },
+    "colOutcome": "Resultado",
+    "colSummary": "Resumen",
+    "colAppointment": "Cita",
+    "openAppointment": "Ver cita",
+    "outcomeTitle": "Resultados de Marypili",
+    "outcomeEmpty": "Sin datos de resultados en este rango.",
+    "openCaptures": "Capturas de operadora"
   },
   "callcenterConfig": {
     "title": "Call Center — configuración",
@@ -8509,7 +8534,10 @@
     "timeZone": "Zona horaria",
     "timeZoneHint": "Ej. America/Puerto_Rico.",
     "save": "Guardar",
-    "settingsSaved": "Configuración guardada."
+    "settingsSaved": "Configuración guardada.",
+    "minCallsForRate": "Mínimo de llamadas para mostrar %",
+    "minCallsForRateHint": "Entre 1 y 1000 llamadas.",
+    "minCallsForRateInvalid": "Pon un número entero entre 1 y 1000."
   },
   "positions": {
     "admin": "Administrador",
@@ -8993,5 +9021,26 @@
     "empty": "No hay compras con estos filtros.",
     "legacy": "Legado",
     "noClinic": "No tiene el permiso de este reporte en ningún centro."
+  },
+  "callcenterCaptures": {
+    "title": "Capturas de una operadora",
+    "help": "Citas agendadas y pacientes que entraron al portafolio por la primera cita de una operadora.",
+    "noPermission": "No tienes permiso para ver esta pantalla.",
+    "operatorLabel": "Operadora",
+    "operatorEmpty": "Sin operadoras disponibles.",
+    "kpiAppointments": "Citas agendadas",
+    "kpiCapturedPatients": "Pacientes capturados",
+    "kpiNewPatients": "Pacientes nuevos",
+    "kpiReassigned": "Reasignados",
+    "appointmentsTitle": "Citas agendadas",
+    "appointmentsEmpty": "Sin citas en este rango.",
+    "capturedTitle": "Pacientes capturados",
+    "capturedEmpty": "Sin pacientes capturados en este rango.",
+    "colPatient": "Paciente",
+    "colCenter": "Centro",
+    "colDate": "Fecha",
+    "colCapturedAt": "Capturado",
+    "colNewPatient": "Nuevo",
+    "currentOwner": "Hoy es de: {owner}"
   }
 }

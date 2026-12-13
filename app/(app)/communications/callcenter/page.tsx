@@ -1,19 +1,21 @@
 "use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations, useFormatter } from "next-intl";
 
 import { getCallStatistics, getLiveCalls, getMissedReport, getPushHealth } from "@/lib/api/callcenter";
-import { pbxParam, quickRange, type CallcenterPbx } from "@/lib/comunicaciones/callcenter-dashboard";
+import { pbxParam, quickRange, describeWindow, type CallcenterPbx, type QuickRangeKind } from "@/lib/comunicaciones/callcenter-dashboard";
+import { parseDayUTC } from "@/lib/format/fecha";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
 import { useCitaStream } from "@/hooks/use-cita-stream";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
-import { DatePicker } from "@/components/ui/date-picker";
 import { SegmentedControl } from "@/components/kit/segmented-control";
 import { LoadingPanel, ErrorState } from "@/components/kit/panel";
+import { CallcenterRangePicker, type CallcenterRangeKind } from "@/components/comunicaciones/callcenter/callcenter-range-picker";
 import { CallcenterLagBanner } from "@/components/comunicaciones/callcenter/callcenter-lag-banner";
 import { CallcenterLivePanel } from "@/components/comunicaciones/callcenter/callcenter-live-panel";
 import { CallcenterTodayPanel } from "@/components/comunicaciones/callcenter/callcenter-today-panel";
@@ -22,19 +24,54 @@ import { CallcenterStatsSection } from "@/components/comunicaciones/callcenter/c
 import { CallcenterCallsTable } from "@/components/comunicaciones/callcenter/callcenter-calls-table";
 import { CallcenterMissedReport } from "@/components/comunicaciones/callcenter/callcenter-missed-report";
 
-type RangeKind = "today" | "week" | "range";
 type Section = "calls" | "missed";
+
+function readInitialRange(sp: URLSearchParams): { kind: CallcenterRangeKind; from: string; to: string } {
+  const from = sp.get("from");
+  const to = sp.get("to");
+  if (from && to) return { kind: "custom", from, to };
+  return { kind: "today", ...quickRange("today", new Date()) };
+}
 
 export default function CallcenterPage() {
   const t = useTranslations("callcenter");
+  const format = useFormatter();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { can, ready } = useCan();
 
-  const [rangeKind, setRangeKind] = React.useState<RangeKind>("today");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const initial = React.useMemo(() => readInitialRange(searchParams), []);
+  const [rangeKind, setRangeKind] = React.useState<CallcenterRangeKind>(initial.kind);
+  const [customFrom, setCustomFrom] = React.useState(initial.from);
+  const [customTo, setCustomTo] = React.useState(initial.to);
   const today = React.useMemo(() => quickRange("today", new Date()), []);
-  const [customFrom, setCustomFrom] = React.useState(today.from);
-  const [customTo, setCustomTo] = React.useState(today.to);
-  const { from, to } = rangeKind === "range" ? { from: customFrom, to: customTo } : quickRange(rangeKind, new Date());
+  const { from, to } =
+    rangeKind === "custom" ? { from: customFrom, to: customTo } : quickRange(rangeKind as QuickRangeKind, new Date());
+
+  // The chosen range travels in the URL (handoff §1: "el rango elegido va en la URL"), so a reload or
+  // a shared link keeps the same window. Quick presets are re-derived from `now` on load, so only a
+  // custom range needs to round-trip through the URL.
+  React.useEffect(() => {
+    const sp = new URLSearchParams(Array.from(searchParams.entries()));
+    if (rangeKind === "custom") {
+      sp.set("from", from);
+      sp.set("to", to);
+    } else {
+      sp.delete("from");
+      sp.delete("to");
+    }
+    router.replace(`?${sp.toString()}`, { scroll: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rangeKind, from, to]);
+
+  function pickRange(kind: CallcenterRangeKind) {
+    if (kind === "custom" && rangeKind !== "custom") {
+      setCustomFrom(from);
+      setCustomTo(to);
+    }
+    setRangeKind(kind);
+  }
 
   // Default UCM Bayamón (handoff §1): it matches the legacy screen's own count exactly; "Todas" is
   // today's prior combined behaviour. The side panel below follows this same selection (handoff
@@ -84,26 +121,49 @@ export default function CallcenterPage() {
   const health = healthState.kind === "ok" ? healthState.data : [];
   const live = liveState.kind === "ok" ? liveState.data : [];
 
+  // The window the BE actually resolved, not what was asked (handoff §2): a stale filter or a BE
+  // default ("sin fechas = hoy") must read back on screen, not be silently applied.
+  const window = statsState.kind === "ok" ? statsState.data.window : null;
+  const windowText = window
+    ? (() => {
+        const desc = describeWindow(window);
+        if (desc.kind === "today") return t("windowToday");
+        const fromDay = parseDayUTC(window.from);
+        const toDay = parseDayUTC(window.to);
+        return t("windowRange", {
+          from: fromDay ? format.dateTime(fromDay, "dayMonth") : window.from,
+          to: toDay ? format.dateTime(toDay, "dayMonthYear") : window.to,
+          days: desc.days,
+        });
+      })()
+    : null;
+
   return (
     <PageContainer>
-      <PageHeader title={t("title")} description={t("help")} />
+      <PageHeader
+        title={t("title")}
+        description={windowText ?? t("help")}
+        actions={
+          can("patients.read") && (
+            <Button asChild size="sm" variant="outline">
+              <Link href="/communications/callcenter/captures">{t("openCaptures")}</Link>
+            </Button>
+          )
+        }
+      />
 
       <CallcenterLagBanner health={health} />
 
+      <CallcenterRangePicker
+        kind={rangeKind}
+        customFrom={customFrom}
+        customTo={customTo}
+        onPick={pickRange}
+        onCustomFrom={setCustomFrom}
+        onCustomTo={setCustomTo}
+      />
+
       <div className="flex flex-wrap items-end gap-4">
-        <div className="flex flex-wrap items-center gap-2">
-          {(["today", "week", "range"] as const).map((k) => (
-            <Button key={k} size="sm" variant={rangeKind === k ? "default" : "outline"} onClick={() => setRangeKind(k)}>
-              {t(`range.${k}`)}
-            </Button>
-          ))}
-          {rangeKind === "range" && (
-            <>
-              <DatePicker value={customFrom} onChange={setCustomFrom} className="h-9 w-[150px]" />
-              <DatePicker value={customTo} min={customFrom} onChange={setCustomTo} className="h-9 w-[150px]" />
-            </>
-          )}
-        </div>
         <CallcenterPbxSelector value={pbx} onChange={setPbx} />
       </div>
 
@@ -127,7 +187,14 @@ export default function CallcenterPage() {
           />
 
           {section === "calls" && (
-            <CallcenterCallsTable from={from} to={to} pbx={pbx} refreshKey={refreshKey} onOpenPatient={(id) => router.push(`/patients/${id}`)} />
+            <CallcenterCallsTable
+              from={from}
+              to={to}
+              pbx={pbx}
+              refreshKey={refreshKey}
+              onOpenPatient={(id) => router.push(`/patients/${id}`)}
+              onOpenAppointment={(patientId) => router.push(`/patients/${patientId}/appointments`)}
+            />
           )}
           {section === "missed" && (
             <>

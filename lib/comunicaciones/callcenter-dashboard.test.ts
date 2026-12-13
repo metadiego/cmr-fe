@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { callbackNumberOf, callcenterTabParams, canCallBack, filterLiveCalls, formatMinSec, isLiveRowStale, pbxParam, quickRange } from "./callcenter-dashboard.ts";
+import { callbackNumberOf, callcenterTabParams, canCallBack, describeWindow, filterLiveCalls, formatMinSec, isLiveRowStale, pbxParam, quickRange } from "./callcenter-dashboard.ts";
 
 test("callcenterTabParams: answered/missed/all map straight through", () => {
   assert.deepEqual(callcenterTabParams("answered"), { tab: "answered" });
@@ -18,16 +18,34 @@ test("quickRange: today is a single-day range", () => {
   assert.deepEqual(quickRange("today", new Date("2026-11-26T15:00:00")), { from: "2026-11-26", to: "2026-11-26" });
 });
 
-test("quickRange: week starts Monday, even when today IS Monday", () => {
-  // 2026-11-23 is a Monday.
-  assert.deepEqual(quickRange("week", new Date("2026-11-23T09:00:00")), { from: "2026-11-23", to: "2026-11-23" });
-  // Thursday the 26th → back to Monday the 23rd.
-  assert.deepEqual(quickRange("week", new Date("2026-11-26T09:00:00")), { from: "2026-11-23", to: "2026-11-26" });
+// "week" (Monday-through-today) was retired for the owner's 5 named presets (cmr-be #891,
+// handoff-callcenter-rango-de-fechas-y-metricas.md §1) — replaced below, not dropped.
+test("quickRange: yesterday is a single-day range, the day before now", () => {
+  assert.deepEqual(quickRange("yesterday", new Date("2026-11-26T15:00:00")), { from: "2026-11-25", to: "2026-11-25" });
 });
 
-test("quickRange: week on a Sunday still goes back to THIS week's Monday, not next week's", () => {
-  // 2026-11-29 is a Sunday; its Monday is 2026-11-23.
-  assert.deepEqual(quickRange("week", new Date("2026-11-29T09:00:00")), { from: "2026-11-23", to: "2026-11-29" });
+test("quickRange: last7 is 7 days inclusive, ending today", () => {
+  assert.deepEqual(quickRange("last7", new Date("2026-11-26T15:00:00")), { from: "2026-11-20", to: "2026-11-26" });
+});
+
+test("quickRange: thisMonth starts on the 1st, ends today", () => {
+  assert.deepEqual(quickRange("thisMonth", new Date("2026-11-26T15:00:00")), { from: "2026-11-01", to: "2026-11-26" });
+});
+
+test("quickRange: lastMonth is the full prior calendar month", () => {
+  assert.deepEqual(quickRange("lastMonth", new Date("2026-11-05T15:00:00")), { from: "2026-10-01", to: "2026-10-31" });
+});
+
+test("quickRange: lastMonth across a year boundary", () => {
+  assert.deepEqual(quickRange("lastMonth", new Date("2026-01-15T15:00:00")), { from: "2025-12-01", to: "2025-12-31" });
+});
+
+test("describeWindow: defaultedToToday reads as 'today', whatever days says", () => {
+  assert.deepEqual(describeWindow({ defaultedToToday: true, days: 1 }), { kind: "today" });
+});
+
+test("describeWindow: an explicit window reads as a range with its day count", () => {
+  assert.deepEqual(describeWindow({ defaultedToToday: false, days: 42 }), { kind: "range", days: 42 });
 });
 
 test("formatMinSec: formats seconds as m:ss with a zero-padded remainder", () => {

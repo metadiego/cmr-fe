@@ -235,7 +235,7 @@ export async function apiRequestPaged<T>(
     page: 1,
     limit: items.length,
   };
-  return { items, pagination, clinicScope: envelope?.meta.clinicScope };
+  return { items, pagination, clinicScope: envelope?.meta.clinicScope, window: envelope?.meta.window };
 }
 
 // Convenience for versioned feature endpoints: apiFetch("/api-keys") → /api/v2/api-keys.

@@ -23,15 +23,44 @@ function isoDay(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-/** "Today" and "this week" (Monday through today) as `{from, to}`, both inclusive ISO days. */
-export function quickRange(kind: "today" | "week", now: Date): { from: string; to: string } {
+// The 5 presets of the range picker (cmr-be #891, handoff-callcenter-rango-de-fechas-y-metricas.md
+// §1) — replaces the old "today"/"week" pair, which only covered two of the owner's actual
+// questions ("solo muestra información de HOY y no puedo obtener información de otros días").
+export type QuickRangeKind = "today" | "yesterday" | "last7" | "thisMonth" | "lastMonth";
+export const QUICK_RANGE_KINDS: readonly QuickRangeKind[] = ["today", "yesterday", "last7", "thisMonth", "lastMonth"];
+
+/** Every quick preset as `{from, to}`, both inclusive ISO days, anchored on `now`. */
+export function quickRange(kind: QuickRangeKind, now: Date): { from: string; to: string } {
   const to = isoDay(now);
-  if (kind === "today") return { from: to, to };
-  const day = now.getDay(); // 0=Sun..6=Sat
-  const sinceMonday = day === 0 ? 6 : day - 1;
-  const monday = new Date(now);
-  monday.setDate(now.getDate() - sinceMonday);
-  return { from: isoDay(monday), to };
+  switch (kind) {
+    case "today":
+      return { from: to, to };
+    case "yesterday": {
+      const y = new Date(now);
+      y.setDate(now.getDate() - 1);
+      return { from: isoDay(y), to: isoDay(y) };
+    }
+    case "last7": {
+      const start = new Date(now);
+      start.setDate(now.getDate() - 6);
+      return { from: isoDay(start), to };
+    }
+    case "thisMonth":
+      return { from: isoDay(new Date(now.getFullYear(), now.getMonth(), 1)), to };
+    case "lastMonth": {
+      const start = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      const end = new Date(now.getFullYear(), now.getMonth(), 0);
+      return { from: isoDay(start), to: isoDay(end) };
+    }
+  }
+}
+
+/** Which text the window banner shows (handoff §2): "Hoy" when the BE defaulted with no filter
+ *  asked at all, else "Del X al Y (N días)" — the dates/translation are the caller's job, this only
+ *  decides WHICH shape, so it is testable without mounting a component. */
+export type WindowDescription = { kind: "today" } | { kind: "range"; days: number };
+export function describeWindow(window: { defaultedToToday: boolean; days: number }): WindowDescription {
+  return window.defaultedToToday ? { kind: "today" } : { kind: "range", days: window.days };
 }
 
 /** Seconds as "m:ss" for an average-duration stat (never negative, never NaN). */

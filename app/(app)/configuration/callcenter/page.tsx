@@ -14,7 +14,7 @@ import {
   updateCallcenterSettings,
   type CallcenterChannel,
 } from "@/lib/api/callcenter";
-import { isValidDayRange, isValidHHMM, isValidLagAlertMinutes, WEEKDAYS } from "@/lib/comunicaciones/callcenter-settings-form";
+import { isValidDayRange, isValidHHMM, isValidLagAlertMinutes, isValidMinCallsForRate, WEEKDAYS } from "@/lib/comunicaciones/callcenter-settings-form";
 import { toastError } from "@/lib/api/errors";
 import { missingFields } from "@/lib/forms/missing";
 import { useResource } from "@/hooks/use-resource";
@@ -215,7 +215,12 @@ function SettingsForm({
   onSaved,
 }: {
   centro: string;
-  settings: { timeZone: string; hours: { days: number[]; start: string; end: string }; lagAlertMinutes: number };
+  settings: {
+    timeZone: string;
+    hours: { days: number[]; start: string; end: string };
+    lagAlertMinutes: number;
+    minCallsForRate: number;
+  };
   onSaved: () => void;
 }) {
   const t = useTranslations("callcenterConfig");
@@ -223,6 +228,7 @@ function SettingsForm({
   const [start, setStart] = React.useState(settings.hours.start);
   const [end, setEnd] = React.useState(settings.hours.end);
   const [lagAlertMinutes, setLagAlertMinutes] = React.useState(String(settings.lagAlertMinutes));
+  const [minCallsForRate, setMinCallsForRate] = React.useState(String(settings.minCallsForRate));
   const [timeZone, setTimeZone] = React.useState(settings.timeZone);
 
   function toggleDay(d: number) {
@@ -230,18 +236,25 @@ function SettingsForm({
   }
 
   const lagN = Number(lagAlertMinutes);
+  const minCallsN = Number(minCallsForRate);
   const missing = missingFields([
     [t("hours"), days.length > 0],
     [t("timeZone"), !!timeZone.trim()],
   ]);
   const invalidRange = !isValidDayRange(start, end);
   const invalidLag = !isValidLagAlertMinutes(lagN);
-  const reason = invalidRange ? t("rangeInvalid") : invalidLag ? t("lagInvalid") : null;
-  const blocked = invalidRange || invalidLag;
+  const invalidMinCalls = !isValidMinCallsForRate(minCallsN);
+  const reason = invalidRange ? t("rangeInvalid") : invalidLag ? t("lagInvalid") : invalidMinCalls ? t("minCallsForRateInvalid") : null;
+  const blocked = invalidRange || invalidLag || invalidMinCalls;
 
   const { submitting, submit } = useSubmit(
     async () => {
-      await updateCallcenterSettings(centro, { hours: { days, start, end }, lagAlertMinutes: lagN, timeZone: timeZone.trim() });
+      await updateCallcenterSettings(centro, {
+        hours: { days, start, end },
+        lagAlertMinutes: lagN,
+        minCallsForRate: minCallsN,
+        timeZone: timeZone.trim(),
+      });
     },
     { successMessage: t("settingsSaved"), onSuccess: onSaved },
   );
@@ -278,6 +291,18 @@ function SettingsForm({
 
         <Field label={t("lagAlertMinutes")} htmlFor="cc-lag" hint={t("lagAlertMinutesHint")}>
           <Input id="cc-lag" type="number" min={5} max={720} value={lagAlertMinutes} aria-invalid={invalidLag} onChange={(e) => setLagAlertMinutes(e.target.value)} />
+        </Field>
+
+        <Field label={t("minCallsForRate")} htmlFor="cc-min-calls" hint={t("minCallsForRateHint")}>
+          <Input
+            id="cc-min-calls"
+            type="number"
+            min={1}
+            max={1000}
+            value={minCallsForRate}
+            aria-invalid={invalidMinCalls}
+            onChange={(e) => setMinCallsForRate(e.target.value)}
+          />
         </Field>
 
         <Field label={t("timeZone")} htmlFor="cc-tz" hint={t("timeZoneHint")} required>

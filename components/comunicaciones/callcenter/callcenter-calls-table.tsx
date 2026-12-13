@@ -12,6 +12,7 @@ import { StatusBadge } from "@/components/kit/status-badge";
 import { DataTable, type Column } from "@/components/kit/data-table";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/kit/field";
+import { Tooltip } from "@/components/ui/tooltip";
 import { CallcenterCallbackButton } from "./callcenter-callback-button";
 import { CallcenterRecordingButton } from "./callcenter-recording-button";
 
@@ -34,12 +35,14 @@ export function CallcenterCallsTable({
   to,
   pbx,
   onOpenPatient,
+  onOpenAppointment,
   refreshKey,
 }: {
   from: string;
   to: string;
   pbx: CallcenterPbx;
   onOpenPatient: (patientId: string) => void;
+  onOpenAppointment: (patientId: string) => void;
   refreshKey: number;
 }) {
   const t = useTranslations("callcenter");
@@ -92,13 +95,50 @@ export function CallcenterCallsTable({
         ),
     },
     { key: "duration", header: t("colDuration"), cell: (c) => formatMinSec(c.talkTimeSeconds), align: "right" },
-    { key: "status", header: t("colStatus"), cell: (c) => <StatusBadge kind="call" value={c.status} /> },
+    {
+      key: "status",
+      header: t("colStatus"),
+      cell: (c) =>
+        c.endedReason ? (
+          <Tooltip content={c.endedReason}>
+            <StatusBadge kind="call" value={c.status} />
+          </Tooltip>
+        ) : (
+          <StatusBadge kind="call" value={c.status} />
+        ),
+    },
+    {
+      key: "outcome",
+      header: t("colOutcome"),
+      cell: (c) => (c.outcome ? <StatusBadge kind="callOutcome" value={c.outcome} /> : "—"),
+    },
     { key: "channel", header: t("colChannel"), cell: (c) => (t.has(`channel.${c.channel}`) ? t(`channel.${c.channel}`) : c.channel) },
+    {
+      key: "summary",
+      header: t("colSummary"),
+      cell: (c) =>
+        c.summary ? (
+          <Tooltip content={c.summary}>
+            <span className="block max-w-[220px] truncate">{c.summary}</span>
+          </Tooltip>
+        ) : (
+          "—"
+        ),
+    },
     {
       key: "actions",
       header: "",
       cell: (c) => (
         <div className="flex items-center justify-end gap-1.5">
+          {c.appointmentId && c.patientId && (
+            <button
+              type="button"
+              className="text-xs text-primary hover:underline"
+              onClick={() => onOpenAppointment(c.patientId!)}
+            >
+              {t("openAppointment")}
+            </button>
+          )}
           {c.recordingFile && <CallcenterRecordingButton callId={c.id} />}
           {canCallback && canCallBack(c) && <CallcenterCallbackButton call={c} />}
         </div>

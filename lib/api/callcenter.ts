@@ -14,24 +14,46 @@ export type CallDirection = "entrante" | "saliente" | "interna" | "facebook" | "
 export type CallStatus = "desconocido" | "perdida" | "fallida" | "contestada" | "ocupada";
 export type CallTab = "answered" | "missed" | "all";
 
+// Marypili (IA) call outcome (cmr-be #892, handoff-callcenter-marypili-y-capturas.md §1). `null` on
+// a switchboard call (only Marypili's own calls carry one).
+export type CallOutcome = "booked" | "rescheduled" | "cancelled" | "confirmed" | "transferred" | "ended";
+
+// The date window the BE actually resolved, same shape under `meta.window` (ApiMeta) for /calls and
+// top-level here for /statistics and /missed-report (cmr-be #891).
+export type CallWindow = {
+  from: string;
+  to: string;
+  zone: string;
+  days: number;
+  /** No `from`/`to` at all was asked — the BE fell back to today. */
+  defaultedToToday: boolean;
+  /** The caller asked for every call ever (no date filter applied at all). */
+  allHistory: boolean;
+};
+
 export type CallBreakdown = {
   total: number;
   answered: number;
   missed: number;
-  /** Percentage with one decimal (e.g. 82.2). */
-  answerRate: number;
+  /** Percentage with one decimal (e.g. 82.2); `null` below `minCallsForRate` calls (cmr-be #891) —
+   *  never render 0%/100% off too few calls, render "—" instead (see callcenter-rate.ts). */
+  answerRate: number | null;
   avgTalkSeconds: number;
+  firstCallAt: string | null;
+  lastCallAt: string | null;
 };
 
 export type CallStatistics = {
-  from: string;
-  to: string;
-  zone: string;
+  window: CallWindow;
+  /** The minimum calls a block needs before `answerRate` stops being `null` (cmr-be #891 setting). */
+  minCallsForRate: number;
   totals: CallBreakdown;
   byDirection: (CallBreakdown & { direction: CallDirection })[];
   byChannel: (CallBreakdown & { channel: string })[];
   byOperator: (CallBreakdown & { extension: string; staffId: string | null; staffName: string | null })[];
   byHour: (CallBreakdown & { hour: number })[];
+  /** Marypili's own outcomes (cmr-be #892 §2). */
+  byOutcome: { outcome: CallOutcome; total: number }[];
 };
 
 export function getCallStatistics(from: string, to: string, pbx?: string, centroId?: string | null): Promise<CallStatistics> {
@@ -41,6 +63,7 @@ export function getCallStatistics(from: string, to: string, pbx?: string, centro
 }
 
 export type MissedReport = {
+  window: CallWindow;
   total: number;
   byHour: { hour: number; missed: number }[];
   byExtension: { extension: string; staffId: string | null; staffName: string | null; missed: number }[];
@@ -85,6 +108,14 @@ export type Call = {
   patientName: string | null;
   patientRecord: string | null;
   clinicName?: string | null;
+  // Marypili (IA), cmr-be #892 §1: null on a switchboard call, set only on her own calls.
+  outcome: CallOutcome | null;
+  summary: string | null;
+  appointmentId: string | null;
+  /** Technical, secondary (a tooltip, never the main chip). */
+  endedReason: string | null;
+  /** The switchboard call Marypili continued — already excluded from this same list (counted once). */
+  continuesCallId: string | null;
 };
 
 export type ListCallsParams = {
@@ -213,9 +244,11 @@ export type CallcenterSettings = {
   timeZone: string;
   hours: { days: number[]; start: string; end: string };
   lagAlertMinutes: number;
+  /** Minimum calls a statistics block needs before `answerRate` is a number (cmr-be #891), 1..1000, default 10. */
+  minCallsForRate: number;
 };
 
-export type CallcenterSettingsPayload = Partial<Pick<CallcenterSettings, "timeZone" | "hours" | "lagAlertMinutes">>;
+export type CallcenterSettingsPayload = Partial<Pick<CallcenterSettings, "timeZone" | "hours" | "lagAlertMinutes" | "minCallsForRate">>;
 
 export function getCallcenterSettings(centerId: string): Promise<CallcenterSettings> {
   return apiFetch<CallcenterSettings>(`/callcenter/settings?centerId=${encodeURIComponent(centerId)}`);

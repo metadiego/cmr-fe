@@ -30,6 +30,9 @@ export const NAV_MANIFEST: NavRoute[] = [
   { path: "/patients/legacy-availability/preparation", labelKey: "nav.preparacionLegado" },
   // Comunicaciones
   { path: "/communications", labelKey: "nav.comunicaciones" },
+  // Capturas de una operadora (cmr-be #892, handoff-callcenter-marypili-y-capturas.md §3): gated on
+  // patients.read, not callcenter.read — an admin registers it from the menu editor when ready.
+  { path: "/communications/callcenter/captures", labelKey: "nav.callcenterCaptures" },
   // Facturación → Billing (route-reorg Phase 1)
   { path: "/billing/invoices", labelKey: "nav.facturacion" },
   { path: "/billing/invoices/new", labelKey: "nav.facturacion_general" },

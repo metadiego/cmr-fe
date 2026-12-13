@@ -52,3 +52,51 @@ export function setPatientOwner(
     centerId,
   );
 }
+
+// An operator's (e.g. Marypili (IA)) own captures over a window (cmr-be #892 §3, handoff
+// handoff-callcenter-marypili-y-capturas.md): the appointments she booked and the patients her first
+// booking brought into a portfolio. `patients.read`, combined across centers unless `centerIds` narrows.
+export interface AgentCaptureAppointment {
+  id: string;
+  patientId: string;
+  patientName: string;
+  patientRecord: string | null;
+  centerId: string;
+  centerName: string;
+  date: string;
+}
+
+export interface AgentCapturedPatient {
+  patientId: string;
+  patientName: string;
+  patientRecord: string | null;
+  capturedAt: string;
+  /** Created by this operator during that same call, not just a first booking for an existing record. */
+  newPatient: boolean;
+  /** The portfolio has moved on since (the capture itself stays historical either way). */
+  reassigned: boolean;
+  currentOwnerId: string | null;
+  currentOwnerName: string | null;
+}
+
+export interface AgentCaptures {
+  staffId: string;
+  staffName: string;
+  window: { from: string; to: string; zone: string; days: number; defaultedToToday: boolean; allHistory: boolean };
+  totals: { appointments: number; capturedPatients: number; newPatients: number; reassigned: number };
+  appointments: AgentCaptureAppointment[];
+  capturedPatients: AgentCapturedPatient[];
+}
+
+export function getAgentCaptures(
+  staffId: string,
+  from?: string,
+  to?: string,
+  centerIds?: string[],
+): Promise<AgentCaptures> {
+  const sp = new URLSearchParams({ staffId });
+  if (from) sp.set("from", from);
+  if (to) sp.set("to", to);
+  if (centerIds?.length) sp.set("centerIds", centerIds.join(","));
+  return apiFetch<AgentCaptures>(`/patients/portfolio/captures?${sp.toString()}`, {}, null);
+}

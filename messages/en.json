@@ -2086,7 +2086,8 @@
     "legacyPackages": "Legacy packages",
     "incomingTransfers": "Transfers to accept",
     "incomingTransfersStock": "Transfers to receive",
-    "serviceBalance": "Service balance"
+    "serviceBalance": "Service balance",
+    "callcenterCaptures": "Operator captures"
   },
   "admin": {
     "title": "Administration",
@@ -8367,8 +8368,11 @@
     "noPermission": "You don't have permission to see the Call Center.",
     "range": {
       "today": "Today",
-      "week": "Week",
-      "range": "Range"
+      "yesterday": "Yesterday",
+      "last7": "Last 7 days",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "custom": "Range"
     },
     "kpiTotal": "Total",
     "kpiAnswered": "Answered",
@@ -8445,8 +8449,8 @@
     "pbxUcm": "UCM Bayamón",
     "pbx3cx": "3CX",
     "pbxAll": "All",
-    "todayPanelTitleUcm": "UCM Bayamón panel",
-    "todayPanelTitle3cx": "3CX panel",
+    "todayPanelTitleUcm": "Today · UCM Bayamón",
+    "todayPanelTitle3cx": "Today · 3CX",
     "todayPanelTitleAll": "Today's calls",
     "todayPanelEmpty": "No calls today.",
     "callback": "Call back",
@@ -8466,7 +8470,28 @@
     "no_recording": "The switchboard has no recording.",
     "callback_no_number": "This call is internal — there's no number to call back.",
     "callback_no_extension": "There's no extension to call this back from.",
-    "settings_invalid": "Check the hours, the threshold or the time zone."
+    "settings_invalid": "Check the hours, the threshold or the time zone.",
+    "rangeTo": "to",
+    "rangeAriaLabel": "Date range",
+    "windowToday": "Today",
+    "windowRange": "From {from} to {to} ({days, plural, one {# day} other {# days}})",
+    "answerRateSparseTooltip": "Too few calls for a rate (minimum {min})",
+    "cardSparse": "{count, plural, one {# call} other {# calls}} · {date}",
+    "outcome": {
+      "booked": "Booked",
+      "rescheduled": "Rescheduled",
+      "cancelled": "Cancelled",
+      "confirmed": "Confirmed",
+      "transferred": "Transferred",
+      "ended": "Ended"
+    },
+    "colOutcome": "Outcome",
+    "colSummary": "Summary",
+    "colAppointment": "Appointment",
+    "openAppointment": "View appointment",
+    "outcomeTitle": "Marypili's outcomes",
+    "outcomeEmpty": "No outcome data in this range.",
+    "openCaptures": "Operator captures"
   },
   "callcenterConfig": {
     "title": "Call Center — settings",
@@ -8509,7 +8534,10 @@
     "timeZone": "Time zone",
     "timeZoneHint": "E.g. America/Puerto_Rico.",
     "save": "Save",
-    "settingsSaved": "Settings saved."
+    "settingsSaved": "Settings saved.",
+    "minCallsForRate": "Minimum calls to show a rate",
+    "minCallsForRateHint": "Between 1 and 1000 calls.",
+    "minCallsForRateInvalid": "Enter a whole number between 1 and 1000."
   },
   "positions": {
     "admin": "Administrator",
@@ -8993,5 +9021,26 @@
     "empty": "No purchases match these filters.",
     "legacy": "Legacy",
     "noClinic": "You do not have this report's permission at any clinic."
+  },
+  "callcenterCaptures": {
+    "title": "Operator captures",
+    "help": "Appointments an operator booked, and the patients her first booking brought into a portfolio.",
+    "noPermission": "You don't have permission to view this screen.",
+    "operatorLabel": "Operator",
+    "operatorEmpty": "No operators available.",
+    "kpiAppointments": "Appointments booked",
+    "kpiCapturedPatients": "Captured patients",
+    "kpiNewPatients": "New patients",
+    "kpiReassigned": "Reassigned",
+    "appointmentsTitle": "Appointments booked",
+    "appointmentsEmpty": "No appointments in this range.",
+    "capturedTitle": "Captured patients",
+    "capturedEmpty": "No captured patients in this range.",
+    "colPatient": "Patient",
+    "colCenter": "Center",
+    "colDate": "Date",
+    "colCapturedAt": "Captured",
+    "colNewPatient": "New",
+    "currentOwner": "Currently owned by: {owner}"
   }
 }
