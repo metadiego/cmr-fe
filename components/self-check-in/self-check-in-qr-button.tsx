@@ -7,7 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { QrCode01Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 
-import { getSelfCheckInQr } from "@/lib/api/self-check-in";
+import { getSelfCheckInQr, getSelfCheckInSettings } from "@/lib/api/self-check-in";
 import { apiErrorLabel } from "@/lib/api/errors";
 import { parseDayUTC } from "@/lib/format/fecha";
 import { buildReportHtml } from "@/lib/reports/print-document";
@@ -57,7 +57,8 @@ export function SelfCheckInQrButton({
     if (!centerId || busy) return;
     setBusy(true);
     try {
-      const qr = await getSelfCheckInQr(centerId);
+      const [qr, settings] = await Promise.all([getSelfCheckInQr(centerId), getSelfCheckInSettings(centerId)]);
+      const identifier = settings.find((s) => s.clinicId === centerId)?.selfCheckInIdentifier ?? "record";
       const url = `${window.location.origin}${qr.path}`;
       const qrDataUrl = await qrWithLogoDataUrl(url);
       const day = parseDayUTC(qr.date);
@@ -71,7 +72,7 @@ export function SelfCheckInQrButton({
             subheadline: t("qrPrintSubheadline"),
             qrDataUrl,
             shortUrl: url.replace(/^https?:\/\//, ""),
-            steps: [t("qrPrintStep1"), t("qrPrintStep2"), t("qrPrintStep3")],
+            steps: [t("qrPrintStep1"), t(identifier === "record" ? "qrPrintStep2Record" : "qrPrintStep2Phone"), t("qrPrintStep3")],
             validToday: t("qrPrintValidToday", { date: dateLabel }),
             firstVisitNote: t("qrPrintFirstVisit"),
           }),

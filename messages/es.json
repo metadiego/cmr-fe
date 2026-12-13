@@ -699,7 +699,8 @@
     "qrPrintHeadline": "¿Ya llegaste? Avísanos aquí",
     "qrPrintSubheadline": "Arrived? Check in here",
     "qrPrintStep1": "Escanea con la cámara de tu teléfono.",
-    "qrPrintStep2": "Escribe tu número de teléfono.",
+    "qrPrintStep2Record": "Escribe tu número de récord.",
+    "qrPrintStep2Phone": "Escribe tu número de teléfono.",
     "qrPrintStep3": "Toca «Llegué», toma asiento y te llamaremos.",
     "qrPrintValidToday": "Válido solo hoy, {date}.",
     "qrPrintFirstVisit": "Si es tu primera visita, pasa por recepción."
