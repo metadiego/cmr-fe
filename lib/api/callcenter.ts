@@ -102,6 +102,9 @@ export type Call = {
   channel: string;
   recordingFile: string | null;
   transcript: string | null;
+  // cmr-be #896: true on a Marypili (IA) call — recordingFile/transcript stay null, but the
+  // recording and transcript are both fetched live from VAPI (see getCallcenterTranscript below).
+  fromAssistant?: boolean;
   staffId: string | null;
   staffName: string | null;
   patientId: string | null;
@@ -294,4 +297,21 @@ export type RecordingResult = { status: "ready"; url: string } | { status: "pend
 
 export function postCallcenterRecording(callId: string, centroId?: string | null): Promise<RecordingResult> {
   return apiFetch<RecordingResult>(`/callcenter/calls/${encodeURIComponent(callId)}/recording`, { method: "POST" }, centroId);
+}
+
+// cmr-be #896, handoff-callcenter-marypili-escuchar-y-leer.md: a Marypili (IA) call reads its
+// transcript straight from VAPI at fetch time (the BE stores neither audio nor text for her calls),
+// so this is fetched on demand when the transcript Sheet opens, not pre-loaded with the call list.
+export type CallTranscriptMessage = {
+  role: "assistant" | "caller" | "tool";
+  name?: string;
+  text: string;
+  at: string | null;
+  secondsFromStart: number | null;
+};
+
+export type CallTranscript = { source: "vapi"; messages: CallTranscriptMessage[] } | { source: "stored"; text: string };
+
+export function getCallcenterTranscript(callId: string, centroId?: string | null): Promise<CallTranscript> {
+  return apiFetch<CallTranscript>(`/callcenter/calls/${encodeURIComponent(callId)}/transcript`, {}, centroId);
 }

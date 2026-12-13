@@ -15,6 +15,7 @@ import { Field } from "@/components/kit/field";
 import { Tooltip } from "@/components/ui/tooltip";
 import { CallcenterCallbackButton } from "./callcenter-callback-button";
 import { CallcenterRecordingButton } from "./callcenter-recording-button";
+import { CallcenterTranscriptButton } from "./callcenter-transcript-button";
 
 const TABS: readonly { value: CallcenterTab; labelKey: string }[] = [
   { value: "answered", labelKey: "tabAnswered" },
@@ -139,7 +140,8 @@ export function CallcenterCallsTable({
               {t("openAppointment")}
             </button>
           )}
-          {c.recordingFile && <CallcenterRecordingButton callId={c.id} />}
+          {(c.recordingFile || c.fromAssistant) && <CallcenterRecordingButton callId={c.id} />}
+          {(c.transcript || c.fromAssistant) && <CallcenterTranscriptButton call={c} />}
           {canCallback && canCallBack(c) && <CallcenterCallbackButton call={c} />}
         </div>
       ),

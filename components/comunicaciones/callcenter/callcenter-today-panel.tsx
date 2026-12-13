@@ -7,6 +7,7 @@ import { pbxParam, type CallcenterPbx } from "@/lib/comunicaciones/callcenter-da
 import { useResource } from "@/hooks/use-resource";
 import { Panel, EmptyState, LoadingPanel, ErrorState } from "@/components/kit/panel";
 import { CallcenterRecordingButton } from "./callcenter-recording-button";
+import { CallcenterTranscriptButton } from "./callcenter-transcript-button";
 
 function fmtTime(iso: string | null): string {
   if (!iso) return "—";
@@ -50,7 +51,10 @@ export function CallcenterTodayPanel({ from, pbx, refreshKey }: { from: string; 
                   {c.extension ?? "—"} · {c.from ?? "—"} → {c.toNumber ?? "—"} · {c.status}
                 </span>
               </span>
-              {c.recordingFile && <CallcenterRecordingButton callId={c.id} />}
+              <span className="flex shrink-0 items-center gap-1">
+                {(c.recordingFile || c.fromAssistant) && <CallcenterRecordingButton callId={c.id} />}
+                {(c.transcript || c.fromAssistant) && <CallcenterTranscriptButton call={c} compact />}
+              </span>
             </li>
           ))}
         </ul>

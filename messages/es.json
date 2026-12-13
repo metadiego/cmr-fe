@@ -8491,7 +8491,15 @@
     "openAppointment": "Ver cita",
     "outcomeTitle": "Resultados de Marypili",
     "outcomeEmpty": "Sin datos de resultados en este rango.",
-    "openCaptures": "Capturas de operadora"
+    "openCaptures": "Capturas de operadora",
+    "transcriptOpen": "Transcripción",
+    "transcriptTitle": "Transcripción de la llamada",
+    "transcriptCaller": "Paciente",
+    "transcriptEmpty": "Sin transcripción disponible.",
+    "no_transcript": "Esta llamada no tiene transcripción.",
+    "assistant_media_unavailable": "El asistente de voz no está disponible ahora mismo.",
+    "assistant_media_failed": "El asistente de voz no respondió.",
+    "audio_link_expired": "El enlace de audio venció. Vuelve a pulsar «Escuchar»."
   },
   "callcenterConfig": {
     "title": "Call Center — configuración",

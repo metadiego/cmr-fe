@@ -8491,7 +8491,15 @@
     "openAppointment": "View appointment",
     "outcomeTitle": "Marypili's outcomes",
     "outcomeEmpty": "No outcome data in this range.",
-    "openCaptures": "Operator captures"
+    "openCaptures": "Operator captures",
+    "transcriptOpen": "Transcript",
+    "transcriptTitle": "Call transcript",
+    "transcriptCaller": "Patient",
+    "transcriptEmpty": "No transcript available.",
+    "no_transcript": "This call has no transcript.",
+    "assistant_media_unavailable": "The voice assistant isn't available right now.",
+    "assistant_media_failed": "The voice assistant didn't respond.",
+    "audio_link_expired": "The audio link expired. Press \"Listen\" again."
   },
   "callcenterConfig": {
     "title": "Call Center — settings",
