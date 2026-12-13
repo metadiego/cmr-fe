@@ -72,7 +72,7 @@ export function CallcenterLivePanel({ calls }: { calls: LiveCall[] }) {
             return (
               <tr key={c.id}>
                 <Td>
-                  <Badge variant="outline">{PBX_LABEL_KEY[c.pbx] ? t(PBX_LABEL_KEY[c.pbx]) : c.pbx}</Badge>
+                  <Badge variant="outline">{PBX_LABEL_KEY[c.pbx] ? t(PBX_LABEL_KEY[c.pbx]) : (c.staffName ?? c.pbx)}</Badge>
                 </Td>
                 <Td>
                   <span className="block font-medium">{extensionText}</span>
