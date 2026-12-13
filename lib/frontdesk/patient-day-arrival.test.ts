@@ -20,6 +20,7 @@ test("consultation view: every present patient together by arrival, finished or 
     allCancelled: false,
     consultationPresentAt: null,
     therapiesPresentAt: null,
+    consultationInvoiceOnDay: false,
   }
   const list = [
     { ...base, patientId: "late", name: "Late", presentAt: "2026-11-04T14:30:00Z", earliestTime: "09:00" },
@@ -39,7 +40,7 @@ test("present patient: counts sessions still pendiente and consultations not yet
     serviceId: "s", slug: "s", name: "S", color: null, staffGroup: 0 as never, sessionIds: statuses.map((_, i) => String(i)), statuses, groups: therapyGroups(statuses),
   })
   const p = {
-    patientId: "p", name: "P", record: "", earliestTime: null, presentAt: "2026-11-04T14:00:00Z", consultationPresentAt: null, therapiesPresentAt: null, allCancelled: false,
+    patientId: "p", name: "P", record: "", earliestTime: null, presentAt: "2026-11-04T14:00:00Z", consultationPresentAt: null, therapiesPresentAt: null, allCancelled: false, consultationInvoiceOnDay: false,
     services: [svc(["presente", "pendiente"]), svc(["asistido"])],
     consultationIds: ["c1", "c2"], consultationStatuses: ["confirmada", "en_consulta"], consultationGroups: consultGroups(["confirmada", "en_consulta"]), consultationSubtypes: ["", ""], doctorName: "",
   }
@@ -50,7 +51,7 @@ test("present patient: counts sessions still pendiente and consultations not yet
 test("consultation view: a patient who came only for therapies reads not present there", async () => {
   const { asConsultationView } = await import("./patient-day.ts")
   const p = {
-    patientId: "p", name: "P", record: "", earliestTime: null, allCancelled: false, services: [],
+    patientId: "p", name: "P", record: "", earliestTime: null, allCancelled: false, services: [], consultationInvoiceOnDay: false,
     presentAt: "2026-11-04T14:47:00Z", consultationPresentAt: null, therapiesPresentAt: null,
     consultationIds: ["c"], consultationStatuses: ["confirmada"], consultationGroups: consultGroups(["confirmada"]), consultationSubtypes: [""], doctorName: "",
   }

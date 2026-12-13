@@ -9,6 +9,7 @@ import {
   CLOSED,
   IN_CARE,
   NEVER_SEEN,
+  SHOWED_UP,
   groupIn,
   rowGroup,
   type SessionStageFields,
@@ -41,6 +42,9 @@ export interface DayConsultation {
   presente?: unknown
   subtipo?: unknown // board's subtype catalog (e.g. nueva/seguimiento) — data-driven, see SubTipo
   medico?: unknown // the "atencion" board's doctor column (display name) — verified live 06-nov-2026
+  // At least one issued (not draft, not voided) invoice today, any context, this row's center
+  // (cmr-be #889). Same for every row of the same patient.
+  hasInvoiceOnDay?: boolean
 }
 
 export interface DayService {
@@ -101,6 +105,10 @@ export interface PatientDay {
   // was #103390's bug, from before e39a726a; this keeps that part fixed).
   therapiesPresentAt: string | null
   allCancelled: boolean
+  // At least one of the day's consultations already has an issued invoice today (cmr-be #889) —
+  // feeds isPresentWithoutInvoice below, never set from service sessions (consultations and
+  // services are separate entities).
+  consultationInvoiceOnDay: boolean
 }
 
 export const text = (v: unknown) =>
@@ -156,6 +164,7 @@ export function groupByPatient(
         consultationPresentAt: null,
         therapiesPresentAt: null,
         allCancelled: true,
+        consultationInvoiceOnDay: false,
       }
       map.set(id, p)
     }
@@ -215,6 +224,7 @@ export function groupByPatient(
     p.consultationSubtypes.push(text(c.subtipo))
     const doctor = text(c.medico)
     if (doctor) p.doctorName = doctor
+    if (c.hasInvoiceOnDay === true) p.consultationInvoiceOnDay = true
     const cancelled = groupIn("medical", group, CANCELLED)
     if (!cancelled) p.allCancelled = false
     if (!cancelled) p.presentAt = minIso(p.presentAt, text(c.presente) || null)
@@ -264,6 +274,14 @@ export function serviceConcluded(s: PatientService): boolean {
 export function consultationConcluded(p: PatientDay): boolean {
   const live = p.consultationGroups.filter((g) => !groupIn("medical", g, CANCELLED))
   return live.length > 0 && live.every((g) => groupIn("medical", g, DONE))
+}
+
+// Present for the consultation today (waiting, triage, in consultation or attended) with no invoice
+// issued for it yet (cmr-be #889, handoff-chip-presentes-sin-factura.md): the patient-desk "Pacientes
+// sin factura" chip. Not served, booked, confirmed, no-show, cancelled and rescheduled do not count.
+export function isPresentWithoutInvoice(p: PatientDay): boolean {
+  if (p.consultationInvoiceOnDay) return false
+  return p.consultationGroups.some((g) => groupIn("medical", g, SHOWED_UP.medical))
 }
 
 // Terminal comes from the board's status catalog (isTerminal); NEVER_SEEN only tells "finished" from

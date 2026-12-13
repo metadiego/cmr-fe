@@ -6,16 +6,21 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { CheckmarkCircle02Icon } from "@hugeicons/core-free-icons";
 
 import {
+  getPublicSelfCheckInIdentifier,
   lookupSelfCheckIn,
   markSelfCheckInArrival,
   type SelfCheckInArriveResult,
+  type SelfCheckInIdentifier,
   type SelfCheckInPatient,
 } from "@/lib/api/self-check-in";
 import { apiErrorLabel } from "@/lib/api/errors";
 import { selfCheckInSummaryKind } from "@/lib/self-check-in/items-summary";
+import { canSubmitIdentifierQuery, identifierQueryParam } from "@/lib/self-check-in/identifier-query";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PhoneInput } from "@/components/kit/phone-input";
+import { Skeleton } from "@/components/ui/skeleton";
 
 type Step =
   | { kind: "search" }
@@ -23,29 +28,48 @@ type Step =
   | { kind: "today"; patient: SelfCheckInPatient }
   | { kind: "done"; result: SelfCheckInArriveResult };
 
+type IdentifierState = { kind: "loading" } | { kind: "ok"; identifier: SelfCheckInIdentifier } | { kind: "fail"; error: unknown };
+
 // The public self check-in page (cmr-be #798, handoff .personal/handoff-autoregistro-qr-diario.md
 // §FE.2): the patient scans the front desk's printed QR on their OWN phone, no login at all. Three
-// steps — search by phone, pick themselves if the search found more than one (a shared household
-// phone), confirm "Llegué" — then a plain thank-you. `c`/`t` ride every call (the QR's own identity),
-// never a session: lib/api/self-check-in.ts's public* functions carry no auth header by design.
-// Phone-only, not record (owner, 01-dic-2026: «los pacientes no saben su récord») — the BE matches
-// against ANY phone on the patient, verified live with the owner's own number.
+// steps — search, pick themselves if the search found more than one (a shared household phone or a
+// repeated record), confirm "Llegué" — then a plain thank-you. `c`/`t` ride every call (the QR's own
+// identity), never a session: lib/api/self-check-in.ts's public* functions carry no auth header by
+// design. Record or phone, per center (owner, 13-dic-2026) — replaces the 01-dic phone-only decision
+// («los pacientes no saben su récord»): GET public/identifier says which one that center's QR asks for.
 export function CheckInFlow({ c, t }: { c: string; t: string }) {
   const tr = useTranslations("selfCheckIn");
   const tRoot = useTranslations();
+  const [idState, setIdState] = React.useState<IdentifierState>({ kind: "loading" });
   const [step, setStep] = React.useState<Step>({ kind: "search" });
   const [query, setQuery] = React.useState("");
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
+  React.useEffect(() => {
+    let active = true;
+    getPublicSelfCheckInIdentifier(c, t)
+      .then((res) => {
+        if (active) setIdState({ kind: "ok", identifier: res.identifier });
+      })
+      .catch((err) => {
+        if (active) setIdState({ kind: "fail", error: err });
+      });
+    return () => {
+      active = false;
+    };
+  }, [c, t]);
+
+  const isRecord = idState.kind === "ok" && idState.identifier === "record";
+  const canSubmit = idState.kind === "ok" && canSubmitIdentifierQuery(idState.identifier, query);
+
   async function search(e: React.FormEvent) {
     e.preventDefault();
-    const phone = query;
-    if (phone.length < 10) return;
+    if (idState.kind !== "ok" || !canSubmit) return;
     setBusy(true);
     setError(null);
     try {
-      const results = await lookupSelfCheckIn(c, t, { phone });
+      const results = await lookupSelfCheckIn(c, t, identifierQueryParam(idState.identifier, query));
       if (results.length === 0) setError(tr("noResults"));
       else if (results.length === 1) setStep({ kind: "today", patient: results[0] });
       else setStep({ kind: "pick", results });
@@ -75,6 +99,26 @@ export function CheckInFlow({ c, t }: { c: string; t: string }) {
     setError(null);
   }
 
+  if (idState.kind === "loading") {
+    return (
+      <div className="mx-auto w-full max-w-sm space-y-4">
+        <Skeleton className="h-5 w-40" />
+        <Skeleton className="h-16 w-full" />
+        <Skeleton className="h-14 w-full" />
+      </div>
+    );
+  }
+
+  if (idState.kind === "fail") {
+    return (
+      <div className="mx-auto w-full max-w-sm">
+        <p className="rounded-md border border-destructive/30 bg-destructive/10 px-4 py-3 text-base text-destructive">
+          {apiErrorLabel(idState.error, tRoot)}
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto w-full max-w-sm space-y-5">
       {error && (
@@ -87,18 +131,31 @@ export function CheckInFlow({ c, t }: { c: string; t: string }) {
         <form onSubmit={search} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="ci-query" className="text-base">
-              {tr("searchLabel")}
+              {isRecord ? tr("recordLabel") : tr("searchLabel")}
             </Label>
-            <PhoneInput
-              id="ci-query"
-              autoFocus
-              value={query}
-              onValueChange={setQuery}
-              placeholder={tr("searchPlaceholder")}
-              className="h-16 text-xl tracking-wide"
-            />
+            {isRecord ? (
+              <Input
+                id="ci-query"
+                autoFocus
+                inputMode="numeric"
+                autoComplete="off"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={tr("recordPlaceholder")}
+                className="h-16 text-xl tracking-wide"
+              />
+            ) : (
+              <PhoneInput
+                id="ci-query"
+                autoFocus
+                value={query}
+                onValueChange={setQuery}
+                placeholder={tr("searchPlaceholder")}
+                className="h-16 text-xl tracking-wide"
+              />
+            )}
           </div>
-          <Button type="submit" size="lg" className="h-14 w-full text-lg" disabled={busy || query.length < 10}>
+          <Button type="submit" size="lg" className="h-14 w-full text-lg" disabled={busy || !canSubmit}>
             {busy ? tRoot("common.loading") : tr("searchButton")}
           </Button>
         </form>

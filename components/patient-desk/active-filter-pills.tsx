@@ -22,6 +22,8 @@ export function ActiveFilterPills({
   onClearConsultSubtype,
   selfCheckInFilter,
   onClearSelfCheckIn,
+  noInvoiceFilter,
+  onClearNoInvoice,
   deskListFilter,
   deskLists,
   onClearDeskList,
@@ -36,6 +38,8 @@ export function ActiveFilterPills({
   onClearConsultSubtype: () => void
   selfCheckInFilter: boolean
   onClearSelfCheckIn: () => void
+  noInvoiceFilter: boolean
+  onClearNoInvoice: () => void
   deskListFilter: string | null
   deskLists: DeskListView[]
   onClearDeskList: () => void
@@ -65,6 +69,7 @@ export function ActiveFilterPills({
         />
       )}
       {selfCheckInFilter && <FilterPill onClear={onClearSelfCheckIn} label={t("filteringBySelfCheckIn")} />}
+      {noInvoiceFilter && <FilterPill onClear={onClearNoInvoice} label={t("filteringByNoInvoice")} />}
       {deskListFilter && (
         <FilterPill
           onClear={onClearDeskList}

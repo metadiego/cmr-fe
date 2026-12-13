@@ -20,15 +20,21 @@ export function getSelfCheckInQr(centerId: string): Promise<SelfCheckInQr> {
   return apiFetch<SelfCheckInQr>("/self-check-in/qr", {}, centerId);
 }
 
+/** Which fact the center identifies the patient by on the public /check-in page (cmr-be #888). */
+export type SelfCheckInIdentifier = "record" | "phone";
+
 export interface SelfCheckInSettingsResult {
   clinicId: string;
   previous: boolean;
   current: boolean;
+  previousIdentifier?: SelfCheckInIdentifier;
+  currentIdentifier?: SelfCheckInIdentifier;
 }
 
 export interface SelfCheckInSetting {
   clinicId: string;
   selfCheckInEnabled: boolean;
+  selfCheckInIdentifier: SelfCheckInIdentifier;
 }
 
 // The switch per center, for the desk (cmr-be #844, handoff icono-autoregistro-oculto): permission
@@ -45,6 +51,16 @@ export function setSelfCheckInEnabled(centerId: string, enabled: boolean): Promi
   return apiFetch<SelfCheckInSettingsResult>(
     "/self-check-in/settings",
     { method: "PUT", body: JSON.stringify({ selfCheckInEnabled: enabled }) },
+    centerId,
+  );
+}
+
+// Same endpoint, the other field (cmr-be #888, handoff handoff-auto-registro-por-record.md): which
+// fact — record number or phone — identifies the patient on the public check-in page.
+export function setSelfCheckInIdentifier(centerId: string, identifier: SelfCheckInIdentifier): Promise<SelfCheckInSettingsResult> {
+  return apiFetch<SelfCheckInSettingsResult>(
+    "/self-check-in/settings",
+    { method: "PUT", body: JSON.stringify({ selfCheckInIdentifier: identifier }) },
     centerId,
   );
 }
@@ -112,6 +128,14 @@ export function lookupSelfCheckIn(c: string, t: string, query: { phone?: string;
   if (query.phone) params.set("phone", query.phone);
   if (query.record) params.set("record", query.record);
   return publicRequest<SelfCheckInPatient[]>(`/self-check-in/public/lookup?${params.toString()}`);
+}
+
+// Which field /check-in must ask for, per the QR's own center (cmr-be #888). Same 403/404 rules as
+// lookup: qrExpired if the QR isn't today's or isn't that center's, `selfCheckIn.off` if the center
+// has self check-in turned off.
+export function getPublicSelfCheckInIdentifier(c: string, t: string): Promise<{ identifier: SelfCheckInIdentifier }> {
+  const params = new URLSearchParams({ c, t });
+  return publicRequest<{ identifier: SelfCheckInIdentifier }>(`/self-check-in/public/identifier?${params.toString()}`);
 }
 
 /** 404 (labelKey selfCheckIn.nothingToday) when the patient has nothing today at that center. */

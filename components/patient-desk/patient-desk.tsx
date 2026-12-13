@@ -18,6 +18,7 @@ import {
   filterByService,
   filterByServiceArrivedPending,
   filterPatients,
+  isPresentWithoutInvoice,
   orderSections,
   servicesOfTheDay,
   type PatientKind,
@@ -38,6 +39,8 @@ import { useSelfCheckInEnabled } from "@/hooks/use-self-check-in-enabled"
 import { useDeskListsToday } from "@/hooks/use-desk-lists-today"
 import { usePatientDeskLiveEvents } from "@/hooks/use-patient-desk-live-events"
 import { DeskListBubble } from "@/components/desk-lists/desk-list-bubble"
+import { NoInvoiceChip } from "@/components/patient-desk/no-invoice-chip"
+import { EnSalaSummary } from "@/components/patient-desk/en-sala-summary"
 import { splitDeskListEntries } from "@/lib/desk-lists/split-by-presence"
 import { TherapyBookingForm } from "@/components/patient-desk/therapy-booking-form"
 import { BoardAppointmentModal } from "@/components/tablero/board-appointment-modal"
@@ -48,7 +51,7 @@ import { TherapyQueueStrip } from "@/components/patient-desk/therapy-queue-strip
 import { UnconfirmedMatches } from "@/components/patient-desk/unconfirmed-matches"
 import { useTherapyQueue } from "@/hooks/use-therapy-queue"
 import { PatientDeskSkeleton } from "@/components/patient-desk/patient-desk-skeleton"
-import { ServiceFilterDropdown, consultSubtypeLabel, type ServiceOfTheDay } from "@/components/patient-desk/service-filter-dropdown"
+import { ServiceFilterDropdown, type ServiceOfTheDay } from "@/components/patient-desk/service-filter-dropdown"
 import { DaySummaryDialog } from "@/components/patient-desk/day-summary-dialog"
 import type { ScheduleRequest } from "@/components/patient-desk/patient-detail"
 import { EnTerapiaSinAsistirBanner } from "@/components/frontdesk/en-terapia-sin-asistir-banner"
@@ -131,6 +134,9 @@ export function PatientDesk() {
   // cmr-be #802's badge, made clickable (owner, 02-dic-2026): orthogonal to kind/service/consult —
   // stays on across tab switches like `query` does, cleared only by its own pill or a new click.
   const [selfCheckInFilter, setSelfCheckInFilter] = React.useState(false)
+  // cmr-be #889: "Pacientes sin factura" — orthogonal like selfCheckInFilter, but switches to the
+  // Consulta tab when turned on (consultations only, handoff-chip-presentes-sin-factura.md).
+  const [noInvoiceFilter, setNoInvoiceFilter] = React.useState(false)
   // cmr-be #804: at most ONE desk-list filter active at a time (clicking a bubble again clears it).
   const [deskListFilter, setDeskListFilter] = React.useState<string | null>(null)
   const pickServiceFilter = (serviceId: string | null, pendingOnly = false) => {
@@ -142,6 +148,15 @@ export function PatientDesk() {
     setServiceFilter(null)
     setServiceArrivedPending(false)
     setConsultSubtypeFilter(null)
+    setNoInvoiceFilter(false)
+  }
+  const toggleNoInvoiceFilter = () => {
+    if (noInvoiceFilter) {
+      setNoInvoiceFilter(false)
+      return
+    }
+    pickKind("consultation")
+    setNoInvoiceFilter(true)
   }
   // A patient clicked in the therapy queue (owner, 23-nov-2026: "que filtre y traiga el paciente para
   // que vaya más rápido") — the queue is always a therapy, never a consultation, so "services" with no
@@ -210,6 +225,7 @@ export function PatientDesk() {
     })
     list = filterPatients(list, query)
     if (selfCheckInFilter) list = list.filter((p) => selfCheckInToday.arrivedAt.has(p.patientId))
+    if (noInvoiceFilter) list = list.filter(isPresentWithoutInvoice)
     return list
   }, [
     deskListSplit,
@@ -222,6 +238,7 @@ export function PatientDesk() {
     query,
     selfCheckInFilter,
     selfCheckInToday.arrivedAt,
+    noInvoiceFilter,
   ])
   // Nuevos/seguimiento EN SALA HOY (dueño, 06-nov-2026): solo pacientes PRESENTES — contar la lista
   // completa (agendados que ni han llegado) no dice nada útil sobre lo que está pasando ahora mismo.
@@ -241,6 +258,12 @@ export function PatientDesk() {
     }
     return counts
   }, [day.patients, consultSubtypes])
+  // Same count in every tab (owner, 13-dic-2026) — the whole day's consultations, not the tab's
+  // filtered list, same as consultSubtypeCounts above.
+  const noInvoiceCount = React.useMemo(
+    () => filterByKind(day.patients, "consultation").filter(isPresentWithoutInvoice).length,
+    [day.patients]
+  )
   // List view: keep a selection that still exists, else the first patient.
   const effectiveSelected = patients.some((p) => p.patientId === selectedId)
     ? selectedId
@@ -370,6 +393,8 @@ export function PatientDesk() {
           onClearConsultSubtype={() => setConsultSubtypeFilter(null)}
           selfCheckInFilter={selfCheckInFilter}
           onClearSelfCheckIn={() => setSelfCheckInFilter(false)}
+          noInvoiceFilter={noInvoiceFilter}
+          onClearNoInvoice={() => setNoInvoiceFilter(false)}
           deskListFilter={deskListFilter}
           deskLists={deskLists.lists}
           onClearDeskList={() => setDeskListFilter(null)}
@@ -436,6 +461,7 @@ export function PatientDesk() {
           {deskLists.lists.map((l) => (
             <DeskListBubble key={l.slug} list={l} active={deskListFilter === l.slug} onToggle={() => setDeskListFilter((v) => (v === l.slug ? null : l.slug))} />
           ))}
+          <NoInvoiceChip count={noInvoiceCount} active={noInvoiceFilter} onToggle={toggleNoInvoiceFilter} />
           {/* «Citar» is the same menu in every tab, so the toolbar does not change; in Servicios a
               filtered service is preselected. Self-contained: also owns cmr-be #805's desk-list
               booking entries (data-driven, empty when the center has nothing bookable). */}
@@ -512,23 +538,8 @@ export function PatientDesk() {
           activeDeskList={activeDeskList}
           headerEnd={
             // Consultation patients in the room: meaningful in Todos and Consulta, not in Servicios.
-            kind !== "services" && consultSubtypes.length > 0 && (
-              <span className="inline-flex flex-wrap items-center gap-x-3">
-                <span>{t("enSala")}:</span>
-                {consultSubtypes.map((s) => (
-                  <span key={s.slug} className="whitespace-nowrap">
-                    {consultSubtypeLabel(s, t, tRoot)}{" "}
-                    <span className="font-semibold text-foreground tabular-nums">{consultSubtypeCounts.get(s.slug) ?? 0}</span>
-                  </span>
-                ))}
-                {/* La suma, para no obligar al usuario a sumarlas de cabeza (dueño, 06-nov-2026). */}
-                <span className="whitespace-nowrap">
-                  {t("enSalaTotal")}{" "}
-                  <span className="font-semibold text-foreground tabular-nums">
-                    {[...consultSubtypeCounts.values()].reduce((sum, n) => sum + n, 0)}
-                  </span>
-                </span>
-              </span>
+            kind !== "services" && (
+              <EnSalaSummary consultSubtypes={consultSubtypes} consultSubtypeCounts={consultSubtypeCounts} t={t} tRoot={tRoot} />
             )
           }
           patients={patients}
