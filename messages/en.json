@@ -703,7 +703,11 @@
     "qrPrintStep2Phone": "Type in your phone number.",
     "qrPrintStep3": "Tap \"I'm here\", take a seat and we'll call you.",
     "qrPrintValidToday": "Valid today only, {date}.",
-    "qrPrintFirstVisit": "If this is your first visit, check in at the front desk."
+    "qrPrintFirstVisit": "If this is your first visit, check in at the front desk.",
+    "sheetHint": {
+      "record": "When you arrive, check yourself in: scan the front desk's QR code and enter your record number: {record}.",
+      "phone": "When you arrive, check yourself in: scan the front desk's QR code and enter your phone number."
+    }
   },
   "tableroBoard": {
     "live": "Live",

@@ -11,6 +11,7 @@ import { formatTime12 } from "@/lib/format/time12";
 import { buildAppointmentSheetHtml } from "@/lib/agenda/booking/appointment-sheet";
 import { useSheetItems } from "@/hooks/use-sheet-items";
 import type { BookingResult, BookingResultItem } from "@/lib/agenda/booking/booking-result";
+import { getSelfCheckInIdentifier } from "@/lib/api/self-check-in";
 import { SendScheduleSmsButton } from "./send-schedule-sms-button";
 import { DateTile } from "./date-tile";
 
@@ -57,7 +58,14 @@ function ItemCard({ item }: { item: BookingResultItem }) {
 const PRINT_LOGO = "/img/logo_cmr_bw.png";
 
 /** The patient-facing sheet as a full HTML document, every string translated and formatted here. */
-function sheetHtml(result: BookingResult, items: BookingResultItem[], t: ReturnType<typeof useTranslations>, format: Format, locale: string): string {
+function sheetHtml(
+  result: BookingResult,
+  items: BookingResultItem[],
+  t: ReturnType<typeof useTranslations>,
+  format: Format,
+  locale: string,
+  selfCheckInHint: string | null,
+): string {
   const { patient, center } = result;
   return buildAppointmentSheetHtml({
     lang: locale,
@@ -66,6 +74,7 @@ function sheetHtml(result: BookingResult, items: BookingResultItem[], t: ReturnT
     heading: t("printHeading"),
     patientName: patient.name,
     record: patient.record ? t("recordTag", { n: patient.record }) : null,
+    selfCheckInHint,
     rows: items.map((i) => {
       const d = parseDayUTC(i.date);
       return {
@@ -92,18 +101,32 @@ function sheetHtml(result: BookingResult, items: BookingResultItem[], t: ReturnT
  */
 export function BookingResultDialog({ result, onClose }: { result: BookingResult; onClose: () => void }) {
   const t = useTranslations("appointmentsBooking.result");
+  const tSci = useTranslations("selfCheckIn");
   const format = useFormatter();
   const { patient, center } = result;
   const n = result.items.length;
   const locale = useLocale();
   const sheetItems = useSheetItems(result);
+  // Short reminder on the printed sheet when the center has self check-in on (handoff
+  // hoja-de-citas-auto-registro) — 404 (off) or any other failure just means no hint, never a
+  // blocked print.
+  const selfCheckInHint = async (): Promise<string | null> => {
+    if (!center.id) return null;
+    try {
+      const { identifier } = await getSelfCheckInIdentifier(center.id);
+      if (identifier === "phone") return tSci("sheetHint.phone");
+      return patient.record ? tSci("sheetHint.record", { record: patient.record }) : null;
+    } catch {
+      return null;
+    }
+  };
   const print = async () => {
     // Opened before the await: a window opened after one is blocked as a popup.
     const w = window.open("", "_blank", "width=900,height=1100");
     if (!w) return; // popup blocked
-    const items = await sheetItems();
+    const [items, hint] = await Promise.all([sheetItems(), selfCheckInHint()]);
     if (w.closed) return;
-    w.document.write(sheetHtml(result, items, t, format, locale));
+    w.document.write(sheetHtml(result, items, t, format, locale, hint));
     w.document.close();
     w.focus();
     // Wait for the logo so it is on the page, not a blank box.

@@ -82,6 +82,13 @@ export function getSelfCheckInToday(centerId: string): Promise<SelfCheckInToday>
   return apiFetch<SelfCheckInToday>("/self-check-in/today", {}, centerId);
 }
 
+// Authenticated counterpart of getPublicSelfCheckInIdentifier (handoff-hoja-de-citas-auto-registro):
+// used by the printed appointment sheet to decide whether to show its self check-in hint, and which
+// identifier to mention. 404 (labelKey selfCheckIn.off) when the center has it turned off.
+export function getSelfCheckInIdentifier(centerId?: string): Promise<{ identifier: SelfCheckInIdentifier }> {
+  return apiFetch<{ identifier: SelfCheckInIdentifier }>("/self-check-in/identifier", {}, centerId);
+}
+
 export interface SelfCheckInItem {
   kind: "medical" | "service";
   time: string | null;

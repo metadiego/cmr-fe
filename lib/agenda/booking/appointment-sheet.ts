@@ -28,6 +28,9 @@ export interface AppointmentSheetInput {
   /** Already labelled: "Récord 1234". */
   record?: string | null;
   rows: AppointmentSheetRow[];
+  /** Short self check-in reminder (handoff-hoja-de-citas-auto-registro), already translated — null when
+   *  the center has self check-in off, or the patient's identifier field isn't known. */
+  selfCheckInHint?: string | null;
   callUs?: string | null;
   printedOn: string;
 }
@@ -63,6 +66,7 @@ li.day{display:flex;align-items:flex-start;gap:10px;padding:4px 0;border-bottom:
 .service{font-size:11px;font-weight:600;text-transform:uppercase}
 .doctor,.moved{font-size:9.5px;color:#444}
 .call-us{margin-top:10px;padding:6px 10px;border:1px solid #000;border-radius:5px;font-size:11px;font-weight:600;break-inside:avoid}
+.hint{margin-top:8px;padding:5px 9px;border:1px solid #ccc;border-radius:5px;font-size:9.5px;font-weight:400;color:#333;break-inside:avoid}
 footer{margin-top:8px;font-size:8.5px;color:#666}
 `;
 
@@ -127,6 +131,6 @@ export function buildAppointmentSheetHtml(p: AppointmentSheetInput): string {
   // lines, not days: eleven days of five sessions each is a long list.
   const lines = days.reduce((n, d) => n + dayLines(d).length, 0);
   const list = `<ol${lines > TWO_COLUMNS_FROM ? ' class="cols"' : ""}>${days.map(dayHtml).join("")}</ol>`;
-  const body = `${header}${patient}${list}${div("call-us", p.callUs)}<footer>${escapeHtml(p.printedOn)}</footer>`;
+  const body = `${header}${patient}${list}${div("hint", p.selfCheckInHint)}${div("call-us", p.callUs)}<footer>${escapeHtml(p.printedOn)}</footer>`;
   return `<!doctype html><html lang="${escapeHtml(p.lang)}"><head><meta charset="utf-8"><title>${escapeHtml(p.center.name)}</title><style>${APPOINTMENT_SHEET_CSS}</style></head><body>${body}</body></html>`;
 }

@@ -703,7 +703,11 @@
     "qrPrintStep2Phone": "Escribe tu número de teléfono.",
     "qrPrintStep3": "Toca «Llegué», toma asiento y te llamaremos.",
     "qrPrintValidToday": "Válido solo hoy, {date}.",
-    "qrPrintFirstVisit": "Si es tu primera visita, pasa por recepción."
+    "qrPrintFirstVisit": "Si es tu primera visita, pasa por recepción.",
+    "sheetHint": {
+      "record": "Al llegar, regístrese usted mismo: escanee el código QR de la recepción y escriba su número de récord: {record}.",
+      "phone": "Al llegar, regístrese usted mismo: escanee el código QR de la recepción y escriba su número de teléfono."
+    }
   },
   "tableroBoard": {
     "live": "En vivo",

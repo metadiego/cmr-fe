@@ -80,6 +80,13 @@ test("appointment sheet: missing address, phone, record and call-us line are omi
   assert.doesNotMatch(html, /class="call-us"/);
 });
 
+test("appointment sheet: self check-in hint shows only when given, below the list", () => {
+  assert.doesNotMatch(buildAppointmentSheetHtml(base), /class="hint"/);
+  const html = buildAppointmentSheetHtml({ ...base, selfCheckInHint: "Al llegar, regístrese usted mismo." });
+  assert.match(html, /<div class="hint">Al llegar, regístrese usted mismo\.<\/div>/);
+  assert.ok(html.indexOf("</ol>") < html.indexOf('class="hint"'));
+});
+
 test("appointment sheet: everything from data is escaped", () => {
   const html = buildAppointmentSheetHtml({ ...base, patientName: "<b>x</b>", rows: [{ ...base.rows[0], service: "A & B" }] });
   assert.match(html, /&lt;b&gt;x&lt;\/b&gt;/);
