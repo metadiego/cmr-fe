@@ -8530,6 +8530,26 @@
       "entry": "Entry",
       "assistant": "Marypili",
       "transfer": "Transfer"
+    },
+    "sectionRecovery": "To recover",
+    "recovery": {
+      "title": "To recover",
+      "pending": "Pending",
+      "resolved": "Recovered",
+      "got_through": "Called back on their own",
+      "called_back": "Returned",
+      "attempts": "×{n} attempts",
+      "onlyPending": "Only pending",
+      "all": "All",
+      "withoutNumber": "No number",
+      "dialByHand": "Dial by hand",
+      "colNumber": "Number",
+      "colLastAttempt": "Last attempt",
+      "firstAttemptAt": "First attempt at {time}",
+      "attemptedBy": "{staff} tried at {time}",
+      "gotThroughBy": "Called back on their own · {staff} answered {time}",
+      "calledBackBy": "Returned by {staff} {time}",
+      "callbackConfirmBody": "You're about to call {number}."
     }
   },
   "callcenterConfig": {

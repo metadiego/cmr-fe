@@ -25,8 +25,9 @@ import { CallcenterPbxSelector } from "@/components/comunicaciones/callcenter/ca
 import { CallcenterStatsSection } from "@/components/comunicaciones/callcenter/callcenter-stats-section";
 import { CallcenterCallsTable } from "@/components/comunicaciones/callcenter/callcenter-calls-table";
 import { CallcenterMissedReport } from "@/components/comunicaciones/callcenter/callcenter-missed-report";
+import { CallcenterRecoveryPanel } from "@/components/comunicaciones/callcenter/callcenter-recovery-panel";
 
-type Section = "calls" | "missed";
+type Section = "recovery" | "calls" | "missed";
 
 function readInitialRange(sp: URLSearchParams): { kind: CallcenterRangeKind; from: string; to: string } {
   const from = sp.get("from");
@@ -79,7 +80,9 @@ export default function CallcenterPage() {
   // today's prior combined behaviour. The side panel below follows this same selection (handoff
   // "panel lateral sigue a la central") — it is always "today", unlike the main table above it.
   const [pbx, setPbx] = React.useState<CallcenterPbx>("ucm-bayamon");
-  const [section, setSection] = React.useState<Section>("calls");
+  // Handoff "por recuperar" (cmr-be #898): the morning triage list is what staff look at first, so it
+  // is both the default section and the first tab, ahead of the general calls/missed views.
+  const [section, setSection] = React.useState<Section>("recovery");
   const [refreshKey, setRefreshKey] = React.useState(0);
   // New journey filters (cmr-be #897 §1): `line` is free text (10 digits, or the literals
   // `unknown`/`internal`); `handledBy` narrows to one of the stacked bar's own buckets.
@@ -207,12 +210,14 @@ export default function CallcenterPage() {
             value={section}
             onChange={setSection}
             options={[
+              { value: "recovery", label: t("sectionRecovery") },
               { value: "calls", label: t("sectionCalls") },
               { value: "missed", label: t("sectionMissed") },
             ]}
             className="max-w-sm"
           />
 
+          {section === "recovery" && <CallcenterRecoveryPanel refreshKey={refreshKey} />}
           {section === "calls" && (
             <CallcenterCallsTable
               from={from}

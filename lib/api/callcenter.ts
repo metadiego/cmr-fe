@@ -373,3 +373,65 @@ export type CallTranscript = { source: "vapi"; messages: CallTranscriptMessage[]
 export function getCallcenterTranscript(callId: string, centroId?: string | null): Promise<CallTranscript> {
   return apiFetch<CallTranscript>(`/callcenter/calls/${encodeURIComponent(callId)}/transcript`, {}, centroId);
 }
+
+// cmr-be #898, handoff-callcenter-por-recuperar.md: yesterday's missed calls, one row per NUMBER
+// (not per call — `attempts` folds repeat tries), so staff can work the morning callback list without
+// two people dialing the same patient at once.
+export type MissedRecoveryStatus = "pending" | "got_through" | "called_back";
+
+export type MissedRecoveryContact = {
+  at: string;
+  kind: "inbound" | "outbound" | "callback";
+  staffId: string | null;
+  staffName: string | null;
+  extension: string | null;
+};
+
+export type MissedRecoveryAttempt = {
+  at: string;
+  staffId: string | null;
+  staffName: string | null;
+  extension: string | null;
+};
+
+export type MissedRecoveryItem = {
+  number: string;
+  attempts: number;
+  firstAt: string;
+  lastAt: string;
+  line: string;
+  labelKey: string | null;
+  pbx: string;
+  callId: string;
+  callbackCallId: string | null;
+  patientId: string | null;
+  patientName: string | null;
+  patientRecord: string | null;
+  status: MissedRecoveryStatus;
+  contact: MissedRecoveryContact | null;
+  lastAttempt: MissedRecoveryAttempt | null;
+};
+
+export type MissedRecoveryReport = {
+  window: CallWindow;
+  status: "pending" | "all";
+  total: number;
+  pending: number;
+  resolved: number;
+  withoutNumber: number;
+  items: MissedRecoveryItem[];
+};
+
+export function getMissedRecovery(
+  from?: string,
+  to?: string,
+  status?: "pending" | "all",
+  centroId?: string | null,
+): Promise<MissedRecoveryReport> {
+  const sp = new URLSearchParams();
+  if (from) sp.set("from", from);
+  if (to) sp.set("to", to);
+  if (status) sp.set("status", status);
+  const qs = sp.toString();
+  return apiFetch<MissedRecoveryReport>(`/callcenter/missed-recovery${qs ? `?${qs}` : ""}`, {}, centroId);
+}

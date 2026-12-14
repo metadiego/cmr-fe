@@ -8530,6 +8530,26 @@
       "entry": "Entrada",
       "assistant": "Marypili",
       "transfer": "Transferencia"
+    },
+    "sectionRecovery": "Por recuperar",
+    "recovery": {
+      "title": "Por recuperar",
+      "pending": "Pendiente",
+      "resolved": "Recuperadas",
+      "got_through": "Volvió a llamar",
+      "called_back": "Devuelta",
+      "attempts": "×{n} intentos",
+      "onlyPending": "Solo pendientes",
+      "all": "Todas",
+      "withoutNumber": "Sin número",
+      "dialByHand": "Marcar a mano",
+      "colNumber": "Número",
+      "colLastAttempt": "Último intento",
+      "firstAttemptAt": "Primer intento a las {time}",
+      "attemptedBy": "Intentó {staff} a las {time}",
+      "gotThroughBy": "Volvió a llamar · lo atendió {staff} {time}",
+      "calledBackBy": "Devuelta por {staff} {time}",
+      "callbackConfirmBody": "Vas a llamar a {number}."
     }
   },
   "callcenterConfig": {
