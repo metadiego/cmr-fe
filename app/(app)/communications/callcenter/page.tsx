@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations, useFormatter } from "next-intl";
 
-import { getCallStatistics, getLiveCalls, getMissedReport, getPushHealth } from "@/lib/api/callcenter";
+import { getCallStatistics, getLiveCalls, getMissedReport, getPushHealth, type CallHandledBy } from "@/lib/api/callcenter";
 import { pbxParam, quickRange, describeWindow, type CallcenterPbx, type QuickRangeKind } from "@/lib/comunicaciones/callcenter-dashboard";
 import { parseDayUTC } from "@/lib/format/fecha";
 import { useResource } from "@/hooks/use-resource";
@@ -13,6 +13,8 @@ import { useCan } from "@/hooks/use-can";
 import { useCitaStream } from "@/hooks/use-cita-stream";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Field } from "@/components/kit/field";
 import { SegmentedControl } from "@/components/kit/segmented-control";
 import { LoadingPanel, ErrorState } from "@/components/kit/panel";
 import { CallcenterRangePicker, type CallcenterRangeKind } from "@/components/comunicaciones/callcenter/callcenter-range-picker";
@@ -79,9 +81,16 @@ export default function CallcenterPage() {
   const [pbx, setPbx] = React.useState<CallcenterPbx>("ucm-bayamon");
   const [section, setSection] = React.useState<Section>("calls");
   const [refreshKey, setRefreshKey] = React.useState(0);
+  // New journey filters (cmr-be #897 §1): `line` is free text (10 digits, or the literals
+  // `unknown`/`internal`); `handledBy` narrows to one of the stacked bar's own buckets.
+  const [line, setLine] = React.useState("");
+  const [handledBy, setHandledBy] = React.useState<CallHandledBy | "all">("all");
 
-  const statsKey = `${from}|${to}|${pbx}`;
-  const { state: statsState, refresh: refreshStats } = useResource(() => getCallStatistics(from, to, pbxParam(pbx), null), [statsKey]);
+  const statsKey = `${from}|${to}|${pbx}|${line}|${handledBy}`;
+  const { state: statsState, refresh: refreshStats } = useResource(
+    () => getCallStatistics(from, to, pbxParam(pbx), null, line.trim() || undefined, handledBy === "all" ? undefined : handledBy),
+    [statsKey],
+  );
   const { state: missedState, refresh: refreshMissed } = useResource(
     () => (section === "missed" ? getMissedReport(from, to, undefined, pbxParam(pbx), null) : Promise.resolve(null)),
     [statsKey, section],
@@ -165,6 +174,24 @@ export default function CallcenterPage() {
 
       <div className="flex flex-wrap items-end gap-4">
         <CallcenterPbxSelector value={pbx} onChange={setPbx} />
+        <Field label={t("filterLine")} htmlFor="cc-stats-line" className="w-44">
+          <Input id="cc-stats-line" value={line} onChange={(e) => setLine(e.target.value)} />
+        </Field>
+        <Field label={t("filterHandledBy")} className="w-auto">
+          <SegmentedControl
+            ariaLabel={t("filterHandledBy")}
+            value={handledBy}
+            onChange={setHandledBy}
+            options={[
+              { value: "all", label: t("pbxAll") },
+              { value: "assistant", label: t("handledBy.assistant") },
+              { value: "assistant_then_human", label: t("handledBy.assistant_then_human") },
+              { value: "human", label: t("handledBy.human") },
+              { value: "nobody", label: t("handledBy.nobody") },
+            ]}
+            className="w-auto"
+          />
+        </Field>
       </div>
 
       <CallcenterLivePanel calls={live} />

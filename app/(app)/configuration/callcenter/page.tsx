@@ -144,6 +144,8 @@ function ChannelRow({
         <p className="text-sm font-medium">{channel.number}</p>
         <p className="truncate text-xs text-muted-foreground">
           {t.has(`channelName.${channel.channel}`) ? t(`channelName.${channel.channel}`) : channel.channel}
+          {channel.pbx && <> · {channel.pbx}</>}
+          {channel.defaultForPbx && <> · {t("defaultForPbx")}</>}
         </p>
       </div>
       <Button variant="outline" size="sm" onClick={onEdit}>{t("edit")}</Button>
@@ -167,25 +169,47 @@ function ChannelFormSheet({
   const [number, setNumber] = React.useState(channel?.number ?? "");
   const [channelValue, setChannelValue] = React.useState(channel?.channel ?? "facebook");
   const [labelKey, setLabelKey] = React.useState(channel?.labelKey ?? "");
+  const [pbx, setPbx] = React.useState(channel?.pbx ?? "");
+  const [defaultForPbx, setDefaultForPbx] = React.useState(channel?.defaultForPbx ?? false);
 
   const missing = missingFields([
     [t("number"), !!number.trim()],
     [t("channelValue"), !!channelValue.trim()],
   ]);
+  // cmr-be §3: `defaultForPbx` needs a `pbx` to be the default OF — the BE's own 400
+  // (callcenter.default_line_needs_pbx) catches this too, this just surfaces it before submitting.
+  const reason = defaultForPbx && !pbx.trim() ? t("defaultForPbxNeedsPbx") : null;
 
   const { submitting, submit } = useSubmit(
     async () => {
+      const payload = {
+        number: number.trim(),
+        channel: channelValue.trim(),
+        labelKey: labelKey.trim() || undefined,
+        pbx: pbx.trim() || undefined,
+        defaultForPbx,
+      };
       if (channel) {
-        await updateCallcenterChannel(channel.id, { number: number.trim(), channel: channelValue.trim(), labelKey: labelKey.trim() || undefined }, centro);
+        await updateCallcenterChannel(channel.id, payload, centro);
       } else {
-        await createCallcenterChannel({ number: number.trim(), channel: channelValue.trim(), labelKey: labelKey.trim() || undefined }, centro);
+        await createCallcenterChannel(payload, centro);
       }
     },
     { successMessage: channel ? t("channelUpdated") : t("channelCreated"), onSuccess: onSaved },
   );
 
   return (
-    <FormSheet open onOpenChange={(v) => !v && onClose()} size="sm" title={channel ? t("editChannel") : t("newChannel")} missing={missing} submitting={submitting} onSubmit={() => submit()}>
+    <FormSheet
+      open
+      onOpenChange={(v) => !v && onClose()}
+      size="sm"
+      title={channel ? t("editChannel") : t("newChannel")}
+      missing={missing}
+      blocked={!!reason}
+      reason={reason}
+      submitting={submitting}
+      onSubmit={() => submit()}
+    >
       <Field label={t("number")} htmlFor="cc-ch-number" required>
         <Input id="cc-ch-number" value={number} onChange={(e) => setNumber(e.target.value)} />
       </Field>
@@ -194,6 +218,12 @@ function ChannelFormSheet({
       </Field>
       <Field label={t("labelKeyOptional")} htmlFor="cc-ch-labelkey">
         <Input id="cc-ch-labelkey" value={labelKey} onChange={(e) => setLabelKey(e.target.value)} />
+      </Field>
+      <Field label={t("pbxOptional")} htmlFor="cc-ch-pbx" hint={t("pbxHint")}>
+        <Input id="cc-ch-pbx" value={pbx} onChange={(e) => setPbx(e.target.value)} />
+      </Field>
+      <Field label={t("defaultForPbx")} htmlFor="cc-ch-default-pbx">
+        <Switch id="cc-ch-default-pbx" checked={defaultForPbx} onCheckedChange={setDefaultForPbx} />
       </Field>
     </FormSheet>
   );

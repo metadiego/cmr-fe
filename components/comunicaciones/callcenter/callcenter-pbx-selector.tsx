@@ -19,6 +19,7 @@ export function CallcenterPbxSelector({ value, onChange }: { value: CallcenterPb
         options={[
           { value: "ucm-bayamon", label: t("pbxUcm") },
           { value: "3cx", label: t("pbx3cx") },
+          { value: "vapi-marypili", label: t("pbxMarypili") },
           { value: "all", label: t("pbxAll") },
         ]}
         className="w-auto"

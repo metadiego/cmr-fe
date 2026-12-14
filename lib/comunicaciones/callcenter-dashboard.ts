@@ -92,30 +92,49 @@ export function filterLiveCalls<T extends { direction: string | null }>(calls: T
 // Phase 3 (handoff-callcenter-devolver-y-grabaciones): the switchboard split is the main difference
 // from the legacy screen — its KPIs count only the UCM (132, matching exactly); ours used to add the
 // 3CX in by default (198). "all" keeps today's combined behaviour; "ucm-bayamon" is the new default.
-export type CallcenterPbx = "ucm-bayamon" | "3cx" | "all";
+// "vapi-marypili" (cmr-be #897 §1): Marypili is a selectable central too, alongside the two switchboards.
+export type CallcenterPbx = "ucm-bayamon" | "3cx" | "vapi-marypili" | "all";
 
 /** The `pbx` query param for a selector choice — "all" means "omit it" (today's combined read). */
 export function pbxParam(selection: CallcenterPbx): string | undefined {
   return selection === "all" ? undefined : selection;
 }
 
-type CallbackCall = { from: string | null; toNumber: string | null; address: string | null; status: string };
+type CallbackCall = { from: string | null; toNumber: string | null; direction: string | null; status: string };
 
 /** The patient's own number for "Devolver" — the BE's own split (confirmed by the BE peer, 27-nov):
  *  on a "saliente" call `from` is OUR extension (we placed it), so the outside party is `toNumber`;
  *  every other direction has it in `from`. Null when the call has no outside number at all (e.g. "interna"). */
 export function callbackNumberOf(call: CallbackCall): string | null {
-  if (call.address === "interna") return null;
-  const n = call.address === "saliente" ? call.toNumber : call.from;
+  if (call.direction === "interna") return null;
+  const n = call.direction === "saliente" ? call.toNumber : call.from;
   return n?.trim() ? n : null;
 }
 
 /** Whether "Devolver" makes sense for a call: it needs an outside number (never an "interna" call),
  *  and a completed outbound call ("saliente" + contestada) needs no callback — we already talked to
  *  them. A MISSED outbound call ("saliente" + not contestada) is exactly "they didn't pick up," so it
- *  gets the button too (BE peer, 27-nov): the BE dials `toNumber`, the number that was called. */
+ *  gets the button too (BE peer, 27-nov): the BE dials `toNumber`, the number that was called.
+ *  cmr-be #897 §2 narrowed `direction` to entrante|saliente|interna — the old "facebook"/"marypili"
+ *  pseudo-directions this used to list separately now simply report "entrante" (their own identity
+ *  moved to the channel/line/journey dimensions), so the three-way branch below collapses to one. */
 export function canCallBack(call: CallbackCall): boolean {
   if (!callbackNumberOf(call)) return false;
-  if (call.address === "saliente") return call.status !== "contestada";
-  return call.address === "entrante" || call.address === "facebook" || call.address === "marypili";
+  if (call.direction === "saliente") return call.status !== "contestada";
+  return call.direction === "entrante";
+}
+
+/** A line's display label (cmr-be #897 §1/§2): the BE's own `labelKey`, translated, when it resolves;
+ *  otherwise the raw line formatted as a phone number — never raw digits, never invented text. The
+ *  screen "pinta lo que venga," so an unmapped labelKey is expected, not an error. */
+export function lineLabel(line: { line: string; labelKey: string | null }, hasKey: (key: string) => boolean, translate: (key: string) => string): string {
+  if (line.labelKey && hasKey(line.labelKey)) return translate(line.labelKey);
+  return formatLineNumber(line.line);
+}
+
+/** 10 digits → "787-705-2222"; the literal `unknown`/`internal` lines, or anything else non-numeric,
+ *  pass through unchanged (a caller with a `labelKey` catches those before falling back here). */
+export function formatLineNumber(line: string): string {
+  if (!/^\d{10}$/.test(line)) return line;
+  return `${line.slice(0, 3)}-${line.slice(3, 6)}-${line.slice(6)}`;
 }

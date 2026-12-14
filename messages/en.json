@@ -8388,7 +8388,10 @@
     },
     "channel": {
       "facebook": "Facebook",
-      "tv": "TV"
+      "tv": "TV",
+      "general": "Main",
+      "3cx": "3CX",
+      "marypili": "Marypili"
     },
     "hourlyTitle": "Calls by hour",
     "hourlyTooltip": "{hour}:00 · {total}",
@@ -8499,7 +8502,35 @@
     "no_transcript": "This call has no transcript.",
     "assistant_media_unavailable": "The voice assistant isn't available right now.",
     "assistant_media_failed": "The voice assistant didn't respond.",
-    "audio_link_expired": "The audio link expired. Press \"Listen\" again."
+    "audio_link_expired": "The audio link expired. Press \"Listen\" again.",
+    "line": {
+      "unknown": "Unknown line",
+      "internal": "Internal"
+    },
+    "handledBy": {
+      "assistant": "Marypili",
+      "assistant_then_human": "Marypili → person",
+      "human": "Person",
+      "nobody": "Nobody (missed)"
+    },
+    "default_line_taken": "This central already has a default line.",
+    "default_line_needs_pbx": "Set the central before marking it default.",
+    "pbxMarypili": "Marypili",
+    "colLine": "Line",
+    "filterLine": "Line",
+    "filterHandledBy": "Handled by",
+    "kpiOutbound": "Outbound",
+    "kpiInternal": "Internal",
+    "kpiMarypiliHandled": "Marypili handled",
+    "todayPanelTitleMarypili": "Today · Marypili",
+    "journeyOpen": "View journey",
+    "journeyTitle": "Call journey",
+    "journeyEmpty": "No legs for this journey.",
+    "journeyRole": {
+      "entry": "Entry",
+      "assistant": "Marypili",
+      "transfer": "Transfer"
+    }
   },
   "callcenterConfig": {
     "title": "Call Center — settings",
@@ -8545,7 +8576,11 @@
     "settingsSaved": "Settings saved.",
     "minCallsForRate": "Minimum calls to show a rate",
     "minCallsForRateHint": "Between 1 and 1000 calls.",
-    "minCallsForRateInvalid": "Enter a whole number between 1 and 1000."
+    "minCallsForRateInvalid": "Enter a whole number between 1 and 1000.",
+    "pbxOptional": "Central (optional)",
+    "pbxHint": "ucm-bayamon, 3cx, or vapi-marypili.",
+    "defaultForPbx": "Default line for this central",
+    "defaultForPbxNeedsPbx": "Set the central to mark this line as its default."
   },
   "positions": {
     "admin": "Administrator",

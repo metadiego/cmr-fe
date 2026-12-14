@@ -43,6 +43,35 @@ export type CallBreakdown = {
   lastCallAt: string | null;
 };
 
+// Who (or what) handled a journey's customer-facing leg (cmr-be #897). A switchboard-only call is
+// "human"; one Marypili never transferred is "assistant"; one she handed off is
+// "assistant_then_human"; one nobody ever picked up is "nobody" (never counted as a Marypili miss).
+export type CallHandledBy = "assistant" | "assistant_then_human" | "human" | "nobody";
+
+// Stats for one LINE (the number a customer actually dialed), cmr-be #897 §1 — the screen's new
+// primary axis, central (`pbx`) now secondary. Includes the synthetic "unknown"/"internal" lines.
+export type CallLineStats = CallBreakdown & {
+  line: string;
+  labelKey: string | null;
+  channel: string | null;
+  pbx: string | null;
+  handledBy: Record<CallHandledBy, number>;
+};
+
+export type CallHandlerStats = CallBreakdown & { handledBy: CallHandledBy };
+
+// One call counted once even when it crosses line → Marypili → person (cmr-be #897 §1): `totals`
+// here is CUSTOMER calls only — `outbound`/`internal` are separate cubes, never folded back in.
+export type CallJourneyStats = {
+  totals: CallBreakdown;
+  byLine: CallLineStats[];
+  byHandler: CallHandlerStats[];
+  byChannel: (CallBreakdown & { channel: string })[];
+  byHour: (CallBreakdown & { hour: number })[];
+  outbound: CallBreakdown;
+  internal: CallBreakdown;
+};
+
 export type CallStatistics = {
   window: CallWindow;
   /** The minimum calls a block needs before `answerRate` stops being `null` (cmr-be #891 setting). */
@@ -54,11 +83,23 @@ export type CallStatistics = {
   byHour: (CallBreakdown & { hour: number })[];
   /** Marypili's own outcomes (cmr-be #892 §2). */
   byOutcome: { outcome: CallOutcome; total: number }[];
+  /** By LINE and by journey (cmr-be #897 §1): additive during the migration — the fields above stay
+   *  until the screen reads this and the BE is told to retire them (see the FE handoff). */
+  journeys?: CallJourneyStats;
 };
 
-export function getCallStatistics(from: string, to: string, pbx?: string, centroId?: string | null): Promise<CallStatistics> {
+export function getCallStatistics(
+  from: string,
+  to: string,
+  pbx?: string,
+  centroId?: string | null,
+  line?: string,
+  handledBy?: string,
+): Promise<CallStatistics> {
   const sp = new URLSearchParams({ from, to });
   if (pbx) sp.set("pbx", pbx);
+  if (line) sp.set("line", line);
+  if (handledBy) sp.set("handledBy", handledBy);
   return apiFetch<CallStatistics>(`/callcenter/statistics?${sp.toString()}`, {}, centroId);
 }
 
@@ -91,8 +132,17 @@ export type Call = {
   from: string | null;
   toNumber: string | null;
   extension: string | null;
-  /** The call's direction — named `address` in this v2 response (old glossary translation; the BE will fix it). */
-  address: CallDirection | null;
+  // cmr-be #897 §2: the BE's promised fix to the old `address` glossary mistake — `direction` is now
+  // narrowed to the three REAL call directions; what the switchboard reported (including the old
+  // "facebook"/"marypili" pseudo-directions, now a channel/journey fact, not a direction) moved to
+  // `reportedDirection`.
+  direction: "entrante" | "saliente" | "interna" | null;
+  reportedDirection: CallDirection | null;
+  /** The number the customer actually dialed (cmr-be #897 §2) — the screen's new primary axis. */
+  lineNumber: string;
+  /** The call's recorrido across line → Marypili → person; null on a call that is its own journey. */
+  journeyId: string | null;
+  journeyRole: "entry" | "assistant" | "transfer" | null;
   startedAt: string | null;
   answeredAt: string | null;
   endedAt: string | null;
@@ -131,6 +181,8 @@ export type ListCallsParams = {
   number?: string;
   direction?: CallDirection;
   pbx?: string;
+  line?: string;
+  journeyId?: string;
   page?: number;
   limit?: number;
 };
@@ -216,6 +268,10 @@ export type CallcenterChannel = {
   labelKey: string | null;
   active: boolean;
   clinicName?: string | null;
+  /** Which central this line belongs to (cmr-be #897 §3), e.g. "ucm-bayamon" | "3cx" | "vapi-marypili". */
+  pbx?: string | null;
+  /** Whether this is the central's own default line — only one may be active per `pbx`. */
+  defaultForPbx?: boolean;
 };
 
 export type CallcenterChannelPayload = {
@@ -223,6 +279,8 @@ export type CallcenterChannelPayload = {
   channel: string;
   labelKey?: string;
   active?: boolean;
+  pbx?: string;
+  defaultForPbx?: boolean;
 };
 
 export function listCallcenterChannels(centroId?: string | null): Promise<CallcenterChannel[]> {

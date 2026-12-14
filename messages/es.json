@@ -8388,7 +8388,10 @@
     },
     "channel": {
       "facebook": "Facebook",
-      "tv": "TV"
+      "tv": "TV",
+      "general": "Principal",
+      "3cx": "3CX",
+      "marypili": "Marypili"
     },
     "hourlyTitle": "Llamadas por hora",
     "hourlyTooltip": "{hour}:00 · {total}",
@@ -8499,7 +8502,35 @@
     "no_transcript": "Esta llamada no tiene transcripción.",
     "assistant_media_unavailable": "El asistente de voz no está disponible ahora mismo.",
     "assistant_media_failed": "El asistente de voz no respondió.",
-    "audio_link_expired": "El enlace de audio venció. Vuelve a pulsar «Escuchar»."
+    "audio_link_expired": "El enlace de audio venció. Vuelve a pulsar «Escuchar».",
+    "line": {
+      "unknown": "Línea desconocida",
+      "internal": "Interna"
+    },
+    "handledBy": {
+      "assistant": "Marypili",
+      "assistant_then_human": "Marypili → persona",
+      "human": "Persona",
+      "nobody": "Nadie (perdida)"
+    },
+    "default_line_taken": "Ya hay una línea por omisión para esta central.",
+    "default_line_needs_pbx": "Hay que indicar la central antes de marcarla por omisión.",
+    "pbxMarypili": "Marypili",
+    "colLine": "Línea",
+    "filterLine": "Línea",
+    "filterHandledBy": "Quién atendió",
+    "kpiOutbound": "Salientes",
+    "kpiInternal": "Internas",
+    "kpiMarypiliHandled": "Marypili atendió",
+    "todayPanelTitleMarypili": "Hoy · Marypili",
+    "journeyOpen": "Ver recorrido",
+    "journeyTitle": "Recorrido de la llamada",
+    "journeyEmpty": "Sin tramos para este recorrido.",
+    "journeyRole": {
+      "entry": "Entrada",
+      "assistant": "Marypili",
+      "transfer": "Transferencia"
+    }
   },
   "callcenterConfig": {
     "title": "Call Center — configuración",
@@ -8545,7 +8576,11 @@
     "settingsSaved": "Configuración guardada.",
     "minCallsForRate": "Mínimo de llamadas para mostrar %",
     "minCallsForRateHint": "Entre 1 y 1000 llamadas.",
-    "minCallsForRateInvalid": "Pon un número entero entre 1 y 1000."
+    "minCallsForRateInvalid": "Pon un número entero entre 1 y 1000.",
+    "pbxOptional": "Central (opcional)",
+    "pbxHint": "ucm-bayamon, 3cx o vapi-marypili.",
+    "defaultForPbx": "Línea por omisión de esta central",
+    "defaultForPbxNeedsPbx": "Indica la central para marcarla como línea por omisión."
   },
   "positions": {
     "admin": "Administrador",

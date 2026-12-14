@@ -4,7 +4,7 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { listCalls, type Call } from "@/lib/api/callcenter";
-import { callcenterTabParams, canCallBack, formatMinSec, pbxParam, type CallcenterPbx, type CallcenterTab } from "@/lib/comunicaciones/callcenter-dashboard";
+import { callcenterTabParams, canCallBack, formatMinSec, lineLabel, pbxParam, type CallcenterPbx, type CallcenterTab } from "@/lib/comunicaciones/callcenter-dashboard";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
 import { SegmentedControl } from "@/components/kit/segmented-control";
@@ -16,6 +16,16 @@ import { Tooltip } from "@/components/ui/tooltip";
 import { CallcenterCallbackButton } from "./callcenter-callback-button";
 import { CallcenterRecordingButton } from "./callcenter-recording-button";
 import { CallcenterTranscriptButton } from "./callcenter-transcript-button";
+import { CallcenterJourneyButton } from "./callcenter-journey-button";
+
+// A call's own line label, from fields the row already carries: `unknown`/`internal` map to their
+// own catalogue labelKey; any other line uses its `channel` (1:1 with the line in the catalogue, the
+// same dimension the "Canal" column already reads) — falls back to the formatted number either way.
+function callLineLabelKey(c: Call): string | null {
+  if (c.lineNumber === "unknown") return "callcenter.line.unknown";
+  if (c.lineNumber === "internal") return "callcenter.line.internal";
+  return c.channel ? `callcenter.channel.${c.channel}` : null;
+}
 
 const TABS: readonly { value: CallcenterTab; labelKey: string }[] = [
   { value: "answered", labelKey: "tabAnswered" },
@@ -47,11 +57,13 @@ export function CallcenterCallsTable({
   refreshKey: number;
 }) {
   const t = useTranslations("callcenter");
+  const tRoot = useTranslations();
   const { can } = useCan();
   const canCallback = can("callcenter.callback");
   const [tab, setTab] = React.useState<CallcenterTab>("all");
   const [extension, setExtension] = React.useState("");
   const [number, setNumber] = React.useState("");
+  const [line, setLine] = React.useState("");
   const [page, setPage] = React.useState(1);
 
   function onFilterChange<T>(setter: (v: T) => void) {
@@ -67,6 +79,7 @@ export function CallcenterCallsTable({
     ...callcenterTabParams(tab),
     extension: extension.trim() || undefined,
     number: number.trim() || undefined,
+    line: line.trim() || undefined,
     pbx: pbxParam(pbx),
     page,
     limit: 50,
@@ -78,7 +91,12 @@ export function CallcenterCallsTable({
 
   const columns: Column<Call>[] = [
     { key: "time", header: t("colTime"), cell: (c) => fmtTime(c.startedAt) },
-    { key: "direction", header: t("colDirection"), cell: (c) => (c.address ? t(`direction.${c.address}`) : "—") },
+    {
+      key: "line",
+      header: t("colLine"),
+      cell: (c) => lineLabel({ line: c.lineNumber, labelKey: callLineLabelKey(c) }, tRoot.has, tRoot),
+    },
+    { key: "direction", header: t("colDirection"), cell: (c) => (c.direction ? t(`direction.${c.direction}`) : "—") },
     { key: "from", header: t("colFrom"), cell: (c) => c.from ?? "—" },
     { key: "to", header: t("colTo"), cell: (c) => c.toNumber ?? "—" },
     { key: "operator", header: t("colOperator"), cell: (c) => c.staffName ?? c.extension ?? "—" },
@@ -142,6 +160,7 @@ export function CallcenterCallsTable({
           )}
           {(c.recordingFile || c.fromAssistant) && <CallcenterRecordingButton callId={c.id} />}
           {(c.transcript || c.fromAssistant) && <CallcenterTranscriptButton call={c} />}
+          {c.journeyId && <CallcenterJourneyButton journeyId={c.journeyId} currentCallId={c.id} from={from} to={to} />}
           {canCallback && canCallBack(c) && <CallcenterCallbackButton call={c} />}
         </div>
       ),
@@ -164,6 +183,9 @@ export function CallcenterCallsTable({
         </Field>
         <Field label={t("filterNumber")} htmlFor="cc-filter-number" className="w-44">
           <Input id="cc-filter-number" value={number} onChange={(e) => onFilterChange(setNumber)(e.target.value)} />
+        </Field>
+        <Field label={t("filterLine")} htmlFor="cc-filter-line" className="w-44">
+          <Input id="cc-filter-line" value={line} onChange={(e) => onFilterChange(setLine)(e.target.value)} />
         </Field>
       </div>
 
