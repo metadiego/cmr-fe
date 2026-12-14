@@ -2092,7 +2092,7 @@
     "incomingTransfers": "Transferencias por aceptar",
     "incomingTransfersStock": "Transferencias por recibir",
     "serviceBalance": "Saldo de servicios",
-    "callcenterCaptures": "Capturas de operadora"
+    "callcenterCaptures": "Incorporaciones de operadora"
   },
   "admin": {
     "title": "Administración",
@@ -8499,7 +8499,7 @@
     "openAppointment": "Ver cita",
     "outcomeTitle": "Resultados de Marypili",
     "outcomeEmpty": "Sin datos de resultados en este rango.",
-    "openCaptures": "Capturas de operadora",
+    "openCaptures": "Incorporaciones de operadora",
     "transcriptOpen": "Transcripción",
     "transcriptTitle": "Transcripción de la llamada",
     "transcriptCaller": "Paciente",
@@ -9131,23 +9131,23 @@
     "noClinic": "No tiene el permiso de este reporte en ningún centro."
   },
   "callcenterCaptures": {
-    "title": "Capturas de una operadora",
+    "title": "Pacientes incorporados por operadora",
     "help": "Citas agendadas y pacientes que entraron al portafolio por la primera cita de una operadora.",
     "noPermission": "No tienes permiso para ver esta pantalla.",
     "operatorLabel": "Operadora",
     "operatorEmpty": "Sin operadoras disponibles.",
     "kpiAppointments": "Citas agendadas",
-    "kpiCapturedPatients": "Pacientes capturados",
+    "kpiCapturedPatients": "Pacientes incorporados",
     "kpiNewPatients": "Pacientes nuevos",
     "kpiReassigned": "Reasignados",
     "appointmentsTitle": "Citas agendadas",
     "appointmentsEmpty": "Sin citas en este rango.",
-    "capturedTitle": "Pacientes capturados",
-    "capturedEmpty": "Sin pacientes capturados en este rango.",
+    "capturedTitle": "Pacientes incorporados",
+    "capturedEmpty": "Sin pacientes incorporados en este rango.",
     "colPatient": "Paciente",
     "colCenter": "Centro",
     "colDate": "Fecha",
-    "colCapturedAt": "Capturado",
+    "colCapturedAt": "Incorporado",
     "colNewPatient": "Nuevo",
     "currentOwner": "Hoy es de: {owner}"
   }
