@@ -11,6 +11,7 @@ import {
   formatMinSec,
   isLiveRowStale,
   lineLabel,
+  missedAssignedBadgeCount,
   pbxParam,
   quickRange,
 } from "./callcenter-dashboard.ts";
@@ -169,4 +170,12 @@ test("filterLiveCalls: a direction filter keeps only its own rows", () => {
 test("filterLiveCalls: an old per-extension row (no direction) never matches a specific filter", () => {
   const rows = [{ direction: null }, { direction: "interna" }];
   assert.deepEqual(filterLiveCalls(rows, "interna"), [{ direction: "interna" }]);
+});
+
+test("missedAssignedBadgeCount: an operator with her own pending items sees those", () => {
+  assert.equal(missedAssignedBadgeCount({ mine: 5, pending: 817 }), 5);
+});
+
+test("missedAssignedBadgeCount: a manager with no personal assignments (mine=0) sees the team total", () => {
+  assert.equal(missedAssignedBadgeCount({ mine: 0, pending: 817 }), 817);
 });

@@ -33,7 +33,7 @@ test("'no owner' is sent as null", () => {
 });
 
 test("every history reason has its label key; an unknown one falls back", () => {
-  for (const r of ["first_booking", "manual", "bulk_manual", "owner_deactivated", "merge", "legacy_link", "backfill"]) {
+  for (const r of ["first_booking", "manual", "bulk_manual", "owner_deactivated", "merge", "legacy_link", "backfill", "contact_claim"]) {
     assert.equal(reasonKey(r), `portfolio.reason.${r}`);
   }
   assert.equal(reasonKey("something_new"), "portfolio.reason.other");

@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 import { Can } from "@/components/kit/can";
 import { CentroPantallaSelector } from "@/components/centro-pantalla-selector";
+import { CallcenterMissedAssignedButton } from "@/components/comunicaciones/callcenter/callcenter-missed-assigned-button";
 import { WhosCallingPanel } from "@/components/appointments-booking/whos-calling-panel";
 import { TypeListPanel } from "@/components/appointments-booking/type-list-panel";
 import { PatientCard } from "@/components/appointments-booking/patient-card";
@@ -462,6 +463,7 @@ export function BookingScreen() {
         actions={
           <>
             <CentroPantallaSelector estado={centroEstado} />
+            <CallcenterMissedAssignedButton allowBookFromRow />
             <Can permiso="citas.config">
               <Button variant="outline" asChild>
                 <Link href="/scheduling/slots">

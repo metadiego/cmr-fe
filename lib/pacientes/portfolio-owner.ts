@@ -37,6 +37,9 @@ const REASONS = new Set([
   "merge",
   "legacy_link",
   "backfill",
+  // cmr-be #900/#901: a patient with no active owner booked after being marked «Contactado» from the
+  // missed-calls screen — they pass to the operator who claimed them.
+  "contact_claim",
 ]);
 
 /** The message key (namespace `patients`) of a history reason; a reason this FE does not know yet reads «Other». */

@@ -1613,6 +1613,7 @@
         "merge": "Fusión de fichas",
         "legacy_link": "Enlace del sistema anterior",
         "backfill": "Asignación inicial",
+        "contact_claim": "Contactado desde llamadas perdidas",
         "other": "Otro"
       }
     },
@@ -8550,6 +8551,46 @@
       "gotThroughBy": "Volvió a llamar · lo atendió {staff} {time}",
       "calledBackBy": "Devuelta por {staff} {time}",
       "callbackConfirmBody": "Vas a llamar a {number}."
+    },
+    "missed": {
+      "button": "Perdidas asignadas",
+      "title": "Clientes por recuperar",
+      "window": "Últimos {days} días",
+      "colSource": "Fuente",
+      "colAssignee": "Operadora",
+      "unassigned": "Sin asignar",
+      "doneNoteLabel": "Nota (opcional)",
+      "source": {
+        "missed": "Perdida",
+        "assistant_not_booked": "Marypili sin cita"
+      },
+      "status": {
+        "booked": "Agendó",
+        "bookedBy": "Agendó · {staff} {time}",
+        "done": "Cerrada",
+        "doneBy": "Cerrada · {staff}",
+        "contacted": "Contactado",
+        "contactedBy": "Contactado · {staff}"
+      },
+      "action": {
+        "contacted": "Contactado",
+        "contacted_hint": "Marcado como mi paciente",
+        "done": "Cerrar",
+        "doneToast": "Cerrada",
+        "reassign": "Reasignar",
+        "reassignToast": "Reasignada",
+        "book": "Agendar"
+      },
+      "assignee": {
+        "all": "Todas"
+      },
+      "reason": {
+        "portfolio_owner": "De su cartera",
+        "equal_split": "Reparto",
+        "reassigned": "Reasignada"
+      },
+      "already_contacted": "Ya lo contactó {contactedByName}",
+      "assignee_not_operator": "Esa persona no es operadora activa"
     }
   },
   "callcenterConfig": {

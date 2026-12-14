@@ -12,6 +12,7 @@ import {
 import { DayTable } from "@/components/appointments-day/day-table"
 import { DayKpis } from "@/components/appointments-day/day-kpis"
 import { ReportActions } from "@/components/reports/report-actions"
+import { CallcenterMissedAssignedButton } from "@/components/comunicaciones/callcenter/callcenter-missed-assigned-button"
 import { dayListCsv } from "@/lib/appointments-day/day-list-csv"
 import { parseDayUTC } from "@/lib/format/fecha"
 import { useCentroPantalla } from "@/hooks/use-centro-pantalla"
@@ -268,27 +269,30 @@ export function AppointmentsDayScreen() {
 
       <DayToolbar
         actions={
-          // Print (its own page with the letterhead) and CSV under one Exportar menu, at the right
-          // end of the date bar: the shared report bar. The table is the print target.
-          <ReportActions
-            target={printRef}
-            title={t("title")}
-            subtitle={[where, dayText, ...filterNotes]
-              .filter(Boolean)
-              .join(" · ")}
-            fileParts={[t("title"), where, params.date]}
-            disabled={rows.length === 0}
-            menu
-            csv={() =>
-              dayListCsv(rows, {
-                t,
-                stage: (s) => (s ? tRoot(`lifecycle.stage.${s}`) : ""),
-                nowHHmm: isToday ? zoneNow.hhmm : null,
-                clinicNames,
-                formatBookedAt: (iso: string) => format.dateTime(new Date(iso), "dateAndTime"),
-              })
-            }
-          />
+          // "Perdidas asignadas" (cmr-be #900) + Print/CSV under one Exportar menu, at the right end
+          // of the date bar: the shared report bar. The table is the print target.
+          <div className="flex items-center gap-2">
+            <CallcenterMissedAssignedButton />
+            <ReportActions
+              target={printRef}
+              title={t("title")}
+              subtitle={[where, dayText, ...filterNotes]
+                .filter(Boolean)
+                .join(" · ")}
+              fileParts={[t("title"), where, params.date]}
+              disabled={rows.length === 0}
+              menu
+              csv={() =>
+                dayListCsv(rows, {
+                  t,
+                  stage: (s) => (s ? tRoot(`lifecycle.stage.${s}`) : ""),
+                  nowHHmm: isToday ? zoneNow.hhmm : null,
+                  clinicNames,
+                  formatBookedAt: (iso: string) => format.dateTime(new Date(iso), "dateAndTime"),
+                })
+              }
+            />
+          </div>
         }
         date={params.date}
         today={zoneNow.day}

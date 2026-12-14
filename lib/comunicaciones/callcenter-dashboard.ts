@@ -138,3 +138,10 @@ export function formatLineNumber(line: string): string {
   if (!/^\d{10}$/.test(line)) return line;
   return `${line.slice(0, 3)}-${line.slice(3, 6)}-${line.slice(6)}`;
 }
+
+/** The "Perdidas asignadas" bubble's own count (cmr-be #900): her own pending items when she has any;
+ *  otherwise the team-wide pending total. A manager with no personal assignments always has `mine ===
+ *  0` — showing a bare 0 there would read as "nothing to do" when the team may have hundreds pending. */
+export function missedAssignedBadgeCount(summary: { mine: number; pending: number }): number {
+  return summary.mine > 0 ? summary.mine : summary.pending;
+}

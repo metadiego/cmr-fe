@@ -74,7 +74,7 @@ export function CallcenterRecoveryPanel({ refreshKey }: { refreshKey: number }) 
     },
     {
       key: "line",
-      header: t("recovery.colLine"),
+      header: t("colLine"),
       cell: (i) => (
         <>
           <span className="block">{lineLabel({ line: i.line, labelKey: i.labelKey }, tRoot.has, tRoot)}</span>

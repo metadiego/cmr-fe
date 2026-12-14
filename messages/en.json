@@ -1613,6 +1613,7 @@
         "merge": "Records merged",
         "legacy_link": "Legacy system link",
         "backfill": "Initial assignment",
+        "contact_claim": "Contacted from the missed calls",
         "other": "Other"
       }
     },
@@ -8550,6 +8551,46 @@
       "gotThroughBy": "Called back on their own · {staff} answered {time}",
       "calledBackBy": "Returned by {staff} {time}",
       "callbackConfirmBody": "You're about to call {number}."
+    },
+    "missed": {
+      "button": "Assigned missed calls",
+      "title": "Potential clients to win back",
+      "window": "Last {days} days",
+      "colSource": "Source",
+      "colAssignee": "Operator",
+      "unassigned": "Unassigned",
+      "doneNoteLabel": "Note (optional)",
+      "source": {
+        "missed": "Missed",
+        "assistant_not_booked": "Marypili, not booked"
+      },
+      "status": {
+        "booked": "Booked",
+        "bookedBy": "Booked · {staff} {time}",
+        "done": "Closed",
+        "doneBy": "Closed · {staff}",
+        "contacted": "Contacted",
+        "contactedBy": "Contacted · {staff}"
+      },
+      "action": {
+        "contacted": "Contacted",
+        "contacted_hint": "Marked as my patient",
+        "done": "Close",
+        "doneToast": "Closed",
+        "reassign": "Reassign",
+        "reassignToast": "Reassigned",
+        "book": "Book"
+      },
+      "assignee": {
+        "all": "Everyone"
+      },
+      "reason": {
+        "portfolio_owner": "From her portfolio",
+        "equal_split": "Split",
+        "reassigned": "Reassigned"
+      },
+      "already_contacted": "Already contacted by {contactedByName}",
+      "assignee_not_operator": "That person is not an active operator"
     }
   },
   "callcenterConfig": {

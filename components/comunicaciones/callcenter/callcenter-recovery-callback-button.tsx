@@ -20,7 +20,18 @@ const TIMEOUT_MS = 60_000;
 // carries no `pbx`/`extension` of its own (only `callbackCallId`), so there is no extension to choose
 // between; it only re-dials the BE's own default extension for that call. An outward, irreversible
 // action (rule 8): confirm first, never fire on bare Enter.
-export function CallcenterRecoveryCallbackButton({ item, onDone }: { item: MissedRecoveryItem; onDone: () => void }) {
+//
+// Takes only the two fields it actually reads (cmr-be #900, handoff-callcenter-perdidas-asignadas.md):
+// "Perdidas asignadas" rows are a `MissedAssignedItem`, not a `MissedRecoveryItem` — they share
+// `number`/`callbackCallId` but not every field, so a `Pick` lets both screens reuse this one button
+// without a fake adapter object.
+export function CallcenterRecoveryCallbackButton({
+  item,
+  onDone,
+}: {
+  item: Pick<MissedRecoveryItem, "number" | "callbackCallId">;
+  onDone: () => void;
+}) {
   const t = useTranslations("callcenter");
   const tRoot = useTranslations();
   const confirm = useConfirm();
