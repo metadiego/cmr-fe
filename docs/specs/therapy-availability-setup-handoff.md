@@ -68,6 +68,11 @@ Un aviso por necesidad que falla, en el orden de `needs`. Sin receta: `warnings:
 - `maxAtOnce` = **cuántas terapias DISTINTAS** (esta incluida) puede estar recibiendo a la vez un paciente mientras
   recibe esta. Cuando se solapan varias reglas **gana la más pequeña**.
 - Obligatorio cuando `with` no está vacío; entero **≥ 2**. `with: []` + `maxAtOnce: null` borra la regla.
+- **La pareja sin máximo recibe 2.** Si se guarda A con B y B no tenía regla propia, el BE le pone a B
+  `maxAtOnce = 2` en el mismo guardado (si no, B quedaría con lista y sin máximo, y ninguno de los dos lados podría
+  guardarse primero). Si B ya tenía su máximo, lo conserva. Si B pierde su última pareja, **su regla se queda** (con la
+  lista vacía no se aplica; puede ser un número que puso el dueño). El FE avisa con un toast: «A <terapias> se les puso
+  máximo 2 a la vez; revísalo» cuando `partnersGivenDefaultMax` no está vacío.
 - Es **global** (los dos centros). Hace falta el permiso **`resources.together.config`**, que **no está concedido a ningún
   rol por defecto**: el dueño lo concede a quien deba editarlo. Sin el permiso el `PUT` responde 403; la pestaña debe
   mostrarse en solo lectura (con `resources.read`) y ocultar/desactivar el guardado. Los slugs son los `serviceSlug`
@@ -157,7 +162,8 @@ con `GET /recipes` (los slugs); una terapia sin entrada = sin regla.
 
 **`PUT /api/v2/resources/together/:serviceSlug`** — permiso `resources.together.config`. Body: `{ with: string[], maxAtOnce: number | null }`
 (`with` máx. 100, sin repetidos). **Reemplaza todas las parejas que tocan ese slug** y su máximo (también las del otro
-lado). Devuelve `{ serviceSlug, with, maxAtOnce }`. Como el cambio es simétrico, **tras guardar el FE refresca el `GET`
+lado). Devuelve `{ serviceSlug, with, maxAtOnce, partnersGivenDefaultMax: string[] }`: los slugs de las parejas que no
+tenían regla y recibieron `maxAtOnce = 2` en este guardado (vacío si todas tenían la suya). Como el cambio es simétrico, **tras guardar el FE refresca el `GET`
 completo** (las filas de las otras terapias también cambiaron).
 
 ---
