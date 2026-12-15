@@ -1,5 +1,7 @@
 import { apiFetch, oneCenterPath, tenantOf } from "./client";
 import type { CenterChoice } from "@/lib/clinic-read-scope";
+// Type-only, so no runtime cycle even though calendar-absences.ts imports CalendarioEvento from here.
+import type { AbsenceState } from "./calendar-absences";
 
 // Calendario de eventos (BE sembrado en prod). Eventos del centro activo + los GLOBALES (esGlobal),
 // devueltos por SOLAPAMIENTO del rango y ya ordenados por día y hora. El color/rótulo salen de la
@@ -31,6 +33,10 @@ export interface CalendarioEvento {
   // row: `id` is "absence:<uuid>" and PUT/DELETE on it 404s — edit only from Disponibilidad.
   origin?: "staff_absence" | null;
   sourceId?: string | null;
+  // Whether this event's reading as a staff absence actually counts, and why not (cmr-be#907). Null =
+  // the title is not an absence and the event is not linked. Painted red in the grid when not null and
+  // `blocking` is false (lib/calendario/absence.ts's `isRedAbsence`).
+  absenceState?: AbsenceState | null;
 }
 export interface CrearEventoPayload {
   day: string;

@@ -6,9 +6,11 @@ import * as React from "react";
 import { sentenceCase } from "@/lib/format/text";
 import { useFormatter, useTranslations, useLocale } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowLeft01Icon, ArrowRight01Icon, Add01Icon, Globe02Icon } from "@hugeicons/core-free-icons";
+import { ArrowLeft01Icon, ArrowRight01Icon, Add01Icon, Globe02Icon, Alert01Icon } from "@hugeicons/core-free-icons";
 
 import { getEventos, getCategorias, type CalendarioEvento, type CalendarioCategoria } from "@/lib/api/calendario";
+import type { AbsenceState } from "@/lib/api/calendar-absences";
+import { isRedAbsence } from "@/lib/calendario/absence";
 import { getCentrosDondePuedo, type Centro } from "@/lib/api/centers";
 import { useResource } from "@/hooks/use-resource";
 import { isAdmin, useMe } from "@/hooks/use-me";
@@ -35,6 +37,11 @@ const COLOR: Record<string, { chip: string; dot: string }> = {
   gris: { chip: "bg-muted text-muted-foreground border-border", dot: "bg-muted-foreground/60" },
   verde: { chip: "bg-success text-success-foreground border-success/40", dot: "bg-success-foreground" },
 };
+// An absence the agenda does NOT count (cmr-be#907, owner 15-dic-2026): a SOLID destructive fill, not
+// the light tint the "rojo" category chip above already uses — the two must never read the same at a
+// glance, since one is a routine category color and the other means "someone who should be out is
+// getting booked."
+const ABSENCE_RED = { chip: "border-destructive bg-destructive text-destructive-foreground font-semibold", dot: "bg-destructive" };
 type Vista = "mes" | "semana" | "dia" | "agenda";
 const VISTAS: Vista[] = ["mes", "semana", "dia", "agenda"];
 
@@ -124,10 +131,20 @@ export function Calendario() {
   const catLabel = (c?: CalendarioCategoria) =>
     c ? (c.name ?? (c.labelKey && tRoot.has(c.labelKey) ? tRoot(c.labelKey) : c.slug ?? "")) : "";
   const colorDe = (ev: CalendarioEvento) => {
+    if (isRedAbsence(ev.absenceState)) return ABSENCE_RED;
     const c = ev.categoryId ? catPorId.get(ev.categoryId) : undefined;
     return (c && COLOR[c.color]) || COLOR.gris;
   };
+  // The one line of "why this does NOT count" (cmr-be#907's per-status table). Composed here, not in
+  // lib/, because it is pure i18n glue (same pattern as components/calendario/absence-chip.tsx).
+  const absenceWarningText = (state: AbsenceState) => {
+    const label = tRoot.has(state.labelKey) ? tRoot(state.labelKey, { dismissedByName: state.dismissedByName ?? "—", dismissedAt: state.dismissedAt ? format.dateTime(new Date(state.dismissedAt), "dateAndTime") : "—" }) : state.status;
+    if (state.status === "ambiguousStaff" && state.candidates.length) return `${label}: ${state.candidates.map((c) => c.name).join(", ")}`;
+    const reason = state.reasonKey && tRoot.has(state.reasonKey) ? tRoot(state.reasonKey) : null;
+    return reason ? `${label} · ${reason}` : label;
+  };
   const eventosDe = (d: string) => eventos.filter((e) => e.day <= d && d <= (e.endDay || e.day));
+  const warnOf = (ev: CalendarioEvento) => (isRedAbsence(ev.absenceState) ? absenceWarningText(ev.absenceState!) : undefined);
 
   const [modal, setModal] = React.useState<{ evento?: CalendarioEvento; dia: string } | null>(null);
 
@@ -225,7 +242,7 @@ export function Calendario() {
                 <div className={cn("mb-1 inline-flex size-6 items-center justify-center rounded-full text-xs font-medium", ds === hoyStr() && "bg-primary text-primary-foreground")}>{cel.getDate()}</div>
                 {cargandoEventos ? (delMes && <PillsSkeleton seed={idx} />) : (
                 <div className="space-y-0.5">
-                  {evs.slice(0, 4).map((ev) => <Pill key={ev.id} ev={ev} col={colorDe(ev)} clinic={showClinic ? clinicLabel(ev) : ""} onClick={() => setModal({ evento: ev, dia: ev.day })} />)}
+                  {evs.slice(0, 4).map((ev) => <Pill key={ev.id} ev={ev} col={colorDe(ev)} clinic={showClinic ? clinicLabel(ev) : ""} warn={warnOf(ev)} onClick={() => setModal({ evento: ev, dia: ev.day })} />)}
                   {evs.length > 4 && <div className="px-1 text-[10px] text-muted-foreground">+{evs.length - 4}</div>}
                 </div>
                 )}
@@ -257,7 +274,7 @@ export function Calendario() {
                 className={cn(gridHeight ? "min-h-0 overflow-y-auto" : "min-h-[420px]", "bg-background p-1.5 text-left align-top transition-colors hover:bg-accent/30", ds === hoyStr() && "ring-1 ring-inset ring-primary/40")}>
                 {cargandoEventos ? <PillsSkeleton seed={idx} max={4} /> : (
                 <div className="space-y-1">
-                  {evs.map((ev) => <Pill key={ev.id} ev={ev} col={colorDe(ev)} clinic={showClinic ? clinicLabel(ev) : ""} onClick={() => setModal({ evento: ev, dia: ev.day })} />)}
+                  {evs.map((ev) => <Pill key={ev.id} ev={ev} col={colorDe(ev)} clinic={showClinic ? clinicLabel(ev) : ""} warn={warnOf(ev)} onClick={() => setModal({ evento: ev, dia: ev.day })} />)}
                   {evs.length === 0 && <span className="text-[10px] text-muted-foreground">—</span>}
                 </div>
                 )}
@@ -276,7 +293,7 @@ export function Calendario() {
             ) : eventosDe(ymd(cursor)).length === 0 ? (
               <p className="px-4 py-10 text-center text-sm text-muted-foreground">{t("sinEventos")}</p>
             ) : (
-              eventosDe(ymd(cursor)).map((ev) => <Fila key={ev.id} ev={ev} col={colorDe(ev)} clinic={showClinic ? clinicLabel(ev) : ""} cat={catLabel(catPorId.get(ev.categoryId ?? ""))} onClick={() => setModal({ evento: ev, dia: ev.day })} t={t} />)
+              eventosDe(ymd(cursor)).map((ev) => <Fila key={ev.id} ev={ev} col={colorDe(ev)} clinic={showClinic ? clinicLabel(ev) : ""} cat={catLabel(catPorId.get(ev.categoryId ?? ""))} warn={warnOf(ev)} onClick={() => setModal({ evento: ev, dia: ev.day })} t={t} />)
             )}
           </div>
         </div>
@@ -292,7 +309,7 @@ export function Calendario() {
               <div key={d}>
                 <div className="mb-1 text-sm font-semibold capitalize">{fmt(new Date(d + "T12:00:00"), { weekday: "long", day: "numeric", month: "long" })}</div>
                 <div className="divide-y overflow-hidden rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)]">
-                  {eventos.filter((e) => e.day === d).map((ev) => <Fila key={ev.id} ev={ev} col={colorDe(ev)} clinic={showClinic ? clinicLabel(ev) : ""} cat={catLabel(catPorId.get(ev.categoryId ?? ""))} onClick={() => setModal({ evento: ev, dia: ev.day })} t={t} />)}
+                  {eventos.filter((e) => e.day === d).map((ev) => <Fila key={ev.id} ev={ev} col={colorDe(ev)} clinic={showClinic ? clinicLabel(ev) : ""} cat={catLabel(catPorId.get(ev.categoryId ?? ""))} warn={warnOf(ev)} onClick={() => setModal({ evento: ev, dia: ev.day })} t={t} />)}
                 </div>
               </div>
             ));
@@ -331,11 +348,14 @@ export function Calendario() {
   );
 }
 
-// `clinic`: the event's clinic when the screen spans several ("" otherwise): in the tooltip and after the title.
-function Pill({ ev, col, clinic, onClick }: { ev: CalendarioEvento; col: { chip: string }; clinic: string; onClick: () => void }) {
+// `clinic`: the event's clinic when the screen spans several ("" otherwise): in the tooltip and after the
+// title. `warn`: the absence does NOT count (cmr-be#907) — always visible as the icon, the full reason
+// in the tooltip (the pill itself is too narrow for a whole sentence in month/week).
+function Pill({ ev, col, clinic, warn, onClick }: { ev: CalendarioEvento; col: { chip: string }; clinic: string; warn?: string; onClick: () => void }) {
   return (
     <div role="button" tabIndex={0} onClick={(e) => { e.stopPropagation(); onClick(); }}
-      className={cn("flex items-center gap-1 truncate rounded border px-1.5 py-0.5 text-[11px] font-medium", col.chip)} title={clinic ? `${ev.title} · ${clinic}` : ev.title}>
+      className={cn("flex items-center gap-1 truncate rounded border px-1.5 py-0.5 text-[11px] font-medium", col.chip)} title={[ev.title, clinic, warn].filter(Boolean).join(" · ")}>
+      {warn && <HugeiconsIcon icon={Alert01Icon} className="size-3 shrink-0" />}
       {ev.isGlobal && <HugeiconsIcon icon={Globe02Icon} className="size-3 shrink-0" />}
       {ev.time && <span className="shrink-0 tabular-nums opacity-80">{ev.time}</span>}
       <span className="truncate">{ev.title}</span>
@@ -344,14 +364,20 @@ function Pill({ ev, col, clinic, onClick }: { ev: CalendarioEvento; col: { chip:
   );
 }
 
-function Fila({ ev, col, clinic, cat, onClick, t }: { ev: CalendarioEvento; col: { dot: string }; clinic: string; cat: string; onClick: () => void; t: ReturnType<typeof useTranslations> }) {
+function Fila({ ev, col, clinic, cat, warn, onClick, t }: { ev: CalendarioEvento; col: { dot: string }; clinic: string; cat: string; warn?: string; onClick: () => void; t: ReturnType<typeof useTranslations> }) {
   return (
     <button type="button" onClick={onClick} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-accent/40">
-      <span className={cn("size-2.5 shrink-0 rounded-full", col.dot)} />
+      <span className={cn("size-2.5 shrink-0 rounded-full", warn ? "bg-destructive" : col.dot)} />
       <span className="w-24 shrink-0 text-sm tabular-nums text-muted-foreground">{ev.time ? (ev.endTime ? `${ev.time}–${ev.endTime}` : ev.time) : t("todoDia")}</span>
       <span className="min-w-0 flex-1">
         <span className="truncate font-medium">{ev.title}</span>
         {cat && <span className="ml-2 text-xs text-muted-foreground">{cat}</span>}
+        {warn && (
+          <span className="mt-0.5 flex items-center gap-1 text-xs font-medium text-destructive">
+            <HugeiconsIcon icon={Alert01Icon} className="size-3.5 shrink-0" />
+            <span className="truncate">{warn}</span>
+          </span>
+        )}
       </span>
       {clinic && <Badge variant="outline" className="shrink-0">{clinic}</Badge>}
       {ev.isGlobal && <HugeiconsIcon icon={Globe02Icon} className="size-3.5 shrink-0 text-muted-foreground" />}

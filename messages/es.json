@@ -7162,7 +7162,8 @@
       "voidFormatSheet": "Dar de baja la hoja guardada",
       "vialContentCorrection": "Corregir el contenido del vial",
       "portfolioTransfer": "Cambiar la operadora del paciente",
-      "openNewPatientVial": "Abrir vial nuevo del paciente"
+      "openNewPatientVial": "Abrir vial nuevo del paciente",
+      "calendarAbsenceUnblock": "Quitar la ausencia de la agenda"
     },
     "effect": {
       "returnsPackageSession": "Devuelve la sesión al paquete",
@@ -7183,7 +7184,9 @@
       "backdateClosedPeriod": "Toca un periodo que ya tiene cierre.",
       "backdateAfterCount": "Hay conteos físicos posteriores a esa fecha.",
       "backdateNegativeBalance": "Algún día quedará en negativo.",
-      "formatSheetVoided": "La hoja deja de contar como guardada y de imprimirse; queda en el historial con quién, cuándo y por qué"
+      "formatSheetVoided": "La hoja deja de contar como guardada y de imprimirse; queda en el historial con quién, cuándo y por qué",
+      "staffBookableAgain": "{staffName} vuelve a recibir citas del {startDate} al {endDate}",
+      "absenceWarningHidden": "El aviso de ausencia deja de verse"
     },
     "policies": {
       "title": "Confirmaciones",
@@ -7341,14 +7344,35 @@
         "person": "Persona",
         "kind": "Tipo",
         "hours": "Horas",
-        "confidence": "Confianza"
+        "confidence": "Confianza",
+        "status": "Estado"
       },
       "ambiguousStaff": "Hay varias personas con ese nombre",
       "noStaff": "No encontré a esa persona en el centro",
       "unclear": "Es un cambio de día o falta confirmar",
       "unclearHours": "Falta la hora",
       "staffNotInCenter": "Esa persona no trabaja en el centro del evento",
-      "globalEvent": "Un evento de toda la empresa no es la ausencia de una persona"
+      "globalEvent": "Un evento de toda la empresa no es la ausencia de una persona",
+      "partialName": "Solo coincide parte del nombre",
+      "cancelled": "Alguien canceló esta ausencia",
+      "past": "El evento ya pasó",
+      "staffUnknown": "No hay una persona activa con ese id",
+      "viewDismissed": "Ver descartadas",
+      "linkPending": "Ligar todas las seguras",
+      "linkPendingNone": "No hay ninguna ausencia que se pueda ligar sola ahora mismo.",
+      "linkPendingSummary": "{linked, plural, one {# ausencia se ligará} other {# ausencias se ligarán}} ({skipped, plural, one {# se salta} other {# se saltan}}): {names}",
+      "linkPendingMore": "y {n} más.",
+      "linkPendingTitle": "Ligar todas las seguras",
+      "linkPendingConfirm": "Ligar {n, plural, one {# ausencia} other {# ausencias}}",
+      "linkPendingDone": "{n, plural, one {# ausencia ligada} other {# ausencias ligadas}}"
+    },
+    "absenceState": {
+      "blocking": "Cuenta como ausencia",
+      "notLinked": "Ausencia NO cuenta: no está ligada",
+      "staffNotIdentified": "Ausencia NO cuenta: no se sabe quién es",
+      "ambiguousStaff": "Ausencia NO cuenta: hay varias personas con ese nombre",
+      "staffNotInCenter": "Ausencia NO cuenta: la persona no es de este centro",
+      "dismissed": "Descartada como ausencia por {dismissedByName} el {dismissedAt}"
     }
   },
   "paymentMethods": {

@@ -7162,7 +7162,8 @@
       "voidFormatSheet": "Void the saved sheet",
       "vialContentCorrection": "Correct the vial content",
       "portfolioTransfer": "Change the patient's operator",
-      "openNewPatientVial": "Open the patient's new vial"
+      "openNewPatientVial": "Open the patient's new vial",
+      "calendarAbsenceUnblock": "Take the absence off the agenda"
     },
     "effect": {
       "returnsPackageSession": "Returns the session to the package",
@@ -7183,7 +7184,9 @@
       "backdateClosedPeriod": "Touches a period that is already closed.",
       "backdateAfterCount": "There are physical counts after that date.",
       "backdateNegativeBalance": "Some day will go negative.",
-      "formatSheetVoided": "The sheet stops counting as saved and printing; who, when and why stay in the history"
+      "formatSheetVoided": "The sheet stops counting as saved and printing; who, when and why stay in the history",
+      "staffBookableAgain": "{staffName} can be booked again from {startDate} to {endDate}",
+      "absenceWarningHidden": "The absence warning stops showing"
     },
     "policies": {
       "title": "Confirmations",
@@ -7341,14 +7344,35 @@
         "person": "Person",
         "kind": "Kind",
         "hours": "Hours",
-        "confidence": "Confidence"
+        "confidence": "Confidence",
+        "status": "Status"
       },
       "ambiguousStaff": "More than one person has that name",
       "noStaff": "No one by that name in this center",
       "unclear": "A day swap or still to be confirmed",
       "unclearHours": "The hour is missing",
       "staffNotInCenter": "That person does not work in this event's center",
-      "globalEvent": "A company-wide event is not one person's absence"
+      "globalEvent": "A company-wide event is not one person's absence",
+      "partialName": "Only part of the name matches",
+      "cancelled": "Someone cancelled this absence",
+      "past": "The event is already past",
+      "staffUnknown": "There is no active staff member with that id",
+      "viewDismissed": "Show dismissed",
+      "linkPending": "Link all the safe ones",
+      "linkPendingNone": "Nothing links on its own right now.",
+      "linkPendingSummary": "{linked, plural, one {# absence will link} other {# absences will link}} ({skipped, plural, one {# skipped} other {# skipped}}): {names}",
+      "linkPendingMore": "and {n} more.",
+      "linkPendingTitle": "Link all the safe ones",
+      "linkPendingConfirm": "Link {n, plural, one {# absence} other {# absences}}",
+      "linkPendingDone": "{n, plural, one {# absence linked} other {# absences linked}}"
+    },
+    "absenceState": {
+      "blocking": "Counts as an absence",
+      "notLinked": "Absence does NOT count: not linked",
+      "staffNotIdentified": "Absence does NOT count: who it is isn't known",
+      "ambiguousStaff": "Absence does NOT count: several people share that name",
+      "staffNotInCenter": "Absence does NOT count: this person isn't at this center",
+      "dismissed": "Dismissed as an absence by {dismissedByName} on {dismissedAt}"
     }
   },
   "paymentMethods": {

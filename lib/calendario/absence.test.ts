@@ -1,7 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { acceptBody, acceptableAll, dayPart } from "./absence.ts";
+import { acceptBody, acceptableAll, dayPart, isRedAbsence } from "./absence.ts";
+
+const blockingState = {
+  status: "blocking" as const, blocking: true, labelKey: "calendar.absenceState.blocking", reasonKey: null,
+  staffId: "s1", staffName: "Eduardo", candidates: [], dismissedBy: null, dismissedByName: null, dismissedAt: null,
+};
+const notLinkedState = { ...blockingState, status: "notLinked" as const, blocking: false, reasonKey: "calendar.absence.unclear" };
 
 const eduardo = {
   staffId: "s1", staffName: "Eduardo Ortiz Rodriguez", candidates: [{ id: "s1", name: "Eduardo Ortiz Rodriguez" }],
@@ -28,4 +34,11 @@ test("dayPart: Fabian arrives at 11:00; Britalie leaves at 16:00; a whole day", 
 test("accept all: only high confidence with one person", () => {
   const rows = [{ id: "a", suggestion: eduardo }, { id: "b", suggestion: yashira }, { id: "c", suggestion: null }];
   assert.deepEqual(acceptableAll(rows).map((r) => r.id), ["a"]);
+});
+
+test("isRedAbsence: blocking counts and stays unpainted; anything else is painted red", () => {
+  assert.equal(isRedAbsence(blockingState), false);
+  assert.equal(isRedAbsence(notLinkedState), true);
+  assert.equal(isRedAbsence(null), false);
+  assert.equal(isRedAbsence(undefined), false);
 });

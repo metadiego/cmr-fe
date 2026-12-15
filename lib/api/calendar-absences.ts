@@ -6,6 +6,31 @@ import type { CalendarioEvento } from "./calendario";
 import type { CenterChoice } from "@/lib/clinic-read-scope";
 
 export type AbsenceKind = "vacation" | "leave";
+
+// Whether the calendar's own reading of an absence counts (cmr-be#907, owner 15-dic-2026: «si están
+// allí esas ausencias deben considerarse como ausencia y si NO se están considerando dejarlo muy claro
+// a la vista»). `blocking: true` is the only status the agenda actually honors; every other status is
+// painted red in the grid and the review list (see lib/calendario/absence.ts's `isRedAbsence`).
+export type AbsenceStatus =
+  | "blocking"
+  | "notLinked"
+  | "staffNotIdentified"
+  | "ambiguousStaff"
+  | "staffNotInCenter"
+  | "dismissed";
+
+export interface AbsenceState {
+  status: AbsenceStatus;
+  blocking: boolean;
+  labelKey: string;
+  reasonKey: string | null;
+  staffId: string | null;
+  staffName: string | null;
+  candidates: Array<{ id: string; name: string }>;
+  dismissedBy: string | null;
+  dismissedByName: string | null;
+  dismissedAt: string | null;
+}
 export interface LinkedAbsence {
   id: string;
   staffId: string;
@@ -28,6 +53,8 @@ export interface AbsenceSuggestion {
   confidence: "high" | "low";
   reasonKey: string | null;
 }
+// `absenceState` lives on `CalendarioEvento` itself (lib/api/calendario.ts): the BE puts it on every
+// real event `GET calendar/events` returns, not just the link/dismiss responses these two types wrap.
 export type EventWithAbsence = CalendarioEvento & { absence?: LinkedAbsence | null; absenceSuggestion?: AbsenceSuggestion | null };
 export type ReviewRow = CalendarioEvento & { suggestion: AbsenceSuggestion | null; absenceDismissed?: boolean };
 
@@ -59,10 +86,68 @@ export function suggestAbsence(
   return apiFetch<AbsenceSuggestion | null>(`/calendar/absences/suggestion?${sp.toString()}`, {}, q.centroId ?? undefined);
 }
 
-/** Events that look like an absence and are neither linked nor dismissed, from `desde`. */
-export async function listAbsenceReview(desde: string, hasta: string | undefined, choice: CenterChoice): Promise<ReviewRow[]> {
+/** Events that look like an absence and are neither linked nor dismissed, from `desde`. `includeDismissed`
+ * also lists the ones someone dismissed (with who and when, absenceState.status = "dismissed"). */
+export async function listAbsenceReview(
+  desde: string,
+  hasta: string | undefined,
+  choice: CenterChoice,
+  includeDismissed?: boolean,
+): Promise<ReviewRow[]> {
   const sp = new URLSearchParams({ from: desde });
   if (hasta) sp.set("to", hasta);
+  if (includeDismissed) sp.set("includeDismissed", "true");
   const rows = await apiFetch<ReviewRow[]>(await oneCenterPath(`/calendar/absences/review?${sp.toString()}`, choice), {}, tenantOf(choice));
   return Array.isArray(rows) ? rows : [];
+}
+
+/** One event `linkPendingAbsences` would link (or did, when `dryRun: false`). */
+export interface LinkedPendingAbsence {
+  eventId: string;
+  clinicId: string;
+  title: string;
+  staffId: string;
+  staffName: string | null;
+  kind: AbsenceKind;
+  startDate: string;
+  endDate: string;
+  startTime: string | null;
+  endTime: string | null;
+}
+/** One event `linkPendingAbsences` left alone, and why. */
+export interface SkippedPendingAbsence {
+  eventId: string;
+  clinicId: string;
+  title: string;
+  day: string;
+  status: AbsenceStatus | null;
+  reasonKey: string | null;
+}
+export interface PendingLinkResult {
+  dryRun: boolean;
+  linked: LinkedPendingAbsence[];
+  skipped: SkippedPendingAbsence[];
+}
+
+/** «Ligar todas las seguras»: every review row that would link on its own (desde §review). `dryRun`
+ * (default true) only reports what would happen; false actually links them. */
+export async function linkPendingAbsences(
+  desde: string,
+  hasta: string | undefined,
+  dryRun: boolean,
+  choice: CenterChoice,
+): Promise<PendingLinkResult> {
+  // centerIds travels in the BODY here (the endpoint reads @Body, not @Query) — reuse oneCenterPath's
+  // scope resolution and lift its querystring value back out, rather than re-deriving it by hand.
+  const withCenters = await oneCenterPath("/calendar/absences/link-pending", choice);
+  const qs = withCenters.includes("?") ? withCenters.split("?")[1] : "";
+  const centerIds = qs ? new URLSearchParams(qs).get("centerIds")?.split(",") : undefined;
+  const body: Record<string, unknown> = { desde, dryRun };
+  if (hasta) body.hasta = hasta;
+  if (centerIds?.length) body.centerIds = centerIds;
+  return apiFetch<PendingLinkResult>(
+    "/calendar/absences/link-pending",
+    { method: "POST", body: JSON.stringify(body) },
+    tenantOf(choice),
+  );
 }

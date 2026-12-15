@@ -1,5 +1,10 @@
 // How a calendar absence reads and is accepted (BE #558). Pure.
-import type { AbsenceSuggestion, LinkAbsenceBody } from "@/lib/api/calendar-absences";
+import type { AbsenceSuggestion, AbsenceState, LinkAbsenceBody } from "@/lib/api/calendar-absences";
+
+/** Painted red (cmr-be#907): the calendar reads this as an absence, but the agenda does NOT count it. */
+export function isRedAbsence(state: AbsenceState | null | undefined): boolean {
+  return !!state && !state.blocking;
+}
 
 /** The body of «Aceptar»: the suggested person (or the one picked among namesakes) and its hours. */
 export function acceptBody(s: AbsenceSuggestion, pickedStaffId?: string | null): LinkAbsenceBody | null {
