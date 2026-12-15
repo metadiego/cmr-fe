@@ -13,6 +13,7 @@ const base: BulkFormValues = {
   requiereTecnico: false,
   requiereEnfermera: true,
   badge: true,
+  oneVialPerPatient: false,
 };
 
 test("sin cambios → payload vacío (no se aplana nada)", () => {
@@ -45,4 +46,11 @@ test("booleanos solo cuando cambian", () => {
   assert.deepEqual(payloadBulkDirty(base, { ...base, requiereTecnico: true }), {
     requiresTechnician: true,
   });
+});
+
+test("oneVialPerPatient (BPC-157, cmr-be #903) viaja solo cuando cambia", () => {
+  assert.deepEqual(payloadBulkDirty(base, { ...base, oneVialPerPatient: true }), {
+    oneVialPerPatient: true,
+  });
+  assert.deepEqual(payloadBulkDirty(base, { ...base }), {});
 });

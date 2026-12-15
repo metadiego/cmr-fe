@@ -35829,6 +35829,178 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/inventario/viales-abiertos/paciente/{pacienteId}/vial-nuevo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open a new vial for a patient (one vial per patient).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/viales-abiertos/paciente/{pacienteId}/vial-nuevo`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     For services with one vial per patient (BPC-157): attending never opens a second vial for a patient who has one. When it is finished, broken or expired, this discards the patient's current vials of that product in that warehouse and opens ONE new sealed vial in their name (one unit out of stock; the reason is written on the movement). Asks for confirmation (inventory.patient_vial.open). Returns vialAbiertoId, numero, descartados, productoId, almacenId, pacienteId.
+         */
+        post: operations["VialesAbiertosController_openNewPatientVial[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventario/viales-abiertos/patient/{pacienteId}/new-vial": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open a new vial for a patient (one vial per patient).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventario/viales-abiertos/patient/{pacienteId}/new-vial`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     For services with one vial per patient (BPC-157): attending never opens a second vial for a patient who has one. When it is finished, broken or expired, this discards the patient's current vials of that product in that warehouse and opens ONE new sealed vial in their name (one unit out of stock; the reason is written on the movement). Asks for confirmation (inventory.patient_vial.open). Returns vialAbiertoId, numero, descartados, productoId, almacenId, pacienteId.
+         */
+        post: operations["VialesAbiertosController_openNewPatientVial[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/open-vials/paciente/{pacienteId}/vial-nuevo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open a new vial for a patient (one vial per patient).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/open-vials/paciente/{pacienteId}/vial-nuevo`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     For services with one vial per patient (BPC-157): attending never opens a second vial for a patient who has one. When it is finished, broken or expired, this discards the patient's current vials of that product in that warehouse and opens ONE new sealed vial in their name (one unit out of stock; the reason is written on the movement). Asks for confirmation (inventory.patient_vial.open). Returns vialAbiertoId, numero, descartados, productoId, almacenId, pacienteId.
+         */
+        post: operations["VialesAbiertosController_openNewPatientVial[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/open-vials/patient/{pacienteId}/new-vial": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open a new vial for a patient (one vial per patient).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/inventory/open-vials/patient/{pacienteId}/new-vial`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     For services with one vial per patient (BPC-157): attending never opens a second vial for a patient who has one. When it is finished, broken or expired, this discards the patient's current vials of that product in that warehouse and opens ONE new sealed vial in their name (one unit out of stock; the reason is written on the movement). Asks for confirmation (inventory.patient_vial.open). Returns vialAbiertoId, numero, descartados, productoId, almacenId, pacienteId.
+         */
+        post: operations["VialesAbiertosController_openNewPatientVial[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventario/viales-abiertos/paciente/{pacienteId}/vial-nuevo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open a new vial for a patient (one vial per patient).
+         * @description For services with one vial per patient (BPC-157): attending never opens a second vial for a patient who has one. When it is finished, broken or expired, this discards the patient's current vials of that product in that warehouse and opens ONE new sealed vial in their name (one unit out of stock; the reason is written on the movement). Asks for confirmation (inventory.patient_vial.open). Returns vialAbiertoId, numero, descartados, productoId, almacenId, pacienteId.
+         */
+        post: operations["VialesAbiertosController_openNewPatientVial[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventario/viales-abiertos/patient/{pacienteId}/new-vial": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open a new vial for a patient (one vial per patient).
+         * @description For services with one vial per patient (BPC-157): attending never opens a second vial for a patient who has one. When it is finished, broken or expired, this discards the patient's current vials of that product in that warehouse and opens ONE new sealed vial in their name (one unit out of stock; the reason is written on the movement). Asks for confirmation (inventory.patient_vial.open). Returns vialAbiertoId, numero, descartados, productoId, almacenId, pacienteId.
+         */
+        post: operations["VialesAbiertosController_openNewPatientVial[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventory/open-vials/paciente/{pacienteId}/vial-nuevo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open a new vial for a patient (one vial per patient).
+         * @description For services with one vial per patient (BPC-157): attending never opens a second vial for a patient who has one. When it is finished, broken or expired, this discards the patient's current vials of that product in that warehouse and opens ONE new sealed vial in their name (one unit out of stock; the reason is written on the movement). Asks for confirmation (inventory.patient_vial.open). Returns vialAbiertoId, numero, descartados, productoId, almacenId, pacienteId.
+         */
+        post: operations["VialesAbiertosController_openNewPatientVial[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/inventory/open-vials/patient/{pacienteId}/new-vial": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open a new vial for a patient (one vial per patient).
+         * @description For services with one vial per patient (BPC-157): attending never opens a second vial for a patient who has one. When it is finished, broken or expired, this discards the patient's current vials of that product in that warehouse and opens ONE new sealed vial in their name (one unit out of stock; the reason is written on the movement). Asks for confirmation (inventory.patient_vial.open). Returns vialAbiertoId, numero, descartados, productoId, almacenId, pacienteId.
+         */
+        post: operations["VialesAbiertosController_openNewPatientVial[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/inventario/viales-abiertos/reporte": {
         parameters: {
             query?: never;
@@ -68213,6 +68385,178 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/callcenter/asignaciones-de-perdidas/eventos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The log of an assigned number: what happened to it after it was assigned, oldest first.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/asignaciones-de-perdidas/eventos`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Kinds: assigned, reassigned (from → to, by whom), called_back (an outbound call from any pbx; outcome answered | not_answered, pbx, extension, who), called_in (the person called again), contacted, done (note), registered (a patient created with that phone), booked (an appointment for its patient; outcome = who booked: operator | assistant (Marypili) | front_desk | other), portfolio_claimed, undone (a manager undid a contacted or done: outcome = what was undone; the funnel stops counting it). Derived every 5 minutes from the real data, whether or not anyone clicks. callcenter.read or callcenter.missed.assign: any number; callcenter.missed.work alone: only the numbers assigned to her.
+         */
+        get: operations["MissedAssignmentsController_events[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/missed-assignments/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The log of an assigned number: what happened to it after it was assigned, oldest first.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/missed-assignments/events`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Kinds: assigned, reassigned (from → to, by whom), called_back (an outbound call from any pbx; outcome answered | not_answered, pbx, extension, who), called_in (the person called again), contacted, done (note), registered (a patient created with that phone), booked (an appointment for its patient; outcome = who booked: operator | assistant (Marypili) | front_desk | other), portfolio_claimed, undone (a manager undid a contacted or done: outcome = what was undone; the funnel stops counting it). Derived every 5 minutes from the real data, whether or not anyone clicks. callcenter.read or callcenter.missed.assign: any number; callcenter.missed.work alone: only the numbers assigned to her.
+         */
+        get: operations["MissedAssignmentsController_events[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/asignaciones-de-perdidas/eventos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The log of an assigned number: what happened to it after it was assigned, oldest first.
+         * @description Kinds: assigned, reassigned (from → to, by whom), called_back (an outbound call from any pbx; outcome answered | not_answered, pbx, extension, who), called_in (the person called again), contacted, done (note), registered (a patient created with that phone), booked (an appointment for its patient; outcome = who booked: operator | assistant (Marypili) | front_desk | other), portfolio_claimed, undone (a manager undid a contacted or done: outcome = what was undone; the funnel stops counting it). Derived every 5 minutes from the real data, whether or not anyone clicks. callcenter.read or callcenter.missed.assign: any number; callcenter.missed.work alone: only the numbers assigned to her.
+         */
+        get: operations["MissedAssignmentsController_events[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/missed-assignments/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The log of an assigned number: what happened to it after it was assigned, oldest first.
+         * @description Kinds: assigned, reassigned (from → to, by whom), called_back (an outbound call from any pbx; outcome answered | not_answered, pbx, extension, who), called_in (the person called again), contacted, done (note), registered (a patient created with that phone), booked (an appointment for its patient; outcome = who booked: operator | assistant (Marypili) | front_desk | other), portfolio_claimed, undone (a manager undid a contacted or done: outcome = what was undone; the funnel stops counting it). Derived every 5 minutes from the real data, whether or not anyone clicks. callcenter.read or callcenter.missed.assign: any number; callcenter.missed.work alone: only the numbers assigned to her.
+         */
+        get: operations["MissedAssignmentsController_events[3]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/asignaciones-de-perdidas/embudo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What happened to the numbers assigned on these days: assigned → called → answered → contacted → registered → booked, per operator and day.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/asignaciones-de-perdidas/embudo`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Days are the day the number was ASSIGNED (basis=assigned, default; the first pass took the whole backlog) or the day it was missed (basis=missed), on the call-center clock (no dates = today). Per operator = the one it is assigned to now. Also: called in again, closed by hand, entered a portfolio, bookings by who booked, and minutes to the first callback (median, average). callcenter.missed.work alone: only her own.
+         */
+        get: operations["MissedAssignmentsController_funnel[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/missed-assignments/funnel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What happened to the numbers assigned on these days: assigned → called → answered → contacted → registered → booked, per operator and day.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/missed-assignments/funnel`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Days are the day the number was ASSIGNED (basis=assigned, default; the first pass took the whole backlog) or the day it was missed (basis=missed), on the call-center clock (no dates = today). Per operator = the one it is assigned to now. Also: called in again, closed by hand, entered a portfolio, bookings by who booked, and minutes to the first callback (median, average). callcenter.missed.work alone: only her own.
+         */
+        get: operations["MissedAssignmentsController_funnel[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/asignaciones-de-perdidas/embudo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What happened to the numbers assigned on these days: assigned → called → answered → contacted → registered → booked, per operator and day.
+         * @description Days are the day the number was ASSIGNED (basis=assigned, default; the first pass took the whole backlog) or the day it was missed (basis=missed), on the call-center clock (no dates = today). Per operator = the one it is assigned to now. Also: called in again, closed by hand, entered a portfolio, bookings by who booked, and minutes to the first callback (median, average). callcenter.missed.work alone: only her own.
+         */
+        get: operations["MissedAssignmentsController_funnel[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/missed-assignments/funnel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What happened to the numbers assigned on these days: assigned → called → answered → contacted → registered → booked, per operator and day.
+         * @description Days are the day the number was ASSIGNED (basis=assigned, default; the first pass took the whole backlog) or the day it was missed (basis=missed), on the call-center clock (no dates = today). Per operator = the one it is assigned to now. Also: called in again, closed by hand, entered a portfolio, bookings by who booked, and minutes to the first callback (median, average). callcenter.missed.work alone: only her own.
+         */
+        get: operations["MissedAssignmentsController_funnel[3]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/callcenter/perdidas-asignadas": {
         parameters: {
             query?: never;
@@ -84407,8 +84751,8 @@ export interface components {
             emisorIdRef?: Record<string, never>;
             createdBy: string | null;
             creadoPorRef?: Record<string, never>;
-            motivoCortesiaId: string | null;
-            notaCortesia: string | null;
+            courtesyReasonId: string | null;
+            courtesyNote: string | null;
             motivoCortesiaRef?: Record<string, never>;
             issuedBy: string | null;
             emitidoPorRef?: Record<string, never>;
@@ -84499,7 +84843,7 @@ export interface components {
              * Format: uuid
              * @description Another patient receives the sessions. Omitted = the same patient (then a center is needed).
              */
-            pacienteDestinoId?: string;
+            destinationPatientId?: string;
             /**
              * Format: uuid
              * @description Omitted = the same center.
@@ -84557,7 +84901,7 @@ export interface components {
             clinicDestinoIdRef?: Record<string, never>;
             patientId: string;
             pacienteIdRef?: Record<string, never>;
-            pacienteDestinoId: string | null;
+            destinationPatientId: string | null;
             pacienteDestinoIdRef?: Record<string, never>;
             productId: string;
             productoIdRef?: Record<string, never>;
@@ -84594,7 +84938,7 @@ export interface components {
              * Format: uuid
              * @description Another patient receives the sessions (v2 destinationPatientId). Omitted = the same patient.
              */
-            pacienteDestinoId?: string;
+            destinationPatientId?: string;
             sessions?: number;
             /** @enum {string} */
             mode?: "virtual" | "fisica";
@@ -84689,8 +85033,8 @@ export interface components {
             emisorIdRef?: Record<string, never>;
             createdBy: string | null;
             creadoPorRef?: Record<string, never>;
-            motivoCortesiaId: string | null;
-            notaCortesia: string | null;
+            courtesyReasonId: string | null;
+            courtesyNote: string | null;
             motivoCortesiaRef?: Record<string, never>;
             issuedBy: string | null;
             emitidoPorRef?: Record<string, never>;
@@ -85097,7 +85441,7 @@ export interface components {
         };
         DevolverDto: {
             /** @description Por dónde salió el dinero, repartido entre formas de pago. Si suma el monto devuelto al centavo, un reembolso por forma; si no, todo va a la primera y la respuesta trae reimbursementMismatch para corregirlo en el editor. Sin él, formaReembolsoId como siempre. */
-            reembolsos?: components["schemas"]["ReimbursementLineDto"][];
+            reimbursements?: components["schemas"]["ReimbursementLineDto"][];
             items: components["schemas"]["DevolverItemDto"][];
             reason: string;
             /** @enum {string} */
@@ -85172,8 +85516,8 @@ export interface components {
             notes: string | null;
             reference: string | null;
             /** Format: date-time */
-            anuladoEn: string | null;
-            anuladoPor: string | null;
+            cancelledAt: string | null;
+            cancelledBy: string | null;
             anuladoPorRef?: Record<string, never>;
             cancellationReason: string | null;
             replacesId: string | null;
@@ -85331,7 +85675,7 @@ export interface components {
              * @description Reason id or slug; null clears it.
              * @example cortesia
              */
-            motivoCortesiaId: string | null;
+            courtesyReasonId: string | null;
             /**
              * @description Optional free-text explanation (e.g. with the reason «otro»). Never required; omitted keeps the current one.
              * @example Paciente esperó 2 horas
@@ -85642,9 +85986,9 @@ export interface components {
              */
             refundMethodId?: string | null;
             /** @description Por dónde salió el dinero, si se corrige a la vez. Sin él, los reembolsos se quedan y la respuesta trae el hueco. */
-            reembolsos?: components["schemas"]["ReimbursementLineDto"][];
+            reimbursements?: components["schemas"]["ReimbursementLineDto"][];
             /** @description Por qué se edita (queda en los reembolsos que se reemplazan). */
-            motivoCambio?: string;
+            changeReason?: string;
         };
         ChangeLogEntryEntity: {
             clinicRef?: Record<string, never>;
@@ -85679,7 +86023,7 @@ export interface components {
             updatedAt: string;
         };
         ReplaceRefundReimbursementsDto: {
-            reembolsos: components["schemas"]["ReimbursementLineDto"][];
+            reimbursements: components["schemas"]["ReimbursementLineDto"][];
             /** @description Por qué se corrige (queda en los reembolsos anulados). */
             reason: string;
         };
@@ -86477,7 +86821,7 @@ export interface components {
             /** @description Por qué se fusionan (queda en el registro de cambios). / Why both records are the same person. */
             reason: string;
             /** @description true = se acepta que cambien los conteos de PERSONAS de periodos pasados (pacientes distintos, nuevo vs seguimiento) que la simulación avisa. El dinero no cambia nunca. / Accept the past patient-count changes the simulation reports; money never changes. */
-            aceptarCambioEnReportesPasados?: boolean;
+            acceptPastReportImpact?: boolean;
         };
         SetPatientOwnerDto: {
             /**
@@ -86562,7 +86906,7 @@ export interface components {
             extension: string;
         };
         SetStaffPhoneExtensionsDto: {
-            extensiones: components["schemas"]["StaffPhoneExtensionDto"][];
+            extensions: components["schemas"]["StaffPhoneExtensionDto"][];
         };
         CreatePersonalDto: {
             /**
@@ -88280,6 +88624,25 @@ export interface components {
             /** @enum {string} */
             status?: "activo" | "recall" | "bloqueado" | "vencido";
         };
+        NewPatientVialDto: {
+            /**
+             * Format: uuid
+             * @description Product of the vial (it must declare vial content).
+             */
+            productId: string;
+            /**
+             * Format: uuid
+             * @description Warehouse of the vial; its center is the vial's center.
+             */
+            warehouseId: string;
+            /** @description Why a new vial (finished, broken, expired): written on the movement. */
+            reason: string;
+            /**
+             * Format: date-time
+             * @description When the vial was really opened (a past visit): the sealed unit leaves and the vial is dated on that moment. Default now; never in the future.
+             */
+            effectiveDate?: string;
+        };
         CreateVialAbiertoDto: {
             /**
              * Format: uuid
@@ -89814,6 +90177,7 @@ export interface components {
             /** @enum {string} */
             sessionUnit: "visit" | "vial";
             attendDischargesInventory: boolean;
+            oneVialPerPatient: boolean;
             primaryPackageRule: string;
             sessionNumberScope: string;
             companionAreas: string;
@@ -89846,6 +90210,8 @@ export interface components {
             sessionUnit?: "visit" | "vial";
             /** @description Whether attending a visit of this service discharges inventory. Default true; false = the visit only charges its package (laser). */
             attendDischargesInventory?: boolean;
+            /** @description One vial per patient: the patient's first attended visit opens ONE sealed vial in their name (the only inventory deduction); later visits take their dose from it and never open another. A new vial only through POST inventory/open-vials/patient/:pacienteId/new-vial. Default false (shared vials). Not combinable with sessionUnit 'vial'. */
+            oneVialPerPatient?: boolean;
             /**
              * @description Which package numbers a visit that consumes several at once: 'row' (the anchored one) or
              *     'most_delivered' (laser MLS + HILT). See docs/specs/laser-sesion-del-dia-y-areas.md.
@@ -89910,6 +90276,8 @@ export interface components {
             sessionUnit?: "visit" | "vial";
             /** @description Whether attending a visit of this service discharges inventory. Default true; false = the visit only charges its package (laser). */
             attendDischargesInventory?: boolean;
+            /** @description One vial per patient: the patient's first attended visit opens ONE sealed vial in their name (the only inventory deduction); later visits take their dose from it and never open another. A new vial only through POST inventory/open-vials/patient/:pacienteId/new-vial. Default false (shared vials). Not combinable with sessionUnit 'vial'. */
+            oneVialPerPatient?: boolean;
             /**
              * @description Which package numbers a visit that consumes several at once: 'row' (the anchored one) or
              *     'most_delivered' (laser MLS + HILT). See docs/specs/laser-sesion-del-dia-y-areas.md.
@@ -89979,6 +90347,8 @@ export interface components {
             sessionUnit?: "visit" | "vial";
             /** @description Whether attending a visit of this service discharges inventory. Default true; false = the visit only charges its package (laser). */
             attendDischargesInventory?: boolean;
+            /** @description One vial per patient: the patient's first attended visit opens ONE sealed vial in their name (the only inventory deduction); later visits take their dose from it and never open another. A new vial only through POST inventory/open-vials/patient/:pacienteId/new-vial. Default false (shared vials). Not combinable with sessionUnit 'vial'. */
+            oneVialPerPatient?: boolean;
             /**
              * @description Which package numbers a visit that consumes several at once: 'row' (the anchored one) or
              *     'most_delivered' (laser MLS + HILT). See docs/specs/laser-sesion-del-dia-y-areas.md.
@@ -146488,6 +146858,190 @@ export interface operations {
             };
         };
     };
+    "VialesAbiertosController_openNewPatientVial[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPatientVialDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "VialesAbiertosController_openNewPatientVial[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPatientVialDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "VialesAbiertosController_openNewPatientVial[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPatientVialDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "VialesAbiertosController_openNewPatientVial[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPatientVialDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "VialesAbiertosController_openNewPatientVial[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPatientVialDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "VialesAbiertosController_openNewPatientVial[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPatientVialDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "VialesAbiertosController_openNewPatientVial[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPatientVialDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "VialesAbiertosController_openNewPatientVial[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPatientVialDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     "VialesAbiertosController_reporte[0]_v1": {
         parameters: {
             query: {
@@ -191825,6 +192379,206 @@ export interface operations {
                 content: {
                     "application/json": Record<string, never>;
                 };
+            };
+        };
+    };
+    "MissedAssignmentsController_events[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description The number (any format; its last 10 digits are used). One of number or assignmentId is required. */
+                number?: string;
+                /** @description One assignment (missed_call_assignments.id). */
+                assignmentId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_events[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description The number (any format; its last 10 digits are used). One of number or assignmentId is required. */
+                number?: string;
+                /** @description One assignment (missed_call_assignments.id). */
+                assignmentId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_events[2]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description The number (any format; its last 10 digits are used). One of number or assignmentId is required. */
+                number?: string;
+                /** @description One assignment (missed_call_assignments.id). */
+                assignmentId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_events[3]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description The number (any format; its last 10 digits are used). One of number or assignmentId is required. */
+                number?: string;
+                /** @description One assignment (missed_call_assignments.id). */
+                assignmentId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_funnel[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Desde (YYYY-MM-DD). / From. */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD). / To. */
+                to?: string;
+                /** @description `assigned` (default): the day the number was assigned (the first assignment pass takes the whole look-back backlog, so that day is inflated). `missed`: the day of the attempt that put it on the list. */
+                basis?: "assigned" | "missed";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_funnel[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Desde (YYYY-MM-DD). / From. */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD). / To. */
+                to?: string;
+                /** @description `assigned` (default): the day the number was assigned (the first assignment pass takes the whole look-back backlog, so that day is inflated). `missed`: the day of the attempt that put it on the list. */
+                basis?: "assigned" | "missed";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_funnel[2]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Desde (YYYY-MM-DD). / From. */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD). / To. */
+                to?: string;
+                /** @description `assigned` (default): the day the number was assigned (the first assignment pass takes the whole look-back backlog, so that day is inflated). `missed`: the day of the attempt that put it on the list. */
+                basis?: "assigned" | "missed";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_funnel[3]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Desde (YYYY-MM-DD). / From. */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD). / To. */
+                to?: string;
+                /** @description `assigned` (default): the day the number was assigned (the first assignment pass takes the whole look-back backlog, so that day is inflated). `missed`: the day of the attempt that put it on the list. */
+                basis?: "assigned" | "missed";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

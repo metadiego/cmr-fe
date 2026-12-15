@@ -3115,7 +3115,8 @@
       "sessionDeleteBlocked": "This visit cannot be deleted: it already has a saved clinical sheet. You can cancel it instead.",
       "no_package_to_attend": "Can't attend: the patient has no available {service} sessions.",
       "invalid_dose": "The dose must be a number greater than 0 (or empty for a whole vial).",
-      "vial_used_by_another_visit": "A later visit of this patient already used that vial. Fix that other visit first."
+      "vial_used_by_another_visit": "A later visit of this patient already used that vial. Fix that other visit first.",
+      "one_vial_per_patient_needs_visit_unit": "One vial per patient needs the session unit to be 'visit': this service's session unit is 'vial'."
     },
     "no_package": {
       "title": "No sessions available",
@@ -3228,6 +3229,19 @@
         "unchanged": "The package already says {to}; nothing to change.",
         "generic": "The session was NOT changed."
       }
+    },
+    "patientVial": {
+      "label": "Vial no. {number} · {remaining} left",
+      "exhausted": "Vial no. {number} · exhausted",
+      "none": "Their vial opens on the first application",
+      "openNew": "Open new vial",
+      "dialogTitle": "Open the patient's new vial",
+      "dialogHelp": "The patient's current vial is discarded and one new sealed vial opens in their name.",
+      "reason": "Reason",
+      "effectiveDate": "Opening date",
+      "effectiveDateHint": "To log a vial opened during a past visit. Defaults to right now.",
+      "effectiveDateFuture": "The opening date cannot be in the future.",
+      "opened": "New vial opened."
     }
   },
   "programarCitas": {
@@ -4445,7 +4459,9 @@
       "sessionUnitHint": "Vial: each visit's dose decides. Opening a vial spends a session; using the patient's remnant spends none.",
       "includesService": "Includes the service",
       "includesServiceNone": "None",
-      "includesServiceHint": "The day the patient has a live or attended visit of this service, the visit of the included service charges no package and gets no session number."
+      "includesServiceHint": "The day the patient has a live or attended visit of this service, the visit of the included service charges no package and gets no session number.",
+      "oneVialPerPatient": "One vial per patient",
+      "oneVialPerPatientHint": "The patient's first attended visit opens one sealed vial in their name; later visits never open another, even past its content. Not combinable with session unit 'vial'."
     },
     "primaryPackageRuleRow": "Per row (each package counts its own session)",
     "primaryPackageRuleMostDelivered": "The one with the most delivered (e.g. MLS over the HILT anchor)",
@@ -7132,7 +7148,8 @@
       "apiKeyRevoke": "Revoke the API key “{name}”",
       "voidFormatSheet": "Void the saved sheet",
       "vialContentCorrection": "Correct the vial content",
-      "portfolioTransfer": "Change the patient's operator"
+      "portfolioTransfer": "Change the patient's operator",
+      "openNewPatientVial": "Open the patient's new vial"
     },
     "effect": {
       "returnsPackageSession": "Returns the session to the package",
@@ -7937,6 +7954,10 @@
       "invalidDate": "The date is not valid.",
       "invalidSettings": "The settings are not valid.",
       "written": "Adjustment recorded with a past date."
+    },
+    "error": {
+      "patient_vial_product_has_no_vial": "This product declares no vial content: there is no vial to open.",
+      "patient_vial_opened_in_the_future": "A vial cannot be opened in the future."
     }
   },
   "inventoryBackdateSettings": {

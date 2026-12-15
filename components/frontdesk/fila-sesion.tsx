@@ -27,6 +27,7 @@ import { SesionesCell } from "@/components/frontdesk/sesiones-cell";
 import { MedicionCell } from "@/components/frontdesk/medicion-cell";
 import { VialRemnantChips } from "@/components/frontdesk/vial-remnant-chip";
 import { isRemnantVisit } from "@/lib/frontdesk/vial-remnant";
+import { PatientVialLabel } from "@/components/frontdesk/patient-vial-label";
 import { sessionRowStaged } from "@/lib/frontdesk/row-stages";
 import { BEFORE_ARRIVAL, CANCELLED, groupIn, rowGroup } from "@/lib/lifecycle/stage-groups";
 import { RowMenu } from "@/components/frontdesk/row-menu";
@@ -283,6 +284,9 @@ export function FilaSesion({
           />
           {vial && sesion?.patientId && (
             <VialRemnantChips patientId={sesion.patientId} productId={servicio?.productId} unit={doseUnit} centro={centro} refreshKey={`${sesion.status}-${sesion.quantity}-${sesion.doseAmount}`} />
+          )}
+          {servicio?.oneVialPerPatient && sesion?.patientId && (
+            <PatientVialLabel patientId={sesion.patientId} productId={servicio?.productId} unit={doseUnit} centro={centro} refreshKey={`${sesion.status}-${sesion.quantity}-${sesion.doseAmount}`} />
           )}
         </span>
       );

@@ -18,6 +18,7 @@ export type BulkFormValues = {
   requiereTecnico: boolean;
   requiereEnfermera: boolean;
   badge: boolean;
+  oneVialPerPatient: boolean;
 };
 
 // El PAYLOAD que sale al BE va en INGLÉS (API v2): el estado del formulario
@@ -34,6 +35,7 @@ export type BulkDirtyPayload = {
   requiresTechnician?: boolean;
   requiresNurse?: boolean;
   badge?: boolean;
+  oneVialPerPatient?: boolean;
 };
 
 export function payloadBulkDirty(
@@ -62,5 +64,8 @@ export function payloadBulkDirty(
     out.requiresNurse = actual.requiereEnfermera;
   }
   if (actual.badge !== inicial.badge) out.badge = actual.badge;
+  if (actual.oneVialPerPatient !== inicial.oneVialPerPatient) {
+    out.oneVialPerPatient = actual.oneVialPerPatient;
+  }
   return out;
 }

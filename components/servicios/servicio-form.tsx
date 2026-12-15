@@ -13,7 +13,7 @@ import {
   type UpdateServicioPorClavePayload,
 } from "@/lib/api/servicios";
 import type { Centro } from "@/lib/api/centers";
-import { apiErrorMessage } from "@/lib/api/errors";
+import { apiErrorLabel } from "@/lib/api/errors";
 import { payloadBulkDirty } from "@/lib/servicios/bulk-diff";
 import { ColorField, Toggle, GrupoSelect, StartStepField, PrimaryPackageRuleSelect, SessionUnitSelect, IncludesServiceSelect } from "@/components/servicios/servicio-form-fields";
 import { FormSheet } from "@/components/kit/form-sheet";
@@ -55,6 +55,7 @@ type FormState = {
   allowSessionFixWithoutPackage: boolean;
   primaryPackageRule: "row" | "most_delivered";
   sessionUnit: "visit" | "vial";
+  oneVialPerPatient: boolean;
   activo: boolean;
   startStep: string; // startStepMinutes as typed ("" = every slot)
   incluyeServicio: string; // includesServiceSlug ("" = ninguno)
@@ -73,6 +74,7 @@ const EMPTY: FormState = {
   allowSessionFixWithoutPackage: false,
   primaryPackageRule: "row",
   sessionUnit: "visit",
+  oneVialPerPatient: false,
   activo: true,
   startStep: "",
   incluyeServicio: "",
@@ -94,6 +96,7 @@ function toForm(servicio: Servicio | null): FormState {
     allowSessionFixWithoutPackage: servicio.allowSessionFixWithoutPackage,
     primaryPackageRule: servicio.primaryPackageRule ?? "row",
     sessionUnit: servicio.sessionUnit ?? "visit",
+    oneVialPerPatient: servicio.oneVialPerPatient === true,
     activo: servicio.active,
     startStep: servicio.startStepMinutes != null ? String(servicio.startStepMinutes) : "",
     incluyeServicio: servicio.includesServiceSlug ?? "",
@@ -119,6 +122,7 @@ export function ServicioForm({
 }) {
   const t = useTranslations("servicios");
   const tc = useTranslations("common");
+  const tRoot = useTranslations();
   const confirm = useConfirm();
   const servicio = fila?.rep ?? null;
   const isEdit = !!servicio;
@@ -156,6 +160,7 @@ export function ServicioForm({
       allowSessionFixWithoutPackage: form.allowSessionFixWithoutPackage,
       primaryPackageRule: form.primaryPackageRule,
       sessionUnit: form.sessionUnit,
+      oneVialPerPatient: form.oneVialPerPatient,
       startStepMinutes: Number(form.startStep) > 0 ? Number(form.startStep) : null,
       includesServiceSlug: form.incluyeServicio || null,
     };
@@ -192,7 +197,7 @@ export function ServicioForm({
         onSaved();
       },
       onError: (err) => {
-        toast.error(apiErrorMessage(err));
+        toast.error(apiErrorLabel(err, tRoot));
         return true;
       },
     },
@@ -292,6 +297,9 @@ export function ServicioForm({
           <SessionUnitSelect id="service-session-unit" value={form.sessionUnit} onChange={(v) => set("sessionUnit", v)} />
         </>
       )}
+      {/* oneVialPerPatient SÍ se edita en "Todos los centros" (cmr-be #903/904, BPC-157): el rollout del
+          dueño lo prende por clave en los dos centros a la vez (PUT services/slug-by/:clave). */}
+      <Toggle label={t("field.oneVialPerPatient")} hint={t("field.oneVialPerPatientHint")} checked={form.oneVialPerPatient} onChange={(v) => set("oneVialPerPatient", v)} />
       {/* Activo NO se edita en multicentro (es por centro); sí en un-centro. */}
       {isEdit && !editandoTodos && <Toggle label={t("field.activo")} checked={form.activo} onChange={(v) => set("activo", v)} />}
     </FormSheet>

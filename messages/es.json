@@ -3115,7 +3115,8 @@
       "sessionDeleteBlocked": "No se puede borrar esta visita: ya tiene una hoja clínica guardada. Puedes cancelarla.",
       "no_package_to_attend": "No se puede asistir: el paciente no tiene sesiones disponibles de {service}.",
       "invalid_dose": "La dosis tiene que ser un número mayor que 0 (o vacía para un vial entero).",
-      "vial_used_by_another_visit": "Ese vial ya lo usó una visita posterior del paciente. Corrige primero esa otra visita."
+      "vial_used_by_another_visit": "Ese vial ya lo usó una visita posterior del paciente. Corrige primero esa otra visita.",
+      "one_vial_per_patient_needs_visit_unit": "Un vial por paciente necesita que la sesión sea por visita: este servicio tiene la sesión por vial."
     },
     "no_package": {
       "title": "Sin sesiones disponibles",
@@ -3228,6 +3229,19 @@
         "unchanged": "El paquete ya dice {to}; no hay nada que cambiar.",
         "generic": "La sesión NO se cambió."
       }
+    },
+    "patientVial": {
+      "label": "Vial n.º {number} · quedan {remaining}",
+      "exhausted": "Vial n.º {number} · agotado",
+      "none": "Se abrirá su vial en la primera aplicación",
+      "openNew": "Abrir vial nuevo",
+      "dialogTitle": "Abrir vial nuevo del paciente",
+      "dialogHelp": "El vial actual del paciente queda descartado y se abre uno sellado nuevo a su nombre.",
+      "reason": "Motivo",
+      "effectiveDate": "Fecha de apertura",
+      "effectiveDateHint": "Para registrar un vial abierto en una visita pasada. Por defecto, ahora mismo.",
+      "effectiveDateFuture": "La fecha de apertura no puede ser en el futuro.",
+      "opened": "Vial nuevo abierto."
     }
   },
   "programarCitas": {
@@ -4445,7 +4459,9 @@
       "sessionUnitHint": "Vial: la dosis de cada visita decide. Abrir un vial gasta una sesión; usar el resto del vial del paciente no gasta ninguna.",
       "includesService": "Incluye el servicio",
       "includesServiceNone": "Ninguno",
-      "includesServiceHint": "El día que el paciente tenga una visita viva o asistida de este servicio, la visita del servicio incluido no descuenta paquete y no numera sesión."
+      "includesServiceHint": "El día que el paciente tenga una visita viva o asistida de este servicio, la visita del servicio incluido no descuenta paquete y no numera sesión.",
+      "oneVialPerPatient": "Un vial por paciente",
+      "oneVialPerPatientHint": "La primera aplicación del paciente abre un vial sellado a su nombre; las siguientes nunca abren otro, aunque se acabe. No combinable con \"Sesión = vial\"."
     },
     "primaryPackageRuleRow": "Por renglón (cada paquete cuenta su propia sesión)",
     "primaryPackageRuleMostDelivered": "El que tiene más entregas (p. ej. MLS sobre el ancla HILT)",
@@ -7132,7 +7148,8 @@
       "apiKeyRevoke": "Revocar la API key «{name}»",
       "voidFormatSheet": "Dar de baja la hoja guardada",
       "vialContentCorrection": "Corregir el contenido del vial",
-      "portfolioTransfer": "Cambiar la operadora del paciente"
+      "portfolioTransfer": "Cambiar la operadora del paciente",
+      "openNewPatientVial": "Abrir vial nuevo del paciente"
     },
     "effect": {
       "returnsPackageSession": "Devuelve la sesión al paquete",
@@ -7937,6 +7954,10 @@
       "invalidDate": "La fecha no es válida.",
       "invalidSettings": "La configuración no es válida.",
       "written": "Ajuste registrado con fecha pasada."
+    },
+    "error": {
+      "patient_vial_product_has_no_vial": "Este producto no declara contenido de vial: no hay vial que abrir.",
+      "patient_vial_opened_in_the_future": "Un vial no se puede abrir en el futuro."
     }
   },
   "inventoryBackdateSettings": {
