@@ -10,8 +10,9 @@ Owner decisions of 14 and 15 dec 2026. Three backend PRs; each has its frontend 
 |---|---|---|
 | 1 | BE | PR 1, patient phones: cmr-be #908 (still accepts the old phone fields, still returns `phone`) |
 | 2 | FE | PR 1 below |
-| 3 | FE | PR 2 below (works against the backend of step 1) |
-| 4 | BE | PR 2, one call center (ends PR 1's window: `phone`/`whatsapp` gone from patient endpoints) |
+| 3 | FE | PR 2a below: lines without a center (works against today's backend) |
+| 4 | BE | PR 2, one call center (ends PR 1's window: `phone`/`whatsapp` gone from patient endpoints; settings still accept `centerId`, ignored) |
+| 4b | FE | PR 2b below: settings without a center, the two new settings fields |
 | 5 | FE | PR 3 below, with the `??` fallbacks |
 | 6 | BE | PR 3, journeys |
 | 7 | FE | delete the PR 3 fallbacks |
@@ -89,14 +90,21 @@ Backend: cmr-be `docs/specs/callcenter-redesign.md` §2, plan `docs/plans/callce
 - Patient endpoints stop accepting `phone`/`whatsapp` and stop returning `phone` (end of PR 1's window).
 
 ### What the FE does
-- `app/(app)/configuration/callcenter/page.tsx`: remove `useCentroGate`/`CentroPicker` (:41-49); channels and settings
-  without center; add the two new settings fields (center picker for `alertCenterId`, number for
-  `bookingWindowMinutes`), labels via i18n.
-- `lib/api/callcenter.ts`: drop the `centerId` argument of settings, and the unused `clinicName`/`clinicId` types
-  (:163, 223-233, 270). The dashboard already passes `null` as center: nothing else changes there.
+Corrected 15-dec-2026 after reading the backend in production: today's `GET/PUT /callcenter/settings` REQUIRE
+`centerId` and refuse unknown keys, so only the lines part can ship before the backend PR. Two FE pieces:
+
+- **PR 2a (now, cmr-fe `feat/callcenter-config-one-center`)**: `app/(app)/configuration/callcenter/page.tsx` loses
+  `useCentroGate`/`CentroPicker`: the lines are one list, created/edited/removed with no center. The settings stay
+  per center, with the center chosen inside the settings panel (segmented control, opens on the working center;
+  `lib/comunicaciones/callcenter-settings-form.ts` `settingsCenter`). `lib/api/callcenter.ts`: the channel functions
+  lose their center argument; the unused `clinicName`/`clinicId` fields go.
+- **PR 2b (after backend PR 2 is live)**: settings without center (drop `CenterChoice`, `settingsCenter` and the
+  `centerId` argument of `getCallcenterSettings`/`updateCallcenterSettings`); add the two new fields (center picker for
+  `alertCenterId`, number for `bookingWindowMinutes`), labels via i18n.
 
 ### Order
-This FE PR first (the current backend already answers it), then the backend PR.
+PR 2a first (the current backend already answers it). Backend PR 2 must keep ACCEPTING `centerId` on settings (and
+ignore it) so the FE in production keeps working the day it deploys; then PR 2b.
 
 
 ## PR 3 — Journeys, and "booked during this call"
