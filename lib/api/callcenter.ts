@@ -160,7 +160,6 @@ export type Call = {
   patientId: string | null;
   patientName: string | null;
   patientRecord: string | null;
-  clinicName?: string | null;
   // Marypili (IA), cmr-be #892 §1: null on a switchboard call, set only on her own calls.
   outcome: CallOutcome | null;
   summary: string | null;
@@ -220,8 +219,6 @@ export type LiveCall = {
   patientId: string | null;
   patientName: string | null;
   patientRecord: string | null;
-  clinicId: string | null;
-  clinicName?: string | null;
 };
 
 export function getLiveCalls(centroId?: string | null): Promise<LiveCall[]> {
@@ -230,7 +227,6 @@ export function getLiveCalls(centroId?: string | null): Promise<LiveCall[]> {
 
 export type PushHealth = {
   pbx: string;
-  clinicId: string | null;
   lastCallAt: string | null;
   minutesSince: number | null;
   minutesBehind: number | null;
@@ -258,8 +254,9 @@ export type CallStreamStatus = {
   startedAt: string | null;
 };
 
-// --- Configuration (callcenter.admin), handoff §7 — PER CENTER, unlike the dashboard reads above:
-// an exception to "un solo call center" because lines and hours are configured per clinic.
+// --- Configuration (callcenter.admin), handoff §7. One call center (cmr-be callcenter-redesign §2): the
+// lines are one list, written with no center. The settings are still kept per center (`centerId`) until
+// cmr-be callcenter-redesign PR 2 makes them one set for the whole call center.
 
 export type CallcenterChannel = {
   id: string;
@@ -267,7 +264,6 @@ export type CallcenterChannel = {
   channel: string;
   labelKey: string | null;
   active: boolean;
-  clinicName?: string | null;
   /** Which central this line belongs to (cmr-be #897 §3), e.g. "ucm-bayamon" | "3cx" | "vapi-marypili". */
   pbx?: string | null;
   /** Whether this is the central's own default line — only one may be active per `pbx`. */
@@ -283,21 +279,17 @@ export type CallcenterChannelPayload = {
   defaultForPbx?: boolean;
 };
 
-export function listCallcenterChannels(centroId?: string | null): Promise<CallcenterChannel[]> {
-  return apiFetch<CallcenterChannel[]>(`/callcenter/channels`, {}, centroId);
+export function listCallcenterChannels(): Promise<CallcenterChannel[]> {
+  return apiFetch<CallcenterChannel[]>(`/callcenter/channels`);
 }
-export function createCallcenterChannel(payload: CallcenterChannelPayload, centroId?: string | null): Promise<CallcenterChannel> {
-  return apiFetch<CallcenterChannel>(`/callcenter/channels`, { method: "POST", body: JSON.stringify(payload) }, centroId);
+export function createCallcenterChannel(payload: CallcenterChannelPayload): Promise<CallcenterChannel> {
+  return apiFetch<CallcenterChannel>(`/callcenter/channels`, { method: "POST", body: JSON.stringify(payload) });
 }
-export function updateCallcenterChannel(
-  id: string,
-  payload: Partial<CallcenterChannelPayload>,
-  centroId?: string | null,
-): Promise<CallcenterChannel> {
-  return apiFetch<CallcenterChannel>(`/callcenter/channels/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(payload) }, centroId);
+export function updateCallcenterChannel(id: string, payload: Partial<CallcenterChannelPayload>): Promise<CallcenterChannel> {
+  return apiFetch<CallcenterChannel>(`/callcenter/channels/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(payload) });
 }
-export function deleteCallcenterChannel(id: string, centroId?: string | null): Promise<void> {
-  return apiFetch<void>(`/callcenter/channels/${encodeURIComponent(id)}`, { method: "DELETE" }, centroId);
+export function deleteCallcenterChannel(id: string): Promise<void> {
+  return apiFetch<void>(`/callcenter/channels/${encodeURIComponent(id)}`, { method: "DELETE" });
 }
 
 export type CallcenterSettings = {

@@ -8709,6 +8709,7 @@
     "channelCreated": "Line created.",
     "channelUpdated": "Line updated.",
     "settingsTitle": "Hours and lag alert",
+    "settingsCenter": "Center",
     "hours": "Days it operates",
     "weekday": {
       "monday": "Mon",
