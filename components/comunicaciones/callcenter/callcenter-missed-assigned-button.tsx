@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { CallMissed02Icon } from "@hugeicons/core-free-icons";
 
-import { getMissedAssignedSummary, type MissedAssignedSummary } from "@/lib/api/callcenter";
+import { getMissedAssignedSummary, type MissedAssignedSummary } from "@/lib/api/callcenter-missed-assigned";
 import { missedAssignedBadgeCount } from "@/lib/comunicaciones/callcenter-dashboard";
 import { useCan } from "@/hooks/use-can";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ export function CallcenterMissedAssignedButton({ allowBookFromRow = false }: { a
   const { can, ready } = useCan();
   const canWork = can("callcenter.missed.work");
   const canAssign = can("callcenter.missed.assign");
+  const canReadAll = can("callcenter.read");
   const [open, setOpen] = React.useState(false);
   const [summary, setSummary] = React.useState<MissedAssignedSummary | null>(null);
 
@@ -80,6 +81,7 @@ export function CallcenterMissedAssignedButton({ allowBookFromRow = false }: { a
               <CallcenterMissedAssignedPanel
                 summary={summary}
                 canAssign={canAssign}
+                showFunnel={canAssign || canReadAll}
                 allowBookFromRow={allowBookFromRow}
                 onAnyAction={refreshSummary}
                 onBook={() => setOpen(false)}

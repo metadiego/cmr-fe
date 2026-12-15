@@ -8592,7 +8592,42 @@
         "reassigned": "Reasignada"
       },
       "already_contacted": "Ya lo contactó {contactedByName}",
-      "assignee_not_operator": "Esa persona no es operadora activa"
+      "assignee_not_operator": "Esa persona no es operadora activa",
+      "history": "Historial",
+      "event": {
+        "assigned": "Asignado",
+        "reassigned": "Reasignado",
+        "called_back": "Le llamaron",
+        "called_in": "Volvió a llamar",
+        "contacted": "Contactado",
+        "done": "Cerrado",
+        "undone": "Deshecho",
+        "registered": "Se registró como paciente",
+        "booked": "Sacó cita",
+        "portfolio_claimed": "Entró en su cartera",
+        "by": "por {staff}"
+      },
+      "outcome": {
+        "answered": "Contestó",
+        "not_answered": "No contestó"
+      },
+      "booked_by": {
+        "operator": "Operadora",
+        "assistant": "Marypili",
+        "front_desk": "Recepción",
+        "other": "Otro"
+      },
+      "funnel": {
+        "title": "Qué pasó con las asignadas",
+        "assigned": "Asignados",
+        "called": "Llamados",
+        "answered": "Contestaron",
+        "contacted": "Contactados",
+        "registered": "Registrados",
+        "booked": "Con cita",
+        "first_call": "Hasta la 1.ª llamada",
+        "backlog_hint": "El 14-dic se asignó de golpe el atraso de 30 días."
+      }
     }
   },
   "callcenterConfig": {
@@ -8783,13 +8818,13 @@
       "endBeforeStart": "La salida tiene que ser posterior a la entrada."
     },
     "dowShort": {
+      "0": "Dom",
       "1": "Lun",
       "2": "Mar",
       "3": "Mié",
       "4": "Jue",
       "5": "Vie",
-      "6": "Sáb",
-      "0": "Dom"
+      "6": "Sáb"
     },
     "addDay": "Añadir {day} en {center}",
     "generalWhenNone": "Mientras no tenga horario propio, cuenta el horario general de cada centro:",

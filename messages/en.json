@@ -8592,7 +8592,42 @@
         "reassigned": "Reassigned"
       },
       "already_contacted": "Already contacted by {contactedByName}",
-      "assignee_not_operator": "That person is not an active operator"
+      "assignee_not_operator": "That person is not an active operator",
+      "history": "History",
+      "event": {
+        "assigned": "Assigned",
+        "reassigned": "Reassigned",
+        "called_back": "Called back",
+        "called_in": "Called in again",
+        "contacted": "Contacted",
+        "done": "Closed",
+        "undone": "Undone",
+        "registered": "Registered as a patient",
+        "booked": "Booked",
+        "portfolio_claimed": "Entered her portfolio",
+        "by": "by {staff}"
+      },
+      "outcome": {
+        "answered": "Answered",
+        "not_answered": "Not answered"
+      },
+      "booked_by": {
+        "operator": "Operator",
+        "assistant": "Marypili",
+        "front_desk": "Front desk",
+        "other": "Other"
+      },
+      "funnel": {
+        "title": "What happened to the assigned",
+        "assigned": "Assigned",
+        "called": "Called",
+        "answered": "Answered",
+        "contacted": "Contacted",
+        "registered": "Registered",
+        "booked": "Booked",
+        "first_call": "To the first call",
+        "backlog_hint": "On 14-Dec the 30-day backlog was assigned at once."
+      }
     }
   },
   "callcenterConfig": {
@@ -8783,13 +8818,13 @@
       "endBeforeStart": "The end must be after the start."
     },
     "dowShort": {
+      "0": "Sun",
       "1": "Mon",
       "2": "Tue",
       "3": "Wed",
       "4": "Thu",
       "5": "Fri",
-      "6": "Sat",
-      "0": "Sun"
+      "6": "Sat"
     },
     "addDay": "Add {day} at {center}",
     "generalWhenNone": "Until they have their own, each center's general hours count:",

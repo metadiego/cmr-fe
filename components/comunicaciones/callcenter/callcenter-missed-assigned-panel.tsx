@@ -9,7 +9,7 @@ import {
   getMissedAssigned,
   type MissedAssignedItem,
   type MissedAssignedSummary,
-} from "@/lib/api/callcenter";
+} from "@/lib/api/callcenter-missed-assigned";
 import { formatCallTimestamp, formatLineNumber, lineLabel } from "@/lib/comunicaciones/callcenter-dashboard";
 import { useResource } from "@/hooks/use-resource";
 import { DataTable, type Column } from "@/components/kit/data-table";
@@ -18,6 +18,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tooltip } from "@/components/ui/tooltip";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MissedAssignedRowActions } from "./callcenter-missed-assigned-actions";
+import { CallcenterMissedAssignedFunnel } from "./callcenter-missed-assigned-funnel";
 
 const ALL_ASSIGNEE = "all";
 
@@ -38,12 +39,14 @@ const PBX_LABEL_KEY: Record<string, string> = {
 export function CallcenterMissedAssignedPanel({
   summary,
   canAssign,
+  showFunnel,
   allowBookFromRow,
   onAnyAction,
   onBook,
 }: {
   summary: MissedAssignedSummary | null;
   canAssign: boolean;
+  showFunnel: boolean;
   allowBookFromRow: boolean;
   onAnyAction: () => void;
   onBook?: () => void;
@@ -194,6 +197,8 @@ export function CallcenterMissedAssignedPanel({
 
   return (
     <div className="space-y-4">
+      {showFunnel && <CallcenterMissedAssignedFunnel />}
+
       {summary && (
         <div className="space-y-2 rounded-xl border bg-card p-4 shadow-xs">
           <p className="text-xl font-semibold tabular-nums">

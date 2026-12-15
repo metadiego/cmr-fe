@@ -13,7 +13,7 @@ import {
   putMissedAssignment,
   type MissedAssignedByOperator,
   type MissedAssignedItem,
-} from "@/lib/api/callcenter";
+} from "@/lib/api/callcenter-missed-assigned";
 import { apiErrorLabel } from "@/lib/api/errors";
 import { Button } from "@/components/ui/button";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -22,6 +22,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Field } from "@/components/kit/field";
 import { CallcenterRecoveryCallbackButton } from "./callcenter-recovery-callback-button";
+import { CallcenterMissedAssignedHistoryButton } from "./callcenter-missed-assigned-history";
 
 // Handoff "perdidas asignadas" (cmr-be #900): the four row actions, shown only on a PENDING row. A
 // row's `assignmentId` is `null` on the rare case nobody was available to assign it to — Contactado/
@@ -46,25 +47,28 @@ export function MissedAssignedRowActions({
 }) {
   const t = useTranslations("callcenter");
 
-  if (item.status !== "pending") return null;
-
   return (
     <div className="flex flex-wrap items-center justify-end gap-1.5">
-      {allowBook && item.patientId && (
-        <Button asChild variant="outline" size="sm">
-          <Link
-            href={`/scheduling/appointments?patient=${encodeURIComponent(item.patientId)}`}
-            onClick={() => onBook?.()}
-          >
-            <HugeiconsIcon icon={Calendar03Icon} className="size-3.5" />
-            {t("missed.action.book")}
-          </Link>
-        </Button>
+      {item.status === "pending" && (
+        <>
+          {allowBook && item.patientId && (
+            <Button asChild variant="outline" size="sm">
+              <Link
+                href={`/scheduling/appointments?patient=${encodeURIComponent(item.patientId)}`}
+                onClick={() => onBook?.()}
+              >
+                <HugeiconsIcon icon={Calendar03Icon} className="size-3.5" />
+                {t("missed.action.book")}
+              </Link>
+            </Button>
+          )}
+          <CallcenterRecoveryCallbackButton item={item} onDone={onDone} />
+          <ContactedButton item={item} onDone={onDone} />
+          <DoneButton item={item} onDone={onDone} />
+          {canAssign && <ReassignButton item={item} operators={operators} onDone={onDone} />}
+        </>
       )}
-      <CallcenterRecoveryCallbackButton item={item} onDone={onDone} />
-      <ContactedButton item={item} onDone={onDone} />
-      <DoneButton item={item} onDone={onDone} />
-      {canAssign && <ReassignButton item={item} operators={operators} onDone={onDone} />}
+      <CallcenterMissedAssignedHistoryButton item={item} />
     </div>
   );
 }

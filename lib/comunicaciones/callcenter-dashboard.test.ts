@@ -8,13 +8,17 @@ import {
   describeWindow,
   filterLiveCalls,
   formatCallTimestamp,
+  formatHoursMinutes,
   formatLineNumber,
   formatMinSec,
+  funnelRangeIncludesBacklogDay,
+  funnelStepPercent,
   isLiveRowStale,
   lineLabel,
   missedAssignedBadgeCount,
   pbxParam,
   quickRange,
+  undoneEventIds,
 } from "./callcenter-dashboard.ts";
 
 test("callcenterTabParams: answered/missed/all map straight through", () => {
@@ -188,4 +192,51 @@ test("missedAssignedBadgeCount: an operator with her own pending items sees thos
 
 test("missedAssignedBadgeCount: a manager with no personal assignments (mine=0) sees the team total", () => {
   assert.equal(missedAssignedBadgeCount({ mine: 0, pending: 817 }), 817);
+});
+
+test("formatHoursMinutes: under an hour is just minutes", () => {
+  assert.equal(formatHoursMinutes(45), "45min");
+});
+
+test("formatHoursMinutes: an hour or more shows both", () => {
+  assert.equal(formatHoursMinutes(135), "2h 15min");
+});
+
+test("formatHoursMinutes: null (nothing measured yet) is a muted dash, never a guessed duration", () => {
+  assert.equal(formatHoursMinutes(null), "—");
+});
+
+test("formatHoursMinutes: never negative or NaN", () => {
+  assert.equal(formatHoursMinutes(-5), "0min");
+  assert.equal(formatHoursMinutes(NaN), "—");
+});
+
+test("funnelStepPercent: a step's percentage of the FIRST step, not the step before it", () => {
+  assert.equal(funnelStepPercent(50, 200), 25);
+});
+
+test("funnelStepPercent: zero assigned never divides by zero", () => {
+  assert.equal(funnelStepPercent(0, 0), null);
+});
+
+test("undoneEventIds: an undone event strikes through the earlier event it points at via sourceRef", () => {
+  const events = [
+    { id: "1", sourceRef: "ref-1", undoesSourceRef: null },
+    { id: "2", sourceRef: "ref-2", undoesSourceRef: "ref-1" },
+  ];
+  assert.deepEqual(undoneEventIds(events), new Set(["1"]));
+});
+
+test("undoneEventIds: no undone events means nothing struck through", () => {
+  const events = [{ id: "1", sourceRef: "ref-1", undoesSourceRef: null }];
+  assert.deepEqual(undoneEventIds(events), new Set());
+});
+
+test("funnelRangeIncludesBacklogDay: a range spanning 14-dic is flagged", () => {
+  assert.equal(funnelRangeIncludesBacklogDay("2026-12-13", "2026-12-15"), true);
+});
+
+test("funnelRangeIncludesBacklogDay: a range before or after 14-dic is not flagged", () => {
+  assert.equal(funnelRangeIncludesBacklogDay("2026-12-10", "2026-12-13"), false);
+  assert.equal(funnelRangeIncludesBacklogDay("2026-12-15", "2026-12-20"), false);
 });

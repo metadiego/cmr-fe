@@ -169,3 +169,44 @@ export function formatLineNumber(line: string): string {
 export function missedAssignedBadgeCount(summary: { mine: number; pending: number }): number {
   return summary.mine > 0 ? summary.mine : summary.pending;
 }
+
+// cmr-be #902, handoff-callcenter-perdidas-bitacora.md: the per-row event timeline plus the
+// manager-only funnel built on top of the assignment above.
+
+/** Minutes as "Xh Ymin" (h omitted under 60) — the funnel's "time to first call" arrives in MINUTES,
+ *  unlike `formatMinSec`'s seconds, so it needs its own shape rather than a unit coercion. `null`
+ *  (nothing to measure yet) is a muted "—", never a guessed duration. */
+export function formatHoursMinutes(totalMinutes: number | null): string {
+  if (totalMinutes == null || !Number.isFinite(totalMinutes)) return "—";
+  const m = Math.max(0, Math.round(totalMinutes));
+  const h = Math.floor(m / 60);
+  const rem = m % 60;
+  return h > 0 ? `${h}h ${rem}min` : `${rem}min`;
+}
+
+/** A funnel step's percentage of the FIRST step (handoff: "% del primero", not of the step before it).
+ *  `null` with nothing assigned yet — never a divide-by-zero 0%/100%. */
+export function funnelStepPercent(count: number, firstStepCount: number): number | null {
+  if (firstStepCount <= 0) return null;
+  return Math.round((count / firstStepCount) * 100);
+}
+
+/** An `undone` event points at an earlier event in the SAME array via `sourceRef === undoesSourceRef`
+ *  (handoff: "El evento deshecho ... se pinta tachado"). Returns the ids of the events to strike through. */
+export function undoneEventIds(events: { id: string; sourceRef: string | null; undoesSourceRef: string | null }[]): Set<string> {
+  const struck = new Set<string>();
+  for (const e of events) {
+    if (!e.undoesSourceRef) continue;
+    const target = events.find((o) => o.sourceRef === e.undoesSourceRef);
+    if (target) struck.add(target.id);
+  }
+  return struck;
+}
+
+const FUNNEL_BACKLOG_DAY = "2026-12-14";
+
+/** The funnel's fixed backlog notice (handoff: "El 14-dic se asignó de golpe el atraso de 30 días"):
+ *  true whenever the selected [from, to] range (inclusive ISO days) includes that one date. */
+export function funnelRangeIncludesBacklogDay(from: string, to: string): boolean {
+  return from <= FUNNEL_BACKLOG_DAY && FUNNEL_BACKLOG_DAY <= to;
+}
