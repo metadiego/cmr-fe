@@ -298,3 +298,8 @@ test("invoice with a refund: Reembolsado line and the refund move printed as «R
   assert.ok(lines.some((l) => l.startsWith("Reembolso Care Credit")));
   assert.ok(!lines.some((l) => l.startsWith("Saldo")), "a refunded invoice owes nothing");
 });
+
+test("the center phone (E.164 since cmr-be #908) prints as people read it", () => {
+  const { lines } = decode(receiptToEscPos({ ...QUOTE, empresa: { ...QUOTE.empresa!, phone: "+17877807575" } }, TEXT));
+  assert.equal(lines[4], "(787) 780-7575");
+});

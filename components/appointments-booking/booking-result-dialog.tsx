@@ -14,6 +14,7 @@ import type { BookingResult, BookingResultItem } from "@/lib/agenda/booking/book
 import { getSelfCheckInIdentifier } from "@/lib/api/self-check-in";
 import { SendScheduleSmsButton } from "./send-schedule-sms-button";
 import { DateTile } from "./date-tile";
+import { formatPhone } from "@/lib/patients/phone-list";
 
 type Format = ReturnType<typeof useFormatter>;
 
@@ -88,7 +89,7 @@ function sheetHtml(
         movedFrom: i.from ? movedFromText(t, format, i.from) : null,
       };
     }),
-    callUs: center.phone ? t("printCallUs", { phone: center.phone }) : null,
+    callUs: center.phone ? t("printCallUs", { phone: formatPhone(center.phone)! }) : null,
     printedOn: t("printPrintedOn", { date: format.dateTime(new Date(), "dateAndTime") }),
   });
 }

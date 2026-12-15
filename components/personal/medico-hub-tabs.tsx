@@ -9,6 +9,7 @@ import { listPacientes, type Paciente } from "@/lib/api/pacientes";
 import { useResource } from "@/hooks/use-resource";
 import { rowInGroups } from "@/lib/lifecycle/stage-groups";
 import { parseDayUTC } from "@/lib/format/fecha";
+import { formatPhone } from "@/lib/patients/phone-list";
 import { Badge } from "@/components/ui/badge";
 
 // Pestañas del hub del médico: Agenda (sus citas), Pacientes (los suyos + conteo) y Producción
@@ -95,7 +96,7 @@ export function MedicoPacientes({ doctorId, centro }: { doctorId: string; centro
             <tr key={p.id} className="border-t">
               <Td className="tabular-nums">{p.medicalRecordNumber ?? "—"}</Td>
               <Td><Link href={`/patients/${p.id}`} className="text-primary hover:underline">{p.displayName || [p.firstName, p.lastName].filter(Boolean).join(" ")}</Link></Td>
-              <Td className="text-muted-foreground">{p.phone ?? "—"}</Td>
+              <Td className="text-muted-foreground tabular-nums">{formatPhone(p.primaryPhone) ?? "—"}</Td>
             </tr>
           ))}
         </Tabla>

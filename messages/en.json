@@ -1460,7 +1460,26 @@
       "otroCentro": "other center",
       "idTypeFirst": "Pick the ID type first",
       "checkingRecord": "Checking the record number…",
-      "continue": "Continue"
+      "continue": "Continue",
+      "phone": "Phone",
+      "phones": "Phones",
+      "phoneList": {
+        "number": "Phone {n}",
+        "label": "Type",
+        "noLabel": "No type",
+        "labels": {
+          "mobile": "Mobile",
+          "home": "Home",
+          "work": "Work",
+          "other": "Other"
+        },
+        "primary": "Primary",
+        "makePrimary": "Make primary",
+        "remove": "Remove phone",
+        "add": "Add phone",
+        "incomplete": "Digits missing: a phone has 10.",
+        "invalid": "This value is not a phone number."
+      }
     },
     "acciones": "Actions",
     "tabs": {
@@ -1794,7 +1813,8 @@
       "deceased": "Deceased",
       "other": "Other reason",
       "deceasedBody": "The patient stays visible in lists and history, but cannot be booked, called or written to."
-    }
+    },
+    "phoneInvalid": "One of the phones is not a phone number."
   },
   "common": {
     "sort": "Sort",
@@ -9241,5 +9261,8 @@
     "colCapturedAt": "Onboarded",
     "colNewPatient": "New",
     "currentOwner": "Currently owned by: {owner}"
+  },
+  "phone": {
+    "invalid": "The phone number is not valid."
   }
 }

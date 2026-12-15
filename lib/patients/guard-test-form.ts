@@ -1,4 +1,11 @@
 import type { FormState } from "../../components/clientes/paciente-form-model.ts"
+import { rowsFromPhones, type PhoneRow } from "./phone-list.ts"
+
+/** Phone rows holding these numbers as typed, the first one primary (none = one blank row). */
+export function phones(...numbers: string[]): PhoneRow[] {
+  if (!numbers.length) return rowsFromPhones(undefined)
+  return rowsFromPhones(numbers.map((number, i) => ({ number, label: null, whatsapp: false, primary: i === 0 })))
+}
 
 /**
  * An empty patient form, shared by the duplicate guard tests. Written out here because the form model
@@ -12,8 +19,7 @@ export const EMPTY: FormState = {
   sexo: "",
   fechaNacimiento: "",
   nacionalidad: "",
-  telefono: "",
-  whatsapp: "",
+  phones: phones(),
   email: "",
   direccion: "",
   zipcode: "",

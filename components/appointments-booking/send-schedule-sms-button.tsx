@@ -16,7 +16,8 @@ import { useCan } from "@/hooks/use-can";
 import { sendScheduleSms, type ScheduleSmsResult } from "@/lib/api/comunicaciones";
 import type { BookingResult } from "@/lib/agenda/booking/booking-result";
 import { parseSmsPhones, qrPhoneUpdate } from "@/lib/agenda/booking/sms-phones";
-import { updatePaciente } from "@/lib/api/pacientes";
+import { getPaciente, updatePaciente } from "@/lib/api/pacientes";
+import { formatPhone } from "@/lib/patients/phone-list";
 
 /**
  * «Enviar por SMS» (handoff sms-citas-agendadas, cmr-be #840): one shared piece for both the
@@ -48,9 +49,8 @@ export function SendScheduleSmsButton({
 
   const items = result.items.flatMap((i) => (i.id ? [{ kind: i.kind, id: i.id }] : []));
   const patientId = result.patient.id;
-  const knownPhone = result.patient.phone ?? "";
+  const knownPhone = formatPhone(result.patient.phone) ?? "";
   const phones = parseSmsPhones(phone);
-  const qrUpdate = qrPhoneUpdate(phones);
 
   // Prefilled from the patient's own number every time the popover opens, never once at mount
   // (`result` is rebuilt on each render by the callers, so a stale closure would show nothing).
@@ -65,7 +65,13 @@ export function SendScheduleSmsButton({
   const { submitting, submit } = useSubmit(
     async () => {
       // Saved first: if the patient update fails nothing is sent and the popover keeps what was typed.
-      if (qrValid && qrUpdate) await updatePaciente(patientId!, qrUpdate, centerId ?? undefined);
+      // A save of `phones` replaces the whole list: the stored one is read first so no number is lost.
+      if (qrValid && phones.length) {
+        const stored = (await getPaciente(patientId!, centerId ?? undefined)).phones;
+        // Never a save that would erase the list: a backend without phones (before cmr-be #908) refuses.
+        if (!stored) throw new Error("The patient read carries no phone list; nothing was saved or sent.");
+        await updatePaciente(patientId!, qrPhoneUpdate(phones, stored)!, centerId ?? undefined);
+      }
       // One send per number, in order; an empty field falls back to the patient's own number (BE).
       // A number that errors is reported on its own and does not stop the others.
       const targets: (string | undefined)[] = phones.length > 0 ? phones : [undefined];
@@ -115,7 +121,7 @@ export function SendScheduleSmsButton({
             disabled={submitting}
           />
         </Field>
-        {qrUpdate && (
+        {phones.length > 0 && (
           <label className="mt-2 flex items-start gap-2 text-sm">
             <Checkbox checked={qrValid} onCheckedChange={(v) => setQrValid(v === true)} disabled={submitting} />
             <span>{t("smsQrValid")}</span>

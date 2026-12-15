@@ -1460,7 +1460,26 @@
       "otroCentro": "otro centro",
       "idTypeFirst": "Elige primero el tipo de ID",
       "checkingRecord": "Comprobando el número de récord…",
-      "continue": "Continuar"
+      "continue": "Continuar",
+      "phone": "Teléfono",
+      "phones": "Teléfonos",
+      "phoneList": {
+        "number": "Teléfono {n}",
+        "label": "Tipo",
+        "noLabel": "Sin tipo",
+        "labels": {
+          "mobile": "Móvil",
+          "home": "Casa",
+          "work": "Trabajo",
+          "other": "Otro"
+        },
+        "primary": "Principal",
+        "makePrimary": "Marcar como principal",
+        "remove": "Quitar teléfono",
+        "add": "Añadir teléfono",
+        "incomplete": "Faltan dígitos: un teléfono tiene 10.",
+        "invalid": "Este valor no es un teléfono."
+      }
     },
     "acciones": "Acciones",
     "tabs": {
@@ -1794,7 +1813,8 @@
       "deceased": "Fallecido",
       "other": "Otro motivo",
       "deceasedBody": "El paciente seguirá visible en las listas y el historial, pero no se le podrá agendar, llamar ni escribir."
-    }
+    },
+    "phoneInvalid": "Uno de los teléfonos no es un teléfono."
   },
   "common": {
     "sort": "Ordenar",
@@ -9241,5 +9261,8 @@
     "colCapturedAt": "Incorporado",
     "colNewPatient": "Nuevo",
     "currentOwner": "Hoy es de: {owner}"
+  },
+  "phone": {
+    "invalid": "El teléfono no es válido."
   }
 }

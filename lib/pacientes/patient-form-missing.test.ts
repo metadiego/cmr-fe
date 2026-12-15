@@ -1,9 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { PATIENT_FORM_FIELDS, patientFormBlock, patientFormMissing } from "./patient-form-missing.ts";
+import {
+  PATIENT_FORM_FIELDS,
+  isPatientFormField,
+  patientFormBlock,
+  patientFormMissing,
+  patientFormRequires,
+  requiredFieldsRefused,
+} from "./patient-form-missing.ts";
+import { ApiError } from "../api/types.ts";
+import { addRow, rowsFromPhones, updateRow, type PhoneRow } from "../patients/phone-list.ts";
 
-const full: Record<string, string> = {
+const onePhone = rowsFromPhones([{ number: "+17875551234", label: null, whatsapp: false, primary: true }]);
+const noPhone = rowsFromPhones(undefined);
+const full: Record<string, string | PhoneRow[]> = {
   nombres: "Ana",
   apellidos: "Rivera",
   idType: "drivers_license",
@@ -11,8 +22,7 @@ const full: Record<string, string> = {
   sexo: "femenino",
   fechaNacimiento: "1980-05-01",
   nacionalidad: "PR",
-  telefono: "787",
-  whatsapp: "787",
+  phones: onePhone,
   email: "a@b.co",
   zipcode: "00961",
   direccion: "Calle 1",
@@ -29,7 +39,8 @@ test("patientFormMissing: blank first name → listed even when the config requi
 });
 for (const f of PATIENT_FORM_FIELDS) {
   test(`patientFormMissing: required ${f} blank → listed`, () => {
-    assert.deepEqual(patientFormMissing({ form: { ...full, [f]: " " }, required: everything, clinicMissing: false }), [f]);
+    const blank = f === "phones" ? noPhone : " ";
+    assert.deepEqual(patientFormMissing({ form: { ...full, [f]: blank }, required: everything, clinicMissing: false }), [f]);
   });
 }
 test("patientFormMissing: a blank field the config does not require is not listed", () => {
@@ -45,12 +56,21 @@ test("patientFormMissing: clinic picker empty → clinic listed first", () => {
   ]);
 });
 test("patientFormMissing: empty form → every required field in on-screen order", () => {
-  assert.deepEqual(patientFormMissing({ form: {}, required: ["medicoId", "telefono", "apellidos"], clinicMissing: false }), [
+  assert.deepEqual(patientFormMissing({ form: {}, required: ["medicoId", "phones", "apellidos"], clinicMissing: false }), [
     "nombres",
     "apellidos",
-    "telefono",
+    "phones",
     "medicoId",
   ]);
+});
+test("patientFormMissing: an old phone name in the config asks for one number (phones)", () => {
+  for (const old of ["telefono", "telCasa", "telOficina", "whatsapp"]) {
+    assert.deepEqual(patientFormMissing({ form: { ...full, phones: noPhone }, required: [old], clinicMissing: false }), ["phones"]);
+    assert.deepEqual(patientFormMissing({ form: full, required: [old], clinicMissing: false }), []);
+  }
+});
+test("patientFormMissing: phones required, a blank row next to a filled one → not missing", () => {
+  assert.deepEqual(patientFormMissing({ form: { ...full, phones: addRow(onePhone) }, required: ["phones"], clinicMissing: false }), []);
 });
 test("patientFormMissing: all present → []", () => {
   assert.deepEqual(patientFormMissing({ form: full, required: everything, clinicMissing: false }), []);
@@ -67,4 +87,32 @@ test("patientFormBlock: each cause on its own", () => {
   assert.equal(patientFormBlock({ ...ok, birthDate: "2026-11-17" }), "futureBirthDate");
   assert.equal(patientFormBlock({ ...ok, duplicateRecord: true }), "duplicateRecord");
   assert.equal(patientFormBlock({ ...ok, checkingRecord: true }), "checkingRecord");
+  const typing = updateRow(onePhone, onePhone[0].key, { number: "78755" });
+  assert.equal(patientFormBlock({ ...ok, phones: typing }), "incompletePhone");
+});
+test("patientFormBlock: complete or blank phone rows block nothing", () => {
+  assert.equal(patientFormBlock({ ...ok, phones: addRow(onePhone) }), null);
+});
+
+test("patientFormRequires: a field the config lists, the first name always, phones under any old name", () => {
+  assert.equal(patientFormRequires("nombres", []), true);
+  assert.equal(patientFormRequires("email", ["email"]), true);
+  assert.equal(patientFormRequires("email", []), false);
+  assert.equal(patientFormRequires("phones", ["phones"]), true);
+  assert.equal(patientFormRequires("phones", ["telOficina"]), true);
+  assert.equal(patientFormRequires("phones", ["email"]), false);
+});
+
+test("requiredFieldsRefused: the fields a PACIENTE_CAMPOS_OBLIGATORIOS lists, else null", () => {
+  const refused = new ApiError("PACIENTE_CAMPOS_OBLIGATORIOS", "faltan", 400, undefined, "pacientes.campos_obligatorios", {
+    campos: ["phones", "zipcode"],
+  });
+  assert.deepEqual(requiredFieldsRefused(refused), ["phones", "zipcode"]);
+  assert.equal(requiredFieldsRefused(new ApiError("PACIENTE_CAMPOS_OBLIGATORIOS", "x", 400)), null);
+  assert.equal(requiredFieldsRefused(new Error("x")), null);
+});
+test("isPatientFormField: only the fields this sheet shows", () => {
+  assert.equal(isPatientFormField("phones"), true);
+  assert.equal(isPatientFormField("telefono"), false);
+  assert.equal(isPatientFormField("clinic"), false);
 });

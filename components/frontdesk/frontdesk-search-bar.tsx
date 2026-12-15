@@ -9,6 +9,7 @@ import type { PacienteBusqueda } from "@/lib/api/facturas";
 import type { ResourceState } from "@/hooks/use-resource";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { formatPhone } from "@/lib/patients/phone-list";
 
 // Barra de búsqueda ÚNICA del frontdesk (presentacional; el board conserva el estado porque `q`/`pacienteIds`
 // también filtran las FILAS). Una sola caja nombre/record/teléfono con dictado → desplegable de pacientes;
@@ -113,8 +114,8 @@ export function FrontdeskSearchBar({
                 className="flex w-full flex-col items-start px-3 py-2 text-left text-sm hover:bg-accent/50"
               >
                 <span className="font-medium">{(p.displayName || `${p.firstName ?? ""} ${p.lastName ?? ""}`.trim()) || "—"}</span>
-                {(p.medicalRecordNumber || p.phone) && (
-                  <span className="text-[11px] text-muted-foreground">{[p.medicalRecordNumber, p.phone].filter(Boolean).join(" · ")}</span>
+                {(p.medicalRecordNumber || p.primaryPhone) && (
+                  <span className="text-[11px] text-muted-foreground">{[p.medicalRecordNumber, formatPhone(p.primaryPhone)].filter(Boolean).join(" · ")}</span>
                 )}
               </button>
             ))

@@ -16,6 +16,7 @@ import { AddTherapySelect } from "@/components/agenda/add-therapy-select";
 import { Input } from "@/components/ui/input";
 import { RequiredMark } from "@/components/kit/required-mark";
 import type { PatientLite } from "@/components/agenda/therapy-day-scheduler";
+import { formatPhone } from "@/lib/patients/phone-list";
 
 // Left column of the therapy day scheduler: patient hero, bought-service chips and the day's therapy
 // cards. Presentational: all state lives in TherapyDayScheduler and comes in by props.
@@ -93,7 +94,7 @@ export function TherapyDayCards({
             <div className="truncate text-lg font-semibold leading-tight">{paciente.name}</div>
             <div className="mt-0.5 flex flex-wrap gap-x-2 text-xs text-muted-foreground">
               {paciente.record && <span>{tRoot("patients.hub.record")} #{paciente.record}</span>}
-              {paciente.phone && <span>· {paciente.phone}</span>}
+              {paciente.phone && <span>· {formatPhone(paciente.phone)}</span>}
             </div>
             {!lockedPatient && (
               <button
