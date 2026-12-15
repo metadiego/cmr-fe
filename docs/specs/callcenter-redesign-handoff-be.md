@@ -26,13 +26,13 @@ Backend: cmr-be `docs/specs/callcenter-redesign.md` §1, plan `docs/plans/callce
 
 ### What changes in the API
 Status: built on cmr-be `feat/patient-phones`, draft PR https://github.com/metadiego/cmr-be/pull/908 (15-dec-2026),
-not merged yet. Until it is deployed, build against a local backend on that branch.
+not merged yet. FE side built: draft PR https://github.com/metadiego/cmr-fe/pull/189 (merge after #908 is live). Until it is deployed, build against a local backend on that branch.
 - Patient reads (`GET /patients`, `GET /patients/:id`): `phones: [{ id, number, label, whatsapp, primary }]` (primary
   first) and `primaryPhone`. Numbers are E.164 (`+17875551234`). `homePhone`, `officePhone`, `preferredPhone`,
   `whatsapp` disappear; `phone` (= the primary number) stays ONLY until backend PR 2 (window shim), then disappears too.
 - Patient create/update: `phones: [{ number, label?, whatsapp?, primary? }]` (max 20), any written format; the backend
   cleans it. Sending `phones` replaces the whole list. A value that is not a phone →
-  `400 { code: PATIENT_PHONE_INVALID, labelKey: 'patients.phoneInvalid', details: { index, value } }` (`index` = which
+  `400 { code: PATIENT_PHONE_INVALID, labelKey: 'patients.phoneInvalid', index, value }` (`index` = which
   entry). The same number twice is merged. Exactly one primary is kept (none marked → the first one).
 - Window shim until backend PR 2: create/update still accept `phone`, `whatsapp`, `homePhone`, `officePhone` as slots
   (`phone` replaces the primary, home/office replace the number with that label, `whatsapp` flags or adds its number;
@@ -47,7 +47,7 @@ not merged yet. Until it is deployed, build against a local backend on that bran
   list for the check, not sent = the stored numbers are checked); old single fields deprecated. Match = same E.164
   number. Responses keep `phoneLast4`. A number still being typed is skipped, never a 400.
 - Staff, center and supplier phones are stored in E.164 too; a value that is not a phone →
-  `400 { code: PHONE_INVALID, labelKey: 'phone.invalid', details: { field: 'phone', value } }`. Format them for
+  `400 { code: PHONE_INVALID, labelKey: 'phone.invalid', field: 'phone', value }`. Format them for
   display (personal, centers' fiscal data, suppliers).
 - The appointments range/day-list `phone` field stays (primary number, E.164 now, null if deceased).
 - i18n keys to add (es + en): `patients.phoneInvalid`, `phone.invalid`.
@@ -67,7 +67,8 @@ not merged yet. Until it is deployed, build against a local backend on that bran
 - `lib/api/pacientes.ts`, `lib/patients/duplicate-guard.ts`, `lib/patients/guard-test-form.ts`,
   `components/clientes/config-alta-admin.tsx`, `lib/pacientes/patient-form-missing.ts`: new shapes (the duplicate
   check sends the same `phones` as the save; the config screen offers `phones` instead of the four old names).
-- Show `PATIENT_PHONE_INVALID` on the entry `details.index` points at (a field error, not a toast).
+- Show `PATIENT_PHONE_INVALID` on the entry `index` points at (a field error, not a toast). `index` and `value` travel
+  next to the code, not under `details`: the BE error filter drops `details` from a domain error (cmr-be 822c3073).
 - Line numbers above were taken on 15-dec-2026 (cmr-fe main 074ceb17); re-check them before editing.
 - Tests in `lib/` (rule 5): the list rules the form uses (one primary, add/remove, what counts as missing).
 
