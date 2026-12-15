@@ -64,7 +64,7 @@ export function CallcenterMissedAssignedButton({ allowBookFromRow = false }: { a
         {/* A Sheet was too narrow for the operator to see the whole list at once (handoff
             perdidas-asignadas-modal-y-textos) — almost full-screen, with its own scroll below the
             fixed title/message/counter so those never scroll out of view. */}
-        <DialogContent className="flex h-[90vh] w-full max-w-6xl flex-col gap-3 overflow-hidden">
+        <DialogContent className="flex h-[90vh] w-full max-w-[calc(100%-2rem)] flex-col gap-3 overflow-hidden sm:max-w-6xl">
           <DialogHeader className="shrink-0 space-y-1.5 text-left">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <DialogTitle>{t("missed.title")}</DialogTitle>
