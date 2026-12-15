@@ -77,7 +77,6 @@ export const LEGACY_CARD_FILES = [
   "components/calendario/calendario.tsx",
   "components/change-log/confirmation-policies.tsx",
   "components/citas/cita-actions.tsx",
-  "components/citas/cita-board.tsx",
   "components/clientes/config-alta-admin.tsx",
   "components/comunicaciones/alertas-bell.tsx",
   "components/comunicaciones/comunicaciones-admin.tsx",

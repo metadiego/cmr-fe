@@ -33,33 +33,22 @@ export const OLD_STATUS_ALLOWLIST: Readonly<Record<string, OldStatusAllowance>> 
   // handoff corregir-cita-agendada); the new hits are elsewhere in the same generated schema, not this feature.
   // 10-dec: 187 -> 190 = regenerated against prod for the duplicate-guard types: the BE's repair DTOs
   // (RepararCitaDto, RepararSesionDto) now list their new-model enums, which spell `no_show` and `triage`.
-  "lib/api/schema.d.ts": { reason: "piece 6: schema", hits: 190 },
+  // 14-dec: 190 -> 175 = regenerated against the 6b backend synced with main (cmr-be#727): the old
+  // `status` columns, board catalogue and actorId DTO fields are gone.
+  "lib/api/schema.d.ts": { reason: "piece 6: schema", hits: 175 },
   // The live-location response type (`status`, the API contract; its reader `claveUbicacion` decides by
   // group). Also the legacy-availability row state ('pendiente', unrelated).
   "lib/api/pacientes.ts": { reason: "piece 6: schema", hits: 5 },
 
-  // Create doors: the born status a new appointment is written with ('programada' / 'confirmada').
-  "components/agenda/cita-modal.tsx": { reason: "piece 6: write door", hits: 12 },
-  "components/agenda/cita-modal-fields.tsx": { reason: "piece 6: write door", hits: 7 },
-  "components/tablero/board-appointment-modal.tsx": { reason: "piece 6: write door", hits: 1 },
   // The menu entry and label of the check-in door (`presenteCita`, POST …/presente).
   "components/citas/cita-actions.tsx": { reason: "piece 6: write door", hits: 2 },
-  // Transition keys sent to the API (`TransicionClave`).
-  "lib/api/frontdesk.ts": { reason: "piece 6: write door", hits: 2 },
-  // The requirement MOMENTS a service's required field is asked at (services.form_acciones `en`), named
-  // after the flow's steps; the file reads no session status. Renaming them is a data migration.
-  "components/servicios/requeridos-config.tsx": { reason: "piece 6: write door", hits: 6 },
 
   // board_statuses slugs: flow steps a column requires, stamp columns, KPI chips, transition sources.
   "lib/frontdesk/required-state.ts": { reason: "piece 6: board catalogue", hits: 4 },
   "lib/frontdesk/reopen.ts": { reason: "piece 6: board catalogue", hits: 1 },
   "lib/frontdesk/patient-columns.ts": { reason: "piece 6: board catalogue", hits: 1 },
   "components/frontdesk/frontdesk-board.helpers.ts": { reason: "piece 6: board catalogue", hits: 3 },
-  "components/frontdesk/frontdesk-board.tsx": { reason: "piece 6: board catalogue", hits: 4 },
-  "components/patient-desk/service-sessions-table.tsx": { reason: "piece 6: board catalogue", hits: 1 },
-  "components/tablero/flujo-atencion.tsx": { reason: "piece 6: board catalogue", hits: 1 },
-  // The board status editor's example slug (placeholder).
-  "components/configuracion/tablero-editor-admin.tsx": { reason: "piece 6: board catalogue", hits: 1 },
+  "components/frontdesk/frontdesk-board.tsx": { reason: "piece 6: board catalogue", hits: 2 },
 
   // Session history event type ('en_terapia' in frontdesk_eventos).
   "components/frontdesk/en-terapia-sin-asistir-banner.tsx": { reason: "piece 6: historial", hits: 1 },
