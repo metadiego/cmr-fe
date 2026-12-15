@@ -1781,6 +1781,19 @@
       "writtenSaving": "Reason written by {who} when creating this patient · {when}",
       "writtenSavingOther": "Reason written by {who} when creating the other patient · {when}",
       "unknownWriter": "an integration"
+    },
+    "deceased": "Deceased",
+    "deceasedNoContact": "Deceased patient: no booking, calls or messages. If this is a mistake, clear the mark on their record.",
+    "markDeceased": "Mark as deceased",
+    "unmarkDeceased": "Clear deceased mark",
+    "markedDeceased": "Patient marked as deceased",
+    "unmarkedDeceased": "Deceased mark cleared",
+    "unmarkDeceasedBody": "{name} can be booked, called and written to again.",
+    "deactivateReason": {
+      "label": "Reason",
+      "deceased": "Deceased",
+      "other": "Other reason",
+      "deceasedBody": "The patient stays visible in lists and history, but cannot be booked, called or written to."
     }
   },
   "common": {

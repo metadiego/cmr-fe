@@ -1781,6 +1781,19 @@
       "writtenSaving": "Motivo escrito por {who} al crear este paciente · {when}",
       "writtenSavingOther": "Motivo escrito por {who} al crear el otro paciente · {when}",
       "unknownWriter": "una integración"
+    },
+    "deceased": "Fallecido",
+    "deceasedNoContact": "Paciente fallecido: no se le agenda, llama ni escribe. Si es un error, quite la marca en su ficha.",
+    "markDeceased": "Marcar como fallecido",
+    "unmarkDeceased": "Quitar marca de fallecido",
+    "markedDeceased": "Paciente marcado como fallecido",
+    "unmarkedDeceased": "Marca de fallecido quitada",
+    "unmarkDeceasedBody": "{name} se podrá volver a agendar, llamar y escribir.",
+    "deactivateReason": {
+      "label": "Motivo",
+      "deceased": "Fallecido",
+      "other": "Otro motivo",
+      "deceasedBody": "El paciente seguirá visible en las listas y el historial, pero no se le podrá agendar, llamar ni escribir."
     }
   },
   "common": {

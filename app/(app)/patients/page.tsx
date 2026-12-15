@@ -153,11 +153,14 @@ export default function ClientesPage() {
                 <TableCell>{p.phone ?? "—"}</TableCell>
                 <TableCell>{p.email ?? "—"}</TableCell>
                 <TableCell>
-                  {p.active ? (
-                    <Badge variant="success">{t("active")}</Badge>
-                  ) : (
-                    <Badge variant="outline">{t("inactive")}</Badge>
-                  )}
+                  <span className="inline-flex flex-wrap gap-1">
+                    {p.active ? (
+                      <Badge variant="success">{t("active")}</Badge>
+                    ) : (
+                      <Badge variant="outline">{t("inactive")}</Badge>
+                    )}
+                    {p.deceased && <Badge variant="destructive">{t("deceased")}</Badge>}
+                  </span>
                 </TableCell>
                 {scope.showColumn && (
                   <TableCell>

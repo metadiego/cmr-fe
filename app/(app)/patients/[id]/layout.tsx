@@ -16,7 +16,6 @@ import {
 import {
   getPaciente,
   updatePaciente,
-  deletePaciente,
   type Paciente,
 } from "@/lib/api/pacientes";
 import { readCallOrigin, clearCallOrigin } from "@/lib/scheduling/call-origin";
@@ -51,6 +50,7 @@ import { OldRecordSuggestionBanner } from "@/components/clientes/old-record-sugg
 import { Panel } from "@/components/kit/panel";
 import { PatientRecordSkeleton } from "@/components/clientes/patient-record-skeleton";
 import { PatientMergeButton } from "@/components/clientes/patient-merge-dialog";
+import { DeactivatePatientDialog } from "@/components/clientes/deactivate-patient-dialog";
 import { LegacyPackagesPanel } from "@/components/clientes/legacy-packages-panel";
 import {
   fullName,
@@ -172,30 +172,34 @@ function PacienteDetail({
   const centroId = p.clinicId ?? undefined;
   const confirm = useConfirm();
 
-  const deactivation = useSubmit(() => deletePaciente(p.id, centroId), {
-    successMessage: t("deactivated"),
-    onSuccess: onDeleted,
+  const [deactivateOpen, setDeactivateOpen] = React.useState(false);
+  // Mark or clear «deceased» by hand (PUT { deceased }, cmr-be #905).
+  const deceasedToggle = useSubmit((next: boolean) => updatePaciente(p.id, { deceased: next }, centroId), {
+    successMessage: p.deceased ? t("unmarkedDeceased") : t("markedDeceased"),
+    onSuccess: onChanged,
   });
   const reactivation = useSubmit(() => updatePaciente(p.id, { active: true }, centroId), {
     successMessage: t("reactivated"),
     onSuccess: onChanged,
   });
-  const busy = deactivation.submitting || reactivation.submitting;
+  const busy = deceasedToggle.submitting || reactivation.submitting;
 
-  async function deactivate() {
+  async function toggleDeceased() {
+    const next = !p.deceased;
     const ok = await confirm({
-      title: t("confirmDeactivateTitle"),
-      description: t("confirmDeactivateBody", { name: fullName(p) }),
-      confirmLabel: t("deactivate"),
+      title: next ? t("markDeceased") : t("unmarkDeceased"),
+      description: next ? t("deactivateReason.deceasedBody") : t("unmarkDeceasedBody", { name: fullName(p) }),
+      confirmLabel: next ? t("markDeceased") : t("unmarkDeceased"),
       cancelLabel: t("cancel"),
+      destructive: next,
     });
-    if (ok) await deactivation.submit();
+    if (ok) await deceasedToggle.submit(next);
   }
 
   const doctorName = (p as unknown as { doctorName?: string | null }).doctorName;
   const canUpdate = can("pacientes.update");
   const canDelete = can("pacientes.delete");
-  const showMore = p.active ? canDelete : canUpdate;
+  const showMore = canUpdate || (p.active && canDelete);
 
   return (
     <div className="space-y-6">
@@ -216,6 +220,7 @@ function PacienteDetail({
                 ) : (
                   <Badge variant="outline">{t("inactive")}</Badge>
                 )}
+                {p.deceased && <Badge variant="destructive">{t("deceased")}</Badge>}
                 <PriorityFlagsBadges patientId={p.id} centroId={centroId} />
               </div>
               <p className="mt-0.5 text-sm text-muted-foreground tabular-nums">
@@ -253,14 +258,23 @@ function PacienteDetail({
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
+                  {canUpdate && (
+                    <DropdownMenuItem onSelect={() => void toggleDeceased()}>
+                      {p.deceased ? t("unmarkDeceased") : t("markDeceased")}
+                    </DropdownMenuItem>
+                  )}
                   {p.active ? (
-                    <DropdownMenuItem variant="destructive" onSelect={() => void deactivate()}>
-                      {t("deactivate")}
-                    </DropdownMenuItem>
+                    canDelete && (
+                      <DropdownMenuItem variant="destructive" onSelect={() => setDeactivateOpen(true)}>
+                        {t("deactivate")}
+                      </DropdownMenuItem>
+                    )
                   ) : (
-                    <DropdownMenuItem onSelect={() => void reactivation.submit()}>
-                      {t("reactivate")}
-                    </DropdownMenuItem>
+                    canUpdate && (
+                      <DropdownMenuItem onSelect={() => void reactivation.submit()}>
+                        {t("reactivate")}
+                      </DropdownMenuItem>
+                    )
                   )}
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -269,6 +283,15 @@ function PacienteDetail({
         </div>
 
       </section>
+      <DeactivatePatientDialog
+        open={deactivateOpen}
+        onOpenChange={setDeactivateOpen}
+        patientId={p.id}
+        name={fullName(p)}
+        centerId={centroId}
+        onDeceased={onChanged}
+        onDeactivated={onDeleted}
+      />
 
       <OldRecordSuggestionBanner
         patientId={p.id}

@@ -1,4 +1,5 @@
 import type { components } from "./schema"
+import { deactivatePath, type DeactivateReason } from "../pacientes/deactivate-reason"
 import { apiFetch, apiFetchPaged, oneCenterPath } from "./client"
 import type { Paginated } from "./types"
 
@@ -100,8 +101,8 @@ export function asignarRecord(
 
 // Soft-delete: the BE sets activo=false (clinical history is kept) and the
 // patient drops out of the list. Reactivate with updatePaciente(id,{activo:true}).
-export function deletePaciente(id: string, centroId?: string): Promise<void> {
-  return apiFetch<void>(`/patients/${id}`, {
+export function deletePaciente(id: string, centroId?: string, reason: DeactivateReason = "other"): Promise<void> {
+  return apiFetch<void>(deactivatePath(id, reason), {
     method: "DELETE",
     headers: centroId ? { "X-Tenant-ID": centroId } : undefined,
   })

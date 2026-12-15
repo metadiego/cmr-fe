@@ -28,6 +28,7 @@ export function PacienteSelect({
   excludeId?: string;
 }) {
   const t = useTranslations("appointments");
+  const tp = useTranslations("patients");
   const [query, setQuery] = React.useState("");
   const [debounced, setDebounced] = React.useState("");
   const [open, setOpen] = React.useState(false);
@@ -112,6 +113,7 @@ export function PacienteSelect({
                   {mixesCenters(rows) && p.clinicName && (
                     <span className="text-muted-foreground"> · {p.clinicName}</span>
                   )}
+                  {p.deceased && <span className="ml-1.5 text-xs font-medium text-destructive">{tp("deceased")}</span>}
                 </span>
                 {p.medicalRecordNumber && (
                   <span className="font-mono text-xs text-muted-foreground">
