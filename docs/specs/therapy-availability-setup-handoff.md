@@ -79,7 +79,7 @@ Un aviso por necesidad que falla, en el orden de `needs`. Sin receta: `warnings:
 
 Todas bajo `/api/v2/resources/...` (v1 sirve las mismas con rutas en español: `recursos/grupos-de-puestos`,
 `recursos/recetas`, `recursos/juntas`). Todas son `Authorization: Bearer` + `X-Tenant-ID` como el resto. Todas aceptan el
-query opcional **`centerIds`** (array de UUID de centros; mismo `CenterIdsQueryDto` que el resto de la API).
+query opcional **`centerIds`** (cadena de UUID de centros **separados por comas**, no un array; mismo `CenterIdsQueryDto`/`commaList` que el resto de la API).
 Respuesta siempre en el sobre `{ data, meta }`; el cliente `lib/api/client.ts` ya desenvuelve `data`.
 
 Permisos: `resources.read` (lecturas), `resources.config` (escrituras de grupos y recetas, **en el centro del registro**),
@@ -104,9 +104,10 @@ Errores de grupos:
 | HTTP | `error.code` | `error.labelKey` | Cuándo | Extra |
 |---|---|---|---|---|
 | 409 | `CONFLICT` | `resources.spotPool.nameTaken` | el centro ya tiene un grupo con ese nombre (único por centro, tras recortar) | — |
-| 400 | `VALIDATION_ERROR` | `resources.spotPool.nameRequired` | nombre vacío tras recortar | — |
 | 400 | `VALIDATION_ERROR` | `resources.spotPool.oneCenter` | `POST` con más de un `centerId` | — |
 | 400 | `VALIDATION_ERROR` | `resources.spotPool.inUse` | `active: false` mientras una receta **activa** lo usa | `error.services: string[]` (slugs de esas terapias) |
+
+Un nombre vacío tras recortar **no** produce `labelKey` por REST: el DTO recorta y luego `@IsNotEmpty`, así que es un `400 VALIDATION_ERROR` plano con `details: [{ message }]`. El FE valida **en el cliente** que el nombre no esté vacío y usa los `details` del validador como respaldo.
 
 Para `inUse`, el FE debe decir «cambia o retira antes las recetas de: …» con los slugs. Un grupo **nunca se borra**.
 
@@ -196,8 +197,7 @@ objeto `error`, NO bajo `details`** (el filtro de excepciones del API descarta `
 misma), `maxRequired` (lista sin máximo), `maxTooSmall` (máximo < 2), `unknownService` (slug que no es servicio de
 ningún centro; `error.slugs: string[]` con los culpables).
 
-**`400 VALIDATION_ERROR`** del grupo de puestos: ver 2.1 (`labelKey` propio). Errores del validador de DTO (tipos, `name` vacío
-en forma, `spots < 1`, `maxAtOnce < 2`): `400 VALIDATION_ERROR` con `details`.
+**`400 VALIDATION_ERROR`** del grupo de puestos: ver 2.1 (`labelKey` propio). Errores del validador de DTO (tipos, `name` vacío, `spots < 1`, `maxAtOnce < 2`): `400 VALIDATION_ERROR` con `details`.
 `404 ENTITY_NOT_FOUND` (grupo o servicio no visible), `403` (sin el permiso en ese centro), `409 CONFLICT` (nombre repetido).
 
 El FE debe traducir por **`labelKey`** y, para `problems`, por `resources.recipe.problem.<problem>` / `resources.together.problem.<problem>`
@@ -209,8 +209,9 @@ El FE debe traducir por **`labelKey`** y, para `problems`, por `resources.recipe
 
 Las que el BE **envía** como `labelKey` (verificadas en el código del BE):
 
-- `resources.spotPool.nameTaken`, `resources.spotPool.nameRequired`, `resources.spotPool.oneCenter`, `resources.spotPool.inUse`
+- `resources.spotPool.nameTaken`, `resources.spotPool.oneCenter`, `resources.spotPool.inUse`
 - `resources.recipe.invalid`, `resources.together.invalid`
+- `resources.spotPool.nameRequired` (solo MCP: REST no lo produce, ver 2.1; añadirla igual por si el FE la reutiliza en su validación de cliente)
 - `resources.recipeWarning.whoAttendsNotDecided`, `resources.recipeWarning.nobodyCanDoIt`, `resources.recipeWarning.personNotScheduledHere`
 
 Las que el FE **elige por sí mismo** (BE no las manda, las construye el FE a partir de `problems`; nombres sugeridos, en inglés):
