@@ -9,7 +9,7 @@ import { getMissedAssignedSummary, type MissedAssignedSummary } from "@/lib/api/
 import { missedAssignedBadgeCount } from "@/lib/comunicaciones/callcenter-dashboard";
 import { useCan } from "@/hooks/use-can";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { CallcenterMissedAssignedPanel } from "./callcenter-missed-assigned-panel";
 
 // Handoff "perdidas asignadas" (cmr-be #900): ONE shared button+bubble+panel, mounted in two headers
@@ -54,18 +54,28 @@ export function CallcenterMissedAssignedButton({ allowBookFromRow = false }: { a
           </span>
         )}
       </Button>
-      <Sheet
+      <Dialog
         open={open}
         onOpenChange={(v) => {
           setOpen(v);
           if (!v) refreshSummary();
         }}
       >
-        <SheetContent className="flex w-full flex-col overflow-y-auto sm:max-w-4xl">
-          <SheetHeader>
-            <SheetTitle>{t("missed.title")}</SheetTitle>
-          </SheetHeader>
-          <div className="px-4 pb-4">
+        {/* A Sheet was too narrow for the operator to see the whole list at once (handoff
+            perdidas-asignadas-modal-y-textos) — almost full-screen, with its own scroll below the
+            fixed title/message/counter so those never scroll out of view. */}
+        <DialogContent className="flex h-[90vh] w-full max-w-6xl flex-col gap-3 overflow-hidden">
+          <DialogHeader className="shrink-0 space-y-1.5 text-left">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <DialogTitle>{t("missed.title")}</DialogTitle>
+              {count > 0 && <span className="text-sm font-medium text-primary">{t("missed.remaining", { n: count })}</span>}
+            </div>
+            <p className="rounded-lg bg-primary/10 px-3 py-2 text-sm font-medium text-foreground">{t("missed.motivation")}</p>
+            {/* Nobody used «Contactado» before (0 of 847) — a line seen once on open beats a hover
+                tooltip nobody hovers (handoff perdidas-asignadas-modal-y-textos). */}
+            <p className="text-xs text-muted-foreground">{t("missed.action.contactedHelp")}</p>
+          </DialogHeader>
+          <div className="min-h-0 flex-1 overflow-y-auto px-1 pb-1">
             {open && (
               <CallcenterMissedAssignedPanel
                 summary={summary}
@@ -76,8 +86,8 @@ export function CallcenterMissedAssignedButton({ allowBookFromRow = false }: { a
               />
             )}
           </div>
-        </SheetContent>
-      </Sheet>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

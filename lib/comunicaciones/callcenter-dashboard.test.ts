@@ -7,6 +7,7 @@ import {
   canCallBack,
   describeWindow,
   filterLiveCalls,
+  formatCallTimestamp,
   formatLineNumber,
   formatMinSec,
   isLiveRowStale,
@@ -59,6 +60,15 @@ test("describeWindow: defaultedToToday reads as 'today', whatever days says", ()
 
 test("describeWindow: an explicit window reads as a range with its day count", () => {
   assert.deepEqual(describeWindow({ defaultedToToday: false, days: 42 }), { kind: "range", days: 42 });
+});
+
+test("formatCallTimestamp: es is weekday + dd-mm-yyyy + 12h am/pm glued, in the PR zone", () => {
+  // 2026-12-13 20:32 AST (UTC-4) = Sunday.
+  assert.equal(formatCallTimestamp("2026-12-14T00:32:00Z", "es"), "Dom 13-12-2026 8:32pm");
+});
+
+test("formatCallTimestamp: en is weekday + mm-dd-yyyy, same instant", () => {
+  assert.equal(formatCallTimestamp("2026-12-14T00:32:00Z", "en"), "Sun 12-13-2026 8:32pm");
 });
 
 test("formatMinSec: formats seconds as m:ss with a zero-padded remainder", () => {

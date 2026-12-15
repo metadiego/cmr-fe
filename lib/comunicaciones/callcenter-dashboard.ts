@@ -71,6 +71,30 @@ export function formatMinSec(totalSeconds: number): string {
   return `${m}:${String(rem).padStart(2, "0")}`;
 }
 
+const CALL_TIMESTAMP_ZONE = "America/Puerto_Rico";
+
+/** "Dom 13-12-2026 8:32pm" (es) / "Sun 12-13-2026 8:32pm" (en) — handoff
+ *  perdidas-asignadas-modal-y-textos: short capitalized weekday, the date in each language's own
+ *  day/month order (dd-mm es, mm-dd en), 12h time with am/pm glued on, always in the center's zone
+ *  (today, every center is Puerto Rico). */
+export function formatCallTimestamp(iso: string, locale: "es" | "en"): string {
+  const d = new Date(iso);
+  const weekday = new Intl.DateTimeFormat(locale === "es" ? "es-PR" : "en-US", { weekday: "short", timeZone: CALL_TIMESTAMP_ZONE })
+    .format(d)
+    .replace(".", "");
+  const weekdayCap = weekday.charAt(0).toUpperCase() + weekday.slice(1);
+  const dateParts = new Intl.DateTimeFormat("en-US", { timeZone: CALL_TIMESTAMP_ZONE, day: "2-digit", month: "2-digit", year: "numeric" }).formatToParts(d);
+  const day = dateParts.find((p) => p.type === "day")?.value ?? "";
+  const month = dateParts.find((p) => p.type === "month")?.value ?? "";
+  const year = dateParts.find((p) => p.type === "year")?.value ?? "";
+  const dateStr = locale === "es" ? `${day}-${month}-${year}` : `${month}-${day}-${year}`;
+  const timeParts = new Intl.DateTimeFormat("en-US", { timeZone: CALL_TIMESTAMP_ZONE, hour: "numeric", minute: "2-digit", hour12: true }).formatToParts(d);
+  const hour = timeParts.find((p) => p.type === "hour")?.value ?? "";
+  const minute = timeParts.find((p) => p.type === "minute")?.value ?? "";
+  const ampm = (timeParts.find((p) => p.type === "dayPeriod")?.value ?? "").toLowerCase();
+  return `${weekdayCap} ${dateStr} ${hour}:${minute}${ampm}`;
+}
+
 /** Whether a live-call-board row's last heartbeat is too old to trust (handoff §4: "nunca lo de hace
  *  una hora como si fuera de ahora"). Default threshold 5 minutes — a dead agent process, not a slow tick. */
 export function isLiveRowStale(agentReportedAt: string, now: Date, staleAfterMinutes = 5): boolean {

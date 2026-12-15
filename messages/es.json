@@ -8553,7 +8553,9 @@
     },
     "missed": {
       "button": "Perdidas asignadas",
-      "title": "Clientes por recuperar",
+      "title": "Llamadas perdidas · Interesados que nos llamaron",
+      "motivation": "Ellos nos llamaron primero: ya están interesados. Cada llamada que devuelves hoy puede ser un paciente nuevo. ¡Llámalos ahora, antes de que llamen a otro lugar!",
+      "remaining": "Te quedan {n} por llamar",
       "window": "Últimos {days} días",
       "colSource": "Fuente",
       "colAssignee": "Operadora",
@@ -8574,6 +8576,7 @@
       "action": {
         "contacted": "Contactado",
         "contacted_hint": "Marcado como mi paciente",
+        "contactedHelp": "Cuando hables con la persona, marca Contactado: si agenda cita, el paciente queda en tu cartera.",
         "done": "Cerrar",
         "doneToast": "Cerrada",
         "reassign": "Reasignar",

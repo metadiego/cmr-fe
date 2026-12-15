@@ -8553,7 +8553,9 @@
     },
     "missed": {
       "button": "Assigned missed calls",
-      "title": "Potential clients to win back",
+      "title": "Missed calls · Interested callers",
+      "motivation": "They called us first — they're already interested. Every call you return today could be a new patient. Call them now, before they call somewhere else!",
+      "remaining": "{n} left to call",
       "window": "Last {days} days",
       "colSource": "Source",
       "colAssignee": "Operator",
@@ -8574,6 +8576,7 @@
       "action": {
         "contacted": "Contacted",
         "contacted_hint": "Marked as my patient",
+        "contactedHelp": "When you talk to them, mark Contacted: if they book, the patient stays in your portfolio.",
         "done": "Close",
         "doneToast": "Closed",
         "reassign": "Reassign",

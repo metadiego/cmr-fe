@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Wallet02Icon, UserSwitchIcon } from "@hugeicons/core-free-icons";
 
@@ -10,7 +10,7 @@ import {
   type MissedAssignedItem,
   type MissedAssignedSummary,
 } from "@/lib/api/callcenter";
-import { formatLineNumber, lineLabel } from "@/lib/comunicaciones/callcenter-dashboard";
+import { formatCallTimestamp, formatLineNumber, lineLabel } from "@/lib/comunicaciones/callcenter-dashboard";
 import { useResource } from "@/hooks/use-resource";
 import { DataTable, type Column } from "@/components/kit/data-table";
 import { Badge } from "@/components/ui/badge";
@@ -50,6 +50,7 @@ export function CallcenterMissedAssignedPanel({
 }) {
   const t = useTranslations("callcenter");
   const tRoot = useTranslations();
+  const locale = useLocale() === "en" ? "en" : "es";
   const [onlyPending, setOnlyPending] = React.useState(true);
   const [assignee, setAssignee] = React.useState<string>(canAssign ? ALL_ASSIGNEE : "me");
 
@@ -100,13 +101,13 @@ export function CallcenterMissedAssignedPanel({
       header: t("recovery.colLastAttempt"),
       cell: (i) =>
         i.attempts > 1 ? (
-          <Tooltip content={t("recovery.firstAttemptAt", { time: fmtTime(i.firstAt) })}>
+          <Tooltip content={t("recovery.firstAttemptAt", { time: formatCallTimestamp(i.firstAt, locale) })}>
             <span>
-              {fmtTime(i.lastAt)} · {t("recovery.attempts", { n: i.attempts })}
+              {formatCallTimestamp(i.lastAt, locale)} · {t("recovery.attempts", { n: i.attempts })}
             </span>
           </Tooltip>
         ) : (
-          fmtTime(i.lastAt)
+          formatCallTimestamp(i.lastAt, locale)
         ),
     },
     {
