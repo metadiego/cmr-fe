@@ -33,45 +33,110 @@ export async function getFacturasTablero(
   params: ListFacturasParams = {},
   choice?: CenterChoice,
 ): Promise<FacturaTablero> {
-  const { page = 1, limit = 20, q, status, from, to, context } = params;
+  const { page = 1, limit = 20, q, record, ...rest } = params;
   const sp = new URLSearchParams({ page: String(page), limit: String(limit) });
   if (q?.trim()) sp.set("q", q.trim());
-  if (status) sp.set("status", status);
-  if (from) sp.set("from", from);
-  if (to) sp.set("to", to);
-  if (context) sp.set("context", context);
+  if (record?.trim()) sp.set("medicalRecordNumber", record.trim());
+  for (const [k, v] of Object.entries(rest)) if (v) sp.set(k, String(v));
   return apiFetch<FacturaTablero>(await oneCenterPath(`/invoices/board?${sp.toString()}`, choice), {}, tenantOf(choice));
 }
 
-// Summary of the filtered RANGE (server total, not the page's): importe/exentas/cobradas from the
-// `meta.resumen` of GET /invoices + the total count from `meta.pagination`. Same filters as the list, and
-// it sums the SAME clinics as the rows. `meta` is an OPAQUE bag: its keys stay in Spanish.
+// Summary of the filtered RANGE (server total, not the page's), from the `meta.resumen` of GET
+// /invoices + the total row count from `meta.pagination`. Same filters as the list, and it sums the
+// SAME clinics as the rows. `meta` is an OPAQUE bag: its keys stay in Spanish. cmr-be #880, handoff
+// resumen-de-pagos-en-la-lista-de-facturas: everything but `total` is over LIVE invoices only (no
+// drafts, no voided) — `anuladas` is its own count, apart from the rest.
+export interface FacturaFormaPagoResumen {
+  formaPagoId: string;
+  nombre: string;
+  facturas: number;
+  pagos: number;
+  monto: number;
+}
 export interface FacturasResumen {
+  facturas: number;
   importe: number;
+  pagado: number;
+  pendiente: number;
+  pagadas: number;
+  parciales: number;
+  sinPago: number;
   exentas: number;
+  anuladas: number;
   cobradas: number;
-  total: number; // invoices in the range (meta.pagination.total)
+  porFormaDePago: FacturaFormaPagoResumen[];
+  total: number; // raw row count in the range (meta.pagination.total): drafts and voided included
 }
 export async function getFacturasResumen(
   params: ListFacturasParams = {},
   choice?: CenterChoice,
 ): Promise<FacturasResumen> {
-  const { q, status, from, to, context } = params;
-  // limit=1: only the meta (summary + total) matters.
+  const { q, record } = params;
+  // limit=1: only the meta (summary + total) matters — page/limit from params are ignored on purpose.
   const sp = new URLSearchParams({ page: "1", limit: "1" });
   if (q?.trim()) sp.set("q", q.trim());
-  if (status) sp.set("status", status);
-  if (from) sp.set("from", from);
-  if (to) sp.set("to", to);
-  if (context) sp.set("context", context);
+  if (record?.trim()) sp.set("medicalRecordNumber", record.trim());
+  for (const [k, v] of Object.entries(params)) {
+    if (k === "page" || k === "limit" || k === "q" || k === "record") continue;
+    if (v) sp.set(k, String(v));
+  }
   const env = await apiFetchEnvelope<unknown>(await oneCenterPath(`/invoices?${sp.toString()}`, choice), {}, tenantOf(choice));
   const r = env.meta.resumen;
+  const n = (v: number | undefined) => Number(v ?? 0);
   return {
-    importe: Number(r?.importe ?? 0),
-    exentas: Number(r?.exentas ?? 0),
-    cobradas: Number(r?.cobradas ?? 0),
-    total: Number(env.meta.pagination?.total ?? 0),
+    facturas: n(r?.facturas),
+    importe: n(r?.importe),
+    pagado: n(r?.pagado),
+    pendiente: n(r?.pendiente),
+    pagadas: n(r?.pagadas),
+    parciales: n(r?.parciales),
+    sinPago: n(r?.sinPago),
+    exentas: n(r?.exentas),
+    anuladas: n(r?.anuladas),
+    cobradas: n(r?.cobradas),
+    porFormaDePago: (r?.porFormaDePago ?? []).map((p) => ({
+      formaPagoId: String(p.formaPagoId),
+      nombre: p.nombre,
+      facturas: n(p.facturas),
+      pagos: n(p.pagos),
+      monto: n(p.monto),
+    })),
+    total: n(env.meta.pagination?.total),
   };
+}
+
+// Filter options NARROWED to who/what actually has invoices in this range (cmr-be #881, handoff
+// filtros-solo-con-lo-que-hay): the list's Usuario/Médico/Referido/Estado selectors stop offering
+// someone with zero invoices here, and show the count next to the name. Same filters as the list
+// (desde/hasta/contexto are the BE's own Spanish param names on this one endpoint, unlike the rest of
+// /invoices which is English); re-fetched on every range/clinic/tab change.
+export interface FacturaFilterOption {
+  id: string;
+  name: string | null;
+  invoices: number;
+}
+export interface FacturaFilterStatusOption {
+  status: string;
+  invoices: number;
+}
+export interface FacturasFilterOptions {
+  users: FacturaFilterOption[];
+  doctors: FacturaFilterOption[];
+  sources: FacturaFilterOption[];
+  statuses: FacturaFilterStatusOption[];
+}
+export async function getFacturasFilterOptions(
+  params: { desde?: string; hasta?: string; contexto: "general" | "consulta" },
+  choice?: CenterChoice,
+): Promise<FacturasFilterOptions> {
+  const sp = new URLSearchParams({ contexto: params.contexto });
+  if (params.desde) sp.set("desde", params.desde);
+  if (params.hasta) sp.set("hasta", params.hasta);
+  return apiFetch<FacturasFilterOptions>(
+    await oneCenterPath(`/billing/reports/filter-options?${sp.toString()}`, choice),
+    {},
+    tenantOf(choice),
+  );
 }
 
 // GLOBAL refund list, paged + filters. Each row = DevolucionEntity (invoiceNumber included) with its

@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl"
 
 import {
+  consultationConcluded,
   patientSections,
   serviceConcluded,
   type PatientDay,
@@ -122,7 +123,8 @@ export function PatientChips({
                 group: patient.consultationGroups[0] ?? null,
                 label: patient.consultationLabels[0] ?? null,
               },
-              true
+              true,
+              consultationConcluded(patient)
             )
       )}
     </div>

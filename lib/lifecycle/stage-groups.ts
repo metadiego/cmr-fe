@@ -77,7 +77,7 @@ const GROUP_STAGES: Readonly<
     in_consultation: [],
     in_therapy: [s("arrived", "in_therapy")],
     done: [s("arrived", "done")],
-    no_show: [],
+    no_show: [s("no_show")],
     cancelled_or_not_served: [s("cancelled"), s("arrived", "not_served")],
     rescheduled: [],
   },
@@ -264,6 +264,7 @@ const THERAPY_STATUS_STAGES: Readonly<
     row.calledAt ? s("arrived", "called") : s("arrived", "waiting"),
   en_terapia: () => s("arrived", "in_therapy"),
   asistido: () => s("arrived", "done"),
+  no_show: () => s("no_show"),
   cancelada: (row) => (row.presentAt ? NOT_SERVED : s("cancelled")),
 }
 

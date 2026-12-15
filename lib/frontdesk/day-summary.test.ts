@@ -53,18 +53,18 @@ test("base64ToBytes and validEmailList", () => {
 
 test("groupDaySummary counts sessions, vials and content per person, most first, unnamed last", () => {
   const rows = [
-    { nurse: "Glorimar", sealedVials: 1, content: 25 },
-    { nurse: "Britalie", sealedVials: 1, content: 25 },
-    { nurse: "Glorimar", sealedVials: 0, content: 10 },
-    { nurse: null, sealedVials: 1, content: 25 },
-    { nurse: "Glorimar ", sealedVials: 2, content: 40 },
+    { nurse: "Glorimar", vials: 1, content: 25 },
+    { nurse: "Britalie", vials: 1, content: 25 },
+    { nurse: "Glorimar", vials: 0, content: 10 },
+    { nurse: null, vials: 1, content: 25 },
+    { nurse: "Glorimar ", vials: 2, content: 40 },
   ];
   assert.deepEqual(groupDaySummary(rows, (r) => r.nurse), [
-    { name: "Glorimar", sessions: 3, sealedVials: 3, content: 75 },
-    { name: "Britalie", sessions: 1, sealedVials: 1, content: 25 },
-    { name: null, sessions: 1, sealedVials: 1, content: 25 },
+    { name: "Glorimar", sessions: 3, vials: 3, content: 75 },
+    { name: "Britalie", sessions: 1, vials: 1, content: 25 },
+    { name: null, sessions: 1, vials: 1, content: 25 },
   ]);
-  assert.deepEqual(groupDaySummary([], (r: { n: null; sealedVials: number; content: number }) => r.n), []);
+  assert.deepEqual(groupDaySummary([], (r: { n: null; vials: number; content: number }) => r.n), []);
 });
 
 test("completeEmailList adds the house domain to bare names only", () => {

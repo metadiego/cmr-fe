@@ -20,7 +20,7 @@ import { shiftWeek, weekDays } from "@/lib/agenda/booking/week";
 import type { BookingKind } from "@/lib/agenda/booking/url-state";
 import type { TipoCita } from "@/lib/api/citas";
 import type { Paciente } from "@/lib/api/pacientes";
-import { getMedicos, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import { Panel } from "@/components/kit/panel";
 
 // The calendar half of the booking screen: toolbar, the period row (‹ Day/Week/Month › · title)
@@ -126,7 +126,7 @@ export function BookingCalendar({
 
   const [modal, setModal] = React.useState<{ date: string; time: string } | null>(null);
   const medicosRes = useResource<Personal[]>(
-    () => (medical && center ? getMedicos(center) : Promise.resolve([])),
+    () => (medical && center ? listStaffByFunction("doctor", center) : Promise.resolve([])),
     [medical, center],
   );
   const medicos = medicosRes.state.kind === "ok" ? medicosRes.state.data : [];

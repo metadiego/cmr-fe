@@ -5,6 +5,7 @@ import { line, readTotals } from "@/lib/factura/totals";
 import { InvoiceTotalsTail } from "@/components/facturacion/invoice-totals-tail";
 import { invoiceBalance } from "@/lib/factura/balance";
 import { invoiceBadgeStatus, refundStateOf } from "@/lib/factura/refund-status";
+import { isConsultationInvoice } from "@/lib/facturacion/invoice-context";
 import { StatusBadge } from "@/components/kit/status-badge";
 import Link from "next/link";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
@@ -21,7 +22,6 @@ import {
   setExento,
   descartarFactura,
   cambiarPacienteFactura,
-  editarCabeceraFactura,
   getItemOpcionales,
   setItemOpcionales,
   type ItemOpcional,
@@ -32,19 +32,22 @@ import {
   type Producto,
   type FormaPago,
   type PacienteBusqueda,
-  type EditarCabeceraPayload,
 } from "@/lib/api/facturas";
 import { listTiposPrecio, listImpuestos, type TipoPrecio, type Impuesto } from "@/lib/api/precios";
 import { PersonalizarKitDialog } from "@/components/facturacion/personalizar-kit-dialog";
-import { AddKitComponent } from "@/components/facturacion/add-kit-component";
+import { KitOptionalChips } from "@/components/facturacion/kit-optional-chips";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
+import { KIT_PRICES_PERMISSION } from "@/hooks/use-can-see-kit-prices";
 import { getPaciente, type Paciente } from "@/lib/api/pacientes";
-import { getProfiles, type Perfil } from "@/lib/api/profiles";
 import { PatientTodaySummaryButton } from "@/components/facturacion/resumen-paciente-panel";
 import { toastError } from "@/lib/api/errors";
 import { buildRecibo } from "@/lib/factura/build-recibo";
 import { effectiveQuantity, lineLegend, lineMultipliers } from "@/lib/facturacion/line-quantity";
+import { courtesyReasonRequired, givenAtFullDiscount } from "@/lib/facturacion/courtesy-reason-required";
+import { CourtesyReasonField } from "@/components/facturacion/courtesy-reason-field";
+import { useSessionsMismatchGate } from "@/hooks/use-sessions-mismatch-gate";
+import { CorregirImpuestoDialog } from "@/components/facturacion/corregir-impuesto-dialog";
 import { ReceiptPrintDialog } from "@/components/facturacion/receipt-print-dialog";
 import { ShellCrumb } from "@/components/shell-crumb";
 import { InvoiceHeaderDialog as CabeceraDialog } from "@/components/facturacion/invoice-header-dialog";
@@ -65,6 +68,7 @@ import { ReciboTermico } from "@/components/facturacion/recibo-termico";
 import { EDITOR_GRID, INVOICE_PAGE_FILL, CardSection } from "@/components/facturacion/receipt-preview-card";
 import { ReceiptPreviewSheet } from "@/components/facturacion/receipt-preview-sheet";
 import { PagosFactura } from "@/components/facturacion/pagos-factura";
+import { InvoiceSellerDialog } from "@/components/facturacion/invoice-seller-dialog";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { PrinterIcon, MoreHorizontalIcon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import {
@@ -95,16 +99,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { FormDialog, Field } from "@/components/kit/form-dialog";
+import { FormDialog } from "@/components/kit/form-dialog";
 import { useConfirm } from "@/components/kit/confirm-host";
 import { useSubmit } from "@/components/kit/use-submit";
-import { invoiceUserMissing } from "@/lib/facturacion/invoice-user-missing";
-import { ControlSkeleton } from "@/components/kit/skeletons";
 import { InvoiceDetailSkeleton, DialogRowsSkeleton } from "@/components/facturacion/invoice-detail-skeleton";
 
 const n = (v: unknown) => Number(v ?? 0);
 const money = (v: unknown) => `$${n(v).toFixed(2)}`;
-
 
 export default function FacturacionPage() {
   const params = useParams<{ id: string }>();
@@ -149,7 +150,7 @@ export default function FacturacionPage() {
       .then((f) =>
         Promise.all([
           Promise.resolve(f),
-          getCatalogoFacturacion(urlCentro ?? (f as { clinicId?: string }).clinicId, f.appointmentId ? "consulta" : undefined),
+          getCatalogoFacturacion(urlCentro ?? (f as { clinicId?: string }).clinicId, isConsultationInvoice(f) ? "consulta" : undefined),
           getFormasPago(urlCentro ?? (f as { clinicId?: string }).clinicId),
         ]),
       )
@@ -227,7 +228,7 @@ export default function FacturacionPage() {
   async function buildBackupReceiptBytes(): Promise<Uint8Array> {
     const r = await imprimirFactura(id, centro);
     setFactura(r.invoice);
-    const reciboFinal = buildRecibo(r.invoice, diasCatalogo, clavePorFormaId, r.quoteNumber ?? presupuestoNum);
+    const reciboFinal = buildRecibo(r.invoice, diasCatalogo, clavePorFormaId, r.quoteNumber ?? presupuestoNum, can(KIT_PRICES_PERMISSION));
     const logo = await loadLogoRaster(reciboFinal.logoUrl ?? "/img/logo_cmr.png", RECEIPT_LOGO_MAX_HEIGHT_MM);
     return receiptToEscPos(reciboFinal, buildReceiptText(tReceipt, tRoot), logo);
   }
@@ -238,7 +239,7 @@ export default function FacturacionPage() {
   const estado = String(factura.status ?? "");
   // Tipo por la propia factura: con cita = CONSULTA, sin cita = GENERAL (productos/servicios).
   // El encabezado y el "Volver" deben reflejarlo (no mezclar: una venta general NO dice "Facturar consulta").
-  const esGeneral = !factura.appointmentId;
+  const esGeneral = !isConsultationInvoice(factura);
   const nombre = paciente ? (paciente.displayName || [paciente.firstName, paciente.lastName].filter(Boolean).join(" ")) : "";
   const record = paciente?.medicalRecordNumber ?? "";
   // Nombre clicable a la ficha del paciente, igual que en el tablero (components/patient-desk/patient-detail.tsx).
@@ -261,7 +262,7 @@ export default function FacturacionPage() {
   // Mapa formaPagoId → clave (del catálogo) para traducir las formas de pago en el recibo.
   const clavePorFormaId: Record<string, string> = {};
   formas.forEach((f) => { if (f.slug) clavePorFormaId[f.id] = f.slug; });
-  const recibo = buildRecibo(factura, diasCatalogo, clavePorFormaId, presupuestoNum);
+  const recibo = buildRecibo(factura, diasCatalogo, clavePorFormaId, presupuestoNum, can(KIT_PRICES_PERMISSION));
   // Un borrador con saldo pendiente es un PRESUPUESTO (no se emite al imprimir). Rige el rótulo del botón.
   const esPresupuesto = estado === "borrador" && n(factura.total) - n(factura.paidAmount) > 0.005;
   const numeroFactura = factura.number != null ? `${factura.series ? `${factura.series}-` : "F"}${factura.number}` : null;
@@ -276,6 +277,7 @@ export default function FacturacionPage() {
         title={tituloNombre}
         description={
           <>
+            {(factura as { isAdditional?: boolean }).isAdditional && <Badge variant="outline" className="mb-1">{tRoot("invoice.additional.badge")}</Badge>}
             {paciente?.documentId && <div className="text-xs text-muted-foreground">ID {paciente.documentId}</div>}
             {/* Usuario responsable (de él salen las estadísticas de quién vende). Corregible con permiso;
                 el BE decide si escribe en creadoPor (borrador) o quién cobró (emitida). Handoff usuario-de-la-factura. */}
@@ -403,7 +405,7 @@ export default function FacturacionPage() {
         }}
       />
 
-      <UsuarioDialog
+      <InvoiceSellerDialog
         key={`usr-${usuarioOpen}`}
         open={usuarioOpen}
         onOpenChange={setUsuarioOpen}
@@ -459,10 +461,20 @@ function Editor({
   const serverItems = React.useMemo(() => factura.items ?? [], [factura.items]);
   const estado = String(factura.status ?? "");
   const esBorrador = estado === "borrador";
+  const esAnulada = estado === "anulada";
+  // cmr-be #868: a priced line given away at 100% (line, group or global discount) needs a courtesy
+  // reason before issuing — shown whenever that is true, any state but voided, so an already-issued
+  // invoice can be tagged after the fact too (not only a draft about to be issued).
+  const tieneLineaAlCien = serverItems.some((it) => givenAtFullDiscount(it));
+  const faltaMotivoCortesia = courtesyReasonRequired(serverItems, factura.courtesyReasonId);
+  // cmr-be #870: a line lowered straight to $0 against a catalog price > 0 also needs a reason, but
+  // only the BE can tell that apart from a genuinely free catalog item (it alone has the price list)
+  // — so that case surfaces the selector reactively, off the 400 at emit, not via `tieneLineaAlCien`.
+  const [forceCourtesy, setForceCourtesy] = React.useState(false);
   // General = sin cita (productos/servicios). Consulta = con cita (ya funciona perfecto → no se
   // toca). Las features del POS general (IVU por ítem, exento, hook de sesiones) SOLO aplican a
   // general; el editor de consulta queda idéntico a antes. Comparten motor, separadas al facturar.
-  const esGeneral = !factura.appointmentId;
+  const esGeneral = !isConsultationInvoice(factura);
 
   // Lista de precios de la factura (se fija al crear). El server resuelve cada precio por esta
   // lista (fallback a efectivo). Solo la mostramos; no la recalculamos en el cliente.
@@ -564,6 +576,7 @@ function Editor({
     return m;
   }, [catalogo]);
   const esKit = (it: FacturaItem) => prodById.get(String(it.productId))?.type === "compuesto";
+  const avisarSesionesAntesDeEmitir = useSessionsMismatchGate(serverItems, prodById); // handoff aviso-sesiones-distintas-a-cantidad
   const [opcItemId, setOpcItemId] = React.useState<string | null>(null);
   // Personalizar el kit de una línea (quitar/cambiar cantidad/agregar componentes) → lo que entra a frontdesk.
   const [kitItem, setKitItem] = React.useState<FacturaItem | null>(null);
@@ -599,7 +612,7 @@ function Editor({
               showIvu={esGeneral}
               tipoPrecioId={(factura as { priceTypeId?: string }).priceTypeId ?? null}
               tenant={(factura as { clinicId?: string }).clinicId ?? centro ?? null}
-              disabled={busy}
+              disabled={busy} isConsulta={!esGeneral}
               onAdd={(p) => run(() => agregarItem(id, p, centro))}
             />
           )}
@@ -634,10 +647,6 @@ function Editor({
                           {t("opcionales")}
                         </button>
                       )}
-                      {/* Closed once anything was refunded (cmr-be #650: the BE refuses it too). */}
-                      {!esBorrador && esKit(it) && can("factura.kit_agregar") && refundStateOf(factura) === "none" && (
-                        <AddKitComponent invoiceId={id} itemId={it.id} centerId={centro} disabled={busy} onDone={() => run(async () => {})} />
-                      )}
                       {esBorrador && esKit(it) && (
                         <button
                           type="button"
@@ -646,6 +655,14 @@ function Editor({
                         >
                           {t("kit.abrir")}
                         </button>
+                      )}
+                      {/* What the kit includes and goes without; adding after issuing closes once anything was refunded (cmr-be #650). */}
+                      {esKit(it) && (
+                        <KitOptionalChips
+                          invoiceId={id} item={it} centerId={centro} issued={!esBorrador} disabled={busy}
+                          canAdd={can("factura.kit_agregar") && refundStateOf(factura) === "none"}
+                          onOpenOptionals={() => setOpcItemId(it.id)} onDone={() => run(async () => {})}
+                        />
                       )}
                       {/* Desglose de multiplicadores/quantityBreakdown (láser: días × áreas) — data-driven */}
                       {lineMultipliers(it) && (esBorrador && !isPackageLine(it) ? (
@@ -789,6 +806,19 @@ function Editor({
           <CardSection><div className="rounded-md border border-info/40 bg-info px-4 py-3 text-sm text-info-foreground">{t("sesionesPorEntregar", { n: sesionesPorEntregar })}</div></CardSection>
         )}
 
+        {(tieneLineaAlCien || forceCourtesy) && !esAnulada && (
+          <CardSection>
+            <CourtesyReasonField
+              invoiceId={id}
+              value={factura.courtesyReasonId}
+              note={factura.courtesyNote}
+              centro={centro}
+              disabled={busy || !puedeUpdate}
+              onSaved={() => run(() => Promise.resolve())}
+            />
+          </CardSection>
+        )}
+
         {esBorrador ? (
           <>
           <CardSection>
@@ -800,14 +830,18 @@ function Editor({
             {/* Emitir solo cuando está SALDADA (nada por cobrar). Cortesía / 100% de descuento = total 0
                 → saldo 0 → habilitado de un clic. Con saldo pendiente, deshabilitado y con el importe que
                 falta a la vista (no hay que pulsarlo para enterarse). El BE es la autoridad: si igual llega
-                sin saldar responde 400 FACTURA_NO_SALDADA y se muestra su mensaje (toastError). */}
+                sin saldar responde 400 FACTURA_NO_SALDADA y se muestra su mensaje (toastError). cmr-be #868:
+                una línea al 100% sin motivo tampoco emite — el selector de arriba ya lo deja elegido antes
+                de llegar aquí; si de todos modos llegara sin él, el 400 COURTESY_REASON_REQUIRED lo dice. */}
             <IssueButton
               invoice={factura}
               invoiceId={id}
               centro={centro}
               run={run}
-              disabled={busy || serverItems.length === 0 || saldo > 0.005}
-              label={saldo > 0.005 ? t("emitFaltaCobrar", { monto: money(saldo) }) : t("emit")}
+              disabled={busy || serverItems.length === 0 || saldo > 0.005 || faltaMotivoCortesia}
+              label={saldo > 0.005 ? t("emitFaltaCobrar", { monto: money(saldo) }) : faltaMotivoCortesia ? t("emitFaltaMotivo") : t("emit")}
+              onBeforeIssue={avisarSesionesAntesDeEmitir}
+              onCourtesyRequired={() => setForceCourtesy(true)}
             />
           </CardFooter>
           </>
@@ -834,6 +868,7 @@ function Editor({
           open={!!kitItem}
           facturaId={id}
           item={kitItem}
+          issued={!esBorrador}
           centro={centro}
           onOpenChange={(o) => !o && setKitItem(null)}
           onSaved={() => { setKitItem(null); run(() => Promise.resolve()); }}
@@ -989,68 +1024,6 @@ function OpcionalesDialog({
   );
 }
 
-// Corregir el IMPUESTO de una línea, incluso en una factura EMITIDA (caso real: salió con el impuesto
-// equivocado). PUT /facturas/:id/items/:itemId {impuestoId} recomputa los totales y puede dejar saldo
-// (se cobra la diferencia normal). Solo lista impuestos APLICABLES (parentId null); el desglose
-// Estatal/Municipal lo calcula el servidor. Gate factura.reparar (ya resuelto por quien abre el botón).
-// Handoff HANDOFF-ivu-compuesto-y-corregir-impuesto-de-linea.
-function CorregirImpuestoDialog({
-  open,
-  onOpenChange,
-  facturaId,
-  item,
-  impuestos,
-  centro,
-  onSaved,
-}: {
-  open: boolean;
-  onOpenChange: (v: boolean) => void;
-  facturaId: string;
-  item: FacturaItem;
-  impuestos: Impuesto[];
-  centro?: string;
-  onSaved: () => void;
-}) {
-  const t = useTranslations("facturacion");
-  const SIN = "__sin_impuesto__";
-  // Always has a value ("no tax" is a choice), so nothing can be missing.
-  const [sel, setSel] = React.useState<string>(item.taxId ? String(item.taxId) : SIN);
-  const { submitting, submit } = useSubmit(
-    () => actualizarItem(facturaId, item.id, { taxId: sel === SIN ? null : sel } as never, centro),
-    { onSuccess: () => onSaved() },
-  );
-
-  return (
-    <FormDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      size="md"
-      title={t("corregirImpuesto.titulo", { nombre: item.description ?? "" })}
-      onSubmit={() => submit()}
-      submitting={submitting}
-    >
-      <Field label={t("corregirImpuesto.impuesto")} htmlFor="line-tax">
-        <Select value={sel} onValueChange={setSel}>
-          <SelectTrigger id="line-tax"><SelectValue /></SelectTrigger>
-          <SelectContent>
-            {/* "Sin impuesto" (exento) + solo los APLICABLES (parentId null): nunca sus componentes. */}
-            <SelectItem value={SIN}>{t("corregirImpuesto.sinImpuesto")}</SelectItem>
-            {impuestos.map((im) => {
-              // El nombre del catálogo a veces YA trae la tasa ("IVU PR (11.5%)"): no duplicarla.
-              const base = im.name || im.slug;
-              const label = im.rate != null && !/%/.test(base) ? `${base} (${im.rate}%)` : base;
-              return <SelectItem key={im.id} value={im.id}>{label}</SelectItem>;
-            })}
-          </SelectContent>
-        </Select>
-      </Field>
-      <Alert variant="warning" className="text-xs">
-        <AlertDescription>{t("corregirImpuesto.aviso")}</AlertDescription>
-      </Alert>
-    </FormDialog>
-  );
-}
-
 // Diálogo para CORREGIR el paciente de un borrador sin descartar. Reusa el finder (buscarPaciente,
 // nombre/record/doc, debounce ≥2 chars). Al elegir → PUT /facturas/:id/paciente en el padre.
 function CambiarPacienteDialog({
@@ -1158,60 +1131,6 @@ function UsuarioResponsable({
         </button>
       )}
     </div>
-  );
-}
-
-// Corregir el usuario responsable → PUT /facturas/:id/cabecera { usuarioId } (id de /profiles). El BE
-// valida existencia y permiso (admin; gerente o quien facturó, el mismo día). Handoff usuario-de-la-factura.
-function UsuarioDialog({
-  open,
-  onOpenChange,
-  centro,
-  factura,
-  onSaved,
-}: {
-  open: boolean;
-  onOpenChange: (v: boolean) => void;
-  centro?: string;
-  factura: FacturaConItems;
-  onSaved: () => void;
-}) {
-  const t = useTranslations("facturacion");
-  // getProfiles es de administración (403 a un cajero): pedirlo SOLO al abrir este diálogo (acción de
-  // admin «corregir usuario»), no al montar la pantalla de caja. Handoff selector-de-linea-sin-buscador.
-  const perfilesRes = useResource<Perfil[]>(() => (open ? getProfiles() : Promise.resolve([])), [open]);
-  const perfiles = perfilesRes.state.kind === "ok" ? perfilesRes.state.data : [];
-  const est = String(factura.status ?? "");
-  const actual = ((est === "borrador" ? factura.createdBy?.profileId : factura.issuedBy?.profileId) ?? factura.emisor?.profileId ?? "") as string;
-  const [sel, setSel] = React.useState<string>(actual);
-  const missing = invoiceUserMissing({ userId: sel }).map(() => t("usuarioResponsable"));
-  const { submitting, submit } = useSubmit(
-    () => editarCabeceraFactura(String(factura.id), { userId: sel } as EditarCabeceraPayload, centro),
-    { onSuccess: () => onSaved() },
-  );
-
-  return (
-    <FormDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      size="md"
-      title={t("corregirUsuarioTitle")}
-      onSubmit={() => submit()}
-      submitting={submitting}
-      missing={missing}
-    >
-      <Field label={t("usuarioResponsable")} htmlFor="invoice-user" required>
-        {perfilesRes.state.kind === "loading" ? <ControlSkeleton /> : (
-        <Select value={sel} onValueChange={setSel}>
-          <SelectTrigger id="invoice-user"><SelectValue placeholder={t("elegirUsuario")} /></SelectTrigger>
-          <SelectContent>
-            {perfiles.map((p) => <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>)}
-          </SelectContent>
-        </Select>
-        )}
-      </Field>
-      <p className="rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground">{t("corregirUsuarioAyuda")}</p>
-    </FormDialog>
   );
 }
 

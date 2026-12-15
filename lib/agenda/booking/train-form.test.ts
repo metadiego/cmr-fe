@@ -81,6 +81,15 @@ test("refitRows re-fits every edited row, or only the one date given", () => {
   assert.deepEqual(refitRows(true, items, "2026-12-01"), [{ date: "2026-11-24", time: "09:00" }, { date: "2026-12-01", fitTime: true }]);
 });
 
+test("refitRows holds a row dated today (walk-in package): its date and time never move", () => {
+  const items = [{ date: "2026-12-05", time: "10:00" }, { date: "2026-12-12", time: "10:00" }];
+  assert.deepEqual(refitRows(true, items, undefined, "2026-12-05"), [
+    { date: "2026-12-05", time: "10:00" },
+    { date: "2026-12-12", time: "10:00", fitTime: true },
+  ]);
+  assert.deepEqual(refitRows(true, items, "2026-12-05", "2026-12-05"), items);
+});
+
 test("firstVisitDate starts tomorrow, not today, unless the desk is on a later day", () => {
   assert.equal(firstVisitDate("2026-11-24", "2026-11-24"), "2026-11-25"); // Tue → Wed
   assert.equal(firstVisitDate("2026-11-20", "2026-11-24"), "2026-11-25"); // a past desk day too

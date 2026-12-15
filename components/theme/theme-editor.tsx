@@ -27,10 +27,16 @@ export function ThemeEditor({
   value,
   onChange,
   disabled,
+  wide,
 }: {
   value: ThemeConfig;
   onChange: (next: ThemeConfig) => void;
   disabled?: boolean;
+  // Side by side instead of stacked: only when the container is ACTUALLY full width (today, just
+  // Sistema in Configuración → Apariencia). The other callers (personal appearance, admin theme
+  // settings, overrides) sit inside a narrow card or a 2-column dialog grid already — stacking there
+  // is correct, not a fallback. Owner, 04-dic-2026: stacked color + background wasted the row.
+  wide?: boolean;
 }) {
   const t = useTranslations("appearance");
   const isDark = useIsDark();
@@ -66,7 +72,7 @@ export function ThemeEditor({
   const pick = (primary: string) => onChange({ ...value, colors: { primary } });
 
   return (
-    <div className="space-y-6">
+    <div className={wide ? "grid gap-x-10 gap-y-6 lg:grid-cols-2" : "space-y-6"}>
       <div className="space-y-2.5">
         <Label>{t("brandColor")}</Label>
         <div className="flex flex-wrap gap-2.5">

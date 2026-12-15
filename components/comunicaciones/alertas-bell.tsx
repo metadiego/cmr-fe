@@ -78,7 +78,9 @@ export function AlertasBell() {
   // pattern as apiErrorLabel) over the BE's raw, always-English title/body. A type with no labelKey,
   // or a key this catalogue misses, falls back to the raw text — never a blank card.
   const labelOf = (a: Alerta): { title: string; body: string | null } => {
-    const labelKey = tipoDe(a)?.labelKey;
+    // The type's labelKey, else one the alert carries itself (cmr-be #813 transfer notices).
+    const own = a.metadata?.labelKey;
+    const labelKey = tipoDe(a)?.labelKey ?? (typeof own === "string" ? own : undefined);
     if (labelKey) {
       const values: Record<string, string | number> = {};
       for (const [k, v] of Object.entries(a.metadata ?? {})) {

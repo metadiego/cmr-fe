@@ -71,7 +71,7 @@ function PatientItemSkeleton({ i }: { i: number }) {
 // A service block of the detail: coloured-dot header + its table.
 function ServiceSectionSkeleton() {
   return (
-    <section className="overflow-hidden rounded-lg ring-1 ring-foreground/10">
+    <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
       <header className="flex h-10 items-center gap-2 border-b bg-muted/40 px-3">
         <Skeleton className="size-2.5 rounded-full" />
         <Skeleton className="h-3.5 w-28" />
@@ -86,12 +86,12 @@ function ServiceSectionSkeleton() {
 export function PatientDeskSkeleton() {
   return (
     <LoadingRegion className="grid min-h-[60vh] gap-4 lg:grid-cols-[minmax(280px,360px)_1fr]">
-      <ul className="max-h-[calc(100vh-15rem)] space-y-1.5 overflow-hidden rounded-lg bg-card p-2 ring-1 ring-foreground/10">
+      <ul className="max-h-[calc(100vh-15rem)] space-y-1.5 overflow-hidden rounded-xl border bg-card shadow-xs p-2">
         {Array.from({ length: 8 }, (_, i) => (
           <PatientItemSkeleton key={i} i={i} />
         ))}
       </ul>
-      <div className="min-w-0 space-y-4 rounded-lg bg-card p-4 ring-1 ring-foreground/10">
+      <div className="min-w-0 space-y-4 rounded-xl border bg-card shadow-xs p-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex h-7 items-center">

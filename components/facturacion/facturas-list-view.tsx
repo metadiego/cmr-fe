@@ -5,13 +5,24 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-import { getFacturasTablero, getFacturasResumen, editarCabeceraFactura, type FacturaTablero, type FacturaTableroColumna, type FacturaTableroFila, type FacturasResumen } from "@/lib/api/facturas";
+import {
+  getFacturasTablero,
+  getFacturasResumen,
+  getFacturasFilterOptions,
+  editarCabeceraFactura,
+  type FacturaTablero,
+  type FacturaTableroColumna,
+  type FacturaTableroFila,
+  type FacturasResumen,
+  type FacturasFilterOptions,
+} from "@/lib/api/facturas";
 import { getOpciones, type Opcion } from "@/lib/api/tablero";
 import { invoiceListRange } from "@/lib/facturacion/search-range";
 import { toastError } from "@/lib/api/errors";
 import { useResource } from "@/hooks/use-resource";
 import { useClinicFilter } from "@/hooks/use-clinic-filter";
 import { useActiveClinic } from "@/hooks/use-active-clinic";
+import { useCan } from "@/hooks/use-can";
 import { LiveBadge } from "@/components/live-badge";
 import { InvoiceLiveFeeds, useInvoiceLiveFeeds } from "@/components/facturacion/invoice-live-feeds";
 import { FacturaRowActions } from "@/components/facturacion/factura-row-actions";
@@ -23,7 +34,6 @@ import { Badge } from "@/components/ui/badge";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 import { TabsActions, useTabsActionsSlot } from "@/components/kit/tabs-actions-slot";
 import { DataTable, TableEmpty, TableError } from "@/components/ui/data-table";
-import { Skeleton } from "@/components/ui/skeleton";
 import { TableRowsSkeleton } from "@/components/kit/skeletons";
 import { DEFAULT_INVOICE_COLUMNS, invoiceColumnShape } from "@/lib/facturacion/invoice-board-defaults";
 import {
@@ -49,12 +59,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
+import { FacturasFiltros, type FacturasFiltrosValue } from "@/components/facturacion/facturas-filtros";
+import { FacturasResumenPagos } from "@/components/facturacion/facturas-resumen-pagos";
 
 const ALL = "__all__";
 const ESTADOS = ["borrador", "emitida", "anulada", "devuelta_parcial", "devuelta_total"];
 const money = (v: unknown) => `$${Number(v ?? 0).toFixed(2)}`;
-// Montos grandes de la barra de totales: en-US con separador de miles (negocio USA/PR).
-const moneyBar = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 // Fecha LOCAL del navegador (Puerto Rico), no UTC: a las 20:00 PR ya es el día siguiente en UTC y la
 // pantalla mostraría el día equivocado. getFullYear/Month/Date usan la zona del navegador.
 function isoDay(d: Date) {
@@ -79,8 +90,10 @@ function EstadoBadge({ estado }: { estado: string }) {
 }
 
 // Lista de facturas UNIFORME para General y Consultas (mismo motor de tablero del BE). Solo cambia el
-// `contexto` y los enlaces/acciones específicos (Nueva venta/Consumo insumos = solo General; las de
-// consulta se crean desde el AP-board). Reuso — sin lógica nueva. Handoff fe-facturacion-consultas-uniforme.
+// `contexto` y los enlaces/acciones específicos (Consumo insumos = solo General). «Nueva venta»/«Nueva
+// factura de consulta» crean ambas con el mismo finder (venta-general.tsx), pasando `contexto`; una
+// consulta también puede seguir creándose desde el AP-board (handoff nueva-factura-de-consulta,
+// 10-dic-2026). Reuso — sin lógica nueva. Handoff fe-facturacion-consultas-uniforme.
 export function FacturasListView({ contexto }: { contexto: "general" | "consulta" }) {
   const esConsulta = contexto === "consulta";
   const t = useTranslations("facturacionList");
@@ -96,6 +109,15 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
   const [estado, setEstado] = React.useState(params.get("estado") ?? "");
   const [desde, setDesde] = React.useState(params.get("desde") ?? hoy);
   const [hasta, setHasta] = React.useState(params.get("hasta") ?? hoy);
+  // Handoff filtros-de-facturas: usuario/paciente/récord/médico/referido, combinables con lo de arriba.
+  const [filtros, setFiltros] = React.useState<FacturasFiltrosValue>(() => ({
+    userId: params.get("usuario") ?? "",
+    doctorId: params.get("medico") ?? "",
+    sourceId: params.get("medio") ?? "",
+    record: params.get("record") ?? "",
+    patient: params.get("pacienteId") ? { id: params.get("pacienteId")!, name: params.get("pacienteNombre") ?? "" } : null,
+  }));
+  const onFiltrosChange = React.useCallback((patch: Partial<FacturasFiltrosValue>) => setFiltros((f) => ({ ...f, ...patch })), []);
   // A search looks in every date (lib/facturacion/search-range.ts); the range applies only without one.
   const rango = invoiceListRange(q, desde, hasta);
   const rangoEsHoy = !rango.allDates && desde === hoy && hasta === hoy;
@@ -106,26 +128,66 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
     if (estado) sp.set("estado", estado);
     if (desde) sp.set("desde", desde);
     if (hasta) sp.set("hasta", hasta);
+    if (filtros.userId) sp.set("usuario", filtros.userId);
+    if (filtros.doctorId) sp.set("medico", filtros.doctorId);
+    if (filtros.sourceId) sp.set("medio", filtros.sourceId);
+    if (filtros.record) sp.set("record", filtros.record);
+    if (filtros.patient) {
+      sp.set("pacienteId", filtros.patient.id);
+      sp.set("pacienteNombre", filtros.patient.name);
+    }
     const qs = sp.toString();
     router.replace(qs ? `?${qs}` : "?", { scroll: false });
-  }, [q, estado, desde, hasta, router]);
+  }, [q, estado, desde, hasta, filtros, router]);
 
   // Every clinic where the person reads invoices, narrowed by the filter (clinic-read-scope). No screen
   // clinic any more: each row carries its own, and every action on a row runs in the ROW's clinic.
   const filter = useClinicFilter("factura.read");
   const readable = React.useMemo(() => filter.centers.map((c) => c.id), [filter.centers]);
+  const facturasParams = {
+    q,
+    status: estado,
+    from: rango.from,
+    to: rango.to,
+    context: contexto,
+    userId: filtros.userId || undefined,
+    doctorId: filtros.doctorId || undefined,
+    sourceId: filtros.sourceId || undefined,
+    record: filtros.record || undefined,
+    patientId: filtros.patient?.id,
+  };
   const { state, refresh } = useResource<FacturaTablero>(
-    () => getFacturasTablero({ q, status: estado, from: rango.from, to: rango.to, context: contexto }, filter.choice),
-    [q, estado, desde, hasta, filter.choiceKey, contexto],
+    () => getFacturasTablero(facturasParams, filter.choice),
+    [q, estado, desde, hasta, filtros, filter.choiceKey, contexto],
   );
 
   // Summary of the RANGE (server total): same filters and the same clinics as the list. The list paints
   // /invoices/board (resolved rows, no summary) → this is the only one with importe/exentas/cobradas.
   const resumenRes = useResource<FacturasResumen>(
-    () => getFacturasResumen({ q, status: estado, from: rango.from, to: rango.to, context: contexto }, filter.choice),
-    [q, estado, desde, hasta, filter.choiceKey, contexto],
+    () => getFacturasResumen(facturasParams, filter.choice),
+    [q, estado, desde, hasta, filtros, filter.choiceKey, contexto],
   );
   const resumen = resumenRes.state.kind === "ok" ? resumenRes.state.data : null;
+
+  // Handoff filtros-solo-con-lo-que-hay (cmr-be #881): Usuario/Médico/Referido/Estado narrowed to
+  // whoever has invoices in THIS range, clinics and contexto (not the search text or the other
+  // filters — picking a doctor shouldn't shrink the user list and vice versa).
+  const filterOptionsRes = useResource<FacturasFilterOptions>(
+    () => getFacturasFilterOptions({ desde: rango.from, hasta: rango.to, contexto }, filter.choice),
+    [rango.from, rango.to, filter.choiceKey, contexto],
+  );
+  const filterOptions = filterOptionsRes.state.kind === "ok" ? filterOptionsRes.state.data : null;
+  // A value no longer among the fresh options (changed tab/date since it was picked) would otherwise
+  // leave the list silently empty with no explanation (the bug the handoff opened on) — clear it instead.
+  React.useEffect(() => {
+    if (!filterOptions) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing selections against options that just arrived from the server
+    if (filtros.userId && !filterOptions.users.some((u) => u.id === filtros.userId)) onFiltrosChange({ userId: "" });
+    if (filtros.doctorId && !filterOptions.doctors.some((d) => d.id === filtros.doctorId)) onFiltrosChange({ doctorId: "" });
+    if (filtros.sourceId && !filterOptions.sources.some((s) => s.id === filtros.sourceId)) onFiltrosChange({ sourceId: "" });
+    if (estado && !filterOptions.statuses.some((s) => s.status === estado)) setEstado("");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only react to the OPTIONS changing, not to the values this clears
+  }, [filterOptions]);
 
   // Live: the BE publishes invoice events (issued, paid, …) on each clinic's SSE bus; we listen to every
   // clinic shown. Any event refreshes the list and its range total in place.
@@ -182,16 +244,9 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
     return cell(col.clave, fila[col.clave]);
   }
 
-  // Total de la PÁGINA: se suma de las filas que ya tenemos (no se le pide nada al BE). Exenta = la que
-  // quedó en cero. Como /tablero hoy trae todo el rango sin paginar, página y rango suelen coincidir →
-  // se muestra un solo total (repetir el mismo número confunde). Handoff facturación-totales.
-  const paginaImporte = filas.reduce((acc, f) => acc + Number(f.fac_total ?? 0), 0);
-  const paginaExentas = filas.filter((f) => Number(f.fac_total ?? 0) <= 0).length;
-  const paginaCount = filas.length;
-  // Etiqueta de "exentas" por pantalla: en consultas son cortesías; en general, 100% de descuento.
-  const labelExentas = esConsulta ? t("totales.cortesias") : t("totales.cienDescuento");
-  // ¿Página == rango? (sin resumen aún, o mismo conteo) → un solo total.
-  const totalUnico = !resumen || paginaCount === resumen.total;
+  // Drafts don't count as a sale, and the BE's resumen (cmr-be #880) deliberately excludes them: a
+  // small aside the range total doesn't otherwise show. Handoff resumen-de-pagos-en-lista-de-facturas.
+  const paginaBorradores = filas.filter((f) => String(f.fac_estado ?? "") === "borrador").length;
   // The range total sums the clinics shown: say which (one by name, several by count) to whoever reads
   // more than one clinic.
   const totalScope = filter.showColumn ? rangeTotalScope(filter.choice, readable) : null;
@@ -206,6 +261,8 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
   const active = useActiveClinic();
   const saleClinic = clinicForNewSale(filter.choice, readable, active, filter.viewAll);
   const saleClinicName = filter.multiClinic && saleClinic ? filter.nameOf(saleClinic) : "";
+  const { can } = useCan();
+  const puedeCrear = can("invoice.create");
 
   function cell(clave: string, value: unknown) {
     if (clave === "fac_estado") return <EstadoBadge estado={String(value ?? "")} />;
@@ -222,9 +279,17 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
   const headerActions = (
     <>
       {live && <LiveBadge label={t("live")} />}
-      {!esConsulta && (
+      {puedeCrear && !esConsulta && (
         <Button size="sm" asChild>
           <Link href={newSaleHref(saleClinic)}>{saleClinicName ? t("nuevaVentaEn", { centro: saleClinicName }) : t("nuevaVenta")}</Link>
+        </Button>
+      )}
+      {/* cmr-be #— handoff nueva-factura-de-consulta: create one without going through the AP board. */}
+      {puedeCrear && esConsulta && (
+        <Button size="sm" asChild>
+          <Link href={newSaleHref(saleClinic, "consulta")}>
+            {saleClinicName ? t("nuevaFacturaConsultaEn", { centro: saleClinicName }) : t("nuevaFacturaConsulta")}
+          </Link>
         </Button>
       )}
     </>
@@ -252,11 +317,20 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
               <SelectTrigger size="sm" className="w-[170px]"><SelectValue placeholder={t("allStates")} /></SelectTrigger>
               <SelectContent>
                 <SelectItem value={ALL}>{t("allStates")}</SelectItem>
-                {ESTADOS.map((e) => <SelectItem key={e} value={e}>{t(`estado.${e}`)}</SelectItem>)}
+                {/* Handoff filtros-solo-con-lo-que-hay: solo estados con facturas en este rango, con conteo.
+                    Mientras carga, la lista completa sin conteo (nunca "(0)" engañoso). */}
+                {filterOptions
+                  ? filterOptions.statuses.map((s) => (
+                      <SelectItem key={s.status} value={s.status}>
+                        {t(`estado.${s.status}`)} ({s.invoices})
+                      </SelectItem>
+                    ))
+                  : ESTADOS.map((e) => <SelectItem key={e} value={e}>{t(`estado.${e}`)}</SelectItem>)}
               </SelectContent>
             </Select>
             <DatePicker value={desde} onChange={setDesde} aria-label={t("from")} className="h-8 w-[150px]" clearable />
             <DatePicker value={hasta} onChange={setHasta} aria-label={t("to")} className="h-8 w-[150px]" clearable />
+            <FacturasFiltros options={filterOptions} value={filtros} onChange={onFiltrosChange} />
             {rango.allDates ? (
               <span className="inline-flex items-center rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
                 {t("searchAllDates")}
@@ -278,46 +352,16 @@ export function FacturasListView({ contexto }: { contexto: "general" | "consulta
             )}
           </ListToolbar>
 
-          {/* Barra de totales: RANGO del servidor (meta.resumen) + PÁGINA sumada de las filas. Un solo
-              total si coinciden; dos niveles si hay paginación (página ≠ rango). No resta devoluciones
-              (regla contable del dueño: la devolución resta el día en que ocurre, no el mes facturado). */}
-          {loading && (
-            <div aria-hidden className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border bg-muted/30 px-3 py-2 text-sm">
-              <Skeleton className="my-0.5 h-4 w-20" />
-              <Skeleton className="my-0.5 h-4 w-72 max-w-full" />
-            </div>
-          )}
-          {state.kind === "ok" && filas.length > 0 && (
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border bg-muted/30 px-3 py-2 text-sm">
-              {totalScopeLabel && <span className="font-medium text-muted-foreground">{totalScopeLabel}:</span>}
-              {totalUnico ? (
-                <>
-                  <span className="font-semibold tabular-nums">{moneyBar.format(resumen?.importe ?? paginaImporte)}</span>
-                  <span className="text-muted-foreground">
-                    {t("totales.facturas", { n: resumen?.total ?? paginaCount })}
-                    {" · "}
-                    <span className="tabular-nums">{resumen?.exentas ?? paginaExentas}</span> {labelExentas}
-                    {" · "}
-                    <span className="tabular-nums">{resumen?.cobradas ?? (paginaCount - paginaExentas)}</span> {t("totales.cobradas")}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="text-muted-foreground">{t("totales.pagina")}:</span>
-                  <span className="font-medium tabular-nums">{moneyBar.format(paginaImporte)}</span>
-                  <span className="text-muted-foreground tabular-nums">({paginaCount})</span>
-                  <span className="text-muted-foreground">·</span>
-                  <span className="text-muted-foreground">{t("totales.rango")}:</span>
-                  <span className="font-semibold tabular-nums">{moneyBar.format(resumen!.importe)}</span>
-                  <span className="text-muted-foreground">
-                    (<span className="tabular-nums">{resumen!.total}</span> {t("totales.facturasN")},{" "}
-                    <span className="tabular-nums">{resumen!.exentas}</span> {labelExentas},{" "}
-                    <span className="tabular-nums">{resumen!.cobradas}</span> {t("totales.cobradas")})
-                  </span>
-                </>
-              )}
-            </div>
-          )}
+          {/* Resumen de pagos del RANGO filtrado completo (meta.resumen, cmr-be #880), no solo la
+              página en pantalla. No resta devoluciones (regla contable del dueño: la devolución resta
+              el día en que ocurre, no el mes facturado). */}
+          <FacturasResumenPagos
+            resumen={resumen}
+            loading={loading || resumenRes.state.kind === "loading"}
+            esConsulta={esConsulta}
+            totalScopeLabel={totalScopeLabel}
+            borradores={paginaBorradores}
+          />
 
           <DataTable fill>
             <TableHeader>
@@ -413,14 +457,17 @@ function SelectCelda({
 
   return (
     <div onClick={(e) => e.stopPropagation()}>
-      <Select value={current || undefined} onValueChange={change} disabled={busy || opciones.length === 0}>
+      <Select value={current || undefined} onValueChange={change} disabled={busy || (opciones.length === 0 && !current)}>
         <SelectTrigger size="sm" className="h-8 min-w-[150px] border-transparent bg-transparent px-2 hover:bg-muted/60 focus:bg-background">
           <SelectValue placeholder={display == null || display === "" ? "—" : String(display)} />
         </SelectTrigger>
         <SelectContent>
-          {opciones.map((o) => (
-            <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
-          ))}
+          <StaffSelectItems
+            items={opciones}
+            value={(o) => o.value}
+            label={(o) => o.label}
+            current={{ value: current, label: display == null || display === "" ? current : String(display) }}
+          />
         </SelectContent>
       </Select>
     </div>

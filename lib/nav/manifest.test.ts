@@ -65,6 +65,7 @@ test("seeded claves resolve to their FE route", () => {
     ["estadisticas-servicios", "/reports/services"],
     ["ventas-por-grupo", "/reports/sales-by-group"],
     ["ventas-por-usuario", "/reports/sales-by-user"],
+    ["service-balance", "/reports/service-balance"],
     ["estadisticas-diarias", "/reports/daily"],
     ["inventario-index", "/inventory"],
     ["inventario-existencias", "/inventory/stock"],

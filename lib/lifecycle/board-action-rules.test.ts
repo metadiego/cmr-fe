@@ -3,11 +3,13 @@ import assert from "node:assert/strict"
 
 import {
   boardActionView,
+  cancelAllOffered,
   cancelMeaning,
   cancelMeaningFromList,
   noShowAllowed,
   NOT_SERVE_LABEL_KEY,
   refusalRefreshesRow,
+  undoPresentConsultAction,
 } from "./board-action-rules.ts"
 
 const TODAY = "2026-11-25"
@@ -60,15 +62,19 @@ test("the row's list decides when it carries one", () => {
   assert.equal(cancelMeaning("medical", med("programada"), []), null)
 })
 
-test("no-show only before arrival (medical), today or in the past", () => {
+test("no-show only before arrival (both kinds), today or in the past", () => {
   assert.equal(noShowAllowed("medical", med("programada"), TODAY, TODAY), true)
   assert.equal(noShowAllowed("medical", med("confirmada"), "2026-11-20", TODAY), true)
   assert.equal(noShowAllowed("medical", med("confirmada"), "2026-11-26", TODAY), false)
   for (const s of ["presente", "triage", "en_consulta", "atendida", "cancelada", "no_show"])
     assert.equal(noShowAllowed("medical", med(s), TODAY, TODAY), false, s)
   assert.equal(noShowAllowed("medical", med("cancelada", { arrivedAt: AT }), TODAY, TODAY), false)
-  // Therapy has no no-show: a booked session never offers it.
-  for (const s of ["pendiente", "presente", "cancelada"]) assert.equal(noShowAllowed("therapy", ses(s), TODAY, TODAY), false, s)
+  // Therapy too (cmr-be #793): a booked or confirmed session, never one that arrived or moved on.
+  assert.equal(noShowAllowed("therapy", ses("pendiente"), TODAY, TODAY), true)
+  assert.equal(noShowAllowed("therapy", ses("pendiente", { confirmedAt: AT }), "2026-11-20", TODAY), true)
+  assert.equal(noShowAllowed("therapy", ses("pendiente"), "2026-11-26", TODAY), false)
+  for (const s of ["presente", "en_terapia", "asistido", "cancelada", "no_show"])
+    assert.equal(noShowAllowed("therapy", ses(s), TODAY, TODAY), false, s)
   assert.equal(noShowAllowed("therapy", ses("presente", { calledAt: AT }), TODAY, TODAY), false)
 })
 
@@ -96,4 +102,24 @@ test("a stale or no-longer-allowed refusal refreshes the row; other errors do no
   assert.equal(refusalRefreshesRow({ code: "LIFECYCLE_REASON_REQUIRED" }), false)
   assert.equal(refusalRefreshesRow(new Error("x")), false)
   assert.equal(refusalRefreshesRow(null), false)
+})
+
+test("Cancel all is offered only on a row whose own session can still be cancelled", () => {
+  // Booked or arrived and waiting: the patient's day can still be cancelled from this row.
+  assert.equal(cancelAllOffered(cancelMeaning("therapy", ses("pendiente")), false), true)
+  assert.equal(cancelAllOffered(cancelMeaning("therapy", ses("presente")), false), true)
+  assert.equal(cancelAllOffered(cancelMeaningFromList(["not_serve", "start_therapy"]), false), true)
+  // Therapy started (in therapy or attended): no cancel of any kind on this row.
+  assert.equal(cancelAllOffered(cancelMeaningFromList(["finish", "back_to_waiting"]), false), false)
+  assert.equal(cancelAllOffered(cancelMeaningFromList(["unattend", "undo_attendance"]), false), false)
+  // Already cancelled.
+  assert.equal(cancelAllOffered("cancel", true), false)
+})
+
+test("undo-present consultation action: waiting keeps its own, triage keeps the vitals, past that nothing", () => {
+  assert.equal(undoPresentConsultAction("waiting"), "volver_confirmada")
+  assert.equal(undoPresentConsultAction("triage"), "quitar_presente_conservar_vitales")
+  assert.equal(undoPresentConsultAction("in_consultation"), null)
+  assert.equal(undoPresentConsultAction("done"), null)
+  assert.equal(undoPresentConsultAction("booked"), null)
 })

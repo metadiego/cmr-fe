@@ -7,8 +7,11 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { MoreHorizontalIcon } from "@hugeicons/core-free-icons";
 
 import { cancelarSesion, confirmSession, unconfirmSession } from "@/lib/api/frontdesk";
+import { noShowSession } from "@/lib/api/session-no-show";
 import { confirmToggle } from "@/lib/lifecycle/allowed-actions";
 import { useCan } from "@/hooks/use-can";
+import { useCanInCenter } from "@/hooks/use-can-in-center";
+import { SessionNumberDialog } from "@/components/frontdesk/session-number-dialog";
 import { ChangeLogSheet } from "@/components/change-log/change-log-sheet";
 import { cancelPatientDay, reopenPatientDay, reopenSession } from "@/lib/api/frontdesk-day";
 import { ApiError } from "@/lib/api/types";
@@ -16,7 +19,9 @@ import { todayISO } from "@/lib/agenda/calendar";
 import { canReopen, duplicatesReopen, REOPEN_ERROR_KEYS, skippedReasons } from "@/lib/frontdesk/reopen";
 import type { StagedRow } from "@/lib/lifecycle/stage-groups";
 import { sessionReasonMissing } from "@/lib/frontdesk/session-reason-missing";
-import { cancelMeaning, refusalRefreshesRow } from "@/lib/lifecycle/board-action-rules";
+import { cancelAllOffered, cancelMeaning, NO_SHOW_SLUG, refusalRefreshesRow } from "@/lib/lifecycle/board-action-rules";
+import { showCorregir } from "@/lib/frontdesk/edit-booking-visibility";
+import { EditBookingDialog } from "@/components/frontdesk/edit-booking-dialog";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,6 +50,7 @@ export function RowMenu({
   disabled,
   cancelada,
   canReparar,
+  canCorregir,
   conHistorial,
   estados,
   onHistorial,
@@ -56,6 +62,7 @@ export function RowMenu({
   day,
   onDone,
   onReparar,
+  sessionNumber,
 }: {
   /** The row's `allowedActions` (live Patient desk, cmr-be 4a): Cancel / not-served and Confirm /
    * Unconfirm follow it. null/undefined: today's rule (Cancel on any open session, no confirm). */
@@ -63,6 +70,9 @@ export function RowMenu({
   disabled: boolean;
   cancelada: boolean;
   canReparar: boolean;
+  /** Correct areas/quantity/dose without deleting the visit (handoff corregir-cita-agendada, #838);
+   * `frontdesk.sessions.edit_booking` in the row's own center. */
+  canCorregir: boolean;
   conHistorial: boolean;
   estados: { clave: string; label: string }[];
   onHistorial: () => void;
@@ -78,6 +88,9 @@ export function RowMenu({
   day: { sessionId: string; row: StagedRow; patientId?: string | null; date?: string | null; centerId?: string };
   onDone: () => void;
   onReparar: (payload: { reason: string; status?: string }) => void;
+  /** «Cambiar número de sesión» also here, where staff look first (Milka, 11-dec-2026, went to «Reparar»):
+   * the number the row shows now; omitted for a row with no session number column. */
+  sessionNumber?: { shown: string };
 }) {
   const t = useTranslations("frontdesk");
   const tRoot = useTranslations();
@@ -85,12 +98,17 @@ export function RowMenu({
   // Which cancel the dialog confirms: this session, or every open session of the patient's day.
   const [cancelOpen, setCancelOpen] = React.useState<false | "one" | "all">(false);
   const [repararOpen, setRepararOpen] = React.useState(false);
+  const [corregirOpen, setCorregirOpen] = React.useState(false);
   const [motivo, setMotivo] = React.useState("");
   const [estadoNuevo, setEstadoNuevo] = React.useState("");
   const [changesOpen, setChangesOpen] = React.useState(false); // «Historial de cambios» of this session
+  const [numberOpen, setNumberOpen] = React.useState(false);
+  const holdsUpdate = useCanInCenter("frontdesk.update", day.centerId);
+  const canChangeNumber = !!sessionNumber && !!holdsUpdate;
 
   // Reopen is offered only on a cancelled session of TODAY; the BE re-checks it (409 otherwise).
   const reopenable = canReopen(day.row, day.date, todayISO());
+  const corregirOffered = showCorregir(canCorregir, cancelada, day.row);
   const patientId = day.patientId ?? null;
   const acciones = reopenable ? (accionesMenu ?? []).filter((a) => !duplicatesReopen(a.from)) : (accionesMenu ?? []);
 
@@ -124,13 +142,26 @@ export function RowMenu({
   // way back is Unattend, then this).
   const meaning = cancelMeaning("therapy", day.row, allowedActions);
   const showCancel = (allowedActions ? true : !cancelada) && meaning !== null;
+  // The menu item always reads «Cancelar sesión» (arrived but not started included: that is how the desk
+  // cancels one service); the dialog says what it records («Llegó y no se atendió», arrival kept).
   const cancelLabel = meaning === "not_serve" ? tRoot("lifecycle.action.not_serve") : t("cancelar");
+  const showCancelAll = !!patientId && cancelAllOffered(meaning, cancelada);
   const toggle = confirmToggle(allowedActions);
   const confirmMove = (move: "confirm" | "unconfirm") =>
     act(async () => {
       await (move === "confirm" ? confirmSession : unconfirmSession)(day.sessionId, day.centerId);
       return tRoot("common.saved");
     });
+  // No-show (cmr-be #793): only when the row's list offers it (booked/confirmed, today or a past day).
+  const noShow = allowedActions?.includes(NO_SHOW_SLUG) ?? false; // the slug is the action key
+  const markNoShow = async () => {
+    const label = tRoot("lifecycle.action.no_show");
+    if (!(await confirm({ title: t("confirmarAccion", { accion: label }), confirmLabel: label }))) return;
+    act(async () => {
+      await noShowSession(day.sessionId, day.centerId);
+      return tRoot("common.saved");
+    });
+  };
   const cancel = (mode: "one" | "all", reason: string) =>
     act(async () => {
       if (mode === "one") {
@@ -189,6 +220,11 @@ export function RowMenu({
               {tRoot(`lifecycle.action.${toggle}`)}
             </DropdownMenuItem>
           )}
+          {noShow && (
+            <DropdownMenuItem onSelect={(e) => { e.preventDefault(); void markNoShow(); }}>
+              {tRoot("lifecycle.action.no_show")}
+            </DropdownMenuItem>
+          )}
           {acciones.map((a) => (
             <DropdownMenuItem
               key={a.clave}
@@ -218,12 +254,17 @@ export function RowMenu({
           )}
           {showCancel && (
             <DropdownMenuItem variant="destructive" onSelect={(e) => { e.preventDefault(); setMotivo(""); setCancelOpen("one"); }}>
-              {cancelLabel}
+              {t("cancelar")}
             </DropdownMenuItem>
           )}
-          {!cancelada && patientId && (
+          {showCancelAll && (
             <DropdownMenuItem variant="destructive" onSelect={(e) => { e.preventDefault(); setMotivo(""); setCancelOpen("all"); }}>
               {t("cancelAll")}
+            </DropdownMenuItem>
+          )}
+          {canChangeNumber && (
+            <DropdownMenuItem onSelect={(e) => { e.preventDefault(); setNumberOpen(true); }}>
+              {t("sessionChange.dialogTitle")}
             </DropdownMenuItem>
           )}
           {canReparar && (
@@ -231,8 +272,24 @@ export function RowMenu({
               {t("reparar")}
             </DropdownMenuItem>
           )}
+          {corregirOffered && (
+            <DropdownMenuItem onSelect={(e) => { e.preventDefault(); setCorregirOpen(true); }}>
+              {t("corregir")}
+            </DropdownMenuItem>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
+
+      {canChangeNumber && (
+        <SessionNumberDialog
+          open={numberOpen}
+          onOpenChange={setNumberOpen}
+          sessionId={day.sessionId}
+          shown={sessionNumber!.shown}
+          centerId={day.centerId}
+          onChanged={onDone}
+        />
+      )}
 
       <ChangeLogSheet
         open={changesOpen}
@@ -287,6 +344,16 @@ export function RowMenu({
           </Select>
         </Field>
       </FormDialog>
+
+      <EditBookingDialog
+        sessionId={day.sessionId}
+        centerId={day.centerId}
+        open={corregirOpen}
+        onOpenChange={setCorregirOpen}
+        onSaved={onDone}
+        canRepair={canReparar}
+        onRepair={() => { setMotivo(""); setEstadoNuevo(""); setRepararOpen(true); }}
+      />
     </>
   );
 }

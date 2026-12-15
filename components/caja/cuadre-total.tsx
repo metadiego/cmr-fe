@@ -51,6 +51,7 @@ import type { CajaDivision } from "@/lib/api/caja";
 import { ComprobacionCuadreTotal } from "@/components/caja/comprobacion-cuadre-total";
 import { CashCountModeQuickButton } from "@/components/configuracion/cash-count-mode-admin";
 import { CuadreCajaSkeleton } from "@/components/caja/cuadre-caja-skeleton";
+import { CuadrePendingBanner } from "@/components/caja/cuadre-pending-banner";
 import { useCashCloseEnabled } from "@/components/configuracion/cash-close-setting";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 import { DatePicker } from "@/components/ui/date-picker";
@@ -354,6 +355,8 @@ function Editor({
       {!reporte.dayReconciliation && (
         <p className="text-sm text-muted-foreground">{t("sinAbrir")}</p>
       )}
+
+      <CuadrePendingBanner pending={reporte.pending} />
 
       <ComprobacionCuadreTotal check={reporte.check} ownCount={reporte.dayReconciliation?.ownCount ?? false} />
 

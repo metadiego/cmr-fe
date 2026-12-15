@@ -28,9 +28,9 @@ test("distinctValues sorts numbers numerically and text alphabetically", () => {
 
 test("sumRows totals what is on screen", () => {
   const s = sumRows([
-    { quantity: 1, sealedVials: 1, content: 25, patient: "A", medicalRecordNumber: "1" },
-    { quantity: 1, sealedVials: 0, content: 10, patient: "A", medicalRecordNumber: "1" },
-    { quantity: 2, sealedVials: 2, content: 40, patient: "B", record: "2" },
+    { quantity: 1, vials: 1, content: 25, patient: "A", medicalRecordNumber: "1" },
+    { quantity: 1, vials: 0, content: 10, patient: "A", medicalRecordNumber: "1" },
+    { quantity: 2, vials: 2, content: 40, patient: "B", record: "2" },
   ]);
-  assert.deepEqual(s, { sessions: 3, patients: 2, quantity: 4, sealedVials: 3, content: 75 });
+  assert.deepEqual(s, { sessions: 3, patients: 2, quantity: 4, vials: 3, content: 75 });
 });

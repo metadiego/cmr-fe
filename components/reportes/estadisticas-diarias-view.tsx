@@ -5,7 +5,7 @@ import { revenueLines, showReturned } from "@/lib/estadisticas/daily-revenue";
 import { dailyRowShowsUnits } from "@/lib/estadisticas/services";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { PrinterIcon, WhatsappIcon, Mail01Icon, Copy01Icon, Camera01Icon } from "@hugeicons/core-free-icons";
+import { PrinterIcon, Mail01Icon, Copy01Icon, Camera01Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 import { toBlob } from "html-to-image";
 
@@ -13,9 +13,11 @@ import { getEstadisticasDiarias, type EstadisticasDiarias } from "@/lib/api/esta
 import { getServicios } from "@/lib/api/servicios";
 import { useResource } from "@/hooks/use-resource";
 import { useCentroGate } from "@/hooks/use-centro-gate";
+import { useCan } from "@/hooks/use-can";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
 import { CentroPicker } from "@/components/facturacion/centro-picker";
+import { WhatsAppCardButton } from "@/components/reportes/whatsapp-card-button";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const REVENUE_LABEL = { gross: "ingresoBruto", refunds: "devoluciones", net: "ingresoNeto" } as const;
@@ -49,7 +51,10 @@ th{font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;c
 td{padding:5px 0;border-top:1px solid #f2f2f2}
 th.r,td.r,.text-right{text-align:right}
 .font-medium{font-weight:500}.font-semibold{font-weight:600}.tabular-nums{font-variant-numeric:tabular-nums}
-.ingreso{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:2px solid #111;padding-top:9px;font-weight:700;font-size:15px}
+.ingreso{margin-top:16px;border-top:2px solid #111;padding-top:9px}
+.ingreso>div{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.ingreso>div+div{margin-top:4px}
+.ingreso>div:last-child{font-size:15px;font-weight:700}
 `;
 
 // Cierre diario del gerente: UNA sola tarjeta, la del centro activo de la pantalla (mismo patrón
@@ -64,6 +69,8 @@ export function EstadisticasDiariasView() {
   const tc = useTranslations("common");
   const tRoot = useTranslations();
   const gate = useCentroGate();
+  const { can } = useCan();
+  const canWhatsApp = can("whatsapp.send");
   const printRef = React.useRef<HTMLDivElement>(null);
 
   const hoy = isoDay(new Date());
@@ -155,29 +162,45 @@ export function EstadisticasDiariasView() {
   }
 
   const [snapshotBusy, setSnapshotBusy] = React.useState(false);
-  // Imagen de la tarjeta (no texto) para pegar directo en WhatsApp Web — pedido del dueño, 11-nov.
-  // NO se captura el nodo en pantalla: sus colores de Tailwind v4 resuelven a oklch()/lab() (verificado:
-  // getComputedStyle da "lab(100 0 0)"), que el rasterizador SVG de html-to-image devuelve en blanco,
-  // sin lanzar ningún error (bug real, encontrado por el dueño pegando una imagen en blanco). Se arma el
-  // MISMO HTML que ya usa Imprimir (el.innerHTML + PRINT_CSS, colores planos, cero oklch) en un iframe
-  // aislado, y se fotografía ESO — ya probado por años en Imprimir, no un camino nuevo.
-  async function snapshot() {
+  // Imagen de la tarjeta (no texto), para WhatsApp Web (Snapshot) y para el botón WhatsApp (envío por
+  // nuestro relé) — pedido del dueño, 11-nov y 02-dic. NO se captura el nodo en pantalla: sus colores de
+  // Tailwind v4 resuelven a oklch()/lab() (verificado: getComputedStyle da "lab(100 0 0)"), que el
+  // rasterizador SVG de html-to-image devuelve en blanco, sin lanzar ningún error (bug real, encontrado
+  // por el dueño pegando una imagen en blanco). Se arma el MISMO HTML que ya usa Imprimir (el.innerHTML +
+  // PRINT_CSS, colores planos, cero oklch) en un iframe aislado, y se fotografía ESO — ya probado por
+  // años en Imprimir, no un camino nuevo.
+  async function captureCardBlob(): Promise<Blob | null> {
     const el = printRef.current;
-    if (!el || snapshotBusy) return;
-    setSnapshotBusy(true);
+    if (!el || typeof document === "undefined") return null;
     const iframe = document.createElement("iframe");
     iframe.setAttribute("aria-hidden", "true");
     iframe.style.cssText = "position:fixed;left:-9999px;top:0;width:820px;height:1400px;border:0;";
     document.body.appendChild(iframe);
     try {
       const doc = iframe.contentDocument;
-      if (!doc) throw new Error("no iframe document");
+      if (!doc) return null;
       doc.open();
       doc.write(`<!doctype html><html><head><meta charset="utf-8"><style>${PRINT_CSS}</style></head><body>${el.innerHTML}</body></html>`);
       doc.close();
       await new Promise((resolve) => setTimeout(resolve, 50)); // deja pintar el iframe antes de fotografiarlo
-      const target = doc.querySelector(".card") ?? doc.body;
-      const blob = await toBlob(target as HTMLElement, { backgroundColor: "#ffffff", pixelRatio: 2 });
+      const target = (doc.querySelector(".card") ?? doc.body) as HTMLElement;
+      // .card centra con `margin:0 auto` para Imprimir (la ventana real sí tiene de sobra a los lados).
+      // html-to-image resuelve ese "auto" a su valor en px ANTES de fotografiar y lo hornea en el clon,
+      // empujando la tarjeta fuera de su propio lienzo — la imagen sale partida a la mitad, con la
+      // derecha (números, total) recortada (encontrado por el dueño, 03-dic-2026, con capturas reales
+      // de más de un día). Puesto a cero solo en este clon de captura: Imprimir no lo ve.
+      target.style.margin = "0";
+      return await toBlob(target, { backgroundColor: "#ffffff", pixelRatio: 2 });
+    } finally {
+      document.body.removeChild(iframe);
+    }
+  }
+
+  async function snapshot() {
+    if (snapshotBusy) return;
+    setSnapshotBusy(true);
+    try {
+      const blob = await captureCardBlob();
       if (!blob) throw new Error("no blob");
       try {
         await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
@@ -194,7 +217,6 @@ export function EstadisticasDiariasView() {
     } catch {
       toast.error(t("snapshotError"));
     } finally {
-      document.body.removeChild(iframe);
       setSnapshotBusy(false);
     }
   }
@@ -205,7 +227,15 @@ export function EstadisticasDiariasView() {
         <p className="max-w-prose text-sm text-muted-foreground">{t("help")}</p>
         <div className="flex shrink-0 items-center gap-2">
           <Button variant="outline" size="sm" onClick={imprimir} disabled={!data}><HugeiconsIcon icon={PrinterIcon} className="size-4" /> {tc("print")}</Button>
-          <Button variant="outline" size="sm" onClick={whatsapp} disabled={!texto}><HugeiconsIcon icon={WhatsappIcon} className="size-4" /> {t("whatsapp")}</Button>
+          <WhatsAppCardButton
+            centerId={gate.centro}
+            canSend={canWhatsApp}
+            getImage={captureCardBlob}
+            defaultCaption={`${t("title")} ${rangoLabel} — ${gate.centroNombre}`}
+            legacyOnClick={whatsapp}
+            legacyDisabled={!texto}
+            label={t("whatsapp")}
+          />
           <Button variant="outline" size="sm" onClick={correo} disabled={!texto}><HugeiconsIcon icon={Mail01Icon} className="size-4" /> {t("correo")}</Button>
           <Button variant="outline" size="sm" onClick={copiar} disabled={!texto}><HugeiconsIcon icon={Copy01Icon} className="size-4" /> {t("copiar")}</Button>
           <Button variant="outline" size="sm" onClick={snapshot} disabled={!data || snapshotBusy} title={t("snapshotTip")}>

@@ -1,4 +1,5 @@
-import { apiFetch } from "./client";
+import { apiFetch, apiFetchEnvelope } from "./client";
+import type { ApiWarning } from "./types";
 
 // Transfer a package's pending sessions to another patient and/or another center (cmr-be #639/#640,
 // handoff docs/specs/transferir-tratamiento-a-otro-paciente-handoff-be.md). Generalizes the existing
@@ -24,7 +25,7 @@ export type TransferPackagePayload = {
 export type TreatmentTransfer = {
   id: string;
   sourcePackageId: string;
-  destinationPackageId: string;
+  destinationPackageId: string | null;
   sourceClinicId: string;
   destinationClinicId: string;
   patientId: string;
@@ -36,7 +37,8 @@ export type TreatmentTransfer = {
   destinationWarehouseId: string | null;
   reason: string | null;
   actorId: string | null;
-  status: "anulada" | "aplicada";
+  /** cmr-be #813: a transfer to another center is born `pendiente` until the destination accepts it. */
+  status: "anulada" | "aplicada" | "pendiente" | "rechazada" | "cancelada";
   createdAt: string;
   updatedAt: string;
 };
@@ -97,12 +99,15 @@ export type TransferManyPayload = {
 
 export type TransferManyResult = {
   transferencias: TreatmentTransfer[];
+  /** meta.advertencias of the answer (cmr-be #882: TRANSFER_AUTO_ACCEPT_FAILED). */
+  warnings?: ApiWarning[];
 };
 
-export function transferManyPackages(payload: TransferManyPayload, centroId?: string): Promise<TransferManyResult> {
-  return apiFetch<TransferManyResult>(
+export async function transferManyPackages(payload: TransferManyPayload, centroId?: string): Promise<TransferManyResult> {
+  const env = await apiFetchEnvelope<TransferManyResult>(
     `/invoices/packages/transfer-many`,
     { method: "POST", body: JSON.stringify(payload) },
     centroId,
   );
+  return { ...env.data, warnings: env.meta?.advertencias ?? [] };
 }

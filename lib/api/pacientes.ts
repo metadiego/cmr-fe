@@ -8,7 +8,16 @@ import type { Paginated } from "./types"
 export type Paciente = components["schemas"]["PacienteEntity"] & {
   displayName?: string | null
   clinicName?: string | null
+  /** The owner's name, computed by the BE on the list and the record; null = no owner (or an inactive one). */
+  portfolioOwnerName?: string | null
+  /** The file doctor's name and, for another center's doctor, that center (BE conMedico; v1 `medicoNombre`). */
+  doctorName?: string | null
+  doctorCenterName?: string | null
 }
+// The duplicate guard's request fields (cmr-be, docs/specs/patient-duplicate-guard.md) are hand-added
+// until `npm run gen:api` runs against the new BE: the family links created with the save, and the
+// written reasons why a same-phone match is someone else (kept in patient_duplicate_reasons).
+// `acknowledgedPatientIds` is not sent: since 9-dec-2026 evening it clears nothing.
 export type CreatePacientePayload = components["schemas"]["CreatePacienteDto"]
 export type UpdatePacientePayload = components["schemas"]["UpdatePacienteDto"]
 

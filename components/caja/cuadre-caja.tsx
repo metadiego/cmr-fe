@@ -558,7 +558,7 @@ function Editor({
       {cuadreInicial?.id ? (
         <CuadreAttachments reconciliationId={cuadreInicial.id} centroId={centro} />
       ) : (
-        <CuadreAttachmentsOverview cuadres={cuadres} cajeros={cajeros} centroId={centro} onPick={(uid) => setScope(`user:${uid}`)} />
+        <CuadreAttachmentsOverview cuadres={cuadres} cajeros={cajeros} centroId={centro} onPick={(uid) => setScope(`user:${uid}`)} onOpenSheet={(uid) => abrirCuadre({ division, userId: uid, date: fecha }).then((r) => r.id)} />
       )}
 
       {/* Facturas pendientes */}

@@ -26,7 +26,7 @@ function DataTable({
       data-slot="data-table"
       style={maxHeight ? { ...style, maxHeight } : style}
       className={cn(
-        "overflow-hidden rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)]",
+        "overflow-hidden rounded-xl border bg-card shadow-xs",
         fill &&
           "flex flex-col [&>[data-slot=table-container]]:min-h-0 [&>[data-slot=table-container]]:flex-1 [&>[data-slot=table-container]]:overflow-auto [&_thead_th]:sticky [&_thead_th]:top-0 [&_thead_th]:z-10 [&_thead_th]:bg-card [&_thead_th]:shadow-[inset_0_-1px_0_var(--border)]",
         className,
@@ -35,7 +35,7 @@ function DataTable({
     >
       <Table>{children}</Table>
       {footer != null && footer !== false && (
-        <div data-slot="data-table-footer" className="shrink-0 border-t px-3 py-2">
+        <div data-slot="data-table-footer" className="shrink-0 border-t px-4 py-2.5">
           {footer}
         </div>
       )}

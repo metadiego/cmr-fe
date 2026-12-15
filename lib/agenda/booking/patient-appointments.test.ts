@@ -44,6 +44,7 @@ function item(over: Partial<PatientAppointment>): PatientAppointment {
     withLabel: null,
     isLive: true,
     rescheduled: false,
+    showedUp: false,
     stageLabel: "booked",
     ...over,
   };
@@ -56,8 +57,11 @@ test("fromCita normalises time and maps the doctor", () => {
   assert.equal(a.time, "09:00");
   assert.equal(a.withLabel, "Dra. Paz");
   assert.equal(a.isLive, true);
+  assert.equal(a.showedUp, false);
   assert.equal(fromCita(cita({ status: "atendida", doctorName: undefined })).withLabel, null);
   assert.equal(fromCita(cita({ status: "atendida" })).isLive, false);
+  assert.equal(fromCita(cita({ status: "atendida" })).showedUp, true);
+  assert.equal(fromCita(cita({ status: "en_consulta" })).showedUp, true);
 });
 
 test("fromSesion maps service, normalises time, no invented label", () => {
@@ -67,7 +71,10 @@ test("fromSesion maps service, normalises time, no invented label", () => {
   assert.equal(a.time, "09:30");
   assert.equal(a.withLabel, null);
   assert.equal(a.isLive, true);
+  assert.equal(a.showedUp, false);
   assert.equal(fromSesion(sesion({ status: "asistido", time: null })).time, null);
+  assert.equal(fromSesion(sesion({ status: "asistido" })).showedUp, true);
+  assert.equal(fromSesion(sesion({ status: "en_terapia" })).showedUp, true);
   assert.equal(fromSesion(sesion({ status: "cancelada" })).isLive, false);
 });
 
@@ -145,6 +152,7 @@ const appt = (over: Partial<PatientAppointment> = {}): PatientAppointment => ({
   withLabel: null,
   isLive: true,
   rescheduled: false,
+  showedUp: false,
   stageLabel: "booked",
   ...over,
 });
@@ -183,16 +191,33 @@ test("railActions: service cancel needs frontdesk.create + frontdesk.update; mov
   });
 });
 
-test("railActions: past ones and today's already started offer nothing", () => {
+test("railActions: past ones, and today's already started once the patient showed up, offer nothing", () => {
   const all = () => true;
   const none = { move: false, edit: false, cancel: false };
   assert.deepEqual(railActions(appt(), { ...ctx, past: true, can: all }), none);
   const today = appt({ date: "2026-11-09", time: "09:00" });
-  assert.deepEqual(railActions(today, { ...ctx, can: all }), none);
+  // Not shown up yet (pending/confirmed): started-today alone does not block it (cmr-be owner report, 11-dic-2026).
+  assert.deepEqual(railActions(today, { ...ctx, can: all }), { move: true, edit: true, cancel: true });
+  assert.deepEqual(railActions({ ...today, showedUp: true, status: "presente" }, { ...ctx, can: all }), none);
   assert.equal(startedToday(today, "2026-11-09", "09:00"), false);
   assert.equal(startedToday(today, "2026-11-09", "9:01"), true);
   assert.equal(startedToday(appt({ date: "2026-11-09", time: null }), "2026-11-09", "23:00"), false);
   assert.deepEqual(railActions(appt({ date: "2026-11-09", time: "13:00" }), { ...ctx, can: all }), {
+    move: true,
+    edit: true,
+    cancel: true,
+  });
+});
+
+test("railActions: a today row already attended (asistido/atendida/en_terapia) with the hour past offers nothing", () => {
+  const all = () => true;
+  const none = { move: false, edit: false, cancel: false };
+  const pastHour = { date: "2026-11-09", time: "09:00" };
+  assert.deepEqual(railActions(appt({ ...pastHour, kind: "service", showedUp: true, status: "en_terapia" }), { ...ctx, can: all }), none);
+  assert.deepEqual(railActions(appt({ ...pastHour, kind: "service", showedUp: true, status: "asistido" }), { ...ctx, can: all }), none);
+  assert.deepEqual(railActions(appt({ ...pastHour, showedUp: true, status: "atendida" }), { ...ctx, can: all }), none);
+  // Future time today, already shown up (early arrival): the hour has not passed, so it is still offered.
+  assert.deepEqual(railActions(appt({ date: "2026-11-09", time: "13:00", showedUp: true, status: "presente" }), { ...ctx, can: all }), {
     move: true,
     edit: true,
     cancel: true,

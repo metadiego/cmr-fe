@@ -271,7 +271,10 @@ as the **reference implementation**: `app/(app)/patients/[id]/layout.tsx` and
 | A section of a screen | `Panel` (`components/kit/panel.tsx`): titled header row, `actions`, content under a hairline | a hand-rolled `ring-1 … shadow-[rgba…]` box |
 | A full-page list | `DataTable` (`components/kit/data-table.tsx`): columns, pagination, skeleton | a bare `<table>` |
 | A table inside a section | `RecordTable` / `Th` / `Td` (`kit/panel.tsx`) | per-file `Th`/`Td` copies |
-| A row of numbers | `StatGrid` + `Stat` (`kit/panel.tsx`): one card divided into cells | one boxed card per number |
+| A row of numbers | `StatGrid` + `Stat` (`kit/panel.tsx`): standalone, `variant="cards"` (one card per number, label row + optional muted icon, big value); inside a `Panel`, the default cells | hand-rolled number boxes; cards nested inside a Panel |
+| A day selector | `DayStepper` (`components/kit/day-stepper.tsx`): ‹ day › joined, `size` matches its row, `showToday` | a bare `DatePicker` with loose arrow buttons |
+| Print / CSV of a screen | `ReportActions` (`components/reports/report-actions.tsx`), `menu` for one «Exportar» button | per-screen `window.print()` or CSV code |
+| Where am I / go back | `<ShellCrumb label parents />` (`components/shell-crumb.tsx`): the top bar shows Section › parents › page | an in-page «← Volver» link |
 | A status | `StatusBadge` (`components/kit/status-badge.tsx`): tone by meaning, label from the catalogue | `<Badge variant="secondary">{status}</Badge>`, a raw enum on screen, a per-screen colour |
 | Empty / error / loading | `EmptyState` / `ErrorState` / `LoadingPanel` (`kit/panel.tsx`), `kit/skeletons.tsx` | "Cargando…" text where a skeleton fits; a bare red `<p>` |
 | Forms and dialogs | rule 8 | — |
@@ -286,19 +289,46 @@ destructive (red), neutral = secondary.
 - **Destructive or rare actions go in a ⋮ `DropdownMenu`** and confirm with `useConfirm()`. They are
   never a permanent red button next to Edit.
 - An action that edits a section sits in that section's `Panel` header.
-- **Tabs:** a screen's top-level tabs use `variant="line"` (underlined, full width; the URL holds the
-  tab via `useTabRoute`). The default segmented control is for switching a view *inside* a section
-  (Visitas / Compras, Todas / Próximas / Anteriores), never for page navigation.
+- **Tabs:** the default `segmented` variant everywhere, top-level tabs included (the patient record;
+  the URL holds the tab via `useTabRoute`): a borderless `muted` tray, the active tab a raised white
+  chip in `primary` text, 36px tall. Hand-built switches look the same (the patient desk's
+  Todos / Servicios / Consulta). `variant="line"` only where a full-width rule is really needed.
+- **Row actions:** a ghost `⋯` icon button (`MoreHorizontalIcon`, `aria-label` + `title`), never a
+  text «Acciones» button repeated on every row.
 
 **Tokens, not values.**
 - Cards: `rounded-xl border bg-card shadow-xs`, inner padding `px-5`, vertical rhythm `space-y-6` /
-  `gap-6`.
-- Section titles: `text-xs font-semibold uppercase tracking-wider text-muted-foreground`.
-- Field labels: `text-[11px] font-medium uppercase tracking-wide text-muted-foreground`; values
-  `text-sm`.
+  `gap-6`. Small items inside a card (rows, chips, list items): `rounded-md`/`rounded-lg border`.
+- Section titles: `text-sm font-semibold text-foreground`.
+- Small labels (filter labels, stat labels, `<dt>`, sub-section headings): `text-xs font-medium
+  text-muted-foreground`; values `text-sm`.
+- Table headers: sentence case, `text-[13px] font-semibold text-foreground` (already in
+  `ui/table.tsx` and `RecordTable`; hand-built `<thead>`s copy it).
 - Every number, date, money amount and count is `tabular-nums`.
 - Colour comes **only** from theme tokens (`primary`, `muted`, `success`, `warning`, `info`,
   `destructive`). No hex, no `rgba(…)`, no raw palette (`text-green-600`): those break dark mode.
+
+**Design language (owner, 01-dec-2026 — keep every new screen to it).** A modern, quiet look on the
+same palette: the reference was a white, lightly framed table app. Concretely:
+- **No ALL CAPS in the UI chrome.** Labels, titles, table headers, tabs and stats are sentence case.
+  Only two exceptions: abbreviations on a calendar tile (LUN, DIC) and printed documents.
+- **White canvas.** The shell's `main` is `bg-background`; cards stand out by their hairline border
+  and `shadow-xs`, never by a grey page around them. No gradients, no `ring-foreground/10`, no
+  `shadow-[rgba(…)]`.
+- **Controls are white and one height per row.** Inputs, selects and outline buttons are `bg-card`
+  + `shadow-xs` (dark mode keeps `bg-input/30`). Every control in a toolbar row shares one height
+  (`h-9` next to inputs, `h-8` next to small buttons). Separate controls get `gap-2`; join them into
+  one box only when they are one control (the ‹ day › stepper), never to group unrelated buttons.
+- **Data reads as text.** Names and categorical values (center, clinic) are plain regular-weight
+  text; pills are for statuses (`StatusBadge`) and a type tag (`Badge variant="outline"`). Patient
+  names show as stored (owner: no re-casing of the legacy ALL CAPS).
+- **Visible filters.** A screen's filters stay on screen in a row with their labels (owner: not
+  hidden behind a «Filtros» button).
+- **No in-page back links** on sidebar screens: the breadcrumb in the top bar (`ShellCrumb`, with
+  `parents` for deeper pages, e.g. Facturación general › Factura S… › Devolución D…).
+- **Printing works from the browser:** `.no-print` hides a screen's filters/buttons and the shell
+  hides its chrome in print (`app/globals.css`); the receipt's isolation rule applies only when a
+  `.recibo-print` is on the page.
 
 **Honest data.**
 - A missing value is a muted "—". It is never a guess, and never placeholder text that reads as a

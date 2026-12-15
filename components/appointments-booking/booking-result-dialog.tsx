@@ -7,10 +7,12 @@ import { Alert02Icon, CheckmarkCircle02Icon, Stethoscope02Icon } from "@hugeicon
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { FormFooter } from "@/components/kit/form-footer";
 import { parseDayUTC } from "@/lib/format/fecha";
+import { formatTime12 } from "@/lib/format/time12";
 import { buildAppointmentSheetHtml } from "@/lib/agenda/booking/appointment-sheet";
 import { useSheetItems } from "@/hooks/use-sheet-items";
 import type { BookingResult, BookingResultItem } from "@/lib/agenda/booking/booking-result";
-import { shortTime } from "./booking-toolbar";
+import { getSelfCheckInIdentifier } from "@/lib/api/self-check-in";
+import { SendScheduleSmsButton } from "./send-schedule-sms-button";
 import { DateTile } from "./date-tile";
 
 type Format = ReturnType<typeof useFormatter>;
@@ -23,7 +25,7 @@ function formatDay(format: Format, iso: string): string {
 /** "Antes: mar, 24 nov · 9:00" (or the date alone when the old appointment had no time). */
 function movedFromText(t: ReturnType<typeof useTranslations>, format: Format, from: NonNullable<BookingResultItem["from"]>) {
   return from.time
-    ? t("movedFrom", { date: formatDay(format, from.date), time: shortTime(from.time) })
+    ? t("movedFrom", { date: formatDay(format, from.date), time: formatTime12(format, from.time) })
     : t("movedFromDate", { date: formatDay(format, from.date) });
 }
 
@@ -35,7 +37,7 @@ function ItemCard({ item }: { item: BookingResultItem }) {
       <DateTile iso={item.date} />
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
-          <span className="text-base font-semibold tabular-nums">{shortTime(item.time)}</span>
+          <span className="text-base font-semibold tabular-nums">{formatTime12(format, item.time)}</span>
           <span className="truncate text-sm">{item.typeName}</span>
         </div>
         {item.kind === "medical" && item.doctor && (
@@ -56,7 +58,14 @@ function ItemCard({ item }: { item: BookingResultItem }) {
 const PRINT_LOGO = "/img/logo_cmr_bw.png";
 
 /** The patient-facing sheet as a full HTML document, every string translated and formatted here. */
-function sheetHtml(result: BookingResult, items: BookingResultItem[], t: ReturnType<typeof useTranslations>, format: Format, locale: string): string {
+function sheetHtml(
+  result: BookingResult,
+  items: BookingResultItem[],
+  t: ReturnType<typeof useTranslations>,
+  format: Format,
+  locale: string,
+  selfCheckInHint: string | null,
+): string {
   const { patient, center } = result;
   return buildAppointmentSheetHtml({
     lang: locale,
@@ -64,7 +73,8 @@ function sheetHtml(result: BookingResult, items: BookingResultItem[], t: ReturnT
     center,
     heading: t("printHeading"),
     patientName: patient.name,
-    record: patient.record ? t("record", { n: patient.record }) : null,
+    record: patient.record ? t("recordTag", { n: patient.record }) : null,
+    selfCheckInHint,
     rows: items.map((i) => {
       const d = parseDayUTC(i.date);
       return {
@@ -72,7 +82,7 @@ function sheetHtml(result: BookingResult, items: BookingResultItem[], t: ReturnT
         day: d ? String(d.getUTCDate()) : "",
         month: d ? format.dateTime(d, "monthShort") : "",
         dateLong: d ? format.dateTime(d, "dayWeekdayLong") : i.date,
-        time: i.time ? shortTime(i.time) : "",
+        time: i.time ? formatTime12(format, i.time) : "",
         service: i.typeName,
         doctor: i.kind === "medical" ? (i.doctor ?? null) : null,
         movedFrom: i.from ? movedFromText(t, format, i.from) : null,
@@ -91,18 +101,32 @@ function sheetHtml(result: BookingResult, items: BookingResultItem[], t: ReturnT
  */
 export function BookingResultDialog({ result, onClose }: { result: BookingResult; onClose: () => void }) {
   const t = useTranslations("appointmentsBooking.result");
+  const tSci = useTranslations("selfCheckIn");
   const format = useFormatter();
   const { patient, center } = result;
   const n = result.items.length;
   const locale = useLocale();
   const sheetItems = useSheetItems(result);
+  // Short reminder on the printed sheet when the center has self check-in on (handoff
+  // hoja-de-citas-auto-registro) — 404 (off) or any other failure just means no hint, never a
+  // blocked print.
+  const selfCheckInHint = async (): Promise<string | null> => {
+    if (!center.id) return null;
+    try {
+      const { identifier } = await getSelfCheckInIdentifier(center.id);
+      if (identifier === "phone") return tSci("sheetHint.phone");
+      return patient.record ? tSci("sheetHint.record", { record: patient.record }) : null;
+    } catch {
+      return null;
+    }
+  };
   const print = async () => {
     // Opened before the await: a window opened after one is blocked as a popup.
     const w = window.open("", "_blank", "width=900,height=1100");
     if (!w) return; // popup blocked
-    const items = await sheetItems();
+    const [items, hint] = await Promise.all([sheetItems(), selfCheckInHint()]);
     if (w.closed) return;
-    w.document.write(sheetHtml(result, items, t, format, locale));
+    w.document.write(sheetHtml(result, items, t, format, locale, hint));
     w.document.close();
     w.focus();
     // Wait for the logo so it is on the page, not a blank box.
@@ -111,7 +135,8 @@ export function BookingResultDialog({ result, onClose }: { result: BookingResult
     else
       Promise.all(imgs.map((i) => new Promise((r) => ((i.onload = r), (i.onerror = r))))).then(() => w.print());
   };
-  const title = result.mode === "moved" ? t("movedTitle") : t("bookedCount", { n });
+  const title =
+    result.mode === "moved" ? t("movedTitle") : result.mode === "upcoming" ? t("upcomingTitle", { n }) : t("bookedCount", { n });
   const notes = [
     ...result.skipped.map((s) => ({ key: `s|${s.date}|${s.reason}`, text: `${formatDay(format, s.date)}: ${s.reason}` })),
     ...result.warnings.map((w) => ({ key: `w|${w}`, text: w })),
@@ -133,7 +158,7 @@ export function BookingResultDialog({ result, onClose }: { result: BookingResult
             <DialogTitle className="text-lg">{title}</DialogTitle>
             <DialogDescription className="truncate">
               <span className="font-medium text-foreground">{patient.name}</span>
-              {patient.record && <> · {t("record", { n: patient.record })}</>}
+              {patient.record && <> · {t("recordTag", { n: patient.record })}</>}
               {center.name && <> · {center.name}</>}
             </DialogDescription>
           </div>
@@ -167,6 +192,7 @@ export function BookingResultDialog({ result, onClose }: { result: BookingResult
           primary={{ label: t("print"), onClick: print }}
           onCancel={onClose}
           cancelLabel={t("close")}
+          extra={<SendScheduleSmsButton result={result} centerId={center.id} />}
         />
 
       </DialogContent>

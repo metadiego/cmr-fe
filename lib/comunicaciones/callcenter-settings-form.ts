@@ -32,3 +32,8 @@ export const WEEKDAYS: readonly { value: number; labelKey: string }[] = [
 export function isValidLagAlertMinutes(n: number): boolean {
   return Number.isInteger(n) && n >= 5 && n <= 720;
 }
+
+// cmr-be #891 (handoff-callcenter-rango-de-fechas-y-metricas.md §"Configuración"): 1..1000, default 10.
+export function isValidMinCallsForRate(n: number): boolean {
+  return Number.isInteger(n) && n >= 1 && n <= 1000;
+}

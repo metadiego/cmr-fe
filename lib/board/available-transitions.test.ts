@@ -73,3 +73,12 @@ test("inactive transitions never show, listed or not", () => {
   const ts = [tr("presente", [], { active: false })]
   assert.deepEqual(availableTransitions(ts, { allowed: ["check_in"], can: canAll }), [])
 })
+
+test("a therapy session's no-show and not-served cancel come from its list (cmr-be #793; the status rule is gone in 6b)", () => {
+  const ts = [tr("cancelar", ["pendiente", "presente", "en_terapia"]), tr("no_show", ["pendiente"])]
+  const run = (allowed: string[]) => availableTransitions(ts, { allowed, can: canAll })
+  assert.deepEqual(run(["cancel", "no_show"]).map((t) => t.slug), ["cancelar", "no_show"])
+  assert.deepEqual(run(["not_serve"]).map((t) => t.slug), ["cancelar"])
+  assert.equal(run(["not_serve"])[0]?.labelKey, "lifecycle.action.not_serve")
+  assert.deepEqual(run([]), [])
+})

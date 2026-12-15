@@ -113,7 +113,7 @@ export function FilaSesionModales({
           servicioNombre={servicio?.name ?? ""}
           pacienteNombre={pacienteNombre}
           enfermeras={optionsByCol["fd_enfermera"] ?? []}
-          enfermeraActual={(() => { const raw = fila["fd_enfermera"]; const ops = optionsByCol["fd_enfermera"] ?? []; return ops.find((o) => o.value === raw || o.label === raw)?.value; })()}
+          enfermeraActual={fila["fd_enfermera"] == null ? undefined : String(fila["fd_enfermera"])}
           onAsignarEnfermera={(pid) => run(() => guardarCelda("fd_enfermera", pid, tRoot.has("tb.col.enfermera") ? tRoot("tb.col.enfermera") : t("enfermera")))}
           centro={centro}
         />

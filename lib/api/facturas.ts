@@ -3,7 +3,7 @@ import type { Paginated } from "./types";
 import { apiFetch, apiFetchPaged } from "./client";
 
 // Facturación (BE PR #39+). Tenant-scoped: pasar centroId (X-Tenant-ID) en escrituras.
-export type Factura = components["schemas"]["FacturaEntity"];
+export type Factura = components["schemas"]["FacturaEntity"] & { courtesyReasonId?: string | null; courtesyNote?: string | null }; // cmr-be #868/#870, hand-added
 // Derived per line since cmr-be #650 (not in the OpenAPI yet, copied from the real v2 answer for S243352):
 // what the active refunds took and what is still refundable (net of delivered/returned/transferred).
 export type FacturaItem = components["schemas"]["FacturaItemEntity"] & {
@@ -127,19 +127,19 @@ export interface ListFacturasParams {
   to?: string; // YYYY-MM-DD
   patientId?: string;
   context?: "general" | "consulta"; // general excluye consultas médicas; omitido = todas (valor inválido → 400)
+  // cmr-be #879, filtros-de-facturas: combinables entre sí y con fecha/centro, solo reducen resultados.
+  userId?: string; doctorId?: string; sourceId?: string; // "referido" = catálogo de medios (listMedios)
+  record?: string; // récord del paciente, coincidencia exacta
 }
 export function listFacturas(
   params: ListFacturasParams = {},
   centroId?: string,
 ): Promise<Paginated<Factura>> {
-  const { page = 1, limit = 20, q, status, from, to, patientId, context } = params;
+  const { page = 1, limit = 20, q, record, ...rest } = params;
   const sp = new URLSearchParams({ page: String(page), limit: String(limit) });
   if (q?.trim()) sp.set("q", q.trim());
-  if (status) sp.set("status", status);
-  if (from) sp.set("from", from);
-  if (to) sp.set("to", to);
-  if (patientId) sp.set("patientId", patientId);
-  if (context) sp.set("context", context);
+  if (record?.trim()) sp.set("medicalRecordNumber", record.trim());
+  for (const [k, v] of Object.entries(rest)) if (v) sp.set(k, String(v));
   return apiFetchPaged<Factura>(`/invoices?${sp.toString()}`, {}, centroId);
 }
 
@@ -147,6 +147,13 @@ export function listFacturas(
 // devuelve la misma). Trae la línea de consulta del producto del tipo_cita.
 export function facturarCita(citaId: string, centroId?: string): Promise<FacturaConItems> {
   return apiFetch<FacturaConItems>(`/invoices/appointment/${citaId}`, { method: "POST" }, centroId);
+}
+
+// «Nueva factura» (cmr-be #862): ANOTHER consultation invoice for the same visit, always a new draft (not
+// idempotent: two clicks = two invoices), tied to the appointment with isAdditional. 409
+// INVOICE_ADDITIONAL_NEEDS_MAIN (invoice.additional.needsMain) while the visit has no main invoice.
+export function nuevaFacturaAdicional(citaId: string, centroId?: string, body?: { productId?: string; notes?: string }): Promise<FacturaConItems> {
+  return apiFetch<FacturaConItems>(`/invoices/appointment/${citaId}/additional`, { method: "POST", body: JSON.stringify(body ?? {}) }, centroId);
 }
 
 // POS GENERAL: crear un borrador desde un paciente (sin cita). El catálogo será el general

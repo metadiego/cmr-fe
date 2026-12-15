@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { useTranslations } from "next-intl"
+import { useTranslations, useFormatter } from "next-intl"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { SmartPhone01Icon } from "@hugeicons/core-free-icons"
 
 import type { PatientDay, PatientKind } from "@/lib/frontdesk/patient-day"
 import type { PatientDayData } from "@/hooks/use-patient-day"
@@ -16,6 +18,10 @@ import { usePatientsPriorityFlags } from "@/hooks/use-patients-priority-flags"
 import { useFillViewportHeight } from "@/hooks/use-fill-viewport-height"
 import { PriorityFlagPill } from "@/components/clientes/priority-flags-badges"
 import { fmtHora } from "@/components/frontdesk/frontdesk-board.helpers"
+import { deskListIcon, deskListColorClass } from "@/components/desk-lists/registry"
+import { PharmacyOnlyRow } from "@/components/desk-lists/pharmacy-only-row"
+import type { DeskListView } from "@/hooks/use-desk-lists-today"
+import type { DeskListPatientEntry } from "@/lib/api/desk-lists"
 
 interface Props {
   /** The list updates itself (the day's stream is connected): a small dot before the count. */
@@ -24,6 +30,16 @@ interface Props {
   headerEnd?: React.ReactNode
   patients: PatientDay[]
   data: PatientDayData
+  /** patientId → arrivedAt (ISO), cmr-be #802: who checked themselves in via the QR today. */
+  selfCheckedIn?: Map<string, string>
+  /** cmr-be #804: active desk lists, same mini-icon treatment as selfCheckedIn — data-driven, so a
+   * row can carry one icon per list it's actually in. */
+  deskLists?: DeskListView[]
+  onDeskListsChanged?: () => void
+  /** cmr-be #805: pharmacy-only bookings for the ACTIVE desk-list filter — no board row exists for
+   * these, so they're painted after the board's own rows, from the list's own entries. */
+  pharmacyOnly?: DeskListPatientEntry[]
+  activeDeskList?: DeskListView
   kind: PatientKind
   /** The board's service filter: the selected patient's therapies show only that one (owner, 11-nov). */
   serviceFilter?: string | null
@@ -42,6 +58,11 @@ export function PatientListView({
   headerEnd,
   patients,
   data,
+  selfCheckedIn,
+  deskLists = [],
+  onDeskListsChanged,
+  pharmacyOnly = [],
+  activeDeskList,
   kind,
   serviceFilter,
   date,
@@ -53,6 +74,7 @@ export function PatientListView({
 }: Props) {
   const t = useTranslations("patientDesk")
   const tRoot = useTranslations()
+  const format = useFormatter()
   // Each patient's priority flags sit next to their record, so they show without selecting anyone.
   const flags = usePatientsPriorityFlags(
     patients.map((p) => p.patientId),
@@ -71,7 +93,7 @@ export function PatientListView({
     >
       {/* The count heads the list it counts: it follows the tab, filters and search, so it is "patients
           in this list", not the day's bookings (owner, 17-nov-2026). */}
-      <div className="flex max-h-[70vh] min-h-0 flex-col rounded-lg bg-card ring-1 ring-foreground/10 lg:max-h-none">
+      <div className="flex max-h-[70vh] min-h-0 flex-col rounded-xl border bg-card shadow-xs lg:max-h-none">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b px-3 py-2 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-2">
             {live && (
@@ -82,7 +104,7 @@ export function PatientListView({
                 </span>
               </Tooltip>
             )}
-            {t("patientsCount", { n: patients.length })}
+            {t("patientsCount", { n: patients.length + pharmacyOnly.length })}
           </span>
           {headerEnd}
         </div>
@@ -130,6 +152,25 @@ export function PatientListView({
               <div className="mb-1 flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground">
                 {p.record ? <span className="mr-0.5">#{p.record}</span> : null}
                 {p.doctorName && <span className="mr-0.5 font-medium text-foreground/80">· {p.doctorName}</span>}
+                {selfCheckedIn?.has(p.patientId) && (
+                  <Tooltip
+                    content={tRoot("selfCheckIn.arrivedIconTooltip", {
+                      time: format.dateTime(new Date(selfCheckedIn.get(p.patientId)!), "time"),
+                    })}
+                  >
+                    <HugeiconsIcon icon={SmartPhone01Icon} className="size-3 shrink-0 text-muted-foreground/60" />
+                  </Tooltip>
+                )}
+                {deskLists.map((l) => {
+                  const addedAt = l.addedAt.get(p.patientId)
+                  if (addedAt == null) return null
+                  const label = tRoot.has(l.labelKey) ? tRoot(l.labelKey) : l.slug
+                  return (
+                    <Tooltip key={l.slug} content={tRoot("deskLists.sinceTooltip", { label, time: format.dateTime(new Date(addedAt), "time") })}>
+                      <HugeiconsIcon icon={deskListIcon(l.icon)} className={cn("size-3 shrink-0", deskListColorClass(l.color))} />
+                    </Tooltip>
+                  )
+                })}
                 {(flags.byPatient.get(p.patientId) ?? []).map((f) => (
                   <PriorityFlagPill
                     key={f.slug}
@@ -143,9 +184,19 @@ export function PatientListView({
             </button>
           </li>
         ))}
+        {activeDeskList &&
+          pharmacyOnly.map((entry) => (
+            <PharmacyOnlyRow
+              key={entry.patientId}
+              entry={entry}
+              list={activeDeskList}
+              center={centerId}
+              onCancelled={() => onDeskListsChanged?.()}
+            />
+          ))}
         </ul>
       </div>
-      <div className="min-w-0 overflow-y-auto rounded-lg bg-card p-4 ring-1 ring-foreground/10">
+      <div className="min-w-0 overflow-y-auto rounded-xl border bg-card shadow-xs p-4">
         {selected ? (
           <PatientDetail
             key={selected.patientId}
@@ -158,6 +209,8 @@ export function PatientListView({
             onSchedule={onSchedule}
             onScheduleConsultation={onScheduleConsultation}
             onFlagsChange={() => flags.reload(selected.patientId)}
+            deskLists={deskLists}
+            onDeskListsChanged={onDeskListsChanged}
           />
         ) : (
           <p className="py-16 text-center text-sm text-muted-foreground">

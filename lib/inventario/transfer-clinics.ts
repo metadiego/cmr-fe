@@ -30,3 +30,11 @@ export function canReceiveTransfer(
 ): boolean {
   return transfer.status === "pendiente" && receivable.includes(transfer.destinationClinicId);
 }
+
+/** Whether the person can resolve an `en_observacion` transfer: same rule, destination clinic (cmr-be #818). */
+export function canResolveTransfer(
+  transfer: { status: string; destinationClinicId: string },
+  receivable: readonly string[],
+): boolean {
+  return transfer.status === "en_observacion" && receivable.includes(transfer.destinationClinicId);
+}

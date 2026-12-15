@@ -17,7 +17,6 @@ export function StatusCountButton({
   return (
     <Button
       variant="outline"
-      size="sm"
       className="gap-1.5"
       aria-label={label}
       title={label}

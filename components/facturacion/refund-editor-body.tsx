@@ -17,6 +17,7 @@ import {
 } from "@/lib/api/refund-detail";
 import type { FormaPago } from "@/lib/api/facturas";
 import { reassignOptions, staffName, type StaffOption } from "@/lib/facturacion/reassign-user-missing";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 import { getCashPastDayCheck, type CashPastDayCheck } from "@/lib/api/caja";
 import { toastError } from "@/lib/api/errors";
 import { Button } from "@/components/ui/button";
@@ -26,7 +27,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { DatePicker } from "@/components/ui/date-picker";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RefundLinesEditor, lineKey, type LineState } from "@/components/facturacion/refund-lines-editor";
 import { RefundReimbursementsEditor, type ReimbursementLine } from "@/components/facturacion/refund-reimbursements-editor";
 
@@ -198,7 +199,12 @@ export function RefundEditorBody({
             <Select value={userId} onValueChange={setUserId}>
               <SelectTrigger size="sm" className="w-full"><SelectValue placeholder={t("atendidoPor")} /></SelectTrigger>
               <SelectContent>
-                {reassignOptions(staff, detail.userId).map((p) => <SelectItem key={p.id} value={p.id}>{staffName(p) || p.id}</SelectItem>)}
+                <StaffSelectItems
+                  items={reassignOptions(staff, detail.userId)}
+                  value={(p) => p.id}
+                  label={(p) => staffName(p) || p.id}
+                  current={{ value: detail.userId, label: detail.userName || detail.userId }}
+                />
               </SelectContent>
             </Select>
           </div>

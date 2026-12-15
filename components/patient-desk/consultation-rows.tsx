@@ -88,7 +88,7 @@ export function ConsultationRows({
       : undefined
 
   return (
-    <section className="overflow-hidden rounded-lg ring-1 ring-foreground/10">
+    <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
       <header className="flex h-10 items-center gap-2 border-b bg-muted/40 px-3">
         <span
           className="size-2.5 rounded-full"
@@ -115,7 +115,7 @@ export function ConsultationRows({
                 <span key={row.id} className="flex items-center gap-1">
                   {nombreVitales && (
                     <span
-                      className="inline-flex items-center gap-1 rounded-full bg-card px-2 py-0.5 text-[11px] font-medium text-muted-foreground ring-1 ring-foreground/10"
+                      className="inline-flex items-center gap-1 rounded-full bg-card px-2 py-0.5 text-[11px] font-medium text-muted-foreground border"
                       title={t("vitalsBy", { name: nombreVitales })}
                     >
                       <HugeiconsIcon icon={Stethoscope02Icon} className="size-3" />

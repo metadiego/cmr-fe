@@ -14,7 +14,7 @@ export function Section({
 }) {
   return (
     <section className="space-y-3">
-      <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+      <h3 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
         {icon ? <HugeiconsIcon icon={icon} strokeWidth={2} className="size-3.5" /> : null}
         {title}
       </h3>

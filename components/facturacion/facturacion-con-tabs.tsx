@@ -9,6 +9,7 @@ import { DevolucionesListView } from "@/components/facturacion/devoluciones-list
 import { CuadreCaja } from "@/components/caja/cuadre-caja";
 import { CuadreTotal } from "@/components/caja/cuadre-total";
 import { EstadisticasDiariasView } from "@/components/reportes/estadisticas-diarias-view";
+import { ServiceBalanceView } from "@/components/reports/service-balance/service-balance-view";
 import { useTabRoute } from "@/hooks/use-tab-route";
 import { useCan } from "@/hooks/use-can";
 import { puedeVerCuadreTotal } from "@/lib/caja/cuadre-total";
@@ -28,6 +29,8 @@ export function FacturacionConTabs({ contexto }: { contexto: "general" | "consul
   // Cuadre total: solo gerencia (caja.read + caja.ver_todos) y solo general — no es de una sola
   // división (handoff cuadre-unico-del-dia). El BE también lo exige (403 sin caja.ver_todos): esto
   // es solo para no mostrar una pestaña que el usuario no puede abrir, no el permiso real.
+  // Saldo de servicios: General only, with its own permission (the BE enforces it too).
+  const puedeSaldo = contexto === "general" && can("reports.service_balance.read");
   const puedeTotal = contexto === "general" && puedeVerCuadreTotal({ leer: can("caja.read"), verTodos: can("caja.ver_todos") });
 
   return (
@@ -41,6 +44,7 @@ export function FacturacionConTabs({ contexto }: { contexto: "general" | "consul
             <TabsTrigger value="returns">{t("devoluciones")}</TabsTrigger>
             <TabsTrigger value="cash">{t("caja")}</TabsTrigger>
             {contexto === "general" && <TabsTrigger value="stats">{t("estadisticas")}</TabsTrigger>}
+            {puedeSaldo && <TabsTrigger value="service-balance">{t("serviceBalance")}</TabsTrigger>}
             {puedeTotal && <TabsTrigger value="total">{t("cuadreTotal")}</TabsTrigger>}
           </TabsList>
         }
@@ -57,6 +61,11 @@ export function FacturacionConTabs({ contexto }: { contexto: "general" | "consul
       {contexto === "general" && (
         <TabsContent value="stats">
           <EstadisticasDiariasView />
+        </TabsContent>
+      )}
+      {puedeSaldo && (
+        <TabsContent value="service-balance">
+          <ServiceBalanceView />
         </TabsContent>
       )}
       {puedeTotal && (

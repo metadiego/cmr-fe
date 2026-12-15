@@ -52,7 +52,7 @@ const DEBT = {
   // helpers moved to lib/facturacion/line-quantity.ts, tested there instead of living inline.
   // 18-nov-2026: 1305 → 1297 — the receipt preview left the editor grid for a header drawer
   // (components/facturacion/receipt-preview-sheet.tsx).
-  "app/(app)/billing/invoices/[id]/page.tsx": 1291,
+  "app/(app)/billing/invoices/[id]/page.tsx": 1233,
   // 17-nov-2026: 1048 → 1046 — the product sheet moved onto the standard FormSheet shell (kit Field,
   // useDialogForm, useSubmit); the local Field and canSubmit went.
   // 20-nov-2026: 1046 → 1020 — Toggle/CatalogSelect moved to producto-form-controls.tsx, making room
@@ -61,13 +61,9 @@ const DEBT = {
   // 17-nov-2026: 700 → 681 — the delete AlertDialog became a useConfirm prompt (standard form kit);
   // the stray blank line after </aside> went, and the delete confirm gained `destructive: true` (net 0).
   "components/configuracion/menu-editor.tsx": 681,
-  // 07-oct-2026: bajado de 686 a 661 — Field/Toggle/GrupoSelect (genéricos, sin lógica de dominio)
-  // se extrajeron a components/servicios/servicio-form-fields.tsx para hacerle lugar al toggle de
-  // allowSessionFixWithoutPackage sin tocar el ceiling. Ver HANDOFF-sesiones-sin-paquete-listo.md.
-  // 17-nov-2026: 661 → 614 — the service sheet moved onto the standard FormSheet shell (kit Field,
-  // useDialogForm, useSubmit, useConfirm for "apply to all centers"); local canSubmit and the
-  // hand-built confirm went.
-  "components/servicios/servicios-admin.tsx": 614,
+  // 08-dec-2026: 614 → gone — ServicioForm (the whole alta/edición dialog) moved to
+  // components/servicios/servicio-form.tsx to make room for the "incluye el servicio" field
+  // (cmr-be #855) without growing the ceiling; what is left is under the general CEILING already.
   // 10-nov-2026: 642 → 618 — Campo/CopiableCampo moved to components/auditoria/audit-fields.tsx.
   // 10-nov-2026: 618 → 567 — the detail panel moved to components/auditoria/audit-detail-sheet.tsx
   // (merge of the Claude connector "via" branch with main's entity filter).
@@ -78,7 +74,9 @@ const DEBT = {
   "components/auditoria/auditoria-log.tsx": 480,
   // 16-nov-2026: 550 → 480 — moved onto the standard FormSheet shell (kit Field, useSubmit, useDialogForm);
   // the required/blocked checks live in lib/pacientes/patient-form-missing.ts.
-  "components/clientes/paciente-form-sheet.tsx": 480,
+  // 9-dec-2026: 480 → 445 — the record-number check moved to hooks/use-record-number-check.ts and the
+  // duplicate guard lives in hooks/use-duplicate-check.ts + duplicate-guard-panel.tsx.
+  "components/clientes/paciente-form-sheet.tsx": 445,
   // 20-oct-2026: first entry for this file — same EHR-gate wiring as above, in both CentroSheet and
   // CentroSheetV2 (the classic and beta day views share this file). Admitted debt, not a silent bump.
   "components/agenda/dia-view.tsx": 605,

@@ -4,6 +4,9 @@ export type ConfirmOptions = {
   confirmLabel?: string;
   cancelLabel?: string;
   destructive?: boolean;
+  // Amber styling + warning icon instead of the plain dialog — a non-blocking warning the user
+  // must still read before either button fires (never a toast that closes on its own).
+  tone?: "warning";
 };
 
 type Pending = { options: ConfirmOptions; resolve: (ok: boolean) => void };

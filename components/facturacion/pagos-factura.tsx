@@ -151,11 +151,13 @@ export function PagosFactura({
 
       {reasignar?.id && (
         <ReassignUserDialog
+          picker="seller"
           open={!!reasignar}
           onOpenChange={(v) => !v && setReasignar(null)}
           recordId={reasignar.id}
           description={`${formaPagoLabel(tRoot, formas.find((f) => f.id === reasignar.paymentMethodId)?.slug, reasignar.formaPagoNombre ?? reasignar.paymentMethodName)} · ${money(reasignar.amount)}`}
           currentUserId={reasignar.userId}
+          currentUserName={reasignar.userName}
           centerId={centro}
           save={(userId) => reassignPaymentUser(id, reasignar.id!, userId, centro)}
           onDone={() => void run(async () => {})}

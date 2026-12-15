@@ -7,7 +7,7 @@ import {
   getCambiosProtocolo,
   type CambioProtocoloHistorial,
 } from "@/lib/api/protocol-change"
-import { listMedicos, type MedicoOpcion } from "@/lib/api/facturacion-config"
+import { listStaffByFunction, type PersonalEnAlcance } from "@/lib/api/personal"
 import { parseDayUTC } from "@/lib/format/fecha"
 import { money } from "@/lib/caja/totales"
 import { signedMoney } from "@/lib/pacientes/protocol-change-simulation"
@@ -39,8 +39,8 @@ export function FichaCambioProtocolo({
   const historial = histRes.state.kind === "ok" ? histRes.state.data : []
 
   // Doctor name (the history carries the doctor id; it may be null → shown as «—»).
-  const medRes = useResource<MedicoOpcion[]>(
-    () => listMedicos(centro ?? undefined),
+  const medRes = useResource<PersonalEnAlcance[]>(
+    () => listStaffByFunction("doctor", centro ?? undefined),
     [centro]
   )
   const medById = React.useMemo(() => {

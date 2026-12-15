@@ -18,11 +18,16 @@ export function PatientPickerWithCreate({
   value,
   onChange,
   centerIds,
+  defaultCentro,
 }: {
   id?: string;
   value: Paciente | null;
   onChange: (p: Paciente | null) => void;
   centerIds?: string[];
+  /** The center a brand-new patient should default to (the appointment being booked), passed
+   * straight through to PacienteFormSheet. See its own doc for why this can differ from the
+   * session's active center. */
+  defaultCentro?: string;
 }) {
   const t = useTranslations("appointmentsBooking.whosCalling");
   const [newOpen, setNewOpen] = React.useState(false);
@@ -44,6 +49,7 @@ export function PatientPickerWithCreate({
           <PacienteFormSheet
             open
             onOpenChange={setNewOpen}
+            defaultCentro={defaultCentro}
             onSaved={(saved) => {
               setNewOpen(false);
               onChange(saved);

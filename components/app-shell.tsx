@@ -33,6 +33,7 @@ import { useHasCustomBackground } from "@/components/presentation-provider";
 import { cn } from "@/lib/utils";
 import { PageTitleInShellContext } from "@/components/ui/page";
 import { ShellCrumbProvider, type ShellCrumbValue } from "@/components/shell-crumb";
+import { CenterAccessGate } from "@/components/center-access-gate";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
@@ -48,7 +49,9 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 // `/print` ES el documento de impresión (recibo, como el print.php del legado): con rail+header
 // alrededor, el navegador tenía que ocultarlos a la hora de imprimir (truco frágil, distinto
 // Chrome/Firefox); sin chrome que ocultar, el documento es SOLO el recibo desde el principio.
-const BARE_PREFIXES = ["/login", "/auth", "/pending", "/print"];
+// `/check-in` is the public self check-in page (cmr-be #798): a patient opens it from a QR, no
+// session at all — the rail/header would try (and fail) to resolve a logged-in user's /auth/me.
+const BARE_PREFIXES = ["/login", "/auth", "/pending", "/print", "/check-in"];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -148,9 +151,11 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
       <LocaleSync />
       <SidebarProvider open={pinnedOpen || peeking} onOpenChange={togglePinned}>
         <AppSidebar onHoverChange={setPeeking} />
-        <ShellBody sectionTitle={sectionTitle} sectionHref={sectionHref} crumb={crumb?.label} session={session} sinPerfil={sinPerfil} onCollapseRequest={collapseNow}>
+        <ShellBody sectionTitle={sectionTitle} sectionHref={sectionHref} crumb={crumb?.label} crumbParents={crumb?.parents} session={session} sinPerfil={sinPerfil} onCollapseRequest={collapseNow}>
           <ShellCrumbProvider onChange={setCrumb}>
-            <PageTitleInShellContext.Provider value={titleInShell}>{children}</PageTitleInShellContext.Provider>
+            <PageTitleInShellContext.Provider value={titleInShell}>
+              <CenterAccessGate>{children}</CenterAccessGate>
+            </PageTitleInShellContext.Provider>
           </ShellCrumbProvider>
         </ShellBody>
       </SidebarProvider>
@@ -167,6 +172,7 @@ function ShellBody({
   sectionTitle,
   sectionHref,
   crumb,
+  crumbParents,
   session,
   sinPerfil,
   onCollapseRequest,
@@ -175,6 +181,7 @@ function ShellBody({
   sectionTitle: string;
   sectionHref?: string;
   crumb?: string | null;
+  crumbParents?: { label: string; href: string }[];
   session: unknown;
   sinPerfil?: boolean;
   onCollapseRequest: () => void;
@@ -205,6 +212,18 @@ function ShellBody({
             >
               {sectionTitle}
             </Link>
+            {crumb &&
+              crumbParents?.map((p) => (
+                <React.Fragment key={p.href}>
+                  <HugeiconsIcon icon={ArrowRight01Icon} className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                  <Link
+                    href={p.href}
+                    className="shrink-0 font-medium text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
+                  >
+                    {p.label}
+                  </Link>
+                </React.Fragment>
+              ))}
             {crumb && (
               <>
                 <HugeiconsIcon icon={ArrowRight01Icon} className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
@@ -230,8 +249,9 @@ function ShellBody({
           apariencia-personal-restaurar-y-bloqueo-de-centro-handoff.md. */}
       <main
         className={cn(
-          "flex-1 p-6",
-          hasCustomBackground ? "bg-muted/75 backdrop-blur-sm" : "bg-muted",
+          // min-w-0: a wide table scrolls inside its card instead of widening the page.
+          "min-w-0 flex-1 p-6",
+          hasCustomBackground ? "bg-muted/75 backdrop-blur-sm" : "bg-background",
         )}
         onPointerDownCapture={colapsarAlInteractuar}
       >

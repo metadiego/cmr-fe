@@ -66,13 +66,20 @@ export function addItem(items: EditableItem[], date: string): EditableItem[] {
 
 /**
  * The time a row whose date changed should take on `day`: its own time when that slot is free, else
- * the day's first free time, else its own time unchanged (the status then shows full or closed).
+ * the day's first free time. With nothing free, a FULL slot is still bookable (the BE overbooks and
+ * warns, «therapies.full»): its own time if that one is full, else the first full one, so the row
+ * shows the overbook warning instead of landing on a closed or past hour that blocks «Agendar»
+ * (Bayamón, 2-dec-2026: every hour full and the default 09:00 already gone). Nothing bookable at all:
+ * its own time unchanged (the status then shows closed).
  */
 export function fittedTime(day: DaySlots | null, current: string): string {
   const cur = normalizeTime(current);
-  const free = (day?.slots ?? []).filter((s) => s.state !== "unavailable" && s.free > 0);
+  const bookable = (day?.slots ?? []).filter((s) => s.state !== "unavailable");
+  const free = bookable.filter((s) => s.free > 0);
   if (free.some((s) => normalizeTime(s.time) === cur)) return cur;
-  return free.length ? normalizeTime(free[0].time) : cur;
+  if (free.length) return normalizeTime(free[0].time);
+  if (bookable.some((s) => normalizeTime(s.time) === cur)) return cur;
+  return bookable.length ? normalizeTime(bookable[0].time) : cur;
 }
 
 /**

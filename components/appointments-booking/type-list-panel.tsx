@@ -23,7 +23,12 @@ import { getBookingHolidays } from "@/lib/api/festivos";
 import { inDaysPR, todayPR } from "@/lib/format/fecha";
 import { ErrorState, Panel } from "@/components/kit/panel";
 import { LoadingRegion } from "@/components/kit/skeletons";
+import { bookableBalanceParts, leftCount } from "@/lib/agenda/service-balance";
 import { Skeleton } from "@/components/ui/skeleton";
+
+// What is LEFT (bought − used), never minus what is booked (owner 1-dec-2026, Bayamón 85851).
+const leftOf = (b: { bought: number; booked: number; bookable: number } | undefined) =>
+  b ? leftCount(bookableBalanceParts(b.bought, b.booked, b.bookable)) : 0;
 
 // "What are we booking?": a searchable list (accent- and case-insensitive) of the medical appointment
 // types and the center's services, each row with its next free time. With a patient chosen, the booking
@@ -174,7 +179,7 @@ export function TypeListPanel({
             ) : (
               groups.map((g) => (
                 <div key={g.key} className="flex flex-col gap-1.5">
-                  <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  <h3 className="text-xs font-medium text-muted-foreground">
                     {groupLabel[g.key]}
                   </h3>
                   {g.key === "patientServices" && servicesView === "fail" ? (
@@ -212,7 +217,8 @@ export function TypeListPanel({
                           type={x}
                           center={center}
                           holidays={holidays}
-                          sessionsLeft={patientMode && x.kind === "service" ? (bookable?.get(x.id)?.bookable ?? 0) : 0}
+                          sessionsLeft={patientMode && x.kind === "service" ? leftOf(bookable?.get(x.id)) : 0}
+                          sessionsBooked={patientMode && x.kind === "service" ? (bookable?.get(x.id)?.booked ?? 0) : 0}
                           otherCenters={patientMode && x.kind === "service" ? otherCentersOf(x.id) : undefined}
                           onPick={onPick}
                         />

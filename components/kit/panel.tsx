@@ -27,7 +27,7 @@ export function Panel({
       {(title || actions) && (
         <header className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b px-5 py-2.5">
           <div className="min-w-0">
-            {title && <h2 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">{title}</h2>}
+            {title && <h2 className="text-sm font-semibold text-foreground">{title}</h2>}
             {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
           </div>
           {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
@@ -51,10 +51,10 @@ export function RecordTable({
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
-        <thead className="bg-muted/40">
-          <tr className="text-[11px] tracking-wide text-muted-foreground uppercase">{head}</tr>
+        <thead className="border-b">
+          <tr className="text-[13px] font-semibold text-foreground">{head}</tr>
         </thead>
-        <tbody className="divide-y">{children}</tbody>
+        <tbody className="divide-y divide-border/70">{children}</tbody>
         {foot && <tfoot className="border-t-2">{foot}</tfoot>}
       </table>
     </div>
@@ -77,18 +77,39 @@ export function Td({ children, className, colSpan }: { children?: React.ReactNod
   );
 }
 
-// Numbers divided by hairlines. Pulled 1px right/down under the Panel's `overflow-hidden` so the outer
-// cells' rules do not double the panel border.
-export function StatGrid({ children, cols = 4 }: { children: React.ReactNode; cols?: 3 | 4 | 5 }) {
+// A row of numbers, two looks. "cells" (default): one card divided by hairlines, for numbers inside a
+// Panel; pulled 1px right/down under the Panel's `overflow-hidden` so the outer cells' rules do not
+// double the panel border. "cards": standalone, one card per number with a label row (and an optional
+// icon) over the value; used on its own, never inside a Panel.
+const StatLook = React.createContext<"cells" | "cards">("cells");
+
+export function StatGrid({
+  children,
+  cols = 4,
+  variant = "cells",
+}: {
+  children: React.ReactNode;
+  cols?: 3 | 4 | 5 | 6;
+  variant?: "cells" | "cards";
+}) {
   return (
-    <div
-      className={cn(
-        "-mr-px -mb-px grid grid-cols-2",
-        cols === 4 ? "sm:grid-cols-4" : cols === 5 ? "sm:grid-cols-3 lg:grid-cols-5" : "sm:grid-cols-3",
-      )}
-    >
-      {children}
-    </div>
+    <StatLook.Provider value={variant}>
+      <div
+        className={cn(
+          "grid grid-cols-2",
+          variant === "cards" ? "gap-3 lg:gap-4" : "-mr-px -mb-px",
+          cols === 4
+            ? "sm:grid-cols-4"
+            : cols === 5
+              ? "sm:grid-cols-3 lg:grid-cols-5"
+              : cols === 6
+                ? "sm:grid-cols-3 lg:grid-cols-6"
+                : "sm:grid-cols-3",
+        )}
+      >
+        {children}
+      </div>
+    </StatLook.Provider>
   );
 }
 
@@ -97,25 +118,42 @@ export function Stat({
   value,
   hint,
   tone,
+  icon,
 }: {
   label: string;
   value: React.ReactNode;
   hint?: React.ReactNode;
   tone?: "primary" | "danger" | "muted";
+  /** "cards" look only: a small icon at the right of the label row. */
+  icon?: React.ReactNode;
 }) {
-  return (
-    <div className="min-w-0 border-r border-b px-5 py-4">
-      <div className="truncate text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{label}</div>
-      <div
-        className={cn(
-          "mt-1 truncate text-xl font-semibold tabular-nums",
-          tone === "primary" && "text-primary",
-          tone === "danger" && "text-destructive",
-          tone === "muted" && "text-muted-foreground",
-        )}
-      >
-        {value}
+  const look = React.useContext(StatLook);
+  const valueTone = cn(
+    tone === "primary" && "text-primary",
+    tone === "danger" && "text-destructive",
+    tone === "muted" && "text-muted-foreground",
+  );
+  if (look === "cards")
+    return (
+      <div className="min-w-0 rounded-xl border bg-card shadow-xs">
+        <div className="flex h-11 items-center justify-between gap-2 border-b px-5">
+          <span className="truncate text-xs font-medium text-muted-foreground">{label}</span>
+          {icon && (
+            <span className="grid size-7 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground [&_svg]:size-4">
+              {icon}
+            </span>
+          )}
+        </div>
+        <div className="px-5 pt-3.5 pb-4">
+          <div className={cn("truncate text-3xl font-semibold tracking-tight tabular-nums", valueTone)}>{value}</div>
+          {hint && <div className="mt-1 truncate text-sm text-muted-foreground">{hint}</div>}
+        </div>
       </div>
+    );
+  return (
+    <div className="min-w-0 border-r border-b px-5 py-3">
+      <div className="truncate text-xs font-medium text-muted-foreground">{label}</div>
+      <div className={cn("mt-0.5 truncate text-xl font-semibold tracking-tight tabular-nums", valueTone)}>{value}</div>
       {hint && <div className="mt-0.5 truncate text-xs text-muted-foreground">{hint}</div>}
     </div>
   );

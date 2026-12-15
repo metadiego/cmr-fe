@@ -30,10 +30,15 @@ export const NAV_MANIFEST: NavRoute[] = [
   { path: "/patients/legacy-availability/preparation", labelKey: "nav.preparacionLegado" },
   // Comunicaciones
   { path: "/communications", labelKey: "nav.comunicaciones" },
+  // Capturas de una operadora (cmr-be #892, handoff-callcenter-marypili-y-capturas.md §3): gated on
+  // patients.read, not callcenter.read — an admin registers it from the menu editor when ready.
+  { path: "/communications/callcenter/captures", labelKey: "nav.callcenterCaptures" },
   // Facturación → Billing (route-reorg Phase 1)
   { path: "/billing/invoices", labelKey: "nav.facturacion" },
   { path: "/billing/invoices/new", labelKey: "nav.facturacion_general" },
   { path: "/configuration/billing-groups", labelKey: "nav.gruposFacturacion" },
+  { path: "/configuration/courtesy-reasons", labelKey: "nav.motivosCortesia" },
+  { path: "/reports/courtesy", labelKey: "nav.reporteCortesias" },
   { path: "/reports/supply-consumption", labelKey: "nav.consumoInsumos" },
   { path: "/reports/sales-by-group", labelKey: "nav.ventasPorGrupo" },
   { path: "/reports/sales-by-user", labelKey: "nav.ventasPorUsuario" },
@@ -76,13 +81,16 @@ export const NAV_MANIFEST: NavRoute[] = [
   { path: "/configuration/menu", labelKey: "nav.menuEditor" },
   { path: "/configuration/nursing-panel", labelKey: "nav.panelEnfermeriaConfig" },
   { path: "/configuration/nursing-statuses", labelKey: "nav.nurseStatusTypes" },
+  { path: "/configuration/desk-lists", labelKey: "nav.deskLists" },
+  { path: "/configuration/alert-types", labelKey: "nav.alertTypes" },
+  { path: "/configuration/functions", labelKey: "nav.functions" },
   { path: "/configuration/patient-fields", labelKey: "nav.datosPaciente" },
   { path: "/configuration/agenda-rules", labelKey: "nav.agendaRules" },
   { path: "/configuration/audit", labelKey: "nav.auditoria" },
   { path: "/admin", labelKey: "nav.admin" },
   { path: "/configuration/preferences/appearance", labelKey: "nav.appearance" },
   { path: "/configuration/board-modules", labelKey: "nav.tableroModulos" },
-  { path: "/configuration/scheduling-bridge", labelKey: "nav.schedulingBridge" },
   { path: "/configuration/cash-count-mode", labelKey: "nav.cashCountMode" },
   { path: "/configuration/inventory-backdate", labelKey: "nav.inventoryBackdate" },
+  { path: "/configuration/sms", labelKey: "nav.smsSettings" },
 ];

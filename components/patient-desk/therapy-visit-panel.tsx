@@ -83,7 +83,7 @@ export function TherapyVisitPanel({
     <>
       {others.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">{t("addTherapy")}</p>
+          <p className="text-xs font-medium text-muted-foreground">{t("addTherapy")}</p>
           <TherapyAddList services={others} disabled={disabled} onAdd={onToggle} />
         </div>
       )}
@@ -123,7 +123,7 @@ export function TherapyVisitPanel({
 /** «1 · La visita» / «2 · Las fechas»: what each side of the form is for. */
 export function StepLabel({ n, children }: { n: number; children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+    <p className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
       <span className="grid size-[18px] place-items-center rounded-full bg-foreground text-[10px] tracking-normal text-background">
         {n}
       </span>

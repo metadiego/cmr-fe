@@ -56,6 +56,8 @@ const NOT_SURFACED_ROUTES = new Set([
   // Estadísticas diarias: vive SOLO como pestaña de Facturación general (owner, 09-oct-2026) — nunca
   // un ítem de Reportes aparte.
   "/reports/daily",
+  // Saldo de servicios: a tab of Facturación general (owner, 9-dec-2026), not an Analítica item.
+  "/reports/service-balance",
 ]);
 
 export function buildNavGroups(

@@ -19,7 +19,6 @@ import { RbacGrid } from "@/components/admin/rbac-grid"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
-import { Checkbox } from "@/components/ui/checkbox"
 import {
   TableBody,
   TableCell,
@@ -230,7 +229,6 @@ function EditRoleDialog({
     () => ({
       nombre: role?.name ?? "",
       descripcion: role?.description ?? "",
-      todosLosCentros: !!role?.allCenters,
     }),
     open,
     role?.id,
@@ -244,7 +242,6 @@ function EditRoleDialog({
       await updateRole(role.id, {
         name: form.nombre.trim(),
         description: form.descripcion.trim() || undefined,
-        allCenters: form.todosLosCentros,
       })
     },
     {
@@ -267,10 +264,8 @@ function EditRoleDialog({
       size="md"
       title={t("editTitle")}
       description={role?.slug}
-      // Saving may untick "all centers" and take multi-center access from everyone holding the role:
-      // Enter never fires it, only the button.
-      onSubmit={() => {}}
-      actions={[{ label: t("save"), onClick: () => submit() }]}
+      onSubmit={() => submit()}
+      submitLabel={t("save")}
       submitting={submitting}
       submittingLabel={t("saving")}
       cancelLabel={tc("cancel")}
@@ -290,18 +285,6 @@ function EditRoleDialog({
           onChange={(e) => update({ descripcion: e.target.value })}
         />
       </Field>
-      {/* Multi-center role: whoever gets it inherits it; assigned globally (no centerId). */}
-      <label className="flex items-start gap-2">
-        <Checkbox
-          checked={form.todosLosCentros}
-          onCheckedChange={(v) => update({ todosLosCentros: v === true })}
-          className="mt-0.5"
-        />
-        <span>
-          <span className="text-sm font-medium">{t("todosLosCentros")}</span>
-          <span className="block text-xs text-muted-foreground">{t("todosLosCentrosAyuda")}</span>
-        </span>
-      </label>
     </FormDialog>
   )
 }

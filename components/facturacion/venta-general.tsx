@@ -10,7 +10,8 @@ import { toast } from "sonner";
 
 import { buscarPaciente, crearFactura, type PacienteBusqueda } from "@/lib/api/facturas";
 import { listTiposPrecio, type TipoPrecio } from "@/lib/api/precios";
-import { listMedicos, listMedios, type MedicoOpcion, type MedioFacturacion } from "@/lib/api/facturacion-config";
+import { listMedios, type MedioFacturacion } from "@/lib/api/facturacion-config";
+import { listStaffByFunction, type PersonalEnAlcance } from "@/lib/api/personal";
 import { apiErrorMessage } from "@/lib/api/errors";
 import { useResource } from "@/hooks/use-resource";
 import { useCentroGate } from "@/hooks/use-centro-gate";
@@ -30,6 +31,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 
 // Owner, 14-oct-2026: the patient picker does not offer «facturar a terceros o empresa».
 const SHOW_BILL_TO_THIRD_PARTY = false;
@@ -37,18 +39,22 @@ const SHOW_BILL_TO_THIRD_PARTY = false;
 // Facturación GENERAL — punto de entrada propio (doc §5). GATE de centro (handoff picker):
 // multi-tenant → si el admin puede ver >1 centro y no hay uno válido activo, EXIGE elegir centro
 // antes del finder, y ese centro va como X-Tenant-ID en TODA la sesión de factura (finder, crear,
-// y el editor lo hereda por ?centro=). 1 centro → auto. Consultas usará el mismo picker luego.
-export function VentaGeneral() {
+// y el editor lo hereda por ?centro=). 1 centro → auto. `contexto="consulta"` (handoff
+// nueva-factura-de-consulta): mismo finder, crea el borrador con `context: 'consulta'` — el editor ya
+// decide catálogo/caja por el `context` de la factura (isConsultationInvoice), sin cambio ahí.
+export function VentaGeneral({ contexto = "general" }: { contexto?: "general" | "consulta" }) {
+  const esConsulta = contexto === "consulta";
   const t = useTranslations("facturacion.general");
   const tList = useTranslations("facturacionList");
   const router = useRouter();
   const gate = useCentroGate();
+  const listaHref = esConsulta ? "/billing/consultations" : "/billing/invoices";
 
   return (
     <PageContainer>
-      {/* Way back = the top bar's breadcrumb ("Facturación general › Nueva venta"), not an in-page link. */}
-      <ShellCrumb label={tList("nuevaVenta")} replacesTitle />
-      <PageHeader title={t("title")} description={t("help")} />
+      {/* Way back = the top bar's breadcrumb, not an in-page link. */}
+      <ShellCrumb label={esConsulta ? tList("nuevaFacturaConsulta") : tList("nuevaVenta")} replacesTitle />
+      <PageHeader title={esConsulta ? t("titleConsulta") : t("title")} description={esConsulta ? t("helpConsulta") : t("help")} />
 
       {gate.cargando ? (
         <FinderSkeleton />
@@ -56,17 +62,17 @@ export function VentaGeneral() {
         <p className="text-sm text-muted-foreground">{t("sinCentro")}</p>
       ) : gate.necesitaPicker ? (
         // Elegir centro → SIEMPRE la lista de ese centro (nunca directo a crear).
-        // Crear solo desde la lista con "Nueva venta".
-        <CentroPicker centros={gate.centros} onPick={(id) => router.push(`/billing/invoices?centro=${id}`)} />
+        <CentroPicker centros={gate.centros} onPick={(id) => router.push(`${listaHref}?centro=${id}`)} />
       ) : (
-        <Finder centro={gate.centro} />
+        <Finder centro={gate.centro} contexto={contexto} listaHref={listaHref} />
       )}
     </PageContainer>
   );
 }
 
 // El finder + creación. TODO usa `centro` como X-Tenant-ID (no el selector global del header).
-function Finder({ centro }: { centro?: string }) {
+function Finder({ centro, contexto, listaHref }: { centro?: string; contexto: "general" | "consulta"; listaHref: string }) {
+  const esConsulta = contexto === "consulta";
   const t = useTranslations("facturacion.general");
   const tc = useTranslations("common");
   const router = useRouter();
@@ -95,7 +101,7 @@ function Finder({ centro }: { centro?: string }) {
   const listas = (listasRes.state.kind === "ok" ? listasRes.state.data : []).filter((l) => l.active !== false);
   const defaultId = (listas.find((l) => l.isDefault) ?? listas.find((l) => l.slug === "regular"))?.id ?? "";
   const listaSel = tipoPrecioId || defaultId;
-  const medicosRes = useResource<MedicoOpcion[]>(() => listMedicos(centro), [centro]);
+  const medicosRes = useResource<PersonalEnAlcance[]>(() => listStaffByFunction("doctor", centro), [centro]);
   const medicos = medicosRes.state.kind === "ok" ? medicosRes.state.data : [];
   // The patient's doctor shows even when retired or from another center (not among the active ones).
   const doctorExtra = patientDoctorOption(medicos.map((m) => m.id), sel, centro);
@@ -123,6 +129,7 @@ function Finder({ centro }: { centro?: string }) {
       const f = await crearFactura(
         {
           patientId: sel.id,
+          ...(esConsulta ? { context: "consulta" } : {}),
           ...(listaSel ? { priceTypeId: listaSel } : {}),
           ...(medicoId ? { doctorId: medicoId } : {}),
           ...(medioId ? { sourceId: medioId } : {}),
@@ -208,15 +215,25 @@ function Finder({ centro }: { centro?: string }) {
               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="__none__">{t("sinMedico")}</SelectItem>
-                {doctorExtra && (
-                  <SelectItem value={doctorExtra.id}>
-                    {doctorExtra.name}
-                    <Badge variant="warning" className="ml-2">
-                      {doctorExtra.mark.kind === "retired" ? t("doctorRetired") : doctorExtra.mark.center || t("doctorOtherCenter")}
-                    </Badge>
-                  </SelectItem>
-                )}
-                {medicos.map((m) => <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)}
+                <StaffSelectItems
+                  items={medicos}
+                  value={(m) => m.id}
+                  label={(m) => m.name}
+                  afterOtherItems
+                  current={
+                    doctorExtra && {
+                      value: doctorExtra.id,
+                      label: (
+                        <>
+                          {doctorExtra.name}
+                          <Badge variant="warning" className="ml-2">
+                            {doctorExtra.mark.kind === "retired" ? t("doctorRetired") : doctorExtra.mark.center || t("doctorOtherCenter")}
+                          </Badge>
+                        </>
+                      ),
+                    }
+                  }
+                />
               </SelectContent>
             </Select>
           </label>
@@ -270,10 +287,10 @@ function Finder({ centro }: { centro?: string }) {
 
       <div className="flex gap-2">
         <Button variant="outline" asChild>
-          <Link href={`/billing/invoices${centro ? `?centro=${centro}` : ""}`}>{tc("cancel")}</Link>
+          <Link href={`${listaHref}${centro ? `?centro=${centro}` : ""}`}>{tc("cancel")}</Link>
         </Button>
         <Button className="flex-1" onClick={iniciar} disabled={!sel || creating}>
-          {creating ? t("creando") : t("iniciar")}
+          {creating ? t("creando") : esConsulta ? t("iniciarConsulta") : t("iniciar")}
         </Button>
       </div>
     </>

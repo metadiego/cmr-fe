@@ -67,3 +67,20 @@ Qué es cada campo:
 ## Verificación
 En producción, Caguas, Vitamina C del 18-nov debe dar 13/13 (completo), 13 viales y 325 g.
 Prueba también un servicio que **no** esté completo: no debe abrir el resumen.
+
+## ⚠️ Fila mezclando dos sesiones distintas — bug del BE, no del FE (30-nov-2026)
+
+**Caso real:** Bayamón #103097, ROSA IDANIS RODRIGUEZ, 30-nov. Dos visitas a las 12:41: Sueroterapia
+Vit C (`datos.cantidad = 3`, enfermera Jennifer Concepción, producto aplicado 60GST) y Láser
+Intravenoso — Endo (técnico Christian Rivera), sesiones distintas. El resumen del día de **Vitamina
+C** mostró esa fila con `quantity: 1` (no 3) y `dose`/`attendedBy` del láser, no de la Vit C.
+
+**Verificado en el FE (components/patient-desk/day-summary-dialog.tsx, lib/api/day-summary.ts):**
+el componente no hace NINGÚN cómputo ni join — `rows={data?.rows ?? []}` es un passthrough directo
+de este endpoint, y cada celda (`quantity`, `dose`, `nurse`, `attendedBy`) lee el campo del mismo
+nombre en la fila tal cual llega. El bug está en cómo el BE arma la fila de ESTA sesión (por
+`sessionId`, según el contrato de arriba) — probablemente leyendo la columna genérica `cantidad`
+(`fd_cantidad`, que no distingue de qué sesión) en vez de `datos.cantidad` de la sesión correcta, y/o
+resolviendo `dose`/`attendedBy` contra la sesión equivocada cuando dos visitas del mismo paciente
+caen en el mismo minuto. Nada que arreglar en el FE: pedir al BE que la fila de cada `sessionId` lea
+SUS PROPIOS `datos.cantidad`/producto/asistido, no los de una sesión vecina.

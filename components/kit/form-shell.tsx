@@ -26,6 +26,8 @@ export type FormShellProps = {
   reason?: string | null;
   blocked?: boolean;
   extra?: ReactNode;
+  /** A full-width notice at the top of the footer, always in view (e.g. why the save is blocked). */
+  notice?: ReactNode;
 };
 
 /** Behaviour common to both shells: blocked close while submitting, Enter to submit, footer. */
@@ -91,6 +93,7 @@ export function useFormShell(p: FormShellProps) {
       onCancel={() => onOpenChange(false)}
       cancelLabel={p.cancelLabel}
       extra={p.extra}
+      notice={p.notice}
     />
   );
 

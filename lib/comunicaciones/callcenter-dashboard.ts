@@ -23,15 +23,44 @@ function isoDay(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-/** "Today" and "this week" (Monday through today) as `{from, to}`, both inclusive ISO days. */
-export function quickRange(kind: "today" | "week", now: Date): { from: string; to: string } {
+// The 5 presets of the range picker (cmr-be #891, handoff-callcenter-rango-de-fechas-y-metricas.md
+// §1) — replaces the old "today"/"week" pair, which only covered two of the owner's actual
+// questions ("solo muestra información de HOY y no puedo obtener información de otros días").
+export type QuickRangeKind = "today" | "yesterday" | "last7" | "thisMonth" | "lastMonth";
+export const QUICK_RANGE_KINDS: readonly QuickRangeKind[] = ["today", "yesterday", "last7", "thisMonth", "lastMonth"];
+
+/** Every quick preset as `{from, to}`, both inclusive ISO days, anchored on `now`. */
+export function quickRange(kind: QuickRangeKind, now: Date): { from: string; to: string } {
   const to = isoDay(now);
-  if (kind === "today") return { from: to, to };
-  const day = now.getDay(); // 0=Sun..6=Sat
-  const sinceMonday = day === 0 ? 6 : day - 1;
-  const monday = new Date(now);
-  monday.setDate(now.getDate() - sinceMonday);
-  return { from: isoDay(monday), to };
+  switch (kind) {
+    case "today":
+      return { from: to, to };
+    case "yesterday": {
+      const y = new Date(now);
+      y.setDate(now.getDate() - 1);
+      return { from: isoDay(y), to: isoDay(y) };
+    }
+    case "last7": {
+      const start = new Date(now);
+      start.setDate(now.getDate() - 6);
+      return { from: isoDay(start), to };
+    }
+    case "thisMonth":
+      return { from: isoDay(new Date(now.getFullYear(), now.getMonth(), 1)), to };
+    case "lastMonth": {
+      const start = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      const end = new Date(now.getFullYear(), now.getMonth(), 0);
+      return { from: isoDay(start), to: isoDay(end) };
+    }
+  }
+}
+
+/** Which text the window banner shows (handoff §2): "Hoy" when the BE defaulted with no filter
+ *  asked at all, else "Del X al Y (N días)" — the dates/translation are the caller's job, this only
+ *  decides WHICH shape, so it is testable without mounting a component. */
+export type WindowDescription = { kind: "today" } | { kind: "range"; days: number };
+export function describeWindow(window: { defaultedToToday: boolean; days: number }): WindowDescription {
+  return window.defaultedToToday ? { kind: "today" } : { kind: "range", days: window.days };
 }
 
 /** Seconds as "m:ss" for an average-duration stat (never negative, never NaN). */
@@ -48,4 +77,71 @@ export function isLiveRowStale(agentReportedAt: string, now: Date, staleAfterMin
   const ts = new Date(agentReportedAt).getTime();
   if (!Number.isFinite(ts)) return true;
   return now.getTime() - ts > staleAfterMinutes * 60_000;
+}
+
+export type LiveDirectionFilter = "all" | "entrante" | "saliente" | "interna";
+
+/** Client-side lens over the live panel's own rows (handoff en-vivo-por-llamada) — never a server
+ *  query, the panel already has every row. A row from the old per-extension feed carries no
+ *  `direction` and only ever matches "all". */
+export function filterLiveCalls<T extends { direction: string | null }>(calls: T[], filter: LiveDirectionFilter): T[] {
+  if (filter === "all") return calls;
+  return calls.filter((c) => c.direction === filter);
+}
+
+// Phase 3 (handoff-callcenter-devolver-y-grabaciones): the switchboard split is the main difference
+// from the legacy screen — its KPIs count only the UCM (132, matching exactly); ours used to add the
+// 3CX in by default (198). "all" keeps today's combined behaviour; "ucm-bayamon" is the new default.
+// "vapi-marypili" (cmr-be #897 §1): Marypili is a selectable central too, alongside the two switchboards.
+export type CallcenterPbx = "ucm-bayamon" | "3cx" | "vapi-marypili" | "all";
+
+/** The `pbx` query param for a selector choice — "all" means "omit it" (today's combined read). */
+export function pbxParam(selection: CallcenterPbx): string | undefined {
+  return selection === "all" ? undefined : selection;
+}
+
+type CallbackCall = { from: string | null; toNumber: string | null; direction: string | null; status: string };
+
+/** The patient's own number for "Devolver" — the BE's own split (confirmed by the BE peer, 27-nov):
+ *  on a "saliente" call `from` is OUR extension (we placed it), so the outside party is `toNumber`;
+ *  every other direction has it in `from`. Null when the call has no outside number at all (e.g. "interna"). */
+export function callbackNumberOf(call: CallbackCall): string | null {
+  if (call.direction === "interna") return null;
+  const n = call.direction === "saliente" ? call.toNumber : call.from;
+  return n?.trim() ? n : null;
+}
+
+/** Whether "Devolver" makes sense for a call: it needs an outside number (never an "interna" call),
+ *  and a completed outbound call ("saliente" + contestada) needs no callback — we already talked to
+ *  them. A MISSED outbound call ("saliente" + not contestada) is exactly "they didn't pick up," so it
+ *  gets the button too (BE peer, 27-nov): the BE dials `toNumber`, the number that was called.
+ *  cmr-be #897 §2 narrowed `direction` to entrante|saliente|interna — the old "facebook"/"marypili"
+ *  pseudo-directions this used to list separately now simply report "entrante" (their own identity
+ *  moved to the channel/line/journey dimensions), so the three-way branch below collapses to one. */
+export function canCallBack(call: CallbackCall): boolean {
+  if (!callbackNumberOf(call)) return false;
+  if (call.direction === "saliente") return call.status !== "contestada";
+  return call.direction === "entrante";
+}
+
+/** A line's display label (cmr-be #897 §1/§2): the BE's own `labelKey`, translated, when it resolves;
+ *  otherwise the raw line formatted as a phone number — never raw digits, never invented text. The
+ *  screen "pinta lo que venga," so an unmapped labelKey is expected, not an error. */
+export function lineLabel(line: { line: string; labelKey: string | null }, hasKey: (key: string) => boolean, translate: (key: string) => string): string {
+  if (line.labelKey && hasKey(line.labelKey)) return translate(line.labelKey);
+  return formatLineNumber(line.line);
+}
+
+/** 10 digits → "787-705-2222"; the literal `unknown`/`internal` lines, or anything else non-numeric,
+ *  pass through unchanged (a caller with a `labelKey` catches those before falling back here). */
+export function formatLineNumber(line: string): string {
+  if (!/^\d{10}$/.test(line)) return line;
+  return `${line.slice(0, 3)}-${line.slice(3, 6)}-${line.slice(6)}`;
+}
+
+/** The "Perdidas asignadas" bubble's own count (cmr-be #900): her own pending items when she has any;
+ *  otherwise the team-wide pending total. A manager with no personal assignments always has `mine ===
+ *  0` — showing a bare 0 there would read as "nothing to do" when the team may have hundreds pending. */
+export function missedAssignedBadgeCount(summary: { mine: number; pending: number }): number {
+  return summary.mine > 0 ? summary.mine : summary.pending;
 }

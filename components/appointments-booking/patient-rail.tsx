@@ -6,21 +6,24 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { MoreHorizontalIcon } from "@hugeicons/core-free-icons";
+import { MoreHorizontalIcon, PrinterIcon } from "@hugeicons/core-free-icons";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { CancelAppointmentDialog } from "@/components/appointments-booking/cancel-appointment-dialog";
 import { CitaModal } from "@/components/agenda/cita-modal";
-import { shortTime } from "@/components/appointments-booking/booking-toolbar";
+import { formatTime12 } from "@/lib/format/time12";
 import { useCan } from "@/hooks/use-can";
 import { useResource } from "@/hooks/use-resource";
+import { useBookingResult } from "@/components/appointments-booking/booking-result-provider";
+import { SendScheduleSmsButton } from "@/components/appointments-booking/send-schedule-sms-button";
 import type { PatientAppointments } from "@/hooks/use-patient-appointments";
 import { railActions, type PatientAppointment, type RailActions } from "@/lib/agenda/booking/patient-appointments";
 import type { BookingKind } from "@/lib/agenda/booking/url-state";
 import { labelText } from "@/lib/lifecycle/stage-labels";
+import { upcomingBookingResult, printCenterId, resultPatient, resultCenter, type BookingResult } from "@/lib/agenda/booking/booking-result";
 import { cancelarCita, type Cita, type TipoCita } from "@/lib/api/citas";
 import { cancelarSesion } from "@/lib/api/frontdesk";
 import { apiErrorLabel } from "@/lib/api/errors";
-import { getMedicos, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import type { Paciente } from "@/lib/api/pacientes";
 import { nowTimePR, parseDayUTC, todayPR } from "@/lib/format/fecha";
 import { cn } from "@/lib/utils";
@@ -40,13 +43,13 @@ import { cn } from "@/lib/utils";
 
 export type TypeLookup = (kind: BookingKind, typeId: string) => { name: string; color: string | null } | undefined;
 
-/** "Thu, Nov 5 · 8:00" — the label of an appointment's day and time (move box, toasts). */
+/** "Thu, Nov 5 · 8:00 AM" — the label of an appointment's day and time (move box, toasts). */
 export function useAppointmentLabel(): (date: string, time: string | null) => string {
   const format = useFormatter();
   return (date, time) => {
     const d = parseDayUTC(date);
     const day = d ? format.dateTime(d, "dayWeekdayShort") : date;
-    return time ? `${day} · ${shortTime(time)}` : day;
+    return time ? `${day} · ${formatTime12(format, time)}` : day;
   };
 }
 
@@ -59,6 +62,9 @@ export function PatientRail({
   onStopMove,
   onEdit,
   onCancelled,
+  patient,
+  centerInfo,
+  centers,
 }: {
   center: string | undefined;
   data: Pick<PatientAppointments, "upcoming" | "past" | "loading" | "failed">;
@@ -68,6 +74,11 @@ export function PatientRail({
   onStopMove: () => void;
   onEdit: (a: PatientAppointment) => void;
   onCancelled: (a: PatientAppointment) => void;
+  /** «Imprimir citas» (handoff reimprimir-citas-agendadas): absent while the patient is still loading. */
+  patient?: Paciente | null;
+  centerInfo?: BookingResult["center"];
+  /** Every center the screen knows: a reprint's letterhead is the center its appointments belong to. */
+  centers?: ReadonlyArray<NonNullable<Parameters<typeof resultCenter>[0]>>;
 }) {
   const t = useTranslations("appointmentsBooking.patient");
   const tb = useTranslations("appointmentsBooking");
@@ -75,6 +86,26 @@ export function PatientRail({
   const todayIso = todayPR();
   const nowTime = nowTimePR();
   const [cancelling, setCancelling] = React.useState<string | null>(null);
+  const { show: showResult } = useBookingResult();
+  const upcomingResult = () =>
+    patient
+      ? upcomingBookingResult({
+          patient: resultPatient(patient),
+          center: resultCenter(centers?.find((c) => c.id === printCenterId(data.upcoming, centerInfo?.id ?? center)) ?? centerInfo),
+          appointments: data.upcoming.map((a) => ({
+            date: a.date,
+            time: a.time,
+            kind: a.kind,
+            typeName: typeLookup(a.kind, a.typeId)?.name ?? t(a.kind === "medical" ? "kindMedical" : "kindService"),
+            doctor: a.withLabel,
+            id: a.id,
+          })),
+        })
+      : null;
+  const printUpcoming = () => {
+    const result = upcomingResult();
+    if (result) showResult(result);
+  };
 
   const card = (a: PatientAppointment, past: boolean) => (
     <AppointmentCard
@@ -116,7 +147,18 @@ export function PatientRail({
         </p>
       ))}
       <section className="flex flex-col gap-2">
-        <h3 className="text-xs font-medium text-muted-foreground uppercase">{t("upcoming")}</h3>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-xs font-medium text-muted-foreground">{t("upcoming")}</h3>
+          {patient && data.upcoming.length > 0 && (
+            <div className="flex items-center gap-1">
+              <Button type="button" size="xs" variant="ghost" onClick={printUpcoming}>
+                <HugeiconsIcon icon={PrinterIcon} className="size-3.5" />
+                {t("printUpcoming")}
+              </Button>
+              <SendScheduleSmsButton result={upcomingResult()!} centerId={centerInfo?.id ?? center} size="xs" variant="ghost" />
+            </div>
+          )}
+        </div>
         {/* What is loaded shows while the rest loads (e.g. sessions after a center switch), so a moving
             card and its Stop never disappear; "Loading…" only while nothing is there yet. */}
         {data.upcoming.length > 0 ? (
@@ -128,7 +170,7 @@ export function PatientRail({
         )}
       </section>
       <section className="flex flex-col gap-2">
-        <h3 className="text-xs font-medium text-muted-foreground uppercase">{t("past")}</h3>
+        <h3 className="text-xs font-medium text-muted-foreground">{t("past")}</h3>
         {data.past.length > 0 ? (
           data.past.map((a) => card(a, true))
         ) : data.loading ? null : (
@@ -271,7 +313,7 @@ export function EditAppointmentModal({
   onSaved: (saved?: Cita) => void;
 }) {
   const doctorsCenter = cita.clinicId ?? center;
-  const medicosRes = useResource<Personal[]>(() => getMedicos(doctorsCenter), [doctorsCenter]);
+  const medicosRes = useResource<Personal[]>(() => listStaffByFunction("doctor", doctorsCenter), [doctorsCenter]);
   const medicos = medicosRes.state.kind === "ok" ? medicosRes.state.data : [];
   return (
     <CitaModal

@@ -5,11 +5,20 @@
 import fs from "node:fs";
 import path from "node:path";
 
-// The backend's field dictionary. Default: the cmr-be checkout next to this repo; override with
-// CMR_BE_CAMPOS=<path to campos.ts> (e.g. a copy taken from cmr-be's main).
-const BE =
-  process.env.CMR_BE_CAMPOS ??
-  path.resolve(import.meta.dirname, "../../cmr-be/src/core/api-ingles/campos.ts");
+// The backend's field dictionary. Default: the first `cmr-be/` found walking up from this repo (so it
+// also works from a worktree, e.g. cmr-fe/.worktrees/x); override with CMR_BE_CAMPOS=<path to campos.ts>
+// (e.g. `git -C ../cmr-be show origin/main:src/core/api-ingles/campos.ts > …`, when the local cmr-be is
+// on a branch that does not match the API the types are generated from).
+const CAMPOS = "cmr-be/src/core/api-ingles/campos.ts";
+function findCampos() {
+  for (let dir = path.resolve(import.meta.dirname, ".."); ; dir = path.dirname(dir)) {
+    const candidate = path.join(dir, CAMPOS);
+    if (fs.existsSync(candidate)) return candidate;
+    if (path.dirname(dir) === dir)
+      throw new Error(`${CAMPOS} not found above ${import.meta.dirname}: set CMR_BE_CAMPOS`);
+  }
+}
+const BE = process.env.CMR_BE_CAMPOS ?? findCampos();
 const SCHEMA = "lib/api/schema.d.ts";
 
 const src = fs.readFileSync(BE, "utf8");

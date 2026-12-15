@@ -18,7 +18,7 @@ import {
   type PanelContador,
   type CreatePanelSeccionPayload,
 } from "@/lib/api/paneles";
-import { listPersonal, type Personal } from "@/lib/api/personal";
+import { functionWordLabel, functionWordOptions } from "@/lib/personal/responsibilities";
 import { getActiveCentro } from "@/lib/tenant";
 import { todayPR } from "@/lib/format/fecha";
 import { apiErrorMessage } from "@/lib/api/errors";
@@ -43,10 +43,6 @@ import { Field } from "@/components/kit/field";
 import { FormFooter } from "@/components/kit/form-footer";
 import { useConfirm } from "@/components/kit/confirm-host";
 import { useSubmit } from "@/components/kit/use-submit";
-
-// Capacidades por defecto SÓLO si el centro aún no tiene personal cargado (el BE hace el mismo
-// fallback). Con personal, el desplegable sale de sus capacidades reales — nada quemado.
-const CAPACIDADES_FALLBACK = ["enfermera", "tecnico", "medico"];
 
 type FormState = {
   clave: string;
@@ -98,18 +94,8 @@ export function PanelSeccionesAdmin({ clave }: { clave: string }) {
     [state],
   );
 
-  // Capacidades reales del personal del centro (data-driven).
-  const { state: personalState } = useResource<Personal[]>(
-    () => listPersonal({ limit: 100 }).then((p) => p.items),
-    [centro],
-  );
-  const capacidades = React.useMemo(() => {
-    const set = new Set<string>();
-    if (personalState.kind === "ok") {
-      for (const p of personalState.data) for (const c of p.capabilities ?? []) set.add(c);
-    }
-    return set.size > 0 ? [...set].sort() : CAPACIDADES_FALLBACK;
-  }, [personalState]);
+  // Which staff a section lists: a task function (cmr-be resolves old words such as "enfermera" too).
+  // The section's saved word stays offered even when it is an old one (functionWordOptions).
 
   // Contador de avisos del día por sección (suma sobre el personal). `todayPR()`, no toISOString
   // (UTC): después de las 8pm AST ya es "mañana" en UTC y contaría el día equivocado.
@@ -399,9 +385,9 @@ export function PanelSeccionesAdmin({ clave }: { clave: string }) {
                   <SelectValue placeholder={t("capacidadPlaceholder")} />
                 </SelectTrigger>
                 <SelectContent>
-                  {capacidades.map((c) => (
+                  {functionWordOptions(form.capacidad ? [form.capacidad] : []).map((c) => (
                     <SelectItem key={c} value={c}>
-                      {tRoot.has(`capacidades.${c}`) ? tRoot(`capacidades.${c}`) : c}
+                      {functionWordLabel(c, tRoot)}
                     </SelectItem>
                   ))}
                 </SelectContent>

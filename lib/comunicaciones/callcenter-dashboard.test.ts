@@ -1,7 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { callcenterTabParams, formatMinSec, isLiveRowStale, quickRange } from "./callcenter-dashboard.ts";
+import {
+  callbackNumberOf,
+  callcenterTabParams,
+  canCallBack,
+  describeWindow,
+  filterLiveCalls,
+  formatLineNumber,
+  formatMinSec,
+  isLiveRowStale,
+  lineLabel,
+  missedAssignedBadgeCount,
+  pbxParam,
+  quickRange,
+} from "./callcenter-dashboard.ts";
 
 test("callcenterTabParams: answered/missed/all map straight through", () => {
   assert.deepEqual(callcenterTabParams("answered"), { tab: "answered" });
@@ -18,16 +31,34 @@ test("quickRange: today is a single-day range", () => {
   assert.deepEqual(quickRange("today", new Date("2026-11-26T15:00:00")), { from: "2026-11-26", to: "2026-11-26" });
 });
 
-test("quickRange: week starts Monday, even when today IS Monday", () => {
-  // 2026-11-23 is a Monday.
-  assert.deepEqual(quickRange("week", new Date("2026-11-23T09:00:00")), { from: "2026-11-23", to: "2026-11-23" });
-  // Thursday the 26th → back to Monday the 23rd.
-  assert.deepEqual(quickRange("week", new Date("2026-11-26T09:00:00")), { from: "2026-11-23", to: "2026-11-26" });
+// "week" (Monday-through-today) was retired for the owner's 5 named presets (cmr-be #891,
+// handoff-callcenter-rango-de-fechas-y-metricas.md §1) — replaced below, not dropped.
+test("quickRange: yesterday is a single-day range, the day before now", () => {
+  assert.deepEqual(quickRange("yesterday", new Date("2026-11-26T15:00:00")), { from: "2026-11-25", to: "2026-11-25" });
 });
 
-test("quickRange: week on a Sunday still goes back to THIS week's Monday, not next week's", () => {
-  // 2026-11-29 is a Sunday; its Monday is 2026-11-23.
-  assert.deepEqual(quickRange("week", new Date("2026-11-29T09:00:00")), { from: "2026-11-23", to: "2026-11-29" });
+test("quickRange: last7 is 7 days inclusive, ending today", () => {
+  assert.deepEqual(quickRange("last7", new Date("2026-11-26T15:00:00")), { from: "2026-11-20", to: "2026-11-26" });
+});
+
+test("quickRange: thisMonth starts on the 1st, ends today", () => {
+  assert.deepEqual(quickRange("thisMonth", new Date("2026-11-26T15:00:00")), { from: "2026-11-01", to: "2026-11-26" });
+});
+
+test("quickRange: lastMonth is the full prior calendar month", () => {
+  assert.deepEqual(quickRange("lastMonth", new Date("2026-11-05T15:00:00")), { from: "2026-10-01", to: "2026-10-31" });
+});
+
+test("quickRange: lastMonth across a year boundary", () => {
+  assert.deepEqual(quickRange("lastMonth", new Date("2026-01-15T15:00:00")), { from: "2025-12-01", to: "2025-12-31" });
+});
+
+test("describeWindow: defaultedToToday reads as 'today', whatever days says", () => {
+  assert.deepEqual(describeWindow({ defaultedToToday: true, days: 1 }), { kind: "today" });
+});
+
+test("describeWindow: an explicit window reads as a range with its day count", () => {
+  assert.deepEqual(describeWindow({ defaultedToToday: false, days: 42 }), { kind: "range", days: 42 });
 });
 
 test("formatMinSec: formats seconds as m:ss with a zero-padded remainder", () => {
@@ -55,4 +86,96 @@ test("isLiveRowStale: an hour-old heartbeat is stale, never shown as live", () =
 
 test("isLiveRowStale: an unparseable timestamp is treated as stale, never as live", () => {
   assert.equal(isLiveRowStale("not-a-date", new Date()), true);
+});
+
+test("pbxParam: 'all' omits the param (today's combined behaviour); the others pass through", () => {
+  assert.equal(pbxParam("all"), undefined);
+  assert.equal(pbxParam("ucm-bayamon"), "ucm-bayamon");
+  assert.equal(pbxParam("3cx"), "3cx");
+});
+
+// cmr-be #897 §2 narrowed `direction` to entrante|saliente|interna: the switchboard no longer
+// reports "facebook"/"marypili" as a direction (that identity lives in channel/line/journey now),
+// so those calls simply read `direction: "entrante"`. This single "entrante" case below REPLACES
+// the three old entrante/facebook/marypili assertions — same real-world behaviour (a Facebook-origin
+// or Marypili-direct call still carries the patient's own number in `from`), one case instead of three.
+test("callbackNumberOf: an inbound call (entrante — covers the old facebook/marypili pseudo-directions too) carries the patient's own number in `from`", () => {
+  assert.equal(callbackNumberOf({ from: "7871234567", toNumber: "2257", direction: "entrante", status: "contestada" }), "7871234567");
+});
+
+test("callbackNumberOf: a saliente call's outside party is `toNumber`, not `from` (the BE's own split, confirmed by the BE peer)", () => {
+  // Real prod case this guards: an outbound call's `from` was "2257" (the operator's own extension).
+  assert.equal(callbackNumberOf({ from: "2257", toNumber: "7871234567", direction: "saliente", status: "contestada" }), "7871234567");
+});
+
+test("callbackNumberOf: no outside number at all (e.g. interna) is null", () => {
+  assert.equal(callbackNumberOf({ from: "2222", toNumber: "2223", direction: "interna", status: "contestada" }), null);
+});
+
+// Same consolidation as callbackNumberOf above: one "entrante" case replaces the old three.
+test("canCallBack: an inbound call (entrante — covers the old facebook/marypili pseudo-directions too) carries the patient's own number in `from`", () => {
+  assert.equal(canCallBack({ from: "7871234567", toNumber: null, direction: "entrante", status: "contestada" }), true);
+});
+
+test("canCallBack: an internal call is never callable back, even with a from", () => {
+  assert.equal(canCallBack({ from: "2222", toNumber: "2223", direction: "interna", status: "contestada" }), false);
+});
+
+test("canCallBack: a COMPLETED saliente call needs no callback — we already talked to them", () => {
+  assert.equal(canCallBack({ from: "2257", toNumber: "7871234567", direction: "saliente", status: "contestada" }), false);
+});
+
+test("canCallBack: a MISSED saliente call (they didn't pick up) IS callable back — the BE dials toNumber", () => {
+  assert.equal(canCallBack({ from: "2257", toNumber: "7871234567", direction: "saliente", status: "perdida" }), true);
+  assert.equal(canCallBack({ from: "2257", toNumber: "7871234567", direction: "saliente", status: "fallida" }), true);
+});
+
+test("canCallBack: no number at all (blank or missing) is never callable back", () => {
+  assert.equal(canCallBack({ from: null, toNumber: null, direction: "entrante", status: "contestada" }), false);
+  assert.equal(canCallBack({ from: "  ", toNumber: null, direction: "entrante", status: "contestada" }), false);
+});
+
+test("lineLabel: a resolvable labelKey is translated", () => {
+  const t = (k: string) => (k === "callcenter.channel.3cx" ? "3CX" : k);
+  assert.equal(lineLabel({ line: "7877052222", labelKey: "callcenter.channel.3cx" }, () => true, t), "3CX");
+});
+
+test("lineLabel: an unmapped labelKey falls back to the formatted line number, never raw digits or the key itself", () => {
+  assert.equal(lineLabel({ line: "7877807575", labelKey: "callcenter.channel.unmapped" }, () => false, () => ""), "787-780-7575");
+});
+
+test("lineLabel: no labelKey at all falls back the same way", () => {
+  assert.equal(lineLabel({ line: "7877807575", labelKey: null }, () => false, () => ""), "787-780-7575");
+});
+
+test("formatLineNumber: 10 digits group as 3-3-4", () => {
+  assert.equal(formatLineNumber("7877052222"), "787-705-2222");
+});
+
+test("formatLineNumber: a non-10-digit line (e.g. 'unknown'/'internal') passes through unchanged", () => {
+  assert.equal(formatLineNumber("unknown"), "unknown");
+  assert.equal(formatLineNumber("internal"), "internal");
+});
+
+test("filterLiveCalls: 'all' returns every row, including the old per-extension feed's", () => {
+  const rows = [{ direction: "entrante" }, { direction: null }, { direction: "saliente" }];
+  assert.deepEqual(filterLiveCalls(rows, "all"), rows);
+});
+
+test("filterLiveCalls: a direction filter keeps only its own rows", () => {
+  const rows = [{ direction: "entrante" }, { direction: "saliente" }, { direction: "entrante" }];
+  assert.deepEqual(filterLiveCalls(rows, "entrante"), [{ direction: "entrante" }, { direction: "entrante" }]);
+});
+
+test("filterLiveCalls: an old per-extension row (no direction) never matches a specific filter", () => {
+  const rows = [{ direction: null }, { direction: "interna" }];
+  assert.deepEqual(filterLiveCalls(rows, "interna"), [{ direction: "interna" }]);
+});
+
+test("missedAssignedBadgeCount: an operator with her own pending items sees those", () => {
+  assert.equal(missedAssignedBadgeCount({ mine: 5, pending: 817 }), 5);
+});
+
+test("missedAssignedBadgeCount: a manager with no personal assignments (mine=0) sees the team total", () => {
+  assert.equal(missedAssignedBadgeCount({ mine: 0, pending: 817 }), 817);
 });

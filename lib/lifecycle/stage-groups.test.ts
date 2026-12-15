@@ -54,6 +54,7 @@ const GROUP_OF_OLD_VALUE: Record<
     presente: "waiting",
     en_terapia: "in_therapy",
     asistido: "done",
+    no_show: "no_show",
     cancelada: "cancelled_or_not_served",
   },
 }
@@ -92,7 +93,7 @@ test("stagesInGroup covers each group's stages, disjoint, and nothing else", () 
     )
   }
   assert.equal(MEDICAL_GROUPS.length, 9)
-  assert.equal(THERAPY_GROUPS.length, 5)
+  assert.equal(THERAPY_GROUPS.length, 6)
 })
 
 test("LIVE, IN_CARE, SHOWED_UP, BEFORE_ARRIVAL are the named unions", () => {
@@ -142,6 +143,7 @@ test("SHOWN_IN_LIST and NOT_CANCELLED", () => {
   assert.deepEqual(backToOld("therapy", NOT_CANCELLED.therapy), [
     "asistido",
     "en_terapia",
+    "no_show",
     "pendiente",
     "presente",
   ])
@@ -172,7 +174,7 @@ test("inGroups is false without stages; a group or stage of the other kind throw
   assert.equal(inGroups("medical", null, MEDICAL_GROUPS), false)
   assert.throws(() => stagesInGroup("therapy", "triage"))
   assert.throws(() => stagesInGroup("medical", "upcoming"))
-  assert.throws(() => groupOf("therapy", { booking: "no_show", care: null }))
+  assert.throws(() => groupOf("therapy", { booking: "rescheduled", care: null }))
   assert.throws(() =>
     inGroups("medical", { booking: "booked", care: null }, ["in_therapy"])
   )

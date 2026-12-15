@@ -89,6 +89,7 @@ test("hides devoluciones/cuadre de caja/estadísticas diarias: they're tabs insi
     { slug: "caja-general", labelKey: "x", path: "/billing/cash/general", parentSlug: "g-facturacion" },
     { slug: "caja-consulta", labelKey: "x", path: "/billing/cash/consultation", parentSlug: "g-facturacion" },
     { slug: "estadisticas-diarias", labelKey: "x", path: "/reports/daily", parentSlug: "g-reportes" },
+    { slug: "service-balance", labelKey: "x", path: "/reports/service-balance", parentSlug: "g-servicios" },
   ];
   const groups = buildNavGroups(items, () => true);
   const leaves = groups.flatMap((g) => g.children.map((c) => c.slug));

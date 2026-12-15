@@ -1,13 +1,11 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
   ArrowDown01Icon,
-  Calendar03Icon,
   Cancel01Icon,
   Search01Icon,
 } from "@hugeicons/core-free-icons"
@@ -20,6 +18,7 @@ import {
   filterByService,
   filterByServiceArrivedPending,
   filterPatients,
+  isPresentWithoutInvoice,
   orderSections,
   servicesOfTheDay,
   type PatientKind,
@@ -28,35 +27,38 @@ import { useMyFrontdeskPreference } from "@/hooks/use-frontdesk-default-tab"
 import { cn } from "@/lib/utils"
 import { usePatientDay, useServiceBoards } from "@/hooks/use-patient-day"
 import { useCentroGate as useCenterGate } from "@/hooks/use-centro-gate"
-import { useCan } from "@/hooks/use-can"
 import { todayISO } from "@/components/frontdesk/frontdesk-board.helpers"
 import { UbicacionEnVivoWidget as LiveLocationWidget } from "@/components/frontdesk/ubicacion-en-vivo-widget"
 import { MedicosLibresWidget } from "@/components/frontdesk/medicos-libres-widget"
 import { NurseStatusButton } from "@/components/frontdesk/nurse-status-button"
 import { TechnicianStatusButton } from "@/components/frontdesk/technician-status-button"
+import { SelfCheckInQrButton } from "@/components/self-check-in/self-check-in-qr-button"
+import { ActiveFilterPills } from "@/components/patient-desk/active-filter-pills"
+import { useSelfCheckInToday } from "@/hooks/use-self-check-in-today"
+import { useSelfCheckInEnabled } from "@/hooks/use-self-check-in-enabled"
+import { useDeskListsToday } from "@/hooks/use-desk-lists-today"
+import { usePatientDeskLiveEvents } from "@/hooks/use-patient-desk-live-events"
+import { DeskListBubble } from "@/components/desk-lists/desk-list-bubble"
+import { NoInvoiceChip } from "@/components/patient-desk/no-invoice-chip"
+import { EnSalaSummary } from "@/components/patient-desk/en-sala-summary"
+import { splitDeskListEntries } from "@/lib/desk-lists/split-by-presence"
 import { TherapyBookingForm } from "@/components/patient-desk/therapy-booking-form"
 import { BoardAppointmentModal } from "@/components/tablero/board-appointment-modal"
+import { BookMenu } from "@/components/patient-desk/book-menu"
 import { CentroPicker as CenterPicker } from "@/components/facturacion/centro-picker"
 import { PatientListView } from "@/components/patient-desk/patient-list-view"
 import { TherapyQueueStrip } from "@/components/patient-desk/therapy-queue-strip"
+import { UnconfirmedMatches } from "@/components/patient-desk/unconfirmed-matches"
+import { useTherapyQueue } from "@/hooks/use-therapy-queue"
 import { PatientDeskSkeleton } from "@/components/patient-desk/patient-desk-skeleton"
-import { ServiceFilterDropdown, consultSubtypeLabel, type ServiceOfTheDay } from "@/components/patient-desk/service-filter-dropdown"
+import { ServiceFilterDropdown, type ServiceOfTheDay } from "@/components/patient-desk/service-filter-dropdown"
 import { DaySummaryDialog } from "@/components/patient-desk/day-summary-dialog"
 import type { ScheduleRequest } from "@/components/patient-desk/patient-detail"
 import { EnTerapiaSinAsistirBanner } from "@/components/frontdesk/en-terapia-sin-asistir-banner"
 import type { OverdueVisit } from "@/lib/frontdesk/overdue-visits"
 import { PageContainer, PageHeader } from "@/components/ui/page"
-import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { DatePicker } from "@/components/ui/date-picker"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { tinteFila } from "@/lib/agenda/tinte-tipo"
+import { DayStepper } from "@/components/kit/day-stepper"
 
 // Patient desk — the frontdesk turned around (alternative to /boards/frontdesk, which stays as is):
 // the day's patients first, services and consultation together; pick one to see and work all their
@@ -66,7 +68,6 @@ import { tinteFila } from "@/lib/agenda/tinte-tipo"
 export function PatientDesk() {
   const t = useTranslations("patientDesk")
   const tRoot = useTranslations()
-  const { can } = useCan()
   const gate = useCenterGate()
   const router = useRouter()
   // Leído UNA vez al montar (lazy initializers) y re-escrito en la URL abajo — mismo patrón que
@@ -97,7 +98,13 @@ export function PatientDesk() {
     | { open: false }
   >({ open: false })
 
-  const day = usePatientDay(gate.centro, date)
+  const selfCheckInToday = useSelfCheckInToday(gate.centro)
+  const selfCheckInEnabled = useSelfCheckInEnabled(gate.centro)
+  const deskLists = useDeskListsToday(gate.centro)
+  const { onAutoregistro, onDeskList } = usePatientDeskLiveEvents(selfCheckInToday, deskLists)
+  const day = usePatientDay(gate.centro, date, onAutoregistro, onDeskList)
+  // One queue subscription for the strip and the doctors dropdown («En consulta ahora»).
+  const therapyQueue = useTherapyQueue(gate.centro, date)
   // Services / consultation / all. Starts on consultation for whoever has «lands on Consulta» in their
   // staff record (the reception people, set per person in the staff screen — not a role list here).
   const preference = useMyFrontdeskPreference(gate.centro)
@@ -124,6 +131,14 @@ export function PatientDesk() {
   // Narrows the service filter further to "arrived but not yet attended" — the owner's N=presente/
   // N=asistidos gap (06-nov-2026), one click away from the dropdown's own counts.
   const [serviceArrivedPending, setServiceArrivedPending] = React.useState(false)
+  // cmr-be #802's badge, made clickable (owner, 02-dic-2026): orthogonal to kind/service/consult —
+  // stays on across tab switches like `query` does, cleared only by its own pill or a new click.
+  const [selfCheckInFilter, setSelfCheckInFilter] = React.useState(false)
+  // cmr-be #889: "Pacientes sin factura" — orthogonal like selfCheckInFilter, but switches to the
+  // Consulta tab when turned on (consultations only, handoff-chip-presentes-sin-factura.md).
+  const [noInvoiceFilter, setNoInvoiceFilter] = React.useState(false)
+  // cmr-be #804: at most ONE desk-list filter active at a time (clicking a bubble again clears it).
+  const [deskListFilter, setDeskListFilter] = React.useState<string | null>(null)
   const pickServiceFilter = (serviceId: string | null, pendingOnly = false) => {
     setServiceFilter(serviceId)
     setServiceArrivedPending(serviceId ? pendingOnly : false)
@@ -133,6 +148,15 @@ export function PatientDesk() {
     setServiceFilter(null)
     setServiceArrivedPending(false)
     setConsultSubtypeFilter(null)
+    setNoInvoiceFilter(false)
+  }
+  const toggleNoInvoiceFilter = () => {
+    if (noInvoiceFilter) {
+      setNoInvoiceFilter(false)
+      return
+    }
+    pickKind("consultation")
+    setNoInvoiceFilter(true)
   }
   // A patient clicked in the therapy queue (owner, 23-nov-2026: "que filtre y traiga el paciente para
   // que vaya más rápido") — the queue is always a therapy, never a consultation, so "services" with no
@@ -141,7 +165,13 @@ export function PatientDesk() {
     pickKind("services")
     setQuery("")
     setSelectedId(patientId)
+  }  // Same, from the CONSULTAS bubble (cmr-be #782): a consultation patient shows in the Consulta view.
+  const selectFromConsultationQueue = (patientId: string) => {
+    pickKind("consultation")
+    setQuery("")
+    setSelectedId(patientId)
   }
+
   // A visit left open on a past day, clicked in the banner (owner, 24-nov-2026): its day, its kind (and
   // service), that patient selected — so it is closed with the desk's own cells, nothing parallel.
   const openOverdueVisit = (v: OverdueVisit) => {
@@ -163,7 +193,17 @@ export function PatientDesk() {
       ),
     [day.consultationDefinition]
   )
+  // A desk-list filter paints straight from the list's OWN entries (BE arrival order), never by
+  // matching ids against the board's already kind/service-filtered rows — a pharmacy-only booking
+  // (cmr-be #805) has `inClinic: false` and NO row on the board at all, so filtering the board's rows
+  // would silently drop it (handoff .personal/handoff-citas-de-farmacia.md §"FE, solo esto" 3).
+  const activeDeskList = deskListFilter ? deskLists.lists.find((l) => l.slug === deskListFilter) : undefined
+  const deskListSplit = React.useMemo(
+    () => (activeDeskList ? splitDeskListEntries(activeDeskList.entries, day.patients) : null),
+    [activeDeskList, day.patients],
+  )
   const patients = React.useMemo(() => {
+    if (deskListSplit) return filterPatients(deskListSplit.inClinic, query)
     let list = filterByKind(day.patients, kind)
     const serviceFiltered = kind === "services" && !!serviceFilter
     if (serviceFiltered) {
@@ -183,8 +223,12 @@ export function PatientDesk() {
       serviceFiltered,
       isTerminal: day.isConsultationTerminal,
     })
-    return filterPatients(list, query)
+    list = filterPatients(list, query)
+    if (selfCheckInFilter) list = list.filter((p) => selfCheckInToday.arrivedAt.has(p.patientId))
+    if (noInvoiceFilter) list = list.filter(isPresentWithoutInvoice)
+    return list
   }, [
+    deskListSplit,
     day.patients,
     day.isConsultationTerminal,
     kind,
@@ -192,6 +236,9 @@ export function PatientDesk() {
     serviceArrivedPending,
     consultSubtypeFilter,
     query,
+    selfCheckInFilter,
+    selfCheckInToday.arrivedAt,
+    noInvoiceFilter,
   ])
   // Nuevos/seguimiento EN SALA HOY (dueño, 06-nov-2026): solo pacientes PRESENTES — contar la lista
   // completa (agendados que ni han llegado) no dice nada útil sobre lo que está pasando ahora mismo.
@@ -211,6 +258,12 @@ export function PatientDesk() {
     }
     return counts
   }, [day.patients, consultSubtypes])
+  // Same count in every tab (owner, 13-dic-2026) — the whole day's consultations, not the tab's
+  // filtered list, same as consultSubtypeCounts above.
+  const noInvoiceCount = React.useMemo(
+    () => filterByKind(day.patients, "consultation").filter(isPresentWithoutInvoice).length,
+    [day.patients]
+  )
   // List view: keep a selection that still exists, else the first patient.
   const effectiveSelected = patients.some((p) => p.patientId === selectedId)
     ? selectedId
@@ -269,7 +322,7 @@ export function PatientDesk() {
           list («En sala») and «En vivo» (a dot) head the list itself. */}
       <div className="flex flex-wrap items-center gap-2">
         <div
-          className="inline-flex rounded-md border p-0.5"
+          className="inline-flex h-9 items-stretch gap-0.5 rounded-lg bg-muted p-1"
           role="group"
           aria-label={t("kindLabel")}
         >
@@ -291,20 +344,17 @@ export function PatientDesk() {
                 type="button"
                 onClick={hasMenu ? undefined : () => pickKind(k)}
                 aria-pressed={active}
-                style={
-                  active && consultColor
-                    ? { backgroundColor: tinteFila(consultColor), color: consultColor }
-                    : undefined
-                }
+                style={active && consultColor ? { color: consultColor } : undefined}
                 className={cn(
-                  "inline-flex items-center gap-1 rounded px-3 py-1 text-xs font-medium",
+                  // Segmented control: the active tab is a raised white chip; Consulta keeps its own
+                  // color as the chip's text (the BE color, else the warning tone), the others primary.
+                  "inline-flex items-center gap-1 rounded-md px-3 text-sm font-medium transition-colors",
                   active
-                    ? consultColor
-                      ? "font-semibold"
-                      : k === "consultation"
-                        ? "bg-warning text-warning-foreground font-semibold"
-                        : "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-muted"
+                    ? cn(
+                        "bg-card shadow-sm",
+                        consultColor ? "" : k === "consultation" ? "text-warning-foreground" : "text-primary"
+                      )
+                    : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {t(`kind.${k}`)}
@@ -332,42 +382,24 @@ export function PatientDesk() {
         {/* El filtro activo se ve, no solo se infiere del ícono relleno — antes alguien dejaba
             "Seguimiento" puesto y no se daba cuenta de que algunos pacientes no aparecían (handoff
             quejas-de-mostrador-2026-10-20 §3). */}
-        {kind === "services" && serviceFilter && (
-          <button
-            type="button"
-            onClick={() => pickServiceFilter(null)}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium",
-              serviceArrivedPending ? "bg-destructive/10 text-destructive" : "bg-primary/10 text-primary"
-            )}
-          >
-            {t(serviceArrivedPending ? "filteringByPending" : "filteringBy", {
-              name: servicesToday.find((s) => s.serviceId === serviceFilter)?.name ?? serviceFilter,
-            })}
-            <HugeiconsIcon icon={Cancel01Icon} className="size-3" />
-          </button>
-        )}
-        {kind === "consultation" && consultSubtypeFilter && (
-          <button
-            type="button"
-            onClick={() => setConsultSubtypeFilter(null)}
-            className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary"
-          >
-            {t("filteringBy", {
-              name: (() => {
-                const s = consultSubtypes.find((x) => x.slug === consultSubtypeFilter)
-                return s ? consultSubtypeLabel(s, t, tRoot) : consultSubtypeFilter
-              })(),
-            })}
-            <HugeiconsIcon icon={Cancel01Icon} className="size-3" />
-          </button>
-        )}
-        <DatePicker
-          className="w-40"
-          value={date}
-          onChange={setDate}
-          aria-label={t("date")}
+        <ActiveFilterPills
+          kind={kind}
+          serviceFilter={serviceFilter}
+          serviceArrivedPending={serviceArrivedPending}
+          servicesToday={servicesToday}
+          onClearService={() => pickServiceFilter(null)}
+          consultSubtypeFilter={consultSubtypeFilter}
+          consultSubtypes={consultSubtypes}
+          onClearConsultSubtype={() => setConsultSubtypeFilter(null)}
+          selfCheckInFilter={selfCheckInFilter}
+          onClearSelfCheckIn={() => setSelfCheckInFilter(false)}
+          noInvoiceFilter={noInvoiceFilter}
+          onClearNoInvoice={() => setNoInvoiceFilter(false)}
+          deskListFilter={deskListFilter}
+          deskLists={deskLists.lists}
+          onClearDeskList={() => setDeskListFilter(null)}
         />
+        <DayStepper size="default" date={date} today={todayISO()} onDate={setDate} showToday={false} />
         <div className="relative min-w-48 flex-1 sm:max-w-md">
           <HugeiconsIcon
             icon={Search01Icon}
@@ -376,6 +408,7 @@ export function PatientDesk() {
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onFocus={(e) => e.currentTarget.select()}
             placeholder={t("searchPlaceholder")}
             className="pr-8 pl-9"
             aria-label={t("searchPlaceholder")}
@@ -402,54 +435,70 @@ export function PatientDesk() {
             nombreServicio={serviceName}
             iconOnly
           />
-          <MedicosLibresWidget rows={data.consultations?.rows ?? []} date={date} centroId={gate.centro} centroNombre={gate.centroNombre} iconOnly />
+          <MedicosLibresWidget
+            rows={data.consultations?.rows ?? []}
+            date={date}
+            centroId={gate.centro}
+            centroNombre={gate.centroNombre}
+            inConsultation={therapyQueue.queue?.consultation?.inConsultation}
+            onSelectPatient={selectFromConsultationQueue}
+            iconOnly
+          />
           <NurseStatusButton
             centro={gate.centro}
             fecha={date}
             onChanged={data.refresh}
           />
           <TechnicianStatusButton centro={gate.centro} fecha={date} />
+          {selfCheckInEnabled && (
+            <SelfCheckInQrButton
+              centerId={gate.centro}
+              centerName={gate.centroNombre}
+              count={selfCheckInToday.count}
+              onBadgeClick={() => setSelfCheckInFilter((v) => !v)}
+            />
+          )}
+          {deskLists.lists.map((l) => (
+            <DeskListBubble key={l.slug} list={l} active={deskListFilter === l.slug} onToggle={() => setDeskListFilter((v) => (v === l.slug ? null : l.slug))} />
+          ))}
+          <NoInvoiceChip count={noInvoiceCount} active={noInvoiceFilter} onToggle={toggleNoInvoiceFilter} />
           {/* «Citar» is the same menu in every tab, so the toolbar does not change; in Servicios a
-              filtered service is preselected. The service appointments list lives here too. */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button size="sm">
-                <HugeiconsIcon icon={Calendar03Icon} className="size-4" />
-                {t("book")}
-                <HugeiconsIcon icon={ArrowDown01Icon} className="size-3.5" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              {can("citas.create") && (
-                <>
-                  <DropdownMenuItem
-                    onSelect={() =>
-                      setSchedule({
-                        open: true,
-                        pacienteId: "",
-                        servicioId: kind === "services" ? (serviceFilter ?? undefined) : undefined,
-                      })
-                    }
-                  >
-                    {t("bookService")}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onSelect={() => setAddingConsultation({ open: true })}>
-                    {t("bookConsultation")}
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                </>
-              )}
-              <DropdownMenuItem asChild>
-                <Link href="/scheduling/appointments">{t("serviceAppointments")}</Link>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              filtered service is preselected. Self-contained: also owns cmr-be #805's desk-list
+              booking entries (data-driven, empty when the center has nothing bookable). */}
+          <BookMenu
+            center={gate.centro}
+            date={date}
+            onBookService={() =>
+              setSchedule({
+                open: true,
+                pacienteId: "",
+                servicioId: kind === "services" ? (serviceFilter ?? undefined) : undefined,
+              })
+            }
+            onBookConsultation={() => setAddingConsultation({ open: true })}
+            onBooked={deskLists.refresh}
+          />
         </div>
       </div>
 
       {/* No margins here: PageContainer's gap spaces the rows, and a strip that renders nothing
           (no queue today) adds no gap, so no empty band is left behind. */}
-      <TherapyQueueStrip centerId={gate.centro} date={date} onSelectPatient={selectFromQueue} />
+      <TherapyQueueStrip
+        centerId={gate.centro}
+        therapyQueue={therapyQueue}
+        date={date}
+        onSelectPatient={selectFromQueue}
+        onSelectConsultationPatient={selectFromConsultationQueue}
+        onOpenConsultations={() => pickKind("consultation")}
+      />
+      {/* Booked but unconfirmed appointments matching the finder, with «Confirmar y presente». */}
+      <UnconfirmedMatches
+        query={query}
+        centerId={gate.centro}
+        date={date}
+        today={todayISO()}
+        onDone={(id, hasMedical) => (hasMedical ? selectFromConsultationQueue(id) : selectFromQueue(id))}
+      />
       {summaryOf && gate.centro && (
         <DaySummaryDialog
           open
@@ -476,31 +525,21 @@ export function PatientDesk() {
       ) : loadingDay ? (
         <PatientDeskSkeleton />
       ) : patients.length === 0 ? (
-        <p className="rounded-lg bg-card px-4 py-16 text-center text-sm text-muted-foreground ring-1 ring-foreground/10">
+        <p className="rounded-xl border bg-card shadow-xs px-4 py-16 text-center text-sm text-muted-foreground">
           {query ? t("noMatches") : t("empty")}
         </p>
       ) : (
         <PatientListView
           live={data.live}
+          selfCheckedIn={selfCheckInToday.arrivedAt}
+          deskLists={deskLists.lists}
+          onDeskListsChanged={deskLists.refresh}
+          pharmacyOnly={deskListSplit?.pharmacyOnly}
+          activeDeskList={activeDeskList}
           headerEnd={
             // Consultation patients in the room: meaningful in Todos and Consulta, not in Servicios.
-            kind !== "services" && consultSubtypes.length > 0 && (
-              <span className="inline-flex flex-wrap items-center gap-x-3">
-                <span>{t("enSala")}:</span>
-                {consultSubtypes.map((s) => (
-                  <span key={s.slug} className="whitespace-nowrap">
-                    {consultSubtypeLabel(s, t, tRoot)}{" "}
-                    <span className="font-semibold text-foreground tabular-nums">{consultSubtypeCounts.get(s.slug) ?? 0}</span>
-                  </span>
-                ))}
-                {/* La suma, para no obligar al usuario a sumarlas de cabeza (dueño, 06-nov-2026). */}
-                <span className="whitespace-nowrap">
-                  {t("enSalaTotal")}{" "}
-                  <span className="font-semibold text-foreground tabular-nums">
-                    {[...consultSubtypeCounts.values()].reduce((sum, n) => sum + n, 0)}
-                  </span>
-                </span>
-              </span>
+            kind !== "services" && (
+              <EnSalaSummary consultSubtypes={consultSubtypes} consultSubtypeCounts={consultSubtypeCounts} t={t} tRoot={tRoot} />
             )
           }
           patients={patients}

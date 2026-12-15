@@ -61,7 +61,7 @@ export function CambioProtocoloPorCentro({
     <div className="space-y-6">
       {clinics.map((id) => (
         <div key={id} className="space-y-2">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("enCentro", { centro: nameOf(id) })}</h3>
+          <h3 className="text-sm font-semibold text-foreground">{t("enCentro", { centro: nameOf(id) })}</h3>
           <CambioProtocoloForm key={id} pacienteId={pacienteId} centro={id} onApplied={applied} />
         </div>
       ))}

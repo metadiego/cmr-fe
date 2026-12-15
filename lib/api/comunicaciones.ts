@@ -63,6 +63,13 @@ export function descartarAlerta(id: string): Promise<unknown> {
 export function listTiposAlerta(): Promise<TipoAlerta[]> {
   return apiFetch<TipoAlerta[]>(`/communications/alert-types`);
 }
+export type UpdateTipoAlertaPayload = components["schemas"]["UpdateTipoAlertaDto"];
+export function actualizarTipoAlerta(id: string, patch: UpdateTipoAlertaPayload): Promise<TipoAlerta> {
+  return apiFetch<TipoAlerta>(`/communications/alert-types/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(patch),
+  });
+}
 
 // Ruta en la app para una alerta accionable (deep-link por su origen/metadata).
 export function alertaHref(a: Alerta): string | null {
@@ -70,7 +77,10 @@ export function alertaHref(a: Alerta): string | null {
     // `metadata` es una bolsa OPACA → sus claves NO se traducen: se lee `transferenciaId` en español.
     (a.metadata?.transferenciaId as string | undefined) ??
     (a.sourceEntity === "transferencia_inventario" ? a.sourceId ?? undefined : undefined);
-  if (tid) return `/inventario/transferencias/${tid}`;
+  if (tid) return `/inventory/transfers/${tid}`; // the English route since the reorg (the Spanish one 404s)
+  // cmr-be #813: a transfer between centers waiting for this center to accept it → the inbox.
+  const lk = a.metadata?.labelKey;
+  if (typeof lk === "string" && lk.startsWith("transfers.incoming.")) return "/patients/incoming-transfers";
   return null;
 }
 
@@ -92,6 +102,57 @@ export function enviarNotificacion(
     body: JSON.stringify(payload),
   });
 }
+
+// «Enviar por SMS» las citas agendadas (handoff sms-citas-agendadas, cmr-be #840): texts the patient's
+// own upcoming appointments via the center's `appointments.schedule` template. `phone` overrides the
+// patient's own on file. The response's own shape is not in the generated schema (BE quirk, see the
+// `EnviarNotificacionDto` comment above) — hand-typed from the handoff's verified GET.
+export interface ScheduleSmsItem {
+  kind: "medical" | "service";
+  id: string;
+}
+export interface ScheduleSmsResult {
+  status: "enviada" | "fallida" | "pendiente";
+  destination: string | null;
+  body: string;
+  providerReference: string | null;
+  error: string | null;
+  skipped: ScheduleSmsItem[];
+}
+export function sendScheduleSms(
+  payload: { patientId: string; items: ScheduleSmsItem[]; phone?: string },
+  centerId?: string,
+): Promise<ScheduleSmsResult> {
+  const qs = centerId ? `?centerIds=${encodeURIComponent(centerId)}` : "";
+  return apiFetch<ScheduleSmsResult>(
+    `/communications/notifications/agenda${qs}`,
+    { method: "POST", body: JSON.stringify(payload) },
+    centerId,
+  );
+}
+// SMS settings per center (cmr-be #841, handoff addendum sms-citas-agendadas — verified with a real
+// GET in production). `smsFromNumber` null = the server's own default (shown via `effectiveFromNumber`).
+export type SmsSettings = {
+  clinicId: string;
+  clinicName: string | null;
+  smsFromNumber: string | null;
+  effectiveFromNumber: string | null;
+  allowedCountryCodes: string[];
+  providerConfigured: boolean;
+};
+export function getSmsSettings(centerId?: string | null): Promise<SmsSettings[]> {
+  const qs = centerId ? `?centerIds=${encodeURIComponent(centerId)}` : "";
+  return apiFetch<SmsSettings[]>(`/communications/sms/settings${qs}`, {}, centerId ?? undefined);
+}
+// Permission `notifications.config`.
+export function putSmsSettings(
+  body: { clinicId: string; smsFromNumber: string | null; allowedCountryCodes: string[] },
+  centerId?: string | null,
+): Promise<{ clinicId: string; previous: unknown; current: unknown }> {
+  const qs = centerId ? `?centerIds=${encodeURIComponent(centerId)}` : "";
+  return apiFetch(`/communications/sms/settings${qs}`, { method: "PUT", body: JSON.stringify(body) }, centerId ?? undefined);
+}
+
 // Templates of the clinics `choice` names (the top bar's), each with `clinicName`.
 export async function listPlantillas(choice?: CenterChoice): Promise<(Plantilla & { clinicName?: string | null })[]> {
   return apiFetch(await oneCenterPath(`/communications/notifications/templates`, choice), undefined, tenantOf(choice));
@@ -102,6 +163,23 @@ export function crearPlantilla(payload: CreatePlantillaPayload, clinicId?: strin
   return apiFetch<Plantilla>(`/communications/notifications/templates`, {
     method: "POST",
     body: JSON.stringify(payload),
+  }, clinicId);
+}
+
+// Edit a template's body/subject/active flag (cmr-be #843, handoff addendum sms-citas-agendadas,
+// 05-dic-2026). Permission `notifications.config` in the template's own center; read-only center → 403.
+// The request body genuinely uses the BE's internal Spanish field names (UpdatePlantillaDto —
+// asunto/cuerpo/activo — not yet englishified, unlike the rest of this entity): verified directly
+// against cmr-be src/modules/notificaciones/dto/notificacion.dto.ts, not just the handoff's prose.
+// The response keeps the entity's English shape, same as `listPlantillas`.
+export function actualizarPlantilla(
+  id: string,
+  patch: { asunto?: string; cuerpo?: string; activo?: boolean },
+  clinicId?: string,
+): Promise<{ previous: Plantilla; current: Plantilla }> {
+  return apiFetch(`/communications/notifications/templates/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(patch),
   }, clinicId);
 }
 

@@ -27,6 +27,7 @@ import { useSubmit } from "@/components/kit/use-submit";
 
 export function EhrLinkSection({
   persona,
+  functionSlugs,
   roles,
   link,
   centerIds,
@@ -34,6 +35,8 @@ export function EhrLinkSection({
   onChanged,
 }: {
   persona: Personal;
+  /** The task/service functions the person holds (`GET staff/:id/functions`); null while they load. */
+  functionSlugs: readonly string[] | null;
   roles: EhrRole[];
   link: EhrStaffLink | undefined;
   // Todos los centros donde quien mira tiene ehr-integration.read — la cuenta del EHR no es por
@@ -64,6 +67,7 @@ export function EhrLinkSection({
       {open && (
         <EhrLinkDialog
           persona={persona}
+          functionSlugs={functionSlugs}
           roles={roles}
           link={link}
           centerIds={centerIds}
@@ -81,6 +85,7 @@ export function EhrLinkSection({
 
 function EhrLinkDialog({
   persona,
+  functionSlugs,
   roles,
   link: linkSnapshot,
   centerIds,
@@ -89,6 +94,7 @@ function EhrLinkDialog({
   onDone,
 }: {
   persona: Personal;
+  functionSlugs: readonly string[] | null;
   roles: EhrRole[];
   // Snapshot del padre (pudo quedar viejo si el page lleva rato abierto sin recargar, o si otra
   // pestaña/persona vinculó mientras tanto) — solo sirve para el primer render (botón Vincular vs
@@ -112,7 +118,7 @@ function EhrLinkDialog({
     freshRes.state.kind === "ok"
       ? freshRes.state.data.find((l) => l.staffId === persona.id)
       : linkSnapshot;
-  const [roleId, setRoleId] = React.useState(() => suggestEhrRoleId(persona.jobTitle, roles) ?? "");
+  const [roleId, setRoleId] = React.useState(() => suggestEhrRoleId(functionSlugs, roles) ?? "");
   const esNuevo = !link;
   const nombre = [persona.name, persona.lastName].filter(Boolean).join(" ").trim() || persona.name;
 

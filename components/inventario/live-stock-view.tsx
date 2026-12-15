@@ -185,7 +185,7 @@ function ProductsTable({
     });
 
   return (
-    <div className="overflow-x-auto rounded-lg bg-card ring-1 ring-foreground/10">
+    <div className="overflow-x-auto rounded-xl border bg-card shadow-xs">
       <table className="w-full text-sm">
         <thead className="bg-muted/30">
           <tr className="text-left text-[11px] uppercase tracking-wide text-muted-foreground">
@@ -194,6 +194,7 @@ function ProductsTable({
             <th className="px-3 py-2 font-semibold">{t("col.product")}</th>
             <th className="px-3 py-2 text-right font-semibold">{t("col.live")}</th>
             <th className="px-3 py-2 text-right font-semibold">{t("col.book")}</th>
+            <th className="px-3 py-2 text-right font-semibold">{t("col.reserved")}</th>
             <th className="px-3 py-2 text-right font-semibold">{t("col.scales")}</th>
             <th className="px-3 py-2 font-semibold">{t("col.lastReading")}</th>
           </tr>
@@ -201,7 +202,7 @@ function ProductsTable({
         <tbody className="divide-y">
           {products.length === 0 && (
             <tr>
-              <td colSpan={7} className="px-3 py-8 text-center text-muted-foreground">
+              <td colSpan={8} className="px-3 py-8 text-center text-muted-foreground">
                 {t("noMatches")}
               </td>
             </tr>
@@ -232,6 +233,10 @@ function ProductsTable({
                     {p.bookUnits ?? "—"}
                     {p.bookUnit && <span className="ml-1 text-xs">{p.bookUnit}</span>}
                   </td>
+                  {/* Reserved by open transfers between centers (cmr-be #818): the shelf should hold book − reserved. */}
+                  <td className="px-3 py-2 text-right tabular-nums text-muted-foreground" title={p.reservedUnits ? t("reservedHint") : undefined}>
+                    {p.reservedUnits ? p.reservedUnits : "—"}
+                  </td>
                   <td className="px-3 py-2 text-right tabular-nums">{p.byPad.length}</td>
                   <td className={cn("px-3 py-2 whitespace-nowrap tabular-nums", last && isStale(last, now) && "text-muted-foreground/60")}>
                     {last ? format.dateTime(new Date(last), "dateAndTime") : "—"}
@@ -248,6 +253,7 @@ function ProductsTable({
                         {b.doubtful && <span className="ml-2"><DoubtfulChip /></span>}
                       </td>
                       <td className="px-3 py-1.5 text-right font-semibold tabular-nums">{b.units}</td>
+                      <td />
                       <td />
                       <td className="px-3 py-1.5 text-right">
                         <Button

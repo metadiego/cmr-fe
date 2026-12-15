@@ -2,13 +2,23 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { GitMergeIcon, Alert02Icon } from "@hugeicons/core-free-icons";
 
 import { buscarPaciente, type PacienteBusqueda } from "@/lib/api/facturas";
-import { simulatePatientMerge, mergePatients, type PatientMergePlan } from "@/lib/api/patient-merge";
+import {
+  simulatePatientMerge,
+  mergePatients,
+  getPossibleDuplicates,
+  type PatientMergePlan,
+  type PatientMergeSubject,
+  type PatientMergeCandidate,
+} from "@/lib/api/patient-merge";
 import { patientMergeBlock, patientMergeMissing, type PatientMergeState } from "@/lib/pacientes/patient-merge-missing";
+import { joinWithAnd, recordLabel } from "@/lib/pacientes/patient-merge-words";
+import { parseDayUTC } from "@/lib/format/fecha";
+import { phoneTail } from "@/lib/patients/duplicate-guard";
 import { useResource } from "@/hooks/use-resource";
 import { toastError } from "@/lib/api/errors";
 import { Field, FormDialog } from "@/components/kit/form-dialog";
@@ -19,12 +29,17 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Checkbox } from "@/components/ui/checkbox";
 
 type Current = { id: string; name: string; record: string | null };
+/** The other record, from either source (a suggested candidate or the manual search fallback). */
+type Other = { id: string; name: string; record: string | null };
 
 const nombre = (p: PacienteBusqueda) => (p.displayName || `${p.firstName ?? ""} ${p.lastName ?? ""}`.trim()) || "—";
+const subjectName = (p: { firstName: string | null; lastName: string | null }) => `${p.firstName ?? ""} ${p.lastName ?? ""}`.trim() || "—";
 
-// «Fusionar con…» (BE PR #581, handoff .personal/handoff-fusionar-pacientes.md): dos fichas de la
-// misma persona, todo el historial pasa a la ficha BUENA. `simulate` no escribe nada — se muestra
-// el plan (filas que se mueven, choques, bloqueos) ANTES de pedir el motivo y fusionar de verdad.
+// «Fusionar con…» (BE #883, handoff fusion-simple-de-pacientes): un diálogo de un solo paso. Al abrir,
+// se piden los posibles duplicados (GET .../possible-duplicates) y se muestran como tarjetas de
+// comparación, con la razón del parecido en palabras y cuál ficha debería quedarse (`suggestedKeep`).
+// Si no hay sugerencias, o la persona no está entre ellas, la búsqueda manual sigue disponible. El plan
+// simulado (`simulatePatientMerge`) se muestra en palabras, nunca como tabla técnica.
 export function PatientMergeButton({ current, centerId, onMerged }: { current: Current; centerId?: string; onMerged: (targetId: string) => void }) {
   const t = useTranslations("patients.merge");
   const [open, setOpen] = React.useState(false);
@@ -56,6 +71,14 @@ function PatientMergeDialog({
   const tRoot = useTranslations();
   const router = useRouter();
 
+  // Suggested duplicates, fetched once as soon as the dialog opens.
+  const dupRes = useResource(() => getPossibleDuplicates(current.id, centerId), [current.id, centerId]);
+  const candidates: PatientMergeCandidate[] = dupRes.state.kind === "ok" ? dupRes.state.data.candidates : [];
+  const subject: PatientMergeSubject | null = dupRes.state.kind === "ok" ? dupRes.state.data.patient : null;
+
+  // Manual search: the original flow, kept as a fallback (handoff point 6) — shown right away when
+  // there are no suggestions, or reachable with a link when the real duplicate isn't among them.
+  const [manualMode, setManualMode] = React.useState(false);
   const [q, setQ] = React.useState("");
   const [debounced, setDebounced] = React.useState("");
   React.useEffect(() => {
@@ -69,18 +92,29 @@ function PatientMergeDialog({
   );
   const results = (term.length >= 2 && searchRes.state.kind === "ok" ? searchRes.state.data : []).filter((p) => p.id !== current.id);
 
-  const [other, setOther] = React.useState<PacienteBusqueda | null>(null);
-  // Sugerencia del handoff: la ficha con récord es la BUENA. Si ambas (o ninguna) lo tienen, queda
-  // la actual como buena por defecto; de todos modos se puede invertir con el botón de abajo.
+  const [other, setOther] = React.useState<Other | null>(null);
+  const [suggestedKeepId, setSuggestedKeepId] = React.useState<string | null>(null);
   const [currentIsTarget, setCurrentIsTarget] = React.useState(true);
 
-  // Ajustado en el RENDER (comparando contra el `other` anterior), no en un effect síncrono: se
-  // precarga la sugerencia solo la primera vez que se elige una ficha, sin pisar un cambio manual
-  // posterior del botón de abajo.
+  function pickCandidate(c: PatientMergeCandidate) {
+    setOther({ id: c.id, name: subjectName(c), record: c.medicalRecordNumber });
+    setSuggestedKeepId(c.suggestedKeep);
+  }
+  function pickSearchResult(p: PacienteBusqueda) {
+    setOther({ id: p.id, name: nombre(p), record: p.medicalRecordNumber ?? null });
+    setSuggestedKeepId(null);
+  }
+
+  // Preload the suggestion only the first time a record is picked (render-time, not a synchronous
+  // effect): the BE's `suggestedKeep` wins when it came from a candidate card; the manual fallback
+  // keeps the old heuristic (whoever has a record number stays). Either way it can still be flipped
+  // with the button below.
   const [seenOtherId, setSeenOtherId] = React.useState<string | null>(null);
   if ((other?.id ?? null) !== seenOtherId) {
     setSeenOtherId(other?.id ?? null);
-    if (other) setCurrentIsTarget(!!current.record || !other.medicalRecordNumber);
+    if (other) {
+      setCurrentIsTarget(suggestedKeepId ? suggestedKeepId === current.id : !!current.record || !other.record);
+    }
   }
 
   const targetId = other ? (currentIsTarget ? current.id : other.id) : null;
@@ -89,8 +123,8 @@ function PatientMergeDialog({
 
   const [plan, setPlan] = React.useState<PatientMergePlan | null>(null);
   const [simBusy, setSimBusy] = React.useState(false);
-  // Mismo patrón: el reinicio (plan=null, busy=true/false) se ajusta en el render al cambiar el par;
-  // el effect solo dispara el fetch real y escribe el resultado desde sus callbacks async.
+  // Same pattern: the reset (plan=null, busy=true/false) is adjusted at render when the pair changes;
+  // the effect only fires the real fetch and writes the result from its async callbacks.
   const [seenPairKey, setSeenPairKey] = React.useState<string | null>(null);
   const [acceptPast, setAcceptPast] = React.useState(false);
   if (pairKey !== seenPairKey) {
@@ -150,6 +184,22 @@ function PatientMergeDialog({
     },
   );
 
+  // Plain-language pieces of the simulated plan: no technical table, no raw (table, rows) pairs.
+  const tableLabel = (table: string) => (tRoot.has(`patients.merge.table.${table}`) ? t(`table.${table}`) : table);
+  const movesParts = plan ? plan.moves.map((m) => `${m.rows} ${tableLabel(m.table)}`) : [];
+  const targetRecordLabel = plan ? recordLabel(plan.target) : "";
+  const movesSentence = plan
+    ? movesParts.length > 0
+      ? t("movesSentence", { items: joinWithAnd(movesParts, t("and")), target: targetRecordLabel })
+      : t("noRows", { target: targetRecordLabel })
+    : null;
+  const portfolioResult = plan?.portfolioOwner?.result ?? null;
+  const portfolioSentence = plan?.portfolioOwner
+    ? portfolioResult
+      ? t("portfolioWith", { owner: portfolioResult.name })
+      : t("portfolioNone")
+    : null;
+
   return (
     <FormDialog
       open={open}
@@ -166,25 +216,56 @@ function PatientMergeDialog({
       reason={block ? blockReason[block] : null}
     >
       {!other ? (
-        <div className="space-y-2">
-          <Input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} />
-          {term.length < 2 ? (
-            <p className="py-4 text-center text-sm text-muted-foreground">{t("searchHint")}</p>
-          ) : searchRes.state.kind === "loading" ? (
-            <p className="py-4 text-center text-sm text-muted-foreground">{tRoot("common.loading")}</p>
-          ) : results.length === 0 ? (
-            <p className="py-4 text-center text-sm text-muted-foreground">{tRoot("common.empty")}</p>
-          ) : (
-            <ul className="max-h-64 divide-y overflow-y-auto rounded-md border">
-              {results.map((p) => (
-                <li key={p.id}>
-                  <button type="button" onClick={() => setOther(p)} className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm hover:bg-muted">
-                    <span className="truncate">{nombre(p)}</span>
-                    {p.medicalRecordNumber && <span className="shrink-0 text-xs text-muted-foreground">#{p.medicalRecordNumber}</span>}
-                  </button>
-                </li>
-              ))}
-            </ul>
+        <div className="space-y-3">
+          {!manualMode && (
+            <>
+              {dupRes.state.kind === "loading" ? (
+                <p className="py-4 text-center text-sm text-muted-foreground">{t("findingDuplicates")}</p>
+              ) : candidates.length === 0 ? (
+                <p className="py-2 text-center text-sm text-muted-foreground">{t("noDuplicatesFound")}</p>
+              ) : (
+                <>
+                  <SubjectSummary t={t} patient={subject} fallback={current} />
+                  <p className="text-sm font-medium">{t("isSamePerson")}</p>
+                  <ul className="max-h-80 space-y-2 overflow-y-auto">
+                    {candidates.map((c) => (
+                      <CandidateCard key={c.id} candidate={c} onPick={() => pickCandidate(c)} />
+                    ))}
+                  </ul>
+                </>
+              )}
+              <Button type="button" variant="ghost" size="sm" onClick={() => setManualMode(true)}>
+                {t("searchManually")}
+              </Button>
+            </>
+          )}
+          {manualMode && (
+            <div className="space-y-2">
+              {candidates.length > 0 && (
+                <Button type="button" variant="ghost" size="sm" onClick={() => setManualMode(false)}>
+                  {t("backToSuggestions")}
+                </Button>
+              )}
+              <Input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} />
+              {term.length < 2 ? (
+                <p className="py-4 text-center text-sm text-muted-foreground">{t("searchHint")}</p>
+              ) : searchRes.state.kind === "loading" ? (
+                <p className="py-4 text-center text-sm text-muted-foreground">{tRoot("common.loading")}</p>
+              ) : results.length === 0 ? (
+                <p className="py-4 text-center text-sm text-muted-foreground">{tRoot("common.empty")}</p>
+              ) : (
+                <ul className="max-h-64 divide-y overflow-y-auto rounded-md border">
+                  {results.map((p) => (
+                    <li key={p.id}>
+                      <button type="button" onClick={() => pickSearchResult(p)} className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm hover:bg-muted">
+                        <span className="truncate">{nombre(p)}</span>
+                        {p.medicalRecordNumber && <span className="shrink-0 text-xs text-muted-foreground">#{p.medicalRecordNumber}</span>}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           )}
         </div>
       ) : (
@@ -195,7 +276,7 @@ function PatientMergeDialog({
               {current.name}{current.record ? ` #${current.record}` : ""}
             </Button>
             <Button type="button" size="sm" variant={!currentIsTarget ? "default" : "outline"} onClick={() => setCurrentIsTarget(false)}>
-              {nombre(other)}{other.medicalRecordNumber ? ` #${other.medicalRecordNumber}` : ""}
+              {other.name}{other.record ? ` #${other.record}` : ""}
             </Button>
             <Button type="button" size="sm" variant="ghost" className="ml-auto" onClick={() => setOther(null)}>{tRoot("common.cancel")}</Button>
           </div>
@@ -204,29 +285,13 @@ function PatientMergeDialog({
             <p className="py-4 text-center text-sm text-muted-foreground">{tRoot("common.loading")}</p>
           ) : plan ? (
             <>
-              {plan.moves.length > 0 && (
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
-                      <th className="py-1">{t("colTable")}</th>
-                      <th className="py-1 text-right">{t("colRows")}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y">
-                    {plan.moves.map((m, i) => (
-                      <tr key={i}>
-                        <td className="py-1">{tRoot.has(`patients.merge.table.${m.table}`) ? t(`table.${m.table}`) : m.table}</td>
-                        <td className="py-1 text-right tabular-nums">{m.rows}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
+              <p className="text-sm">{movesSentence}</p>
+              {portfolioSentence && <p className="text-sm">{portfolioSentence}</p>}
 
               {plan.collisions.length > 0 && (
-                <ul className="space-y-1 text-xs text-muted-foreground">
+                <ul className="list-disc space-y-1 pl-4 text-xs text-muted-foreground">
                   {plan.collisions.map((c, i) => (
-                    <li key={i}>{tRoot.has(`patients.merge.policy.${c.policy}`) ? t(`policy.${c.policy}`) : c.policy} ({c.table}, {c.rows})</li>
+                    <li key={i}>{tRoot.has(`patients.merge.policy.${c.policy}`) ? t(`policy.${c.policy}`) : c.policy}</li>
                   ))}
                 </ul>
               )}
@@ -274,5 +339,90 @@ function PatientMergeDialog({
         </div>
       )}
     </FormDialog>
+  );
+}
+
+/** The line of facts shown once, above the candidate cards: who we are comparing everyone else to. */
+function SubjectSummary({
+  t,
+  patient,
+  fallback,
+}: {
+  t: ReturnType<typeof useTranslations>;
+  patient: PatientMergeSubject | null;
+  fallback: Current;
+}) {
+  const format = useFormatter();
+  const name = patient ? subjectName(patient) : fallback.name;
+  const record = patient ? patient.medicalRecordNumber : fallback.record;
+  const born = patient ? parseDayUTC(patient.dateOfBirth) : null;
+  const phone = patient ? phoneTail(patient.phoneLast4) : null;
+  return (
+    <div className="rounded-lg border bg-muted/30 px-4 py-3 text-sm">
+      <p className="text-xs font-medium text-muted-foreground">{t("thisRecord")}</p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="font-medium">{name}</p>
+        {patient?.centerName && <span className="text-xs text-muted-foreground">{patient.centerName}</span>}
+      </div>
+      <p className="text-xs text-muted-foreground">
+        {[
+          record ? t("record", { record }) : t("noRecord"),
+          born ? t("born", { date: format.dateTime(born, "dayMonthYear") }) : t("noBirthDate"),
+          phone ? t("phone", { phone }) : null,
+        ]
+          .filter(Boolean)
+          .join(" · ")}
+      </p>
+      {patient && (
+        <p className="text-xs text-muted-foreground">
+          {[
+            t("appointmentsCount", { n: patient.appointments }),
+            t("invoicesCount", { n: patient.invoices }),
+            patient.portfolioOwner ? t("portfolio", { name: patient.portfolioOwner.name }) : t("noPortfolio"),
+          ].join(" · ")}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** One suggested duplicate: its facts, why it matched, and a button to pick it as "the other record". */
+function CandidateCard({ candidate, onPick }: { candidate: PatientMergeCandidate; onPick: () => void }) {
+  const t = useTranslations("patients.merge");
+  const format = useFormatter();
+  const born = parseDayUTC(candidate.dateOfBirth);
+  const phone = phoneTail(candidate.phoneLast4);
+  return (
+    <li>
+      <button type="button" onClick={onPick} className="w-full space-y-1.5 rounded-lg border bg-card px-4 py-3 text-left text-sm hover:bg-muted/60">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-medium">{subjectName(candidate)}</span>
+          {candidate.centerName && <span className="text-xs text-muted-foreground">{candidate.centerName}</span>}
+        </div>
+        <p className="text-xs text-muted-foreground">
+          {[
+            candidate.medicalRecordNumber ? t("record", { record: candidate.medicalRecordNumber }) : t("noRecord"),
+            born ? t("born", { date: format.dateTime(born, "dayMonthYear") }) : t("noBirthDate"),
+            phone ? t("phone", { phone }) : null,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+        <p className="text-xs text-muted-foreground">
+          {[
+            t("appointmentsCount", { n: candidate.appointments }),
+            t("invoicesCount", { n: candidate.invoices }),
+            candidate.portfolioOwner ? t("portfolio", { name: candidate.portfolioOwner.name }) : t("noPortfolio"),
+          ].join(" · ")}
+        </p>
+        <div className="flex flex-wrap gap-1.5">
+          {candidate.reasons.map((r) => (
+            <span key={r} className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+              {t(`matchReason.${r}`)}
+            </span>
+          ))}
+        </div>
+      </button>
+    </li>
   );
 }

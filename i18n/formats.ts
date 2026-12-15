@@ -33,6 +33,11 @@ export const formats = {
     // 12-hour wall clock: "02:30 p. m." / "02:30 PM". The AM/PM marker IS translated,
     // which is precisely why it must never be pinned to a single locale.
     time: { hour: "2-digit", minute: "2-digit", hour12: true },
+    // A "HH:mm" string with no date of its own (a booking slot, the printed appointment sheet) —
+    // NOT a real instant, so unlike `time` above it pins UTC like the day-only formats below. Feed it
+    // a Date from lib/format/time12.ts's `wallClockDate` (or call that file's `formatTime12`
+    // directly), never a real Date: "8:00 AM" / "2:30 PM", no leading zero on the hour.
+    wallClockTime: { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "UTC" },
     // Audit / history rows: calendar date + wall clock in one string.
     dateAndTime: {
       day: "2-digit",

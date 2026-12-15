@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import type { CitaFila } from "@/lib/api/agenda-dia";
-import { facturarCita } from "@/lib/api/facturas";
+import { facturarCita, nuevaFacturaAdicional } from "@/lib/api/facturas";
 import { saveCallOrigin } from "@/lib/scheduling/call-origin";
 import { useCan } from "@/hooks/use-can";
 import { useSubmit } from "@/components/kit/use-submit";
@@ -82,21 +82,28 @@ export function AccionesModal({
   // factura.create (e.g. call-center operators — cc_operator carries no factura.* permission at
   // all), rather than showing a button that leads to a 403. The backend endpoint itself has no
   // guard yet (flagged to BE); this is defense at the one layer FE controls.
-  const visibleActions = actions.filter((a) => a.kind !== "facturar" || can("factura.create"));
+  // «Nueva factura» (facturar_adicional) is billing too: same rule.
+  const BILLING_KINDS = new Set(["facturar", "facturar_adicional"]);
+  const visibleActions = actions.filter((a) => !BILLING_KINDS.has(a.kind ?? "") || can("factura.create"));
 
-  // "Bill consultation": creates/fetches the appointment's draft invoice (idempotent) and opens the
-  // billing screen. POST /facturas/cita/:citaId (data-driven kind).
+  // Both billing kinds end the same way: close and open the invoice, coming back to whoever called.
+  const openInvoice = (f: { id: string }) => {
+    setOpen(false);
+    const qsActual = searchParams.toString();
+    const volver = volverHref ?? pathname + (qsActual ? `?${qsActual}` : "");
+    const qp = new URLSearchParams();
+    if (centroId) qp.set("centro", centroId);
+    qp.set("volver", volver);
+    router.push(`/billing/invoices/${f.id}?${qp.toString()}`);
+  };
+  // "Bill consultation": creates/fetches the appointment's MAIN draft invoice (idempotent).
   const { submitting: busy, submit: facturar } = useSubmit(() => facturarCita(String(fila.id), centroId), {
-    onSuccess: (f) => {
-      setOpen(false);
-      const qsActual = searchParams.toString();
-      const volver = volverHref ?? pathname + (qsActual ? `?${qsActual}` : "");
-      const qp = new URLSearchParams();
-      if (centroId) qp.set("centro", centroId);
-      qp.set("volver", volver);
-      const q = `?${qp.toString()}`;
-      router.push(`/billing/invoices/${(f as { id: string }).id}${q}`);
-    },
+    onSuccess: (f) => openInvoice(f as { id: string }),
+  });
+  // «Nueva factura»: another invoice for the same visit, always a new draft (cmr-be #862). The 409 for a
+  // visit with no main invoice yet toasts its labelKey (useSubmit → toastError).
+  const { submitting: busyExtra, submit: facturarAdicional } = useSubmit(() => nuevaFacturaAdicional(String(fila.id), centroId), {
+    onSuccess: (f) => openInvoice(f as { id: string }),
   });
 
   return (
@@ -141,9 +148,10 @@ export function AccionesModal({
                 </Link>
               );
             }
-            if (a.kind === "facturar") {
+            if (a.kind === "facturar" || a.kind === "facturar_adicional") {
+              const extra = a.kind === "facturar_adicional";
               return (
-                <button key={a.key} type="button" onClick={() => facturar()} disabled={busy} className={cls}>
+                <button key={a.key} type="button" onClick={() => (extra ? facturarAdicional() : facturar())} disabled={busy || busyExtra} className={cls}>
                   {iconFor(a.icon)}
                   {tRoot(a.labelKey)}
                 </button>

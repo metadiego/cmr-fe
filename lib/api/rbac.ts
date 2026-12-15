@@ -18,9 +18,6 @@ export interface Rol {
   name: string
   description?: string | null
   isSystem: boolean
-  // El rol opera en TODOS los centros (quien lo recibe lo hereda). Un rol multi-centro se asigna GLOBAL
-  // (sin centerId). Handoff HANDOFF-rol-multicentro-y-preparacion-legado.
-  allCenters?: boolean
 }
 
 function asArray<T>(res: unknown): T[] {
@@ -50,20 +47,27 @@ export function eliminarPermiso(id: string): Promise<void> {
   return apiFetch<void>(`/permissions/${id}`, { method: "DELETE" })
 }
 
-// «Clonar de»: copia a un perfil el ACCESO de otro (roles + excepciones de permiso + centros de trabajo
-// + modo de acceso). SUMA, no reemplaza (clonar dos veces no duplica). NO copia identidad (nombre/email/
+// «Clonar de»: copia a un perfil el ACCESO de otro (puestos + excepciones de permiso + modo de acceso;
+// cmr-be PR 4 retired the center assignments, so there is no centers counter any more). SUMA, no reemplaza (clonar dos veces no duplica). NO copia identidad (nombre/email/
 // avatar/contraseña/ficha/estado/master) ni la apariencia. Permiso `rbac.create`. El perfil destino debe
 // existir ya → invitar primero, clonar después. Handoff clonar-acceso-de-usuario.
 // OJO: NINGUNO de estos campos está en CAMPOS_EN_INGLES (origenPerfilId, destinoPerfilId, copiados,
-// yaTenia, antes, ahora, y las colecciones roles/permisos/asignaciones aquí son objetos-contador, no
+// yaTenia, antes, ahora, y las colecciones roles/permisos aquí son objetos-contador, no
 // listas de entidades). El BE los devuelve EN ESPAÑOL bajo v2 (huecos del mapa) → se dejan tal cual.
 export interface ClonarAccesoResultado {
   origenPerfilId: string
   destinoPerfilId: string
   roles: { copiados: number; yaTenia: number }
-  permisos: { copiados: number; yaTenia: number }
-  asignaciones: { copiados: number; yaTenia: number }
+  // v2 DOES translate this key (`permisos` → `permissions`, cmr-be campos.ts): the old v1 name is kept
+  // optional for safety. Read it with `clonedPermissions`.
+  permissions?: { copiados: number; yaTenia: number }
+  permisos?: { copiados: number; yaTenia: number }
   accessMode: { antes: string; ahora: string }
+}
+
+/** The permissions counter of a clone result, whichever key the API used. */
+export function clonedPermissions(c: ClonarAccesoResultado): { copiados: number; yaTenia: number } {
+  return c.permissions ?? c.permisos ?? { copiados: 0, yaTenia: 0 }
 }
 export function clonarAccesoDe(destinoPerfilId: string, origenPerfilId: string): Promise<ClonarAccesoResultado> {
   // Ruta REAL verificada en prod: POST /profiles/:id/clone-of (v1: /clonar-de). Handoff clonar-acceso-de-usuario.
@@ -143,31 +147,11 @@ export function setRoleMenu(
 // not editable on the BE.
 export function updateRole(
   id: string,
-  payload: { name?: string; description?: string; allCenters?: boolean }
+  payload: { name?: string; description?: string }
 ): Promise<Rol> {
   return apiFetch<Rol>(`/roles/${id}`, {
     method: "PUT",
     body: JSON.stringify(payload),
-  })
-}
-
-// Assign a role to a profile (POST). Se asigna GLOBAL: NO se manda centroId (el centro donde trabaja
-// alguien vive en sus asignaciones de centro, no en la del rol; un rol multi-centro rechaza centroId).
-// Handoff HANDOFF-rol-multicentro-y-preparacion-legado.
-// `centroId` acota el rol a un centro (perfiles_roles = perfilId+rolId+centroId): así una persona puede
-// ser Gerente en un centro y Facturación en otro a la vez. SIN centroId el rol es GLOBAL (todos los
-// centros); un rol `todosLosCentros` SOLO se asigna global (el BE rechaza acotarlo). Handoff
-// roles-por-centro-en-la-ui. Verificado en prod (POST 201, aparece en access?centroId=).
-// `rolClave` NO está en el mapa (solo `rol`→`role`, `clave`→`slug`): el DTO del BE espera `rolClave`,
-// se envía en español a propósito. `centerId` sí se traduce en el mapa.
-export function assignRoleToProfile(
-  profileId: string,
-  rolClave: string,
-  centerId?: string
-): Promise<unknown> {
-  return apiFetch(`/profiles/${profileId}/roles`, {
-    method: "POST",
-    body: JSON.stringify(centerId ? { rolClave, centerId } : { rolClave }),
   })
 }
 
@@ -287,16 +271,6 @@ export async function getProfileMenu(
   return asArray<ProfileMenuItem>(
     await apiFetch(`/profiles/${id}/menu${qCentro(centroId)}`)
   )
-}
-
-export function removeRoleFromProfile(
-  id: string,
-  rolId: string,
-  centroId?: string
-): Promise<unknown> {
-  return apiFetch(`/profiles/${id}/roles/${rolId}${qCentro(centroId)}`, {
-    method: "DELETE",
-  })
 }
 
 // Set a per-profile permission exception (grant or deny).

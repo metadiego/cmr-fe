@@ -5,10 +5,23 @@ export interface ApiMeta {
   timestamp: string;
   requestId: string;
   pagination?: { total: number; page: number; limit: number };
-  // Resumen del RANGO filtrado que el BE calcula server-side (mismos filtros que la lista):
-  // importe facturado, cuántas quedaron exentas (en cero) y cuántas cobradas. GET /facturas.
-  // Es la fuente de verdad del total del rango (no sumar la página). Handoff facturación-totales.
-  resumen?: { importe: number; exentas: number; cobradas: number };
+  // Resumen del RANGO filtrado que el BE calcula server-side (mismos filtros que la lista). GET /facturas.
+  // Es la fuente de verdad del total del rango (no sumar la página). Handoff facturación-totales,
+  // ampliado por cmr-be #880 (handoff resumen-de-pagos-en-la-lista-de-facturas): pagado/pendiente/
+  // pagadas/parciales/sinPago/anuladas/porFormaDePago, siempre sobre facturas vivas (sin borradores).
+  resumen?: {
+    facturas: number;
+    importe: number;
+    pagado: number;
+    pendiente: number;
+    pagadas: number;
+    parciales: number;
+    sinPago: number;
+    exentas: number;
+    anuladas: number;
+    cobradas: number;
+    porFormaDePago: { formaPagoId: string; nombre: string; facturas: number; pagos: number; monto: number }[];
+  };
   // Non-fatal warnings the BE attaches to a successful write (e.g. an
   // appointment created despite an overlap when the policy is "advertir").
   advertencias?: ApiWarning[];
@@ -22,6 +35,16 @@ export interface ApiMeta {
   persistencia?: Persistencia;
   // Which centers a read covered (cmr-be clinic-read-scope). `filtered`: narrowed with `centerIds`.
   clinicScope?: ClinicScope;
+  // The date window the BE actually resolved (cmr-be #891), e.g. GET /callcenter/calls: may differ
+  // from what was asked (`defaultedToToday`: no from/to given at all; `allHistory`: to omit the filter).
+  window?: {
+    from: string;
+    to: string;
+    zone: string;
+    days: number;
+    defaultedToToday: boolean;
+    allHistory: boolean;
+  };
 }
 
 export interface ClinicScope {
@@ -58,6 +81,7 @@ export interface Paginated<T> {
   items: T[];
   pagination: { total: number; page: number; limit: number };
   clinicScope?: ClinicScope;
+  window?: ApiMeta["window"];
 }
 
 export interface ApiErrorDetail {
@@ -111,3 +135,8 @@ export class ApiError extends Error {
     this.data = data;
   }
 }
+
+// Where a booking comes from. On one of the center's claim channels (default callcenter and the sheet) a
+// booking claims a patient with no owner; absent = front desk, which never claims (cmr-be #744, spec
+// docs/specs/patient-portfolio-owner.md). The same values as the appointment `channel`.
+export type BookingChannel = "frontdesk" | "callcenter";

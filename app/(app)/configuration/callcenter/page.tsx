@@ -14,7 +14,7 @@ import {
   updateCallcenterSettings,
   type CallcenterChannel,
 } from "@/lib/api/callcenter";
-import { isValidDayRange, isValidHHMM, isValidLagAlertMinutes, WEEKDAYS } from "@/lib/comunicaciones/callcenter-settings-form";
+import { isValidDayRange, isValidHHMM, isValidLagAlertMinutes, isValidMinCallsForRate, WEEKDAYS } from "@/lib/comunicaciones/callcenter-settings-form";
 import { toastError } from "@/lib/api/errors";
 import { missingFields } from "@/lib/forms/missing";
 import { useResource } from "@/hooks/use-resource";
@@ -144,6 +144,8 @@ function ChannelRow({
         <p className="text-sm font-medium">{channel.number}</p>
         <p className="truncate text-xs text-muted-foreground">
           {t.has(`channelName.${channel.channel}`) ? t(`channelName.${channel.channel}`) : channel.channel}
+          {channel.pbx && <> · {channel.pbx}</>}
+          {channel.defaultForPbx && <> · {t("defaultForPbx")}</>}
         </p>
       </div>
       <Button variant="outline" size="sm" onClick={onEdit}>{t("edit")}</Button>
@@ -167,25 +169,47 @@ function ChannelFormSheet({
   const [number, setNumber] = React.useState(channel?.number ?? "");
   const [channelValue, setChannelValue] = React.useState(channel?.channel ?? "facebook");
   const [labelKey, setLabelKey] = React.useState(channel?.labelKey ?? "");
+  const [pbx, setPbx] = React.useState(channel?.pbx ?? "");
+  const [defaultForPbx, setDefaultForPbx] = React.useState(channel?.defaultForPbx ?? false);
 
   const missing = missingFields([
     [t("number"), !!number.trim()],
     [t("channelValue"), !!channelValue.trim()],
   ]);
+  // cmr-be §3: `defaultForPbx` needs a `pbx` to be the default OF — the BE's own 400
+  // (callcenter.default_line_needs_pbx) catches this too, this just surfaces it before submitting.
+  const reason = defaultForPbx && !pbx.trim() ? t("defaultForPbxNeedsPbx") : null;
 
   const { submitting, submit } = useSubmit(
     async () => {
+      const payload = {
+        number: number.trim(),
+        channel: channelValue.trim(),
+        labelKey: labelKey.trim() || undefined,
+        pbx: pbx.trim() || undefined,
+        defaultForPbx,
+      };
       if (channel) {
-        await updateCallcenterChannel(channel.id, { number: number.trim(), channel: channelValue.trim(), labelKey: labelKey.trim() || undefined }, centro);
+        await updateCallcenterChannel(channel.id, payload, centro);
       } else {
-        await createCallcenterChannel({ number: number.trim(), channel: channelValue.trim(), labelKey: labelKey.trim() || undefined }, centro);
+        await createCallcenterChannel(payload, centro);
       }
     },
     { successMessage: channel ? t("channelUpdated") : t("channelCreated"), onSuccess: onSaved },
   );
 
   return (
-    <FormSheet open onOpenChange={(v) => !v && onClose()} size="sm" title={channel ? t("editChannel") : t("newChannel")} missing={missing} submitting={submitting} onSubmit={() => submit()}>
+    <FormSheet
+      open
+      onOpenChange={(v) => !v && onClose()}
+      size="sm"
+      title={channel ? t("editChannel") : t("newChannel")}
+      missing={missing}
+      blocked={!!reason}
+      reason={reason}
+      submitting={submitting}
+      onSubmit={() => submit()}
+    >
       <Field label={t("number")} htmlFor="cc-ch-number" required>
         <Input id="cc-ch-number" value={number} onChange={(e) => setNumber(e.target.value)} />
       </Field>
@@ -194,6 +218,12 @@ function ChannelFormSheet({
       </Field>
       <Field label={t("labelKeyOptional")} htmlFor="cc-ch-labelkey">
         <Input id="cc-ch-labelkey" value={labelKey} onChange={(e) => setLabelKey(e.target.value)} />
+      </Field>
+      <Field label={t("pbxOptional")} htmlFor="cc-ch-pbx" hint={t("pbxHint")}>
+        <Input id="cc-ch-pbx" value={pbx} onChange={(e) => setPbx(e.target.value)} />
+      </Field>
+      <Field label={t("defaultForPbx")} htmlFor="cc-ch-default-pbx">
+        <Switch id="cc-ch-default-pbx" checked={defaultForPbx} onCheckedChange={setDefaultForPbx} />
       </Field>
     </FormSheet>
   );
@@ -215,7 +245,12 @@ function SettingsForm({
   onSaved,
 }: {
   centro: string;
-  settings: { timeZone: string; hours: { days: number[]; start: string; end: string }; lagAlertMinutes: number };
+  settings: {
+    timeZone: string;
+    hours: { days: number[]; start: string; end: string };
+    lagAlertMinutes: number;
+    minCallsForRate: number;
+  };
   onSaved: () => void;
 }) {
   const t = useTranslations("callcenterConfig");
@@ -223,6 +258,7 @@ function SettingsForm({
   const [start, setStart] = React.useState(settings.hours.start);
   const [end, setEnd] = React.useState(settings.hours.end);
   const [lagAlertMinutes, setLagAlertMinutes] = React.useState(String(settings.lagAlertMinutes));
+  const [minCallsForRate, setMinCallsForRate] = React.useState(String(settings.minCallsForRate));
   const [timeZone, setTimeZone] = React.useState(settings.timeZone);
 
   function toggleDay(d: number) {
@@ -230,18 +266,25 @@ function SettingsForm({
   }
 
   const lagN = Number(lagAlertMinutes);
+  const minCallsN = Number(minCallsForRate);
   const missing = missingFields([
     [t("hours"), days.length > 0],
     [t("timeZone"), !!timeZone.trim()],
   ]);
   const invalidRange = !isValidDayRange(start, end);
   const invalidLag = !isValidLagAlertMinutes(lagN);
-  const reason = invalidRange ? t("rangeInvalid") : invalidLag ? t("lagInvalid") : null;
-  const blocked = invalidRange || invalidLag;
+  const invalidMinCalls = !isValidMinCallsForRate(minCallsN);
+  const reason = invalidRange ? t("rangeInvalid") : invalidLag ? t("lagInvalid") : invalidMinCalls ? t("minCallsForRateInvalid") : null;
+  const blocked = invalidRange || invalidLag || invalidMinCalls;
 
   const { submitting, submit } = useSubmit(
     async () => {
-      await updateCallcenterSettings(centro, { hours: { days, start, end }, lagAlertMinutes: lagN, timeZone: timeZone.trim() });
+      await updateCallcenterSettings(centro, {
+        hours: { days, start, end },
+        lagAlertMinutes: lagN,
+        minCallsForRate: minCallsN,
+        timeZone: timeZone.trim(),
+      });
     },
     { successMessage: t("settingsSaved"), onSuccess: onSaved },
   );
@@ -278,6 +321,18 @@ function SettingsForm({
 
         <Field label={t("lagAlertMinutes")} htmlFor="cc-lag" hint={t("lagAlertMinutesHint")}>
           <Input id="cc-lag" type="number" min={5} max={720} value={lagAlertMinutes} aria-invalid={invalidLag} onChange={(e) => setLagAlertMinutes(e.target.value)} />
+        </Field>
+
+        <Field label={t("minCallsForRate")} htmlFor="cc-min-calls" hint={t("minCallsForRateHint")}>
+          <Input
+            id="cc-min-calls"
+            type="number"
+            min={1}
+            max={1000}
+            value={minCallsForRate}
+            aria-invalid={invalidMinCalls}
+            onChange={(e) => setMinCallsForRate(e.target.value)}
+          />
         </Field>
 
         <Field label={t("timeZone")} htmlFor="cc-tz" hint={t("timeZoneHint")} required>

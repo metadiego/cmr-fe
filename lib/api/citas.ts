@@ -1,6 +1,5 @@
 import type { CitaEditPayload } from "@/lib/agenda/cita-edit-payload";
 import type { components, operations } from "./schema";
-import type { SheetCheck } from "@/lib/agenda/sheet";
 import { apiFetch, apiFetchPaged, apiFetchEnvelope, oneCenterPath } from "./client";
 import type { Paginated } from "./types";
 import { getCentrosDondePuedo } from "./centers";
@@ -30,8 +29,24 @@ export type StageCareStatus = NonNullable<ListQuery["careStatus"]>[number];
 export type CanalCita = Cita["channel"];
 
 // A board status row (board_statuses / the 6b definition's statuses). GET /appointments/statuses is gone
-// with the board catalogue (piece 6b): screens read the board definition by stage group instead.
-export type EstadoCitaCatalogo = components["schemas"]["EstadoCitaEntity"];
+// with the board catalogue (piece 6b): screens read the board definition by stage group instead. Written
+// by hand: the 6b backend no longer has the entity, and the definition endpoint is typed `object` in the
+// OpenAPI; the 6b rows (cmr-be board-flow.ts `boardStatuses`) carry these same fields.
+export interface EstadoCitaCatalogo {
+  id: string;
+  clinicId: string | null;
+  boardSlug: string;
+  slug: string;
+  labelKey: string;
+  sortOrder: number;
+  color: string;
+  isInitial: boolean;
+  isTerminal: boolean;
+  visibleInCareBoard: boolean;
+  active: boolean;
+  createdAt: string | null;
+  updatedAt: string | null;
+}
 
 // Overlap conflict + warning shapes (POST /appointments/validate and meta.advertencias).
 // `advertencias`/`conflictos`/`ok` NO están en el mapa api-ingles → el BE los sirve tal cual (español).
@@ -106,6 +121,7 @@ export async function listCitasRango(params: {
   from: string;
   to: string;
   doctorId?: string;
+  patientId?: string; // one patient's appointments in the range (Citas patient dialog)
   centroId?: string; // the center picked on the screen
   centerIds?: string[];
 }): Promise<Cita[]> {
@@ -301,20 +317,29 @@ export const noShowCita = (id: string, centroId?: string) =>
   transition(id, "no-show", undefined, centroId);
 export const cancelarCita = (id: string, motivo: string, centroId?: string) =>
   transition(id, "cancel", { reason: motivo }, centroId);
+// Patient arrived (waiting/triage), paid and had vitals taken, then had to leave before being seen
+// (handoff se-retiro-antes-de-la-consulta, cmr-be PR #732, 27-nov-2026): a DIFFERENT door than plain
+// Cancel — vitals and the invoice stay untouched, and the next "Facturar consulta" returns that same
+// paid invoice as a balance instead of a fresh draft. Body key is `motivo`, not `reason`: the BE's own
+// contract here, verified against a real Caguas case (récord 16186).
+export const seRetiroDeCita = (id: string, motivo: string, centroId?: string) =>
+  transition(id, "left", { motivo }, centroId);
 // Reschedule / move. `centerId` in the BODY = destination center (omit = keep).
 // Cross-center MEDICA SEGUIMIENTO: send the destination `doctorId`. The actor is the
 // login (the BE takes it from the session; `actorId` is no longer sent, 6b). `tenant`
 // scopes the request (source center). The history shows the move with antes/después.
+export type ReagendarCitaPayload = {
+  date: string;
+  time?: string;
+  reason: string;
+  centerId?: string; // destination center (omit → keep current)
+  doctorId?: string;
+  appointmentTypeId?: string; // type of the NEW appointment (omit → the original's)
+};
+
 export function reagendarCita(
   id: string,
-  payload: {
-    date: string;
-    time?: string;
-    reason: string;
-    centerId?: string; // destination center (omit → keep current)
-    doctorId?: string;
-    appointmentTypeId?: string; // type of the NEW appointment (omit → the original's)
-  },
+  payload: ReagendarCitaPayload,
   tenant?: string,
 ): Promise<Cita> {
   return apiFetch<Cita>(
@@ -322,6 +347,21 @@ export function reagendarCita(
     { method: "POST", body: JSON.stringify(payload) },
     tenant,
   );
+}
+
+// Same endpoint, PLUS any non-fatal warnings (meta.advertencias — e.g. the appointment auto-moved off
+// a Sunday or closing holiday, handoff-citas-domingos-y-feriados). Same contract as crearCitaAgenda.
+export async function reagendarCitaAgenda(
+  id: string,
+  payload: ReagendarCitaPayload,
+  tenant?: string,
+): Promise<{ cita: Cita; advertencias: NonNullable<import("./types").ApiMeta["advertencias"]> }> {
+  const env = await apiFetchEnvelope<Cita>(
+    `/appointments/${id}/reschedule`,
+    { method: "POST", body: JSON.stringify(payload) },
+    tenant,
+  );
+  return { cita: env.data, advertencias: env.meta?.advertencias ?? [] };
 }
 
 // Appointment audit trail (GET /appointments/:id/history). The reschedule event
@@ -389,8 +429,6 @@ export interface CuposLibres {
   // vez el 2-oct). Ambos opcionales; el FE lee el que venga (`slots ?? franjas`) para no romperse en el vaivén.
   slots?: SlotLibre[];
   franjas?: SlotLibre[];
-  // The call-center sheet (BE #521); a slot it tops comes with cappedBy 'hoja'.
-  sheet?: SheetCheck;
   // Festivo bloqueante ese día (BE handoff booking-availability-fixes §D, 2026-11-10): `slots`/`franjas`
   // ya viene vacío, esto es solo para EXPLICAR el vacío en vez de mostrar "sin horas" a secas. Festivo
   // informativo (no bloqueante): `closedByHoliday` es false y `holidays` igual trae el nombre.

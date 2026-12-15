@@ -28,6 +28,7 @@ export function FormFooter({
   onCancel,
   cancelLabel,
   extra,
+  notice,
   hintId,
   className,
 }: {
@@ -40,6 +41,8 @@ export function FormFooter({
   onCancel?: () => void;
   cancelLabel?: string;
   extra?: ReactNode;
+  /** Full-width notice above the hint and the buttons (stays in view while the body scrolls). */
+  notice?: ReactNode;
   /** Set when the caller needs to know the hint id; generated otherwise. */
   hintId?: string;
   className?: string;
@@ -58,6 +61,7 @@ export function FormFooter({
 
   return (
     <div className={cn("flex flex-col gap-2", className)}>
+      {notice}
       <div className="sm:text-right">
         <MissingHint id={id} missing={missing} reason={reason} blocked={blocked} />
       </div>

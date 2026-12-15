@@ -487,6 +487,13 @@ export interface ComprobacionCuadreTotal {
   gap: number;
 }
 
+// cmr-be #878, pendientes por cajera (nunca bloquea; `difference`<0 = falta) — handoff cuadre-pendientes-explicitos.
+export type CajaPendingItem = {
+  code: "CASHIER_NO_SHEET" | "CASHIER_NOT_COUNTED" | "CASHIER_DOES_NOT_BALANCE" | "CASHIER_NOT_SIGNED";
+  division: CajaDivision; staffId: string; name: string; labelKey: string; message: string;
+  params: { name: string; division: string; expected?: number; counted?: number; fund?: number; difference?: number };
+};
+
 // Mismo árbol que ReporteDia (el BE reusa el reporte del día, con `division`/`userId` en null: las dos
 // divisiones juntas) más el estado del cuadre único y la comprobación. `documentos` trae la división de
 // cada factura (campo opcional en ReporteDia, siempre presente aquí).
@@ -495,10 +502,9 @@ export interface ComprobacionCuadreTotal {
 export interface CuadreTotalDia extends Omit<ReporteDia, "countMode"> {
   dayReconciliation: { id: string; status: CuadreTotalEstado; ownCount: boolean } | null;
   check: ComprobacionCuadreTotal;
-  // BE #566: con qué modo se cuenta este día. Un día CERRADO conserva el modo con el que se cerró
-  // (no cambia si tesorería enciende el interruptor después); al reabrir, vuelve al del centro.
-  countMode?: CashCountModeStatus;
+  countMode?: CashCountModeStatus; // BE #566: un CERRADO conserva su modo; al reabrir, vuelve al del centro.
   divisionCounts?: DivisionCounts;
+  pending?: CajaPendingItem[]; // BE #878: vacío = no falta nada de las cajeras.
 }
 
 export function getReporteCuadreTotal(fecha: string): Promise<CuadreTotalDia> {

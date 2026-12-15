@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useTranslations } from "next-intl"
 
-import { useTherapyQueue } from "@/hooks/use-therapy-queue"
+import type { useTherapyQueue } from "@/hooks/use-therapy-queue"
 import {
   callQueueSession,
   uncallQueueSession,
@@ -21,6 +21,8 @@ import { cn } from "@/lib/utils"
 import { getServicios, type Servicio } from "@/lib/api/servicios"
 import { useResource } from "@/hooks/use-resource"
 import { ServiceBoardViewer } from "@/components/frontdesk/service-board-viewer"
+import { ConsultationQueueBubble } from "@/components/patient-desk/consultation-queue-bubble"
+import { consultationTotal } from "@/lib/frontdesk/consultation-queue"
 import { Button } from "@/components/ui/button"
 import {
   Select,
@@ -39,6 +41,8 @@ import {
 
 interface Props {
   centerId: string | undefined
+  /** The desk's ONE queue subscription (also read by the doctors dropdown), not a second fetch + SSE. */
+  therapyQueue: Pick<ReturnType<typeof useTherapyQueue>, "queue" | "refresh">
   date: string
   className?: string
   // Owner, 23-nov-2026: clicking a patient's name/record in the queue brings them up in patient-desk
@@ -46,6 +50,10 @@ interface Props {
   // rápido". Selecting them and adjusting the filter so the pick stays visible is patient-desk's own
   // job (it owns that state); this component only closes its own Sheet (selectAndClose below).
   onSelectPatient?: (patientId: string) => void
+  /** A patient clicked in the CONSULTAS bubble (cmr-be #782): the desk shows them in its Consulta view. */
+  onSelectConsultationPatient?: (patientId: string) => void
+  /** The name «Consultas» clicked: switch the desk to the Consulta view. */
+  onOpenConsultations?: () => void
 }
 
 function serviceName(queue: FrontdeskQueue, serviceId: string): string {
@@ -56,13 +64,13 @@ function serviceName(queue: FrontdeskQueue, serviceId: string): string {
 
 // Franja de pastillas por terapia ("N en sala · M en terapia") del tablero cola-por-terapia (BE
 // PR #420/#421): cada una abre un panel lateral con quién espera (orden real de llegada), quién
-// está en terapia, y quién está libre para tomarla ahora. Oculta en la vista "Consulta" (acuerdo
-// con BE 10-oct-2026, §2.1.3 del spec): esa vista no tiene terapias que colear. Verificado en
-// navegador real contra Bayamón (10-oct-2026, commit dd31008).
-export function TherapyQueueStrip({ centerId, date, className, onSelectPatient }: Props) {
+// está en terapia, y quién está libre para tomarla ahora. Desde el 1-dic-2026 la abre la burbuja de
+// CONSULTAS (cmr-be #782), que también se ve en la vista "Consulta". Verificado en navegador real
+// contra Bayamón (10-oct-2026, commit dd31008).
+export function TherapyQueueStrip({ centerId, therapyQueue, date, className, onSelectPatient, onSelectConsultationPatient, onOpenConsultations }: Props) {
   const t = useTranslations("patientDesk.queue")
   const tRoot = useTranslations()
-  const { queue, refresh } = useTherapyQueue(centerId, date)
+  const { queue, refresh } = therapyQueue
   const [openServiceId, setOpenServiceId] = React.useState<string | null>(null)
   // Clic sobre el NOMBRE de la terapia (pedido del dueño, 17-nov-2026, inspirado en el legado): abre
   // el visor general (ServiceBoardViewer), aparte del clic sobre el resto de la pastilla (que sigue
@@ -120,13 +128,18 @@ export function TherapyQueueStrip({ centerId, date, className, onSelectPatient }
   const visible = queue.services.filter(
     (s) => s.waiting.length + s.inTherapy.length > 0
   )
-  if (visible.length === 0) return null
+  if (visible.length === 0 && consultationTotal(queue.consultation) === 0) return null
   const active =
     queue.services.find((s) => s.serviceId === openServiceId) ?? null
 
   return (
     <>
       <div className={cn("flex flex-wrap items-center gap-1.5", className)}>
+        <ConsultationQueueBubble
+          consultation={queue.consultation}
+          onSelectPatient={onSelectConsultationPatient}
+          onOpenConsultations={onOpenConsultations}
+        />
         {visible.map((svc) => {
           const overdue = countOverdueInTherapy(svc.inTherapy, nowIso)
           return (
@@ -216,7 +229,7 @@ export function TherapyQueueStrip({ centerId, date, className, onSelectPatient }
               {active.inTherapy.length > 0 ? (
                 <div>
                   <div className="mb-2 flex items-center justify-between">
-                    <h3 className="text-xs font-semibold text-muted-foreground uppercase">
+                    <h3 className="text-xs font-medium text-muted-foreground">
                       {t("sectionInTherapy")}
                     </h3>
                     {countOverdueInTherapy(active.inTherapy, nowIso) > 0 ? (
@@ -306,7 +319,7 @@ export function TherapyQueueStrip({ centerId, date, className, onSelectPatient }
               ) : null}
               {active.waiting.length > 0 && !overdueOnly ? (
                 <div>
-                  <h3 className="mb-2 text-xs font-semibold text-muted-foreground uppercase">
+                  <h3 className="mb-2 text-xs font-medium text-muted-foreground">
                     {t("sectionWaiting")}
                   </h3>
                   <ul className="space-y-1.5">
@@ -343,7 +356,7 @@ export function TherapyQueueStrip({ centerId, date, className, onSelectPatient }
                       return (
                         <li
                           key={e.sessionId}
-                          className="rounded-md px-3 py-2 text-sm ring-1 ring-foreground/10"
+                          className="rounded-md border px-3 py-2 text-sm"
                         >
                           <div className="flex items-center justify-between">
                             <div

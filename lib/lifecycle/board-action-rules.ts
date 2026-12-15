@@ -31,7 +31,7 @@ const CANCEL_REFUSED: ByKind = {
 /** Booked or confirmed, never arrived: the only groups No-show starts from (medical; therapy has none). */
 const NO_SHOW_FROM: ByKind = {
   medical: ["booked", "confirmed"],
-  therapy: [],
+  therapy: ["upcoming"], // booked or confirmed (cmr-be #793)
 }
 
 /** Cancel's meaning from the row's `allowedActions` (cmr-be 4a). */
@@ -55,6 +55,16 @@ export function cancelMeaning(
   if (rowInGroups(kind, row, CANCEL_REFUSED[kind])) return null
   if (rowInGroups(kind, row, CANCEL_IS_NOT_SERVE[kind])) return "not_serve"
   return "cancel"
+}
+
+/**
+ * «Cancelar todas» on a Patient-desk row: only while the row's own session can still be cancelled
+ * (booked, or arrived and not started). Once therapy started (in therapy or attended) the row offers no
+ * cancel at all, so the day-wide one does not stand in for the missing single cancel (it skips those
+ * sessions anyway).
+ */
+export function cancelAllOffered(meaning: CancelMeaning, cancelled: boolean): boolean {
+  return !cancelled && meaning !== null
 }
 
 /** No-show only before arrival and only for today or a past day (`date`, `today`: YYYY-MM-DD). */
@@ -103,4 +113,16 @@ export function boardActionView(
 export function refusalRefreshesRow(err: unknown): boolean {
   const code = (err as { code?: unknown } | null)?.code
   return code === "LIFECYCLE_ACTION_NOT_ALLOWED" || code === "LIFECYCLE_STALE"
+}
+
+/** What «Deshacer presente» does to a CONSULTATION, by the group it is in right now — null past
+ * `triage` (in consultation or done: never touched). `waiting` keeps its own action; `triage` (the
+ * vitals nurse already notified) uses the BE's action that keeps the vitals instead of losing them
+ * (handoff quitar-presente-consulta-en-triage, 30-nov-2026 — a triage consultation used to be
+ * silently skipped, and the click went mute). The ONE place every screen that undoes a consultation's
+ * presence computes this from, so the viewer gets the fix too without its own copy. */
+export function undoPresentConsultAction(group: StageGroup | null): "volver_confirmada" | "quitar_presente_conservar_vitales" | null {
+  if (group === "waiting") return "volver_confirmada"
+  if (group === "triage") return "quitar_presente_conservar_vitales"
+  return null
 }

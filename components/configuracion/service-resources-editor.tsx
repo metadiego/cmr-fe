@@ -1,16 +1,20 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import {
   listResources,
   getServiceResources,
   setServiceResources,
+  getResourcesConfiguration,
   type Resource,
   type ServiceResourceLine,
 } from "@/lib/api/resources";
 import { getServicios, type Servicio } from "@/lib/api/servicios";
+import { staffWarningOfLine, type ConfigurationRow, type StaffWarning } from "@/lib/resources/line-staff-warning";
+import { SEAT_FUNCTIONS, effectiveSeatFunction, fromSeatChoice, toSeatChoice } from "@/lib/resources/seat-functions";
 import { useResource } from "@/hooks/use-resource";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,6 +32,10 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
   const recRes = useResource<Resource[]>(() => listResources(centroId), [centroId]);
   const servicios = servRes.state.kind === "ok" ? servRes.state.data : [];
   const recursos = (recRes.state.kind === "ok" ? recRes.state.data : []).filter((r) => r.active);
+  // Read only for the staff warnings of the SAVED lines (handoff capacity-reads-functions §1.2); a failure
+  // just means no warnings, the editor keeps working.
+  const boardRes = useResource<ConfigurationRow[]>(() => getResourcesConfiguration(centroId).catch(() => []), [centroId]);
+  const board = boardRes.state.kind === "ok" ? boardRes.state.data : [];
 
   const [serviceId, setServiceId] = React.useState<string>("");
   const [lines, setLines] = React.useState<ServiceResourceLine[]>([]);
@@ -54,11 +62,16 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
   function addLine() {
     const used = new Set(lines.map((l) => l.resourceId));
     const first = recursos.find((r) => !used.has(r.id))?.id ?? recursos[0]?.id ?? "";
-    setLines((ls) => [...ls, { resourceId: first, minutes: 10, per: "session", blocking: true, staffRole: null, patientsPerStaff: 1 }]);
+    setLines((ls) => [...ls, { resourceId: first, minutes: 10, per: "session", blocking: true, staffFunction: null, patientsPerStaff: 1 }]);
   }
-  // Cargo efectivo de la línea: el de la terapia, o el que hereda del recurso.
-  const effStaff = (l: ServiceResourceLine) =>
-    l.staffRole || recursos.find((r) => r.id === l.resourceId)?.staffRole || null;
+  // The line's effective function: the therapy's own, else the one it takes from the resource.
+  const resourceFunction = (l: ServiceResourceLine) => recursos.find((r) => r.id === l.resourceId)?.staffFunction ?? null;
+  const effStaff = (l: ServiceResourceLine) => effectiveSeatFunction(l.staffFunction, resourceFunction(l));
+  // The null choice says what it means for THIS line: the resource's function, or nobody.
+  const nullChoiceLabel = (l: ServiceResourceLine) => {
+    const fromResource = resourceFunction(l);
+    return fromResource ? t("staffInheritFrom", { function: tRoot(`functions.${fromResource}`) }) : t("noPerson");
+  };
   function patch(i: number, p: Partial<ServiceResourceLine>) {
     setLines((ls) => ls.map((l, idx) => (idx === i ? { ...l, ...p } : l)));
   }
@@ -68,6 +81,7 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
   // The save button is only shown once a service is picked (see the render below).
   const { submitting, submit } = useSubmit(() => setServiceResources(serviceId, lines, centroId), {
     successMessage: t("saved"),
+    onSuccess: () => boardRes.refresh(),
   });
 
   return (
@@ -101,7 +115,7 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
           ) : (
             <ul className="space-y-2">
               {lines.map((l, i) => (
-                <li key={i} className="flex flex-wrap items-end gap-3 rounded-md bg-card p-3 ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)]">
+                <li key={i} className="flex flex-wrap items-end gap-3 rounded-xl border bg-card p-3 shadow-xs">
                   <div className="min-w-[12rem] flex-1">
                     <Field label={t("resource")}>
                       <Select value={l.resourceId || undefined} onValueChange={(v) => patch(i, { resourceId: v })} disabled={!puedeEscribir}>
@@ -131,18 +145,18 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
                     </Field>
                   </div>
                   <div className="w-36">
-                    <Field label={t("staffRole")}>
+                    <Field label={t("staffFunction")}>
                       <Select
-                        value={l.staffRole || "__inherit__"}
-                        onValueChange={(v) => patch(i, { staffRole: v === "__inherit__" ? null : v })}
+                        value={toSeatChoice(l.staffFunction)}
+                        onValueChange={(v) => patch(i, { staffFunction: fromSeatChoice(v) })}
                         disabled={!puedeEscribir}
                       >
                         <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="__inherit__">{t("staffInherit")}</SelectItem>
-                          <SelectItem value="tecnico">{t("roleTecnico")}</SelectItem>
-                          <SelectItem value="enfermera">{t("roleEnfermera")}</SelectItem>
-                          <SelectItem value="medico">{t("roleMedico")}</SelectItem>
+                          <SelectItem value={toSeatChoice(null)}>{nullChoiceLabel(l)}</SelectItem>
+                          {SEAT_FUNCTIONS.map((fn) => (
+                            <SelectItem key={fn} value={fn}>{tRoot(`functions.${fn}`)}</SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </Field>
@@ -166,11 +180,12 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
                     <Button variant="ghost" size="sm" className="pb-2 text-destructive" onClick={() => remove(i)}>{t("remove")}</Button>
                   )}
                   {/* Aviso «vale oro»: una terapia 1-a-1 con técnico resta puestos a las demás del mismo cargo (láser). */}
-                  {effStaff(l) === "tecnico" && (l.patientsPerStaff ?? 1) <= 1 && (
+                  {effStaff(l) === "technician" && (l.patientsPerStaff ?? 1) <= 1 && (
                     <p className="w-full rounded-md border border-warning/40 bg-warning/10 px-3 py-1.5 text-xs text-warning-foreground">
                       {t("laserWarning")}
                     </p>
                   )}
+                  <LineStaffWarning warning={staffWarningOfLine(board, serviceId, l)} />
                 </li>
               ))}
             </ul>
@@ -186,5 +201,25 @@ export function ServiceResourcesEditor({ centroId, puedeEscribir }: { centroId?:
         </div>
       )}
     </section>
+  );
+}
+
+// Why a saved line has no staff ceiling (nobody can attend it here), with the screen where it gets fixed:
+// the function catalog, or the staff (their functions and agenda). Text by the BE's `labelKey`.
+function LineStaffWarning({ warning }: { warning: StaffWarning | null }) {
+  const tRoot = useTranslations();
+  const t = useTranslations("resources.consumo");
+  if (!warning) return null;
+  const noFunction = warning.labelKey === "resources.noFunctionForService";
+  return (
+    <p role="status" className="w-full rounded-md border border-warning/40 bg-warning/10 px-3 py-1.5 text-xs text-warning-foreground">
+      {tRoot.has(warning.labelKey) ? tRoot(warning.labelKey) : warning.code}{" "}
+      <Link
+        href={noFunction ? "/configuration/functions" : "/configuration/staff"}
+        className="font-medium whitespace-nowrap underline underline-offset-2"
+      >
+        {noFunction ? t("openFunctions") : t("openStaff")}
+      </Link>
+    </p>
   );
 }

@@ -10,23 +10,14 @@ import { useDragReorder, DRAG_GRIP } from "@/hooks/use-drag-reorder";
 
 import {
   getServicios,
-  createServicio,
   updateServicio,
   updateServicioPorClave,
   type Servicio,
-  type CreateServicioPayload,
   type UpdateServicioPorClavePayload,
 } from "@/lib/api/servicios";
 import { getMyCentros, type Centro } from "@/lib/api/centers";
 import { apiErrorMessage } from "@/lib/api/errors";
-import { payloadBulkDirty } from "@/lib/servicios/bulk-diff";
-import { ColorField, Toggle, GrupoSelect, StartStepField, PrimaryPackageRuleSelect, SessionUnitSelect } from "@/components/servicios/servicio-form-fields";
-import { FormSheet } from "@/components/kit/form-sheet";
-import { Field } from "@/components/kit/field";
-import { useConfirm } from "@/components/kit/confirm-host";
-import { useDialogForm } from "@/components/kit/use-dialog-form";
-import { useSubmit } from "@/components/kit/use-submit";
-import { missingFields } from "@/lib/forms/missing";
+import { ServicioForm } from "@/components/servicios/servicio-form";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
 import { useMe, isAdmin } from "@/hooks/use-me";
@@ -39,22 +30,9 @@ import {
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Tooltip } from "@/components/ui/tooltip";
-import { ProductoPicker } from "@/components/inventario/producto-picker";
 import { PageContainer, PageHeader } from "@/components/ui/page";
-
-// slug estable para la clave (= clave del tablero/pestaña).
-function slugify(s: string) {
-  return s
-    .trim()
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "");
-}
 
 // Selector de centro con opción especial "Todos los centros" (edición multicentro por clave).
 const TODOS = "__todos__";
@@ -69,12 +47,13 @@ const CAMPOS_DIFF = [
   "requiresTechnician",
   "requiresNurse",
   "badge",
+  "includesServiceSlug",
 ] as const;
 type CampoDiff = (typeof CAMPOS_DIFF)[number];
 
 // Fila de la tabla: un servicio por CLAVE. En modo un-centro `entradas` tiene 1; en "Todos" tiene la
 // fila de cada centro, y `diffs` marca los campos que difieren entre centros.
-type FilaServicio = {
+export type FilaServicio = {
   clave: string;
   rep: Servicio; // representativo (defaults del editor)
   entradas: { centro: Centro; s: Servicio }[];
@@ -373,242 +352,3 @@ function DiffChip({
   );
 }
 
-type FormState = {
-  clave: string;
-  claveTouched: boolean; // the key was typed by hand (otherwise it follows the name)
-  nombre: string;
-  color: string;
-  orden: string;
-  grupoFacturacionId: string;
-  productoId: string;
-  requiereTecnico: boolean;
-  requiereEnfermera: boolean;
-  badge: boolean;
-  allowSessionFixWithoutPackage: boolean;
-  primaryPackageRule: "row" | "most_delivered";
-  sessionUnit: "visit" | "vial";
-  activo: boolean;
-  startStep: string; // startStepMinutes as typed ("" = every slot)
-};
-const EMPTY: FormState = {
-  clave: "",
-  claveTouched: false,
-  nombre: "",
-  color: "#3b82f6",
-  orden: "",
-  grupoFacturacionId: "",
-  productoId: "",
-  requiereTecnico: false,
-  requiereEnfermera: false,
-  badge: true,
-  allowSessionFixWithoutPackage: false,
-  primaryPackageRule: "row",
-  sessionUnit: "visit",
-  activo: true,
-  startStep: "",
-};
-
-function toForm(servicio: Servicio | null): FormState {
-  if (!servicio) return EMPTY;
-  return {
-    clave: servicio.slug,
-    claveTouched: true,
-    nombre: servicio.name,
-    color: servicio.color ?? "#3b82f6",
-    orden: servicio.sortOrder != null ? String(servicio.sortOrder) : "",
-    grupoFacturacionId: servicio.billingGroupId ?? "",
-    productoId: servicio.productId ?? "",
-    requiereTecnico: servicio.requiresTechnician,
-    requiereEnfermera: servicio.requiresNurse,
-    badge: servicio.badge,
-    allowSessionFixWithoutPackage: servicio.allowSessionFixWithoutPackage,
-    primaryPackageRule: servicio.primaryPackageRule ?? "row",
-    sessionUnit: servicio.sessionUnit ?? "visit",
-    activo: servicio.active,
-    startStep: servicio.startStepMinutes != null ? String(servicio.startStepMinutes) : "",
-  };
-}
-
-function ServicioForm({
-  open,
-  fila,
-  esTodos,
-  centro,
-  centros,
-  onOpenChange,
-  onSaved,
-}: {
-  open: boolean;
-  fila: FilaServicio | null;
-  esTodos: boolean;
-  centro: string; // centro seleccionado (editar SU fila en modo un-centro)
-  centros: Centro[]; // alta = crear en TODOS los centros
-  onOpenChange: (o: boolean) => void;
-  onSaved: () => void;
-}) {
-  const t = useTranslations("servicios");
-  const tc = useTranslations("common");
-  const confirm = useConfirm();
-  const servicio = fila?.rep ?? null;
-  const isEdit = !!servicio;
-  const editandoTodos = isEdit && esTodos; // editar la clave en todos los centros
-
-  // Reset on EVERY open (not only on another id): a cancelled edit must not come back and slip into
-  // every center through "Apply to all". `inicial` is the baseline for the dirty-only bulk payload.
-  const inicial = toForm(servicio);
-  const [form, update] = useDialogForm<FormState>(() => toForm(servicio), open, servicio?.id);
-  function set<K extends keyof FormState>(k: K, v: FormState[K]) {
-    update({ [k]: v } as Partial<FormState>);
-  }
-
-  const claveEff = isEdit || form.claveTouched ? form.clave : slugify(form.nombre);
-  const ordenValido = !form.orden.trim() || Number.isFinite(Number(form.orden));
-  const missing = missingFields([
-    [t("field.nombre"), form.nombre.trim().length > 0],
-    [t("field.clave"), claveEff.trim().length > 0],
-  ]);
-
-  // Payload común (sin activo ni clave) para editar la fila (un centro o multicentro).
-  function payloadComun() {
-    return {
-      name: form.nombre.trim(),
-      color: form.color,
-      sortOrder: form.orden.trim() ? Number(form.orden) : undefined,
-      billingGroupId: form.grupoFacturacionId || undefined,
-      productId: form.productoId || undefined,
-      requiresTechnician: form.requiereTecnico,
-      requiresNurse: form.requiereEnfermera,
-      badge: form.badge,
-      allowSessionFixWithoutPackage: form.allowSessionFixWithoutPackage,
-      primaryPackageRule: form.primaryPackageRule,
-      sessionUnit: form.sessionUnit,
-      startStepMinutes: Number(form.startStep) > 0 ? Number(form.startStep) : null,
-    };
-  }
-
-  // Three saves, one guard: multi-center (PUT por-clave, the CORRECT endpoint — it does not iterate
-  // updateServicio; only the fields the user CHANGED travel, see lib/servicios/bulk-diff.ts), one
-  // center, or create in every center.
-  const { submitting, submit } = useSubmit(
-    async () => {
-      if (editandoTodos && servicio) {
-        const payload = payloadBulkDirty(inicial, form);
-        const res = await updateServicioPorClave(servicio.slug, payload as UpdateServicioPorClavePayload, centro || undefined);
-        const conCambios = res.actualizados.filter((a) => Object.keys(a.cambios).length > 0).length;
-        toast.success(conCambios > 0 ? t("multiAplicado", { n: conCambios }) : t("multiSinCambios"));
-      } else if (servicio) {
-        await updateServicio(servicio.id, { ...payloadComun(), active: form.activo }, centro);
-        toast.success(t("updated"));
-      } else {
-        const payload = { slug: claveEff.trim(), ...payloadComun() } as CreateServicioPayload;
-        const destinos = centros.length ? centros : [{ id: centro, name: "" } as Centro];
-        const resultados = await Promise.allSettled(destinos.map((c) => createServicio(payload, c.id)));
-        const fallos = resultados.map((r, i) => (r.status === "rejected" ? destinos[i].name : null)).filter(Boolean);
-        if (fallos.length === destinos.length) {
-          throw (resultados.find((r) => r.status === "rejected") as PromiseRejectedResult).reason;
-        }
-        if (fallos.length > 0) toast.warning(t("createdParcial", { centros: fallos.join(", ") }));
-        else toast.success(t("createdTodos", { n: destinos.length }));
-      }
-    },
-    {
-      onSuccess: () => {
-        onOpenChange(false);
-        onSaved();
-      },
-      onError: (err) => {
-        toast.error(apiErrorMessage(err));
-        return true;
-      },
-    },
-  );
-
-  // El alcance REAL del bulk: los centros donde la clave EXISTE (fila.entradas),
-  // no todos mis centros — el BE actualiza solo filas con esa clave.
-  const afectados = editandoTodos && fila?.entradas?.length ? fila.entradas.map((e) => e.centro) : centros;
-  const nombresCentros = afectados.map((c) => c.name).filter(Boolean).join(", ");
-
-  // Multi-center: nothing changed → say so and close (nothing to send); otherwise confirm which
-  // centers it touches before saving. `asking` stops a second Enter/click from queueing a second prompt.
-  const asking = React.useRef(false);
-  async function onSubmit() {
-    if (editandoTodos) {
-      if (asking.current) return;
-      if (Object.keys(payloadBulkDirty(inicial, form)).length === 0) {
-        toast.success(t("multiSinCambios"));
-        onOpenChange(false);
-        return;
-      }
-      asking.current = true;
-      const ok = await confirm({
-        title: t("multiConfirmTitle"),
-        description: t("multiConfirmBody", { n: afectados.length, centros: nombresCentros }),
-        confirmLabel: t("multiConfirmOk"),
-      }).finally(() => (asking.current = false));
-      if (!ok) return;
-    }
-    await submit();
-  }
-
-  return (
-    <FormSheet
-      open={open}
-      onOpenChange={onOpenChange}
-      size="sm"
-      title={isEdit ? (editandoTodos ? t("editTitleTodos") : t("editTitle")) : t("newTitle")}
-      description={editandoTodos ? t("formHelpTodos") : isEdit ? t("formHelp") : t("formHelpAlta")}
-      onSubmit={onSubmit}
-      submitLabel={editandoTodos ? t("aplicarTodos") : tc("save")}
-      submitting={submitting}
-      missing={missing}
-      blocked={!ordenValido}
-      reason={ordenValido ? null : t("sortOrderInvalid")}
-    >
-      <Field label={t("field.nombre")} htmlFor="service-name" required>
-        <Input id="service-name" value={form.nombre} onChange={(e) => set("nombre", e.target.value)} />
-      </Field>
-      <div className="grid grid-cols-2 gap-3">
-        <Field label={t("field.clave")} htmlFor="service-key" required={!isEdit}>
-          <Input
-            id="service-key"
-            value={claveEff}
-            onChange={(e) => update({ claveTouched: true, clave: e.target.value })}
-            disabled={isEdit}
-            className="font-mono"
-          />
-        </Field>
-        <Field label={t("field.orden")} htmlFor="service-order">
-          <Input id="service-order" inputMode="numeric" value={form.orden} onChange={(e) => set("orden", e.target.value)} placeholder="0" />
-        </Field>
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        <ColorField id="service-color" label={t("field.color")} value={form.color} onChange={(v) => set("color", v)} />
-        <StartStepField id="service-start-step" value={form.startStep} onChange={(v) => set("startStep", v)} />
-      </div>
-
-      <Field label={t("field.grupo")} htmlFor="service-group" hint={t("field.grupoHint")}>
-        <GrupoSelect id="service-group" value={form.grupoFacturacionId} onChange={(id) => set("grupoFacturacionId", id)} />
-      </Field>
-
-      <Field label={t("field.producto")} htmlFor="service-product" hint={t("field.productoHint")}>
-        <ProductoPicker id="service-product" value={form.productoId} onChange={(id) => set("productoId", id)} placeholder={t("field.productoNone")} />
-      </Field>
-
-      <Toggle label={t("field.requiereTecnico")} checked={form.requiereTecnico} onChange={(v) => set("requiereTecnico", v)} />
-      <Toggle label={t("field.requiereEnfermera")} checked={form.requiereEnfermera} onChange={(v) => set("requiereEnfermera", v)} />
-      <Toggle label={t("field.badge")} checked={form.badge} onChange={(v) => set("badge", v)} />
-      {/* Igual que Activo: es por centro (cada fila Láser Bayamón/Caguas es su propio servicio),
-          no se edita en "aplicar a todos los centros". Handoff HANDOFF-sesiones-sin-paquete-listo.md. */}
-      {/* So are the primary package rule and the session unit (vial = the dose decides, cmr-be #700). */}
-      {!editandoTodos && (
-        <>
-          <Toggle label={t("field.allowSessionFixWithoutPackage")} hint={t("field.allowSessionFixWithoutPackageHint")} checked={form.allowSessionFixWithoutPackage} onChange={(v) => set("allowSessionFixWithoutPackage", v)} />
-          <PrimaryPackageRuleSelect id="service-primary-rule" value={form.primaryPackageRule} onChange={(v) => set("primaryPackageRule", v)} />
-          <SessionUnitSelect id="service-session-unit" value={form.sessionUnit} onChange={(v) => set("sessionUnit", v)} />
-        </>
-      )}
-      {/* Activo NO se edita en multicentro (es por centro); sí en un-centro. */}
-      {isEdit && !editandoTodos && <Toggle label={t("field.activo")} checked={form.activo} onChange={(v) => set("activo", v)} />}
-    </FormSheet>
-  );
-}

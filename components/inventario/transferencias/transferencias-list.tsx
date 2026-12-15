@@ -20,6 +20,7 @@ import { useClinicFilter } from "@/hooks/use-clinic-filter";
 import { canReceiveTransfer, transferClinicName } from "@/lib/inventario/transfer-clinics";
 import { formatFechaSolo } from "@/lib/format/fecha";
 import { Button } from "@/components/ui/button";
+import { StatusBadge } from "@/components/kit/status-badge";
 import { Badge } from "@/components/ui/badge";
 import {
   Select,
@@ -30,14 +31,7 @@ import {
 } from "@/components/ui/select";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 
-const ESTADO_VARIANT: Record<string, "default" | "secondary" | "outline" | "destructive"> = {
-  pendiente: "secondary",
-  recibida: "default",
-  recibida_parcial: "default",
-  rechazada: "destructive",
-  cancelada: "outline",
-};
-const ESTADOS = ["pendiente", "recibida", "recibida_parcial", "rechazada", "cancelada"];
+const ESTADOS = ["pendiente", "en_observacion", "recibida", "recibida_parcial", "rechazada", "cancelada"];
 const TODOS = "__todos__";
 
 // Transfers with either end in a clinic the person reads (inventario.read, clinic filter on top): the
@@ -134,7 +128,7 @@ export function TransferenciasList() {
                   <td className="px-3 py-2 font-medium">{centroName(null, tr.sourceClinicId)} → {centroName(null, tr.destinationClinicId)}</td>
                   <td className="px-3 py-2">
                     <div className="flex items-center gap-2">
-                      <Badge variant={ESTADO_VARIANT[tr.status] ?? "outline"}>{t(`estado.${tr.status}`)}</Badge>
+                      <StatusBadge kind="stockTransfer" value={tr.status} />
                       {porRecibir && <Badge variant="destructive">{t("porRecibir")}</Badge>}
                     </div>
                   </td>
@@ -210,7 +204,7 @@ export function TransferenciasList() {
                 <td className="px-3 py-2 font-medium">
                   {centroName(tr.originName, tr.sourceClinicId)} → {centroName(tr.destinationName, tr.destinationClinicId)}
                 </td>
-                <td className="px-3 py-2"><Badge variant={ESTADO_VARIANT[tr.status] ?? "outline"}>{t(`estado.${tr.status}`)}</Badge></td>
+                <td className="px-3 py-2"><StatusBadge kind="stockTransfer" value={tr.status} /></td>
                 <td className="px-3 py-2 text-muted-foreground">{tr.reason ?? "—"}</td>
                 <td className="px-3 py-2 text-right">
                   <Button variant="ghost" size="sm" asChild>

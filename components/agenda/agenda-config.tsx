@@ -22,7 +22,7 @@ import { PageContainer, PageHeader } from "@/components/ui/page";
 // One flat row of tabs: the two resource sections (list + per-service consumption) are top-level
 // tabs here rather than a tab bar nested inside a "Recursos" tab. They share one centre choice,
 // whose selector sits at the right of the tab row and only shows on those two tabs.
-const RESOURCE_TABS = new Set(["resources", "consumption"]);
+const RESOURCE_TABS = new Set(["resources", "consumption", "time-windows"]);
 
 export function AgendaConfig() {
   const t = useTranslations("agenda");
@@ -41,6 +41,7 @@ export function AgendaConfig() {
             <TabsTrigger value="slots">{t("cupos.tab")}</TabsTrigger>
             <TabsTrigger value="resources">{t("recursos.tab")}</TabsTrigger>
             <TabsTrigger value="consumption">{tRes("tabConsumo")}</TabsTrigger>
+            <TabsTrigger value="time-windows">{tRes("timeWindows.tab")}</TabsTrigger>
             <TabsTrigger value="holidays">{t("festivos.tab")}</TabsTrigger>
           </TabsList>
           {RESOURCE_TABS.has(tab) && (
@@ -58,6 +59,11 @@ export function AgendaConfig() {
         <TabsContent value="consumption">
           <ConfigGuard permiso="resources.read">
             <ResourcesSection estado={resourcesEstado} section="consumption" />
+          </ConfigGuard>
+        </TabsContent>
+        <TabsContent value="time-windows">
+          <ConfigGuard permiso="resources.read">
+            <ResourcesSection estado={resourcesEstado} section="timeWindows" />
           </ConfigGuard>
         </TabsContent>
         <TabsContent value="holidays">

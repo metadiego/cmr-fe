@@ -1,14 +1,23 @@
 "use client";
 
 import * as React from "react";
-import { pickableMethods } from "@/lib/factura/payment-methods";
 import Link from "next/link";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { canRefundInvoice, isIssuedInvoice, refundCapOf, refundableOf, unallocatedRefundOf } from "@/lib/factura/refund-status";
 import { toast } from "sonner";
-import { formaPagoLabel } from "@/lib/facturacion/forma-pago-label";
+import {
+  allToOne,
+  displayedLines,
+  mismatchOf,
+  paidMethodsFirst,
+  reimbursementPayload,
+  splitAsPaid,
+  splitGap,
+  type SplitLine,
+} from "@/lib/facturacion/refund-split";
+import { RefundReimbursementsEditor } from "@/components/facturacion/refund-reimbursements-editor";
 
 import {
   getFactura,
@@ -35,6 +44,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { PageContainer, PageHeader } from "@/components/ui/page";
+import { ShellCrumb } from "@/components/shell-crumb";
 import { Bar } from "@/components/facturacion/invoice-detail-skeleton";
 import { ReturnFormSkeleton, ReturnSummarySkeleton } from "@/components/facturacion/invoice-return-skeleton";
 
@@ -98,14 +108,25 @@ export default function DevolverFacturaPage() {
 
   return (
     <PageContainer>
-      <Link href={backHref} className="text-sm text-muted-foreground hover:text-foreground">← {tf("back")}</Link>
+      {/* Top bar: Facturación general › Factura S… › Devolver (no in-page back link). */}
+      <ShellCrumb
+        label={t("returnTitle")}
+        parents={[
+          {
+            label: [
+              tRoot("receipt.invoice"),
+              factura?.number != null ? `${factura.series ? `${factura.series}-` : "F"}${factura.number}` : null,
+            ]
+              .filter(Boolean)
+              .join(" "),
+            href: backHref,
+          },
+        ]}
+      />
 
       <PageHeader
         title={
-          <>
-            <span className="block text-[11px] font-semibold uppercase tracking-wider text-primary/80">{t("returnTitle")}</span>
-            {loading ? <span className="flex h-8 items-center"><Bar className="h-6 w-56" /></span> : pacNombre || t("returnTitle")}
-          </>
+          loading ? <span className="flex h-8 items-center"><Bar className="h-6 w-56" /></span> : pacNombre || t("returnTitle")
         }
         count={
           loading ? <Bar className="h-7 w-20" /> : factura?.number != null && (
@@ -118,7 +139,7 @@ export default function DevolverFacturaPage() {
       {/* Resumen de la factura (referencia): subtotal, descuento (%/$), impuesto (detalle al click), total */}
       {loading && <ReturnSummarySkeleton />}
       {factura && (
-        <div className="rounded-md ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)] bg-gradient-to-br from-primary/10 to-transparent px-5 py-4">
+        <div className="rounded-xl border bg-card px-5 py-4 shadow-xs">
           <ResumenFactura factura={factura} />
         </div>
       )}
@@ -242,7 +263,9 @@ function DevolverForm({
   const [compCant, setCompCant] = React.useState<Record<string, string>>({});
   const [compPrecio, setCompPrecio] = React.useState<Record<string, string>>({});
   const [motivo, setMotivo] = React.useState("");
-  const [formaId, setFormaId] = React.useState("");
+  // How the money goes back: one line (the whole net, the old single method) or a split (cmr-be #789).
+  const [lines, setLines] = React.useState<SplitLine[]>([{ paymentMethodId: "", amount: "" }]);
+  const methods = React.useMemo(() => paidMethodsFirst(formas, factura.payments ?? []), [formas, factura]);
   const [busy, setBusy] = React.useState(false);
 
   const defaultRefund = (it: FacturaItem) => exactRefund(it, esEntrega(it) ? Number(ses[it.id] || 0) : Number(cant[it.id] || 0));
@@ -321,6 +344,8 @@ function DevolverForm({
     tolerance: toleranceFrom(policy.state.kind === "ok" ? policy.state.data.config : null),
   });
   const excedeTotal = redondeo.exceeds;
+  const shownLines = displayedLines(lines, redondeo.net);
+  const gap = splitGap(lines, redondeo.net);
 
   // precio_base: trae los precios base de referencia de los productos de la factura.
   React.useEffect(() => {
@@ -338,7 +363,7 @@ function DevolverForm({
       const payload: DevolverPayloadConProducto = {
         reason: motivo.trim(),
         policy: politica,
-        ...(formaId ? { refundMethodId: formaId } : {}),
+        ...reimbursementPayload(shownLines),
         items: seleccion.map((it) => {
           const comps = compSelDe(it).map((c) => {
             const key = ck(it.id, compKeyOf(c));
@@ -363,6 +388,13 @@ function DevolverForm({
       const out = (await devolverFactura(id, payload as unknown as DevolverPayload, centro)) as { roundingAdjustment?: number };
       const adj = Number(out?.roundingAdjustment ?? 0);
       toast.success(adj > 0 ? t("returnDoneRounded", { amount: money(adj) }) : t("returnDone"));
+      // The split did not add up: the BE put it all on the first method; fix it in the refund's editor.
+      const mismatch = mismatchOf(out);
+      if (mismatch?.refundId) {
+        toast.warning(t("returnSplitMismatch", { received: money(mismatch.received), expected: money(mismatch.expected) }));
+        router.push(`/billing/invoices/${id}/returns/${mismatch.refundId}${centro ? `?centro=${centro}` : ""}`);
+        return;
+      }
       router.push(backHref);
     } catch (err) {
       toastError(err, tRoot);
@@ -372,7 +404,7 @@ function DevolverForm({
 
   return (
     <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_20rem]">
-      <section className="overflow-x-auto rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)]">
+      <section className="overflow-x-auto rounded-xl border bg-card shadow-xs">
         <table className="w-full text-sm">
           <thead className="bg-muted/60">
             <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
@@ -451,7 +483,7 @@ function DevolverForm({
       </section>
 
       <aside className="space-y-4 lg:sticky lg:top-6 h-fit">
-        <div className="space-y-3 rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)] p-4">
+        <div className="space-y-3 rounded-xl border bg-card p-4 shadow-xs">
           <label className="flex flex-col gap-1.5">
             <span className="text-xs font-medium text-muted-foreground">{t("policy")}</span>
             <Select value={politica} onValueChange={(v) => cambiarPolitica(v as "como_facturada" | "precio_base")}>
@@ -466,13 +498,36 @@ function DevolverForm({
             <span className="text-xs font-medium text-muted-foreground">{t("returnReason")}</span>
             <Input value={motivo} onChange={(e) => setMotivo(e.target.value)} placeholder={t("returnReason")} />
           </label>
-          <label className="flex flex-col gap-1.5">
-            <span className="text-xs font-medium text-muted-foreground">{t("returnRefund")}</span>
-            <Select value={formaId} onValueChange={setFormaId}>
-              <SelectTrigger><SelectValue placeholder={t("returnRefundNone")} /></SelectTrigger>
-              <SelectContent>{pickableMethods(formas).map((f) => <SelectItem key={f.id} value={f.id}>{formaPagoLabel(tRoot, f.slug, f.name)}</SelectItem>)}</SelectContent>
-            </Select>
-          </label>
+          <div className="flex flex-col gap-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-medium text-muted-foreground">{t("returnRefund")}</span>
+              {/* Quick starts, still editable (owner 1-dec-2026): as it was paid, or all to one method. */}
+              <div className="flex gap-1">
+                {(factura.payments ?? []).some((p) => !p.type || p.type === "pago") && (
+                  <Button type="button" variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={() => setLines(splitAsPaid(factura.payments ?? [], redondeo.net))}>
+                    {t("returnSplitAsPaid")}
+                  </Button>
+                )}
+                {lines.length > 1 && (
+                  <Button type="button" variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={() => setLines(allToOne(lines))}>
+                    {t("returnSplitAllToOne")}
+                  </Button>
+                )}
+              </div>
+            </div>
+            <RefundReimbursementsEditor
+              lines={shownLines}
+              onChange={setLines}
+              formas={methods}
+              target={Math.max(0, redondeo.net)}
+              voided={[]}
+            />
+            {gap !== 0 && (
+              <p className="text-xs text-warning-foreground tabular-nums">
+                {t("returnSplitGap", { typed: money(Math.max(0, redondeo.net) + gap), net: money(Math.max(0, redondeo.net)) })}
+              </p>
+            )}
+          </div>
         </div>
 
         <div className="rounded-xl border bg-card p-4 shadow-xs">

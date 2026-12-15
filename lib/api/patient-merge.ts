@@ -12,6 +12,14 @@ export type PatientMergeCollision = {
   rows: number;
 };
 export type PatientMergeBlocking = { code: string; labelKey?: string; message?: string };
+/** `null` on each side means nobody owns the portfolio there. */
+export type PatientMergePortfolioRef = { id: string; name: string } | null;
+export type PatientMergePortfolioOwner = {
+  duplicate: PatientMergePortfolioRef;
+  target: PatientMergePortfolioRef;
+  /** Who ends up owning the portfolio once the merge runs. */
+  result: PatientMergePortfolioRef;
+};
 export type PatientPastReports = {
   sharedDays: number;
   sharedMonths: string[];
@@ -28,8 +36,43 @@ export type PatientMergePlan = {
   collisions: PatientMergeCollision[];
   blocking: PatientMergeBlocking[];
   pastReports: PatientPastReports;
+  /** cmr-be #883: who owns the portfolio before and after, in words on screen (never "sin dueño" guessed). */
+  portfolioOwner?: PatientMergePortfolioOwner;
   merged?: boolean;
 };
+
+// Simple merge (cmr-be #883, handoff fusion-simple-de-pacientes): a subject record plus its best
+// candidate duplicates (at most 10, best first), each with WHY it matched and which one should survive.
+export type PatientMergeMatchReason = "similar-name" | "same-phone" | "same-birth-date";
+export type PatientMergeSubject = {
+  id: string;
+  firstName: string | null;
+  lastName: string | null;
+  medicalRecordNumber: string | null;
+  dateOfBirth: string | null;
+  phoneLast4: string | null;
+  centerId: string | null;
+  centerName: string | null;
+  appointments: number;
+  invoices: number;
+  portfolioOwner: { id: string; name: string } | null;
+};
+export type PatientMergeCandidate = PatientMergeSubject & {
+  reasons: PatientMergeMatchReason[];
+  score: number;
+  /** The id of the record that should survive the merge, per the BE's own heuristic. */
+  suggestedKeep: string;
+};
+export type PatientPossibleDuplicates = {
+  patient: PatientMergeSubject;
+  candidates: PatientMergeCandidate[];
+};
+
+/** Auto-suggested possible duplicates of `patientId`, scoped to the clinic(s) the screen shows. */
+export function getPossibleDuplicates(patientId: string, centerId?: string): Promise<PatientPossibleDuplicates> {
+  const qs = centerId ? `?centerIds=${encodeURIComponent(centerId)}` : "";
+  return apiFetch<PatientPossibleDuplicates>(`/patients/${patientId}/possible-duplicates${qs}`, {}, centerId);
+}
 
 // No escribe nada: el plan para mostrar ANTES de pedir el motivo.
 export function simulatePatientMerge(duplicateId: string, targetId: string, centroId?: string): Promise<PatientMergePlan> {

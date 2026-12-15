@@ -107,6 +107,9 @@ export function buildRecibo(
   // Modo PRESUPUESTO: un borrador (aún sin emitir) es una cotización, no una factura. El nº de
   // presupuesto lo asigna el BE al imprimir (`quoteNumber`). Handoff imprimir-presupuesto.
   presupuestoNumero: string | null = null,
+  // Owner, 01-dic-2026 (cmr-be #788, invoice.kit_prices.view): false hides each component's own
+  // price from the "Incluye:" breakdown — the kit's price and the invoice total are unaffected.
+  canSeeKitPrices = true,
 ): Recibo {
   const items: ReciboItem[] = (f.items ?? []).map((it) => {
     // "Incluye:" del kit desde item.content (BE PR #96): disponible en borrador Y emitida.
@@ -132,7 +135,7 @@ export function buildRecibo(
     const itemComps = content.map((c) => ({
       descripcion: c.name ?? "—",
       cantidad: num(c.quantity),
-      ...(c.price != null ? { precio: num(c.price) } : {}),
+      ...(canSeeKitPrices && c.price != null ? { precio: num(c.price) } : {}),
       ...(c.note ? { nota: c.note } : {}),
       ...(c.multipliers && Object.keys(c.multipliers).length ? { multiplicadores: c.multipliers } : {}),
       ...(c.quantityBreakdown ? { quantityBreakdown: c.quantityBreakdown } : {}),

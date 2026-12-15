@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
+import { HugeiconsIcon } from "@hugeicons/react";
+import { PencilEdit02Icon } from "@hugeicons/core-free-icons";
+
 import {
   listAlertas,
   resolverAlerta,
@@ -14,6 +17,7 @@ import {
   listPlantillas,
   listNotificaciones,
   crearPlantilla,
+  actualizarPlantilla,
   type AlertasResponse,
   type Plantilla,
   type Notificacion,
@@ -34,6 +38,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
 import { FormDialog, Field } from "@/components/kit/form-dialog";
 import { RequiredLegend } from "@/components/kit/required-mark";
 import { useDialogForm } from "@/components/kit/use-dialog-form";
@@ -49,6 +54,9 @@ import {
 
 // Canales soportados por el BE (enum CreatePlantillaDto). Data-driven en el form; sin hardcode de texto.
 const CANALES = ["email", "whatsapp", "sms", "impresa"] as const;
+// Variables whitelisted en el cuerpo de una plantilla (handoff sms-citas-agendadas, adenda editar
+// plantillas). Data-driven: un solo lugar si el BE agrega otra.
+const TEMPLATE_VARS = ["{{patient}}", "{{center}}", "{{centerPhone}}", "{{appointments}}"] as const;
 // Estados de una notificación enviada (enum NotificacionEntity) → color del badge.
 const ESTADO_BADGE: Record<string, "secondary" | "outline" | "destructive"> = {
   enviada: "secondary",
@@ -280,6 +288,7 @@ function PlantillasPanel() {
   );
   const rows = state.kind === "ok" ? state.data : [];
   const [createOpen, setCreateOpen] = React.useState(false);
+  const [editing, setEditing] = React.useState<(Plantilla & { clinicName?: string | null }) | null>(null);
 
   return (
     <div className="space-y-3">
@@ -298,20 +307,21 @@ function PlantillasPanel() {
               <th className="px-3 py-2 font-semibold">{t("col.asunto")}</th>
               <th className="px-3 py-2 font-semibold">{t("col.estado")}</th>
               <th className="px-3 py-2 font-semibold">{t("col.centro")}</th>
+              {puedeConfig && <th className="px-3 py-2 font-semibold" />}
             </tr>
           </thead>
           <tbody className="divide-y">
             {state.kind === "loading" && (
-              <tr><td colSpan={6} className="px-3 py-8 text-center text-muted-foreground">{tc("loading")}</td></tr>
+              <tr><td colSpan={7} className="px-3 py-8 text-center text-muted-foreground">{tc("loading")}</td></tr>
             )}
             {state.kind === "fail" && (
-              <tr><td colSpan={6} className="px-3 py-8 text-center">
+              <tr><td colSpan={7} className="px-3 py-8 text-center">
                 <p className="text-sm text-muted-foreground">{tc("error")}</p>
                 <Button variant="outline" size="sm" className="mt-2" onClick={reload}>{tc("retry")}</Button>
               </td></tr>
             )}
             {state.kind === "ok" && rows.length === 0 && (
-              <tr><td colSpan={6} className="px-3 py-8 text-center text-muted-foreground">{t("noPlantillas")}</td></tr>
+              <tr><td colSpan={7} className="px-3 py-8 text-center text-muted-foreground">{t("noPlantillas")}</td></tr>
             )}
             {rows.map((p) => (
               <tr key={p.id} className="hover:bg-muted/30">
@@ -321,12 +331,31 @@ function PlantillasPanel() {
                 <td className="px-3 py-2 text-muted-foreground">{p.subject ?? "—"}</td>
                 <td className="px-3 py-2"><Badge variant={p.active ? "secondary" : "outline"}>{p.active ? tc("active") : tc("inactive")}</Badge></td>
                 <td className="px-3 py-2"><Badge variant="outline">{p.clinicName || clinics.nameOf(p.clinicId) || "—"}</Badge></td>
+                {puedeConfig && (
+                  <td className="px-3 py-2 text-right">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="size-7"
+                      aria-label={t("editarPlantilla")}
+                      title={t("editarPlantilla")}
+                      onClick={() => setEditing(p)}
+                    >
+                      <HugeiconsIcon icon={PencilEdit02Icon} className="size-3.5" />
+                    </Button>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <PlantillaForm open={createOpen} onOpenChange={setCreateOpen} onSaved={reload} />
+      <PlantillaEditDialog
+        plantilla={editing}
+        onOpenChange={(o) => { if (!o) setEditing(null); }}
+        onSaved={reload}
+      />
     </div>
   );
 }
@@ -444,6 +473,82 @@ function PlantillaForm({
         disabled={submitting}
         required
       />
+    </FormDialog>
+  );
+}
+
+// Edición de plantilla (PUT /comunicaciones/notificaciones/plantillas/:id, cmr-be #843). Cuerpo,
+// asunto y activa; chips de variables para insertar sin memorizarlas.
+function PlantillaEditDialog({
+  plantilla,
+  onOpenChange,
+  onSaved,
+}: {
+  plantilla: (Plantilla & { clinicName?: string | null }) | null;
+  onOpenChange: (open: boolean) => void;
+  onSaved: () => void;
+}) {
+  const t = useTranslations("comunicaciones");
+  const open = !!plantilla;
+  const [form, update] = useDialogForm(
+    () => ({ asunto: plantilla?.subject ?? "", cuerpo: plantilla?.body ?? "", activo: plantilla?.active ?? true }),
+    open,
+    plantilla?.id,
+  );
+
+  const missing = missingFields([[t("col.cuerpo"), !!form.cuerpo.trim()]]);
+
+  const { submitting, submit } = useSubmit(
+    async () => {
+      if (!plantilla) return;
+      await actualizarPlantilla(
+        plantilla.id,
+        { asunto: form.asunto.trim() || undefined, cuerpo: form.cuerpo.trim(), activo: form.activo },
+        plantilla.clinicId ?? undefined,
+      );
+    },
+    {
+      successMessage: t("plantillaActualizada"),
+      onSuccess: () => {
+        onOpenChange(false);
+        onSaved();
+      },
+    },
+  );
+
+  function insertVariable(v: string) {
+    update((s) => ({ ...s, cuerpo: s.cuerpo && !s.cuerpo.endsWith(" ") ? `${s.cuerpo} ${v}` : `${s.cuerpo}${v}` }));
+  }
+
+  return (
+    <FormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      size="md"
+      title={t("editarPlantilla")}
+      description={plantilla ? `${plantilla.slug} · ${plantilla.channel}` : ""}
+      missing={missing}
+      submitting={submitting}
+      onSubmit={() => submit()}
+    >
+      <Field label={t("col.asunto")} htmlFor="template-edit-subject">
+        <Input id="template-edit-subject" value={form.asunto} onChange={(e) => update({ asunto: e.target.value })} />
+      </Field>
+      <Field label={t("col.cuerpo")} htmlFor="template-edit-body" required hint={t("variablesHint")}>
+        <div className="mb-2 flex flex-wrap gap-1.5">
+          {TEMPLATE_VARS.map((v) => (
+            <button key={v} type="button" onClick={() => insertVariable(v)}>
+              <Badge variant="outline" className="cursor-pointer font-mono text-xs hover:bg-muted">{v}</Badge>
+            </button>
+          ))}
+        </div>
+        <Textarea id="template-edit-body" rows={6} value={form.cuerpo} onChange={(e) => update({ cuerpo: e.target.value })} />
+        <p className="mt-1 text-right text-xs text-muted-foreground">{t("charCount", { count: form.cuerpo.length })}</p>
+      </Field>
+      <div className="flex items-center justify-between rounded-md border px-3 py-2">
+        <label htmlFor="template-edit-active" className="text-sm font-medium">{t("col.estado")}</label>
+        <Switch id="template-edit-active" checked={form.activo} onCheckedChange={(v) => update({ activo: v })} />
+      </div>
     </FormDialog>
   );
 }

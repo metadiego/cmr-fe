@@ -11,7 +11,8 @@ import {
   presenteCita,
   noShowCita,
   cancelarCita,
-  reagendarCita,
+  seRetiroDeCita,
+  reagendarCitaAgenda,
   getTiposCita,
   getHistorial,
   type Cita,
@@ -19,7 +20,7 @@ import {
   type CitaEvento,
 } from "@/lib/api/citas";
 import { getMyCentros, type Centro } from "@/lib/api/centers";
-import { getMedicos, type Personal } from "@/lib/api/personal";
+import { listStaffByFunction, type Personal } from "@/lib/api/personal";
 import { getAgendaDia, type AgendaDia } from "@/lib/api/agenda-dia";
 import { todayPR } from "@/lib/format/fecha";
 import { slotAvailability } from "@/lib/agenda/slot-availability";
@@ -28,6 +29,7 @@ import { rescheduleMissing, type RescheduleField } from "@/lib/citas/reschedule-
 import { citaBlockingCode } from "@/lib/api/cita-errors";
 import { cancelMeaning, refusalRefreshesRow } from "@/lib/lifecycle/board-action-rules";
 import { apiErrorLabel } from "@/lib/api/errors";
+import { mostrarAvisos } from "@/lib/frontdesk/avisos";
 import { appointmentMenuFor } from "@/lib/lifecycle/allowed-actions";
 import { useCan } from "@/hooks/use-can";
 import { useResource } from "@/hooks/use-resource";
@@ -48,6 +50,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { StaffSelectItems } from "@/components/kit/staff-options";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -81,7 +84,11 @@ export function CitaActions({
   // One CitaActions per table row: ids must not collide.
   const reasonId = `${React.useId()}-cancel-reason`;
 
-  const [cancelOpen, setCancelOpen] = React.useState(false);
+  // "Se retiró" is its OWN door next to Cancel, not a relabeling of it (owner, via cmr-be-76,
+  // 28-nov-2026): cancelling a present appointment, or one booked by mistake, still has to exist.
+  // One dialog shell, two modes — same reason-required form either way.
+  const [dialogMode, setDialogMode] = React.useState<"cancel" | "seRetiro" | null>(null);
+  const cancelOpen = dialogMode !== null;
   const [reagOpen, setReagOpen] = React.useState(false);
   const [histOpen, setHistOpen] = React.useState(false);
   // Clean reason on every open (and on another appointment).
@@ -103,7 +110,7 @@ export function CitaActions({
       // The appointment moved under us: close the dialog and redraw (the toast still says why).
       onError: (err) => {
         if (refusalRefreshesRow(err)) {
-          setCancelOpen(false);
+          setDialogMode(null);
           onChanged();
         }
         return false;
@@ -119,9 +126,12 @@ export function CitaActions({
     allowed: allowedActions,
     canConfirm: can("appointments.confirm"),
   });
-  // Cancel on an arrived patient is "arrived, not served": same dialog and reason, its own words.
+  // "Se retiró" (handoff se-retiro-antes-de-la-consulta, 27-nov-2026) sits NEXT TO Cancel, never in its
+  // place: cancelling a present appointment, or one booked by mistake, still has to exist on its own.
+  // It only applies once arrived (waiting/triage) — the same stage Cancel's own meaning turns into
+  // "not served" — and its door keeps vitals and the invoice already taken, which plain Cancel does not.
   const notServe = cancelMeaning("medical", cita, allowedActions) === "not_serve";
-  const cancelLabel = notServe ? tRoot("lifecycle.action.not_serve") : t("cancelar");
+  const seRetiroLabel = tRoot("lifecycle.door.se_retiro");
   // Show the menu whenever the user can act OR at least view history.
   if (!can("citas.update") && !can("citas.read")) return null;
 
@@ -173,33 +183,44 @@ export function CitaActions({
           <DropdownMenuItem onSelect={() => setHistOpen(true)}>
             {t("historial")}
           </DropdownMenuItem>
+          {actions.includes("cancelar") && notServe && (
+            <DropdownMenuItem
+              variant="destructive"
+              onSelect={() => setDialogMode("seRetiro")}
+            >
+              {seRetiroLabel}
+            </DropdownMenuItem>
+          )}
           {actions.includes("cancelar") && (
             <DropdownMenuItem
               variant="destructive"
-              onSelect={() => setCancelOpen(true)}
+              onSelect={() => setDialogMode("cancel")}
             >
-              {cancelLabel}
+              {t("cancelar")}
             </DropdownMenuItem>
           )}
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {/* Cancel — requires a reason. Irreversible: only the button cancels, Enter never does. */}
+      {/* Cancel / Se retiró — requires a reason. Irreversible: only the button acts, Enter never does. */}
       <FormDialog
         open={cancelOpen}
-        onOpenChange={setCancelOpen}
+        onOpenChange={(o) => !o && setDialogMode(null)}
         size="md"
-        title={notServe ? cancelLabel : t("cancelTitle")}
-        description={notServe ? t("notServeHelp") : t("cancelHelp")}
+        title={dialogMode === "seRetiro" ? seRetiroLabel : t("cancelTitle")}
+        description={dialogMode === "seRetiro" ? t("seRetiroHelp") : t("cancelHelp")}
         onSubmit={() => {}}
         actions={[
           {
-            label: cancelLabel,
+            label: dialogMode === "seRetiro" ? seRetiroLabel : t("cancelar"),
             variant: "destructive",
             onClick: () =>
               run(
-                () => cancelarCita(cita.id, cancelForm.reason.trim(), centroId),
-                () => setCancelOpen(false),
+                () =>
+                  dialogMode === "seRetiro"
+                    ? seRetiroDeCita(cita.id, cancelForm.reason.trim(), centroId)
+                    : cancelarCita(cita.id, cancelForm.reason.trim(), centroId),
+                () => setDialogMode(null),
               ),
           },
         ]}
@@ -211,6 +232,7 @@ export function CitaActions({
             id={reasonId}
             value={cancelForm.reason}
             onChange={(e) => setCancelForm({ reason: e.target.value })}
+            placeholder={dialogMode === "seRetiro" ? t("seRetiroPlaceholder") : undefined}
             rows={3}
           />
         </Field>
@@ -250,6 +272,7 @@ function RescheduleDialog({
   const t = useTranslations("appointments.actions");
   const tc = useTranslations("common");
   const tRoot = useTranslations();
+  const format = useFormatter();
   const { can } = useCan();
   const id = React.useId();
 
@@ -257,7 +280,7 @@ function RescheduleDialog({
   const centros = centrosRes.state.kind === "ok" ? centrosRes.state.data : [];
   const tiposRes = useResource<TipoCita[]>(() => getTiposCita());
   const tipos = tiposRes.state.kind === "ok" ? tiposRes.state.data : [];
-  const medicosRes = useResource<Personal[]>(() => getMedicos());
+  const medicosRes = useResource<Personal[]>(() => listStaffByFunction("doctor"));
   const medicos = medicosRes.state.kind === "ok" ? medicosRes.state.data : [];
 
   const [centro, setCentro] = React.useState(cita.clinicId ?? "");
@@ -320,7 +343,7 @@ function RescheduleDialog({
   const { submitting, submit } = useSubmit(
     () => {
       setBlockError(null);
-      return reagendarCita(
+      return reagendarCitaAgenda(
         cita.id,
         {
           date: fecha,
@@ -334,7 +357,10 @@ function RescheduleDialog({
     },
     {
       successMessage: t("done"),
-      onSuccess: () => onDone(),
+      onSuccess: ({ advertencias }) => {
+        mostrarAvisos(advertencias, tRoot, format);
+        onDone();
+      },
       onError: (err) => {
         if (!citaBlockingCode(err)) return false;
         setBlockError(apiErrorLabel(err, tRoot));
@@ -395,11 +421,12 @@ function RescheduleDialog({
               <SelectValue placeholder={t("doctorPlaceholder")} />
             </SelectTrigger>
             <SelectContent>
-              {medicos.map((m) => (
-                <SelectItem key={m.id} value={m.id}>
-                  {[m.name, m.lastName].filter(Boolean).join(" ")}
-                </SelectItem>
-              ))}
+              <StaffSelectItems
+                items={medicos}
+                value={(m) => m.id}
+                label={(m) => [m.name, m.lastName].filter(Boolean).join(" ")}
+                current={cita.doctorId && medico === cita.doctorId ? { value: cita.doctorId, label: cita.doctorName || cita.doctorId } : null}
+              />
             </SelectContent>
           </Select>
         </Field>
@@ -447,7 +474,7 @@ export function HistorialDialog({ cita, onClose }: { cita: Cita; onClose: () => 
     getHistorial(cita.id, cita.clinicId ?? undefined),
   );
   const centrosRes = useResource<Centro[]>(() => getMyCentros());
-  const medicosRes = useResource<Personal[]>(() => getMedicos());
+  const medicosRes = useResource<Personal[]>(() => listStaffByFunction("doctor"));
   const centros = centrosRes.state.kind === "ok" ? centrosRes.state.data : [];
   const medicos = medicosRes.state.kind === "ok" ? medicosRes.state.data : [];
 

@@ -15,7 +15,7 @@ const TONE: Record<string, Tone> = {
   booked: "info",
   upcoming: "secondary",
   triage: "info",
-  no_show: "warning",
+  no_show: "destructive",
   confirmed: "info",
   arrived: "info",
   waiting: "info",
@@ -34,6 +34,13 @@ const TONE: Record<string, Tone> = {
   anulada: "destructive",
   // treatment transfers
   aplicada: "success",
+  pendiente: "warning",
+  // stock transfers (cmr-be #818)
+  recibida: "success",
+  recibida_parcial: "warning",
+  en_observacion: "warning",
+  rechazada: "destructive",
+  cancelada: "destructive",
   // login sessions
   open: "info",
   closed: "secondary",
@@ -42,6 +49,7 @@ const TONE: Record<string, Tone> = {
   pending: "warning",
   // API keys (lib/api-keys/key-status.ts): never used = needs attention (the cleanup target)
   active: "success",
+  inactive: "secondary",
   neverUsed: "warning",
   expired: "secondary",
   revoked: "destructive",
@@ -51,17 +59,31 @@ const TONE: Record<string, Tone> = {
   fallida: "destructive",
   ocupada: "warning",
   desconocido: "secondary",
+  // patient duplicate guard rules (cmr-be #864): the same patient = red, the rest need a link or a reason = amber
+  "same-person": "destructive",
+  "same-name-and-birth-date": "destructive",
+  "needs-family-link": "warning",
+  "warn-phone": "warning",
+  // Marypili (IA) call outcomes (cmr-be #892): "cancelled"/"confirmed"/"booked"/"rescheduled" already
+  // have a tone above (appointment lifecycle); "transferred"/"ended" are neutral hand-offs.
+  transferred: "secondary",
+  ended: "secondary",
 };
 const LABEL_NS = {
   medicalStatus: "lifecycle.label.medical",
   therapyStatus: "lifecycle.label.therapy",
   invoice: "facturacionList.estado",
   transfer: "patients.transferTreatment.status",
+  stockTransfer: "transferencias.estado",
   session: "auditSessions.status",
   sheet: "formSheet.home",
   apiKey: "admin.apiKeys.status",
   lifecycle: "lifecycle.stage",
   call: "callcenter.status",
+  callOutcome: "callcenter.outcome",
+  deskListBooking: "deskLists.status",
+  duplicateRule: "patients.duplicate.rule",
+  relationType: "patients.relationTypes.status",
 } as const;
 
 export function StatusBadge({ kind, value }: { kind: keyof typeof LABEL_NS; value?: string | null }) {

@@ -8,8 +8,8 @@ test("a slot that fits is pickable and does not warn", () => {
   assert.equal(slotWarns({ fits: true }), false);
 });
 
-test("full for capacity, staff or the sheet: pickable, with a warning (intravenoso, Caguas, 10-nov)", () => {
-  for (const reasonKey of ["therapies.full", "therapies.noStaff", "therapies.sheetFull"]) {
+test("full for capacity or staff: pickable, with a warning (intravenoso, Caguas, 10-nov)", () => {
+  for (const reasonKey of ["therapies.full", "therapies.noStaff"]) {
     assert.equal(slotPickable({ fits: false, reasonKey }), true, reasonKey);
     assert.equal(slotWarns({ fits: false, reasonKey }), true, reasonKey);
   }
@@ -30,6 +30,6 @@ test("BE #547: `selectable` wins over the old heuristic, both ways", () => {
 });
 
 test("no `selectable` on the payload (older/unknown shape): falls back to the fixed list, never disables by default", () => {
-  assert.equal(slotPickable({ fits: false, reasonKey: "therapies.sheetFull" }), true);
+  assert.equal(slotPickable({ fits: false, reasonKey: "therapies.full" }), true);
   assert.equal(slotPickable({ fits: false, reasonKey: "therapies.holiday" }), false);
 });
