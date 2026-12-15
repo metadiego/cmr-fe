@@ -84,11 +84,24 @@ Backend: cmr-be `docs/specs/callcenter-redesign.md` §2, plan `docs/plans/callce
 (PR 2). Owner decision, 15-dec-2026: calls belong to the call center, not to a center.
 
 ### What changes in the API
-- Call-center reads and MCP tools no longer take `centerIds`; rows no longer carry `clinicId`/`clinicName`.
-- Settings (`GET/PUT /callcenter/settings`) no longer take `centerId`: one set for the whole call center. Two new keys:
-  `alertCenterId` (the center whose staff receive the call-center delay alert) and `bookingWindowMinutes` (default 10).
+Status: built on cmr-be `feat/one-call-center` (stacked on #908), 15-dec-2026: draft PR https://github.com/metadiego/cmr-be/pull/910, not merged. Until it is
+deployed, build against a local backend on that branch.
+- Call-center reads and MCP tools no longer take `centerIds` (sending it is now a 400: the DTOs refuse unknown keys);
+  rows no longer carry `clinicId`/`clinicName` (calls, live panel, lines, `push-health`).
+- **New 403**: a user holding the call-center key (`callcenter.read`, or the missed-calls keys on those routes) in NO
+  center gets `403 { code: FORBIDDEN, labelKey: 'callcenter.no_access' }` instead of an empty list. Add the message to
+  `messages/es.json` and `messages/en.json` (suggested: «No tienes acceso al call center en ningún centro.» /
+  "You have no access to the call center in any center.") and show it like the other `labelKey` errors.
+- Settings (`GET/PUT /callcenter/settings`): one set for the whole call center. `?centerId=` is still ACCEPTED and
+  IGNORED, so PR 2a keeps working the day the backend deploys; stop sending it in PR 2b. The answer no longer has
+  `centerId`. Two new keys, read and written like the others: `alertCenterId` (uuid of the center whose staff receive
+  the "phone system silent" alert, or `null` = nobody; an unknown center is a 400 `callcenter.settings_invalid`;
+  production starts with Bayamón) and `bookingWindowMinutes` (1..120, default 10). The PUT now also saves
+  `missedLookbackDays` and `missedOperatorFunction` (the backend dropped them before).
 - Channels (lines) are global: create/update/delete without a tenant center.
-- Patient endpoints stop accepting `phone`/`whatsapp` and stop returning `phone` (end of PR 1's window).
+- Patient endpoints stop accepting `phone`/`whatsapp` and stop returning `phone` (end of PR 1's window): NOT in the
+  branch yet. It is step 0 of backend PR 2 and goes in only after FE PR 1 (#189) is live and the production logs show
+  no request still sending those fields.
 
 ### What the FE does
 Corrected 15-dec-2026 after reading the backend in production: today's `GET/PUT /callcenter/settings` REQUIRE
@@ -100,8 +113,10 @@ Corrected 15-dec-2026 after reading the backend in production: today's `GET/PUT 
   `lib/comunicaciones/callcenter-settings-form.ts` `settingsCenter`). `lib/api/callcenter.ts`: the channel functions
   lose their center argument; the unused `clinicName`/`clinicId` fields go.
 - **PR 2b (after backend PR 2 is live)**: settings without center (drop `CenterChoice`, `settingsCenter` and the
-  `centerId` argument of `getCallcenterSettings`/`updateCallcenterSettings`); add the two new fields (center picker for
-  `alertCenterId`, number for `bookingWindowMinutes`), labels via i18n.
+  `centerId` argument of `getCallcenterSettings`/`updateCallcenterSettings`, and `centerId` from the
+  `CallcenterSettings` type); add the two new fields (center picker for `alertCenterId` with a "nobody" option =
+  `null`, number 1..120 for `bookingWindowMinutes`), labels via i18n; the `callcenter.no_access` message above. Run
+  `npm run gen:api` first.
 
 ### Order
 PR 2a first (the current backend already answers it). Backend PR 2 must keep ACCEPTING `centerId` on settings (and
