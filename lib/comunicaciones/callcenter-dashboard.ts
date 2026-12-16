@@ -203,6 +203,13 @@ export function undoneEventIds(events: { id: string; sourceRef: string | null; u
   return struck;
 }
 
+/** A `rates.*`/`shareOfAssigned` value from the supervision dashboard (cmr-be #915): the BE already
+ *  rounds to 1 decimal and sends `null` with no denominator — this only decides the display string,
+ *  never a 0% that would be read as "zero" instead of "no data yet". */
+export function formatRatePercent(rate: number | null): string {
+  return rate == null ? "—" : `${rate}%`;
+}
+
 const FUNNEL_BACKLOG_DAY = "2026-12-14";
 
 /** The funnel's fixed backlog notice (handoff: "El 14-dic se asignó de golpe el atraso de 30 días"):

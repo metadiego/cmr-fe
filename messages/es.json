@@ -8711,6 +8711,124 @@
         "first_call": "Hasta la 1.ª llamada",
         "backlog_hint": "El 14-dic se asignó de golpe el atraso de 30 días."
       }
+    },
+    "supervision": {
+      "title": "Supervisión de perdidas asignadas",
+      "tabSupervision": "Supervisión",
+      "tabList": "Lista",
+      "any": "Todas",
+      "basisLabel": "Contar por",
+      "basis": {
+        "assigned": "Día asignado",
+        "missed": "Día de la perdida"
+      },
+      "staffFilterLabel": "Operadoras",
+      "centerFilterLabel": "Centro de la cita",
+      "noAppointmentCenter": "Sin cita",
+      "unassigned": "Sin asignar",
+      "totalRow": "TOTAL",
+      "yes": "Sí",
+      "no": "No",
+      "kpi": {
+        "assigned": "Asignadas",
+        "calledBack": "Devueltas",
+        "calledBackBreakdown": "Propia {mine} · Otra {other} · Desconocida {unknown}",
+        "answered": "Contestadas",
+        "minutesToFirstCall": "Minutos a la 1.ª devolución",
+        "newPatients": "Fichas nuevas / llamantes nuevos",
+        "newPatientsHint": "Pacientes nuevos sobre llamantes nuevos",
+        "booked": "Citas",
+        "attended": "Asistieron",
+        "untouchedExpired": "Sin tocar + vencidas",
+        "untouchedExpiredHint": "Sin tocar {untouched} · Vencidas {expired}"
+      },
+      "ranking": {
+        "title": "Ranking de operadoras",
+        "criteriaDefault": "Orden por omisión: {order}",
+        "criteriaCustom": "Orden elegido: {order}",
+        "empty": "No hay operadoras en este rango."
+      },
+      "metric": {
+        "booked": "Citas",
+        "bookedRate": "Conversión %",
+        "calledBackRate": "Devueltas %",
+        "answeredRate": "Contestadas %",
+        "minutesToFirstCall": "Minutos a la 1.ª devolución",
+        "registered": "Fichas nuevas",
+        "attended": "Asistieron",
+        "contacted": "Contactadas",
+        "calledBack": "Devueltas",
+        "assigned": "Asignadas",
+        "untouchedRate": "Sin tocar %"
+      },
+      "col": {
+        "rank": "Posición",
+        "operator": "Operadora",
+        "assigned": "Asignadas",
+        "assignedPortfolio": "Cartera",
+        "assignedKnown": "Conocidas",
+        "assignedNew": "Nuevas",
+        "calledBackRate": "Devueltas %",
+        "calledBackByHer": "Por ella",
+        "minutesToFirstCall": "Min. 1.ª devolución",
+        "answeredRate": "Contestadas %",
+        "contacted": "Contactadas",
+        "newPatients": "Fichas nuevas",
+        "booked": "Citas",
+        "conversionRate": "Conversión %",
+        "attended": "Asistieron",
+        "untouched": "Sin tocar",
+        "expired": "Vencidas",
+        "center": "Centro",
+        "numbers": "Números",
+        "appointments": "Citas",
+        "upcoming": "Próximas",
+        "notAttended": "No asistieron",
+        "newCallers": "Llamantes nuevos",
+        "shareOfAssigned": "% de asignadas",
+        "number": "Número",
+        "origin": "Origen",
+        "patient": "Paciente",
+        "status": "Estado",
+        "callbacks": "Devoluciones",
+        "firstCallback": "1.ª devolución",
+        "bookedCenter": "Centro de la cita",
+        "bookedDate": "Fecha de la cita",
+        "appointmentOutcome": "Resultado"
+      },
+      "centers": {
+        "title": "Comparación por centro de la cita",
+        "matrixTitle": "Operadora × centro",
+        "matrixHint": "Citas generadas por cada operadora, por centro.",
+        "empty": "No hay datos de centros en este rango."
+      },
+      "byDay": {
+        "title": "Por día",
+        "empty": "No hay datos en este rango.",
+        "assigned": "Asignadas",
+        "calledBack": "Devueltas",
+        "booked": "Con cita"
+      },
+      "detail": {
+        "title": "Detalle",
+        "empty": "No hay números en este filtro."
+      },
+      "status": {
+        "worked": "Trabajada",
+        "resolved_without_callback": "Resuelta sin devolver",
+        "untouched": "Sin tocar",
+        "expired": "Vencida"
+      },
+      "origin": {
+        "portfolio": "Cartera",
+        "known_patient": "Paciente conocido",
+        "new_caller": "Llamante nuevo"
+      },
+      "appointmentOutcome": {
+        "attended": "Asistió",
+        "upcoming": "Próxima",
+        "not_attended": "No asistió"
+      }
     }
   },
   "callcenterConfig": {

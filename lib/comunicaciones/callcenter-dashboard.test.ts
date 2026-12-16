@@ -11,6 +11,7 @@ import {
   formatHoursMinutes,
   formatLineNumber,
   formatMinSec,
+  formatRatePercent,
   funnelRangeIncludesBacklogDay,
   funnelStepPercent,
   isLiveRowStale,
@@ -213,6 +214,14 @@ test("formatHoursMinutes: never negative or NaN", () => {
 
 test("funnelStepPercent: a step's percentage of the FIRST step, not the step before it", () => {
   assert.equal(funnelStepPercent(50, 200), 25);
+});
+
+test("formatRatePercent: a number appends %, as the BE already rounded it", () => {
+  assert.equal(formatRatePercent(42.3), "42.3%");
+});
+
+test("formatRatePercent: null (no denominator) is a muted dash, never 0%", () => {
+  assert.equal(formatRatePercent(null), "—");
 });
 
 test("funnelStepPercent: zero assigned never divides by zero", () => {

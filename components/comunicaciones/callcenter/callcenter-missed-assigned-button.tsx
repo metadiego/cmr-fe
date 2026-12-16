@@ -10,7 +10,9 @@ import { missedAssignedBadgeCount } from "@/lib/comunicaciones/callcenter-dashbo
 import { useCan } from "@/hooks/use-can";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CallcenterMissedAssignedPanel } from "./callcenter-missed-assigned-panel";
+import { CallcenterSupervisionPanel } from "./callcenter-supervision-panel";
 
 // Handoff "perdidas asignadas" (cmr-be #900): ONE shared button+bubble+panel, mounted in two headers
 // (/scheduling/booked next to «Exportar», /scheduling/appointments left of «Configuración») so the
@@ -55,41 +57,87 @@ export function CallcenterMissedAssignedButton({ allowBookFromRow = false }: { a
           </span>
         )}
       </Button>
-      <Dialog
-        open={open}
-        onOpenChange={(v) => {
-          setOpen(v);
-          if (!v) refreshSummary();
-        }}
-      >
-        {/* A Sheet was too narrow for the operator to see the whole list at once (handoff
-            perdidas-asignadas-modal-y-textos) — almost full-screen, with its own scroll below the
-            fixed title/message/counter so those never scroll out of view. */}
-        <DialogContent className="flex h-[90vh] w-full max-w-[calc(100%-2rem)] flex-col gap-3 overflow-hidden sm:max-w-6xl">
-          <DialogHeader className="shrink-0 space-y-1.5 text-left">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <DialogTitle>{t("missed.title")}</DialogTitle>
-              {count > 0 && <span className="text-sm font-medium text-primary">{t("missed.remaining", { n: count })}</span>}
+      {canAssign ? (
+        // Managers/admins get the supervision dashboard (cmr-be #915, handoff-callcenter-perdidas-
+        // supervision.md): a full-viewport dialog (no margins, the whole screen) with "Supervisión" as
+        // the own new dashboard and "Lista" mounting the EXACT panel below, unchanged — the manager
+        // never loses the reassign/mark-done list they already have.
+        <Dialog
+          open={open}
+          onOpenChange={(v) => {
+            setOpen(v);
+            if (!v) refreshSummary();
+          }}
+        >
+          <DialogContent className="fixed inset-0 top-0 left-0 flex h-screen w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none p-0">
+            <Tabs defaultValue="supervision" className="flex min-h-0 flex-1 flex-col gap-0">
+              <DialogHeader className="shrink-0 flex-row items-center justify-between gap-3 space-y-0 border-b px-6 py-3 text-left">
+                <DialogTitle>{t("missed.title")}</DialogTitle>
+                <TabsList>
+                  <TabsTrigger value="supervision">{t("supervision.tabSupervision")}</TabsTrigger>
+                  <TabsTrigger value="list">{t("supervision.tabList")}</TabsTrigger>
+                </TabsList>
+              </DialogHeader>
+              <TabsContent value="supervision" className="min-h-0 flex-1 overflow-y-auto">
+                {open && <CallcenterSupervisionPanel />}
+              </TabsContent>
+              <TabsContent value="list" className="min-h-0 flex-1 overflow-y-auto px-1 pb-1">
+                <div className="space-y-1.5 px-4 pt-4 text-left">
+                  {count > 0 && <p className="text-sm font-medium text-primary">{t("missed.remaining", { n: count })}</p>}
+                  <p className="rounded-lg bg-primary/10 px-3 py-2 text-sm font-medium text-foreground">{t("missed.motivation")}</p>
+                  <p className="text-xs text-muted-foreground">{t("missed.action.contactedHelp")}</p>
+                </div>
+                {open && (
+                  <CallcenterMissedAssignedPanel
+                    summary={summary}
+                    canAssign={canAssign}
+                    showFunnel={canAssign || canReadAll}
+                    allowBookFromRow={allowBookFromRow}
+                    onAnyAction={refreshSummary}
+                    onBook={() => setOpen(false)}
+                  />
+                )}
+              </TabsContent>
+            </Tabs>
+          </DialogContent>
+        </Dialog>
+      ) : (
+        <Dialog
+          open={open}
+          onOpenChange={(v) => {
+            setOpen(v);
+            if (!v) refreshSummary();
+          }}
+        >
+          {/* A Sheet was too narrow for the operator to see the whole list at once (handoff
+              perdidas-asignadas-modal-y-textos) — almost full-screen, with its own scroll below the
+              fixed title/message/counter so those never scroll out of view. */}
+          <DialogContent className="flex h-[90vh] w-full max-w-[calc(100%-2rem)] flex-col gap-3 overflow-hidden sm:max-w-6xl">
+            <DialogHeader className="shrink-0 space-y-1.5 text-left">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <DialogTitle>{t("missed.title")}</DialogTitle>
+                {count > 0 && <span className="text-sm font-medium text-primary">{t("missed.remaining", { n: count })}</span>}
+              </div>
+              <p className="rounded-lg bg-primary/10 px-3 py-2 text-sm font-medium text-foreground">{t("missed.motivation")}</p>
+              {/* Nobody used «Contactado» before (0 of 847) — a line seen once on open beats a hover
+                  tooltip nobody hovers (handoff perdidas-asignadas-modal-y-textos). */}
+              <p className="text-xs text-muted-foreground">{t("missed.action.contactedHelp")}</p>
+            </DialogHeader>
+            <div className="min-h-0 flex-1 overflow-y-auto px-1 pb-1">
+              {open && (
+                <CallcenterMissedAssignedPanel
+                  summary={summary}
+                  canAssign={canAssign}
+                  showFunnel={canAssign || canReadAll}
+                  allowBookFromRow={allowBookFromRow}
+                  onAnyAction={refreshSummary}
+                  onBook={() => setOpen(false)}
+                />
+              )}
             </div>
-            <p className="rounded-lg bg-primary/10 px-3 py-2 text-sm font-medium text-foreground">{t("missed.motivation")}</p>
-            {/* Nobody used «Contactado» before (0 of 847) — a line seen once on open beats a hover
-                tooltip nobody hovers (handoff perdidas-asignadas-modal-y-textos). */}
-            <p className="text-xs text-muted-foreground">{t("missed.action.contactedHelp")}</p>
-          </DialogHeader>
-          <div className="min-h-0 flex-1 overflow-y-auto px-1 pb-1">
-            {open && (
-              <CallcenterMissedAssignedPanel
-                summary={summary}
-                canAssign={canAssign}
-                showFunnel={canAssign || canReadAll}
-                allowBookFromRow={allowBookFromRow}
-                onAnyAction={refreshSummary}
-                onBook={() => setOpen(false)}
-              />
-            )}
-          </div>
-        </DialogContent>
-      </Dialog>
+          </DialogContent>
+        </Dialog>
+      )}
     </>
   );
 }

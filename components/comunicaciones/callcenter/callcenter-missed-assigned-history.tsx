@@ -155,7 +155,7 @@ function EventDetail({ event }: { event: MissedAssignmentEvent }) {
   }
 }
 
-function HistoryTimeline({ item, locale }: { item: MissedAssignedItem; locale: "es" | "en" }) {
+function HistoryTimeline({ item, locale }: { item: Pick<MissedAssignedItem, "assignmentId" | "number">; locale: "es" | "en" }) {
   const t = useTranslations("callcenter");
   const tRoot = useTranslations();
   const [state, setState] = React.useState<FetchState>({ kind: "loading" });
@@ -200,7 +200,7 @@ function HistoryTimeline({ item, locale }: { item: MissedAssignedItem; locale: "
   );
 }
 
-export function CallcenterMissedAssignedHistoryButton({ item }: { item: MissedAssignedItem }) {
+export function CallcenterMissedAssignedHistoryButton({ item }: { item: Pick<MissedAssignedItem, "assignmentId" | "number"> }) {
   const t = useTranslations("callcenter");
   const locale = useLocale() === "en" ? "en" : "es";
   const [open, setOpen] = React.useState(false);
