@@ -21,6 +21,9 @@ import {
 } from "@/lib/api/citas";
 import { getMyCentros, type Centro } from "@/lib/api/centers";
 import { listStaffByFunction, type Personal } from "@/lib/api/personal";
+import { getHistorialSesion, type FrontdeskEvento } from "@/lib/api/frontdesk-eventos";
+import { genericEventDiff } from "@/lib/historial/evento-diff";
+import { humanizeKey } from "@/lib/i18n/humanize";
 import { getAgendaDia, type AgendaDia } from "@/lib/api/agenda-dia";
 import { todayPR } from "@/lib/format/fecha";
 import { slotAvailability } from "@/lib/agenda/slot-availability";
@@ -251,7 +254,12 @@ export function CitaActions({
       )}
 
       {/* History / audit trail — mounted only when open */}
-      {histOpen && <HistorialDialog cita={cita} onClose={() => setHistOpen(false)} />}
+      {histOpen && (
+        <HistorialDialog
+          source={{ kind: "medical", id: cita.id, centerId: cita.clinicId ?? undefined }}
+          onClose={() => setHistOpen(false)}
+        />
+      )}
     </>
   );
 }
@@ -462,17 +470,29 @@ function RescheduleDialog({
 
 // Audit trail viewer (GET /citas/:id/historial). Shows each event with its
 // antes → después (fecha, hora, centro, médico), mapping ids to names.
-// Exportado para reusarlo desde la ficha del paciente (historial de reagendamientos) sin duplicar la
-// traza antes→después. No duplicar código (norma).
-export function HistorialDialog({ cita, onClose }: { cita: Cita; onClose: () => void }) {
+// Exportado para reusarlo desde la ficha del paciente (historial de reagendamientos) y, generalizado
+// (cmr-be #911, day-list-cancellation-reason-handoff-fe), desde la pantalla de Citas agendadas para las
+// filas de sesión de terapia — mismo diálogo, una sola pieza, sin copia.
+export type HistorialSource =
+  | { kind: "medical"; id: string; centerId?: string | null }
+  | { kind: "service"; id: string; centerId?: string | null };
+
+export function HistorialDialog({ source, onClose }: { source: HistorialSource; onClose: () => void }) {
   const t = useTranslations("appointments.actions");
   const format = useFormatter();
   const tc = useTranslations("common");
   const tRoot = useTranslations();
+  const isMedical = source.kind === "medical";
 
-  const histRes = useResource<CitaEvento[]>(() =>
-    getHistorial(cita.id, cita.clinicId ?? undefined),
+  const histRes = useResource<(CitaEvento | FrontdeskEvento)[]>(
+    () =>
+      isMedical
+        ? getHistorial(source.id, source.centerId ?? undefined)
+        : getHistorialSesion(source.id, source.centerId ?? undefined),
+    [source.kind, source.id, source.centerId],
   );
+  // Only the medical diff needs these (centro/médico names for a reschedule's antes→después); fetched
+  // unconditionally (rules of hooks) but unused — and so never requested — on a service row.
   const centrosRes = useResource<Centro[]>(() => getMyCentros());
   const medicosRes = useResource<Personal[]>(() => listStaffByFunction("doctor"));
   const centros = centrosRes.state.kind === "ok" ? centrosRes.state.data : [];
@@ -532,11 +552,19 @@ export function HistorialDialog({ cita, onClose }: { cita: Cita; onClose: () => 
         )}
         <ol className="space-y-3">
           {events.map((ev) => {
-            const rows = diff(ev);
+            // A session event has no fixed field list (unlike a reschedule's fecha/hora/centroId/
+            // medicoId): any payload.antes/despues key is shown, humanized, rather than forced through
+            // the appointment-specific labeler above.
+            const rows = isMedical
+              ? diff(ev as CitaEvento)
+              : genericEventDiff(
+                  (ev as FrontdeskEvento).payload as { antes?: Record<string, unknown>; despues?: Record<string, unknown> } | null,
+                  humanizeKey,
+                );
             return (
               <li key={ev.id} className="rounded-md bg-card p-3 text-sm ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-medium">{t.has(`event.${ev.type}`) ? t(`event.${ev.type}`) : ev.type}</span>
+                  <span className="font-medium">{t.has(`event.${ev.type}`) ? t(`event.${ev.type}`) : humanizeKey(ev.type)}</span>
                   <span className="text-xs text-muted-foreground">{fmt(ev.createdAt)}</span>
                 </div>
                 {ev.reason && <p className="mt-1 text-xs text-muted-foreground">{ev.reason}</p>}

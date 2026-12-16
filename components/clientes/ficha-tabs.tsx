@@ -175,7 +175,12 @@ function ReagendamientosDialog({ pacienteId, onClose }: { pacienteId: string; on
             ))}
           </ol>
         )}
-        {trace && <HistorialDialog cita={trace} onClose={() => setTrace(null)} />}
+        {trace && (
+          <HistorialDialog
+            source={{ kind: "medical", id: trace.id, centerId: trace.clinicId ?? undefined }}
+            onClose={() => setTrace(null)}
+          />
+        )}
       </DialogContent>
     </Dialog>
   );

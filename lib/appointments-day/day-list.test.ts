@@ -44,6 +44,7 @@ function row(over: Partial<DayListRow> = {}): DayListRow {
     centerId: "c1",
     portfolioOwner: null,
     allowedActions: [],
+    cancellation: null,
     ...over,
   }
 }

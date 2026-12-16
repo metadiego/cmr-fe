@@ -8380,7 +8380,8 @@
       "status": "Status",
       "notes": "Notes",
       "confirm": "Confirm",
-      "actions": "Actions"
+      "actions": "Actions",
+      "cancellationReason": "Cancellation reason"
     },
     "search": "Search by name, phone or record…",
     "csv": {
@@ -8396,14 +8397,18 @@
       "short": {
         "sheet": "Call center sheet",
         "import": "Previous system"
-      }
+      },
+      "cancelledBy": "{name} · {when}",
+      "noReason": "No reason given",
+      "system": "System"
     },
     "actions": {
       "menu": "Appointment actions",
       "done": "Done.",
       "change": "Change",
       "bookAnother": "Book another appointment",
-      "openPatient": "Open patient"
+      "openPatient": "Open patient",
+      "history": "History"
     },
     "move": {
       "title": "Move the therapy",

@@ -22,6 +22,7 @@ import { PatientDialog } from "@/components/appointments-day/patient-dialog"
 import type { ResourceState } from "@/hooks/use-resource"
 import type { DayListRow } from "@/lib/api/appointments-day"
 import {
+  countsAsBooked,
   rowStatus,
   todayGroup,
   typeBadge,
@@ -273,7 +274,35 @@ function DayStatusCell({
               : t("short.import")}
         </span>
       )}
+      {/* The BE only ever fills `cancellation` on a cancelled/rescheduled row, but the "Ver canceladas"
+          toggle just widens which rows the list INCLUDES — it says nothing about which ones count as
+          cancelled, so the gate checks the row's own bookingStatus too, not only that the field is set. */}
+      {!countsAsBooked(row) && row.cancellation && (
+        <CancellationReasonLine cancellation={row.cancellation} />
+      )}
     </div>
+  )
+}
+
+/**
+ * Why a cancelled/rescheduled row no longer counts (cmr-be #911, call center could not see it before):
+ * one truncated line, same spot/style as the confirmed-by line above, full who/when/why on hover.
+ */
+function CancellationReasonLine({
+  cancellation,
+}: {
+  cancellation: NonNullable<DayListRow["cancellation"]>
+}) {
+  const t = useTranslations("appointmentsDay.status")
+  const tRoot = useTranslations()
+  const format = useFormatter()
+  const { reason, byName, at } = cancellation
+  const reasonText = reason ? (tRoot.has(reason) ? tRoot(reason) : reason) : t("noReason")
+  const who = t("cancelledBy", { name: byName ?? t("system"), when: format.dateTime(new Date(at), "dateAndTime") })
+  return (
+    <span className="max-w-44 truncate text-xs text-muted-foreground" title={`${who} — ${reasonText}`}>
+      {reasonText}
+    </span>
   )
 }
 

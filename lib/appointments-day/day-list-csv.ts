@@ -1,7 +1,7 @@
 // The Citas day list as CSV rows: the same columns and words as the screen (components/appointments-day/
 // day-table.tsx), minus the action buttons. Pure: the screen passes its translators; serialized by
 // `toCsv` (lib/caja/export.ts) through the shared report bar. Tested in day-list-csv.test.ts.
-import { rowStatus, todayGroup, typeBadge, type DayListRow } from "./day-list.ts"
+import { countsAsBooked, rowStatus, todayGroup, typeBadge, type DayListRow } from "./day-list.ts"
 import { formatPhone } from "../patients/phone-list.ts"
 
 /** The `appointmentsDay` namespace translator. */
@@ -20,9 +20,14 @@ export function dayListCsv(
     clinicNames?: Map<string, string> | null
     /** `bookedAt` (ISO, never null: the caller is only given one when a row has it). */
     formatBookedAt: (iso: string) => string
+    /** `cancellation.at` (ISO), same formatting as `formatBookedAt`. */
+    formatCancelledAt?: (iso: string) => string
+    /** A `cancellation.reason` that is itself an i18n key, resolved to its translation; the caller
+     *  checks its own translator for the key and falls back to the raw string. */
+    resolveReason?: (reason: string) => string
   }
 ): Row[] {
-  const { t, stage, nowHHmm, clinicNames, formatBookedAt } = o
+  const { t, stage, nowHHmm, clinicNames, formatBookedAt, formatCancelledAt, resolveReason } = o
   const head = [
     t("col.time"),
     ...(clinicNames ? [t("col.clinic")] : []),
@@ -36,6 +41,7 @@ export function dayListCsv(
     t("col.bookedAt"),
     t("col.status"),
     t("csv.confirmation"),
+    t("col.cancellationReason"),
   ]
   return [
     head,
@@ -62,6 +68,20 @@ export function dayListCsv(
             : c.via === "bridge"
               ? t("status.confirmedSheet")
               : t("status.confirmedImport"),
+        // Same gate as the screen (day-table.tsx): `includeCancelled` only widens which rows the list
+        // brings in, it does not say which ones count as cancelled — go by the row's own bookingStatus,
+        // not just that the BE happened to fill `cancellation`.
+        countsAsBooked(r) || !r.cancellation
+          ? ""
+          : [
+              r.cancellation.byName ?? t("status.system"),
+              formatCancelledAt && r.cancellation.at ? formatCancelledAt(r.cancellation.at) : "",
+              r.cancellation.reason
+                ? (resolveReason ? resolveReason(r.cancellation.reason) : r.cancellation.reason)
+                : t("status.noReason"),
+            ]
+              .filter(Boolean)
+              .join(" · "),
       ]
     }),
   ]

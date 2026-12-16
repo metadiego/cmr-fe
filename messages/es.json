@@ -8380,7 +8380,8 @@
       "status": "Estado",
       "notes": "Notas",
       "confirm": "Confirmar",
-      "actions": "Acciones"
+      "actions": "Acciones",
+      "cancellationReason": "Motivo de cancelación"
     },
     "search": "Buscar por nombre, teléfono o récord…",
     "csv": {
@@ -8396,14 +8397,18 @@
       "short": {
         "sheet": "Hoja del call center",
         "import": "Sistema anterior"
-      }
+      },
+      "cancelledBy": "{name} · {when}",
+      "noReason": "Sin motivo",
+      "system": "Sistema"
     },
     "actions": {
       "menu": "Acciones de la cita",
       "done": "Listo.",
       "change": "Cambiar",
       "bookAnother": "Agendar otra cita",
-      "openPatient": "Abrir paciente"
+      "openPatient": "Abrir paciente",
+      "history": "Historial"
     },
     "move": {
       "title": "Mover la terapia",
