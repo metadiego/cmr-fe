@@ -166,6 +166,15 @@ lado). Devuelve `{ serviceSlug, with, maxAtOnce, partnersGivenDefaultMax: string
 tenían regla y recibieron `maxAtOnce = 2` en este guardado (vacío si todas tenían la suya). Como el cambio es simétrico, **tras guardar el FE refresca el `GET`
 completo** (las filas de las otras terapias también cambiaron).
 
+**Quitar pide confirmación.** Si el guardado quita parejas o quita el máximo, el API responde
+`428 ACTION_REQUIRES_CONFIRMATION` con `action: "resources.together.remove"`,
+`actionLabelKey: "confirmation.action.togetherRemove"` y `params: { serviceSlug, removedPairs: string[],
+removesMaxAtOnce: boolean }`. Se usa el mismo diálogo de confirmación que el resto de la app; al aceptar, se repite el
+mismo PUT con la cabecera `X-Confirm-Action: resources.together.remove`. Hace falta la etiqueta i18n
+`confirmation.action.togetherRemove` («Quitar terapias que se reciben juntas»). Un guardado que solo añade o cambia el
+máximo no pregunta. Quitar (`{ with: [], maxAtOnce: null }`) acepta un slug que ya no es ningún servicio, para limpiar
+reglas de un slug renombrado.
+
 ---
 
 ## 3. Forma de los errores
@@ -187,7 +196,7 @@ objeto `error`, NO bajo `details`** (el filtro de excepciones del API descarta `
 
 | problem | Significado |
 |---|---|
-| `inactiveService` | el servicio está retirado |
+| `inactiveService` | el servicio está retirado y la receta se manda activa (con `active: false` sí se guarda, para retirarla) |
 | `needsWithoutNeeds` | `staff = needs` pero `needs` vacío |
 | `nobodyWithNeeds` | `staff = nobody` pero hay necesidades |
 | `noPoolNoStaff` | `poolId = null` con `staff = nobody` (no ocupa nada y no necesita nadie) |
