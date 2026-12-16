@@ -16,6 +16,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Panel } from "@/components/kit/panel";
 import { Switch } from "@/components/ui/switch";
 import { Field } from "@/components/kit/field";
+import { formatPhone } from "@/lib/patients/phone-list";
 
 // Configuración → Factura: header/footer fiscal POR CENTRO. Lee del Centro (getMyCentros trae los
 // campos crudos direccionFiscal+zip) y guarda con PUT /centros/:id/datos-fiscales (RBAC
@@ -328,7 +329,7 @@ function FiscalForm({ centro, onSaved }: { centro: Centro; onSaved: () => void }
           <div className="font-medium">{centro.name}</div>
           {form.registroFiscal && <div>{(form.registroFiscalLabel || "MN")}: {form.registroFiscal}</div>}
           {(form.direccionFiscal || form.zip) && <div>{[form.direccionFiscal, form.zip].filter(Boolean).join(", ")}</div>}
-          {form.telefono && <div>{form.telefono}</div>}
+          {form.telefono && <div>{formatPhone(form.telefono)}</div>}
           {form.web && <div>{form.web}</div>}
           {form.pieFactura && (
             <div className="mt-3 whitespace-pre-line border-t pt-2 text-left text-[10px] text-muted-foreground">{form.pieFactura}</div>

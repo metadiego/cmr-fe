@@ -28,6 +28,7 @@ import {
 } from "@/lib/appointments-day/day-list"
 import { bookedDay, splitPhones } from "@/lib/appointments-day/day-list-view"
 import { BUSINESS_TIME_ZONE } from "@/i18n/formats"
+import { formatPhone } from "@/lib/patients/phone-list";
 
 // The day's appointments of both kinds, one row each, in the backend's order (time, no-time last) or
 // the column the person sorted by (the screen sorts the rows; headers marked `sortable` toggle it).
@@ -107,7 +108,7 @@ export function DayTable({
         return (
           <div className="flex flex-col whitespace-nowrap tabular-nums">
             {phones.map((p, i) => (
-              <span key={i}>{p}</span>
+              <span key={i}>{formatPhone(p)}</span>
             ))}
           </div>
         )

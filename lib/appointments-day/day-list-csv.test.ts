@@ -108,3 +108,9 @@ test("late rows say so; confirmation says how", () => {
   )
   assert.equal(bySheet[10], "status.confirmedSheet")
 })
+
+test("the phone (E.164 from the BE) is written as staff read it", () => {
+  const patient = { id: "p1", name: "Ana Pérez", recordNumber: "R-100", phone: "+17876978867" }
+  const [, line] = dayListCsv([row({ patient } as Partial<DayListRow>)], { t, stage, nowHHmm: null, formatBookedAt })
+  assert.equal(line[3], "(787) 697-8867")
+})

@@ -14,6 +14,7 @@ import { listPacientes, type Paciente } from "@/lib/api/pacientes";
 import type { Centro } from "@/lib/api/centers";
 import { patientName } from "@/lib/pacientes/display-name";
 import { Panel } from "@/components/kit/panel";
+import { formatPhone } from "@/lib/patients/phone-list";
 
 // "Who's calling?": find the caller among the patients of every center where the user may read
 // patients (`centerIds` = the `pacientes.read` centers; the BE checks the permission in each), or create
@@ -105,7 +106,7 @@ export function WhosCallingPanel({
                     <span className="block truncate text-xs text-muted-foreground">
                       {[
                         p.medicalRecordNumber ? t("record", { record: p.medicalRecordNumber }) : t("noRecord"),
-                        p.phone || t("noPhone"),
+                        formatPhone(p.primaryPhone) || t("noPhone"),
                         centerName(p.clinicId),
                       ]
                         .filter(Boolean)

@@ -28,6 +28,7 @@ import { ListToolbar } from "@/components/kit/list-toolbar";
 import { Can } from "@/components/kit/can";
 import { PacienteFormSheet } from "@/components/clientes/paciente-form-sheet";
 import { AccionesPacienteSheet } from "@/components/clientes/acciones-paciente-sheet";
+import { formatPhone } from "@/lib/patients/phone-list";
 
 const LIMIT = 20;
 
@@ -150,7 +151,7 @@ export default function ClientesPage() {
                   </span>
                 </TableCell>
                 <TableCell>{p.documentId ?? "—"}</TableCell>
-                <TableCell>{p.phone ?? "—"}</TableCell>
+                <TableCell className="tabular-nums">{formatPhone(p.primaryPhone) ?? "—"}</TableCell>
                 <TableCell>{p.email ?? "—"}</TableCell>
                 <TableCell>
                   <span className="inline-flex flex-wrap gap-1">

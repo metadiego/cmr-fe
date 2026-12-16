@@ -9,7 +9,6 @@ import {
   Alert02Icon,
   CheckmarkCircle02Icon,
   Loading03Icon,
-  Building06Icon,
   UserCircleIcon,
   Call02Icon,
   Stethoscope02Icon,
@@ -22,7 +21,8 @@ import { MedicoSelectField } from "@/components/clientes/medico-select-field";
 import { getActiveCentro, isClinicViewAll, setActiveCentro } from "@/lib/tenant";
 import { createClinicReady, formCreateClinic } from "@/lib/create-clinic";
 import { ApiError } from "@/lib/api/types";
-import { patientFormBlock, patientFormMissing, type PatientFormField } from "@/lib/pacientes/patient-form-missing";
+import { isPatientFormField, patientFormBlock, patientFormMissing, patientFormRequires, requiredFieldsRefused, type PatientFormField } from "@/lib/pacientes/patient-form-missing";
+import { refusedPhoneIndex, rowKeyAtPayloadIndex, stillRefused } from "@/lib/patients/phone-list";
 import { useResource } from "@/hooks/use-resource";
 import { useRecordNumberCheck } from "@/hooks/use-record-number-check";
 import { useDuplicateCheck, useGuardSteps } from "@/hooks/use-duplicate-check";
@@ -44,7 +44,8 @@ import {
 } from "@/components/ui/select";
 
 import { type Sexo, type FormState, ID_TYPES, EMPTY, fromPaciente, toPayload, camposDeError } from "./paciente-form-model";
-import { Section, Grid } from "./paciente-form-layout";
+import { Section, Grid, CenterPickerSection } from "./paciente-form-layout";
+import { PhoneListField } from "./phone-list-field";
 
 // Slide-in create/edit form for a patient. `paciente` null → create mode.
 export function PacienteFormSheet({
@@ -74,6 +75,8 @@ export function PacienteFormSheet({
   // Campos que el BE rechazó (error.details) → se marcan en rojo (aria-invalid) y se limpian al editarlos.
   // Un guardado que falla en silencio es indistinguible de una pantalla rota. Handoff alta-de-paciente-mostrar-el-error.
   const [errFields, setErrFields] = React.useState<Set<keyof FormState>>(new Set());
+  // The phone row the BE refused (PATIENT_PHONE_INVALID `index`), marked on that row until it is edited.
+  const [refusedPhone, setRefusedPhone] = React.useState<string | null>(null);
   // Validación en línea del email SOLO tras salir del campo (patrón moderno: no acusar mientras
   // se escribe). Es un aviso NO bloqueante — el BE es la autoridad final del formato.
   const [emailTouched, setEmailTouched] = React.useState(false);
@@ -136,7 +139,10 @@ export function PacienteFormSheet({
   }
 
   function handleOpenChange(next: boolean) {
-    if (!next) resetFormState();
+    if (!next) {
+      resetFormState();
+      setRefusedPhone(null);
+    }
     onOpenChange(next);
   }
 
@@ -150,6 +156,7 @@ export function PacienteFormSheet({
   const block = patientFormBlock({
     clinicsLoading: !clinicReady && !needsCentro,
     birthDate: form.fechaNacimiento,
+    phones: form.phones,
     today,
     duplicateRecord: !!dueno,
     checkingRecord,
@@ -159,6 +166,7 @@ export function PacienteFormSheet({
   const blockReason = {
     clinicsLoading: tc("loading"),
     futureBirthDate: t("fechaNacimientoFutura"),
+    incompletePhone: t("phoneList.incomplete"),
     duplicateRecord: t("recordDuplicadoTitle"),
     checkingRecord: t("checkingRecord"),
   };
@@ -204,9 +212,15 @@ export function PacienteFormSheet({
       }
       // The duplicate guard's 409s: the step is shown in the form, no toast, nothing typed is lost.
       if (guard.onError(err)) return true;
-      if (err instanceof ApiError && err.code === "PACIENTE_CAMPOS_OBLIGATORIOS" && Array.isArray(err.data?.campos)) {
-        // Name the fields (a center can require fields this form doesn't show).
-        toast.error(t("camposFaltantes", { campos: (err.data.campos as string[]).join(", ") }));
+      const refused = refusedPhoneIndex(err);
+      if (refused !== null) {
+        setRefusedPhone(rowKeyAtPayloadIndex(form.phones, refused)); // shown on its row, no toast
+        return true;
+      }
+      // Name the missing fields (a center can require fields this form doesn't show), this form's own by label.
+      const missing = requiredFieldsRefused(err);
+      if (missing) {
+        toast.error(t("camposFaltantes", { campos: missing.map((c) => (isPatientFormField(c) ? label(c) : c)).join(", ") }));
         return true;
       }
       // Mark in red the fields the BE rejected (when the 400 carries them in error.details).
@@ -232,27 +246,7 @@ export function PacienteFormSheet({
       extra={<RequiredLegend className="text-xs text-muted-foreground sm:mr-auto" />}
     >
       <div className="space-y-6 py-4">
-        {needsCentro && (
-          <Section title={t("sectionCentro")} icon={Building06Icon}>
-            <Field label={t("centro")} required>
-              <Select
-                value={effectiveCentro || undefined}
-                onValueChange={setCentroSel}
-              >
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder={t("centroPlaceholder")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {centros.map((c) => (
-                    <SelectItem key={c.id} value={c.id}>
-                      {c.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-          </Section>
-        )}
+        {needsCentro && <CenterPickerSection centers={centros} value={effectiveCentro} onChange={setCentroSel} />}
 
         <Section title={t("sectionPersonal")} icon={UserCircleIcon}>
           <Grid>
@@ -326,22 +320,15 @@ export function PacienteFormSheet({
 
         <Section title={t("sectionContact")} icon={Call02Icon}>
           <Grid>
-            <Field label={t("telefono")} required={req("telefono")}>
-              <Input
-                type="tel"
-                value={form.telefono}
-                aria-invalid={errFields.has("telefono") || undefined}
-                onChange={(e) => set("telefono", e.target.value)}
-              />
-            </Field>
-            <Field label={t("whatsapp")} required={req("whatsapp")}>
-              <Input
-                type="tel"
-                value={form.whatsapp}
-                aria-invalid={errFields.has("whatsapp") || undefined}
-                onChange={(e) => set("whatsapp", e.target.value)}
-              />
-            </Field>
+            <PhoneListField
+              rows={form.phones}
+              required={patientFormRequires("phones", [...requeridos])}
+              refusedKey={refusedPhone}
+              onChange={(phones) => {
+                setRefusedPhone(stillRefused(form.phones, phones, refusedPhone));
+                set("phones", phones);
+              }}
+            />
             <Field
               label={t("email")}
               required={req("email")}

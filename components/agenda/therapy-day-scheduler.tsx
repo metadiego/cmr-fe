@@ -68,7 +68,7 @@ export function TherapyDayScheduler({
     id: p.id,
     name: p.displayName || [p.firstName, p.lastName].filter(Boolean).join(" ").trim(),
     record: p.medicalRecordNumber,
-    phone: p.phone,
+    phone: p.primaryPhone,
   });
 
   const [paciente, setPaciente] = React.useState<PatientLite | null>(

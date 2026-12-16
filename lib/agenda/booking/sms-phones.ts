@@ -3,6 +3,8 @@
 // number on file is never overwritten (the BE uses `phone` only as that send's destination). Pure:
 // tested in sms-phones.test.ts.
 
+import type { PatientPhone, PhonePayload } from "../../patients/phone-list.ts";
+
 const digitsOf = (phone: string) => phone.replace(/\D/g, "");
 
 /** The distinct numbers typed, in order, trimmed; empty pieces dropped. Duplicates compare by digits. */
@@ -21,10 +23,15 @@ export function parseSmsPhones(text: string): string[] {
 
 /**
  * «Válido para auto registro QR» (owner, 05-dic-2026): when ticked, the FIRST number typed becomes the
- * patient's main phone on file (`PUT /patients/:id`), and the preferred phone points back to it —
- * otherwise a `casa`/`oficina`/`whatsapp` preference would keep the prefill and the SMS on the old
- * number. Field names copied from a real v2 GET. `null` when nothing is typed (nothing to save).
+ * patient's primary phone (`PUT /patients/:id`). A save of `phones` REPLACES the whole list, so every
+ * stored number goes back with it: a number already on file (same last 10 digits) is made primary,
+ * any other is added as the primary. `null` when nothing is typed (nothing to save).
  */
-export function qrPhoneUpdate(phones: string[]): { phone: string; preferredPhone: "principal" } | null {
-  return phones[0] ? { phone: phones[0], preferredPhone: "principal" } : null;
+export function qrPhoneUpdate(typed: string[], stored: readonly PatientPhone[]): { phones: PhonePayload[] } | null {
+  const first = typed[0];
+  if (!first) return null;
+  const key = (n: string) => digitsOf(n).slice(-10);
+  const known = stored.some((p) => key(p.number) === key(first));
+  const kept = stored.map((p) => ({ number: p.number, label: p.label, whatsapp: p.whatsapp, primary: known && key(p.number) === key(first) }));
+  return { phones: known ? kept : [{ number: first, label: null, whatsapp: false, primary: true }, ...kept] };
 }

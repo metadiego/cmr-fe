@@ -1,5 +1,6 @@
 import type { Paciente, CreatePacientePayload } from "@/lib/api/pacientes";
 import { ApiError } from "@/lib/api/types";
+import { phonesPayload, rowsFromPhones, type PhoneRow } from "@/lib/patients/phone-list";
 
 // Modelo PURO del formulario de paciente: el estado de trabajo y sus mapeos a/desde el API.
 // Extraído de paciente-form-sheet.tsx para bajarlo del techo de tamaño (max-lines) y poder
@@ -32,8 +33,8 @@ export type FormState = {
   sexo: "" | Sexo;
   fechaNacimiento: string;
   nacionalidad: string;
-  telefono: string;
-  whatsapp: string;
+  /** The phone list (lib/patients/phone-list.ts): one primary, a label and a WhatsApp flag each. */
+  phones: PhoneRow[];
   email: string;
   direccion: string;
   zipcode: string;
@@ -50,8 +51,7 @@ export const EMPTY: FormState = {
   sexo: "",
   fechaNacimiento: "",
   nacionalidad: "",
-  telefono: "",
-  whatsapp: "",
+  phones: rowsFromPhones(undefined),
   email: "",
   direccion: "",
   zipcode: "",
@@ -69,8 +69,7 @@ export function fromPaciente(p: Paciente): FormState {
     sexo: SEXO_VALUES.includes(p.sex as Sexo) ? (p.sex as Sexo) : "",
     fechaNacimiento: p.dateOfBirth?.slice(0, 10) ?? "",
     nacionalidad: p.nationality ?? "",
-    telefono: p.phone ?? "",
-    whatsapp: p.whatsapp ?? "",
+    phones: rowsFromPhones(p.phones),
     email: p.email ?? "",
     direccion: p.address ?? "",
     zipcode: p.zipCode ?? "",
@@ -91,8 +90,8 @@ export function toPayload(f: FormState): CreatePacientePayload {
     sex: f.sexo || undefined,
     dateOfBirth: t(f.fechaNacimiento),
     nationality: t(f.nacionalidad),
-    phone: t(f.telefono),
-    whatsapp: t(f.whatsapp),
+    // The whole list: sending it replaces the stored one (blank rows left out).
+    phones: phonesPayload(f.phones),
     email: t(f.email),
     address: t(f.direccion),
     zipCode: t(f.zipcode),
@@ -119,9 +118,7 @@ const API_TO_FIELD: Record<string, keyof FormState> = {
   fechanacimiento: "fechaNacimiento",
   nationality: "nacionalidad",
   nacionalidad: "nacionalidad",
-  phone: "telefono",
-  telefono: "telefono",
-  whatsapp: "whatsapp",
+  phones: "phones",
   email: "email",
   address: "direccion",
   direccion: "direccion",

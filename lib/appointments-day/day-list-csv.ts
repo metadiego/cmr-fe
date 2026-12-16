@@ -2,6 +2,7 @@
 // day-table.tsx), minus the action buttons. Pure: the screen passes its translators; serialized by
 // `toCsv` (lib/caja/export.ts) through the shared report bar. Tested in day-list-csv.test.ts.
 import { rowStatus, todayGroup, typeBadge, type DayListRow } from "./day-list.ts"
+import { formatPhone } from "../patients/phone-list.ts"
 
 /** The `appointmentsDay` namespace translator. */
 type T = (key: string, values?: Record<string, string | number>) => string
@@ -47,7 +48,7 @@ export function dayListCsv(
         ...(clinicNames ? [clinicNames.get(r.centerId) ?? ""] : []),
         r.patient.recordNumber ?? "",
         r.patient.name ?? "",
-        r.patient.phone ?? "",
+        formatPhone(r.patient.phone) ?? "",
         b.label ?? t(`type.${b.kind}`),
         r.attendedBy?.name ?? "",
         r.portfolioOwner ? (r.portfolioOwner.name ?? "") : t("noPortfolio"),
