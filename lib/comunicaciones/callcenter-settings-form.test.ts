@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { isValidDayRange, isValidHHMM, isValidLagAlertMinutes, isValidMinCallsForRate } from "./callcenter-settings-form.ts";
+import { isValidDayRange, isValidHHMM, isValidLagAlertMinutes, isValidMinCallsForRate, settingsCenter } from "./callcenter-settings-form.ts";
 
 test("isValidHHMM: accepts zero-padded 24h times", () => {
   assert.equal(isValidHHMM("08:00"), true);
@@ -55,4 +55,28 @@ test("isValidMinCallsForRate: outside the range, or not a whole call, is invalid
   assert.equal(isValidMinCallsForRate(1001), false);
   assert.equal(isValidMinCallsForRate(5.5), false);
   assert.equal(isValidMinCallsForRate(NaN), false);
+});
+
+// The settings are still kept per center until cmr-be callcenter-redesign PR 2 (one set for the whole
+// call center); the lines are already one list. The settings panel opens on the working center when the
+// person has it, else on their first center, and has none when they have no center.
+test("settingsCenter: the working center when it is one of the person's", () => {
+  const centers = [{ id: "bay" }, { id: "cag" }];
+  assert.equal(settingsCenter(centers, "cag", null), "cag");
+});
+
+test("settingsCenter: a center picked on the panel wins over the working one", () => {
+  const centers = [{ id: "bay" }, { id: "cag" }];
+  assert.equal(settingsCenter(centers, "cag", "bay"), "bay");
+});
+
+test("settingsCenter: the first center when the working one is not theirs or there is none (top bar on «Ambos»)", () => {
+  const centers = [{ id: "bay" }, { id: "cag" }];
+  assert.equal(settingsCenter(centers, "other", null), "bay");
+  assert.equal(settingsCenter(centers, null, null), "bay");
+  assert.equal(settingsCenter(centers, null, "gone"), "bay");
+});
+
+test("settingsCenter: no centers, no settings center", () => {
+  assert.equal(settingsCenter([], "bay", "bay"), null);
 });

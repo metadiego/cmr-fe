@@ -37,3 +37,19 @@ export function isValidLagAlertMinutes(n: number): boolean {
 export function isValidMinCallsForRate(n: number): boolean {
   return Number.isInteger(n) && n >= 1 && n <= 1000;
 }
+
+/**
+ * Which center's settings the panel shows. The settings are still kept per center until cmr-be
+ * callcenter-redesign PR 2 makes them one set for the whole call center (then this goes); the lines
+ * are already one list. A center picked on the panel wins, then the working center, then the first.
+ */
+export function settingsCenter(
+  centers: readonly { id: string }[],
+  working: string | null,
+  picked: string | null,
+): string | null {
+  const has = (id: string | null) => !!id && centers.some((c) => c.id === id);
+  if (has(picked)) return picked;
+  if (has(working)) return working;
+  return centers[0]?.id ?? null;
+}
