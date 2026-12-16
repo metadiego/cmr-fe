@@ -7,6 +7,7 @@ import { CallMissed02Icon } from "@hugeicons/core-free-icons";
 
 import { getMissedAssignedSummary, type MissedAssignedSummary } from "@/lib/api/callcenter-missed-assigned";
 import { missedAssignedBadgeCount } from "@/lib/comunicaciones/callcenter-dashboard";
+import { SUPERVISION_DIALOG_CLASS } from "@/lib/comunicaciones/callcenter-supervision-dialog";
 import { useCan } from "@/hooks/use-can";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -69,14 +70,19 @@ export function CallcenterMissedAssignedButton({ allowBookFromRow = false }: { a
             if (!v) refreshSummary();
           }}
         >
-          <DialogContent className="fixed inset-0 top-0 left-0 flex h-screen w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none p-0">
+          <DialogContent className={SUPERVISION_DIALOG_CLASS}>
             <Tabs defaultValue="supervision" className="flex min-h-0 flex-1 flex-col gap-0">
-              <DialogHeader className="shrink-0 flex-row items-center justify-between gap-3 space-y-0 border-b px-6 py-3 text-left">
-                <DialogTitle>{t("missed.title")}</DialogTitle>
-                <TabsList>
+              {/* grid, not flex+justify-between: a 3-column grid keeps the tabs TRULY centered
+                  regardless of the title's length, and the empty right column (plus pr-14, wider
+                  than the close button's own `top-4 right-4` footprint) keeps them clear of the X
+                  (owner feedback, handoff-perdidas-supervision-pantalla-completa.md). */}
+              <DialogHeader className="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 space-y-0 border-b py-3 pr-14 pl-6 text-left">
+                <DialogTitle className="justify-self-start">{t("missed.title")}</DialogTitle>
+                <TabsList className="justify-self-center">
                   <TabsTrigger value="supervision">{t("supervision.tabSupervision")}</TabsTrigger>
                   <TabsTrigger value="list">{t("supervision.tabList")}</TabsTrigger>
                 </TabsList>
+                <span aria-hidden className="justify-self-end" />
               </DialogHeader>
               <TabsContent value="supervision" className="min-h-0 flex-1 overflow-y-auto">
                 {open && <CallcenterSupervisionPanel />}

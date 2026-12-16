@@ -8714,6 +8714,9 @@
     },
     "supervision": {
       "title": "Supervisión de perdidas asignadas",
+      "summaryRangeSameDay": "El {from}",
+      "summaryRangeBetween": "Entre el {from} y el {to}",
+      "summary": "{rangeLabel} se asignaron {assigned} números. Se devolvieron {calledBack} llamadas ({calledBackRate}) — {calledBackByAssignee} por la operadora asignada, {calledBackByOther} por otra y {calledBackByUnknown} sin identificar. Se contestaron {answered} ({answeredRate}). Se registraron {registered} pacientes nuevos y salieron {booked} citas ({bookedRate} de conversión); {attended} ya asistieron. Quedan {untouchedExpired} números sin tocar o vencidos.",
       "tabSupervision": "Supervisión",
       "tabList": "Lista",
       "any": "Todas",

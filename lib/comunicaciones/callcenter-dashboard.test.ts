@@ -19,6 +19,7 @@ import {
   missedAssignedBadgeCount,
   pbxParam,
   quickRange,
+  supervisionSummaryValues,
   undoneEventIds,
 } from "./callcenter-dashboard.ts";
 
@@ -35,6 +36,58 @@ test("callcenterTabParams: FB and TV are a channel filter over 'all', not their 
 
 test("quickRange: today is a single-day range", () => {
   assert.deepEqual(quickRange("today", new Date("2026-11-26T15:00:00")), { from: "2026-11-26", to: "2026-11-26" });
+});
+
+test("supervisionSummaryValues: carries the KPI totals through with formatted rates", () => {
+  const total = {
+    assigned: 882,
+    calledBack: 20,
+    calledBackByAssignee: 5,
+    calledBackByOther: 12,
+    calledBackByUnknown: 3,
+    answered: 18,
+    registered: 4,
+    booked: 3,
+    attended: 1,
+    untouched: 850,
+    expired: 10,
+    rates: { calledBack: 2.3, answered: 2.0, booked: 0.3 },
+  };
+  assert.deepEqual(supervisionSummaryValues(total), {
+    assigned: 882,
+    calledBack: 20,
+    calledBackRate: "2.3%",
+    calledBackByAssignee: 5,
+    calledBackByOther: 12,
+    calledBackByUnknown: 3,
+    answered: 18,
+    answeredRate: "2%",
+    registered: 4,
+    booked: 3,
+    bookedRate: "0.3%",
+    attended: 1,
+    untouchedExpired: 860,
+  });
+});
+
+test("supervisionSummaryValues: no denominator yet is a dash, not 0%, untouched+expired combined", () => {
+  const total = {
+    assigned: 10,
+    calledBack: 0,
+    calledBackByAssignee: 0,
+    calledBackByOther: 0,
+    calledBackByUnknown: 0,
+    answered: 0,
+    registered: 0,
+    booked: 0,
+    attended: 0,
+    untouched: 0,
+    expired: 0,
+    rates: { calledBack: null, answered: null, booked: null },
+  };
+  const v = supervisionSummaryValues(total);
+  assert.equal(v.calledBackRate, "—");
+  assert.equal(v.untouchedExpired, 0);
 });
 
 // "week" (Monday-through-today) was retired for the owner's 5 named presets (cmr-be #891,

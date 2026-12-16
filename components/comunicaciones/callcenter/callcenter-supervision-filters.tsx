@@ -54,7 +54,7 @@ export function MultiSelectFilter({
       <span className="shrink-0 whitespace-nowrap text-xs font-medium text-muted-foreground">{label}</span>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="sm" className="w-44 min-w-32 justify-between font-normal">
+          <Button variant="outline" size="sm" className="w-32 min-w-28 justify-between font-normal xl:w-44">
             <span className="truncate">{summary}</span>
             <HugeiconsIcon icon={UnfoldMoreIcon} strokeWidth={2} className="size-4 text-muted-foreground" />
           </Button>
@@ -118,12 +118,23 @@ export function CallcenterSupervisionFilters({
 }) {
   const t = useTranslations("callcenter.supervision");
   return (
-    <div className={cn("flex flex-wrap items-center gap-3")}>
-      <CallcenterRangePicker kind={rangeKind} customFrom={from} customTo={to} onPick={onRangePick} onCustomFrom={onCustomFrom} onCustomTo={onCustomTo} />
+    // Owner feedback (16-dic, handoff-perdidas-supervision-pantalla-completa.md): one compact row on
+    // desktop, sticky under the dialog header; `flex-wrap` only kicks in on a genuinely narrow screen
+    // once the controls above are shrunk to fit a laptop-width (1440px) row.
+    <div className={cn("sticky top-0 z-10 flex flex-wrap items-center gap-x-3 gap-y-2 bg-background py-2")}>
+      <CallcenterRangePicker
+        kind={rangeKind}
+        customFrom={from}
+        customTo={to}
+        onPick={onRangePick}
+        onCustomFrom={onCustomFrom}
+        onCustomTo={onCustomTo}
+        className="w-auto shrink-0 border-none bg-transparent p-0 shadow-none"
+      />
       <div className="flex min-w-0 items-center gap-2">
         <span className="shrink-0 whitespace-nowrap text-xs font-medium text-muted-foreground">{t("basisLabel")}</span>
         <Select value={basis} onValueChange={(v) => onBasis(v as MissedAssignedSupervisionBasis)}>
-          <SelectTrigger className="w-40"><SelectValue /></SelectTrigger>
+          <SelectTrigger className="w-32 xl:w-40"><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="assigned">{t("basis.assigned")}</SelectItem>
             <SelectItem value="missed">{t("basis.missed")}</SelectItem>

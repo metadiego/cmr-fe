@@ -8714,6 +8714,9 @@
     },
     "supervision": {
       "title": "Missed-assignment supervision",
+      "summaryRangeSameDay": "On {from}",
+      "summaryRangeBetween": "Between {from} and {to}",
+      "summary": "{rangeLabel}, {assigned} numbers were assigned. {calledBack} calls were returned ({calledBackRate}) — {calledBackByAssignee} by the assigned operator, {calledBackByOther} by someone else, and {calledBackByUnknown} unidentified. {answered} were answered ({answeredRate}). {registered} new patients were registered and {booked} appointments resulted ({bookedRate} conversion); {attended} already attended. {untouchedExpired} numbers remain untouched or expired.",
       "tabSupervision": "Supervision",
       "tabList": "List",
       "any": "All",

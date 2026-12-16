@@ -18,7 +18,8 @@ import {
   supervisionDetailCsv,
   supervisionRankingCsv,
 } from "@/lib/comunicaciones/callcenter-supervision-csv";
-import { quickRange, formatHoursMinutes, type QuickRangeKind } from "@/lib/comunicaciones/callcenter-dashboard";
+import { quickRange, formatHoursMinutes, supervisionSummaryValues, type QuickRangeKind } from "@/lib/comunicaciones/callcenter-dashboard";
+import { parseDayUTC } from "@/lib/format/fecha";
 import { useResource } from "@/hooks/use-resource";
 import { ErrorState, LoadingPanel } from "@/components/kit/panel";
 import { ReportActions } from "@/components/reports/report-actions";
@@ -129,15 +130,34 @@ export function CallcenterSupervisionPanel() {
       {state.kind === "fail" && <ErrorState message={state.message} />}
       {state.kind === "ok" && (
         <>
+          {/* Owner feedback (16-dic, handoff-perdidas-supervision-pantalla-completa.md addendum): a
+              plain-language narration above the KPI cards, from the SAME `total` row, so a manager
+              gets the story ("se asignaron X, se devolvieron Y...") before the grid of numbers. */}
+          <p className="rounded-lg bg-primary/10 px-3 py-2 text-sm text-foreground">
+            {t("summary", {
+              ...supervisionSummaryValues(state.data.total),
+              rangeLabel:
+                from === to
+                  ? t("summaryRangeSameDay", { from: format.dateTime(parseDayUTC(from) ?? new Date(from), "dayLong") })
+                  : t("summaryRangeBetween", {
+                      from: format.dateTime(parseDayUTC(from) ?? new Date(from), "dayLong"),
+                      to: format.dateTime(parseDayUTC(to) ?? new Date(to), "dayLong"),
+                    }),
+            })}
+          </p>
           <CallcenterSupervisionKpis total={state.data.total} />
-          <CallcenterSupervisionRanking
-            rows={state.data.byOperator}
-            order={state.data.ranking.order}
-            orderSource={state.data.ranking.source}
-            onRankBy={pickRankBy}
-            onSelectOperator={selectOperator}
-          />
-          <CallcenterSupervisionCenters byBookedCenter={state.data.byBookedCenter} byOperatorCenter={state.data.byOperatorCenter} />
+          {/* Owner feedback (16-dic, handoff-perdidas-supervision-pantalla-completa.md §4): ranking
+              and the center comparison side by side on a wide screen, full width below that. */}
+          <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
+            <CallcenterSupervisionRanking
+              rows={state.data.byOperator}
+              order={state.data.ranking.order}
+              orderSource={state.data.ranking.source}
+              onRankBy={pickRankBy}
+              onSelectOperator={selectOperator}
+            />
+            <CallcenterSupervisionCenters byBookedCenter={state.data.byBookedCenter} byOperatorCenter={state.data.byOperatorCenter} />
+          </div>
           <CallcenterSupervisionByDay byDay={state.data.byDay} />
           <CallcenterSupervisionDetail params={params} />
         </>

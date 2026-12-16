@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { QUICK_RANGE_KINDS, type QuickRangeKind } from "@/lib/comunicaciones/callcenter-dashboard";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
 
@@ -18,6 +19,7 @@ export function CallcenterRangePicker({
   onPick,
   onCustomFrom,
   onCustomTo,
+  className,
 }: {
   kind: CallcenterRangeKind;
   customFrom: string;
@@ -25,10 +27,15 @@ export function CallcenterRangePicker({
   onPick: (kind: CallcenterRangeKind) => void;
   onCustomFrom: (v: string) => void;
   onCustomTo: (v: string) => void;
+  /** Default is `w-full` (its own standalone row, as every existing caller uses it) — the supervision
+   *  dashboard's compact filter bar (handoff-perdidas-supervision-pantalla-completa.md) passes
+   *  `w-auto` so it shrinks to its own content instead of claiming the whole row and pushing every
+   *  other filter onto the next line. */
+  className?: string;
 }) {
   const t = useTranslations("callcenter");
   return (
-    <div className="flex w-full flex-wrap items-center gap-3 rounded-xl border bg-card p-3 shadow-xs">
+    <div className={cn("flex w-full flex-wrap items-center gap-3 rounded-xl border bg-card p-3 shadow-xs", className)}>
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("rangeAriaLabel")}>
         {QUICK_RANGE_KINDS.map((k: QuickRangeKind) => (
           <Button key={k} type="button" size="sm" variant={kind === k ? "default" : "outline"} onClick={() => onPick(k)}>

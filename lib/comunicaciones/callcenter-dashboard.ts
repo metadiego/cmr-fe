@@ -210,6 +210,48 @@ export function formatRatePercent(rate: number | null): string {
   return rate == null ? "—" : `${rate}%`;
 }
 
+/** The `total` row's shape the supervision summary paragraph reads from — a narrow slice of
+ *  `MissedAssignedSupervisionRow`, named here so this module stays independent of the API client. */
+export interface SupervisionSummaryTotal {
+  assigned: number;
+  calledBack: number;
+  calledBackByAssignee: number;
+  calledBackByOther: number;
+  calledBackByUnknown: number;
+  answered: number;
+  registered: number;
+  booked: number;
+  attended: number;
+  untouched: number;
+  expired: number;
+  rates: { calledBack: number | null; answered: number | null; booked: number | null };
+}
+
+/** Named values for the `callcenter.supervision.summary` message (owner feedback, handoff-
+ *  perdidas-supervision-pantalla-completa.md addendum): a plain-language narration of the range's
+ *  `total` row — assigned → called back (with who) → booked — built from the SAME fields already
+ *  feeding the KPI cards, never a separate count. The range itself (`rangeLabel`) is formatted by the
+ *  caller through its own two i18n keys (same-day vs a span), not here: keeping a literal "El"/"Entre"
+ *  inside an ICU `select` case trips the naive placeholder-parity scanner in
+ *  `lib/i18n/messages-parity.test.ts` (it treats the word right after a case's `{` as a placeholder). */
+export function supervisionSummaryValues(total: SupervisionSummaryTotal): Record<string, string | number> {
+  return {
+    assigned: total.assigned,
+    calledBack: total.calledBack,
+    calledBackRate: formatRatePercent(total.rates.calledBack),
+    calledBackByAssignee: total.calledBackByAssignee,
+    calledBackByOther: total.calledBackByOther,
+    calledBackByUnknown: total.calledBackByUnknown,
+    answered: total.answered,
+    answeredRate: formatRatePercent(total.rates.answered),
+    registered: total.registered,
+    booked: total.booked,
+    bookedRate: formatRatePercent(total.rates.booked),
+    attended: total.attended,
+    untouchedExpired: total.untouched + total.expired,
+  };
+}
+
 const FUNNEL_BACKLOG_DAY = "2026-12-14";
 
 /** The funnel's fixed backlog notice (handoff: "El 14-dic se asignó de golpe el atraso de 30 días"):
