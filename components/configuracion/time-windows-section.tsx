@@ -48,7 +48,22 @@ const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 // patients. One resource at a time: the day line shows the windows at a glance (click = edit), the table
 // lists them, and a side sheet creates/edits in plain words. Breaking a window warns at booking; whether
 // it blocks is the center's call in the agenda rules. Editing needs resources.config.
-export function TimeWindowsSection({ centroId, centerId, puedeEscribir }: { centroId?: string; centerId: string; puedeEscribir: boolean }) {
+//
+// With `pool` (the «Spot pools» tab: a pool's id is its windows' resourceId) the section is fixed on that
+// pool and shows no resource picker.
+type WindowOwner = Pick<Resource, "id" | "name" | "capacity">;
+
+export function TimeWindowsSection({
+  centroId,
+  centerId,
+  puedeEscribir,
+  pool,
+}: {
+  centroId?: string;
+  centerId: string;
+  puedeEscribir: boolean;
+  pool?: WindowOwner;
+}) {
   const t = useTranslations("resources.timeWindows");
   const resources = useResource<Resource[]>(() => listResources(centroId), [centroId]);
   const centers = useResource<Centro[]>(() => getCenters(1, 100), []);
@@ -60,7 +75,8 @@ export function TimeWindowsSection({ centroId, centerId, puedeEscribir }: { cent
   // Opens on the resource that already has windows (Bayamón's laser rooms), else the first room.
   const allWindows = useResource<TimeWindow[]>(() => listTimeWindows(null, false, centroId), [centroId]);
   const withWindows = allWindows.state.kind === "ok" ? new Set(allWindows.state.data.map((w) => w.resourceId)) : new Set<string>();
-  const resource =
+  const resource: WindowOwner | null =
+    pool ??
     rooms.find((r) => r.id === picked) ?? rooms.find((r) => withWindows.has(r.id)) ?? rooms.find((r) => r.kind === "room") ?? rooms[0] ?? null;
   const [showRetired, setShowRetired] = React.useState(false);
   const windows = useResource<TimeWindow[]>(
@@ -88,8 +104,8 @@ export function TimeWindowsSection({ centroId, centerId, puedeEscribir }: { cent
     await toggle.submit(w);
   }
 
-  if (resources.state.kind === "loading" || allWindows.state.kind === "loading") return <LoadingPanel rows={3} />;
-  if (resources.state.kind === "fail") return <ErrorState message={resources.state.message} />;
+  if (!pool && (resources.state.kind === "loading" || allWindows.state.kind === "loading")) return <LoadingPanel rows={3} />;
+  if (!pool && resources.state.kind === "fail") return <ErrorState message={resources.state.message} />;
   if (!resource) return <EmptyState bare>{t("noResources")}</EmptyState>;
 
   const list = windows.state.kind === "ok" ? windows.state.data : [];
@@ -103,15 +119,17 @@ export function TimeWindowsSection({ centroId, centerId, puedeEscribir }: { cent
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end gap-3">
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="tw-resource" className="text-xs font-medium text-muted-foreground">{t("resource")}</label>
-          <Select value={resource.id} onValueChange={setPicked}>
-            <SelectTrigger id="tw-resource" className="h-9 w-[260px]"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              {rooms.map((r) => <SelectItem key={r.id} value={r.id}>{r.name}</SelectItem>)}
-            </SelectContent>
-          </Select>
-        </div>
+        {!pool && (
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="tw-resource" className="text-xs font-medium text-muted-foreground">{t("resource")}</label>
+            <Select value={resource.id} onValueChange={setPicked}>
+              <SelectTrigger id="tw-resource" className="h-9 w-[260px]"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {rooms.map((r) => <SelectItem key={r.id} value={r.id}>{r.name}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
         <span className="pb-2 text-sm text-muted-foreground tabular-nums">{t("resourceStations", { n: resource.capacity })}</span>
         <label className="ml-auto flex h-9 items-center gap-2 text-sm">
           <Switch checked={showRetired} onCheckedChange={setShowRetired} />
@@ -232,7 +250,7 @@ function TimeWindowSheet({
   onSaved,
 }: {
   record: TimeWindow | null;
-  resource: Resource;
+  resource: WindowOwner;
   day: { opensAt: string; closesAt: string };
   centroId?: string;
   onClose: () => void;

@@ -424,6 +424,170 @@
       "badRange": "The window must end after it starts",
       "reservedOverCapacity": "Cannot hold more stations than there are",
       "wholeNumbers": "Stations and areas are whole numbers (areas from 1)"
+    },
+    "tabSpotPools": "Spot pools",
+    "tabRecipes": "Recipes",
+    "tabTogether": "Together",
+    "spotPool": {
+      "nameTaken": "This center already has a pool with that name.",
+      "oneCenter": "A pool is created in one center only.",
+      "inUse": "Active recipes use it. First change or retire the recipes of: {services}.",
+      "nameRequired": "Enter a name."
+    },
+    "recipe": {
+      "invalid": "The recipe was not saved.",
+      "problem": {
+        "inactiveService": "The therapy is retired: the recipe can only be saved turned off.",
+        "needsWithoutNeeds": "«Needs» requires at least one need.",
+        "nobodyWithNeeds": "«Nobody» cannot have needs.",
+        "noPoolNoStaff": "«Nobody» needs a spot pool.",
+        "needOneOfFunctionOrPerson": "Each need has functions or one person, not both.",
+        "badCount": "Minutes, people and patients are whole numbers (minutes 0 or more; the rest 1 or more).",
+        "poolNotInCenter": "The spot pool is not an active pool of this center.",
+        "unknownFunction": "Unknown function: {functions}.",
+        "inactiveFunction": "Retired function: {functions}.",
+        "notInPersonFunction": "Function not done in person: {functions}.",
+        "staffNotInCenter": "The person does not work in this center."
+      }
+    },
+    "together": {
+      "invalid": "The rule was not saved.",
+      "problem": {
+        "selfPair": "A therapy cannot go together with itself.",
+        "maxRequired": "With therapies in the list, the max at once is required.",
+        "maxTooSmall": "The max at once is a whole number of 2 or more.",
+        "unknownService": "Not a therapy of any center: {slugs}."
+      }
+    },
+    "recipeWarning": {
+      "whoAttendsNotDecided": "Who attends is not decided.",
+      "nobodyCanDoIt": "Nobody scheduled in this center holds: {functions}.",
+      "personNotScheduledHere": "{person} has no schedule in this center."
+    },
+    "setup": {
+      "pools": {
+        "title": "Spot pools",
+        "description": "The rooms, chairs or beds therapies compete for. A pool is never deleted: it is retired.",
+        "add": "New pool",
+        "colName": "Name",
+        "colSpots": "Spots",
+        "colStatus": "Status",
+        "colActions": "Actions",
+        "empty": "This center has no spot pools.",
+        "edit": "Edit",
+        "retire": "Retire",
+        "reactivate": "Reactivate",
+        "retireTitle": "Retire {name}?",
+        "retireBody": "It stops applying and its history stays. It can be reactivated.",
+        "createTitle": "New spot pool",
+        "editTitle": "Edit spot pool",
+        "fName": "Name",
+        "fSpots": "Spots",
+        "fSpotsHint": "How many patients fit at once.",
+        "spotsInvalid": "Spots is a whole number of 1 or more.",
+        "created": "Pool created.",
+        "updated": "Pool saved.",
+        "retired": "Pool retired.",
+        "reactivated": "Pool reactivated.",
+        "pick": "Pick a pool in the list to see its time windows.",
+        "windowsTitle": "Time windows of {name}",
+        "windowsNotYet": "This pool's time windows cannot be set up yet: for now only pools that came from a resource have windows.",
+        "status": {
+          "active": "Active",
+          "inactive": "Retired"
+        }
+      },
+      "recipes": {
+        "title": "Recipes",
+        "description": "For each active therapy: how long it takes, which spot it takes and who attends it.",
+        "search": "Search therapy",
+        "onlyUndecided": "Only undecided",
+        "undecidedCount": "Undecided: {n}",
+        "colTherapy": "Therapy",
+        "colTime": "Time",
+        "colPool": "Spot pool",
+        "colWho": "Who attends",
+        "colActions": "Actions",
+        "perSession": "{n} min per session",
+        "perArea": "{n} min per area",
+        "noPool": "Takes no spot",
+        "noRecipe": "No recipe",
+        "retired": "Retired",
+        "staff": {
+          "needs": "Needs",
+          "nobody": "Nobody",
+          "undecided": "Undecided"
+        },
+        "needPeople": "{n} ×",
+        "needPatients": "{n} patients at once",
+        "unknownPerson": "Unknown person",
+        "empty": "This center has no active therapies.",
+        "emptyFilter": "No therapy matches the filter.",
+        "edit": "Edit recipe",
+        "sheetTitle": "Recipe of {therapy}",
+        "sheetHint": "The whole recipe is saved, needs included.",
+        "fMinutes": "Minutes",
+        "fPer": "Per",
+        "per": {
+          "session": "Session (fixed)",
+          "area": "Area (multiplied by the areas or doses)"
+        },
+        "fPool": "Spot pool",
+        "noPoolOption": "None (takes no spot)",
+        "retiredPool": "{name} (retired)",
+        "fStaff": "Who attends",
+        "staffHelp": {
+          "needs": "Staff is needed: the needs below.",
+          "nobody": "Nobody: the machine alone. It needs a spot pool.",
+          "undecided": "Not decided yet. The therapy stays flagged until it is chosen."
+        },
+        "needs": "Needs",
+        "addNeed": "Add need",
+        "removeNeed": "Remove need",
+        "needN": "Need {n}",
+        "needKind": {
+          "functions": "By functions",
+          "person": "One person"
+        },
+        "fFunctions": "Functions (all of them)",
+        "fFunctionsHint": "The person must hold all the ticked ones. In-person functions only.",
+        "groupServices": "Services",
+        "groupTasks": "Tasks",
+        "fPerson": "Person",
+        "fPersonPlaceholder": "Pick a person",
+        "fPeople": "People per session",
+        "fPatientsPerPerson": "Patients at once per person",
+        "fActive": "Recipe active",
+        "fActiveHint": "Turned off, the recipe is retired.",
+        "missing": {
+          "minutes": "Minutes",
+          "pool": "Spot pool",
+          "needs": "At least one need",
+          "needTarget": "Functions or person of each need"
+        },
+        "saved": "Recipe saved."
+      },
+      "together": {
+        "title": "Therapies received together",
+        "description": "Global rules, the same in every center. If A goes with B, B shows A.",
+        "readOnly": "Read only: you have no permission to edit these rules.",
+        "colTherapy": "Therapy",
+        "colWith": "Together with",
+        "colMax": "Max at once",
+        "colActions": "Actions",
+        "notHere": "Not a therapy of this center",
+        "edit": "Edit",
+        "dialogTitle": "Together with {therapy}",
+        "dialogHint": "Saved for every center and both ways.",
+        "fWith": "Can be received at the same time as",
+        "fMax": "Max therapies at once (this one included)",
+        "fMaxHint": "How many different therapies a patient may be getting at the same time while receiving this one. When several rules overlap, the smallest wins.",
+        "search": "Search therapy",
+        "noneTicked": "None ticked.",
+        "saved": "Rule saved.",
+        "partnersGivenDefaultMax": "{therapies} got a max of 2 at once; check it.",
+        "empty": "This center has no active therapies."
+      }
     }
   },
   "therapies": {
@@ -7188,7 +7352,8 @@
       "vialContentCorrection": "Correct the vial content",
       "portfolioTransfer": "Change the patient's operator",
       "openNewPatientVial": "Open the patient's new vial",
-      "calendarAbsenceUnblock": "Take the absence off the agenda"
+      "calendarAbsenceUnblock": "Take the absence off the agenda",
+      "togetherRemove": "Remove therapies received together"
     },
     "effect": {
       "returnsPackageSession": "Returns the session to the package",
