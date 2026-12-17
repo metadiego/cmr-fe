@@ -7,11 +7,9 @@ import { ArrowDown01Icon, ArrowUp01Icon, UnfoldMoreIcon } from "@hugeicons/core-
 
 import { getMissedAssignedFunnel, type MissedAssignedFunnelRow } from "@/lib/api/callcenter-missed-assigned";
 import { formatHoursMinutes, funnelRangeIncludesBacklogDay, funnelStepPercent } from "@/lib/comunicaciones/callcenter-dashboard";
-import { todayPR } from "@/lib/format/fecha";
 import { useResource } from "@/hooks/use-resource";
 import { cn } from "@/lib/utils";
 import { Panel, RecordTable, Th, Td, ErrorState, LoadingPanel } from "@/components/kit/panel";
-import { DayStepper } from "@/components/kit/day-stepper";
 
 type StepKey = "assigned" | "called" | "answered" | "contacted" | "registered" | "booked";
 const STEPS: StepKey[] = ["assigned", "called", "answered", "contacted", "registered", "booked"];
@@ -23,18 +21,15 @@ function sortIcon(dir: "asc" | "desc" | null) {
   return dir === "asc" ? ArrowUp01Icon : dir === "desc" ? ArrowDown01Icon : UnfoldMoreIcon;
 }
 
-// cmr-be #902, handoff-callcenter-perdidas-bitacora.md §2: manager-only — the caller (the shared
-// panel) only mounts this when `showFunnel` (callcenter.missed.assign or callcenter.read) is true, so
-// it never fetches for an operator. Day/range default to TODAY per the handoff; a single day picked
-// with DayStepper doubles as the "rango corto" it also allows for — a full from/to range picker was
-// not asked for and would duplicate DayStepper's own job twice over.
-export function CallcenterMissedAssignedFunnel() {
+// cmr-be #902 (handoff-callcenter-perdidas-bitacora.md §2) and
+// llamadas-perdidas-filtros-y-contadores-de-la-operadora-handoff-fe.md: the range comes from the
+// panel's own range picker (one date control, never two). Operators see it too — the BE returns only
+// their own numbers — but the per-operator table is for managers only (`showOperators`).
+export function CallcenterMissedAssignedFunnel({ from, to, showOperators }: { from: string; to: string; showOperators: boolean }) {
   const t = useTranslations("callcenter");
-  const today = todayPR();
-  const [day, setDay] = React.useState(today);
   const [sort, setSort] = React.useState<Sort>({ key: "assigned", dir: "desc" });
 
-  const { state } = useResource(() => getMissedAssignedFunnel(day, day, undefined, null), [day]);
+  const { state } = useResource(() => getMissedAssignedFunnel(from, to, undefined, null), [from, to]);
 
   const rows = state.kind === "ok" ? [...state.data.byOperator] : [];
   rows.sort((a, b) => {
@@ -49,16 +44,13 @@ export function CallcenterMissedAssignedFunnel() {
   }
 
   return (
-    <Panel
-      title={t("missed.funnel.title")}
-      actions={<DayStepper date={day} today={today} onDate={setDay} size="sm" />}
-    >
+    <Panel title={t("missed.funnel.title")}>
       <div className="space-y-4 p-5">
         {state.kind === "loading" && <LoadingPanel rows={3} />}
         {state.kind === "fail" && <ErrorState message={state.message} />}
         {state.kind === "ok" && (
           <>
-            {funnelRangeIncludesBacklogDay(day, day) && (
+            {funnelRangeIncludesBacklogDay(from, to) && (
               <p className="rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">{t("missed.funnel.backlog_hint")}</p>
             )}
 
@@ -88,7 +80,7 @@ export function CallcenterMissedAssignedFunnel() {
               {t("missed.funnel.first_call")}: <span className="font-medium text-foreground">{formatHoursMinutes(state.data.total.minutesToFirstCall.median)}</span>
             </p>
 
-            {rows.length > 0 && (
+            {showOperators && rows.length > 0 && (
               <RecordTable
                 head={
                   <>

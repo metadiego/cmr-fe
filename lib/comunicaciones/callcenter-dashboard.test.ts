@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import {
+import { resolveRange,
   callbackNumberOf,
   callcenterTabParams,
   canCallBack,
@@ -326,4 +326,11 @@ test("statsOutcomes: the journey-level outcomes when present, else the top-level
     [{ outcome: "booked", total: 3 }],
   );
   assert.deepEqual(statsOutcomes({}), []);
+});
+
+test("resolveRange: presets resolve against now, custom keeps the typed days", () => {
+  const now = new Date(2026, 11, 17, 10, 0);
+  assert.deepEqual(resolveRange("today", "2026-01-01", "2026-01-02", now), { from: "2026-12-17", to: "2026-12-17" });
+  assert.deepEqual(resolveRange("last7", "", "", now), { from: "2026-12-11", to: "2026-12-17" });
+  assert.deepEqual(resolveRange("custom", "2026-12-01", "2026-12-05", now), { from: "2026-12-01", to: "2026-12-05" });
 });
