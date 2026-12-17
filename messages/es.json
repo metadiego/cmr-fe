@@ -8858,7 +8858,12 @@
           "skipped": "{n} sin otra operadora disponible",
           "note": "El sistema ya lo hace solo cada 5 minutos dentro del horario.",
           "empty": "No hay números para reasignar.",
-          "col": { "number": "Número", "day": "Día", "from": "De", "to": "A" }
+          "col": {
+            "number": "Número",
+            "day": "Día",
+            "from": "De",
+            "to": "A"
+          }
         },
         "moveDialog": {
           "title": "Mover números",
@@ -8873,7 +8878,10 @@
           "hint": "Los números que ya trabajó se quedan con ella.",
           "total": "{n} números",
           "empty": "No hay números abiertos y sin tocar para mover.",
-          "col": { "number": "Número", "day": "Día" }
+          "col": {
+            "number": "Número",
+            "day": "Día"
+          }
         }
       }
     }
@@ -9457,5 +9465,20 @@
   },
   "phone": {
     "invalid": "El teléfono no es válido."
+  },
+  "patientNotes": {
+    "action": {
+      "cancel": "Cancelación",
+      "reschedule": "Reagenda",
+      "no_show": "No vino",
+      "not_serve": "No atendido"
+    },
+    "channel": {
+      "app": "Sistema",
+      "api": "Integración",
+      "mcp": "Asistente",
+      "system": "Sistema",
+      "import": "Importación"
+    }
   }
 }

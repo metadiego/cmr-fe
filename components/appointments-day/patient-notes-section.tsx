@@ -31,6 +31,9 @@ import {
 } from "@/lib/appointments-day/patient-panel"
 import {
   PATIENT_NOTE_MAX,
+  mergeNotes,
+  noteActionKey,
+  noteAuthor,
   noteContext,
   notePayload,
   patientNoteCheck,
@@ -61,8 +64,7 @@ export function PatientNotesSection({
   // Notes added here show at once, on top (the backend answers the created note).
   const [added, setAdded] = React.useState<PatientNote[]>([])
   const loaded = notesRes.state.kind === "ok" ? notesRes.state.data : []
-  const seen = new Set(added.map((n) => n.id))
-  const notes = [...added, ...loaded.filter((n) => !seen.has(n.id))]
+  const notes = mergeNotes(added, loaded)
   const visitDays = new Map(visits.map((v) => [v.id, v.date]))
 
   return (
@@ -183,14 +185,24 @@ function NoteItem({
   context: ReturnType<typeof noteContext>
 }) {
   const t = useTranslations("appointmentsDay.patientDialog")
+  const tRoot = useTranslations()
   const format = useFormatter()
+  const actionKey = noteActionKey(note)
+  const author = noteAuthor(note)
   const day =
     context?.kind === "visit" && context.date ? parseDayUTC(context.date) : null
   return (
     <li className="space-y-1 rounded-md border px-3 py-2">
-      <p className="text-sm whitespace-pre-wrap">{note.text}</p>
+      <p className="text-sm whitespace-pre-wrap">
+        {actionKey && (
+          <Badge variant="outline" className="mr-1.5 align-middle font-medium">
+            {tRoot(actionKey)}
+          </Badge>
+        )}
+        {note.text}
+      </p>
       <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted-foreground tabular-nums">
-        <span>{note.authorName ?? t("system")}</span>
+        <span>{"name" in author ? author.name : tRoot.has(author.key) ? tRoot(author.key) : t("system")}</span>
         <span aria-hidden>·</span>
         <span>{format.dateTime(new Date(note.createdAt), "dateAndTime")}</span>
         {context?.kind === "this" && (
