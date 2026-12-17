@@ -16,6 +16,18 @@ export interface DayPerson {
 }
 
 /**
+ * Only on a `cancelled`/`rescheduled` row (cmr-be #911, day-list-cancellation-reason-handoff-fe): why,
+ * who, when. `reason` is sometimes itself an i18n key instead of free text (a handful of legacy rows) —
+ * the caller checks the translator for it before falling back to the raw string. `byName` null = the
+ * system (e.g. an unattended release), not a person.
+ */
+export interface DayCancellation {
+  reason: string | null
+  byName: string | null
+  at: string
+}
+
+/**
  * One row of `GET /api/v2/appointments/day`. Typed by hand from the backend 4a hand-off (and its DTO,
  * cmr-be `day-list.dto.ts`): the backend's OpenAPI document does not describe this response body (checked
  * after `gen:api` against production, 25-nov-2026), so there is no generated type to use yet.
@@ -55,6 +67,7 @@ export interface DayListRow {
   centerId: string
   portfolioOwner: DayPerson | null
   allowedActions: string[]
+  cancellation: DayCancellation | null
 }
 
 // ---- query ----------------------------------------------------------------------------------------

@@ -21591,7 +21591,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Config efectiva del alta del centro activo: qué campos son obligatorios además de nombres (default del sistema: telefono, zipcode, sexo).
+         * The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/config-alta`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -21617,7 +21617,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Config efectiva del alta del centro activo: qué campos son obligatorios además de nombres (default del sistema: telefono, zipcode, sexo).
+         * The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/discharge-config`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -21643,7 +21643,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Config efectiva del alta del centro activo: qué campos son obligatorios además de nombres (default del sistema: telefono, zipcode, sexo).
+         * The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/config-alta`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -21669,7 +21669,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Config efectiva del alta del centro activo: qué campos son obligatorios además de nombres (default del sistema: telefono, zipcode, sexo).
+         * The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/discharge-config`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -21694,7 +21694,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Config efectiva del alta del centro activo: qué campos son obligatorios además de nombres (default del sistema: telefono, zipcode, sexo). */
+        /** The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2). */
         get: operations["PacientesController_getConfigAlta[4]_v2"];
         /** Datos obligatorios del paciente: sobrescribe qué campos exige el alta. alcance:'centro' (por defecto) toca sólo el centro activo; alcance:'todos' los aplica a todos los centros y exige admin. Devuelve el alcance aplicado y los centros afectados. */
         put: operations["PacientesController_setConfigAlta[4]_v2"];
@@ -21712,7 +21712,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Config efectiva del alta del centro activo: qué campos son obligatorios además de nombres (default del sistema: telefono, zipcode, sexo). */
+        /** The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2). */
         get: operations["PacientesController_getConfigAlta[5]_v2"];
         /** Datos obligatorios del paciente: sobrescribe qué campos exige el alta. alcance:'centro' (por defecto) toca sólo el centro activo; alcance:'todos' los aplica a todos los centros y exige admin. Devuelve el alcance aplicado y los centros afectados. */
         put: operations["PacientesController_setConfigAlta[5]_v2"];
@@ -21730,7 +21730,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Config efectiva del alta del centro activo: qué campos son obligatorios además de nombres (default del sistema: telefono, zipcode, sexo). */
+        /** The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2). */
         get: operations["PacientesController_getConfigAlta[6]_v2"];
         /** Datos obligatorios del paciente: sobrescribe qué campos exige el alta. alcance:'centro' (por defecto) toca sólo el centro activo; alcance:'todos' los aplica a todos los centros y exige admin. Devuelve el alcance aplicado y los centros afectados. */
         put: operations["PacientesController_setConfigAlta[6]_v2"];
@@ -21748,7 +21748,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Config efectiva del alta del centro activo: qué campos son obligatorios además de nombres (default del sistema: telefono, zipcode, sexo). */
+        /** The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2). */
         get: operations["PacientesController_getConfigAlta[7]_v2"];
         /** Datos obligatorios del paciente: sobrescribe qué campos exige el alta. alcance:'centro' (por defecto) toca sólo el centro activo; alcance:'todos' los aplica a todos los centros y exige admin. Devuelve el alcance aplicado y los centros afectados. */
         put: operations["PacientesController_setConfigAlta[7]_v2"];
@@ -65335,7 +65335,7 @@ export interface paths {
         put: operations["CalendarioController_actualizar[0]_v1"];
         post?: never;
         /**
-         * Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro.
+         * Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro. If the event is taking someone off the agenda (a linked absence), it asks first: 428 until X-Confirm-Action: calendar.absence.unblock.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendario/eventos/{id}`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -65361,7 +65361,7 @@ export interface paths {
         put: operations["CalendarioController_actualizar[1]_v1"];
         post?: never;
         /**
-         * Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro.
+         * Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro. If the event is taking someone off the agenda (a linked absence), it asks first: 428 until X-Confirm-Action: calendar.absence.unblock.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendario/events/{id}`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -65387,7 +65387,7 @@ export interface paths {
         put: operations["CalendarioController_actualizar[2]_v1"];
         post?: never;
         /**
-         * Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro.
+         * Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro. If the event is taking someone off the agenda (a linked absence), it asks first: 428 until X-Confirm-Action: calendar.absence.unblock.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendar/eventos/{id}`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -65413,7 +65413,7 @@ export interface paths {
         put: operations["CalendarioController_actualizar[3]_v1"];
         post?: never;
         /**
-         * Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro.
+         * Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro. If the event is taking someone off the agenda (a linked absence), it asks first: 428 until X-Confirm-Action: calendar.absence.unblock.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendar/events/{id}`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -65434,7 +65434,7 @@ export interface paths {
         /** Edita un evento. Si el evento es de otro centro, hace falta el permiso de edición EN ese centro. */
         put: operations["CalendarioController_actualizar[4]_v2"];
         post?: never;
-        /** Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro. */
+        /** Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro. If the event is taking someone off the agenda (a linked absence), it asks first: 428 until X-Confirm-Action: calendar.absence.unblock. */
         delete: operations["CalendarioController_borrar[4]_v2"];
         options?: never;
         head?: never;
@@ -65452,7 +65452,7 @@ export interface paths {
         /** Edita un evento. Si el evento es de otro centro, hace falta el permiso de edición EN ese centro. */
         put: operations["CalendarioController_actualizar[5]_v2"];
         post?: never;
-        /** Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro. */
+        /** Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro. If the event is taking someone off the agenda (a linked absence), it asks first: 428 until X-Confirm-Action: calendar.absence.unblock. */
         delete: operations["CalendarioController_borrar[5]_v2"];
         options?: never;
         head?: never;
@@ -65470,7 +65470,7 @@ export interface paths {
         /** Edita un evento. Si el evento es de otro centro, hace falta el permiso de edición EN ese centro. */
         put: operations["CalendarioController_actualizar[6]_v2"];
         post?: never;
-        /** Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro. */
+        /** Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro. If the event is taking someone off the agenda (a linked absence), it asks first: 428 until X-Confirm-Action: calendar.absence.unblock. */
         delete: operations["CalendarioController_borrar[6]_v2"];
         options?: never;
         head?: never;
@@ -65488,7 +65488,7 @@ export interface paths {
         /** Edita un evento. Si el evento es de otro centro, hace falta el permiso de edición EN ese centro. */
         put: operations["CalendarioController_actualizar[7]_v2"];
         post?: never;
-        /** Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro. */
+        /** Borra un evento. Si el evento es de otro centro, hace falta el permiso de borrado EN ese centro. If the event is taking someone off the agenda (a linked absence), it asks first: 428 until X-Confirm-Action: calendar.absence.unblock. */
         delete: operations["CalendarioController_borrar[7]_v2"];
         options?: never;
         head?: never;
@@ -66287,7 +66287,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Events from `desde` that look like a staff absence but are not linked nor dismissed, each with its suggestion (confidence high/low and why). Every center where the caller holds calendario.absences, narrowed by centerIds.
+         * Events from `desde` that look like a staff absence but are not linked nor dismissed (includeDismissed=true adds the dismissed ones, with who and when), each with its suggestion (confidence high/low and why) and its absenceState (why it does NOT count). Every center where the caller holds calendar.absences, narrowed by centerIds.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendario/ausencias/revision`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -66308,7 +66308,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Events from `desde` that look like a staff absence but are not linked nor dismissed, each with its suggestion (confidence high/low and why). Every center where the caller holds calendario.absences, narrowed by centerIds.
+         * Events from `desde` that look like a staff absence but are not linked nor dismissed (includeDismissed=true adds the dismissed ones, with who and when), each with its suggestion (confidence high/low and why) and its absenceState (why it does NOT count). Every center where the caller holds calendar.absences, narrowed by centerIds.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendario/absences/review`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -66329,7 +66329,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Events from `desde` that look like a staff absence but are not linked nor dismissed, each with its suggestion (confidence high/low and why). Every center where the caller holds calendario.absences, narrowed by centerIds.
+         * Events from `desde` that look like a staff absence but are not linked nor dismissed (includeDismissed=true adds the dismissed ones, with who and when), each with its suggestion (confidence high/low and why) and its absenceState (why it does NOT count). Every center where the caller holds calendar.absences, narrowed by centerIds.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendar/ausencias/revision`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -66350,7 +66350,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Events from `desde` that look like a staff absence but are not linked nor dismissed, each with its suggestion (confidence high/low and why). Every center where the caller holds calendario.absences, narrowed by centerIds.
+         * Events from `desde` that look like a staff absence but are not linked nor dismissed (includeDismissed=true adds the dismissed ones, with who and when), each with its suggestion (confidence high/low and why) and its absenceState (why it does NOT count). Every center where the caller holds calendar.absences, narrowed by centerIds.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendar/absences/review`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -66370,7 +66370,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Events from `desde` that look like a staff absence but are not linked nor dismissed, each with its suggestion (confidence high/low and why). Every center where the caller holds calendario.absences, narrowed by centerIds. */
+        /** Events from `desde` that look like a staff absence but are not linked nor dismissed (includeDismissed=true adds the dismissed ones, with who and when), each with its suggestion (confidence high/low and why) and its absenceState (why it does NOT count). Every center where the caller holds calendar.absences, narrowed by centerIds. */
         get: operations["CalendarAbsencesController_review[4]_v2"];
         put?: never;
         post?: never;
@@ -66387,7 +66387,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Events from `desde` that look like a staff absence but are not linked nor dismissed, each with its suggestion (confidence high/low and why). Every center where the caller holds calendario.absences, narrowed by centerIds. */
+        /** Events from `desde` that look like a staff absence but are not linked nor dismissed (includeDismissed=true adds the dismissed ones, with who and when), each with its suggestion (confidence high/low and why) and its absenceState (why it does NOT count). Every center where the caller holds calendar.absences, narrowed by centerIds. */
         get: operations["CalendarAbsencesController_review[5]_v2"];
         put?: never;
         post?: never;
@@ -66404,7 +66404,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Events from `desde` that look like a staff absence but are not linked nor dismissed, each with its suggestion (confidence high/low and why). Every center where the caller holds calendario.absences, narrowed by centerIds. */
+        /** Events from `desde` that look like a staff absence but are not linked nor dismissed (includeDismissed=true adds the dismissed ones, with who and when), each with its suggestion (confidence high/low and why) and its absenceState (why it does NOT count). Every center where the caller holds calendar.absences, narrowed by centerIds. */
         get: operations["CalendarAbsencesController_review[6]_v2"];
         put?: never;
         post?: never;
@@ -66421,10 +66421,162 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Events from `desde` that look like a staff absence but are not linked nor dismissed, each with its suggestion (confidence high/low and why). Every center where the caller holds calendario.absences, narrowed by centerIds. */
+        /** Events from `desde` that look like a staff absence but are not linked nor dismissed (includeDismissed=true adds the dismissed ones, with who and when), each with its suggestion (confidence high/low and why) and its absenceState (why it does NOT count). Every center where the caller holds calendar.absences, narrowed by centerIds. */
         get: operations["CalendarAbsencesController_review[7]_v2"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendario/ausencias/ligar-pendientes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Links every pending event of the review that names ONE person for certain (what saving the event now does on its own), each in its center with calendar.absences there. dryRun (default true) writes nothing and answers what it would link and what it skips, and why.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendario/ausencias/ligar-pendientes`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["CalendarAbsencesController_linkPending[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendario/absences/link-pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Links every pending event of the review that names ONE person for certain (what saving the event now does on its own), each in its center with calendar.absences there. dryRun (default true) writes nothing and answers what it would link and what it skips, and why.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendario/absences/link-pending`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["CalendarAbsencesController_linkPending[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendar/ausencias/ligar-pendientes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Links every pending event of the review that names ONE person for certain (what saving the event now does on its own), each in its center with calendar.absences there. dryRun (default true) writes nothing and answers what it would link and what it skips, and why.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendar/ausencias/ligar-pendientes`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["CalendarAbsencesController_linkPending[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendar/absences/link-pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Links every pending event of the review that names ONE person for certain (what saving the event now does on its own), each in its center with calendar.absences there. dryRun (default true) writes nothing and answers what it would link and what it skips, and why.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendar/absences/link-pending`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["CalendarAbsencesController_linkPending[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/calendario/ausencias/ligar-pendientes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Links every pending event of the review that names ONE person for certain (what saving the event now does on its own), each in its center with calendar.absences there. dryRun (default true) writes nothing and answers what it would link and what it skips, and why. */
+        post: operations["CalendarAbsencesController_linkPending[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/calendario/absences/link-pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Links every pending event of the review that names ONE person for certain (what saving the event now does on its own), each in its center with calendar.absences there. dryRun (default true) writes nothing and answers what it would link and what it skips, and why. */
+        post: operations["CalendarAbsencesController_linkPending[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/calendar/ausencias/ligar-pendientes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Links every pending event of the review that names ONE person for certain (what saving the event now does on its own), each in its center with calendar.absences there. dryRun (default true) writes nothing and answers what it would link and what it skips, and why. */
+        post: operations["CalendarAbsencesController_linkPending[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/calendar/absences/link-pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Links every pending event of the review that names ONE person for certain (what saving the event now does on its own), each in its center with calendar.absences there. dryRun (default true) writes nothing and answers what it would link and what it skips, and why. */
+        post: operations["CalendarAbsencesController_linkPending[7]_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -66447,7 +66599,7 @@ export interface paths {
         put: operations["CalendarAbsencesController_link[0]_v1"];
         post?: never;
         /**
-         * Not an absence (or not this one): cancels the linked absence (kept for history) and stops suggesting it for this event.
+         * Not an absence (or not this one): an explicit act, confirmed (428 until X-Confirm-Action: calendar.absence.unblock), that records who and when. Cancels the linked absence (kept for history) and stops suggesting it; the event keeps showing absenceState «dismissed by X».
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendario/eventos/{id}/ausencia`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -66473,7 +66625,7 @@ export interface paths {
         put: operations["CalendarAbsencesController_link[1]_v1"];
         post?: never;
         /**
-         * Not an absence (or not this one): cancels the linked absence (kept for history) and stops suggesting it for this event.
+         * Not an absence (or not this one): an explicit act, confirmed (428 until X-Confirm-Action: calendar.absence.unblock), that records who and when. Cancels the linked absence (kept for history) and stops suggesting it; the event keeps showing absenceState «dismissed by X».
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendario/events/{id}/absence`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -66499,7 +66651,7 @@ export interface paths {
         put: operations["CalendarAbsencesController_link[2]_v1"];
         post?: never;
         /**
-         * Not an absence (or not this one): cancels the linked absence (kept for history) and stops suggesting it for this event.
+         * Not an absence (or not this one): an explicit act, confirmed (428 until X-Confirm-Action: calendar.absence.unblock), that records who and when. Cancels the linked absence (kept for history) and stops suggesting it; the event keeps showing absenceState «dismissed by X».
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendar/eventos/{id}/ausencia`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -66525,7 +66677,7 @@ export interface paths {
         put: operations["CalendarAbsencesController_link[3]_v1"];
         post?: never;
         /**
-         * Not an absence (or not this one): cancels the linked absence (kept for history) and stops suggesting it for this event.
+         * Not an absence (or not this one): an explicit act, confirmed (428 until X-Confirm-Action: calendar.absence.unblock), that records who and when. Cancels the linked absence (kept for history) and stops suggesting it; the event keeps showing absenceState «dismissed by X».
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/calendar/events/{id}/absence`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -66546,7 +66698,7 @@ export interface paths {
         /** Links the event to a staff absence (accepting or correcting the chip): one absence per event, with the event's dates, written in the event's center with calendario.absences there. The person leaves available staff for those days/hours. */
         put: operations["CalendarAbsencesController_link[4]_v2"];
         post?: never;
-        /** Not an absence (or not this one): cancels the linked absence (kept for history) and stops suggesting it for this event. */
+        /** Not an absence (or not this one): an explicit act, confirmed (428 until X-Confirm-Action: calendar.absence.unblock), that records who and when. Cancels the linked absence (kept for history) and stops suggesting it; the event keeps showing absenceState «dismissed by X». */
         delete: operations["CalendarAbsencesController_dismiss[4]_v2"];
         options?: never;
         head?: never;
@@ -66564,7 +66716,7 @@ export interface paths {
         /** Links the event to a staff absence (accepting or correcting the chip): one absence per event, with the event's dates, written in the event's center with calendario.absences there. The person leaves available staff for those days/hours. */
         put: operations["CalendarAbsencesController_link[5]_v2"];
         post?: never;
-        /** Not an absence (or not this one): cancels the linked absence (kept for history) and stops suggesting it for this event. */
+        /** Not an absence (or not this one): an explicit act, confirmed (428 until X-Confirm-Action: calendar.absence.unblock), that records who and when. Cancels the linked absence (kept for history) and stops suggesting it; the event keeps showing absenceState «dismissed by X». */
         delete: operations["CalendarAbsencesController_dismiss[5]_v2"];
         options?: never;
         head?: never;
@@ -66582,7 +66734,7 @@ export interface paths {
         /** Links the event to a staff absence (accepting or correcting the chip): one absence per event, with the event's dates, written in the event's center with calendario.absences there. The person leaves available staff for those days/hours. */
         put: operations["CalendarAbsencesController_link[6]_v2"];
         post?: never;
-        /** Not an absence (or not this one): cancels the linked absence (kept for history) and stops suggesting it for this event. */
+        /** Not an absence (or not this one): an explicit act, confirmed (428 until X-Confirm-Action: calendar.absence.unblock), that records who and when. Cancels the linked absence (kept for history) and stops suggesting it; the event keeps showing absenceState «dismissed by X». */
         delete: operations["CalendarAbsencesController_dismiss[6]_v2"];
         options?: never;
         head?: never;
@@ -66600,7 +66752,7 @@ export interface paths {
         /** Links the event to a staff absence (accepting or correcting the chip): one absence per event, with the event's dates, written in the event's center with calendario.absences there. The person leaves available staff for those days/hours. */
         put: operations["CalendarAbsencesController_link[7]_v2"];
         post?: never;
-        /** Not an absence (or not this one): cancels the linked absence (kept for history) and stops suggesting it for this event. */
+        /** Not an absence (or not this one): an explicit act, confirmed (428 until X-Confirm-Action: calendar.absence.unblock), that records who and when. Cancels the linked absence (kept for history) and stops suggesting it; the event keeps showing absenceState «dismissed by X». */
         delete: operations["CalendarAbsencesController_dismiss[7]_v2"];
         options?: never;
         head?: never;
@@ -84751,8 +84903,8 @@ export interface components {
             emisorIdRef?: Record<string, never>;
             createdBy: string | null;
             creadoPorRef?: Record<string, never>;
-            courtesyReasonId: string | null;
-            courtesyNote: string | null;
+            motivoCortesiaId: string | null;
+            notaCortesia: string | null;
             motivoCortesiaRef?: Record<string, never>;
             issuedBy: string | null;
             emitidoPorRef?: Record<string, never>;
@@ -84843,7 +84995,7 @@ export interface components {
              * Format: uuid
              * @description Another patient receives the sessions. Omitted = the same patient (then a center is needed).
              */
-            destinationPatientId?: string;
+            pacienteDestinoId?: string;
             /**
              * Format: uuid
              * @description Omitted = the same center.
@@ -84901,7 +85053,7 @@ export interface components {
             clinicDestinoIdRef?: Record<string, never>;
             patientId: string;
             pacienteIdRef?: Record<string, never>;
-            destinationPatientId: string | null;
+            pacienteDestinoId: string | null;
             pacienteDestinoIdRef?: Record<string, never>;
             productId: string;
             productoIdRef?: Record<string, never>;
@@ -84938,7 +85090,7 @@ export interface components {
              * Format: uuid
              * @description Another patient receives the sessions (v2 destinationPatientId). Omitted = the same patient.
              */
-            destinationPatientId?: string;
+            pacienteDestinoId?: string;
             sessions?: number;
             /** @enum {string} */
             mode?: "virtual" | "fisica";
@@ -85033,8 +85185,8 @@ export interface components {
             emisorIdRef?: Record<string, never>;
             createdBy: string | null;
             creadoPorRef?: Record<string, never>;
-            courtesyReasonId: string | null;
-            courtesyNote: string | null;
+            motivoCortesiaId: string | null;
+            notaCortesia: string | null;
             motivoCortesiaRef?: Record<string, never>;
             issuedBy: string | null;
             emitidoPorRef?: Record<string, never>;
@@ -85441,7 +85593,7 @@ export interface components {
         };
         DevolverDto: {
             /** @description Por dónde salió el dinero, repartido entre formas de pago. Si suma el monto devuelto al centavo, un reembolso por forma; si no, todo va a la primera y la respuesta trae reimbursementMismatch para corregirlo en el editor. Sin él, formaReembolsoId como siempre. */
-            reimbursements?: components["schemas"]["ReimbursementLineDto"][];
+            reembolsos?: components["schemas"]["ReimbursementLineDto"][];
             items: components["schemas"]["DevolverItemDto"][];
             reason: string;
             /** @enum {string} */
@@ -85516,8 +85668,8 @@ export interface components {
             notes: string | null;
             reference: string | null;
             /** Format: date-time */
-            cancelledAt: string | null;
-            cancelledBy: string | null;
+            anuladoEn: string | null;
+            anuladoPor: string | null;
             anuladoPorRef?: Record<string, never>;
             cancellationReason: string | null;
             replacesId: string | null;
@@ -85675,7 +85827,7 @@ export interface components {
              * @description Reason id or slug; null clears it.
              * @example cortesia
              */
-            courtesyReasonId: string | null;
+            motivoCortesiaId: string | null;
             /**
              * @description Optional free-text explanation (e.g. with the reason «otro»). Never required; omitted keeps the current one.
              * @example Paciente esperó 2 horas
@@ -85986,9 +86138,9 @@ export interface components {
              */
             refundMethodId?: string | null;
             /** @description Por dónde salió el dinero, si se corrige a la vez. Sin él, los reembolsos se quedan y la respuesta trae el hueco. */
-            reimbursements?: components["schemas"]["ReimbursementLineDto"][];
+            reembolsos?: components["schemas"]["ReimbursementLineDto"][];
             /** @description Por qué se edita (queda en los reembolsos que se reemplazan). */
-            changeReason?: string;
+            motivoCambio?: string;
         };
         ChangeLogEntryEntity: {
             clinicRef?: Record<string, never>;
@@ -86023,7 +86175,7 @@ export interface components {
             updatedAt: string;
         };
         ReplaceRefundReimbursementsDto: {
-            reimbursements: components["schemas"]["ReimbursementLineDto"][];
+            reembolsos: components["schemas"]["ReimbursementLineDto"][];
             /** @description Por qué se corrige (queda en los reembolsos anulados). */
             reason: string;
         };
@@ -86477,6 +86629,19 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
         };
+        PatientPhoneInputDto: {
+            /**
+             * @description Any written format; stored in E.164.
+             * @example (787) 555-1234
+             */
+            number: string;
+            /** @enum {string|null} */
+            label?: "mobile" | "home" | "work" | "other" | null;
+            /** @description The number takes WhatsApp. */
+            whatsapp?: boolean;
+            /** @description The primary number (reminders, SMS, shown first). */
+            primary?: boolean;
+        };
         DuplicateCheckDto: {
             /**
              * Format: uuid
@@ -86496,13 +86661,31 @@ export interface components {
              * @enum {string|null}
              */
             sex?: "femenino" | "masculino" | "otro" | "desconocido" | null;
-            /** @description Any format (v2 `phone`). */
+            /**
+             * @description The phones the form holds now, the same list a save sends (any written format; only the numbers
+             *     count here). Sent, it replaces the stored list for the check; left out, the stored numbers count.
+             *     A value that is not a phone yet (still being typed) is skipped, never refused.
+             */
+            phones?: components["schemas"]["PatientPhoneInputDto"][];
+            /**
+             * @deprecated
+             * @description Use phones. Any format (v2 `phone`).
+             */
             phone?: string | null;
-            /** @description Any format. */
+            /**
+             * @deprecated
+             * @description Use phones.
+             */
             whatsapp?: string | null;
-            /** @description Any format (v2 `homePhone`). */
+            /**
+             * @deprecated
+             * @description Use phones. Any format (v2 `homePhone`).
+             */
             homePhone?: string | null;
-            /** @description Any format (v2 `officePhone`). */
+            /**
+             * @deprecated
+             * @description Use phones. Any format (v2 `officePhone`).
+             */
             officePhone?: string | null;
         };
         UpdateAltaConfigDto: {
@@ -86512,7 +86695,7 @@ export interface components {
              * @enum {string}
              */
             scope?: "centro" | "todos";
-            requiredFields: ("apellidos" | "docId" | "idType" | "sexo" | "fechaNacimiento" | "telefono" | "telCasa" | "telOficina" | "whatsapp" | "email" | "direccion" | "zipcode" | "ciudadId" | "estadoId" | "paisId" | "nacionalidad" | "record" | "aseguradora")[];
+            requiredFields: ("apellidos" | "docId" | "idType" | "sexo" | "fechaNacimiento" | "phones" | "telefono" | "telCasa" | "telOficina" | "whatsapp" | "email" | "direccion" | "zipcode" | "ciudadId" | "estadoId" | "paisId" | "nacionalidad" | "record" | "aseguradora")[];
         };
         ConfigurarSerieDeRecordDto: {
             /**
@@ -86621,6 +86804,37 @@ export interface components {
             reason: string;
         };
         CreatePacienteDto: {
+            /**
+             * @description The patient's phones, in any written format (stored in E.164). Exactly one is kept primary: the
+             *     one marked, else the first. On update the list REPLACES the stored one; leave it out to keep it.
+             *     A value that is not a phone is a 400 PATIENT_PHONE_INVALID carrying `index` (which entry) and `value`.
+             */
+            phones?: components["schemas"]["PatientPhoneInputDto"][];
+            /**
+             * @deprecated
+             * @description Use phones. Becomes the primary number.
+             */
+            phone?: string | null;
+            /**
+             * @deprecated
+             * @description Use phones (label home).
+             */
+            homePhone?: string | null;
+            /**
+             * @deprecated
+             * @description Use phones (label work).
+             */
+            officePhone?: string | null;
+            /**
+             * @deprecated
+             * @description Use phones (whatsapp: true).
+             */
+            whatsapp?: string | null;
+            /**
+             * @deprecated
+             * @description Ignored: the primary number is the preferred one.
+             */
+            preferredPhone?: string | null;
             /** @description Accepted from older clients; clears nothing since 9-dec-2026 evening (a same-phone match needs familyLinks or duplicateReasons). */
             acknowledgedPatientIds?: string[];
             /** @description Family links created in the same transaction as the save: clears needs-family-link and warn-phone for that patient. At most 10. */
@@ -86636,12 +86850,6 @@ export interface components {
             sex?: "femenino" | "masculino" | "otro" | "desconocido";
             dateOfBirth?: string;
             deceased?: boolean;
-            phone?: string;
-            homePhone?: string;
-            officePhone?: string;
-            whatsapp?: string;
-            /** @enum {string} */
-            preferredPhone?: "principal" | "casa" | "oficina" | "whatsapp";
             /**
              * @description The email FORMAT is checked by the service, not here: the legacy left non-emails in this field
              *     ("YGO", "NO TIENE") and the edit form sends them back unchanged, so a check here refused the
@@ -86693,8 +86901,16 @@ export interface components {
             /** @enum {string|null} */
             sex: "femenino" | "masculino" | "otro" | "desconocido" | null;
             dateOfBirth: string | null;
+            /**
+             * @description The primary number (E.164) from `patient_phones`, read with the patient: reminders, SMS, the
+             *     number shown first. Read-only: phones are written through the list (PatientPhonesService).
+             */
+            primaryPhone: string | null;
+            /**
+             * @description WINDOW SHIM, removed in callcenter-redesign PR 2: the old `telefono` (v2 `phone`), now the
+             *     primary number, so the frontend in production keeps reading it until its own PR ships.
+             */
             phone: string | null;
-            whatsapp: string | null;
             email: string | null;
             address: string | null;
             zipCode: string | null;
@@ -86703,10 +86919,6 @@ export interface components {
             insurer: string | null;
             doctorId: string | null;
             medicoIdRef?: Record<string, never>;
-            homePhone: string | null;
-            officePhone: string | null;
-            /** @enum {string|null} */
-            preferredPhone: "principal" | "casa" | "oficina" | "whatsapp" | null;
             cityId: string | null;
             ciudadIdRef?: Record<string, never>;
             stateId: string | null;
@@ -86750,6 +86962,37 @@ export interface components {
             updatedAt: string;
         };
         UpdatePacienteDto: {
+            /**
+             * @description The patient's phones, in any written format (stored in E.164). Exactly one is kept primary: the
+             *     one marked, else the first. On update the list REPLACES the stored one; leave it out to keep it.
+             *     A value that is not a phone is a 400 PATIENT_PHONE_INVALID carrying `index` (which entry) and `value`.
+             */
+            phones?: components["schemas"]["PatientPhoneInputDto"][];
+            /**
+             * @deprecated
+             * @description Use phones. Becomes the primary number.
+             */
+            phone?: string | null;
+            /**
+             * @deprecated
+             * @description Use phones (label home).
+             */
+            homePhone?: string | null;
+            /**
+             * @deprecated
+             * @description Use phones (label work).
+             */
+            officePhone?: string | null;
+            /**
+             * @deprecated
+             * @description Use phones (whatsapp: true).
+             */
+            whatsapp?: string | null;
+            /**
+             * @deprecated
+             * @description Ignored: the primary number is the preferred one.
+             */
+            preferredPhone?: string | null;
             /** @description Accepted from older clients; clears nothing since 9-dec-2026 evening (a same-phone match needs familyLinks or duplicateReasons). */
             acknowledgedPatientIds?: string[];
             /** @description Family links created in the same transaction as the save: clears needs-family-link and warn-phone for that patient. At most 10. */
@@ -86766,12 +87009,6 @@ export interface components {
             sex?: "femenino" | "masculino" | "otro" | "desconocido";
             dateOfBirth?: string;
             deceased?: boolean;
-            phone?: string;
-            homePhone?: string;
-            officePhone?: string;
-            whatsapp?: string;
-            /** @enum {string} */
-            preferredPhone?: "principal" | "casa" | "oficina" | "whatsapp";
             /**
              * @description The email FORMAT is checked by the service, not here: the legacy left non-emails in this field
              *     ("YGO", "NO TIENE") and the edit form sends them back unchanged, so a check here refused the
@@ -86821,7 +87058,7 @@ export interface components {
             /** @description Por qué se fusionan (queda en el registro de cambios). / Why both records are the same person. */
             reason: string;
             /** @description true = se acepta que cambien los conteos de PERSONAS de periodos pasados (pacientes distintos, nuevo vs seguimiento) que la simulación avisa. El dinero no cambia nunca. / Accept the past patient-count changes the simulation reports; money never changes. */
-            acceptPastReportImpact?: boolean;
+            aceptarCambioEnReportesPasados?: boolean;
         };
         SetPatientOwnerDto: {
             /**
@@ -86906,7 +87143,7 @@ export interface components {
             extension: string;
         };
         SetStaffPhoneExtensionsDto: {
-            extensions: components["schemas"]["StaffPhoneExtensionDto"][];
+            extensiones: components["schemas"]["StaffPhoneExtensionDto"][];
         };
         CreatePersonalDto: {
             /**
@@ -91180,6 +91417,10 @@ export interface components {
             categoryId: string | null;
             categoriaIdRef?: Record<string, never>;
             absenceDismissed: boolean;
+            absenceDismissedBy: string | null;
+            absenceDismissedByRef?: Record<string, never>;
+            /** Format: date-time */
+            absenceDismissedAt: string | null;
             isGlobal: boolean;
             createdBy: string | null;
             creadoPorRef?: Record<string, never>;
@@ -91231,6 +91472,17 @@ export interface components {
             labelKey?: string;
             color?: string;
             active?: boolean;
+        };
+        LinkPendingCalendarAbsencesDto: {
+            /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+            centerIds?: string[];
+            /**
+             * @description true (default) = only report what would be linked; false = link it.
+             * @default true
+             */
+            dryRun?: boolean;
+            from: string;
+            to?: string;
         };
         LinkCalendarAbsenceDto: {
             /** @description HH:mm from which they are away each day (leaving early); absent = from the start of the day. */
@@ -126765,7 +127017,10 @@ export interface operations {
     };
     "PacientesController_remove[0]_v1": {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Why. `deceased` does NOT deactivate: it marks the patient deceased, still visible and never contacted. */
+                reason?: "deceased";
+            };
             header?: never;
             path: {
                 id: string;
@@ -126833,7 +127088,10 @@ export interface operations {
     };
     "PacientesController_remove[1]_v1": {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Why. `deceased` does NOT deactivate: it marks the patient deceased, still visible and never contacted. */
+                reason?: "deceased";
+            };
             header?: never;
             path: {
                 id: string;
@@ -126901,7 +127159,10 @@ export interface operations {
     };
     "PacientesController_remove[2]_v2": {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Why. `deceased` does NOT deactivate: it marks the patient deceased, still visible and never contacted. */
+                reason?: "deceased";
+            };
             header?: never;
             path: {
                 id: string;
@@ -126969,7 +127230,10 @@ export interface operations {
     };
     "PacientesController_remove[3]_v2": {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Why. `deceased` does NOT deactivate: it marks the patient deceased, still visible and never contacted. */
+                reason?: "deceased";
+            };
             header?: never;
             path: {
                 id: string;
@@ -189489,6 +189753,8 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
+                /** @description Also list the events someone dismissed as «not an absence», with who and when (absenceState.status = dismissed). */
+                includeDismissed?: boolean;
                 from: string;
                 to?: string;
             };
@@ -189513,6 +189779,8 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
+                /** @description Also list the events someone dismissed as «not an absence», with who and when (absenceState.status = dismissed). */
+                includeDismissed?: boolean;
                 from: string;
                 to?: string;
             };
@@ -189537,6 +189805,8 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
+                /** @description Also list the events someone dismissed as «not an absence», with who and when (absenceState.status = dismissed). */
+                includeDismissed?: boolean;
                 from: string;
                 to?: string;
             };
@@ -189561,6 +189831,8 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
+                /** @description Also list the events someone dismissed as «not an absence», with who and when (absenceState.status = dismissed). */
+                includeDismissed?: boolean;
                 from: string;
                 to?: string;
             };
@@ -189585,6 +189857,8 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
+                /** @description Also list the events someone dismissed as «not an absence», with who and when (absenceState.status = dismissed). */
+                includeDismissed?: boolean;
                 from: string;
                 to?: string;
             };
@@ -189609,6 +189883,8 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
+                /** @description Also list the events someone dismissed as «not an absence», with who and when (absenceState.status = dismissed). */
+                includeDismissed?: boolean;
                 from: string;
                 to?: string;
             };
@@ -189633,6 +189909,8 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
+                /** @description Also list the events someone dismissed as «not an absence», with who and when (absenceState.status = dismissed). */
+                includeDismissed?: boolean;
                 from: string;
                 to?: string;
             };
@@ -189657,6 +189935,8 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
+                /** @description Also list the events someone dismissed as «not an absence», with who and when (absenceState.status = dismissed). */
+                includeDismissed?: boolean;
                 from: string;
                 to?: string;
             };
@@ -189672,6 +189952,190 @@ export interface operations {
                 };
                 content: {
                     "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "CalendarAbsencesController_linkPending[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkPendingCalendarAbsencesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CalendarAbsencesController_linkPending[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkPendingCalendarAbsencesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CalendarAbsencesController_linkPending[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkPendingCalendarAbsencesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CalendarAbsencesController_linkPending[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkPendingCalendarAbsencesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CalendarAbsencesController_linkPending[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkPendingCalendarAbsencesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CalendarAbsencesController_linkPending[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkPendingCalendarAbsencesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CalendarAbsencesController_linkPending[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkPendingCalendarAbsencesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CalendarAbsencesController_linkPending[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkPendingCalendarAbsencesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
                 };
             };
         };

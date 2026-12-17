@@ -15,12 +15,16 @@ export type MissedAssignedStatus = "pending" | "got_through" | "called_back" | "
 
 export type MissedAssignedContact = {
   at: string;
-  kind: "inbound" | "outbound" | "callback" | "assistant" | "booking" | "manual" | "contacted";
+  // cmr-be #917: "outbound_call" = an outgoing call (any pbx) marked the number done by itself, not by
+  // anyone's click — `callId` names it. Never used for "Contactado" (only for "done").
+  kind: "inbound" | "outbound" | "callback" | "assistant" | "booking" | "manual" | "contacted" | "outbound_call";
   staffId: string | null;
   staffName: string | null;
+  extension: string | null;
+  callId?: string | null;
 };
 
-export type MissedAssignedAssigneeReason = "portfolio_owner" | "equal_split" | "reassigned";
+export type MissedAssignedAssigneeReason = "portfolio_owner" | "equal_split" | "reassigned" | "stale_reassigned";
 
 export type MissedAssignedAssignee = {
   staffId: string;
@@ -221,4 +225,208 @@ export function getMissedAssignedFunnel(
   const sp = new URLSearchParams({ from, to });
   if (basis) sp.set("basis", basis);
   return apiFetch<MissedAssignedFunnel>(`/callcenter/missed-assignments/funnel?${sp.toString()}`, {}, centroId);
+}
+
+// cmr-be #915, handoff-callcenter-perdidas-supervision.md: manager/admin supervision dashboard,
+// `callcenter.missed.assign` only — the BE 403s `supervision`/`supervision/rows` for anyone without
+// it, this is never called speculatively. Hand-typed ahead of `gen:api` (the BE route is brand new).
+export type MissedAssignedSupervisionBasis = "assigned" | "missed";
+export type MissedAssignedSupervisionRankMetric =
+  | "booked"
+  | "bookedRate"
+  | "calledBackRate"
+  | "answeredRate"
+  | "minutesToFirstCall"
+  | "registered"
+  | "attended"
+  | "contacted"
+  | "calledBack"
+  | "assigned"
+  | "untouchedRate";
+
+export type MissedAssignedSupervisionOrigin = "portfolio" | "knownPatient" | "newCaller";
+
+export type MissedAssignedSupervisionRow = {
+  assigned: number;
+  calledBack: number;
+  calledBackByAssignee: number;
+  calledBackByOther: number;
+  calledBackByUnknown: number;
+  answered: number;
+  minutesToFirstCall: { median: number | null; average: number | null };
+  contacted: number;
+  done: number;
+  /** Of `done`, how many an outgoing call marked by itself (cmr-be #917 §6). */
+  doneAuto: number;
+  calledIn: number;
+  registered: number;
+  booked: number;
+  bookedBy: Record<MissedAssignmentBookedBy, number>;
+  attended: number;
+  upcoming: number;
+  notAttended: number;
+  worked: number;
+  resolvedWithoutCallback: number;
+  untouched: number;
+  expired: number;
+  byOrigin: Record<MissedAssignedSupervisionOrigin, { assigned: number; calledBack: number; registered: number; booked: number; attended: number }>;
+  rates: {
+    calledBack: number | null;
+    answered: number | null;
+    contacted: number | null;
+    registered: number | null;
+    booked: number | null;
+    attended: number | null;
+    untouched: number | null;
+    expired: number | null;
+  };
+};
+
+export type MissedAssignedSupervisionByOperatorRow = MissedAssignedSupervisionRow & {
+  staffId: string;
+  staffName: string;
+  rank: number;
+  /** cmr-be #917 §5: her share of the range's assigned numbers, and her target share (null = not in
+   *  the pool, or weight 0 / "Excluida"). */
+  shareOfAssigned: number | null;
+  targetShare: number | null;
+};
+
+export type MissedAssignedSupervisionByDayRow = MissedAssignedSupervisionRow & { day: string };
+
+export type MissedAssignedSupervisionCenterRow = {
+  /** `null` = the number never got an appointment: "Sin cita" — the BE always places this row last. */
+  centerId: string | null;
+  centerName: string | null;
+  numbers: number;
+  appointments: number;
+  attended: number;
+  upcoming: number;
+  notAttended: number;
+  newCallers: number;
+  shareOfAssigned: number | null;
+};
+
+export type MissedAssignedSupervisionByOperatorCenterRow = MissedAssignedSupervisionCenterRow & {
+  staffId: string;
+  staffName: string;
+};
+
+export type MissedAssignedSupervision = {
+  from: string;
+  to: string;
+  basis: MissedAssignedSupervisionBasis;
+  zone: string;
+  lookbackDays: number;
+  windowStart: string;
+  staffIds: string[];
+  bookedCenterIds: string[];
+  ranking: { order: MissedAssignedSupervisionRankMetric[]; source: "request" | "settings" };
+  total: MissedAssignedSupervisionRow;
+  byOperator: MissedAssignedSupervisionByOperatorRow[];
+  byDay: MissedAssignedSupervisionByDayRow[];
+  byBookedCenter: MissedAssignedSupervisionCenterRow[];
+  byOperatorCenter: MissedAssignedSupervisionByOperatorCenterRow[];
+};
+
+export type MissedAssignedSupervisionParams = {
+  from?: string;
+  to?: string;
+  basis?: MissedAssignedSupervisionBasis;
+  staffIds?: string[];
+  bookedCenterIds?: string[];
+  rankBy?: MissedAssignedSupervisionRankMetric[];
+};
+
+function supervisionQuery(params: MissedAssignedSupervisionParams): URLSearchParams {
+  const sp = new URLSearchParams();
+  if (params.from) sp.set("from", params.from);
+  if (params.to) sp.set("to", params.to);
+  if (params.basis) sp.set("basis", params.basis);
+  if (params.staffIds?.length) sp.set("staffIds", params.staffIds.join(","));
+  if (params.bookedCenterIds?.length) sp.set("bookedCenterIds", params.bookedCenterIds.join(","));
+  if (params.rankBy?.length) sp.set("rankBy", params.rankBy.join(","));
+  return sp;
+}
+
+export function getMissedAssignedSupervision(
+  params: MissedAssignedSupervisionParams,
+  centroId?: string | null,
+): Promise<MissedAssignedSupervision> {
+  const sp = supervisionQuery(params);
+  const qs = sp.toString();
+  return apiFetch<MissedAssignedSupervision>(`/callcenter/missed-assignments/supervision${qs ? `?${qs}` : ""}`, {}, centroId);
+}
+
+export type MissedAssignedSupervisionRowStatus = "worked" | "resolved_without_callback" | "untouched" | "expired";
+export type MissedAssignedSupervisionRowOrigin = "portfolio" | "known_patient" | "new_caller";
+export type MissedAssignedSupervisionCalledBackBy = "assignee" | "other" | "unknown" | null;
+export type MissedAssignedSupervisionAppointmentOutcome = "attended" | "upcoming" | "not_attended" | null;
+
+export type MissedAssignedSupervisionBooking = {
+  appointmentId: string;
+  centerId: string;
+  centerName: string;
+  status: string;
+  date: string;
+  by: string;
+  outcome: string | null;
+};
+
+export type MissedAssignedSupervisionRowItem = {
+  assignmentId: string;
+  number: string;
+  day: string;
+  rangeDay: string;
+  assignedAt: string;
+  staffId: string | null;
+  staffName: string | null;
+  operatorRank: number | null;
+  /** cmr-be #917 §5: her share/target at the same range, repeated on every one of her rows. */
+  operatorShareOfAssigned: number | null;
+  operatorTargetShare: number | null;
+  origin: MissedAssignedSupervisionRowOrigin;
+  patientId: string | null;
+  patientName: string | null;
+  status: MissedAssignedSupervisionRowStatus;
+  callbacks: number;
+  firstCallbackAt: string | null;
+  firstCallbackStaffName: string | null;
+  minutesToFirstCall: number | null;
+  calledBackBy: MissedAssignedSupervisionCalledBackBy;
+  answered: boolean;
+  contacted: boolean;
+  done: boolean;
+  /** Marked done by itself, by an outgoing call to the number (cmr-be #917 §6). */
+  autoDone: boolean;
+  calledIn: boolean;
+  registered: boolean;
+  booked: boolean;
+  bookedBy: MissedAssignmentBookedBy[];
+  appointmentOutcome: MissedAssignedSupervisionAppointmentOutcome;
+  bookings: MissedAssignedSupervisionBooking[];
+};
+
+export type MissedAssignedSupervisionRows = {
+  from: string;
+  to: string;
+  basis: MissedAssignedSupervisionBasis;
+  zone: string;
+  ranking: { order: MissedAssignedSupervisionRankMetric[]; source: "request" | "settings" };
+  total: MissedAssignedSupervisionRow;
+  items: MissedAssignedSupervisionRowItem[];
+};
+
+export type MissedAssignedSupervisionRowsParams = MissedAssignedSupervisionParams & {
+  status?: MissedAssignedSupervisionRowStatus;
+};
+
+export function getMissedAssignedSupervisionRows(
+  params: MissedAssignedSupervisionRowsParams,
+  centroId?: string | null,
+): Promise<MissedAssignedSupervisionRows> {
+  const sp = supervisionQuery(params);
+  if (params.status) sp.set("status", params.status);
+  const qs = sp.toString();
+  return apiFetch<MissedAssignedSupervisionRows>(`/callcenter/missed-assignments/supervision/rows${qs ? `?${qs}` : ""}`, {}, centroId);
 }

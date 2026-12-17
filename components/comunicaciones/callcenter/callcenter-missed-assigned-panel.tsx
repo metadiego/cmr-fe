@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Wallet02Icon, UserSwitchIcon } from "@hugeicons/core-free-icons";
+import { Wallet02Icon, UserSwitchIcon, CallOutgoing01Icon } from "@hugeicons/core-free-icons";
 
 import {
   getMissedAssigned,
@@ -88,6 +88,9 @@ export function CallcenterMissedAssignedPanel({
     }
     if (item.status === "done") {
       const staff = item.contact?.staffName ?? "—";
+      // cmr-be #917 §6: an outgoing call can close a number by itself — distinct badge, never
+      // "Marcado a mano", so a manager can tell apart what a person actually did.
+      if (item.contact?.kind === "outbound_call") return { text: t("missed.status.autoWorkedBy", { staff }), tooltip: item.note ?? undefined };
       return { text: t("missed.status.doneBy", { staff }), tooltip: item.note ?? undefined };
     }
     if (item.status === "contacted") {
@@ -157,8 +160,8 @@ export function CallcenterMissedAssignedPanel({
                       <HugeiconsIcon icon={Wallet02Icon} className="size-3.5 shrink-0 text-muted-foreground" />
                     </Tooltip>
                   )}
-                  {i.assignee.reason === "reassigned" && (
-                    <Tooltip content={t("missed.reason.reassigned")}>
+                  {(i.assignee.reason === "reassigned" || i.assignee.reason === "stale_reassigned") && (
+                    <Tooltip content={t(`missed.reason.${i.assignee.reason}`)}>
                       <HugeiconsIcon icon={UserSwitchIcon} className="size-3.5 shrink-0 text-muted-foreground" />
                     </Tooltip>
                   )}
@@ -174,6 +177,15 @@ export function CallcenterMissedAssignedPanel({
       key: "status",
       header: t("colStatus"),
       cell: (i) => {
+        if (i.status === "done" && i.contact?.kind === "outbound_call") {
+          const badge = (
+            <Badge variant="outline" className="gap-1">
+              <HugeiconsIcon icon={CallOutgoing01Icon} className="size-3" />
+              {t("missed.status.autoWorkedBy", { staff: i.contact.staffName ?? "—" })}
+            </Badge>
+          );
+          return i.note ? <Tooltip content={i.note}>{badge}</Tooltip> : badge;
+        }
         const { text, tooltip } = statusCell(i);
         return tooltip ? <Tooltip content={tooltip}>{text}</Tooltip> : text;
       },

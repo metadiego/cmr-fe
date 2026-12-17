@@ -2,6 +2,7 @@ import type { components } from "./schema"
 import { deactivatePath, type DeactivateReason } from "../pacientes/deactivate-reason"
 import { apiFetch, apiFetchPaged, oneCenterPath } from "./client"
 import type { Paginated } from "./types"
+import type { PatientPhone } from "../patients/phone-list"
 
 // Types generated from the BE Swagger (run `npm run gen:api` after BE changes).
 // `clinicName` is hand-added: the BE puts it on every row it reads (clinic-read-scope), the entity
@@ -14,6 +15,9 @@ export type Paciente = components["schemas"]["PacienteEntity"] & {
   /** The file doctor's name and, for another center's doctor, that center (BE conMedico; v1 `medicoNombre`). */
   doctorName?: string | null
   doctorCenterName?: string | null
+  /** Every number, primary first, E.164 (cmr-be callcenter-redesign PR 1). Served by GET /patients and
+   *  /patients/:id but not described in the BE's OpenAPI yet, so hand-added here. */
+  phones?: PatientPhone[]
 }
 // The duplicate guard's request fields (cmr-be, docs/specs/patient-duplicate-guard.md) are hand-added
 // until `npm run gen:api` runs against the new BE: the family links created with the save, and the

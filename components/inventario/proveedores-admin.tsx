@@ -26,6 +26,7 @@ import { useDialogForm } from "@/components/kit/use-dialog-form";
 import { useSubmit } from "@/components/kit/use-submit";
 import { missingFields } from "@/lib/forms/missing";
 import { PageContainer, PageHeader } from "@/components/ui/page";
+import { formatPhone } from "@/lib/patients/phone-list";
 
 export function ProveedoresAdmin() {
   const t = useTranslations("inventario.prov");
@@ -114,7 +115,7 @@ export function ProveedoresAdmin() {
             {rows.map((p) => (
               <tr key={p.id} className="hover:bg-muted/30">
                 <td className="px-3 py-2 font-medium">{p.name}</td>
-                <td className="px-3 py-2">{p.phone ?? "—"}</td>
+                <td className="px-3 py-2 tabular-nums">{formatPhone(p.phone) ?? "—"}</td>
                 <td className="px-3 py-2 text-muted-foreground">{p.email ?? "—"}</td>
                 <td className="px-3 py-2">
                   <Badge variant={p.active ? "secondary" : "outline"}>

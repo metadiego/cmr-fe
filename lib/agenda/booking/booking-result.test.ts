@@ -65,7 +65,7 @@ test("buildBookingResult: a moved item keeps its `from`", () => {
 });
 
 test("resultPatient: display name, record and phone; missing ones stay null", () => {
-  assert.deepEqual(resultPatient({ firstName: "Ana", lastName: "Ruiz", medicalRecordNumber: "77", phone: "787-000-0000" }), {
+  assert.deepEqual(resultPatient({ firstName: "Ana", lastName: "Ruiz", medicalRecordNumber: "77", primaryPhone: "787-000-0000" }), {
     name: "Ana Ruiz",
     record: "77",
     phone: "787-000-0000",

@@ -289,6 +289,8 @@ export function AppointmentsDayScreen() {
                   nowHHmm: isToday ? zoneNow.hhmm : null,
                   clinicNames,
                   formatBookedAt: (iso: string) => format.dateTime(new Date(iso), "dateAndTime"),
+                  formatCancelledAt: (iso: string) => format.dateTime(new Date(iso), "dateAndTime"),
+                  resolveReason: (reason: string) => (tRoot.has(reason) ? tRoot(reason) : reason),
                 })
               }
             />

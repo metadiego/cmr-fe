@@ -26,6 +26,7 @@ function row(over: Partial<DayListRow> = {}): DayListRow {
     centerId: "c1",
     portfolioOwner: { id: "o1", name: "Olga" },
     allowedActions: [],
+    cancellation: null,
     ...over,
   } as DayListRow
 }
@@ -51,6 +52,7 @@ test("header first, one line per row, the same columns as the screen", () => {
       "col.bookedAt",
       "col.status",
       "csv.confirmation",
+      "col.cancellationReason",
     ],
     [
       "09:00",
@@ -63,6 +65,7 @@ test("header first, one line per row, the same columns as the screen", () => {
       "Carla",
       "fmt:2026-11-20T14:30:00Z",
       "stage:booked",
+      "",
       "",
     ],
   ])
@@ -91,7 +94,7 @@ test("empty values: no time, no record, no owner, no type label, no attendedBy, 
     ],
     { t, stage, nowHHmm: null, formatBookedAt }
   )
-  assert.deepEqual(line, ["", "", "", "", "type.therapy", "", "noPortfolio", "", "", "stage:booked", ""])
+  assert.deepEqual(line, ["", "", "", "", "type.therapy", "", "noPortfolio", "", "", "stage:booked", "", ""])
 })
 
 test("late rows say so; confirmation says how", () => {
@@ -107,4 +110,53 @@ test("late rows say so; confirmation says how", () => {
     { t, stage, nowHHmm: null, formatBookedAt }
   )
   assert.equal(bySheet[10], "status.confirmedSheet")
+})
+
+test("the phone (E.164 from the BE) is written as staff read it", () => {
+  const patient = { id: "p1", name: "Ana Pérez", recordNumber: "R-100", phone: "+17876978867" }
+  const [, line] = dayListCsv([row({ patient } as Partial<DayListRow>)], { t, stage, nowHHmm: null, formatBookedAt })
+  assert.equal(line[3], "(787) 697-8867")
+})
+
+test("cancellation reason column: who, when, why — raw reason as a fallback when nothing resolves it", () => {
+  const formatCancelledAt = (iso: string) => `cfmt:${iso}`
+  const [, line] = dayListCsv(
+    [
+      row({
+        bookingStatus: "cancelled",
+        cancellation: { reason: "VA PARA BAY", byName: "Ada", at: "2026-12-16T10:00:00Z" },
+      }),
+    ],
+    { t, stage, nowHHmm: null, formatBookedAt, formatCancelledAt }
+  )
+  assert.equal(line[11], "Ada · cfmt:2026-12-16T10:00:00Z · VA PARA BAY")
+})
+
+test("cancellation reason column: no name → system, no reason → noReason key", () => {
+  const [, line] = dayListCsv(
+    [row({ bookingStatus: "cancelled", cancellation: { reason: null, byName: null, at: "2026-12-16T10:00:00Z" } })],
+    { t, stage, nowHHmm: null, formatBookedAt }
+  )
+  assert.equal(line[11], "status.system · status.noReason")
+})
+
+test("cancellation reason that is itself an i18n key goes through resolveReason", () => {
+  const [, line] = dayListCsv(
+    [row({ bookingStatus: "rescheduled", cancellation: { reason: "appointments.reason.releasedToReopen", byName: null, at: "2026-12-16T10:00:00Z" } })],
+    { t, stage, nowHHmm: null, formatBookedAt, resolveReason: (r) => `resolved:${r}` }
+  )
+  assert.equal(line[11], "status.system · resolved:appointments.reason.releasedToReopen")
+})
+
+test("not cancelled: the column is empty", () => {
+  const [, line] = dayListCsv([row()], { t, stage, nowHHmm: null, formatBookedAt })
+  assert.equal(line[11], "")
+})
+
+test("a stray cancellation on a booked/arrived row never shows (bookingStatus rules, not the field alone)", () => {
+  const [, line] = dayListCsv(
+    [row({ bookingStatus: "arrived", cancellation: { reason: "VA PARA BAY", byName: "Ada", at: "2026-12-16T10:00:00Z" } })],
+    { t, stage, nowHHmm: null, formatBookedAt }
+  )
+  assert.equal(line[11], "")
 })

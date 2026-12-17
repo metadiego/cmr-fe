@@ -10,6 +10,7 @@ import {
   type QuantityBreakdown,
 } from "../factura/receipt-format.ts";
 import { EscPosWriter } from "./escpos.ts";
+import { formatPhone } from "../patients/phone-list.ts";
 
 // Translations the ticket needs, resolved by the caller from next-intl (same keys as <ReciboTermico>).
 export interface ReceiptText {
@@ -51,7 +52,7 @@ export function receiptToEscPos(r: Recibo, text: ReceiptText, logo: Uint8Array |
   if (emp?.tradeName) w.wrapped(emp.tradeName);
   if (emp?.sucursal) w.wrapped(emp.sucursal);
   if (emp?.address) w.wrapped(emp.address);
-  if (emp?.phone) w.wrapped(emp.phone);
+  if (emp?.phone) w.wrapped(formatPhone(emp.phone)!);
   if (emp?.email) w.wrapped(emp.email);
   if (emp?.taxRegistration) {
     w.wrapped(`${emp.taxRegistrationLabel ? `${emp.taxRegistrationLabel}: ` : ""}${emp.taxRegistration}`);

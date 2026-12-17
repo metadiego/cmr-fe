@@ -1460,7 +1460,26 @@
       "otroCentro": "otro centro",
       "idTypeFirst": "Elige primero el tipo de ID",
       "checkingRecord": "Comprobando el número de récord…",
-      "continue": "Continuar"
+      "continue": "Continuar",
+      "phone": "Teléfono",
+      "phones": "Teléfonos",
+      "phoneList": {
+        "number": "Teléfono {n}",
+        "label": "Tipo",
+        "noLabel": "Sin tipo",
+        "labels": {
+          "mobile": "Móvil",
+          "home": "Casa",
+          "work": "Trabajo",
+          "other": "Otro"
+        },
+        "primary": "Principal",
+        "makePrimary": "Marcar como principal",
+        "remove": "Quitar teléfono",
+        "add": "Añadir teléfono",
+        "incomplete": "Faltan dígitos: un teléfono tiene 10.",
+        "invalid": "Este valor no es un teléfono."
+      }
     },
     "acciones": "Acciones",
     "tabs": {
@@ -1565,7 +1584,12 @@
       "nextPage": "Siguiente",
       "pageOf": "Página {page} de {pages}",
       "printInvoice": "Imprimir",
-      "openInvoice": "Abrir factura"
+      "openInvoice": "Abrir factura",
+      "observations": "Observaciones",
+      "notesAdd": "Agregar",
+      "notesMore": "+{n} más",
+      "notesTitle": "Observaciones · {visit}",
+      "notesOpen": "Ver y agregar observaciones"
     },
     "centerFilter": {
       "label": "Centros",
@@ -1794,7 +1818,8 @@
       "deceased": "Fallecido",
       "other": "Otro motivo",
       "deceasedBody": "El paciente seguirá visible en las listas y el historial, pero no se le podrá agendar, llamar ni escribir."
-    }
+    },
+    "phoneInvalid": "Uno de los teléfonos no es un teléfono."
   },
   "common": {
     "sort": "Ordenar",
@@ -8360,7 +8385,8 @@
       "status": "Estado",
       "notes": "Notas",
       "confirm": "Confirmar",
-      "actions": "Acciones"
+      "actions": "Acciones",
+      "cancellationReason": "Motivo de cancelación"
     },
     "search": "Buscar por nombre, teléfono o récord…",
     "csv": {
@@ -8376,14 +8402,18 @@
       "short": {
         "sheet": "Hoja del call center",
         "import": "Sistema anterior"
-      }
+      },
+      "cancelledBy": "{name} · {when}",
+      "noReason": "Sin motivo",
+      "system": "Sistema"
     },
     "actions": {
       "menu": "Acciones de la cita",
       "done": "Listo.",
       "change": "Cambiar",
       "bookAnother": "Agendar otra cita",
-      "openPatient": "Abrir paciente"
+      "openPatient": "Abrir paciente",
+      "history": "Historial"
     },
     "move": {
       "title": "Mover la terapia",
@@ -8628,6 +8658,7 @@
         "bookedBy": "Agendó · {staff} {time}",
         "done": "Cerrada",
         "doneBy": "Cerrada · {staff}",
+        "autoWorkedBy": "Marcado automático por llamada saliente · {staff}",
         "contacted": "Contactado",
         "contactedBy": "Contactado · {staff}"
       },
@@ -8647,7 +8678,8 @@
       "reason": {
         "portfolio_owner": "De su cartera",
         "equal_split": "Reparto",
-        "reassigned": "Reasignada"
+        "reassigned": "Reasignada",
+        "stale_reassigned": "Reasignada por falta de gestión"
       },
       "already_contacted": "Ya lo contactó {contactedByName}",
       "assignee_not_operator": "Esa persona no es operadora activa",
@@ -8686,6 +8718,177 @@
         "first_call": "Hasta la 1.ª llamada",
         "backlog_hint": "El 14-dic se asignó de golpe el atraso de 30 días."
       }
+    },
+    "supervision": {
+      "title": "Supervisión de perdidas asignadas",
+      "summaryRangeSameDay": "El {from}",
+      "summaryRangeBetween": "Entre el {from} y el {to}",
+      "summary": "{rangeLabel} se asignaron {assigned} números. Se devolvieron {calledBack} llamadas ({calledBackRate}) — {calledBackByAssignee} por la operadora asignada, {calledBackByOther} por otra y {calledBackByUnknown} sin identificar. Se contestaron {answered} ({answeredRate}). Se registraron {registered} pacientes nuevos y salieron {booked} citas ({bookedRate} de conversión); {attended} ya asistieron. Quedan {untouchedExpired} números sin tocar o vencidos.",
+      "tabSupervision": "Supervisión",
+      "tabList": "Lista",
+      "any": "Todas",
+      "basisLabel": "Contar por",
+      "basis": {
+        "assigned": "Día asignado",
+        "missed": "Día de la perdida"
+      },
+      "staffFilterLabel": "Operadoras",
+      "centerFilterLabel": "Centro de la cita",
+      "noAppointmentCenter": "Sin cita",
+      "unassigned": "Sin asignar",
+      "excluded": "Excluida",
+      "totalRow": "TOTAL",
+      "yes": "Sí",
+      "no": "No",
+      "kpi": {
+        "assigned": "Asignadas",
+        "calledBack": "Devueltas",
+        "calledBackBreakdown": "Propia {mine} · Otra {other} · Desconocida {unknown}",
+        "answered": "Contestadas",
+        "minutesToFirstCall": "Minutos a la 1.ª devolución",
+        "newPatients": "Fichas nuevas / llamantes nuevos",
+        "newPatientsHint": "Pacientes nuevos sobre llamantes nuevos",
+        "booked": "Citas",
+        "attended": "Asistieron",
+        "untouchedExpired": "Sin tocar + vencidas",
+        "untouchedExpiredHint": "Sin tocar {untouched} · Vencidas {expired}",
+        "done": "Hechos",
+        "doneAutoHint": "{doneAuto} automáticos"
+      },
+      "ranking": {
+        "title": "Ranking de operadoras",
+        "criteriaDefault": "Orden por omisión: {order}",
+        "criteriaCustom": "Orden elegido: {order}",
+        "empty": "No hay operadoras en este rango."
+      },
+      "metric": {
+        "booked": "Citas",
+        "bookedRate": "Conversión %",
+        "calledBackRate": "Devueltas %",
+        "answeredRate": "Contestadas %",
+        "minutesToFirstCall": "Minutos a la 1.ª devolución",
+        "registered": "Fichas nuevas",
+        "attended": "Asistieron",
+        "contacted": "Contactadas",
+        "calledBack": "Devueltas",
+        "assigned": "Asignadas",
+        "untouchedRate": "Sin tocar %"
+      },
+      "col": {
+        "rank": "Posición",
+        "operator": "Operadora",
+        "assigned": "Asignadas",
+        "assignedPortfolio": "Cartera",
+        "assignedKnown": "Conocidas",
+        "assignedNew": "Nuevas",
+        "calledBackRate": "Devueltas %",
+        "calledBackByHer": "Por ella",
+        "minutesToFirstCall": "Min. 1.ª devolución",
+        "answeredRate": "Contestadas %",
+        "contacted": "Contactadas",
+        "newPatients": "Fichas nuevas",
+        "booked": "Citas",
+        "conversionRate": "Conversión %",
+        "attended": "Asistieron",
+        "untouched": "Sin tocar",
+        "expired": "Vencidas",
+        "center": "Centro",
+        "numbers": "Números",
+        "appointments": "Citas",
+        "upcoming": "Próximas",
+        "notAttended": "No asistieron",
+        "newCallers": "Llamantes nuevos",
+        "shareOfAssigned": "% de asignadas",
+        "number": "Número",
+        "origin": "Origen",
+        "patient": "Paciente",
+        "status": "Estado",
+        "callbacks": "Devoluciones",
+        "firstCallback": "1.ª devolución",
+        "bookedCenter": "Centro de la cita",
+        "bookedDate": "Fecha de la cita",
+        "appointmentOutcome": "Resultado",
+        "doneAuto": "Automáticos",
+        "deliveredVsTarget": "Entregado / Objetivo",
+        "deliveredVsTargetHint": "El objetivo usa los pesos y las operadoras de turno de HOY.",
+        "shareOfAssignedOperator": "Entregado",
+        "targetShare": "Objetivo",
+        "workedCalledBackRate": "Devolvió",
+        "workedContactedRate": "Contactó",
+        "workedBookedRate": "Con cita"
+      },
+      "workedOfHers": "De lo que le tocó, cuánto trabajó",
+      "centers": {
+        "title": "Comparación por centro de la cita",
+        "matrixTitle": "Operadora × centro",
+        "matrixHint": "Citas generadas por cada operadora, por centro.",
+        "empty": "No hay datos de centros en este rango."
+      },
+      "byDay": {
+        "title": "Por día",
+        "empty": "No hay datos en este rango.",
+        "assigned": "Asignadas",
+        "calledBack": "Devueltas",
+        "booked": "Con cita"
+      },
+      "detail": {
+        "title": "Detalle",
+        "empty": "No hay números en este filtro."
+      },
+      "status": {
+        "worked": "Trabajada",
+        "resolved_without_callback": "Resuelta sin devolver",
+        "untouched": "Sin tocar",
+        "expired": "Vencida"
+      },
+      "origin": {
+        "portfolio": "Cartera",
+        "known_patient": "Paciente conocido",
+        "new_caller": "Llamante nuevo"
+      },
+      "appointmentOutcome": {
+        "attended": "Asistió",
+        "upcoming": "Próxima",
+        "not_attended": "No asistió"
+      },
+      "redistribution": {
+        "reassignStale": "Reasignar sin tocar",
+        "reassignStaleOff": "Reasignación automática apagada",
+        "move": "Mover números",
+        "preview": {
+          "title": "Vista previa — reasignar sin tocar",
+          "apply": "Aplicar",
+          "applied": "Se movieron {moved} números",
+          "remaining": "Quedan {remaining} para el siguiente pase (tope {staleMaxPerPass})",
+          "skipped": "{n} sin otra operadora disponible",
+          "note": "El sistema ya lo hace solo cada 5 minutos dentro del horario.",
+          "empty": "No hay números para reasignar.",
+          "col": {
+            "number": "Número",
+            "day": "Día",
+            "from": "De",
+            "to": "A"
+          }
+        },
+        "moveDialog": {
+          "title": "Mover números",
+          "from": "De",
+          "to": "A",
+          "fromPlaceholder": "Elige la operadora",
+          "toPlaceholder": "Elige la operadora",
+          "sameOperator": "Elige dos operadoras distintas.",
+          "preview": "Vista previa",
+          "apply": "Aplicar",
+          "applied": "Se movieron {moved} números",
+          "hint": "Los números que ya trabajó se quedan con ella.",
+          "total": "{n} números",
+          "empty": "No hay números abiertos y sin tocar para mover.",
+          "col": {
+            "number": "Número",
+            "day": "Día"
+          }
+        }
+      }
     }
   },
   "callcenterConfig": {
@@ -8709,6 +8912,7 @@
     "channelCreated": "Línea creada.",
     "channelUpdated": "Línea actualizada.",
     "settingsTitle": "Horario y alerta de atraso",
+    "settingsCenter": "Centro",
     "hours": "Días que opera",
     "weekday": {
       "monday": "Lun",
@@ -8736,7 +8940,29 @@
     "pbxOptional": "Central (opcional)",
     "pbxHint": "ucm-bayamon, 3cx o vapi-marypili.",
     "defaultForPbx": "Línea por omisión de esta central",
-    "defaultForPbxNeedsPbx": "Indica la central para marcarla como línea por omisión."
+    "defaultForPbxNeedsPbx": "Indica la central para marcarla como línea por omisión.",
+    "distribution": {
+      "title": "Reparto de perdidas",
+      "help": "Los números ya asignados no se mueven al cambiar un peso: usa \"Mover números\".",
+      "noPermission": "No tienes permiso para ver el reparto de perdidas.",
+      "col": {
+        "operator": "Operadora",
+        "onDuty": "De turno hoy",
+        "weight": "Peso",
+        "estimatedShare": "Parte estimada"
+      },
+      "excludedBadge": "Excluida del reparto",
+      "ineligibleHint": "Tiene un peso guardado pero ya no es operadora activa con acceso.",
+      "staleDays": "Días ABIERTOS sin tocar antes de reasignar",
+      "staleDaysHint": "Cuenta solo días en que abre el call center (sin domingos ni feriados). Cada número se reasigna una sola vez.",
+      "staleDaysInvalid": "Pon un número entero entre 0 y 30 (0 = apagado).",
+      "staleMaxPerPass": "Máximo de números por pase",
+      "staleMaxPerPassInvalid": "Pon un número entero entre 1 y 500.",
+      "weightInvalid": "El peso debe estar entre 0 y 100.",
+      "save": "Guardar",
+      "saved": "Reparto guardado.",
+      "changeLog": "Historial de cambios"
+    }
   },
   "positions": {
     "admin": "Administrador",
@@ -9241,5 +9467,23 @@
     "colCapturedAt": "Incorporado",
     "colNewPatient": "Nuevo",
     "currentOwner": "Hoy es de: {owner}"
+  },
+  "phone": {
+    "invalid": "El teléfono no es válido."
+  },
+  "patientNotes": {
+    "action": {
+      "cancel": "Cancelación",
+      "reschedule": "Reagenda",
+      "no_show": "No vino",
+      "not_serve": "No atendido"
+    },
+    "channel": {
+      "app": "Sistema",
+      "api": "Integración",
+      "mcp": "Asistente",
+      "system": "Sistema",
+      "import": "Importación"
+    }
   }
 }

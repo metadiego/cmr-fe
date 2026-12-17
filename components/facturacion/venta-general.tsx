@@ -32,6 +32,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { StaffSelectItems } from "@/components/kit/staff-options";
+import { formatPhone } from "@/lib/patients/phone-list";
 
 // Owner, 14-oct-2026: the patient picker does not offer «facturar a terceros o empresa».
 const SHOW_BILL_TO_THIRD_PARTY = false;
@@ -162,7 +163,7 @@ function Finder({ centro, contexto, listaHref }: { centro?: string; contexto: "g
           <div className="min-w-0 flex-1">
             <div className="truncate font-medium">{nombre(sel)}</div>
             <div className="truncate text-xs text-muted-foreground">
-              {[sel.medicalRecordNumber && `${t("recordLabel")} ${sel.medicalRecordNumber}`, sel.phone ?? sel.whatsapp].filter(Boolean).join(" · ") || sel.documentId}
+              {[sel.medicalRecordNumber && `${t("recordLabel")} ${sel.medicalRecordNumber}`, formatPhone(sel.primaryPhone)].filter(Boolean).join(" · ") || sel.documentId}
             </div>
           </div>
           <button type="button" onClick={() => setSel(null)} className="shrink-0 text-xs font-medium text-primary hover:underline">
@@ -183,9 +184,9 @@ function Finder({ centro, contexto, listaHref }: { centro?: string; contexto: "g
             >
               <div className="min-w-0 flex-1">
                 <span className="block font-medium">{nombre(p)}</span>
-                {(p.medicalRecordNumber || p.phone || p.whatsapp || p.documentId) && (
+                {(p.medicalRecordNumber || p.primaryPhone || p.documentId) && (
                   <span className="block text-[11px] text-muted-foreground">
-                    {[p.medicalRecordNumber && `${t("recordLabel")} ${p.medicalRecordNumber}`, p.phone ?? p.whatsapp].filter(Boolean).join(" · ") || p.documentId}
+                    {[p.medicalRecordNumber && `${t("recordLabel")} ${p.medicalRecordNumber}`, formatPhone(p.primaryPhone)].filter(Boolean).join(" · ") || p.documentId}
                   </span>
                 )}
               </div>

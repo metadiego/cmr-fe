@@ -24,10 +24,37 @@ test("sms phones: nothing typed is no numbers", () => {
   assert.deepEqual(parseSmsPhones(" , "), [])
 })
 
-test("qr phone: the first number typed becomes the main phone, preference back to principal", () => {
-  assert.deepEqual(qrPhoneUpdate(["787-555-1234", "939 111 2222"]), { phone: "787-555-1234", preferredPhone: "principal" });
+// The stored list (a save of `phones` replaces it whole, so every stored number is sent back).
+const stored = [
+  { id: "a", number: "+17875550000", label: "mobile" as const, whatsapp: true, primary: true },
+  { id: "b", number: "+17875552000", label: "home" as const, whatsapp: false, primary: false },
+];
+
+test("qr phone: the first number typed becomes the primary; every stored number is kept", () => {
+  assert.deepEqual(qrPhoneUpdate(["787-555-1234", "939 111 2222"], stored), {
+    phones: [
+      { number: "787-555-1234", label: null, whatsapp: false, primary: true },
+      { number: "+17875550000", label: "mobile", whatsapp: true, primary: false },
+      { number: "+17875552000", label: "home", whatsapp: false, primary: false },
+    ],
+  });
+});
+
+test("qr phone: a number already on file is made primary, not added twice", () => {
+  assert.deepEqual(qrPhoneUpdate(["(787) 555-2000"], stored), {
+    phones: [
+      { number: "+17875550000", label: "mobile", whatsapp: true, primary: false },
+      { number: "+17875552000", label: "home", whatsapp: false, primary: true },
+    ],
+  });
+});
+
+test("qr phone: a patient with no phones gets the typed one", () => {
+  assert.deepEqual(qrPhoneUpdate(["7875551234"], []), {
+    phones: [{ number: "7875551234", label: null, whatsapp: false, primary: true }],
+  });
 });
 
 test("qr phone: nothing typed saves nothing", () => {
-  assert.equal(qrPhoneUpdate([]), null);
+  assert.equal(qrPhoneUpdate([], stored), null);
 });

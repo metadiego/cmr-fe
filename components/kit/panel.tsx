@@ -87,10 +87,13 @@ export function StatGrid({
   children,
   cols = 4,
   variant = "cells",
+  className,
 }: {
   children: React.ReactNode;
-  cols?: 3 | 4 | 5 | 6;
+  cols?: 3 | 4 | 5 | 6 | 8;
   variant?: "cells" | "cards";
+  /** Extra classes (e.g. a wider-breakpoint column count for a dashboard with many cards). */
+  className?: string;
 }) {
   return (
     <StatLook.Provider value={variant}>
@@ -104,7 +107,10 @@ export function StatGrid({
               ? "sm:grid-cols-3 lg:grid-cols-5"
               : cols === 6
                 ? "sm:grid-cols-3 lg:grid-cols-6"
-                : "sm:grid-cols-3",
+                : cols === 8
+                  ? "sm:grid-cols-4 xl:grid-cols-8"
+                  : "sm:grid-cols-3",
+          className,
         )}
       >
         {children}
@@ -119,6 +125,8 @@ export function Stat({
   hint,
   tone,
   icon,
+  wrapLabel,
+  noTruncateValue,
 }: {
   label: string;
   value: React.ReactNode;
@@ -126,6 +134,10 @@ export function Stat({
   tone?: "primary" | "danger" | "muted";
   /** "cards" look only: a small icon at the right of the label row. */
   icon?: React.ReactNode;
+  /** The label wraps to 2 lines instead of truncating (a dense dashboard with long labels). */
+  wrapLabel?: boolean;
+  /** The value never truncates: smaller, non-ellipsized text instead (a number must stay readable). */
+  noTruncateValue?: boolean;
 }) {
   const look = React.useContext(StatLook);
   const valueTone = cn(
@@ -133,11 +145,12 @@ export function Stat({
     tone === "danger" && "text-destructive",
     tone === "muted" && "text-muted-foreground",
   );
+  const labelClassName = wrapLabel ? "line-clamp-2 text-xs font-medium text-muted-foreground" : "truncate text-xs font-medium text-muted-foreground";
   if (look === "cards")
     return (
       <div className="min-w-0 rounded-xl border bg-card shadow-xs">
-        <div className="flex h-11 items-center justify-between gap-2 border-b px-5">
-          <span className="truncate text-xs font-medium text-muted-foreground">{label}</span>
+        <div className={cn("flex items-center justify-between gap-2 border-b px-5", wrapLabel ? "min-h-11 py-2" : "h-11")}>
+          <span className={labelClassName} title={wrapLabel ? label : undefined}>{label}</span>
           {icon && (
             <span className="grid size-7 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground [&_svg]:size-4">
               {icon}
@@ -145,15 +158,19 @@ export function Stat({
           )}
         </div>
         <div className="px-5 pt-3.5 pb-4">
-          <div className={cn("truncate text-3xl font-semibold tracking-tight tabular-nums", valueTone)}>{value}</div>
+          <div className={cn(noTruncateValue ? "whitespace-nowrap text-2xl" : "truncate text-3xl", "font-semibold tracking-tight tabular-nums", valueTone)}>
+            {value}
+          </div>
           {hint && <div className="mt-1 truncate text-sm text-muted-foreground">{hint}</div>}
         </div>
       </div>
     );
   return (
     <div className="min-w-0 border-r border-b px-5 py-3">
-      <div className="truncate text-xs font-medium text-muted-foreground">{label}</div>
-      <div className={cn("mt-0.5 truncate text-xl font-semibold tracking-tight tabular-nums", valueTone)}>{value}</div>
+      <div className={labelClassName} title={wrapLabel ? label : undefined}>{label}</div>
+      <div className={cn(noTruncateValue ? "whitespace-nowrap text-lg" : "truncate text-xl", "mt-0.5 font-semibold tracking-tight tabular-nums", valueTone)}>
+        {value}
+      </div>
       {hint && <div className="mt-0.5 truncate text-xs text-muted-foreground">{hint}</div>}
     </div>
   );

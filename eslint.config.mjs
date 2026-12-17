@@ -76,7 +76,7 @@ const DEBT = {
   // the required/blocked checks live in lib/pacientes/patient-form-missing.ts.
   // 9-dec-2026: 480 → 445 — the record-number check moved to hooks/use-record-number-check.ts and the
   // duplicate guard lives in hooks/use-duplicate-check.ts + duplicate-guard-panel.tsx.
-  "components/clientes/paciente-form-sheet.tsx": 445,
+  "components/clientes/paciente-form-sheet.tsx": 432,
   // 20-oct-2026: first entry for this file — same EHR-gate wiring as above, in both CentroSheet and
   // CentroSheetV2 (the classic and beta day views share this file). Admitted debt, not a silent bump.
   "components/agenda/dia-view.tsx": 605,
