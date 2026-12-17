@@ -117,6 +117,8 @@ Corrected 15-dec-2026 after reading the backend in production: today's `GET/PUT 
   `CallcenterSettings` type); add the two new fields (center picker for `alertCenterId` with a "nobody" option =
   `null`, number 1..120 for `bookingWindowMinutes`), labels via i18n; the `callcenter.no_access` message above. Run
   `npm run gen:api` first.
+  Estado 17-dic-2026: construido en `feat/callcenter-settings-one-center` (be#910 en producción desde el 17-dic 15:26Z).
+  `missedLookbackDays`, `missedOperatorFunction` y `missedRankingOrder` siguen sin pantalla: van aparte.
 
 ### Order
 PR 2a first (the current backend already answers it). Backend PR 2 must keep ACCEPTING `centerId` on settings (and
@@ -137,6 +139,11 @@ Backend: cmr-be `docs/specs/callcenter-redesign.md` §3, plan `docs/plans/callce
   too (operator books during the call or within `bookingWindowMinutes`), not only Marypili's.
 - `POST /callcenter/calls/complete` is replaced by `POST /callcenter/calls/rebuild` (admin).
 - The realtime `llamada` event carries the derived fields once the journey is built (a moment after the call arrives).
+
+Estado 17-dic-2026: el backend está construido en cmr-be `feat/facts-and-guesses` (no mezclado). Comprobado en su
+código: la respuesta de estadísticas deja arriba solo `from`, `to`, `zone`, `window`, `minCallsForRate`; todo lo demás
+va en `journeys`, y `journeys.byOperator` trae `staffName`. Este PR (fe#191) ya muestra «Agendada en esta llamada» en
+cualquier fila con `appointmentId` y no llama a `calls/complete`.
 
 ### What the FE does
 - `components/comunicaciones/callcenter/callcenter-stats-section.tsx`: read `journeys.byOperator` (operator table,

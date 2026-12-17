@@ -19,6 +19,8 @@ import {
   missedAssignedBadgeCount,
   pbxParam,
   quickRange,
+  statsOperators,
+  statsOutcomes,
   supervisionSummaryValues,
   undoneEventIds,
 } from "./callcenter-dashboard.ts";
@@ -229,6 +231,10 @@ test("lineLabel: a resolvable labelKey still wins over the unknown/internal fall
   assert.equal(lineLabel({ line: "unknown", labelKey: "callcenter.channel.x" }, () => true, t), "X");
 });
 
+test("lineLabel: a call with no line (outbound, internal) shows a muted dash, never an empty slot", () => {
+  assert.equal(lineLabel({ line: null, labelKey: null }, () => false, () => ""), "—");
+});
+
 test("formatLineNumber: 10 digits group as 3-3-4", () => {
   assert.equal(formatLineNumber("7877052222"), "787-705-2222");
 });
@@ -314,4 +320,23 @@ test("funnelRangeIncludesBacklogDay: a range spanning 14-dic is flagged", () => 
 test("funnelRangeIncludesBacklogDay: a range before or after 14-dic is not flagged", () => {
   assert.equal(funnelRangeIncludesBacklogDay("2026-12-10", "2026-12-13"), false);
   assert.equal(funnelRangeIncludesBacklogDay("2026-12-15", "2026-12-20"), false);
+});
+
+// Backend PR 3 of the call-center redesign moves the operator table and Marypili's outcomes into
+// `journeys` and then removes the top-level fields; until it is live the screen reads either.
+test("statsOperators: the journey-level operators when present, else the top-level ones", () => {
+  const op = (extension: string) => ({ extension, staffId: null, staffName: null, total: 1, answered: 1, missed: 0, answerRate: null, avgTalkSeconds: 0, firstCallAt: null, lastCallAt: null });
+  assert.deepEqual(statsOperators({ byOperator: [op("2201")] }), [op("2201")]);
+  assert.deepEqual(statsOperators({ byOperator: [op("2201")], journeys: { byOperator: [op("2250")] } }), [op("2250")]);
+  assert.deepEqual(statsOperators({ journeys: { byOperator: [] } }), []);
+  assert.deepEqual(statsOperators({}), []);
+});
+
+test("statsOutcomes: the journey-level outcomes when present, else the top-level ones", () => {
+  assert.deepEqual(statsOutcomes({ byOutcome: [{ outcome: "booked", total: 2 }] }), [{ outcome: "booked", total: 2 }]);
+  assert.deepEqual(
+    statsOutcomes({ byOutcome: [{ outcome: "booked", total: 2 }], journeys: { byOutcome: [{ outcome: "booked", total: 3 }] } }),
+    [{ outcome: "booked", total: 3 }],
+  );
+  assert.deepEqual(statsOutcomes({}), []);
 });

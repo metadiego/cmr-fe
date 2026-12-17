@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import type { CallStatistics } from "@/lib/api/callcenter";
-import { formatMinSec } from "@/lib/comunicaciones/callcenter-dashboard";
+import { formatMinSec, statsOperators, statsOutcomes } from "@/lib/comunicaciones/callcenter-dashboard";
 import { Panel, StatGrid, Stat, RecordTable, Th, Td } from "@/components/kit/panel";
 import { Tooltip } from "@/components/ui/tooltip";
 import { CallcenterOutcomeCard } from "./callcenter-outcome-card";
@@ -44,6 +44,7 @@ export function CallcenterStatsSection({ stats }: { stats: CallStatistics }) {
     .filter((h) => h.handledBy === "assistant" || h.handledBy === "assistant_then_human")
     .reduce((sum, h) => sum + h.total, 0);
 
+  const operators = statsOperators(stats);
   const customerLines = (journeys?.byLine ?? []).filter((l) => l.line !== "internal");
   const internalLine = (journeys?.byLine ?? []).find((l) => l.line === "internal");
 
@@ -97,10 +98,10 @@ export function CallcenterStatsSection({ stats }: { stats: CallStatistics }) {
         </div>
       </Panel>
 
-      <CallcenterOutcomeCard byOutcome={stats.byOutcome} />
+      <CallcenterOutcomeCard byOutcome={statsOutcomes(stats)} />
 
       <Panel title={t("operatorTitle")}>
-        {stats.byOperator.length === 0 ? (
+        {operators.length === 0 ? (
           <p className="px-5 py-8 text-center text-sm text-muted-foreground">{t("operatorEmpty")}</p>
         ) : (
           <RecordTable
@@ -116,8 +117,8 @@ export function CallcenterStatsSection({ stats }: { stats: CallStatistics }) {
               </>
             }
           >
-            {stats.byOperator.map((o) => (
-              <tr key={o.extension}>
+            {operators.map((o) => (
+              <tr key={`${o.staffId ?? ""}|${o.extension}`}>
                 <Td className="tabular-nums">{o.extension}</Td>
                 <Td>{o.staffName ?? <span className="text-muted-foreground">{t("unassigned")}</span>}</Td>
                 <Td className="text-right tabular-nums">{o.total}</Td>
