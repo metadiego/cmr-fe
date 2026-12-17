@@ -17,6 +17,7 @@ import { CallcenterCallbackButton } from "./callcenter-callback-button";
 import { CallcenterRecordingButton } from "./callcenter-recording-button";
 import { CallcenterTranscriptButton } from "./callcenter-transcript-button";
 import { CallcenterJourneyButton } from "./callcenter-journey-button";
+import { extensionDisplay } from "@/lib/comunicaciones/call-row";
 
 // A call's own line label, from fields the row already carries: `unknown`/`internal` map to their
 // own catalogue labelKey; any other line uses its `channel` (1:1 with the line in the catalogue, the
@@ -99,7 +100,7 @@ export function CallcenterCallsTable({
     { key: "direction", header: t("colDirection"), cell: (c) => (c.direction ? t(`direction.${c.direction}`) : "—") },
     { key: "from", header: t("colFrom"), cell: (c) => c.from ?? "—" },
     { key: "to", header: t("colTo"), cell: (c) => c.toNumber ?? "—" },
-    { key: "operator", header: t("colOperator"), cell: (c) => c.staffName ?? c.extension ?? "—" },
+    { key: "operator", header: t("colOperator"), cell: (c) => c.staffName ?? extensionDisplay(c.extension, tRoot) },
     {
       key: "patient",
       header: t("colPatient"),

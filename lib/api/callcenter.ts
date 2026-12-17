@@ -9,6 +9,7 @@
 
 import { apiFetch, apiFetchPaged } from "./client";
 import type { Paginated } from "./types";
+import { callFromApi } from "@/lib/comunicaciones/call-row";
 
 export type CallDirection = "entrante" | "saliente" | "interna" | "facebook" | "marypili";
 export type CallStatus = "desconocido" | "perdida" | "fallida" | "contestada" | "ocupada";
@@ -147,8 +148,8 @@ export type Call = {
   // `reportedDirection`.
   direction: "entrante" | "saliente" | "interna" | null;
   reportedDirection: CallDirection | null;
-  /** The number the customer actually dialed (cmr-be #897 §2) — the screen's new primary axis. */
-  lineNumber: string;
+  /** The number the customer actually dialed (cmr-be #897 §2); null on outbound and internal calls. */
+  lineNumber: string | null;
   /** The call's recorrido across line → Marypili → person; null on a call that is its own journey. */
   journeyId: string | null;
   journeyRole: "entry" | "assistant" | "transfer" | null;
@@ -195,10 +196,12 @@ export type ListCallsParams = {
   limit?: number;
 };
 
-export function listCalls(params: ListCallsParams, centroId?: string | null): Promise<Paginated<Call>> {
+export async function listCalls(params: ListCallsParams, centroId?: string | null): Promise<Paginated<Call>> {
   const sp = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== "") sp.set(k, String(v));
-  return apiFetchPaged<Call>(`/callcenter/calls?${sp.toString()}`, {}, centroId);
+  // v2 names the call's direction `address`: callFromApi puts it in `direction` (lib/comunicaciones/call-row.ts).
+  const page = await apiFetchPaged<Call>(`/callcenter/calls?${sp.toString()}`, {}, centroId);
+  return { ...page, items: page.items.map(callFromApi) };
 }
 
 // cmr-be #851, handoff en-vivo-por-llamada: one row per CALL, not per extension — two simultaneous
