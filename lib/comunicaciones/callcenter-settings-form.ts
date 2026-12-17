@@ -38,18 +38,22 @@ export function isValidMinCallsForRate(n: number): boolean {
   return Number.isInteger(n) && n >= 1 && n <= 1000;
 }
 
+// cmr-be be#910: minutes after a call within which an appointment of the caller counts as booked by it,
+// 1..120, default 10.
+export function isValidBookingWindowMinutes(n: number): boolean {
+  return Number.isInteger(n) && n >= 1 && n <= 120;
+}
+
 /**
- * Which center's settings the panel shows. The settings are still kept per center until cmr-be
- * callcenter-redesign PR 2 makes them one set for the whole call center (then this goes); the lines
- * are already one list. A center picked on the panel wins, then the working center, then the first.
+ * «Who gets the "phone system silent" alert»: one center's staff, or nobody (`alertCenterId: null`).
+ * A select cannot hold null or "", so «nobody» is this sentinel on screen and null on the wire.
  */
-export function settingsCenter(
-  centers: readonly { id: string }[],
-  working: string | null,
-  picked: string | null,
-): string | null {
-  const has = (id: string | null) => !!id && centers.some((c) => c.id === id);
-  if (has(picked)) return picked;
-  if (has(working)) return working;
-  return centers[0]?.id ?? null;
+export const NO_ALERT_CENTER = "none";
+
+export function alertCenterChoice(alertCenterId: string | null): string {
+  return alertCenterId ?? NO_ALERT_CENTER;
+}
+
+export function alertCenterFromChoice(choice: string): string | null {
+  return choice === NO_ALERT_CENTER ? null : choice;
 }

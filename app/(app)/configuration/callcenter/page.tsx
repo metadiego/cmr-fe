@@ -13,19 +13,22 @@ import {
   getCallcenterSettings,
   updateCallcenterSettings,
   type CallcenterChannel,
+  type CallcenterSettings,
 } from "@/lib/api/callcenter"
 import {
   isValidDayRange,
   isValidHHMM,
   isValidLagAlertMinutes,
   isValidMinCallsForRate,
-  settingsCenter,
+  isValidBookingWindowMinutes,
+  alertCenterChoice,
+  alertCenterFromChoice,
+  NO_ALERT_CENTER,
   WEEKDAYS,
 } from "@/lib/comunicaciones/callcenter-settings-form"
 import { getMyCentros, type Centro } from "@/lib/api/centers"
 import { shortCenterNames } from "@/lib/centers/short-names"
-import { getActiveCentro } from "@/lib/tenant"
-import { toastError } from "@/lib/api/errors"
+import { apiErrorLabel, toastError } from "@/lib/api/errors"
 import { missingFields } from "@/lib/forms/missing"
 import { useResource } from "@/hooks/use-resource"
 import { ConfigGuard } from "@/components/configuracion/config-guard"
@@ -40,7 +43,6 @@ import { PageContainer, PageHeader } from "@/components/ui/page"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
-import { SegmentedControl } from "@/components/kit/segmented-control"
 import {
   Select,
   SelectContent,
@@ -56,9 +58,8 @@ import { useSubmit } from "@/components/kit/use-submit"
 
 // Admin for the Call Center's own catalogue (cmr-be #717/#718, handoff-callcenter-en-comunicaciones):
 // which number belongs to which marketing channel, and the hours/lag-alert threshold the dashboard's
-// push-health banner uses. One call center (cmr-be docs/specs/callcenter-redesign.md §2): the lines are
-// one list, with no center to pick. The settings are still kept per center until cmr-be
-// callcenter-redesign PR 2 makes them one set; until then the settings panel says which center it shows.
+// push-health banner uses. One call center (cmr-be docs/specs/callcenter-redesign.md §2, be#910): the
+// lines are one list and the settings one set, with no center to pick.
 export default function CallcenterConfigPage() {
   const t = useTranslations("callcenterConfig")
 
@@ -288,98 +289,40 @@ function ChannelFormSheet({
 
 function SettingsPanel() {
   const t = useTranslations("callcenterConfig")
+  const tRoot = useTranslations()
+  const { state, refresh } = useResource(() => getCallcenterSettings(), [])
+  // Only to name the centers in «who gets the alert»; the settings themselves have no center.
   const centers = useResource<Centro[]>(() => getMyCentros(), [])
-  const [picked, setPicked] = React.useState<string | null>(null)
-  const list = centers.state.kind === "ok" ? centers.state.data : []
-  const center = settingsCenter(list, getActiveCentro(), picked)
 
   return (
-    <Panel
-      title={t("settingsTitle")}
-      actions={
-        list.length > 1 && center ? (
-          <CenterChoice centers={list} value={center} onChange={setPicked} />
-        ) : null
-      }
-    >
-      {centers.state.kind === "loading" && <LoadingPanel rows={3} />}
-      {centers.state.kind === "fail" && (
+    <Panel title={t("settingsTitle")}>
+      {(state.kind === "loading" || centers.state.kind === "loading") && (
+        <LoadingPanel rows={3} />
+      )}
+      {state.kind === "fail" && (
+        <ErrorState message={apiErrorLabel(state.error, tRoot)} />
+      )}
+      {state.kind === "ok" && centers.state.kind === "fail" && (
         <ErrorState message={centers.state.message} />
       )}
-      {centers.state.kind === "ok" && !center && (
-        <EmptyState>{t("sinCentro")}</EmptyState>
+      {state.kind === "ok" && centers.state.kind === "ok" && (
+        <SettingsForm
+          settings={state.data}
+          centers={centers.state.data}
+          onSaved={refresh}
+        />
       )}
-      {center && <CenterSettings key={center} center={center} />}
     </Panel>
   )
 }
 
-/** Which center's settings the panel shows (kept per center until cmr-be callcenter-redesign PR 2). */
-function CenterChoice({
-  centers,
-  value,
-  onChange,
-}: {
-  centers: readonly Centro[]
-  value: string
-  onChange: (id: string) => void
-}) {
-  const t = useTranslations("callcenterConfig")
-  const names = shortCenterNames(centers.map((c) => c.name))
-  const options = centers.map((c, i) => ({ value: c.id, label: names[i] }))
-  if (options.length <= 3)
-    return (
-      <SegmentedControl
-        options={options}
-        value={value}
-        onChange={onChange}
-        ariaLabel={t("settingsCenter")}
-        className="w-auto"
-      />
-    )
-  return (
-    <Select value={value} onValueChange={onChange}>
-      <SelectTrigger className="h-8 w-44" aria-label={t("settingsCenter")}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {options.map((o) => (
-          <SelectItem key={o.value} value={o.value}>
-            {o.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  )
-}
-
-function CenterSettings({ center }: { center: string }) {
-  const { state, refresh } = useResource(
-    () => getCallcenterSettings(center),
-    [center]
-  )
-
-  if (state.kind === "loading") return <LoadingPanel rows={3} />
-  if (state.kind === "fail") return <ErrorState message={state.message} />
-  if (state.kind !== "ok") return null
-
-  return (
-    <SettingsForm centro={center} settings={state.data} onSaved={refresh} />
-  )
-}
-
 function SettingsForm({
-  centro,
   settings,
+  centers,
   onSaved,
 }: {
-  centro: string
-  settings: {
-    timeZone: string
-    hours: { days: number[]; start: string; end: string }
-    lagAlertMinutes: number
-    minCallsForRate: number
-  }
+  settings: CallcenterSettings
+  centers: readonly Centro[]
   onSaved: () => void
 }) {
   const t = useTranslations("callcenterConfig")
@@ -393,6 +336,12 @@ function SettingsForm({
     String(settings.minCallsForRate)
   )
   const [timeZone, setTimeZone] = React.useState(settings.timeZone)
+  const [alertChoice, setAlertChoice] = React.useState(
+    alertCenterChoice(settings.alertCenterId)
+  )
+  const [bookingWindowMinutes, setBookingWindowMinutes] = React.useState(
+    String(settings.bookingWindowMinutes)
+  )
 
   function toggleDay(d: number) {
     setDays((ds) =>
@@ -404,6 +353,7 @@ function SettingsForm({
 
   const lagN = Number(lagAlertMinutes)
   const minCallsN = Number(minCallsForRate)
+  const bookingWindowN = Number(bookingWindowMinutes)
   const missing = missingFields([
     [t("hours"), days.length > 0],
     [t("timeZone"), !!timeZone.trim()],
@@ -411,22 +361,38 @@ function SettingsForm({
   const invalidRange = !isValidDayRange(start, end)
   const invalidLag = !isValidLagAlertMinutes(lagN)
   const invalidMinCalls = !isValidMinCallsForRate(minCallsN)
+  const invalidBookingWindow = !isValidBookingWindowMinutes(bookingWindowN)
   const reason = invalidRange
     ? t("rangeInvalid")
     : invalidLag
       ? t("lagInvalid")
       : invalidMinCalls
         ? t("minCallsForRateInvalid")
-        : null
-  const blocked = invalidRange || invalidLag || invalidMinCalls
+        : invalidBookingWindow
+          ? t("bookingWindowMinutesInvalid")
+          : null
+  const blocked =
+    invalidRange || invalidLag || invalidMinCalls || invalidBookingWindow
+
+  // A saved alert center the person cannot see (not one of theirs) stays selectable as itself, so
+  // saving the other fields never changes who gets the alert behind their back.
+  const names = shortCenterNames(centers.map((c) => c.name))
+  const alertOptions = [
+    { value: NO_ALERT_CENTER, label: t("alertCenterNobody") },
+    ...centers.map((c, i) => ({ value: c.id, label: names[i] })),
+  ]
+  if (!alertOptions.some((o) => o.value === alertChoice))
+    alertOptions.push({ value: alertChoice, label: t("alertCenterOther") })
 
   const { submitting, submit } = useSubmit(
     async () => {
-      await updateCallcenterSettings(centro, {
+      await updateCallcenterSettings({
         hours: { days, start, end },
         lagAlertMinutes: lagN,
         minCallsForRate: minCallsN,
         timeZone: timeZone.trim(),
+        alertCenterId: alertCenterFromChoice(alertChoice),
+        bookingWindowMinutes: bookingWindowN,
       })
     },
     { successMessage: t("settingsSaved"), onSuccess: onSaved }
@@ -510,6 +476,41 @@ function SettingsForm({
           value={minCallsForRate}
           aria-invalid={invalidMinCalls}
           onChange={(e) => setMinCallsForRate(e.target.value)}
+        />
+      </Field>
+
+      <Field
+        label={t("alertCenter")}
+        htmlFor="cc-alert-center"
+        hint={t("alertCenterHint")}
+      >
+        <Select value={alertChoice} onValueChange={setAlertChoice}>
+          <SelectTrigger id="cc-alert-center" className="w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {alertOptions.map((o) => (
+              <SelectItem key={o.value} value={o.value}>
+                {o.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Field>
+
+      <Field
+        label={t("bookingWindowMinutes")}
+        htmlFor="cc-booking-window"
+        hint={t("bookingWindowMinutesHint")}
+      >
+        <Input
+          id="cc-booking-window"
+          type="number"
+          min={1}
+          max={120}
+          value={bookingWindowMinutes}
+          aria-invalid={invalidBookingWindow}
+          onChange={(e) => setBookingWindowMinutes(e.target.value)}
         />
       </Field>
 
