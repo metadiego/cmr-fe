@@ -230,3 +230,11 @@ test("dropPastTimes counts what it dropped (today with nothing left vs closed)",
   assert.equal(d.slots.length, 0);
   assert.equal(d.droppedPast, 2);
 });
+
+test("fromServiceAvailability carries the new engine's warnings, and only when there are some", () => {
+  const base: Availability = { configured: true, minutes: 30, slots: [{ time: "07:00", fits: true, freeStations: 1 }] };
+  assert.equal("engineWarnings" in fromServiceAvailability("2026-11-10", base)!, false);
+  assert.equal("engineWarnings" in fromServiceAvailability("2026-11-10", { ...base, engineWarnings: [] })!, false);
+  const w = [{ warning: "whoAttendsNotDecided" as const }];
+  assert.deepEqual(fromServiceAvailability("2026-11-10", { ...base, engineWarnings: w })!.engineWarnings, w);
+});

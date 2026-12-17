@@ -588,6 +588,114 @@
         "partnersGivenDefaultMax": "{therapies} got a max of 2 at once; check it.",
         "empty": "This center has no active therapies."
       }
+    },
+    "tabEngine": "Engine",
+    "engineWarning": {
+      "whoAttendsNotDecided": "This service has no decision on who attends it.",
+      "needNotCheckable": "Nobody holds {functions}: who attends cannot be checked."
+    },
+    "comparison": {
+      "running": "A comparison is already running in this center.",
+      "kind": {
+        "a": "The new one allows more: the recipe lets one person serve several patients at once (the current one said «no staff»).",
+        "b": "The new one says «no staff» where the current one fit: the recipe asks for a named person.",
+        "c": "The new one allows more in the pool: a patient has 2 or more sessions in that pool at that time (they count once).",
+        "d": "The new one is stricter: the service had lines with different minutes.",
+        "e": "The current one refused by «max per patient», a rule the new one does not have.",
+        "f": "The new one is stricter: the recipe needs 2 or more things at once.",
+        "g": "Both refuse, for different reasons: the service had 2 or more lines.",
+        "h": "A joined leg longer than its stop lengthens the chain (trains only).",
+        "i": "A stepped leg's pool is counted from its step (trains only).",
+        "surprise": "Surprise: nothing explains it. Look at it and fix the data before switching."
+      },
+      "kindShort": {
+        "a": "(a) more staff",
+        "b": "(b) named person",
+        "c": "(c) same patient",
+        "d": "(d) different minutes",
+        "e": "(e) max per patient",
+        "f": "(f) several needs",
+        "g": "(g) several lines",
+        "h": "(h) joined train",
+        "i": "(i) stepped train",
+        "surprise": "Surprise"
+      },
+      "decidedBy": {
+        "pool": "Spot pool",
+        "team": "Staff",
+        "patient": "Patient",
+        "window": "Time window",
+        "maxPerPatient": "Max per patient",
+        "time": "Time",
+        "count": "Only the free count differs",
+        "configuration": "Configuration (one engine has no judge)"
+      },
+      "status": {
+        "running": "Running",
+        "done": "Done",
+        "failed": "Failed",
+        "interrupted": "Interrupted"
+      }
+    },
+    "engineScreen": {
+      "enginesTitle": "Availability engine per center",
+      "enginesDescription": "Each center uses the current engine (resources) or the new one (recipes). Going back to the current one is immediate.",
+      "colCenter": "Center",
+      "colEngine": "Engine",
+      "colActions": "Actions",
+      "engine": {
+        "old": "Current (resources)",
+        "new": "New (recipes)"
+      },
+      "toNew": "Switch to new",
+      "toOld": "Back to current",
+      "toOldTitle": "Put {center} back on the current engine?",
+      "toOldBody": "It is immediate: availability comes from the resources again.",
+      "switched": "{center}: {engine}.",
+      "noCenters": "There are no active centers you can see.",
+      "runsTitle": "Comparisons of {center}",
+      "runsDescription": "Both engines over the real bookings of the coming days. What matters are the surprises.",
+      "days": "Days",
+      "start": "Compare",
+      "started": "Comparison started.",
+      "noRuns": "This center has no comparisons yet.",
+      "colStarted": "Started",
+      "colRange": "Days",
+      "colStatus": "Status",
+      "colDifferences": "Differences",
+      "colExpected": "Expected",
+      "colSurprises": "Surprises",
+      "open": "Open report",
+      "readOnlyCompare": "Seeing and starting comparisons needs the resources.engine.compare permission.",
+      "reportTitle": "Report from {from} to {to}",
+      "close": "Close report",
+      "totalsDifferences": "Differences",
+      "totalsExpected": "Expected",
+      "totalsSurprises": "Surprises",
+      "totalsWithWarnings": "With warnings",
+      "notExercisedPatient": "This comparison does not exercise the patient check (it judges without a patient).",
+      "runFailed": "The comparison failed: {error}",
+      "runRunning": "The comparison is still running; the report shows when it ends.",
+      "groupsTitle": "Groups (surprises first)",
+      "colKind": "Kind",
+      "colDecidedBy": "Decided by",
+      "colCount": "Count",
+      "colServices": "Services",
+      "noDifferences": "Both engines agree on everything compared.",
+      "differencesTitle": "Differences",
+      "filterKind": "Kind",
+      "filterDecidedBy": "Decided by",
+      "filterService": "Service",
+      "all": "All",
+      "colWhen": "Day and time",
+      "colService": "Service",
+      "colOld": "Current",
+      "colNew": "New",
+      "fits": "Fits ({n} free)",
+      "fitsNoCount": "Fits",
+      "noJudge": "Not configured",
+      "wholeService": "Whole service",
+      "noRowsForFilter": "No difference with these filters."
     }
   },
   "therapies": {
@@ -1131,7 +1239,8 @@
       "cash_close_enabled": "Show «Process close»",
       "inventory_backdate": "Backdated inventory adjustments",
       "desk_unconfirmed_lookahead_days": "Days ahead of unconfirmed appointments in the desk finder (0 = today only)",
-      "self_check_in": "Patient self check-in (daily QR)"
+      "self_check_in": "Patient self check-in (daily QR)",
+      "agenda_availability_engine": "Therapy availability engine"
     },
     "agendaRules": {
       "title": "What blocks booking",
@@ -1356,7 +1465,8 @@
       "staffAbsence": "Doctor's absence",
       "unknown": "Another schedule rule",
       "windowCapacity": "Time-window capacity",
-      "reservedForNewPatients": "Stations held for new patients"
+      "reservedForNewPatients": "Stations held for new patients",
+      "patientOverlap": "The patient already has another therapy at that time"
     },
     "showOffStepStarts": "Show times off the start step"
   },
@@ -7353,7 +7463,8 @@
       "portfolioTransfer": "Change the patient's operator",
       "openNewPatientVial": "Open the patient's new vial",
       "calendarAbsenceUnblock": "Take the absence off the agenda",
-      "togetherRemove": "Remove therapies received together"
+      "togetherRemove": "Remove therapies received together",
+      "engineSwitch": "Switch the center to the new availability engine"
     },
     "effect": {
       "returnsPackageSession": "Returns the session to the package",
@@ -7385,6 +7496,12 @@
       "default": "default",
       "saved": "Saved",
       "noPermission": "You do not have permission to configure confirmations."
+    },
+    "engineSwitch": {
+      "neverCompared": "This center was never compared. Switch to the new engine anyway?",
+      "notFinished": "The latest comparison did not finish, so its surprises are unknown.",
+      "surprises": "The latest comparison gave {n} surprises. Switch to the new engine?",
+      "openRun": "See that comparison"
     }
   },
   "changeLog": {

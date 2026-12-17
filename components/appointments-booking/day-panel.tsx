@@ -69,6 +69,7 @@ export function DayPanel({
 }) {
   const t = useTranslations("appointmentsBooking.day");
   const tb = useTranslations("appointmentsBooking");
+  const tRoot = useTranslations();
   const format = useFormatter();
   const d = date ? parseDayUTC(date) : null;
 
@@ -125,6 +126,12 @@ export function DayPanel({
         </div>
       </div>
 
+      {/* New availability engine only (cmr-be #919): what it cannot check for this service. A notice, never a block. */}
+      {!closedLabel && day && day !== "error" && day.engineWarnings?.map((w, i) => (
+        <p key={i} role="note" className="rounded-md bg-warning/15 px-2.5 py-1.5 text-xs text-warning-foreground">
+          {tRoot(`resources.engineWarning.${w.warning}`, { functions: (w.functions ?? []).join(" + ") })}
+        </p>
+      ))}
       {closedLabel ? (
         <EmptyState title={closedLabel} />
       ) : day === undefined ? (

@@ -64315,6 +64315,638 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/recursos/motor": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The availability engine of every center the caller reads with resources.read, narrowed by centerIds: { centerId, engine ('old' | 'new') }[]. A center that never set it is 'old'.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/motor`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityEngineController_list[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/engine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The availability engine of every center the caller reads with resources.read, narrowed by centerIds: { centerId, engine ('old' | 'new') }[]. A center that never set it is 'old'.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/engine`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityEngineController_list[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/motor": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The availability engine of every center the caller reads with resources.read, narrowed by centerIds: { centerId, engine ('old' | 'new') }[]. A center that never set it is 'old'. */
+        get: operations["AvailabilityEngineController_list[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/engine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The availability engine of every center the caller reads with resources.read, narrowed by centerIds: { centerId, engine ('old' | 'new') }[]. A center that never set it is 'old'. */
+        get: operations["AvailabilityEngineController_list[3]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/motor/{centerId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Sets a center's availability engine { engine: 'old' | 'new' } (resources.engine.switch in THAT center, else 403; 404 for an unknown center). Only agenda.availabilityEngine of the center's preferences changes. Switching to 'new' is guarded: 428 ACTION_REQUIRES_CONFIRMATION with params { centerId, latestRunId, surprises } (the center's latest comparison run and its surprise count; null when it never ran, surprises null while it is not done) until repeated with X-Confirm-Action: resources.engine.switch. Switching to 'old' never asks.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/motor/{centerId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AvailabilityEngineController_set[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/engine/{centerId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Sets a center's availability engine { engine: 'old' | 'new' } (resources.engine.switch in THAT center, else 403; 404 for an unknown center). Only agenda.availabilityEngine of the center's preferences changes. Switching to 'new' is guarded: 428 ACTION_REQUIRES_CONFIRMATION with params { centerId, latestRunId, surprises } (the center's latest comparison run and its surprise count; null when it never ran, surprises null while it is not done) until repeated with X-Confirm-Action: resources.engine.switch. Switching to 'old' never asks.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/engine/{centerId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AvailabilityEngineController_set[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/motor/{centerId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Sets a center's availability engine { engine: 'old' | 'new' } (resources.engine.switch in THAT center, else 403; 404 for an unknown center). Only agenda.availabilityEngine of the center's preferences changes. Switching to 'new' is guarded: 428 ACTION_REQUIRES_CONFIRMATION with params { centerId, latestRunId, surprises } (the center's latest comparison run and its surprise count; null when it never ran, surprises null while it is not done) until repeated with X-Confirm-Action: resources.engine.switch. Switching to 'old' never asks. */
+        put: operations["AvailabilityEngineController_set[2]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/engine/{centerId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Sets a center's availability engine { engine: 'old' | 'new' } (resources.engine.switch in THAT center, else 403; 404 for an unknown center). Only agenda.availabilityEngine of the center's preferences changes. Switching to 'new' is guarded: 428 ACTION_REQUIRES_CONFIRMATION with params { centerId, latestRunId, surprises } (the center's latest comparison run and its surprise count; null when it never ran, surprises null while it is not done) until repeated with X-Confirm-Action: resources.engine.switch. Switching to 'old' never asks. */
+        put: operations["AvailabilityEngineController_set[3]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/motor/comparaciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The comparison runs of every center the caller reads with resources.engine.compare (narrowed by centerIds), newest first: { id, clinicId, fromDate, toDate, status ('running' | 'done' | 'failed' | 'interrupted': running for over 60 min), startedAt, finishedAt, startedBy, services, startsJudged, differences, expected, surprises, error }.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/motor/comparaciones`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityEngineController_listComparisons[0]_v1"];
+        put?: never;
+        /**
+         * Starts a comparison of the old and the new engine over the next `days` (1 to 14, default 14) for each center in centerIds (resources.engine.compare in each, else 403 and none starts), else the session's center. 202 with the created runs (status running); the job runs after the answer. 409 COMPARISON_RUNNING when a center already has a run going. Only the 5 latest runs of a center are kept.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/motor/comparaciones`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["AvailabilityEngineController_startComparison[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/motor/comparisons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The comparison runs of every center the caller reads with resources.engine.compare (narrowed by centerIds), newest first: { id, clinicId, fromDate, toDate, status ('running' | 'done' | 'failed' | 'interrupted': running for over 60 min), startedAt, finishedAt, startedBy, services, startsJudged, differences, expected, surprises, error }.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/motor/comparisons`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityEngineController_listComparisons[1]_v1"];
+        put?: never;
+        /**
+         * Starts a comparison of the old and the new engine over the next `days` (1 to 14, default 14) for each center in centerIds (resources.engine.compare in each, else 403 and none starts), else the session's center. 202 with the created runs (status running); the job runs after the answer. 409 COMPARISON_RUNNING when a center already has a run going. Only the 5 latest runs of a center are kept.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/motor/comparisons`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["AvailabilityEngineController_startComparison[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/engine/comparaciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The comparison runs of every center the caller reads with resources.engine.compare (narrowed by centerIds), newest first: { id, clinicId, fromDate, toDate, status ('running' | 'done' | 'failed' | 'interrupted': running for over 60 min), startedAt, finishedAt, startedBy, services, startsJudged, differences, expected, surprises, error }.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/engine/comparaciones`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityEngineController_listComparisons[2]_v1"];
+        put?: never;
+        /**
+         * Starts a comparison of the old and the new engine over the next `days` (1 to 14, default 14) for each center in centerIds (resources.engine.compare in each, else 403 and none starts), else the session's center. 202 with the created runs (status running); the job runs after the answer. 409 COMPARISON_RUNNING when a center already has a run going. Only the 5 latest runs of a center are kept.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/engine/comparaciones`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["AvailabilityEngineController_startComparison[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/engine/comparisons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The comparison runs of every center the caller reads with resources.engine.compare (narrowed by centerIds), newest first: { id, clinicId, fromDate, toDate, status ('running' | 'done' | 'failed' | 'interrupted': running for over 60 min), startedAt, finishedAt, startedBy, services, startsJudged, differences, expected, surprises, error }.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/engine/comparisons`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityEngineController_listComparisons[3]_v1"];
+        put?: never;
+        /**
+         * Starts a comparison of the old and the new engine over the next `days` (1 to 14, default 14) for each center in centerIds (resources.engine.compare in each, else 403 and none starts), else the session's center. 202 with the created runs (status running); the job runs after the answer. 409 COMPARISON_RUNNING when a center already has a run going. Only the 5 latest runs of a center are kept.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/engine/comparisons`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["AvailabilityEngineController_startComparison[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/motor/comparaciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The comparison runs of every center the caller reads with resources.engine.compare (narrowed by centerIds), newest first: { id, clinicId, fromDate, toDate, status ('running' | 'done' | 'failed' | 'interrupted': running for over 60 min), startedAt, finishedAt, startedBy, services, startsJudged, differences, expected, surprises, error }. */
+        get: operations["AvailabilityEngineController_listComparisons[4]_v2"];
+        put?: never;
+        /** Starts a comparison of the old and the new engine over the next `days` (1 to 14, default 14) for each center in centerIds (resources.engine.compare in each, else 403 and none starts), else the session's center. 202 with the created runs (status running); the job runs after the answer. 409 COMPARISON_RUNNING when a center already has a run going. Only the 5 latest runs of a center are kept. */
+        post: operations["AvailabilityEngineController_startComparison[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/motor/comparisons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The comparison runs of every center the caller reads with resources.engine.compare (narrowed by centerIds), newest first: { id, clinicId, fromDate, toDate, status ('running' | 'done' | 'failed' | 'interrupted': running for over 60 min), startedAt, finishedAt, startedBy, services, startsJudged, differences, expected, surprises, error }. */
+        get: operations["AvailabilityEngineController_listComparisons[5]_v2"];
+        put?: never;
+        /** Starts a comparison of the old and the new engine over the next `days` (1 to 14, default 14) for each center in centerIds (resources.engine.compare in each, else 403 and none starts), else the session's center. 202 with the created runs (status running); the job runs after the answer. 409 COMPARISON_RUNNING when a center already has a run going. Only the 5 latest runs of a center are kept. */
+        post: operations["AvailabilityEngineController_startComparison[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/engine/comparaciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The comparison runs of every center the caller reads with resources.engine.compare (narrowed by centerIds), newest first: { id, clinicId, fromDate, toDate, status ('running' | 'done' | 'failed' | 'interrupted': running for over 60 min), startedAt, finishedAt, startedBy, services, startsJudged, differences, expected, surprises, error }. */
+        get: operations["AvailabilityEngineController_listComparisons[6]_v2"];
+        put?: never;
+        /** Starts a comparison of the old and the new engine over the next `days` (1 to 14, default 14) for each center in centerIds (resources.engine.compare in each, else 403 and none starts), else the session's center. 202 with the created runs (status running); the job runs after the answer. 409 COMPARISON_RUNNING when a center already has a run going. Only the 5 latest runs of a center are kept. */
+        post: operations["AvailabilityEngineController_startComparison[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/engine/comparisons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The comparison runs of every center the caller reads with resources.engine.compare (narrowed by centerIds), newest first: { id, clinicId, fromDate, toDate, status ('running' | 'done' | 'failed' | 'interrupted': running for over 60 min), startedAt, finishedAt, startedBy, services, startsJudged, differences, expected, surprises, error }. */
+        get: operations["AvailabilityEngineController_listComparisons[7]_v2"];
+        put?: never;
+        /** Starts a comparison of the old and the new engine over the next `days` (1 to 14, default 14) for each center in centerIds (resources.engine.compare in each, else 403 and none starts), else the session's center. 202 with the created runs (status running); the job runs after the answer. 409 COMPARISON_RUNNING when a center already has a run going. Only the 5 latest runs of a center are kept. */
+        post: operations["AvailabilityEngineController_startComparison[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/motor/comparaciones/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The report of one run: { run, totals { differences, expected, surprises, withWarnings }, groups [{ expectedKind (null = surprise), decidedBy, count, services [{ serviceId, serviceSlug, count }], samples (5 at most) }] surprises first, notExercised: ['patient'] }. 404 for a run of a center the caller does not read.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/motor/comparaciones/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityEngineController_comparisonReport[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/motor/comparisons/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The report of one run: { run, totals { differences, expected, surprises, withWarnings }, groups [{ expectedKind (null = surprise), decidedBy, count, services [{ serviceId, serviceSlug, count }], samples (5 at most) }] surprises first, notExercised: ['patient'] }. 404 for a run of a center the caller does not read.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/motor/comparisons/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityEngineController_comparisonReport[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/engine/comparaciones/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The report of one run: { run, totals { differences, expected, surprises, withWarnings }, groups [{ expectedKind (null = surprise), decidedBy, count, services [{ serviceId, serviceSlug, count }], samples (5 at most) }] surprises first, notExercised: ['patient'] }. 404 for a run of a center the caller does not read.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/engine/comparaciones/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityEngineController_comparisonReport[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/engine/comparisons/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The report of one run: { run, totals { differences, expected, surprises, withWarnings }, groups [{ expectedKind (null = surprise), decidedBy, count, services [{ serviceId, serviceSlug, count }], samples (5 at most) }] surprises first, notExercised: ['patient'] }. 404 for a run of a center the caller does not read.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/engine/comparisons/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityEngineController_comparisonReport[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/motor/comparaciones/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The report of one run: { run, totals { differences, expected, surprises, withWarnings }, groups [{ expectedKind (null = surprise), decidedBy, count, services [{ serviceId, serviceSlug, count }], samples (5 at most) }] surprises first, notExercised: ['patient'] }. 404 for a run of a center the caller does not read. */
+        get: operations["AvailabilityEngineController_comparisonReport[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/motor/comparisons/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The report of one run: { run, totals { differences, expected, surprises, withWarnings }, groups [{ expectedKind (null = surprise), decidedBy, count, services [{ serviceId, serviceSlug, count }], samples (5 at most) }] surprises first, notExercised: ['patient'] }. 404 for a run of a center the caller does not read. */
+        get: operations["AvailabilityEngineController_comparisonReport[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/engine/comparaciones/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The report of one run: { run, totals { differences, expected, surprises, withWarnings }, groups [{ expectedKind (null = surprise), decidedBy, count, services [{ serviceId, serviceSlug, count }], samples (5 at most) }] surprises first, notExercised: ['patient'] }. 404 for a run of a center the caller does not read. */
+        get: operations["AvailabilityEngineController_comparisonReport[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/engine/comparisons/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The report of one run: { run, totals { differences, expected, surprises, withWarnings }, groups [{ expectedKind (null = surprise), decidedBy, count, services [{ serviceId, serviceSlug, count }], samples (5 at most) }] surprises first, notExercised: ['patient'] }. 404 for a run of a center the caller does not read. */
+        get: operations["AvailabilityEngineController_comparisonReport[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/motor/comparaciones/{id}/diferencias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/motor/comparaciones/{id}/diferencias`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityEngineController_comparisonDifferences[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/motor/comparisons/{id}/differences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/motor/comparisons/{id}/differences`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityEngineController_comparisonDifferences[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/engine/comparaciones/{id}/diferencias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/engine/comparaciones/{id}/diferencias`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityEngineController_comparisonDifferences[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/engine/comparisons/{id}/differences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/engine/comparisons/{id}/differences`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityEngineController_comparisonDifferences[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/motor/comparaciones/{id}/diferencias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read. */
+        get: operations["AvailabilityEngineController_comparisonDifferences[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/motor/comparisons/{id}/differences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read. */
+        get: operations["AvailabilityEngineController_comparisonDifferences[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/engine/comparaciones/{id}/diferencias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read. */
+        get: operations["AvailabilityEngineController_comparisonDifferences[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/engine/comparisons/{id}/differences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read. */
+        get: operations["AvailabilityEngineController_comparisonDifferences[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/listas-del-dia/visor/{surface}": {
         parameters: {
             query?: never;
@@ -89076,7 +89708,7 @@ export interface components {
              *       "holiday"
              *     ]
              */
-            blockingRules: ("capacity" | "closing" | "startStep" | "maxPerPatient" | "holiday" | "staffAbsence" | "windowCapacity" | "reservedForNewPatients")[];
+            blockingRules: ("capacity" | "closing" | "startStep" | "maxPerPatient" | "patientOverlap" | "holiday" | "staffAbsence" | "windowCapacity" | "reservedForNewPatients")[];
             /** @description Whether the availability views (grid, train, day overview) list the starts off a service's start step, marked fits:false + therapies.notAStartTime + selectable. Default false (hidden). A booking at such a time books with the startStep warning either way. Left out = it keeps its value. */
             showOffStepStarts?: boolean;
         };
@@ -92768,6 +93400,45 @@ export interface components {
              * @example 2
              */
             maxAtOnce: number | null;
+        };
+        PutAvailabilityEngineDto: {
+            /**
+             * @description The center's availability engine: 'old' (resources and lines) or 'new' (spot pools and recipes).
+             * @enum {string}
+             */
+            engine: "old" | "new";
+        };
+        StartComparisonDto: {
+            /** @description Centers to compare, one run each (resources.engine.compare needed in each); without it, the session's center. */
+            centerIds?: string[];
+            /**
+             * @description How many days from today each run judges.
+             * @default 14
+             */
+            days?: number;
+        };
+        AvailabilityComparisonRunEntity: {
+            clinicRef?: Record<string, never>;
+            fromDate: string;
+            toDate: string;
+            status: string;
+            /** Format: date-time */
+            startedAt: string;
+            /** Format: date-time */
+            finishedAt: string | null;
+            startedBy: string | null;
+            services: number;
+            startsJudged: number;
+            differences: number;
+            expected: number;
+            surprises: number;
+            error: string | null;
+            id: string;
+            clinicId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
         };
         DeskListSurfaceDto: {
             /** @description Se ve en esa pantalla en este centro. / Shown on that screen in this center. */
@@ -188213,6 +188884,978 @@ export interface operations {
                 content: {
                     "application/json": Record<string, never>;
                 };
+            };
+        };
+    };
+    "AvailabilityEngineController_list[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_list[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_list[2]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_list[3]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_set[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                centerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutAvailabilityEngineDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_set[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                centerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutAvailabilityEngineDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_set[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                centerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutAvailabilityEngineDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_set[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                centerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutAvailabilityEngineDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_listComparisons[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_startComparison[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartComparisonDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AvailabilityComparisonRunEntity"][];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_listComparisons[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_startComparison[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartComparisonDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AvailabilityComparisonRunEntity"][];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_listComparisons[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_startComparison[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartComparisonDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AvailabilityComparisonRunEntity"][];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_listComparisons[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_startComparison[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartComparisonDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AvailabilityComparisonRunEntity"][];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_listComparisons[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_startComparison[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartComparisonDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AvailabilityComparisonRunEntity"][];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_listComparisons[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_startComparison[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartComparisonDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AvailabilityComparisonRunEntity"][];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_listComparisons[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_startComparison[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartComparisonDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AvailabilityComparisonRunEntity"][];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_listComparisons[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_startComparison[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartComparisonDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AvailabilityComparisonRunEntity"][];
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonReport[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonReport[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonReport[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonReport[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonReport[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonReport[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonReport[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonReport[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonDifferences[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
+                /** @description Only the differences of this service. */
+                serviceId?: string;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonDifferences[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
+                /** @description Only the differences of this service. */
+                serviceId?: string;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonDifferences[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
+                /** @description Only the differences of this service. */
+                serviceId?: string;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonDifferences[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
+                /** @description Only the differences of this service. */
+                serviceId?: string;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonDifferences[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
+                /** @description Only the differences of this service. */
+                serviceId?: string;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonDifferences[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
+                /** @description Only the differences of this service. */
+                serviceId?: string;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonDifferences[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
+                /** @description Only the differences of this service. */
+                serviceId?: string;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AvailabilityEngineController_comparisonDifferences[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
+                /** @description Only the differences of this service. */
+                serviceId?: string;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
