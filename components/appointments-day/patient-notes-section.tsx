@@ -20,7 +20,6 @@ import { ErrorState } from "@/components/kit/panel"
 import { useSubmit } from "@/components/kit/use-submit"
 import { useCanInCenter } from "@/hooks/use-can-in-center"
 import { useResource } from "@/hooks/use-resource"
-import type { DayListRow } from "@/lib/api/appointments-day"
 import { addPatientNote, listPatientNotes } from "@/lib/api/patient-notes"
 import { getVisitNotes } from "@/lib/api/record-notes"
 import { parseDayUTC } from "@/lib/format/fecha"
@@ -43,23 +42,44 @@ import { cn } from "@/lib/utils"
 
 const WRITE_PERMISSION = "patients.notes.write"
 
+/** The visit the notes are read from: a Citas day row, or any appointment/session of the patient. */
+export type NotesTarget = {
+  kind: "medical" | "service"
+  id: string
+  centerId: string
+  patient: { id: string }
+}
+
 // The Citas patient dialog's notes (owner, 01-dic-2026): the PATIENT's notes (cmr-be #792), each with
 // who wrote it and when, optionally about one visit. A new note is about the row's visit by default;
 // unticked, it is a general note. The old per-visit notes (one text per appointment, no author, e.g. the
 // SMS replies) stay readable underneath, collapsed. Handoff: docs/specs/patient-notes-handoff-fe.md.
 export function PatientNotesSection({
   row,
-  visits,
+  visits = [],
+  onlyThisVisit = false,
+  onAdded,
 }: {
-  row: DayListRow
+  row: NotesTarget
   /** The dialog's visits (both kinds), to date a note linked to another visit and list old notes. */
-  visits: PanelVisit[]
+  visits?: PanelVisit[]
+  /** Only this visit's notes and reasons (the patient record's Observaciones column). */
+  onlyThisVisit?: boolean
+  onAdded?: (note: PatientNote) => void
 }) {
   const t = useTranslations("appointmentsDay.patientDialog")
   const patientId = row.patient.id
   const notesRes = useResource<PatientNote[]>(
-    () => listPatientNotes(patientId),
-    [patientId]
+    () =>
+      listPatientNotes(
+        patientId,
+        onlyThisVisit
+          ? row.kind === "medical"
+            ? { appointmentId: row.id }
+            : { sessionId: row.id }
+          : {}
+      ),
+    [patientId, onlyThisVisit, row.kind, row.id]
   )
   // Notes added here show at once, on top (the backend answers the created note).
   const [added, setAdded] = React.useState<PatientNote[]>([])
@@ -70,7 +90,13 @@ export function PatientNotesSection({
   return (
     <section className="space-y-3">
       <h3 className="text-sm font-semibold">{t("notes")}</h3>
-      <AddPatientNote row={row} onAdded={(n) => setAdded((a) => [n, ...a])} />
+      <AddPatientNote
+        row={row}
+        onAdded={(n) => {
+          setAdded((a) => [n, ...a])
+          onAdded?.(n)
+        }}
+      />
       {notesRes.state.kind === "loading" && added.length === 0 ? (
         <div className="space-y-2">
           <Skeleton className="h-10 w-full" />
@@ -101,7 +127,7 @@ function AddPatientNote({
   row,
   onAdded,
 }: {
-  row: DayListRow
+  row: NotesTarget
   onAdded: (note: PatientNote) => void
 }) {
   const t = useTranslations("appointmentsDay.patientDialog")
@@ -232,7 +258,7 @@ function OlderVisitNotes({
   row,
   visits,
 }: {
-  row: DayListRow
+  row: NotesTarget
   visits: PanelVisit[]
 }) {
   const t = useTranslations("appointmentsDay.patientDialog")

@@ -4,6 +4,7 @@ import assert from "node:assert/strict"
 import {
   PATIENT_NOTE_MAX,
   mergeNotes,
+  notesByVisit,
   noteActionKey,
   noteAuthor,
   noteContext,
@@ -114,4 +115,12 @@ test("newest first, added notes merged without duplicates", () => {
   const older = { ...base, id: "a", createdAt: "2026-12-10T10:00:00Z" }
   const newest = { ...base, id: "b", createdAt: "2026-12-17T10:00:00Z" }
   assert.deepEqual(mergeNotes([newest], [cancel, older, newest]).map((n) => n.id), ["b", "6cbe", "a"])
+})
+
+test("notesByVisit: newest note per visit and its count; general notes are left out", () => {
+  const note = { ...base, id: "n1", appointmentId: "c5c3", createdAt: "2026-12-17T09:00:00Z" }
+  const m = notesByVisit([cancel, note, { ...base, id: "g" }])
+  assert.equal(m.get("c5c3")?.latest.id, "n1")
+  assert.equal(m.get("c5c3")?.count, 2)
+  assert.equal(m.size, 1)
 })

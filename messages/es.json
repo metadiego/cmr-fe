@@ -1584,7 +1584,12 @@
       "nextPage": "Siguiente",
       "pageOf": "Página {page} de {pages}",
       "printInvoice": "Imprimir",
-      "openInvoice": "Abrir factura"
+      "openInvoice": "Abrir factura",
+      "observations": "Observaciones",
+      "notesAdd": "Agregar",
+      "notesMore": "+{n} más",
+      "notesTitle": "Observaciones · {visit}",
+      "notesOpen": "Ver y agregar observaciones"
     },
     "centerFilter": {
       "label": "Centros",

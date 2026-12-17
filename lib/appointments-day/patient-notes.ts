@@ -99,3 +99,19 @@ export function noteContext(
   if (linked === row.id) return { kind: "this" }
   return { kind: "visit", date: visitDays.get(linked) ?? null }
 }
+
+/** Per visit (appointment or session id): its newest note or reason and how many it has, for a list column. */
+export function notesByVisit(notes: PatientNote[]): Map<string, { latest: PatientNote; count: number }> {
+  const out = new Map<string, { latest: PatientNote; count: number }>()
+  for (const n of notes) {
+    const id = n.appointmentId ?? n.sessionId
+    if (!id) continue
+    const cur = out.get(id)
+    if (!cur) out.set(id, { latest: n, count: 1 })
+    else {
+      cur.count += 1
+      if (Date.parse(n.createdAt) > Date.parse(cur.latest.createdAt)) cur.latest = n
+    }
+  }
+  return out
+}

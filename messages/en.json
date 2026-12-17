@@ -1584,7 +1584,12 @@
       "nextPage": "Next",
       "pageOf": "Page {page} of {pages}",
       "printInvoice": "Print",
-      "openInvoice": "Open invoice"
+      "openInvoice": "Open invoice",
+      "observations": "Notes",
+      "notesAdd": "Add",
+      "notesMore": "+{n} more",
+      "notesTitle": "Notes · {visit}",
+      "notesOpen": "See and add notes"
     },
     "centerFilter": {
       "label": "Clinics",
