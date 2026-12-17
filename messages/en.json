@@ -8894,7 +8894,7 @@
   },
   "callcenterConfig": {
     "title": "Call Center — settings",
-    "help": "Lines by channel and the hours/threshold the lag alert uses.",
+    "help": "Lines by channel, hours and lag alert, and how long after a call an appointment counts as booked by it.",
     "channelsTitle": "Lines by channel",
     "channelsEmpty": "No lines configured yet.",
     "newChannel": "New line",

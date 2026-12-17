@@ -8894,7 +8894,7 @@
   },
   "callcenterConfig": {
     "title": "Call Center — configuración",
-    "help": "Líneas por canal y el horario/umbral que usa la alerta de atraso.",
+    "help": "Líneas por canal, horario y alerta de atraso, y cuánto tiempo después de una llamada una cita cuenta como agendada por ella.",
     "channelsTitle": "Líneas por canal",
     "channelsEmpty": "Sin líneas configuradas todavía.",
     "newChannel": "Nueva línea",
