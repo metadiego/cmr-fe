@@ -598,14 +598,15 @@
       "kind": {
         "a": "El nuevo deja más: la receta deja que una persona atienda a varios pacientes a la vez (el actual decía «sin personal»).",
         "b": "El nuevo dice «sin personal» donde el actual cabía: la receta pide a una persona concreta.",
-        "c": "El nuevo deja más en el grupo: un paciente tiene 2 o más sesiones en ese grupo a esa hora (cuentan una vez).",
+        "c": "El nuevo deja más en el grupo: un paciente tiene 2 o más sesiones en ese grupo durante la sesión (cuentan una vez).",
         "d": "El nuevo es más estricto: el servicio tenía líneas con minutos distintos.",
         "e": "El actual rechazaba por «máximo por paciente», una regla que el nuevo no tiene.",
         "f": "El nuevo es más estricto: la receta pide 2 o más cosas a la vez.",
         "g": "Los dos rechazan, con razones distintas: el servicio tenía 2 o más líneas.",
         "h": "Un tramo unido más largo que su parada alarga la cadena (solo trenes).",
         "i": "El grupo de un tramo escalonado se cuenta desde su escalón (solo trenes).",
-        "j": "El nuevo deja más por personal: un paciente con 2 o más sesiones a esa hora comparte una persona (el actual cuenta una por sesión).",
+        "j": "El nuevo deja más por personal: un paciente con 2 o más sesiones durante la sesión comparte una persona (el actual cuenta una por sesión).",
+        "k": "Los dos rechazan: el puesto del actual es la persona concreta del nuevo (una cita llena los dos). Para quien reserva no cambia nada.",
         "surprise": "Sorpresa: nada lo explica. Hay que mirarla y arreglar los datos antes de cambiar."
       },
       "kindShort": {
@@ -619,6 +620,7 @@
         "h": "(h) tren unido",
         "i": "(i) tren escalonado",
         "j": "(j) mismo paciente, una persona",
+        "k": "(k) el puesto es la persona",
         "surprise": "Sorpresa"
       },
       "decidedBy": {

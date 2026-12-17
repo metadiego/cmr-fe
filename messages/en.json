@@ -598,14 +598,15 @@
       "kind": {
         "a": "The new one allows more: the recipe lets one person serve several patients at once (the current one said «no staff»).",
         "b": "The new one says «no staff» where the current one fit: the recipe asks for a named person.",
-        "c": "The new one allows more in the pool: a patient has 2 or more sessions in that pool at that time (they count once).",
+        "c": "The new one allows more in the pool: a patient has 2 or more sessions in that pool during the session (they count once).",
         "d": "The new one is stricter: the service had lines with different minutes.",
         "e": "The current one refused by «max per patient», a rule the new one does not have.",
         "f": "The new one is stricter: the recipe needs 2 or more things at once.",
         "g": "Both refuse, for different reasons: the service had 2 or more lines.",
         "h": "A joined leg longer than its stop lengthens the chain (trains only).",
         "i": "A stepped leg's pool is counted from its step (trains only).",
-        "j": "The new one allows more by staff: a patient with 2 or more sessions at that time shares one person (the current one counts one per session).",
+        "j": "The new one allows more by staff: a patient with 2 or more sessions during the session shares one person (the current one counts one per session).",
+        "k": "Both refuse: the current one’s station is the new one’s named person (one booking fills both). Nothing changes for whoever books.",
         "surprise": "Surprise: nothing explains it. Look at it and fix the data before switching."
       },
       "kindShort": {
@@ -619,6 +620,7 @@
         "h": "(h) joined train",
         "i": "(i) stepped train",
         "j": "(j) same patient, one person",
+        "k": "(k) the station is the person",
         "surprise": "Surprise"
       },
       "decidedBy": {
