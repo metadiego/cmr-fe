@@ -62,6 +62,9 @@ export type CallHandlerStats = CallBreakdown & { handledBy: CallHandledBy };
 
 // One call counted once even when it crosses line → Marypili → person (cmr-be #897 §1): `totals`
 // here is CUSTOMER calls only — `outbound`/`internal` are separate cubes, never folded back in.
+export type CallOperatorStats = CallBreakdown & { extension: string; staffId: string | null; staffName: string | null };
+export type CallOutcomeCount = { outcome: CallOutcome; total: number };
+
 export type CallJourneyStats = {
   totals: CallBreakdown;
   byLine: CallLineStats[];
@@ -70,6 +73,11 @@ export type CallJourneyStats = {
   byHour: (CallBreakdown & { hour: number })[];
   outbound: CallBreakdown;
   internal: CallBreakdown;
+  /** Backend PR 3 of the redesign: the person who handled each journey (same row shape as the old
+   *  top-level `byOperator`). Read through `statsOperators` until the top level is gone. */
+  byOperator?: CallOperatorStats[];
+  /** Backend PR 3: Marypili's outcomes per journey. Read through `statsOutcomes`. */
+  byOutcome?: CallOutcomeCount[];
 };
 
 export type CallStatistics = {
@@ -79,10 +87,11 @@ export type CallStatistics = {
   totals: CallBreakdown;
   byDirection: (CallBreakdown & { direction: CallDirection })[];
   byChannel: (CallBreakdown & { channel: string })[];
-  byOperator: (CallBreakdown & { extension: string; staffId: string | null; staffName: string | null })[];
+  /** Removed by backend PR 3 (moved into `journeys`): read through `statsOperators`. */
+  byOperator?: CallOperatorStats[];
   byHour: (CallBreakdown & { hour: number })[];
-  /** Marypili's own outcomes (cmr-be #892 §2). */
-  byOutcome: { outcome: CallOutcome; total: number }[];
+  /** Marypili's own outcomes (cmr-be #892 §2). Removed by backend PR 3: read through `statsOutcomes`. */
+  byOutcome?: CallOutcomeCount[];
   /** By LINE and by journey (cmr-be #897 §1): additive during the migration — the fields above stay
    *  until the screen reads this and the BE is told to retire them (see the FE handoff). */
   journeys?: CallJourneyStats;
