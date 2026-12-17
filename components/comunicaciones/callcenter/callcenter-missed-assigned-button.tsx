@@ -97,7 +97,7 @@ export function CallcenterMissedAssignedButton({ allowBookFromRow = false }: { a
                   <CallcenterMissedAssignedPanel
                     summary={summary}
                     canAssign={canAssign}
-                    showFunnel={canAssign || canReadAll}
+                    showOperators={canAssign || canReadAll}
                     allowBookFromRow={allowBookFromRow}
                     onAnyAction={refreshSummary}
                     onBook={() => setOpen(false)}
@@ -134,7 +134,7 @@ export function CallcenterMissedAssignedButton({ allowBookFromRow = false }: { a
                 <CallcenterMissedAssignedPanel
                   summary={summary}
                   canAssign={canAssign}
-                  showFunnel={canAssign || canReadAll}
+                  showOperators={canAssign || canReadAll}
                   allowBookFromRow={allowBookFromRow}
                   onAnyAction={refreshSummary}
                   onBook={() => setOpen(false)}

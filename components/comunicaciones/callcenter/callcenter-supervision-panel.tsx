@@ -18,7 +18,7 @@ import {
   supervisionDetailCsv,
   supervisionRankingCsv,
 } from "@/lib/comunicaciones/callcenter-supervision-csv";
-import { quickRange, formatHoursMinutes, supervisionSummaryValues, type QuickRangeKind } from "@/lib/comunicaciones/callcenter-dashboard";
+import { quickRange, resolveRange, formatHoursMinutes, supervisionSummaryValues } from "@/lib/comunicaciones/callcenter-dashboard";
 import { parseDayUTC } from "@/lib/format/fecha";
 import { useResource } from "@/hooks/use-resource";
 import { ErrorState, LoadingPanel } from "@/components/kit/panel";
@@ -46,7 +46,7 @@ export function CallcenterSupervisionPanel() {
   const today = React.useMemo(() => quickRange("today", new Date()), []);
   const [customFrom, setCustomFrom] = React.useState(today.from);
   const [customTo, setCustomTo] = React.useState(today.to);
-  const { from, to } = rangeKind === "custom" ? { from: customFrom, to: customTo } : quickRange(rangeKind as QuickRangeKind, new Date());
+  const { from, to } = resolveRange(rangeKind, customFrom, customTo, new Date());
 
   const [basis, setBasis] = React.useState<MissedAssignedSupervisionBasis>("assigned");
   const [staffIds, setStaffIds] = React.useState<string[]>([]);

@@ -55,6 +55,17 @@ export function quickRange(kind: QuickRangeKind, now: Date): { from: string; to:
   }
 }
 
+/** The `{from, to}` a range picker stands for: a preset resolved against `now`, or the two custom
+ *  days as typed. Shared by every screen that mounts `CallcenterRangePicker`. */
+export function resolveRange(
+  kind: QuickRangeKind | "custom",
+  customFrom: string,
+  customTo: string,
+  now: Date,
+): { from: string; to: string } {
+  return kind === "custom" ? { from: customFrom, to: customTo } : quickRange(kind, now);
+}
+
 /** Which text the window banner shows (handoff §2): "Hoy" when the BE defaulted with no filter
  *  asked at all, else "Del X al Y (N días)" — the dates/translation are the caller's job, this only
  *  decides WHICH shape, so it is testable without mounting a component. */

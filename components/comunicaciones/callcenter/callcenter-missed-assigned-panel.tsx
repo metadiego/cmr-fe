@@ -10,7 +10,7 @@ import {
   type MissedAssignedItem,
   type MissedAssignedSummary,
 } from "@/lib/api/callcenter-missed-assigned";
-import { formatCallTimestamp, formatLineNumber, lineLabel } from "@/lib/comunicaciones/callcenter-dashboard";
+import { formatCallTimestamp, formatLineNumber, lineLabel, quickRange, resolveRange } from "@/lib/comunicaciones/callcenter-dashboard";
 import { useResource } from "@/hooks/use-resource";
 import { DataTable, type Column } from "@/components/kit/data-table";
 import { Badge } from "@/components/ui/badge";
@@ -19,6 +19,7 @@ import { Tooltip } from "@/components/ui/tooltip";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MissedAssignedRowActions } from "./callcenter-missed-assigned-actions";
 import { CallcenterMissedAssignedFunnel } from "./callcenter-missed-assigned-funnel";
+import { CallcenterRangePicker, type CallcenterRangeKind } from "./callcenter-range-picker";
 
 const ALL_ASSIGNEE = "all";
 
@@ -33,20 +34,21 @@ const PBX_LABEL_KEY: Record<string, string> = {
 };
 
 // Handoff "perdidas asignadas" (cmr-be #900): every missed/not-booked number ASSIGNED to one operator
-// (never a date picker here — the BE's own lookback window IS the data, not a filter). Reuses "Por
+// The range picker on top (default Hoy) filters the list and the funnel/counters alike
+// (llamadas-perdidas-filtros-y-contadores-de-la-operadora-handoff-fe.md). Reuses "Por
 // recuperar"'s row pieces (number/attempts/line/patient/Devolver) and adds source, operadora (manager
 // view only) and the new actions.
 export function CallcenterMissedAssignedPanel({
   summary,
   canAssign,
-  showFunnel,
+  showOperators,
   allowBookFromRow,
   onAnyAction,
   onBook,
 }: {
   summary: MissedAssignedSummary | null;
   canAssign: boolean;
-  showFunnel: boolean;
+  showOperators: boolean;
   allowBookFromRow: boolean;
   onAnyAction: () => void;
   onBook?: () => void;
@@ -57,10 +59,24 @@ export function CallcenterMissedAssignedPanel({
   const [onlyPending, setOnlyPending] = React.useState(true);
   const [assignee, setAssignee] = React.useState<string>(canAssign ? ALL_ASSIGNEE : "me");
 
+  const [rangeKind, setRangeKind] = React.useState<CallcenterRangeKind>("today");
+  const today = React.useMemo(() => quickRange("today", new Date()), []);
+  const [customFrom, setCustomFrom] = React.useState(today.from);
+  const [customTo, setCustomTo] = React.useState(today.to);
+  const { from, to } = resolveRange(rangeKind, customFrom, customTo, new Date());
+
+  function pickRange(kind: CallcenterRangeKind) {
+    if (kind === "custom" && rangeKind !== "custom") {
+      setCustomFrom(from);
+      setCustomTo(to);
+    }
+    setRangeKind(kind);
+  }
+
   const effectiveAssignee = canAssign ? assignee : "me";
-  const key = `${onlyPending}|${effectiveAssignee}`;
+  const key = `${onlyPending}|${effectiveAssignee}|${from}|${to}`;
   const { state, refresh } = useResource(
-    () => getMissedAssigned({ status: onlyPending ? "pending" : "all", assignee: effectiveAssignee }, null),
+    () => getMissedAssigned({ status: onlyPending ? "pending" : "all", assignee: effectiveAssignee, from, to }, null),
     [key],
   );
   const rowsState = state.kind === "ok" ? ({ kind: "ok" as const, data: state.data.items }) : state;
@@ -209,7 +225,16 @@ export function CallcenterMissedAssignedPanel({
 
   return (
     <div className="space-y-4">
-      {showFunnel && <CallcenterMissedAssignedFunnel />}
+      <CallcenterRangePicker
+        kind={rangeKind}
+        customFrom={customFrom}
+        customTo={customTo}
+        onPick={pickRange}
+        onCustomFrom={setCustomFrom}
+        onCustomTo={setCustomTo}
+      />
+
+      <CallcenterMissedAssignedFunnel from={from} to={to} showOperators={showOperators} />
 
       {summary && (
         <div className="space-y-2 rounded-xl border bg-card p-4 shadow-xs">
