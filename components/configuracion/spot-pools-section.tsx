@@ -7,7 +7,6 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { toast } from "sonner";
 
 import { createSpotPool, listSpotPools, updateSpotPool, type SpotPool } from "@/lib/api/availability-model";
-import { listResources, type Resource } from "@/lib/api/resources";
 import { ApiError } from "@/lib/api/types";
 import { missingFields } from "@/lib/forms/missing";
 import { useResource } from "@/hooks/use-resource";
@@ -42,9 +41,6 @@ export function SpotPoolsSection({
   const t = useTranslations("resources.setup.pools");
   const tRoot = useTranslations();
   const pools = useResource<SpotPool[]>(() => listSpotPools(centerId), [centerId]);
-  // Time windows still look their owner up among the old resources: only a pool that came from one
-  // (same id) can have windows today.
-  const resources = useResource<Resource[]>(() => listResources(centroId).catch(() => []), [centroId]);
   const [picked, setPicked] = React.useState<string | null>(null);
   const [editing, setEditing] = React.useState<SpotPool | "new" | null>(null);
   const confirm = useConfirm();
@@ -129,18 +125,14 @@ export function SpotPoolsSection({
       {pools.state.kind === "ok" && list.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-sm font-semibold text-foreground">{pool ? t("windowsTitle", { name: pool.name }) : t("pick")}</h2>
-          {pool && resources.state.kind === "loading" && <LoadingPanel rows={2} />}
-          {pool && resources.state.kind === "ok" && (
-            resources.state.data.some((r) => r.id === pool.id) ? (
-              <TimeWindowsSection
-                centroId={centroId}
-                centerId={centerId}
-                puedeEscribir={canWrite}
-                pool={{ id: pool.id, name: pool.name, capacity: pool.spots }}
-              />
-            ) : (
-              <Panel><EmptyState>{t("windowsNotYet")}</EmptyState></Panel>
-            )
+          {/* Any pool owns windows (cmr-be #926): a migrated one shares its resource's id, a new one has its own. */}
+          {pool && (
+            <TimeWindowsSection
+              centroId={centroId}
+              centerId={centerId}
+              puedeEscribir={canWrite}
+              pool={{ id: pool.id, name: pool.name, capacity: pool.spots }}
+            />
           )}
         </section>
       )}
