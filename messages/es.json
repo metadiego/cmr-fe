@@ -9173,6 +9173,28 @@
           }
         }
       }
+    },
+    "consultations": {
+      "title": "Consultas agendadas por el call center",
+      "titleMine": "Mis consultas agendadas",
+      "empty": "Sin consultas agendadas en estas fechas.",
+      "group": {
+        "all": "Todas",
+        "newPatients": "Pacientes nuevos",
+        "followUps": "Seguimientos"
+      },
+      "step": {
+        "booked": "Agendadas",
+        "arrived": "Llegaron",
+        "attended": "Atendidas"
+      },
+      "col": {
+        "rank": "#",
+        "operator": "Operadora",
+        "newAttended": "Nuevos atendidos",
+        "followUpsAttended": "Seguimientos atendidos",
+        "arrivalRate": "% de llegada"
+      }
     }
   },
   "callcenterConfig": {
@@ -9773,6 +9795,39 @@
       "mcp": "Asistente",
       "system": "Sistema",
       "import": "Importación"
+    }
+  },
+  "appointmentTypes": {
+    "title": "Tipos de cita",
+    "help": "Los tipos marcados como consulta médica son los que cuentan en «consultas agendadas» del call center.",
+    "new": "Nuevo tipo",
+    "empty": "No hay tipos de cita.",
+    "minutes": "{n} min",
+    "created": "Tipo de cita creado",
+    "updated": "Tipo de cita actualizado",
+    "newTitle": "Nuevo tipo de cita",
+    "editTitle": "Editar tipo de cita",
+    "col": {
+      "name": "Nombre",
+      "slug": "Clave",
+      "duration": "Duración",
+      "requiresDoctor": "Requiere médico",
+      "medicalConsultation": "Consulta médica",
+      "active": "Activo"
+    },
+    "field": {
+      "name": "Nombre",
+      "slug": "Clave",
+      "slugLocked": "La clave no cambia después de crear el tipo.",
+      "duration": "Duración (minutos)",
+      "durationInvalid": "La duración debe ser un número entero de 1 a 600 minutos.",
+      "code": "Código",
+      "codeHint": "Código del sistema anterior, si lo tiene.",
+      "color": "Color",
+      "requiresDoctor": "Requiere médico",
+      "medicalConsultation": "Cuenta como consulta médica",
+      "medicalConsultationHint": "Se cuenta en «consultas agendadas» de cada operadora.",
+      "active": "Activo"
     }
   }
 }

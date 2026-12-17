@@ -9173,6 +9173,28 @@
           }
         }
       }
+    },
+    "consultations": {
+      "title": "Consultations booked by the call center",
+      "titleMine": "My booked consultations",
+      "empty": "No consultations booked in these dates.",
+      "group": {
+        "all": "All",
+        "newPatients": "New patients",
+        "followUps": "Follow-ups"
+      },
+      "step": {
+        "booked": "Booked",
+        "arrived": "Arrived",
+        "attended": "Attended"
+      },
+      "col": {
+        "rank": "#",
+        "operator": "Operator",
+        "newAttended": "New attended",
+        "followUpsAttended": "Follow-ups attended",
+        "arrivalRate": "Arrival rate"
+      }
     }
   },
   "callcenterConfig": {
@@ -9773,6 +9795,39 @@
       "mcp": "Assistant",
       "system": "System",
       "import": "Import"
+    }
+  },
+  "appointmentTypes": {
+    "title": "Appointment types",
+    "help": "Types marked as a medical consultation are the ones counted in the call center's «booked consultations».",
+    "new": "New type",
+    "empty": "No appointment types.",
+    "minutes": "{n} min",
+    "created": "Appointment type created",
+    "updated": "Appointment type updated",
+    "newTitle": "New appointment type",
+    "editTitle": "Edit appointment type",
+    "col": {
+      "name": "Name",
+      "slug": "Key",
+      "duration": "Duration",
+      "requiresDoctor": "Requires a doctor",
+      "medicalConsultation": "Medical consultation",
+      "active": "Active"
+    },
+    "field": {
+      "name": "Name",
+      "slug": "Key",
+      "slugLocked": "The key does not change once the type is created.",
+      "duration": "Duration (minutes)",
+      "durationInvalid": "Duration must be a whole number from 1 to 600 minutes.",
+      "code": "Code",
+      "codeHint": "The previous system's code, if any.",
+      "color": "Color",
+      "requiresDoctor": "Requires a doctor",
+      "medicalConsultation": "Counts as a medical consultation",
+      "medicalConsultationHint": "Counted in each operator's «booked consultations».",
+      "active": "Active"
     }
   }
 }

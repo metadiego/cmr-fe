@@ -411,6 +411,32 @@ export async function getTiposCita(): Promise<TipoCita[]> {
   return Array.isArray(items) ? (items as TipoCita[]) : [];
 }
 
+// Admin CRUD of the appointment-type catalog (config). `all` includes inactive types. Bodies go in
+// English; the v2 layer maps them onto the BE DTO. `isMedicalConsultation` decides which types count
+// in the call center's «consultas agendadas» (cmr-be #925).
+export async function listAppointmentTypes(all = true): Promise<TipoCita[]> {
+  const res = (await apiFetch(`/appointments/types${all ? "?all=true" : ""}`)) as unknown;
+  if (Array.isArray(res)) return res as TipoCita[];
+  const items = (res as { items?: unknown } | null)?.items;
+  return Array.isArray(items) ? (items as TipoCita[]) : [];
+}
+export type AppointmentTypeBody = {
+  slug?: string;
+  name: string;
+  requiresDoctor: boolean;
+  isMedicalConsultation: boolean;
+  color: string;
+  durationMinutes: number;
+  code: string | null;
+  active?: boolean;
+};
+export function createAppointmentType(body: AppointmentTypeBody): Promise<TipoCita> {
+  return apiFetch<TipoCita>(`/appointments/types`, { method: "POST", body: JSON.stringify(body) });
+}
+export function updateAppointmentType(id: string, body: Partial<AppointmentTypeBody>): Promise<TipoCita> {
+  return apiFetch<TipoCita>(`/appointments/types/${id}`, { method: "PUT", body: JSON.stringify(body) });
+}
+
 // Cupos libres de UN tipo de cita en UN día (BE 2-oct, available-slots). Devuelve las franjas con huecos
 // libres/capacidad y la duración del tipo (para derivar la hora de fin). NO bloqueante: las llenas llegan
 // con free:0 y cappedBy:"cupo". Reusa CuposService (precedencia fecha>diaSemana>default, centro>global).

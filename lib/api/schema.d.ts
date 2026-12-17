@@ -71245,6 +71245,92 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/callcenter/consultas-agendadas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Medical consultations each call-center operator booked herself, and how they ended (came, attended), new patients vs follow-ups.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/consultas-agendadas`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     One booking = an appointment the operator CREATED on the call-center channel (created_by_staff_id) of a type marked is_medical_consultation, followed through its reschedules to where it ended; that appointment gives the date (the range), the center (centerIds) and the outcome: arrived = booking_status arrived, attended = care_status done. New = first visit. A manager (callcenter.missed.assign, or admin) reads every operator, RANKED (rank: most attended new patients, then attended, arrived, booked; ties share the position). An operator (callcenter.missed.work) reads only her own row, never ranked. Range: desde/hasta (default today, at most 366 days). See docs/specs/citas-de-consulta-por-operadora.md.
+         */
+        get: operations["ConsultationBookingsController_list[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/consultation-bookings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Medical consultations each call-center operator booked herself, and how they ended (came, attended), new patients vs follow-ups.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/consultation-bookings`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     One booking = an appointment the operator CREATED on the call-center channel (created_by_staff_id) of a type marked is_medical_consultation, followed through its reschedules to where it ended; that appointment gives the date (the range), the center (centerIds) and the outcome: arrived = booking_status arrived, attended = care_status done. New = first visit. A manager (callcenter.missed.assign, or admin) reads every operator, RANKED (rank: most attended new patients, then attended, arrived, booked; ties share the position). An operator (callcenter.missed.work) reads only her own row, never ranked. Range: desde/hasta (default today, at most 366 days). See docs/specs/citas-de-consulta-por-operadora.md.
+         */
+        get: operations["ConsultationBookingsController_list[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/consultas-agendadas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Medical consultations each call-center operator booked herself, and how they ended (came, attended), new patients vs follow-ups.
+         * @description One booking = an appointment the operator CREATED on the call-center channel (created_by_staff_id) of a type marked is_medical_consultation, followed through its reschedules to where it ended; that appointment gives the date (the range), the center (centerIds) and the outcome: arrived = booking_status arrived, attended = care_status done. New = first visit. A manager (callcenter.missed.assign, or admin) reads every operator, RANKED (rank: most attended new patients, then attended, arrived, booked; ties share the position). An operator (callcenter.missed.work) reads only her own row, never ranked. Range: desde/hasta (default today, at most 366 days). See docs/specs/citas-de-consulta-por-operadora.md.
+         */
+        get: operations["ConsultationBookingsController_list[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/consultation-bookings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Medical consultations each call-center operator booked herself, and how they ended (came, attended), new patients vs follow-ups.
+         * @description One booking = an appointment the operator CREATED on the call-center channel (created_by_staff_id) of a type marked is_medical_consultation, followed through its reschedules to where it ended; that appointment gives the date (the range), the center (centerIds) and the outcome: arrived = booking_status arrived, attended = care_status done. New = first visit. A manager (callcenter.missed.assign, or admin) reads every operator, RANKED (rank: most attended new patients, then attended, arrived, booked; ties share the position). An operator (callcenter.missed.work) reads only her own row, never ranked. Range: desde/hasta (default today, at most 366 days). See docs/specs/citas-de-consulta-por-operadora.md.
+         */
+        get: operations["ConsultationBookingsController_list[3]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/media/upload-url": {
         parameters: {
             query?: never;
@@ -87009,8 +87095,8 @@ export interface components {
             emisorIdRef?: Record<string, never>;
             createdBy: string | null;
             creadoPorRef?: Record<string, never>;
-            motivoCortesiaId: string | null;
-            notaCortesia: string | null;
+            courtesyReasonId: string | null;
+            courtesyNote: string | null;
             motivoCortesiaRef?: Record<string, never>;
             issuedBy: string | null;
             emitidoPorRef?: Record<string, never>;
@@ -87101,7 +87187,7 @@ export interface components {
              * Format: uuid
              * @description Another patient receives the sessions. Omitted = the same patient (then a center is needed).
              */
-            pacienteDestinoId?: string;
+            destinationPatientId?: string;
             /**
              * Format: uuid
              * @description Omitted = the same center.
@@ -87159,7 +87245,7 @@ export interface components {
             clinicDestinoIdRef?: Record<string, never>;
             patientId: string;
             pacienteIdRef?: Record<string, never>;
-            pacienteDestinoId: string | null;
+            destinationPatientId: string | null;
             pacienteDestinoIdRef?: Record<string, never>;
             productId: string;
             productoIdRef?: Record<string, never>;
@@ -87196,7 +87282,7 @@ export interface components {
              * Format: uuid
              * @description Another patient receives the sessions (v2 destinationPatientId). Omitted = the same patient.
              */
-            pacienteDestinoId?: string;
+            destinationPatientId?: string;
             sessions?: number;
             /** @enum {string} */
             mode?: "virtual" | "fisica";
@@ -87291,8 +87377,8 @@ export interface components {
             emisorIdRef?: Record<string, never>;
             createdBy: string | null;
             creadoPorRef?: Record<string, never>;
-            motivoCortesiaId: string | null;
-            notaCortesia: string | null;
+            courtesyReasonId: string | null;
+            courtesyNote: string | null;
             motivoCortesiaRef?: Record<string, never>;
             issuedBy: string | null;
             emitidoPorRef?: Record<string, never>;
@@ -87699,7 +87785,7 @@ export interface components {
         };
         DevolverDto: {
             /** @description Por dónde salió el dinero, repartido entre formas de pago. Si suma el monto devuelto al centavo, un reembolso por forma; si no, todo va a la primera y la respuesta trae reimbursementMismatch para corregirlo en el editor. Sin él, formaReembolsoId como siempre. */
-            reembolsos?: components["schemas"]["ReimbursementLineDto"][];
+            reimbursements?: components["schemas"]["ReimbursementLineDto"][];
             items: components["schemas"]["DevolverItemDto"][];
             reason: string;
             /** @enum {string} */
@@ -87774,8 +87860,8 @@ export interface components {
             notes: string | null;
             reference: string | null;
             /** Format: date-time */
-            anuladoEn: string | null;
-            anuladoPor: string | null;
+            cancelledAt: string | null;
+            cancelledBy: string | null;
             anuladoPorRef?: Record<string, never>;
             cancellationReason: string | null;
             replacesId: string | null;
@@ -87933,7 +88019,7 @@ export interface components {
              * @description Reason id or slug; null clears it.
              * @example cortesia
              */
-            motivoCortesiaId: string | null;
+            courtesyReasonId: string | null;
             /**
              * @description Optional free-text explanation (e.g. with the reason «otro»). Never required; omitted keeps the current one.
              * @example Paciente esperó 2 horas
@@ -88244,9 +88330,9 @@ export interface components {
              */
             refundMethodId?: string | null;
             /** @description Por dónde salió el dinero, si se corrige a la vez. Sin él, los reembolsos se quedan y la respuesta trae el hueco. */
-            reembolsos?: components["schemas"]["ReimbursementLineDto"][];
+            reimbursements?: components["schemas"]["ReimbursementLineDto"][];
             /** @description Por qué se edita (queda en los reembolsos que se reemplazan). */
-            motivoCambio?: string;
+            changeReason?: string;
         };
         ChangeLogEntryEntity: {
             clinicRef?: Record<string, never>;
@@ -88281,7 +88367,7 @@ export interface components {
             updatedAt: string;
         };
         ReplaceRefundReimbursementsDto: {
-            reembolsos: components["schemas"]["ReimbursementLineDto"][];
+            reimbursements: components["schemas"]["ReimbursementLineDto"][];
             /** @description Por qué se corrige (queda en los reembolsos anulados). */
             reason: string;
         };
@@ -89089,7 +89175,7 @@ export interface components {
             /** @description Por qué se fusionan (queda en el registro de cambios). / Why both records are the same person. */
             reason: string;
             /** @description true = se acepta que cambien los conteos de PERSONAS de periodos pasados (pacientes distintos, nuevo vs seguimiento) que la simulación avisa. El dinero no cambia nunca. / Accept the past patient-count changes the simulation reports; money never changes. */
-            aceptarCambioEnReportesPasados?: boolean;
+            acceptPastReportImpact?: boolean;
         };
         SetPatientOwnerDto: {
             /**
@@ -89174,7 +89260,7 @@ export interface components {
             extension: string;
         };
         SetStaffPhoneExtensionsDto: {
-            extensiones: components["schemas"]["StaffPhoneExtensionDto"][];
+            extensions: components["schemas"]["StaffPhoneExtensionDto"][];
         };
         CreatePersonalDto: {
             /**
@@ -91822,6 +91908,7 @@ export interface components {
             slug: string;
             name: string;
             requiresDoctor: boolean;
+            isMedicalConsultation: boolean;
             color: string;
             durationMinutes: number;
             code: string | null;
@@ -198673,6 +198760,110 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MissedCallAssignmentEntity"];
+                };
+            };
+        };
+    };
+    "ConsultationBookingsController_list[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Desde (YYYY-MM-DD); sin él, hoy. / From (default today). */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD); sin él, desde. / To (default from). */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "ConsultationBookingsController_list[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Desde (YYYY-MM-DD); sin él, hoy. / From (default today). */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD); sin él, desde. / To (default from). */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "ConsultationBookingsController_list[2]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Desde (YYYY-MM-DD); sin él, hoy. / From (default today). */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD); sin él, desde. / To (default from). */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "ConsultationBookingsController_list[3]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description Desde (YYYY-MM-DD); sin él, hoy. / From (default today). */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD); sin él, desde. / To (default from). */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
                 };
             };
         };

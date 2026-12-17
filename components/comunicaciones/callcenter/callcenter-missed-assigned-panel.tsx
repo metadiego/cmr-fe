@@ -19,6 +19,7 @@ import { Tooltip } from "@/components/ui/tooltip";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MissedAssignedRowActions } from "./callcenter-missed-assigned-actions";
 import { CallcenterMissedAssignedFunnel } from "./callcenter-missed-assigned-funnel";
+import { CallcenterConsultationBookings } from "./callcenter-consultation-bookings";
 import { CallcenterRangePicker, type CallcenterRangeKind } from "./callcenter-range-picker";
 
 const ALL_ASSIGNEE = "all";
@@ -235,6 +236,7 @@ export function CallcenterMissedAssignedPanel({
       />
 
       <CallcenterMissedAssignedFunnel from={from} to={to} showOperators={showOperators} />
+      <CallcenterConsultationBookings from={from} to={to} showRanking={false} />
 
       {summary && (
         <div className="space-y-2 rounded-xl border bg-card p-4 shadow-xs">

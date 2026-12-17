@@ -26,6 +26,7 @@ import { ReportActions } from "@/components/reports/report-actions";
 import type { CallcenterRangeKind } from "./callcenter-range-picker";
 import { CallcenterSupervisionFilters, type SupervisionOption } from "./callcenter-supervision-filters";
 import { CallcenterSupervisionKpis } from "./callcenter-supervision-kpis";
+import { CallcenterConsultationBookings } from "./callcenter-consultation-bookings";
 import { CallcenterSupervisionRanking } from "./callcenter-supervision-ranking";
 import { CallcenterSupervisionCenters } from "./callcenter-supervision-centers";
 import { CallcenterSupervisionByDay } from "./callcenter-supervision-byday";
@@ -148,6 +149,7 @@ export function CallcenterSupervisionPanel() {
             })}
           </p>
           <CallcenterSupervisionKpis total={state.data.total} />
+          <CallcenterConsultationBookings from={from} to={to} centerIds={bookedCenterIds} showRanking />
           {/* Owner feedback (16-dic, handoff-perdidas-supervision-pantalla-completa.md §4): ranking
               and the center comparison side by side on a wide screen, full width below that. */}
           <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
