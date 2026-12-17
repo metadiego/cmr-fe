@@ -17,7 +17,10 @@ export function engineSwitchSummary(params: Record<string, unknown>): SwitchSumm
   return { key: "surprises", n: params.surprises, runId };
 }
 
-/** The label of an expected kind (a–i), or of a surprise (no kind). */
+/** The expected kinds a difference may carry (cmr-be EXPECTED_KINDS plus the train-only h and i). */
+export const EXPECTED_KINDS = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"] as const;
+
+/** The label of an expected kind (a–k), or of a surprise (no kind). */
 export function kindKey(kind: string | null): string {
   return `resources.comparison.kind.${kind ?? "surprise"}`;
 }

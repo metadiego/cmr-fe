@@ -1,6 +1,6 @@
 import { apiFetch, apiFetchPaged, oneCenterPath, tenantOf } from "./client";
 import type { Paginated } from "./types";
-import { differencesQuery } from "../resources/engine-compare";
+import { EXPECTED_KINDS, differencesQuery } from "../resources/engine-compare";
 
 // The therapy availability ENGINE of each center and the comparison of the two engines (cmr-be #919,
 // handoff docs/specs/therapy-availability-compare-and-switch-handoff.md). Every center starts on `old`.
@@ -10,7 +10,7 @@ import { differencesQuery } from "../resources/engine-compare";
 export type AvailabilityEngine = "old" | "new";
 export type RunStatus = "running" | "done" | "failed" | "interrupted";
 export type DecidedBy = "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
-export const EXPECTED_KINDS = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"] as const;
+export { EXPECTED_KINDS };
 export type ExpectedKind = (typeof EXPECTED_KINDS)[number];
 
 export interface CenterEngine {
