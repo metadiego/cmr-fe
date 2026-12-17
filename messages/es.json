@@ -588,6 +588,114 @@
         "partnersGivenDefaultMax": "A {therapies} se les puso máximo 2 a la vez; revísalo.",
         "empty": "Este centro no tiene terapias activas."
       }
+    },
+    "tabEngine": "Motor",
+    "engineWarning": {
+      "whoAttendsNotDecided": "Este servicio no tiene decidido quién lo atiende.",
+      "needNotCheckable": "Nadie tiene la función {functions}: no se puede comprobar quién atiende."
+    },
+    "comparison": {
+      "running": "Ya hay una comparación en marcha en este centro.",
+      "kind": {
+        "a": "El nuevo deja más: la receta deja que una persona atienda a varios pacientes a la vez (el actual decía «sin personal»).",
+        "b": "El nuevo dice «sin personal» donde el actual cabía: la receta pide a una persona concreta.",
+        "c": "El nuevo deja más en el grupo: un paciente tiene 2 o más sesiones en ese grupo a esa hora (cuentan una vez).",
+        "d": "El nuevo es más estricto: el servicio tenía líneas con minutos distintos.",
+        "e": "El actual rechazaba por «máximo por paciente», una regla que el nuevo no tiene.",
+        "f": "El nuevo es más estricto: la receta pide 2 o más cosas a la vez.",
+        "g": "Los dos rechazan, con razones distintas: el servicio tenía 2 o más líneas.",
+        "h": "Un tramo unido más largo que su parada alarga la cadena (solo trenes).",
+        "i": "El grupo de un tramo escalonado se cuenta desde su escalón (solo trenes).",
+        "surprise": "Sorpresa: nada lo explica. Hay que mirarla y arreglar los datos antes de cambiar."
+      },
+      "kindShort": {
+        "a": "(a) más personal",
+        "b": "(b) persona concreta",
+        "c": "(c) mismo paciente",
+        "d": "(d) minutos distintos",
+        "e": "(e) máximo por paciente",
+        "f": "(f) varias necesidades",
+        "g": "(g) varias líneas",
+        "h": "(h) tren unido",
+        "i": "(i) tren escalonado",
+        "surprise": "Sorpresa"
+      },
+      "decidedBy": {
+        "pool": "Grupo de puestos",
+        "team": "Personal",
+        "patient": "Paciente",
+        "window": "Franja horaria",
+        "maxPerPatient": "Máximo por paciente",
+        "time": "Hora",
+        "count": "Solo cambia cuántos caben",
+        "configuration": "Configuración (un motor no tiene juez)"
+      },
+      "status": {
+        "running": "En marcha",
+        "done": "Terminada",
+        "failed": "Falló",
+        "interrupted": "Interrumpida"
+      }
+    },
+    "engineScreen": {
+      "enginesTitle": "Motor de disponibilidad por centro",
+      "enginesDescription": "Cada centro usa el motor actual (recursos) o el nuevo (recetas). Volver al actual es inmediato.",
+      "colCenter": "Centro",
+      "colEngine": "Motor",
+      "colActions": "Acciones",
+      "engine": {
+        "old": "Actual (recursos)",
+        "new": "Nuevo (recetas)"
+      },
+      "toNew": "Pasar al nuevo",
+      "toOld": "Volver al actual",
+      "toOldTitle": "¿Volver {center} al motor actual?",
+      "toOldBody": "Es inmediato: la disponibilidad vuelve a salir de los recursos.",
+      "switched": "{center}: {engine}.",
+      "noCenters": "No hay centros activos que puedas ver.",
+      "runsTitle": "Comparaciones de {center}",
+      "runsDescription": "Los dos motores sobre las citas reales de los próximos días. Lo que importa son las sorpresas.",
+      "days": "Días",
+      "start": "Comparar",
+      "started": "Comparación lanzada.",
+      "noRuns": "Este centro aún no tiene comparaciones.",
+      "colStarted": "Lanzada",
+      "colRange": "Días",
+      "colStatus": "Estado",
+      "colDifferences": "Diferencias",
+      "colExpected": "Esperadas",
+      "colSurprises": "Sorpresas",
+      "open": "Ver reporte",
+      "readOnlyCompare": "Ver y lanzar comparaciones necesita el permiso resources.engine.compare.",
+      "reportTitle": "Reporte del {from} al {to}",
+      "close": "Cerrar reporte",
+      "totalsDifferences": "Diferencias",
+      "totalsExpected": "Esperadas",
+      "totalsSurprises": "Sorpresas",
+      "totalsWithWarnings": "Con avisos",
+      "notExercisedPatient": "Esta comparación no prueba el chequeo del paciente (se juzga sin paciente).",
+      "runFailed": "La comparación falló: {error}",
+      "runRunning": "La comparación sigue en marcha; el reporte saldrá al terminar.",
+      "groupsTitle": "Grupos (sorpresas primero)",
+      "colKind": "Tipo",
+      "colDecidedBy": "Quién decidió",
+      "colCount": "Cuántas",
+      "colServices": "Servicios",
+      "noDifferences": "Los dos motores dicen lo mismo en todo lo comparado.",
+      "differencesTitle": "Diferencias",
+      "filterKind": "Tipo",
+      "filterDecidedBy": "Quién decidió",
+      "filterService": "Servicio",
+      "all": "Todos",
+      "colWhen": "Día y hora",
+      "colService": "Servicio",
+      "colOld": "Actual",
+      "colNew": "Nuevo",
+      "fits": "Cabe ({n} libres)",
+      "fitsNoCount": "Cabe",
+      "noJudge": "Sin configurar",
+      "wholeService": "Todo el servicio",
+      "noRowsForFilter": "Ninguna diferencia con estos filtros."
     }
   },
   "therapies": {
@@ -1131,7 +1239,8 @@
       "cash_close_enabled": "Mostrar «Procesar cierre»",
       "inventory_backdate": "Ajustes de inventario con fecha pasada",
       "desk_unconfirmed_lookahead_days": "Días hacia delante de citas sin confirmar en el buscador del mostrador (0 = solo hoy)",
-      "self_check_in": "Autoregistro de pacientes (QR del día)"
+      "self_check_in": "Autoregistro de pacientes (QR del día)",
+      "agenda_availability_engine": "Motor de disponibilidad de terapias"
     },
     "agendaRules": {
       "title": "Qué bloquea al agendar",
@@ -1356,7 +1465,8 @@
       "staffAbsence": "Ausencia del médico",
       "unknown": "Otra regla de la agenda",
       "windowCapacity": "Capacidad de la franja horaria",
-      "reservedForNewPatients": "Puestos reservados para pacientes nuevos"
+      "reservedForNewPatients": "Puestos reservados para pacientes nuevos",
+      "patientOverlap": "El paciente ya tiene otra terapia a esa hora"
     },
     "showOffStepStarts": "Enseñar horas fuera del paso"
   },
@@ -7353,7 +7463,8 @@
       "portfolioTransfer": "Cambiar la operadora del paciente",
       "openNewPatientVial": "Abrir vial nuevo del paciente",
       "calendarAbsenceUnblock": "Quitar la ausencia de la agenda",
-      "togetherRemove": "Quitar terapias que se reciben juntas"
+      "togetherRemove": "Quitar terapias que se reciben juntas",
+      "engineSwitch": "Pasar el centro al motor nuevo de disponibilidad"
     },
     "effect": {
       "returnsPackageSession": "Devuelve la sesión al paquete",
@@ -7385,6 +7496,12 @@
       "default": "por defecto",
       "saved": "Guardado",
       "noPermission": "No tienes permiso para configurar las confirmaciones."
+    },
+    "engineSwitch": {
+      "neverCompared": "Este centro nunca se comparó. ¿Pasar al motor nuevo igualmente?",
+      "notFinished": "La última comparación no terminó, así que no se sabe cuántas sorpresas da.",
+      "surprises": "La última comparación dio {n} sorpresas. ¿Pasar al motor nuevo?",
+      "openRun": "Ver esa comparación"
     }
   },
   "changeLog": {

@@ -23,6 +23,9 @@ import { TimeWindowsSection } from "@/components/configuracion/time-windows-sect
 import { SpotPoolsSection } from "@/components/configuracion/spot-pools-section";
 import { RecipesSection } from "@/components/configuracion/recipes-section";
 import { TogetherSection } from "@/components/configuracion/together-section";
+import { EngineSection, ENGINE_COMPARE, ENGINE_SWITCH } from "@/components/configuracion/engine-section";
+import { useCan } from "@/hooks/use-can";
+import { useSearchParams } from "next/navigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -49,17 +52,30 @@ import { TableRowsSkeleton, type CellShape } from "@/components/kit/skeletons";
 export function ResourcesConfig() {
   const t = useTranslations("resources");
   const estado = useCentroPantalla("resources.read", "resources.config");
+  const { can } = useCan();
+  // The engine tab only for whoever may compare or switch (handoff compare-and-switch, «Permisos»).
+  const showEngine = can(ENGINE_COMPARE) || can(ENGINE_SWITCH);
+  // `?tab=engine&run=<id>` opens a comparison (the switch confirmation and the settings panel link here).
+  const params = useSearchParams();
+  const askedTab = params.get("tab") === "engine" ? "engine" : null;
+  const [tab, setTab] = React.useState(askedTab ?? "resources");
+  const [seenTab, setSeenTab] = React.useState(askedTab);
+  if (askedTab !== seenTab) {
+    setSeenTab(askedTab);
+    if (askedTab) setTab(askedTab);
+  }
   return (
     <ConfigGuard permiso="resources.read">
       <PageHeader title={t("title")} description={t("description")} actions={<CentroPantallaSelector estado={estado} />} />
-      <Tabs defaultValue="resources">
-        <TabsList className="mb-4">
+      <Tabs value={tab} onValueChange={setTab}>
+        <TabsList className="mb-4 max-w-full overflow-x-auto">
           <TabsTrigger value="resources">{t("tabResources")}</TabsTrigger>
           <TabsTrigger value="consumption">{t("tabConsumo")}</TabsTrigger>
           <TabsTrigger value="time-windows">{t("timeWindows.tab")}</TabsTrigger>
           <TabsTrigger value="spot-pools">{t("tabSpotPools")}</TabsTrigger>
           <TabsTrigger value="recipes">{t("tabRecipes")}</TabsTrigger>
           <TabsTrigger value="together">{t("tabTogether")}</TabsTrigger>
+          {showEngine && <TabsTrigger value="engine">{t("tabEngine")}</TabsTrigger>}
         </TabsList>
         <TabsContent value="resources">
           <ResourcesSection estado={estado} section="resources" />
@@ -79,6 +95,11 @@ export function ResourcesConfig() {
         <TabsContent value="together">
           <ResourcesSection estado={estado} section="together" />
         </TabsContent>
+        {showEngine && (
+          <TabsContent value="engine">
+            <EngineSection estado={estado} initialRun={params.get("run")} />
+          </TabsContent>
+        )}
       </Tabs>
     </ConfigGuard>
   );

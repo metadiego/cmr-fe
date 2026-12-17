@@ -1,6 +1,7 @@
 import { apiFetch, apiFetchEnvelope } from "./client";
 import type { ConWarnings, Sesion } from "./frontdesk";
 import type { ApiWarning } from "./types";
+import type { EngineWarning } from "./availability-engine";
 import type { ConfigurationRow } from "@/lib/resources/line-staff-warning";
 import { toServiceResourceLineBody } from "@/lib/resources/service-line-body";
 
@@ -125,6 +126,9 @@ export interface Availability {
   minutes: number; // ya calculado con las áreas
   resource?: { slug: string; capacity: number; concurrency: ResourceConcurrency } | null;
   slots: AvailabilitySlot[];
+  // cmr-be #919: only on a center on the NEW engine, and only when there is one: what that engine
+  // cannot check for this service (who attends never decided, a need nobody holds). A soft notice.
+  engineWarnings?: EngineWarning[];
 }
 export function getAvailability(
   params: { date: string; serviceId: string; areas?: number; patientId?: string },

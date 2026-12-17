@@ -1,6 +1,7 @@
 // Type-only imports: the test runner must never load app code (see recurring-plan.ts).
 import type { SlotLibre } from "../../api/citas.ts";
 import type { Availability } from "../../api/resources.ts";
+import type { EngineWarning } from "../../api/availability-engine.ts";
 
 // Availability model for the booking calendar: one shape for medical bands and service slots.
 // Every time is normalised to "HH:mm" before it is compared (endpoints answer "7:00", "07:00", "07:00:00").
@@ -25,6 +26,8 @@ export interface DaySlots {
    * day/window/week numbers turn that sum into sessions (see sessionCount). Absent for medical.
    */
   sessionMinutes?: number;
+  /** Services on the new engine only: what it cannot check for this service (shown as a soft notice). */
+  engineWarnings?: EngineWarning[];
   /** Medical only: a band is bookable until start + bandMinutes (hourly bands), not just until start. */
   bandMinutes?: number;
   /** Today: how many times dropPastTimes removed (so "nothing left" is told from "closed"). */
@@ -101,7 +104,9 @@ export function fromServiceAvailability(date: string, a: Availability): DaySlots
     }
     return { time, capacity: 0, free: 0, state: "unavailable", reasonKey };
   });
-  return { date, slots: slots.sort(byTime), sessionMinutes: minutes };
+  const out: DaySlots = { date, slots: slots.sort(byTime), sessionMinutes: minutes };
+  if (a.engineWarnings?.length) out.engineWarnings = a.engineWarnings;
+  return out;
 }
 
 export function inWindow(time: string, w: TimeWindow): boolean {
