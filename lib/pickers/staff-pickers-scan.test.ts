@@ -96,6 +96,10 @@ const NOT_BY_FUNCTION: Readonly<Record<string, Exemption>> = {
     kind: "all-staff",
     reason: "a `person` resource can be anyone (doctor, nurse, technician); generic on purpose",
   },
+  "components/configuracion/recipes-section.tsx": {
+    kind: "all-staff",
+    reason: "a therapy recipe's named person is anyone who works in the center, not one function (handoff therapy-availability-setup §1.1)",
+  },
   "components/agenda/tablero-dinamico.tsx": {
     kind: "board-column",
     reason: "the capacity comes from the board column (fd_enfermera → enfermera), resolved by the BE",

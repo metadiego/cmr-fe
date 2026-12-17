@@ -424,6 +424,170 @@
       "badRange": "La franja debe terminar después de empezar",
       "reservedOverCapacity": "No se pueden reservar más puestos de los que hay",
       "wholeNumbers": "Los puestos y las áreas van en números enteros (áreas desde 1)"
+    },
+    "tabSpotPools": "Grupos de puestos",
+    "tabRecipes": "Recetas",
+    "tabTogether": "Juntas",
+    "spotPool": {
+      "nameTaken": "Este centro ya tiene un grupo con ese nombre.",
+      "oneCenter": "Un grupo se crea en un solo centro.",
+      "inUse": "Lo usan recetas activas. Cambia o retira antes las recetas de: {services}.",
+      "nameRequired": "Escribe un nombre."
+    },
+    "recipe": {
+      "invalid": "La receta no se guardó.",
+      "problem": {
+        "inactiveService": "La terapia está retirada: solo se puede guardar la receta apagada.",
+        "needsWithoutNeeds": "«Necesita» pide al menos una necesidad.",
+        "nobodyWithNeeds": "«Nadie» no puede llevar necesidades.",
+        "noPoolNoStaff": "«Nadie» necesita un grupo de puestos.",
+        "needOneOfFunctionOrPerson": "Cada necesidad lleva funciones o una persona, no las dos.",
+        "badCount": "Minutos, personas y pacientes son números enteros (minutos 0 o más; el resto 1 o más).",
+        "poolNotInCenter": "El grupo de puestos no es un grupo activo de este centro.",
+        "unknownFunction": "Función que no existe: {functions}.",
+        "inactiveFunction": "Función retirada: {functions}.",
+        "notInPersonFunction": "Función que no es presencial: {functions}.",
+        "staffNotInCenter": "La persona no trabaja en este centro."
+      }
+    },
+    "together": {
+      "invalid": "La regla no se guardó.",
+      "problem": {
+        "selfPair": "Una terapia no puede ir junta consigo misma.",
+        "maxRequired": "Con terapias en la lista hace falta el máximo a la vez.",
+        "maxTooSmall": "El máximo a la vez es un número entero de 2 o más.",
+        "unknownService": "No es terapia de ningún centro: {slugs}."
+      }
+    },
+    "recipeWarning": {
+      "whoAttendsNotDecided": "Sin decidir quién atiende.",
+      "nobodyCanDoIt": "Nadie con agenda en este centro tiene: {functions}.",
+      "personNotScheduledHere": "{person} no tiene agenda en este centro."
+    },
+    "setup": {
+      "pools": {
+        "title": "Grupos de puestos",
+        "description": "Los cuartos, sillas o camillas por los que compiten las terapias. Un grupo nunca se borra: se retira.",
+        "add": "Nuevo grupo",
+        "colName": "Nombre",
+        "colSpots": "Puestos",
+        "colStatus": "Estado",
+        "colActions": "Acciones",
+        "empty": "Este centro no tiene grupos de puestos.",
+        "edit": "Editar",
+        "retire": "Retirar",
+        "reactivate": "Reactivar",
+        "retireTitle": "¿Retirar {name}?",
+        "retireBody": "Deja de aplicarse y su historia se queda. Se puede reactivar.",
+        "createTitle": "Nuevo grupo de puestos",
+        "editTitle": "Editar grupo de puestos",
+        "fName": "Nombre",
+        "fSpots": "Puestos",
+        "fSpotsHint": "Cuántos pacientes caben a la vez.",
+        "spotsInvalid": "Los puestos son un número entero de 1 o más.",
+        "created": "Grupo creado.",
+        "updated": "Grupo guardado.",
+        "retired": "Grupo retirado.",
+        "reactivated": "Grupo reactivado.",
+        "pick": "Elige un grupo de la lista para ver sus franjas horarias.",
+        "windowsTitle": "Franjas horarias de {name}",
+        "windowsNotYet": "Las franjas de este grupo aún no se pueden configurar: por ahora solo los grupos que venían de un recurso tienen franjas.",
+        "status": {
+          "active": "Activo",
+          "inactive": "Retirado"
+        }
+      },
+      "recipes": {
+        "title": "Recetas",
+        "description": "Por cada terapia activa: cuánto dura, qué puesto ocupa y quién la atiende.",
+        "search": "Buscar terapia",
+        "onlyUndecided": "Solo sin decidir",
+        "undecidedCount": "Sin decidir: {n}",
+        "colTherapy": "Terapia",
+        "colTime": "Tiempo",
+        "colPool": "Grupo de puestos",
+        "colWho": "Quién atiende",
+        "colActions": "Acciones",
+        "perSession": "{n} min por sesión",
+        "perArea": "{n} min por área",
+        "noPool": "No ocupa puesto",
+        "noRecipe": "Sin receta",
+        "retired": "Retirada",
+        "staff": {
+          "needs": "Necesita",
+          "nobody": "Nadie",
+          "undecided": "Sin decidir"
+        },
+        "needPeople": "{n} ×",
+        "needPatients": "{n} pac. a la vez",
+        "unknownPerson": "Persona desconocida",
+        "empty": "Este centro no tiene terapias activas.",
+        "emptyFilter": "Ninguna terapia coincide con el filtro.",
+        "edit": "Editar receta",
+        "sheetTitle": "Receta de {therapy}",
+        "sheetHint": "Se guarda la receta entera, con sus necesidades.",
+        "fMinutes": "Minutos",
+        "fPer": "Por",
+        "per": {
+          "session": "Sesión (fijo)",
+          "area": "Área (se multiplica por las áreas o dosis)"
+        },
+        "fPool": "Grupo de puestos",
+        "noPoolOption": "Ninguno (no ocupa puesto)",
+        "retiredPool": "{name} (retirado)",
+        "fStaff": "Quién atiende",
+        "staffHelp": {
+          "needs": "Hace falta personal: las necesidades de abajo.",
+          "nobody": "Nadie: la máquina sola. Necesita un grupo de puestos.",
+          "undecided": "Aún sin decidir. La terapia queda marcada hasta que se elija."
+        },
+        "needs": "Necesidades",
+        "addNeed": "Añadir necesidad",
+        "removeNeed": "Quitar necesidad",
+        "needN": "Necesidad {n}",
+        "needKind": {
+          "functions": "Por funciones",
+          "person": "Una persona"
+        },
+        "fFunctions": "Funciones (todas)",
+        "fFunctionsHint": "La persona debe tener todas las marcadas. Solo funciones presenciales.",
+        "groupServices": "Servicios",
+        "groupTasks": "Tareas",
+        "fPerson": "Persona",
+        "fPersonPlaceholder": "Elige una persona",
+        "fPeople": "Personas por sesión",
+        "fPatientsPerPerson": "Pacientes a la vez por persona",
+        "fActive": "Receta activa",
+        "fActiveHint": "Apagada, la receta se retira.",
+        "missing": {
+          "minutes": "Minutos",
+          "pool": "Grupo de puestos",
+          "needs": "Al menos una necesidad",
+          "needTarget": "Funciones o persona de cada necesidad"
+        },
+        "saved": "Receta guardada."
+      },
+      "together": {
+        "title": "Terapias que se reciben juntas",
+        "description": "Reglas globales, iguales en todos los centros. Si A va junto con B, B muestra A.",
+        "readOnly": "Solo lectura: no tienes permiso para editar estas reglas.",
+        "colTherapy": "Terapia",
+        "colWith": "Juntas con",
+        "colMax": "Máximo a la vez",
+        "colActions": "Acciones",
+        "notHere": "No es terapia de este centro",
+        "edit": "Editar",
+        "dialogTitle": "Juntas con {therapy}",
+        "dialogHint": "Se guarda para todos los centros y en los dos sentidos.",
+        "fWith": "Se puede recibir a la vez que",
+        "fMax": "Máximo de terapias a la vez (esta incluida)",
+        "fMaxHint": "Cuántas terapias distintas puede estar recibiendo un paciente al mismo tiempo mientras recibe esta. Si se solapan varias reglas, gana la más pequeña.",
+        "search": "Buscar terapia",
+        "noneTicked": "Ninguna marcada.",
+        "saved": "Regla guardada.",
+        "partnersGivenDefaultMax": "A {therapies} se les puso máximo 2 a la vez; revísalo.",
+        "empty": "Este centro no tiene terapias activas."
+      }
     }
   },
   "therapies": {
@@ -7188,7 +7352,8 @@
       "vialContentCorrection": "Corregir el contenido del vial",
       "portfolioTransfer": "Cambiar la operadora del paciente",
       "openNewPatientVial": "Abrir vial nuevo del paciente",
-      "calendarAbsenceUnblock": "Quitar la ausencia de la agenda"
+      "calendarAbsenceUnblock": "Quitar la ausencia de la agenda",
+      "togetherRemove": "Quitar terapias que se reciben juntas"
     },
     "effect": {
       "returnsPackageSession": "Devuelve la sesión al paquete",

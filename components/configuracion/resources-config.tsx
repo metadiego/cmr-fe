@@ -20,6 +20,9 @@ import { ConfigGuard } from "@/components/configuracion/config-guard";
 import { CentroPantallaSelector } from "@/components/centro-pantalla-selector";
 import { ServiceResourcesEditor } from "@/components/configuracion/service-resources-editor";
 import { TimeWindowsSection } from "@/components/configuracion/time-windows-section";
+import { SpotPoolsSection } from "@/components/configuracion/spot-pools-section";
+import { RecipesSection } from "@/components/configuracion/recipes-section";
+import { TogetherSection } from "@/components/configuracion/together-section";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -54,6 +57,9 @@ export function ResourcesConfig() {
           <TabsTrigger value="resources">{t("tabResources")}</TabsTrigger>
           <TabsTrigger value="consumption">{t("tabConsumo")}</TabsTrigger>
           <TabsTrigger value="time-windows">{t("timeWindows.tab")}</TabsTrigger>
+          <TabsTrigger value="spot-pools">{t("tabSpotPools")}</TabsTrigger>
+          <TabsTrigger value="recipes">{t("tabRecipes")}</TabsTrigger>
+          <TabsTrigger value="together">{t("tabTogether")}</TabsTrigger>
         </TabsList>
         <TabsContent value="resources">
           <ResourcesSection estado={estado} section="resources" />
@@ -63,6 +69,15 @@ export function ResourcesConfig() {
         </TabsContent>
         <TabsContent value="time-windows">
           <ResourcesSection estado={estado} section="timeWindows" />
+        </TabsContent>
+        <TabsContent value="spot-pools">
+          <ResourcesSection estado={estado} section="spotPools" />
+        </TabsContent>
+        <TabsContent value="recipes">
+          <ResourcesSection estado={estado} section="recipes" />
+        </TabsContent>
+        <TabsContent value="together">
+          <ResourcesSection estado={estado} section="together" />
         </TabsContent>
       </Tabs>
     </ConfigGuard>
@@ -76,13 +91,19 @@ export function ResourcesSection({
   section,
 }: {
   estado: CentroPantalla;
-  section: "resources" | "consumption" | "timeWindows";
+  // The last three are the new availability model's setup (handoff therapy-availability-setup-handoff.md);
+  // they live next to the old ones until Plan 4 retires the old engine.
+  section: "resources" | "consumption" | "timeWindows" | "spotPools" | "recipes" | "together";
 }) {
   const t = useTranslations("resources");
   // While the centre gate resolves, the list tab already shows its table frame (write access is not
   // known yet, so no actions column); the consumption editor keeps its own loading.
   if (estado.cargando) return section === "resources" ? <ResourcesTableSkeleton puedeEscribir={false} /> : null;
   if (!estado.centroActivo) return <p className="text-sm text-muted-foreground">{t("elegirCentro")}</p>;
+  const setup = { centerId: estado.centroActivo, centroId: estado.fetchCentroId };
+  if (section === "spotPools") return <SpotPoolsSection {...setup} canWrite={estado.puedeEscribir} />;
+  if (section === "recipes") return <RecipesSection {...setup} canWrite={estado.puedeEscribir} />;
+  if (section === "together") return <TogetherSection {...setup} />;
   if (section === "timeWindows")
     return <TimeWindowsSection centroId={estado.fetchCentroId} centerId={estado.centroActivo} puedeEscribir={estado.puedeEscribir} />;
   return section === "resources" ? (
