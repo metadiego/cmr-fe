@@ -61,6 +61,7 @@ import {
 import { PageContainer } from "@/components/ui/page";
 import { useTabRoute } from "@/hooks/use-tab-route";
 import { PATIENT_TABS } from "@/lib/nav/tab-routes";
+import { formatPhone, phoneCaption } from "@/lib/patients/phone-list";
 
 // The patient record. Each tab is its own path (/patients/<id>/appointments, /patients/<id>/billing — see
 // lib/nav/tab-routes.ts), and this is the layout of every tab route, so switching tabs keeps the record
@@ -144,6 +145,7 @@ function PacienteDetail({
   onDeleted: () => void;
 }) {
   const t = useTranslations("patients");
+  const tf = useTranslations("patients.form");
   const format = useFormatter();
   const { can } = useCan();
   const puedeFactura = can("factura.read");
@@ -335,8 +337,19 @@ function PacienteDetail({
               </DataCard>
 
               <DataCard title={t("form.sectionContact")}>
-                <Field icon={Call02Icon} label={t("columns.phone")} value={p.phone} />
-                <Field icon={WhatsappIcon} label={t("form.whatsapp")} value={p.whatsapp} />
+                {/* Every number, primary first (cmr-be callcenter-redesign PR 1); none = one «—» line. */}
+                {p.phones?.length ? (
+                  p.phones.map((ph) => (
+                    <Field
+                      key={ph.id ?? ph.number}
+                      icon={ph.whatsapp ? WhatsappIcon : Call02Icon}
+                      label={phoneCaption(ph, tf)}
+                      value={formatPhone(ph.number)}
+                    />
+                  ))
+                ) : (
+                  <Field icon={Call02Icon} label={t("columns.phone")} value={null} />
+                )}
                 <Field icon={Mail01Icon} label={t("columns.email")} value={p.email} />
                 <Field
                   icon={Location01Icon}

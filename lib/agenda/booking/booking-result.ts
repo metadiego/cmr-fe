@@ -63,10 +63,11 @@ export function resultPatient(
     lastName: string | null;
     displayName?: string | null;
     medicalRecordNumber?: string | null;
-    phone?: string | null;
+    /** The primary number (E.164) the patient read carries. */
+    primaryPhone?: string | null;
   },
 ): BookingResult["patient"] {
-  return { ...(p.id ? { id: p.id } : {}), name: patientName(p), record: p.medicalRecordNumber ?? null, phone: p.phone ?? null };
+  return { ...(p.id ? { id: p.id } : {}), name: patientName(p), record: p.medicalRecordNumber ?? null, phone: p.primaryPhone ?? null };
 }
 
 /** The booking center's printout header; a missing field is null (omitted), an unknown center blank. */

@@ -30,7 +30,7 @@ import type { RelationType } from "../api/patient-family.ts"
 import { ApiError } from "../api/types.ts"
 import type { DuplicateMatch } from "../api/patient-duplicates.ts"
 import type { FormState } from "../../components/clientes/paciente-form-model.ts"
-import { EMPTY } from "./guard-test-form.ts"
+import { EMPTY, phones } from "./guard-test-form.ts"
 
 
 const match = (id: string, rule: DuplicateMatch["rule"]): DuplicateMatch => ({
@@ -120,8 +120,7 @@ test("duplicateCheckInput is null with nothing to check", () => {
     duplicateCheckInput({
       ...EMPTY,
       nombres: "  ",
-      telefono: " ",
-      whatsapp: "",
+      phones: phones(" ", ""),
     }),
     null
   )
@@ -145,8 +144,7 @@ test("duplicateCheckInput maps the form to the API names and omits blanks", () =
         apellidos: "Test",
         fechaNacimiento: "1980-05-01",
         sexo: "femenino",
-        telefono: "787 555 0101",
-        whatsapp: " ",
+        phones: phones("787 555 0101", " "),
       },
       "p1"
     ),
@@ -156,14 +154,15 @@ test("duplicateCheckInput maps the form to the API names and omits blanks", () =
       lastName: "Test",
       dateOfBirth: "1980-05-01",
       sex: "femenino",
-      phone: "787 555 0101",
+      // the same list a save sends: blank rows left out
+      phones: [{ number: "787 555 0101", label: null, whatsapp: false, primary: true }],
     }
   )
 })
 
 test("duplicateCheckInput: a phone alone, or one name alone, is enough", () => {
-  assert.deepEqual(duplicateCheckInput({ ...EMPTY, whatsapp: "7875550102" }), {
-    whatsapp: "7875550102",
+  assert.deepEqual(duplicateCheckInput({ ...EMPTY, phones: phones("7875550102") }), {
+    phones: [{ number: "7875550102", label: null, whatsapp: false, primary: true }],
   })
   assert.deepEqual(duplicateCheckInput({ ...EMPTY, apellidos: "Test" }), {
     lastName: "Test",
@@ -177,7 +176,7 @@ test("duplicateCheckKey is stable and tells inputs and tenants apart", () => {
   assert.notEqual(duplicateCheckKey(a, "c1"), duplicateCheckKey(a, "c2"))
   assert.notEqual(
     duplicateCheckKey(a, "c1"),
-    duplicateCheckKey({ ...a, phone: "1" }, "c1")
+    duplicateCheckKey({ ...a, dateOfBirth: "2000-01-01" }, "c1")
   )
   assert.notEqual(duplicateCheckKey(a, undefined), duplicateCheckKey(a, "c1"))
 })
@@ -280,9 +279,11 @@ test("duplicateCheckInput adds centerIds only when given and non-empty", () => {
   assert.deepEqual(duplicateCheckInput(form, undefined, []), {
     firstName: "Ana",
   })
+  // an edit always sends its phone list (here none), as its save does
   assert.deepEqual(duplicateCheckInput(form, "p1", undefined), {
     patientId: "p1",
     firstName: "Ana",
+    phones: [],
   })
   // a center alone is still nothing to check
   assert.equal(duplicateCheckInput(EMPTY, undefined, ["c1"]), null)
@@ -292,12 +293,12 @@ test("duplicateCheckKey ignores undefined entries", () => {
   const a = { firstName: "Ana" }
   assert.equal(
     duplicateCheckKey(a, "c1"),
-    duplicateCheckKey({ ...a, patientId: undefined, phone: undefined }, "c1")
+    duplicateCheckKey({ ...a, patientId: undefined, dateOfBirth: undefined }, "c1")
   )
 })
 
 test("liveCheckRequest: no tenant, no check", () => {
-  const form = { ...EMPTY, nombres: "Ana", telefono: "7875550101" }
+  const form = { ...EMPTY, nombres: "Ana", phones: phones("7875550101") }
   assert.equal(
     liveCheckRequest({ form, tenant: undefined, sessionHasCenter: true }),
     null
@@ -328,7 +329,7 @@ test("liveCheckRequest on an edit: sends patientId, runs only when a name or a p
     ...EMPTY,
     nombres: "Ana",
     apellidos: "Test",
-    telefono: "7875550101",
+    phones: phones("7875550101"),
     fechaNacimiento: "1980-01-01",
     sexo: "femenino" as const,
     email: "a@example.test",
@@ -341,22 +342,24 @@ test("liveCheckRequest on an edit: sends patientId, runs only when a name or a p
   assert.equal(edit({ ...initial, sexo: "masculino" }), null)
   // a name with other spacing is the same name
   assert.equal(edit({ ...initial, nombres: " Ana ", apellidos: "Test  " }), null)
-  // the same phone written another way, or moved to the other field, is the same phone set
-  assert.equal(edit({ ...initial, telefono: "(787) 555-0101" }), null)
-  assert.equal(edit({ ...initial, telefono: "", whatsapp: "+1 787 555 0101" }), null)
+  // the same phone written another way, or in another row, is the same phone set
+  assert.equal(edit({ ...initial, phones: phones("(787) 555-0101") }), null)
+  assert.equal(edit({ ...initial, phones: phones("", "+1 787 555 0101") }), null)
   // a filler number is no phone: adding one changes nothing
-  assert.equal(edit({ ...initial, whatsapp: "0000000000" }), null)
-  const changed = edit({ ...initial, telefono: "7875550199" })
+  assert.equal(edit({ ...initial, phones: phones("7875550101", "0000000000") }), null)
+  const changed = edit({ ...initial, phones: phones("7875550199") })
   assert.deepEqual(changed?.input, {
     patientId: "p1",
     firstName: "Ana",
     lastName: "Test",
     dateOfBirth: "1980-01-01",
     sex: "femenino",
-    phone: "7875550199",
+    phones: [{ number: "7875550199", label: null, whatsapp: false, primary: true }],
   })
   assert.ok(edit({ ...initial, apellidos: "Test Jr" }))
-  assert.ok(edit({ ...initial, whatsapp: "7875550202" }))
+  assert.ok(edit({ ...initial, phones: phones("7875550101", "7875550202") }))
+  // an edit that empties the list sends phones: [] (the same as its save), not "check the stored ones"
+  assert.deepEqual(edit({ ...initial, phones: phones() })?.input.phones, [])
 })
 
 test("guardBlock: strictest open step first; null once every match is cleared", () => {
@@ -483,7 +486,7 @@ test("guardReducer: reset empties everything and inputs are not mutated", () => 
 })
 
 test("guardReducer: switching the center of a create hides the step and drops the links", () => {
-  const form = { ...EMPTY, nombres: "Ana", telefono: "7875550101" }
+  const form = { ...EMPTY, nombres: "Ana", phones: phones("7875550101") }
   const inC1 = guardIdentity(form, "c1")
   const inC2 = guardIdentity(form, "c2")
   let s = guardReducer(GUARD_EMPTY, {

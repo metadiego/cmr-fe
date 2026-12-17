@@ -37,3 +37,23 @@ export function isValidLagAlertMinutes(n: number): boolean {
 export function isValidMinCallsForRate(n: number): boolean {
   return Number.isInteger(n) && n >= 1 && n <= 1000;
 }
+
+// cmr-be be#910: minutes after a call within which an appointment of the caller counts as booked by it,
+// 1..120, default 10.
+export function isValidBookingWindowMinutes(n: number): boolean {
+  return Number.isInteger(n) && n >= 1 && n <= 120;
+}
+
+/**
+ * «Who gets the "phone system silent" alert»: one center's staff, or nobody (`alertCenterId: null`).
+ * A select cannot hold null or "", so «nobody» is this sentinel on screen and null on the wire.
+ */
+export const NO_ALERT_CENTER = "none";
+
+export function alertCenterChoice(alertCenterId: string | null): string {
+  return alertCenterId ?? NO_ALERT_CENTER;
+}
+
+export function alertCenterFromChoice(choice: string): string | null {
+  return choice === NO_ALERT_CENTER ? null : choice;
+}

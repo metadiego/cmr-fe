@@ -37,6 +37,7 @@ import {
   visitWindow,
   type PanelVisit,
 } from "@/lib/appointments-day/patient-panel"
+import { formatPhone } from "@/lib/patients/phone-list";
 
 // The Citas row's patient (owner, 01-dic-2026): who they are, their notes (PatientNotesSection: the
 // patient's notes with author, cmr-be #792), and their recent and upcoming visits.
@@ -102,7 +103,7 @@ function PatientDialogBody({ row, today }: { row: DayListRow; today: string }) {
       <div className="-mx-6 min-h-0 flex-1 space-y-6 overflow-y-auto px-6 pb-1">
         <dl className="grid grid-cols-2 gap-x-6 gap-y-3 rounded-lg border px-4 py-3 sm:grid-cols-4">
           <Fact label={t("phone")}>
-            {row.patient.phone || patient?.phone || "—"}
+            {formatPhone(row.patient.phone || patient?.primaryPhone) ?? "—"}
           </Fact>
           <Fact label={t("email")}>
             {patientRes.state.kind === "loading" ? (

@@ -68,6 +68,12 @@ const TONE: Record<string, Tone> = {
   // have a tone above (appointment lifecycle); "transferred"/"ended" are neutral hand-offs.
   transferred: "secondary",
   ended: "secondary",
+  // missed-assigned supervision row status (cmr-be #915): worked = done regardless of outcome,
+  // resolved without a callback (booked another way, e.g. walked in) = still fine, untouched/expired
+  // need attention.
+  worked: "success",
+  resolved_without_callback: "secondary",
+  untouched: "warning",
 };
 const LABEL_NS = {
   medicalStatus: "lifecycle.label.medical",
@@ -84,6 +90,7 @@ const LABEL_NS = {
   deskListBooking: "deskLists.status",
   duplicateRule: "patients.duplicate.rule",
   relationType: "patients.relationTypes.status",
+  missedSupervisionRow: "callcenter.supervision.status",
 } as const;
 
 export function StatusBadge({ kind, value }: { kind: keyof typeof LABEL_NS; value?: string | null }) {

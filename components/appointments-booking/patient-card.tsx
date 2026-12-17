@@ -10,6 +10,7 @@ import { patientName } from "@/lib/pacientes/display-name";
 import type { Paciente } from "@/lib/api/pacientes";
 import type { Centro } from "@/lib/api/centers";
 import { Panel } from "@/components/kit/panel";
+import { formatPhone } from "@/lib/patients/phone-list";
 
 // The chosen patient at the top of the rail: who is on the phone (name, record, phone, center, owner), a link
 // to the record, and ✕ back to the start panels. `patient` is null while it loads from the URL
@@ -39,7 +40,7 @@ export function PatientCard({
             <p className="truncate text-xs text-muted-foreground">
               {[
                 patient.medicalRecordNumber && t("patient.record", { record: patient.medicalRecordNumber }),
-                patient.phone,
+                formatPhone(patient.primaryPhone),
                 center,
               ]
                 .filter(Boolean)

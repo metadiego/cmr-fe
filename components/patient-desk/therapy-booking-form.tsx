@@ -101,13 +101,13 @@ export function TherapyBookingForm({
   // The desk's board row (PatientDay) carries no phone or record — fetched once here so «Enviar por
   // SMS» and the printed sheet have them; the patient-picker path below already has both via `picked`.
   const givenExtraRes = useResource<{ phone: string | null; record: string | null }>(
-    () => (givenPatient ? getPaciente(givenPatient.id).then((p) => ({ phone: p.phone ?? null, record: p.medicalRecordNumber ?? null })) : Promise.resolve({ phone: null, record: null })),
+    () => (givenPatient ? getPaciente(givenPatient.id).then((p) => ({ phone: p.primaryPhone ?? null, record: p.medicalRecordNumber ?? null })) : Promise.resolve({ phone: null, record: null })),
     [givenPatient?.id],
   );
   const givenExtra = givenExtraRes.state.kind === "ok" ? givenExtraRes.state.data : { phone: null, record: null };
   const patient =
     (givenPatient && { ...givenPatient, phone: givenExtra.phone, record: givenPatient.record ?? givenExtra.record }) ??
-    (picked ? { id: picked.id, name: patientName(picked), record: picked.medicalRecordNumber ?? null, phone: picked.phone ?? null } : null);
+    (picked ? { id: picked.id, name: patientName(picked), record: picked.medicalRecordNumber ?? null, phone: picked.primaryPhone ?? null } : null);
 
   // ---- Catalogues: names, per-area services, the booking center, the patient's balance.
   const servRes = useResource<Servicio[]>(() => getServicios(center), [center]);

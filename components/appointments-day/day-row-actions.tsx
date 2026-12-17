@@ -19,6 +19,7 @@ import { useCan } from "@/hooks/use-can"
 import { CancelAppointmentDialog } from "@/components/appointments-booking/cancel-appointment-dialog"
 import { MoveSessionDialog } from "@/components/appointments-day/move-session-dialog"
 import { EditMedicalRow } from "@/components/appointments-day/edit-medical-row"
+import { HistorialDialog } from "@/components/citas/cita-actions"
 import {
   cancelDayRow,
   confirmDayRow,
@@ -82,8 +83,13 @@ export function DayRowActions({
   const t = useTranslations("appointmentsDay.actions")
   const tRoot = useTranslations()
   const { can } = useCan()
-  const [dialog, setDialog] = React.useState<"cancel" | "move" | "edit" | null>(
-    null
+  const [dialog, setDialog] = React.useState<
+    "cancel" | "move" | "edit" | "history" | null
+  >(null)
+  // The row is already in the list, so its reader already has the permission for its kind — this just
+  // picks which one to check (cmr-be #911, day-list-cancellation-reason-handoff-fe).
+  const canSeeHistory = can(
+    row.kind === "medical" ? "appointments.read" : "frontdesk.read"
   )
 
   const { submitting, submit } = useSubmit(
@@ -158,6 +164,11 @@ export function DayRowActions({
               {t("openPatient")}
             </Link>
           </DropdownMenuItem>
+          {canSeeHistory && (
+            <DropdownMenuItem onSelect={() => setDialog("history")}>
+              {t("history")}
+            </DropdownMenuItem>
+          )}
           {cancel && (
             <>
               <DropdownMenuSeparator />
@@ -208,6 +219,12 @@ export function DayRowActions({
           row={row}
           onClose={() => setDialog(null)}
           onSaved={onChanged}
+        />
+      )}
+      {dialog === "history" && (
+        <HistorialDialog
+          source={{ kind: row.kind, id: row.id, centerId: row.centerId }}
+          onClose={() => setDialog(null)}
         />
       )}
     </div>

@@ -15,6 +15,7 @@ import {
   receiptTitleKey,
   type QuantityBreakdown,
 } from "@/lib/factura/receipt-format";
+import { formatPhone } from "@/lib/patients/phone-list";
 
 function Dashed() {
   return <div className="my-1 border-t border-dashed border-black" />;
@@ -91,7 +92,7 @@ export function ReciboTermico({ recibo }: { recibo: Recibo }) {
         {emp?.address && (
           <div className="whitespace-pre-line">{emp.address}</div>
         )}
-        {emp?.phone && <div>{emp.phone}</div>}
+        {emp?.phone && <div>{formatPhone(emp.phone)}</div>}
         {emp?.email && <div>{emp.email}</div>}
         {emp?.taxRegistration && (
           <div>

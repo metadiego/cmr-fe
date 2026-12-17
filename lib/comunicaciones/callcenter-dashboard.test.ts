@@ -11,6 +11,7 @@ import {
   formatHoursMinutes,
   formatLineNumber,
   formatMinSec,
+  formatRatePercent,
   funnelRangeIncludesBacklogDay,
   funnelStepPercent,
   isLiveRowStale,
@@ -18,6 +19,9 @@ import {
   missedAssignedBadgeCount,
   pbxParam,
   quickRange,
+  statsOperators,
+  statsOutcomes,
+  supervisionSummaryValues,
   undoneEventIds,
 } from "./callcenter-dashboard.ts";
 
@@ -34,6 +38,58 @@ test("callcenterTabParams: FB and TV are a channel filter over 'all', not their 
 
 test("quickRange: today is a single-day range", () => {
   assert.deepEqual(quickRange("today", new Date("2026-11-26T15:00:00")), { from: "2026-11-26", to: "2026-11-26" });
+});
+
+test("supervisionSummaryValues: carries the KPI totals through with formatted rates", () => {
+  const total = {
+    assigned: 882,
+    calledBack: 20,
+    calledBackByAssignee: 5,
+    calledBackByOther: 12,
+    calledBackByUnknown: 3,
+    answered: 18,
+    registered: 4,
+    booked: 3,
+    attended: 1,
+    untouched: 850,
+    expired: 10,
+    rates: { calledBack: 2.3, answered: 2.0, booked: 0.3 },
+  };
+  assert.deepEqual(supervisionSummaryValues(total), {
+    assigned: 882,
+    calledBack: 20,
+    calledBackRate: "2.3%",
+    calledBackByAssignee: 5,
+    calledBackByOther: 12,
+    calledBackByUnknown: 3,
+    answered: 18,
+    answeredRate: "2%",
+    registered: 4,
+    booked: 3,
+    bookedRate: "0.3%",
+    attended: 1,
+    untouchedExpired: 860,
+  });
+});
+
+test("supervisionSummaryValues: no denominator yet is a dash, not 0%, untouched+expired combined", () => {
+  const total = {
+    assigned: 10,
+    calledBack: 0,
+    calledBackByAssignee: 0,
+    calledBackByOther: 0,
+    calledBackByUnknown: 0,
+    answered: 0,
+    registered: 0,
+    booked: 0,
+    attended: 0,
+    untouched: 0,
+    expired: 0,
+    rates: { calledBack: null, answered: null, booked: null },
+  };
+  const v = supervisionSummaryValues(total);
+  assert.equal(v.calledBackRate, "—");
+  assert.equal(v.untouchedExpired, 0);
 });
 
 // "week" (Monday-through-today) was retired for the owner's 5 named presets (cmr-be #891,
@@ -215,6 +271,14 @@ test("funnelStepPercent: a step's percentage of the FIRST step, not the step bef
   assert.equal(funnelStepPercent(50, 200), 25);
 });
 
+test("formatRatePercent: a number appends %, as the BE already rounded it", () => {
+  assert.equal(formatRatePercent(42.3), "42.3%");
+});
+
+test("formatRatePercent: null (no denominator) is a muted dash, never 0%", () => {
+  assert.equal(formatRatePercent(null), "—");
+});
+
 test("funnelStepPercent: zero assigned never divides by zero", () => {
   assert.equal(funnelStepPercent(0, 0), null);
 });
@@ -239,4 +303,23 @@ test("funnelRangeIncludesBacklogDay: a range spanning 14-dic is flagged", () => 
 test("funnelRangeIncludesBacklogDay: a range before or after 14-dic is not flagged", () => {
   assert.equal(funnelRangeIncludesBacklogDay("2026-12-10", "2026-12-13"), false);
   assert.equal(funnelRangeIncludesBacklogDay("2026-12-15", "2026-12-20"), false);
+});
+
+// Backend PR 3 of the call-center redesign moves the operator table and Marypili's outcomes into
+// `journeys` and then removes the top-level fields; until it is live the screen reads either.
+test("statsOperators: the journey-level operators when present, else the top-level ones", () => {
+  const op = (extension: string) => ({ extension, staffId: null, staffName: null, total: 1, answered: 1, missed: 0, answerRate: null, avgTalkSeconds: 0, firstCallAt: null, lastCallAt: null });
+  assert.deepEqual(statsOperators({ byOperator: [op("2201")] }), [op("2201")]);
+  assert.deepEqual(statsOperators({ byOperator: [op("2201")], journeys: { byOperator: [op("2250")] } }), [op("2250")]);
+  assert.deepEqual(statsOperators({ journeys: { byOperator: [] } }), []);
+  assert.deepEqual(statsOperators({}), []);
+});
+
+test("statsOutcomes: the journey-level outcomes when present, else the top-level ones", () => {
+  assert.deepEqual(statsOutcomes({ byOutcome: [{ outcome: "booked", total: 2 }] }), [{ outcome: "booked", total: 2 }]);
+  assert.deepEqual(
+    statsOutcomes({ byOutcome: [{ outcome: "booked", total: 2 }], journeys: { byOutcome: [{ outcome: "booked", total: 3 }] } }),
+    [{ outcome: "booked", total: 3 }],
+  );
+  assert.deepEqual(statsOutcomes({}), []);
 });

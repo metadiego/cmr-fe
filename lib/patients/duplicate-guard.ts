@@ -8,6 +8,7 @@ import type {
 } from "../api/patient-duplicates.ts"
 import type { RelationType } from "../api/patient-family.ts"
 import type { FormState } from "../../components/clientes/paciente-form-model.ts"
+import { phoneNumbers, phonesPayload } from "./phone-list.ts"
 
 const CODES = {
   PATIENT_DUPLICATE: "refused",
@@ -41,8 +42,10 @@ const clean = (s: string) => s.trim() || undefined
 
 /**
  * What the live check sends, or null when there is nothing to check (no name at all and no phone).
- * The form has no home/office phone fields, so those are never sent. `centerIds` is added only when
- * non-empty (the session has no active center: the check names the form's one center).
+ * `phones` is the same list a save sends (blank rows left out): sent, it replaces the stored list for
+ * the check. On an edit it is always sent, empty included, because the save sends it too; on a create
+ * an empty list is left out. `centerIds` is added only when non-empty (the session has no active
+ * center: the check names the form's one center).
  */
 export function duplicateCheckInput(
   form: FormState,
@@ -55,14 +58,14 @@ export function duplicateCheckInput(
     lastName: clean(form.apellidos),
     dateOfBirth: clean(form.fechaNacimiento),
     sex: form.sexo || undefined,
-    phone: clean(form.telefono),
-    whatsapp: clean(form.whatsapp),
   }
+  const phones = phonesPayload(form.phones)
+  if (phones.length || patientId) input.phones = phones
   const out = Object.fromEntries(
     Object.entries(input).filter(([, v]) => v !== undefined)
   ) as DuplicateCheckInput
   const hasName = !!(out.firstName || out.lastName)
-  const hasPhone = !!(out.phone || out.whatsapp)
+  const hasPhone = phones.length > 0
   if (!hasName && !hasPhone) return null
   return centerIds?.length ? { ...out, centerIds } : out
 }
@@ -87,13 +90,12 @@ const phoneDigits = (v: string) => {
   return d.length < 7 || /^(\d)\1*$/.test(d) ? "" : d
 }
 const phoneSet = (f: FormState) =>
-  new Set([f.telefono, f.whatsapp].map(phoneDigits).filter(Boolean))
+  new Set(phoneNumbers(f.phones).map(phoneDigits).filter(Boolean))
 
 /**
  * Whether an edit changes what the BE guard reads on save (`changesGuardedFields`): a name, or the
- * set of usable phone digits. Birth date and sex alone never run the guard on an edit. The form has no
- * home/office phone fields; the BE adds the stored ones to both sides, so leaving them out here can at
- * worst run one extra (advisory) check, never skip one the save would make.
+ * set of usable phone digits (whichever row holds them). Birth date and sex alone never run the guard
+ * on an edit.
  */
 export function guardedFieldsChanged(
   initial: FormState,

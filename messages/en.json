@@ -1460,7 +1460,26 @@
       "otroCentro": "other center",
       "idTypeFirst": "Pick the ID type first",
       "checkingRecord": "Checking the record number…",
-      "continue": "Continue"
+      "continue": "Continue",
+      "phone": "Phone",
+      "phones": "Phones",
+      "phoneList": {
+        "number": "Phone {n}",
+        "label": "Type",
+        "noLabel": "No type",
+        "labels": {
+          "mobile": "Mobile",
+          "home": "Home",
+          "work": "Work",
+          "other": "Other"
+        },
+        "primary": "Primary",
+        "makePrimary": "Make primary",
+        "remove": "Remove phone",
+        "add": "Add phone",
+        "incomplete": "Digits missing: a phone has 10.",
+        "invalid": "This value is not a phone number."
+      }
     },
     "acciones": "Actions",
     "tabs": {
@@ -1565,7 +1584,12 @@
       "nextPage": "Next",
       "pageOf": "Page {page} of {pages}",
       "printInvoice": "Print",
-      "openInvoice": "Open invoice"
+      "openInvoice": "Open invoice",
+      "observations": "Notes",
+      "notesAdd": "Add",
+      "notesMore": "+{n} more",
+      "notesTitle": "Notes · {visit}",
+      "notesOpen": "See and add notes"
     },
     "centerFilter": {
       "label": "Clinics",
@@ -1794,7 +1818,8 @@
       "deceased": "Deceased",
       "other": "Other reason",
       "deceasedBody": "The patient stays visible in lists and history, but cannot be booked, called or written to."
-    }
+    },
+    "phoneInvalid": "One of the phones is not a phone number."
   },
   "common": {
     "sort": "Sort",
@@ -8360,7 +8385,8 @@
       "status": "Status",
       "notes": "Notes",
       "confirm": "Confirm",
-      "actions": "Actions"
+      "actions": "Actions",
+      "cancellationReason": "Cancellation reason"
     },
     "search": "Search by name, phone or record…",
     "csv": {
@@ -8376,14 +8402,18 @@
       "short": {
         "sheet": "Call center sheet",
         "import": "Previous system"
-      }
+      },
+      "cancelledBy": "{name} · {when}",
+      "noReason": "No reason given",
+      "system": "System"
     },
     "actions": {
       "menu": "Appointment actions",
       "done": "Done.",
       "change": "Change",
       "bookAnother": "Book another appointment",
-      "openPatient": "Open patient"
+      "openPatient": "Open patient",
+      "history": "History"
     },
     "move": {
       "title": "Move the therapy",
@@ -8532,6 +8562,7 @@
     "callback_no_number": "This call is internal — there's no number to call back.",
     "callback_no_extension": "There's no extension to call this back from.",
     "settings_invalid": "Check the hours, the threshold or the time zone.",
+    "no_access": "You have no access to the call center in any center.",
     "rangeTo": "to",
     "rangeAriaLabel": "Date range",
     "windowToday": "Today",
@@ -8628,6 +8659,7 @@
         "bookedBy": "Booked · {staff} {time}",
         "done": "Closed",
         "doneBy": "Closed · {staff}",
+        "autoWorkedBy": "Auto-marked by outgoing call · {staff}",
         "contacted": "Contacted",
         "contactedBy": "Contacted · {staff}"
       },
@@ -8647,7 +8679,8 @@
       "reason": {
         "portfolio_owner": "From her portfolio",
         "equal_split": "Split",
-        "reassigned": "Reassigned"
+        "reassigned": "Reassigned",
+        "stale_reassigned": "Reassigned (untouched)"
       },
       "already_contacted": "Already contacted by {contactedByName}",
       "assignee_not_operator": "That person is not an active operator",
@@ -8686,12 +8719,182 @@
         "first_call": "To the first call",
         "backlog_hint": "On 14-Dec the 30-day backlog was assigned at once."
       }
+    },
+    "supervision": {
+      "title": "Missed-assignment supervision",
+      "summaryRangeSameDay": "On {from}",
+      "summaryRangeBetween": "Between {from} and {to}",
+      "summary": "{rangeLabel}, {assigned} numbers were assigned. {calledBack} calls were returned ({calledBackRate}) — {calledBackByAssignee} by the assigned operator, {calledBackByOther} by someone else, and {calledBackByUnknown} unidentified. {answered} were answered ({answeredRate}). {registered} new patients were registered and {booked} appointments resulted ({bookedRate} conversion); {attended} already attended. {untouchedExpired} numbers remain untouched or expired.",
+      "tabSupervision": "Supervision",
+      "tabList": "List",
+      "any": "All",
+      "basisLabel": "Count by",
+      "basis": {
+        "assigned": "Day assigned",
+        "missed": "Day missed"
+      },
+      "staffFilterLabel": "Operators",
+      "centerFilterLabel": "Appointment center",
+      "noAppointmentCenter": "No appointment",
+      "unassigned": "Unassigned",
+      "excluded": "Excluded",
+      "totalRow": "TOTAL",
+      "yes": "Yes",
+      "no": "No",
+      "kpi": {
+        "assigned": "Assigned",
+        "calledBack": "Called back",
+        "calledBackBreakdown": "Own {mine} · Other {other} · Unknown {unknown}",
+        "answered": "Answered",
+        "minutesToFirstCall": "Minutes to 1st callback",
+        "newPatients": "New charts / new callers",
+        "newPatientsHint": "New patients over new callers",
+        "booked": "Booked",
+        "attended": "Attended",
+        "untouchedExpired": "Untouched + expired",
+        "untouchedExpiredHint": "Untouched {untouched} · Expired {expired}",
+        "done": "Done",
+        "doneAutoHint": "{doneAuto} automatic"
+      },
+      "ranking": {
+        "title": "Operator ranking",
+        "criteriaDefault": "Default order: {order}",
+        "criteriaCustom": "Chosen order: {order}",
+        "empty": "No operators in this range."
+      },
+      "metric": {
+        "booked": "Booked",
+        "bookedRate": "Conversion %",
+        "calledBackRate": "Called-back %",
+        "answeredRate": "Answered %",
+        "minutesToFirstCall": "Minutes to 1st callback",
+        "registered": "New charts",
+        "attended": "Attended",
+        "contacted": "Contacted",
+        "calledBack": "Called back",
+        "assigned": "Assigned",
+        "untouchedRate": "Untouched %"
+      },
+      "col": {
+        "rank": "Rank",
+        "operator": "Operator",
+        "assigned": "Assigned",
+        "assignedPortfolio": "Portfolio",
+        "assignedKnown": "Known",
+        "assignedNew": "New",
+        "calledBackRate": "Called-back %",
+        "calledBackByHer": "By her",
+        "minutesToFirstCall": "Min. to 1st callback",
+        "answeredRate": "Answered %",
+        "contacted": "Contacted",
+        "newPatients": "New charts",
+        "booked": "Booked",
+        "conversionRate": "Conversion %",
+        "attended": "Attended",
+        "untouched": "Untouched",
+        "expired": "Expired",
+        "center": "Center",
+        "numbers": "Numbers",
+        "appointments": "Appointments",
+        "upcoming": "Upcoming",
+        "notAttended": "Not attended",
+        "newCallers": "New callers",
+        "shareOfAssigned": "% of assigned",
+        "number": "Number",
+        "origin": "Origin",
+        "patient": "Patient",
+        "status": "Status",
+        "callbacks": "Callbacks",
+        "firstCallback": "1st callback",
+        "bookedCenter": "Appointment center",
+        "bookedDate": "Appointment date",
+        "appointmentOutcome": "Outcome",
+        "doneAuto": "Automatic",
+        "deliveredVsTarget": "Delivered / Target",
+        "deliveredVsTargetHint": "The target uses TODAY's weights and on-duty operators.",
+        "shareOfAssignedOperator": "Delivered",
+        "targetShare": "Target",
+        "workedCalledBackRate": "Called back",
+        "workedContactedRate": "Contacted",
+        "workedBookedRate": "Booked"
+      },
+      "workedOfHers": "Of her share, how much she worked",
+      "centers": {
+        "title": "Comparison by appointment center",
+        "matrixTitle": "Operator × center",
+        "matrixHint": "Appointments generated by each operator, by center.",
+        "empty": "No center data in this range."
+      },
+      "byDay": {
+        "title": "By day",
+        "empty": "No data in this range.",
+        "assigned": "Assigned",
+        "calledBack": "Called back",
+        "booked": "Booked"
+      },
+      "detail": {
+        "title": "Detail",
+        "empty": "No numbers match this filter."
+      },
+      "status": {
+        "worked": "Worked",
+        "resolved_without_callback": "Resolved without a callback",
+        "untouched": "Untouched",
+        "expired": "Expired"
+      },
+      "origin": {
+        "portfolio": "Portfolio",
+        "known_patient": "Known patient",
+        "new_caller": "New caller"
+      },
+      "appointmentOutcome": {
+        "attended": "Attended",
+        "upcoming": "Upcoming",
+        "not_attended": "Not attended"
+      },
+      "redistribution": {
+        "reassignStale": "Reassign untouched",
+        "reassignStaleOff": "Automatic reassignment is off",
+        "move": "Move numbers",
+        "preview": {
+          "title": "Preview — reassign untouched",
+          "apply": "Apply",
+          "applied": "{moved} numbers moved",
+          "remaining": "{remaining} left for the next pass (cap {staleMaxPerPass})",
+          "skipped": "{n} with no other operator available",
+          "note": "The system already does this on its own every 5 minutes within hours.",
+          "empty": "No numbers to reassign.",
+          "col": {
+            "number": "Number",
+            "day": "Day",
+            "from": "From",
+            "to": "To"
+          }
+        },
+        "moveDialog": {
+          "title": "Move numbers",
+          "from": "From",
+          "to": "To",
+          "fromPlaceholder": "Pick the operator",
+          "toPlaceholder": "Pick the operator",
+          "sameOperator": "Pick two different operators.",
+          "preview": "Preview",
+          "apply": "Apply",
+          "applied": "{moved} numbers moved",
+          "hint": "Numbers she already worked stay with her.",
+          "total": "{n} numbers",
+          "empty": "No open, untouched numbers to move.",
+          "col": {
+            "number": "Number",
+            "day": "Day"
+          }
+        }
+      }
     }
   },
   "callcenterConfig": {
     "title": "Call Center — settings",
-    "help": "Lines by channel and the hours/threshold the lag alert uses.",
-    "sinCentro": "You have no centers assigned.",
+    "help": "Lines by channel, hours and lag alert, and how long after a call an appointment counts as booked by it.",
     "channelsTitle": "Lines by channel",
     "channelsEmpty": "No lines configured yet.",
     "newChannel": "New line",
@@ -8708,7 +8911,7 @@
     "labelKeyOptional": "Text key (optional)",
     "channelCreated": "Line created.",
     "channelUpdated": "Line updated.",
-    "settingsTitle": "Hours and lag alert",
+    "settingsTitle": "Hours, alerts and bookings",
     "hours": "Days it operates",
     "weekday": {
       "monday": "Mon",
@@ -8733,10 +8936,39 @@
     "minCallsForRate": "Minimum calls to show a rate",
     "minCallsForRateHint": "Between 1 and 1000 calls.",
     "minCallsForRateInvalid": "Enter a whole number between 1 and 1000.",
+    "alertCenter": "Who gets the lag alert?",
+    "alertCenterHint": "That center's staff are told when the phone system stops sending calls.",
+    "alertCenterNobody": "Nobody",
+    "alertCenterOther": "Another center (not one of yours)",
+    "bookingWindowMinutes": "Appointment booked by the call if created within (min)",
+    "bookingWindowMinutesHint": "Between 1 and 120 minutes after the call.",
+    "bookingWindowMinutesInvalid": "Enter a whole number between 1 and 120.",
     "pbxOptional": "Central (optional)",
     "pbxHint": "ucm-bayamon, 3cx, or vapi-marypili.",
     "defaultForPbx": "Default line for this central",
-    "defaultForPbxNeedsPbx": "Set the central to mark this line as its default."
+    "defaultForPbxNeedsPbx": "Set the central to mark this line as its default.",
+    "distribution": {
+      "title": "Missed-call split",
+      "help": "Numbers already assigned do not move when a weight changes: use \"Move numbers\".",
+      "noPermission": "You don't have permission to see the missed-call split.",
+      "col": {
+        "operator": "Operator",
+        "onDuty": "On duty today",
+        "weight": "Weight",
+        "estimatedShare": "Estimated share"
+      },
+      "excludedBadge": "Excluded from the split",
+      "ineligibleHint": "Has a saved weight but is no longer an active operator with access.",
+      "staleDays": "OPEN days untouched before reassigning",
+      "staleDaysHint": "Counts only days the call center is open (no Sundays or holidays). Each number is reassigned only once.",
+      "staleDaysInvalid": "Enter a whole number between 0 and 30 (0 = off).",
+      "staleMaxPerPass": "Max numbers per pass",
+      "staleMaxPerPassInvalid": "Enter a whole number between 1 and 500.",
+      "weightInvalid": "The weight must be between 0 and 100.",
+      "save": "Save",
+      "saved": "Split saved.",
+      "changeLog": "Change log"
+    }
   },
   "positions": {
     "admin": "Administrator",
@@ -9241,5 +9473,23 @@
     "colCapturedAt": "Onboarded",
     "colNewPatient": "New",
     "currentOwner": "Currently owned by: {owner}"
+  },
+  "phone": {
+    "invalid": "The phone number is not valid."
+  },
+  "patientNotes": {
+    "action": {
+      "cancel": "Cancellation",
+      "reschedule": "Rescheduled",
+      "no_show": "No-show",
+      "not_serve": "Not served"
+    },
+    "channel": {
+      "app": "System",
+      "api": "Integration",
+      "mcp": "Assistant",
+      "system": "System",
+      "import": "Import"
+    }
   }
 }

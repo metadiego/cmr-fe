@@ -1,7 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { isValidDayRange, isValidHHMM, isValidLagAlertMinutes, isValidMinCallsForRate } from "./callcenter-settings-form.ts";
+import {
+  isValidDayRange,
+  isValidHHMM,
+  isValidLagAlertMinutes,
+  isValidMinCallsForRate,
+  isValidBookingWindowMinutes,
+  alertCenterChoice,
+  alertCenterFromChoice,
+  NO_ALERT_CENTER,
+} from "./callcenter-settings-form.ts";
 
 test("isValidHHMM: accepts zero-padded 24h times", () => {
   assert.equal(isValidHHMM("08:00"), true);
@@ -55,4 +64,34 @@ test("isValidMinCallsForRate: outside the range, or not a whole call, is invalid
   assert.equal(isValidMinCallsForRate(1001), false);
   assert.equal(isValidMinCallsForRate(5.5), false);
   assert.equal(isValidMinCallsForRate(NaN), false);
+});
+
+// One call center (cmr-be be#910): the settings are one set, no center to pick. «Who gets the alert» is a
+// center or nobody (`alertCenterId: null`); the select needs a non-empty value for «nobody».
+test("alertCenterChoice: a center id shows as itself, null as the «nobody» option", () => {
+  assert.equal(alertCenterChoice("bay"), "bay");
+  assert.equal(alertCenterChoice(null), NO_ALERT_CENTER);
+});
+
+test("alertCenterFromChoice: the «nobody» option saves null, a center saves its id", () => {
+  assert.equal(alertCenterFromChoice(NO_ALERT_CENTER), null);
+  assert.equal(alertCenterFromChoice("cag"), "cag");
+});
+
+test("alertCenterChoice: a saved center the person cannot see still round-trips unchanged", () => {
+  assert.equal(alertCenterFromChoice(alertCenterChoice("gone")), "gone");
+});
+
+// cmr-be be#910: `bookingWindowMinutes` 1..120 whole minutes, default 10.
+test("isValidBookingWindowMinutes: within 1-120 whole minutes", () => {
+  assert.equal(isValidBookingWindowMinutes(1), true);
+  assert.equal(isValidBookingWindowMinutes(10), true);
+  assert.equal(isValidBookingWindowMinutes(120), true);
+});
+
+test("isValidBookingWindowMinutes: outside the range, or not a whole minute, is invalid", () => {
+  assert.equal(isValidBookingWindowMinutes(0), false);
+  assert.equal(isValidBookingWindowMinutes(121), false);
+  assert.equal(isValidBookingWindowMinutes(2.5), false);
+  assert.equal(isValidBookingWindowMinutes(NaN), false);
 });

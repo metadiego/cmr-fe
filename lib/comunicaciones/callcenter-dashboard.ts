@@ -203,10 +203,75 @@ export function undoneEventIds(events: { id: string; sourceRef: string | null; u
   return struck;
 }
 
+/** A `rates.*`/`shareOfAssigned` value from the supervision dashboard (cmr-be #915): the BE already
+ *  rounds to 1 decimal and sends `null` with no denominator — this only decides the display string,
+ *  never a 0% that would be read as "zero" instead of "no data yet". */
+export function formatRatePercent(rate: number | null): string {
+  return rate == null ? "—" : `${rate}%`;
+}
+
+/** The `total` row's shape the supervision summary paragraph reads from — a narrow slice of
+ *  `MissedAssignedSupervisionRow`, named here so this module stays independent of the API client. */
+export interface SupervisionSummaryTotal {
+  assigned: number;
+  calledBack: number;
+  calledBackByAssignee: number;
+  calledBackByOther: number;
+  calledBackByUnknown: number;
+  answered: number;
+  registered: number;
+  booked: number;
+  attended: number;
+  untouched: number;
+  expired: number;
+  rates: { calledBack: number | null; answered: number | null; booked: number | null };
+}
+
+/** Named values for the `callcenter.supervision.summary` message (owner feedback, handoff-
+ *  perdidas-supervision-pantalla-completa.md addendum): a plain-language narration of the range's
+ *  `total` row — assigned → called back (with who) → booked — built from the SAME fields already
+ *  feeding the KPI cards, never a separate count. The range itself (`rangeLabel`) is formatted by the
+ *  caller through its own two i18n keys (same-day vs a span), not here: keeping a literal "El"/"Entre"
+ *  inside an ICU `select` case trips the naive placeholder-parity scanner in
+ *  `lib/i18n/messages-parity.test.ts` (it treats the word right after a case's `{` as a placeholder). */
+export function supervisionSummaryValues(total: SupervisionSummaryTotal): Record<string, string | number> {
+  return {
+    assigned: total.assigned,
+    calledBack: total.calledBack,
+    calledBackRate: formatRatePercent(total.rates.calledBack),
+    calledBackByAssignee: total.calledBackByAssignee,
+    calledBackByOther: total.calledBackByOther,
+    calledBackByUnknown: total.calledBackByUnknown,
+    answered: total.answered,
+    answeredRate: formatRatePercent(total.rates.answered),
+    registered: total.registered,
+    booked: total.booked,
+    bookedRate: formatRatePercent(total.rates.booked),
+    attended: total.attended,
+    untouchedExpired: total.untouched + total.expired,
+  };
+}
+
 const FUNNEL_BACKLOG_DAY = "2026-12-14";
 
 /** The funnel's fixed backlog notice (handoff: "El 14-dic se asignó de golpe el atraso de 30 días"):
  *  true whenever the selected [from, to] range (inclusive ISO days) includes that one date. */
 export function funnelRangeIncludesBacklogDay(from: string, to: string): boolean {
   return from <= FUNNEL_BACKLOG_DAY && FUNNEL_BACKLOG_DAY <= to;
+}
+
+// Backend PR 3 of the call-center redesign (cmr-fe docs/specs/callcenter-redesign-handoff-be.md § PR 3):
+// the operator table and Marypili's outcomes move into `journeys` (a call counted once across its
+// journey, the operator = the person who handled it) and the top-level fields go. Read the journey
+// ones when present, else today's top level. Delete the fallback once that backend is live (step 7 of
+// the tracker in todo/README.md).
+type WithOperators<O> = { byOperator?: O[]; journeys?: { byOperator?: O[] } };
+type WithOutcomes<R> = { byOutcome?: R[]; journeys?: { byOutcome?: R[] } };
+
+export function statsOperators<O>(stats: WithOperators<O>): O[] {
+  return stats.journeys?.byOperator ?? stats.byOperator ?? [];
+}
+
+export function statsOutcomes<R>(stats: WithOutcomes<R>): R[] {
+  return stats.journeys?.byOutcome ?? stats.byOutcome ?? [];
 }

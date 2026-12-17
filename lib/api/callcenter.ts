@@ -62,6 +62,9 @@ export type CallHandlerStats = CallBreakdown & { handledBy: CallHandledBy };
 
 // One call counted once even when it crosses line → Marypili → person (cmr-be #897 §1): `totals`
 // here is CUSTOMER calls only — `outbound`/`internal` are separate cubes, never folded back in.
+export type CallOperatorStats = CallBreakdown & { extension: string; staffId: string | null; staffName: string | null };
+export type CallOutcomeCount = { outcome: CallOutcome; total: number };
+
 export type CallJourneyStats = {
   totals: CallBreakdown;
   byLine: CallLineStats[];
@@ -70,6 +73,11 @@ export type CallJourneyStats = {
   byHour: (CallBreakdown & { hour: number })[];
   outbound: CallBreakdown;
   internal: CallBreakdown;
+  /** Backend PR 3 of the redesign: the person who handled each journey (same row shape as the old
+   *  top-level `byOperator`). Read through `statsOperators` until the top level is gone. */
+  byOperator?: CallOperatorStats[];
+  /** Backend PR 3: Marypili's outcomes per journey. Read through `statsOutcomes`. */
+  byOutcome?: CallOutcomeCount[];
 };
 
 export type CallStatistics = {
@@ -79,10 +87,11 @@ export type CallStatistics = {
   totals: CallBreakdown;
   byDirection: (CallBreakdown & { direction: CallDirection })[];
   byChannel: (CallBreakdown & { channel: string })[];
-  byOperator: (CallBreakdown & { extension: string; staffId: string | null; staffName: string | null })[];
+  /** Removed by backend PR 3 (moved into `journeys`): read through `statsOperators`. */
+  byOperator?: CallOperatorStats[];
   byHour: (CallBreakdown & { hour: number })[];
-  /** Marypili's own outcomes (cmr-be #892 §2). */
-  byOutcome: { outcome: CallOutcome; total: number }[];
+  /** Marypili's own outcomes (cmr-be #892 §2). Removed by backend PR 3: read through `statsOutcomes`. */
+  byOutcome?: CallOutcomeCount[];
   /** By LINE and by journey (cmr-be #897 §1): additive during the migration — the fields above stay
    *  until the screen reads this and the BE is told to retire them (see the FE handoff). */
   journeys?: CallJourneyStats;
@@ -160,7 +169,6 @@ export type Call = {
   patientId: string | null;
   patientName: string | null;
   patientRecord: string | null;
-  clinicName?: string | null;
   // Marypili (IA), cmr-be #892 §1: null on a switchboard call, set only on her own calls.
   outcome: CallOutcome | null;
   summary: string | null;
@@ -220,8 +228,6 @@ export type LiveCall = {
   patientId: string | null;
   patientName: string | null;
   patientRecord: string | null;
-  clinicId: string | null;
-  clinicName?: string | null;
 };
 
 export function getLiveCalls(centroId?: string | null): Promise<LiveCall[]> {
@@ -230,7 +236,6 @@ export function getLiveCalls(centroId?: string | null): Promise<LiveCall[]> {
 
 export type PushHealth = {
   pbx: string;
-  clinicId: string | null;
   lastCallAt: string | null;
   minutesSince: number | null;
   minutesBehind: number | null;
@@ -258,8 +263,8 @@ export type CallStreamStatus = {
   startedAt: string | null;
 };
 
-// --- Configuration (callcenter.admin), handoff §7 — PER CENTER, unlike the dashboard reads above:
-// an exception to "un solo call center" because lines and hours are configured per clinic.
+// --- Configuration (callcenter.admin), handoff §7. One call center (cmr-be callcenter-redesign §2): the
+// lines are one list, written with no center, and the settings are one set for the whole call center.
 
 export type CallcenterChannel = {
   id: string;
@@ -267,7 +272,6 @@ export type CallcenterChannel = {
   channel: string;
   labelKey: string | null;
   active: boolean;
-  clinicName?: string | null;
   /** Which central this line belongs to (cmr-be #897 §3), e.g. "ucm-bayamon" | "3cx" | "vapi-marypili". */
   pbx?: string | null;
   /** Whether this is the central's own default line — only one may be active per `pbx`. */
@@ -283,39 +287,44 @@ export type CallcenterChannelPayload = {
   defaultForPbx?: boolean;
 };
 
-export function listCallcenterChannels(centroId?: string | null): Promise<CallcenterChannel[]> {
-  return apiFetch<CallcenterChannel[]>(`/callcenter/channels`, {}, centroId);
+export function listCallcenterChannels(): Promise<CallcenterChannel[]> {
+  return apiFetch<CallcenterChannel[]>(`/callcenter/channels`);
 }
-export function createCallcenterChannel(payload: CallcenterChannelPayload, centroId?: string | null): Promise<CallcenterChannel> {
-  return apiFetch<CallcenterChannel>(`/callcenter/channels`, { method: "POST", body: JSON.stringify(payload) }, centroId);
+export function createCallcenterChannel(payload: CallcenterChannelPayload): Promise<CallcenterChannel> {
+  return apiFetch<CallcenterChannel>(`/callcenter/channels`, { method: "POST", body: JSON.stringify(payload) });
 }
-export function updateCallcenterChannel(
-  id: string,
-  payload: Partial<CallcenterChannelPayload>,
-  centroId?: string | null,
-): Promise<CallcenterChannel> {
-  return apiFetch<CallcenterChannel>(`/callcenter/channels/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(payload) }, centroId);
+export function updateCallcenterChannel(id: string, payload: Partial<CallcenterChannelPayload>): Promise<CallcenterChannel> {
+  return apiFetch<CallcenterChannel>(`/callcenter/channels/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(payload) });
 }
-export function deleteCallcenterChannel(id: string, centroId?: string | null): Promise<void> {
-  return apiFetch<void>(`/callcenter/channels/${encodeURIComponent(id)}`, { method: "DELETE" }, centroId);
+export function deleteCallcenterChannel(id: string): Promise<void> {
+  return apiFetch<void>(`/callcenter/channels/${encodeURIComponent(id)}`, { method: "DELETE" });
 }
 
+/** One set for the whole call center (cmr-be be#910): no center to ask for or send. */
 export type CallcenterSettings = {
-  centerId: string;
   timeZone: string;
   hours: { days: number[]; start: string; end: string };
   lagAlertMinutes: number;
   /** Minimum calls a statistics block needs before `answerRate` is a number (cmr-be #891), 1..1000, default 10. */
   minCallsForRate: number;
+  /** The center whose staff get the "phone system silent" alert; null = nobody (cmr-be be#910). */
+  alertCenterId: string | null;
+  /** Minutes after a call within which the caller's new appointment counts as booked by it, 1..120, default 10. */
+  bookingWindowMinutes: number;
 };
 
-export type CallcenterSettingsPayload = Partial<Pick<CallcenterSettings, "timeZone" | "hours" | "lagAlertMinutes" | "minCallsForRate">>;
+export type CallcenterSettingsPayload = Partial<
+  Pick<
+    CallcenterSettings,
+    "timeZone" | "hours" | "lagAlertMinutes" | "minCallsForRate" | "alertCenterId" | "bookingWindowMinutes"
+  >
+>;
 
-export function getCallcenterSettings(centerId: string): Promise<CallcenterSettings> {
-  return apiFetch<CallcenterSettings>(`/callcenter/settings?centerId=${encodeURIComponent(centerId)}`);
+export function getCallcenterSettings(): Promise<CallcenterSettings> {
+  return apiFetch<CallcenterSettings>(`/callcenter/settings`);
 }
-export function updateCallcenterSettings(centerId: string, payload: CallcenterSettingsPayload): Promise<CallcenterSettings> {
-  return apiFetch<CallcenterSettings>(`/callcenter/settings?centerId=${encodeURIComponent(centerId)}`, {
+export function updateCallcenterSettings(payload: CallcenterSettingsPayload): Promise<CallcenterSettings> {
+  return apiFetch<CallcenterSettings>(`/callcenter/settings`, {
     method: "PUT",
     body: JSON.stringify(payload),
   });

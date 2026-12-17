@@ -16,6 +16,7 @@ import {
   Calendar03Icon,
   Wallet02Icon,
 } from "@hugeicons/core-free-icons";
+import { Badge } from "@/components/ui/badge";
 
 import {
   getMissedAssignmentEvents,
@@ -75,6 +76,9 @@ function EventDetail({ event }: { event: MissedAssignmentEvent }) {
       return (
         <>
           {event.fromStaffName ?? "—"} → {event.staffName ?? "—"}
+          {(event.outcome === "reassigned" || event.outcome === "stale_reassigned") && (
+            <span className="ml-1.5 text-muted-foreground">· {t(`missed.reason.${event.outcome}`)}</span>
+          )}
           {event.byStaffName && <span className="text-muted-foreground"> · {t("missed.event.by", { staff: event.byStaffName })}</span>}
         </>
       );
@@ -112,7 +116,14 @@ function EventDetail({ event }: { event: MissedAssignmentEvent }) {
     case "done":
       return (
         <>
-          {event.staffName ?? "—"}
+          {event.outcome === "outbound_call" ? (
+            <Badge variant="outline" className="gap-1">
+              <HugeiconsIcon icon={CallOutgoing01Icon} className="size-3" />
+              {t("missed.status.autoWorkedBy", { staff: event.staffName ?? "—" })}
+            </Badge>
+          ) : (
+            (event.staffName ?? "—")
+          )}
           {event.note && <span className="block text-muted-foreground">{event.note}</span>}
         </>
       );
@@ -155,7 +166,7 @@ function EventDetail({ event }: { event: MissedAssignmentEvent }) {
   }
 }
 
-function HistoryTimeline({ item, locale }: { item: MissedAssignedItem; locale: "es" | "en" }) {
+function HistoryTimeline({ item, locale }: { item: Pick<MissedAssignedItem, "assignmentId" | "number">; locale: "es" | "en" }) {
   const t = useTranslations("callcenter");
   const tRoot = useTranslations();
   const [state, setState] = React.useState<FetchState>({ kind: "loading" });
@@ -200,7 +211,7 @@ function HistoryTimeline({ item, locale }: { item: MissedAssignedItem; locale: "
   );
 }
 
-export function CallcenterMissedAssignedHistoryButton({ item }: { item: MissedAssignedItem }) {
+export function CallcenterMissedAssignedHistoryButton({ item }: { item: Pick<MissedAssignedItem, "assignmentId" | "number"> }) {
   const t = useTranslations("callcenter");
   const locale = useLocale() === "en" ? "en" : "es";
   const [open, setOpen] = React.useState(false);

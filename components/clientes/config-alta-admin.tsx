@@ -32,8 +32,7 @@ const CAMPOS = [
   "sexo",
   "fechaNacimiento",
   "nacionalidad",
-  "telefono",
-  "whatsapp",
+  "phones", // at least one number (the four old phone names were folded into it, cmr-be #908)
   "email",
   "direccion",
   "zipcode",

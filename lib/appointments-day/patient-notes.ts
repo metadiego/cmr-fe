@@ -20,6 +20,35 @@ export interface PatientNote {
   channel: "app" | "api" | "mcp" | "system" | "import"
   /** ISO instant: shown in clinic time. */
   createdAt: string
+  /** `stage_reason` = the reason typed for a cancel / reschedule / no-show / not-served (read-only);
+   *  absent on answers from before cmr-be's notes-with-reasons (= a note). */
+  kind?: "note" | "stage_reason"
+  /** The stage change a `stage_reason` explains; null on a note. */
+  action?: StageReasonAction | null
+}
+
+export type StageReasonAction = "cancel" | "reschedule" | "no_show" | "not_serve"
+
+const ACTIONS: readonly StageReasonAction[] = ["cancel", "reschedule", "no_show", "not_serve"]
+
+/** The i18n key of a stage reason's label («Cancelación»…), or null for a plain note / unknown action. */
+export function noteActionKey(note: Pick<PatientNote, "kind" | "action">): string | null {
+  if (note.kind !== "stage_reason" || !note.action || !ACTIONS.includes(note.action)) return null
+  return `patientNotes.action.${note.action}`
+}
+
+/** Who wrote it: the person, else the channel's i18n key (an integration such as the voice assistant). */
+export function noteAuthor(note: Pick<PatientNote, "authorName" | "channel">): { name: string } | { key: string } {
+  if (note.authorName?.trim()) return { name: note.authorName.trim() }
+  return { key: `patientNotes.channel.${note.channel ?? "system"}` }
+}
+
+/** Notes added in this dialog on top of the loaded ones, de-duplicated, newest first. */
+export function mergeNotes(added: PatientNote[], loaded: PatientNote[]): PatientNote[] {
+  const seen = new Set<string>()
+  return [...added, ...loaded]
+    .filter((n) => (seen.has(n.id) ? false : (seen.add(n.id), true)))
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
 }
 
 /** Body of POST /patients/:id/notes. */
@@ -69,4 +98,20 @@ export function noteContext(
   if (!linked) return null
   if (linked === row.id) return { kind: "this" }
   return { kind: "visit", date: visitDays.get(linked) ?? null }
+}
+
+/** Per visit (appointment or session id): its newest note or reason and how many it has, for a list column. */
+export function notesByVisit(notes: PatientNote[]): Map<string, { latest: PatientNote; count: number }> {
+  const out = new Map<string, { latest: PatientNote; count: number }>()
+  for (const n of notes) {
+    const id = n.appointmentId ?? n.sessionId
+    if (!id) continue
+    const cur = out.get(id)
+    if (!cur) out.set(id, { latest: n, count: 1 })
+    else {
+      cur.count += 1
+      if (Date.parse(n.createdAt) > Date.parse(cur.latest.createdAt)) cur.latest = n
+    }
+  }
+  return out
 }

@@ -25,6 +25,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EmptyState, ErrorState, LoadingPanel, Panel, RecordTable, Td, Th } from "@/components/kit/panel";
 import { StatusBadge } from "@/components/kit/status-badge";
+import { AppointmentNotesCell, useAppointmentNotes } from "@/components/clientes/appointment-notes-cell";
 
 // Tabs of the patient record (hub): each one calls ONLY its own endpoint (nothing recomputes what the
 // BE already sums). Kept out of the page to keep it under the ceiling. Handoff
@@ -63,6 +64,8 @@ export function FichaCitas({ pacienteId }: { pacienteId: string }) {
   const [view, setView] = React.useState<AppointmentView>("all");
   const citasRes = useResource<{ items: Cita[] }>(() => listCitasEveryCenter({ patientId: pacienteId, limit: 100 }), [pacienteId]);
   const tiposRes = useResource<TipoCita[]>(() => getTiposCita());
+  // One read of the patient's notes and stage reasons, grouped per appointment for the Observaciones column.
+  const notes = useAppointmentNotes(pacienteId);
   const citas = citasRes.state.kind === "ok" ? citasRes.state.data.items : [];
   const tipos = tiposRes.state.kind === "ok" ? tiposRes.state.data : [];
   const tipoNombre = (id?: string | null) => tipos.find((x) => x.id === id)?.name ?? "—";
@@ -112,6 +115,7 @@ export function FichaCitas({ pacienteId }: { pacienteId: string }) {
                 <Th>{t("doctor")}</Th>
                 <Th>{t("clinic")}</Th>
                 <Th>{t("status")}</Th>
+                <Th>{t("observations")}</Th>
               </>
             }
           >
@@ -126,6 +130,15 @@ export function FichaCitas({ pacienteId }: { pacienteId: string }) {
                 <Td className="text-muted-foreground">{medicoNombre(c)}</Td>
                 <Td className="text-muted-foreground">{c.clinicName ?? "—"}</Td>
                 <Td><StatusBadge kind="medicalStatus" value={stageLabel("medical", c) ?? c.status} /></Td>
+                <Td className="max-w-[22rem]">
+                  <AppointmentNotesCell
+                    patientId={pacienteId}
+                    appointmentId={c.id}
+                    centerId={c.clinicId ?? ""}
+                    title={`${dia(c.date)}${c.time ? ` ${c.time}` : ""} · ${tipoNombre(c.appointmentTypeId)}`}
+                    notes={notes}
+                  />
+                </Td>
               </tr>
             ))}
           </RecordTable>
@@ -175,7 +188,12 @@ function ReagendamientosDialog({ pacienteId, onClose }: { pacienteId: string; on
             ))}
           </ol>
         )}
-        {trace && <HistorialDialog cita={trace} onClose={() => setTrace(null)} />}
+        {trace && (
+          <HistorialDialog
+            source={{ kind: "medical", id: trace.id, centerId: trace.clinicId ?? undefined }}
+            onClose={() => setTrace(null)}
+          />
+        )}
       </DialogContent>
     </Dialog>
   );
