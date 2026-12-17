@@ -218,6 +218,10 @@ test("lineLabel: no labelKey at all falls back the same way", () => {
   assert.equal(lineLabel({ line: "7877807575", labelKey: null }, () => false, () => ""), "787-780-7575");
 });
 
+test("lineLabel: a call with no line (outbound, internal) shows a muted dash, never an empty slot", () => {
+  assert.equal(lineLabel({ line: null, labelKey: null }, () => false, () => ""), "—");
+});
+
 test("formatLineNumber: 10 digits group as 3-3-4", () => {
   assert.equal(formatLineNumber("7877052222"), "787-705-2222");
 });

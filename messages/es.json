@@ -8451,6 +8451,7 @@
     "empty": "Sin estatus en el catálogo todavía."
   },
   "callcenter": {
+    "trunk": "Troncal {number}",
     "title": "Call Center",
     "help": "Llamadas en vivo y del día: canal, operadora, paciente y perdidas.",
     "noPermission": "No tienes permiso para ver el Call Center.",

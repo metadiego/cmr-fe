@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 
 import { listCalls, type Call } from "@/lib/api/callcenter";
 import { lineLabel, pbxParam, type CallcenterPbx } from "@/lib/comunicaciones/callcenter-dashboard";
+import { extensionDisplay } from "@/lib/comunicaciones/call-row";
 import { useResource } from "@/hooks/use-resource";
 import { Panel, EmptyState, LoadingPanel, ErrorState } from "@/components/kit/panel";
 import { CallcenterRecordingButton } from "./callcenter-recording-button";
@@ -56,7 +57,7 @@ export function CallcenterTodayPanel({ from, pbx, refreshKey }: { from: string; 
                   {pbx === "all" && TAG_KEY[c.pbx] && <> · {t(TAG_KEY[c.pbx])}</>}
                 </span>
                 <span className="block truncate text-muted-foreground">
-                  {lineLabel({ line: c.lineNumber, labelKey: rowLineLabelKey(c) }, tRoot.has, tRoot)} · {c.extension ?? "—"} · {c.from ?? "—"} →{" "}
+                  {lineLabel({ line: c.lineNumber, labelKey: rowLineLabelKey(c) }, tRoot.has, tRoot)} · {extensionDisplay(c.extension, tRoot)} · {c.from ?? "—"} →{" "}
                   {c.toNumber ?? "—"} · {c.status}
                 </span>
               </span>

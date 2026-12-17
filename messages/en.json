@@ -8451,6 +8451,7 @@
     "empty": "No statuses in the catalogue yet."
   },
   "callcenter": {
+    "trunk": "Trunk {number}",
     "title": "Call Center",
     "help": "Live and today's calls: channel, operator, patient and missed calls.",
     "noPermission": "You don't have permission to see the Call Center.",
