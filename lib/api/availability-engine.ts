@@ -10,7 +10,7 @@ import { differencesQuery } from "../resources/engine-compare";
 export type AvailabilityEngine = "old" | "new";
 export type RunStatus = "running" | "done" | "failed" | "interrupted";
 export type DecidedBy = "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
-export const EXPECTED_KINDS = ["a", "b", "c", "d", "e", "f", "g", "h", "i"] as const;
+export const EXPECTED_KINDS = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"] as const;
 export type ExpectedKind = (typeof EXPECTED_KINDS)[number];
 
 export interface CenterEngine {

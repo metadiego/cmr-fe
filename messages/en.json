@@ -491,7 +491,6 @@
         "reactivated": "Pool reactivated.",
         "pick": "Pick a pool in the list to see its time windows.",
         "windowsTitle": "Time windows of {name}",
-        "windowsNotYet": "This pool's time windows cannot be set up yet: for now only pools that came from a resource have windows.",
         "status": {
           "active": "Active",
           "inactive": "Retired"
@@ -606,6 +605,7 @@
         "g": "Both refuse, for different reasons: the service had 2 or more lines.",
         "h": "A joined leg longer than its stop lengthens the chain (trains only).",
         "i": "A stepped leg's pool is counted from its step (trains only).",
+        "j": "The new one allows more by staff: a patient with 2 or more sessions at that time shares one person (the current one counts one per session).",
         "surprise": "Surprise: nothing explains it. Look at it and fix the data before switching."
       },
       "kindShort": {
@@ -618,6 +618,7 @@
         "g": "(g) several lines",
         "h": "(h) joined train",
         "i": "(i) stepped train",
+        "j": "(j) same patient, one person",
         "surprise": "Surprise"
       },
       "decidedBy": {

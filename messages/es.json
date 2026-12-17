@@ -491,7 +491,6 @@
         "reactivated": "Grupo reactivado.",
         "pick": "Elige un grupo de la lista para ver sus franjas horarias.",
         "windowsTitle": "Franjas horarias de {name}",
-        "windowsNotYet": "Las franjas de este grupo aún no se pueden configurar: por ahora solo los grupos que venían de un recurso tienen franjas.",
         "status": {
           "active": "Activo",
           "inactive": "Retirado"
@@ -606,6 +605,7 @@
         "g": "Los dos rechazan, con razones distintas: el servicio tenía 2 o más líneas.",
         "h": "Un tramo unido más largo que su parada alarga la cadena (solo trenes).",
         "i": "El grupo de un tramo escalonado se cuenta desde su escalón (solo trenes).",
+        "j": "El nuevo deja más por personal: un paciente con 2 o más sesiones a esa hora comparte una persona (el actual cuenta una por sesión).",
         "surprise": "Sorpresa: nada lo explica. Hay que mirarla y arreglar los datos antes de cambiar."
       },
       "kindShort": {
@@ -618,6 +618,7 @@
         "g": "(g) varias líneas",
         "h": "(h) tren unido",
         "i": "(i) tren escalonado",
+        "j": "(j) mismo paciente, una persona",
         "surprise": "Sorpresa"
       },
       "decidedBy": {
