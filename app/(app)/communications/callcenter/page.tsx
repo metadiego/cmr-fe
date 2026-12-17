@@ -7,6 +7,7 @@ import { useTranslations, useFormatter } from "next-intl";
 
 import { getCallStatistics, getLiveCalls, getMissedReport, getPushHealth, type CallHandledBy } from "@/lib/api/callcenter";
 import { pbxParam, quickRange, describeWindow, type CallcenterPbx, type QuickRangeKind } from "@/lib/comunicaciones/callcenter-dashboard";
+import { isCallCenterNoAccess } from "@/lib/comunicaciones/callcenter-access";
 import { parseDayUTC } from "@/lib/format/fecha";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
@@ -128,6 +129,15 @@ export default function CallcenterPage() {
 
   if (ready && !can("callcenter.read")) {
     return <PageContainer className="text-center text-sm text-muted-foreground">{t("noPermission")}</PageContainer>;
+  }
+  // cmr-be be#910: the key held in no center is a 403 on every call-center read; say it once, not per panel.
+  if (statsState.kind === "fail" && isCallCenterNoAccess(statsState.error)) {
+    return (
+      <PageContainer>
+        <PageHeader title={t("title")} description={t("help")} />
+        <ErrorState message={t("no_access")} />
+      </PageContainer>
+    );
   }
 
   const health = healthState.kind === "ok" ? healthState.data : [];

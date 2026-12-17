@@ -264,8 +264,7 @@ export type CallStreamStatus = {
 };
 
 // --- Configuration (callcenter.admin), handoff §7. One call center (cmr-be callcenter-redesign §2): the
-// lines are one list, written with no center. The settings are still kept per center (`centerId`) until
-// cmr-be callcenter-redesign PR 2 makes them one set for the whole call center.
+// lines are one list, written with no center, and the settings are one set for the whole call center.
 
 export type CallcenterChannel = {
   id: string;
@@ -301,22 +300,31 @@ export function deleteCallcenterChannel(id: string): Promise<void> {
   return apiFetch<void>(`/callcenter/channels/${encodeURIComponent(id)}`, { method: "DELETE" });
 }
 
+/** One set for the whole call center (cmr-be be#910): no center to ask for or send. */
 export type CallcenterSettings = {
-  centerId: string;
   timeZone: string;
   hours: { days: number[]; start: string; end: string };
   lagAlertMinutes: number;
   /** Minimum calls a statistics block needs before `answerRate` is a number (cmr-be #891), 1..1000, default 10. */
   minCallsForRate: number;
+  /** The center whose staff get the "phone system silent" alert; null = nobody (cmr-be be#910). */
+  alertCenterId: string | null;
+  /** Minutes after a call within which the caller's new appointment counts as booked by it, 1..120, default 10. */
+  bookingWindowMinutes: number;
 };
 
-export type CallcenterSettingsPayload = Partial<Pick<CallcenterSettings, "timeZone" | "hours" | "lagAlertMinutes" | "minCallsForRate">>;
+export type CallcenterSettingsPayload = Partial<
+  Pick<
+    CallcenterSettings,
+    "timeZone" | "hours" | "lagAlertMinutes" | "minCallsForRate" | "alertCenterId" | "bookingWindowMinutes"
+  >
+>;
 
-export function getCallcenterSettings(centerId: string): Promise<CallcenterSettings> {
-  return apiFetch<CallcenterSettings>(`/callcenter/settings?centerId=${encodeURIComponent(centerId)}`);
+export function getCallcenterSettings(): Promise<CallcenterSettings> {
+  return apiFetch<CallcenterSettings>(`/callcenter/settings`);
 }
-export function updateCallcenterSettings(centerId: string, payload: CallcenterSettingsPayload): Promise<CallcenterSettings> {
-  return apiFetch<CallcenterSettings>(`/callcenter/settings?centerId=${encodeURIComponent(centerId)}`, {
+export function updateCallcenterSettings(payload: CallcenterSettingsPayload): Promise<CallcenterSettings> {
+  return apiFetch<CallcenterSettings>(`/callcenter/settings`, {
     method: "PUT",
     body: JSON.stringify(payload),
   });
