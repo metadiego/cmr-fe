@@ -138,6 +138,11 @@ Backend: cmr-be `docs/specs/callcenter-redesign.md` §3, plan `docs/plans/callce
 - `POST /callcenter/calls/complete` is replaced by `POST /callcenter/calls/rebuild` (admin).
 - The realtime `llamada` event carries the derived fields once the journey is built (a moment after the call arrives).
 
+Estado 17-dic-2026: el backend está construido en cmr-be `feat/facts-and-guesses` (no mezclado). Comprobado en su
+código: la respuesta de estadísticas deja arriba solo `from`, `to`, `zone`, `window`, `minCallsForRate`; todo lo demás
+va en `journeys`, y `journeys.byOperator` trae `staffName`. Este PR (fe#191) ya muestra «Agendada en esta llamada» en
+cualquier fila con `appointmentId` y no llama a `calls/complete`.
+
 ### What the FE does
 - `components/comunicaciones/callcenter/callcenter-stats-section.tsx`: read `journeys.byOperator` (operator table,
   :103-119) and `journeys.byOutcome` (outcome card, :100); drop the fallbacks to the top level (:33-48).
