@@ -74,6 +74,9 @@ const TONE: Record<string, Tone> = {
   worked: "success",
   resolved_without_callback: "secondary",
   untouched: "warning",
+  // therapy recipe «who attends» (cmr-be #909): undecided is flagged until the owner picks; «active» /
+  // «inactive» above already colour the spot pools.
+  undecided: "warning",
 };
 const LABEL_NS = {
   medicalStatus: "lifecycle.label.medical",
@@ -91,6 +94,8 @@ const LABEL_NS = {
   duplicateRule: "patients.duplicate.rule",
   relationType: "patients.relationTypes.status",
   missedSupervisionRow: "callcenter.supervision.status",
+  spotPool: "resources.setup.pools.status",
+  recipeStaff: "resources.setup.recipes.staff",
 } as const;
 
 export function StatusBadge({ kind, value }: { kind: keyof typeof LABEL_NS; value?: string | null }) {
