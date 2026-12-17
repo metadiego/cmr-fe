@@ -1584,7 +1584,12 @@
       "nextPage": "Next",
       "pageOf": "Page {page} of {pages}",
       "printInvoice": "Print",
-      "openInvoice": "Open invoice"
+      "openInvoice": "Open invoice",
+      "observations": "Notes",
+      "notesAdd": "Add",
+      "notesMore": "+{n} more",
+      "notesTitle": "Notes · {visit}",
+      "notesOpen": "See and add notes"
     },
     "centerFilter": {
       "label": "Clinics",
@@ -8446,6 +8451,7 @@
     "empty": "No statuses in the catalogue yet."
   },
   "callcenter": {
+    "trunk": "Trunk {number}",
     "title": "Call Center",
     "help": "Live and today's calls: channel, operator, patient and missed calls.",
     "noPermission": "You don't have permission to see the Call Center.",
@@ -8557,6 +8563,7 @@
     "callback_no_number": "This call is internal — there's no number to call back.",
     "callback_no_extension": "There's no extension to call this back from.",
     "settings_invalid": "Check the hours, the threshold or the time zone.",
+    "no_access": "You have no access to the call center in any center.",
     "rangeTo": "to",
     "rangeAriaLabel": "Date range",
     "windowToday": "Today",
@@ -8858,7 +8865,12 @@
           "skipped": "{n} with no other operator available",
           "note": "The system already does this on its own every 5 minutes within hours.",
           "empty": "No numbers to reassign.",
-          "col": { "number": "Number", "day": "Day", "from": "From", "to": "To" }
+          "col": {
+            "number": "Number",
+            "day": "Day",
+            "from": "From",
+            "to": "To"
+          }
         },
         "moveDialog": {
           "title": "Move numbers",
@@ -8873,15 +8885,17 @@
           "hint": "Numbers she already worked stay with her.",
           "total": "{n} numbers",
           "empty": "No open, untouched numbers to move.",
-          "col": { "number": "Number", "day": "Day" }
+          "col": {
+            "number": "Number",
+            "day": "Day"
+          }
         }
       }
     }
   },
   "callcenterConfig": {
     "title": "Call Center — settings",
-    "help": "Lines by channel and the hours/threshold the lag alert uses.",
-    "sinCentro": "You have no centers assigned.",
+    "help": "Lines by channel, hours and lag alert, and how long after a call an appointment counts as booked by it.",
     "channelsTitle": "Lines by channel",
     "channelsEmpty": "No lines configured yet.",
     "newChannel": "New line",
@@ -8898,8 +8912,7 @@
     "labelKeyOptional": "Text key (optional)",
     "channelCreated": "Line created.",
     "channelUpdated": "Line updated.",
-    "settingsTitle": "Hours and lag alert",
-    "settingsCenter": "Center",
+    "settingsTitle": "Hours, alerts and bookings",
     "hours": "Days it operates",
     "weekday": {
       "monday": "Mon",
@@ -8924,6 +8937,13 @@
     "minCallsForRate": "Minimum calls to show a rate",
     "minCallsForRateHint": "Between 1 and 1000 calls.",
     "minCallsForRateInvalid": "Enter a whole number between 1 and 1000.",
+    "alertCenter": "Who gets the lag alert?",
+    "alertCenterHint": "That center's staff are told when the phone system stops sending calls.",
+    "alertCenterNobody": "Nobody",
+    "alertCenterOther": "Another center (not one of yours)",
+    "bookingWindowMinutes": "Appointment booked by the call if created within (min)",
+    "bookingWindowMinutesHint": "Between 1 and 120 minutes after the call.",
+    "bookingWindowMinutesInvalid": "Enter a whole number between 1 and 120.",
     "pbxOptional": "Central (optional)",
     "pbxHint": "ucm-bayamon, 3cx, or vapi-marypili.",
     "defaultForPbx": "Default line for this central",
@@ -9457,5 +9477,20 @@
   },
   "phone": {
     "invalid": "The phone number is not valid."
+  },
+  "patientNotes": {
+    "action": {
+      "cancel": "Cancellation",
+      "reschedule": "Rescheduled",
+      "no_show": "No-show",
+      "not_serve": "Not served"
+    },
+    "channel": {
+      "app": "System",
+      "api": "Integration",
+      "mcp": "Assistant",
+      "system": "System",
+      "import": "Import"
+    }
   }
 }

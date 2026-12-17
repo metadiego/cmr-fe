@@ -1584,7 +1584,12 @@
       "nextPage": "Siguiente",
       "pageOf": "Página {page} de {pages}",
       "printInvoice": "Imprimir",
-      "openInvoice": "Abrir factura"
+      "openInvoice": "Abrir factura",
+      "observations": "Observaciones",
+      "notesAdd": "Agregar",
+      "notesMore": "+{n} más",
+      "notesTitle": "Observaciones · {visit}",
+      "notesOpen": "Ver y agregar observaciones"
     },
     "centerFilter": {
       "label": "Centros",
@@ -8446,6 +8451,7 @@
     "empty": "Sin estatus en el catálogo todavía."
   },
   "callcenter": {
+    "trunk": "Troncal {number}",
     "title": "Call Center",
     "help": "Llamadas en vivo y del día: canal, operadora, paciente y perdidas.",
     "noPermission": "No tienes permiso para ver el Call Center.",
@@ -8557,6 +8563,7 @@
     "callback_no_number": "Esta llamada es interna, no tiene número a quien devolver.",
     "callback_no_extension": "No hay una extensión para devolver esta llamada.",
     "settings_invalid": "Revisa el horario, el umbral o la zona horaria.",
+    "no_access": "No tienes acceso al call center en ningún centro.",
     "rangeTo": "a",
     "rangeAriaLabel": "Rango de fechas",
     "windowToday": "Hoy",
@@ -8858,7 +8865,12 @@
           "skipped": "{n} sin otra operadora disponible",
           "note": "El sistema ya lo hace solo cada 5 minutos dentro del horario.",
           "empty": "No hay números para reasignar.",
-          "col": { "number": "Número", "day": "Día", "from": "De", "to": "A" }
+          "col": {
+            "number": "Número",
+            "day": "Día",
+            "from": "De",
+            "to": "A"
+          }
         },
         "moveDialog": {
           "title": "Mover números",
@@ -8873,15 +8885,17 @@
           "hint": "Los números que ya trabajó se quedan con ella.",
           "total": "{n} números",
           "empty": "No hay números abiertos y sin tocar para mover.",
-          "col": { "number": "Número", "day": "Día" }
+          "col": {
+            "number": "Número",
+            "day": "Día"
+          }
         }
       }
     }
   },
   "callcenterConfig": {
     "title": "Call Center — configuración",
-    "help": "Líneas por canal y el horario/umbral que usa la alerta de atraso.",
-    "sinCentro": "No tienes centros asignados.",
+    "help": "Líneas por canal, horario y alerta de atraso, y cuánto tiempo después de una llamada una cita cuenta como agendada por ella.",
     "channelsTitle": "Líneas por canal",
     "channelsEmpty": "Sin líneas configuradas todavía.",
     "newChannel": "Nueva línea",
@@ -8898,8 +8912,7 @@
     "labelKeyOptional": "Clave de texto (opcional)",
     "channelCreated": "Línea creada.",
     "channelUpdated": "Línea actualizada.",
-    "settingsTitle": "Horario y alerta de atraso",
-    "settingsCenter": "Centro",
+    "settingsTitle": "Horario, alertas y citas",
     "hours": "Días que opera",
     "weekday": {
       "monday": "Lun",
@@ -8924,6 +8937,13 @@
     "minCallsForRate": "Mínimo de llamadas para mostrar %",
     "minCallsForRateHint": "Entre 1 y 1000 llamadas.",
     "minCallsForRateInvalid": "Pon un número entero entre 1 y 1000.",
+    "alertCenter": "¿Quién recibe la alerta de atraso?",
+    "alertCenterHint": "El personal de ese centro recibe el aviso cuando la central deja de mandar llamadas.",
+    "alertCenterNobody": "Nadie",
+    "alertCenterOther": "Otro centro (no es de los tuyos)",
+    "bookingWindowMinutes": "Cita agendada por la llamada si se crea dentro de (min)",
+    "bookingWindowMinutesHint": "Entre 1 y 120 minutos después de la llamada.",
+    "bookingWindowMinutesInvalid": "Pon un número entero entre 1 y 120.",
     "pbxOptional": "Central (opcional)",
     "pbxHint": "ucm-bayamon, 3cx o vapi-marypili.",
     "defaultForPbx": "Línea por omisión de esta central",
@@ -9457,5 +9477,20 @@
   },
   "phone": {
     "invalid": "El teléfono no es válido."
+  },
+  "patientNotes": {
+    "action": {
+      "cancel": "Cancelación",
+      "reschedule": "Reagenda",
+      "no_show": "No vino",
+      "not_serve": "No atendido"
+    },
+    "channel": {
+      "app": "Sistema",
+      "api": "Integración",
+      "mcp": "Asistente",
+      "system": "Sistema",
+      "import": "Importación"
+    }
   }
 }

@@ -151,8 +151,9 @@ export function canCallBack(call: CallbackCall): boolean {
 /** A line's display label (cmr-be #897 §1/§2): the BE's own `labelKey`, translated, when it resolves;
  *  otherwise the raw line formatted as a phone number — never raw digits, never invented text. The
  *  screen "pinta lo que venga," so an unmapped labelKey is expected, not an error. */
-export function lineLabel(line: { line: string; labelKey: string | null }, hasKey: (key: string) => boolean, translate: (key: string) => string): string {
+export function lineLabel(line: { line: string | null; labelKey: string | null }, hasKey: (key: string) => boolean, translate: (key: string) => string): string {
   if (line.labelKey && hasKey(line.labelKey)) return translate(line.labelKey);
+  if (!line.line) return "—";
   return formatLineNumber(line.line);
 }
 
@@ -258,4 +259,20 @@ const FUNNEL_BACKLOG_DAY = "2026-12-14";
  *  true whenever the selected [from, to] range (inclusive ISO days) includes that one date. */
 export function funnelRangeIncludesBacklogDay(from: string, to: string): boolean {
   return from <= FUNNEL_BACKLOG_DAY && FUNNEL_BACKLOG_DAY <= to;
+}
+
+// Backend PR 3 of the call-center redesign (cmr-fe docs/specs/callcenter-redesign-handoff-be.md § PR 3):
+// the operator table and Marypili's outcomes move into `journeys` (a call counted once across its
+// journey, the operator = the person who handled it) and the top-level fields go. Read the journey
+// ones when present, else today's top level. Delete the fallback once that backend is live (step 7 of
+// the tracker in todo/README.md).
+type WithOperators<O> = { byOperator?: O[]; journeys?: { byOperator?: O[] } };
+type WithOutcomes<R> = { byOutcome?: R[]; journeys?: { byOutcome?: R[] } };
+
+export function statsOperators<O>(stats: WithOperators<O>): O[] {
+  return stats.journeys?.byOperator ?? stats.byOperator ?? [];
+}
+
+export function statsOutcomes<R>(stats: WithOutcomes<R>): R[] {
+  return stats.journeys?.byOutcome ?? stats.byOutcome ?? [];
 }

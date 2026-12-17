@@ -9,6 +9,7 @@
 
 import { apiFetch, apiFetchPaged } from "./client";
 import type { Paginated } from "./types";
+import { callFromApi } from "@/lib/comunicaciones/call-row";
 
 export type CallDirection = "entrante" | "saliente" | "interna" | "facebook" | "marypili";
 export type CallStatus = "desconocido" | "perdida" | "fallida" | "contestada" | "ocupada";
@@ -62,6 +63,9 @@ export type CallHandlerStats = CallBreakdown & { handledBy: CallHandledBy };
 
 // One call counted once even when it crosses line → Marypili → person (cmr-be #897 §1): `totals`
 // here is CUSTOMER calls only — `outbound`/`internal` are separate cubes, never folded back in.
+export type CallOperatorStats = CallBreakdown & { extension: string; staffId: string | null; staffName: string | null };
+export type CallOutcomeCount = { outcome: CallOutcome; total: number };
+
 export type CallJourneyStats = {
   totals: CallBreakdown;
   byLine: CallLineStats[];
@@ -70,6 +74,11 @@ export type CallJourneyStats = {
   byHour: (CallBreakdown & { hour: number })[];
   outbound: CallBreakdown;
   internal: CallBreakdown;
+  /** Backend PR 3 of the redesign: the person who handled each journey (same row shape as the old
+   *  top-level `byOperator`). Read through `statsOperators` until the top level is gone. */
+  byOperator?: CallOperatorStats[];
+  /** Backend PR 3: Marypili's outcomes per journey. Read through `statsOutcomes`. */
+  byOutcome?: CallOutcomeCount[];
 };
 
 export type CallStatistics = {
@@ -79,10 +88,11 @@ export type CallStatistics = {
   totals: CallBreakdown;
   byDirection: (CallBreakdown & { direction: CallDirection })[];
   byChannel: (CallBreakdown & { channel: string })[];
-  byOperator: (CallBreakdown & { extension: string; staffId: string | null; staffName: string | null })[];
+  /** Removed by backend PR 3 (moved into `journeys`): read through `statsOperators`. */
+  byOperator?: CallOperatorStats[];
   byHour: (CallBreakdown & { hour: number })[];
-  /** Marypili's own outcomes (cmr-be #892 §2). */
-  byOutcome: { outcome: CallOutcome; total: number }[];
+  /** Marypili's own outcomes (cmr-be #892 §2). Removed by backend PR 3: read through `statsOutcomes`. */
+  byOutcome?: CallOutcomeCount[];
   /** By LINE and by journey (cmr-be #897 §1): additive during the migration — the fields above stay
    *  until the screen reads this and the BE is told to retire them (see the FE handoff). */
   journeys?: CallJourneyStats;
@@ -138,8 +148,8 @@ export type Call = {
   // `reportedDirection`.
   direction: "entrante" | "saliente" | "interna" | null;
   reportedDirection: CallDirection | null;
-  /** The number the customer actually dialed (cmr-be #897 §2) — the screen's new primary axis. */
-  lineNumber: string;
+  /** The number the customer actually dialed (cmr-be #897 §2); null on outbound and internal calls. */
+  lineNumber: string | null;
   /** The call's recorrido across line → Marypili → person; null on a call that is its own journey. */
   journeyId: string | null;
   journeyRole: "entry" | "assistant" | "transfer" | null;
@@ -186,10 +196,12 @@ export type ListCallsParams = {
   limit?: number;
 };
 
-export function listCalls(params: ListCallsParams, centroId?: string | null): Promise<Paginated<Call>> {
+export async function listCalls(params: ListCallsParams, centroId?: string | null): Promise<Paginated<Call>> {
   const sp = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== "") sp.set(k, String(v));
-  return apiFetchPaged<Call>(`/callcenter/calls?${sp.toString()}`, {}, centroId);
+  // v2 names the call's direction `address`: callFromApi puts it in `direction` (lib/comunicaciones/call-row.ts).
+  const page = await apiFetchPaged<Call>(`/callcenter/calls?${sp.toString()}`, {}, centroId);
+  return { ...page, items: page.items.map(callFromApi) };
 }
 
 // cmr-be #851, handoff en-vivo-por-llamada: one row per CALL, not per extension — two simultaneous
@@ -255,8 +267,7 @@ export type CallStreamStatus = {
 };
 
 // --- Configuration (callcenter.admin), handoff §7. One call center (cmr-be callcenter-redesign §2): the
-// lines are one list, written with no center. The settings are still kept per center (`centerId`) until
-// cmr-be callcenter-redesign PR 2 makes them one set for the whole call center.
+// lines are one list, written with no center, and the settings are one set for the whole call center.
 
 export type CallcenterChannel = {
   id: string;
@@ -292,22 +303,31 @@ export function deleteCallcenterChannel(id: string): Promise<void> {
   return apiFetch<void>(`/callcenter/channels/${encodeURIComponent(id)}`, { method: "DELETE" });
 }
 
+/** One set for the whole call center (cmr-be be#910): no center to ask for or send. */
 export type CallcenterSettings = {
-  centerId: string;
   timeZone: string;
   hours: { days: number[]; start: string; end: string };
   lagAlertMinutes: number;
   /** Minimum calls a statistics block needs before `answerRate` is a number (cmr-be #891), 1..1000, default 10. */
   minCallsForRate: number;
+  /** The center whose staff get the "phone system silent" alert; null = nobody (cmr-be be#910). */
+  alertCenterId: string | null;
+  /** Minutes after a call within which the caller's new appointment counts as booked by it, 1..120, default 10. */
+  bookingWindowMinutes: number;
 };
 
-export type CallcenterSettingsPayload = Partial<Pick<CallcenterSettings, "timeZone" | "hours" | "lagAlertMinutes" | "minCallsForRate">>;
+export type CallcenterSettingsPayload = Partial<
+  Pick<
+    CallcenterSettings,
+    "timeZone" | "hours" | "lagAlertMinutes" | "minCallsForRate" | "alertCenterId" | "bookingWindowMinutes"
+  >
+>;
 
-export function getCallcenterSettings(centerId: string): Promise<CallcenterSettings> {
-  return apiFetch<CallcenterSettings>(`/callcenter/settings?centerId=${encodeURIComponent(centerId)}`);
+export function getCallcenterSettings(): Promise<CallcenterSettings> {
+  return apiFetch<CallcenterSettings>(`/callcenter/settings`);
 }
-export function updateCallcenterSettings(centerId: string, payload: CallcenterSettingsPayload): Promise<CallcenterSettings> {
-  return apiFetch<CallcenterSettings>(`/callcenter/settings?centerId=${encodeURIComponent(centerId)}`, {
+export function updateCallcenterSettings(payload: CallcenterSettingsPayload): Promise<CallcenterSettings> {
+  return apiFetch<CallcenterSettings>(`/callcenter/settings`, {
     method: "PUT",
     body: JSON.stringify(payload),
   });

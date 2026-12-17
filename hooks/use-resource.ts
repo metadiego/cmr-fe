@@ -18,7 +18,8 @@ import { apiErrorMessage } from "@/lib/api/errors";
 export type ResourceState<T> =
   | { kind: "loading" }
   | { kind: "ok"; data: T }
-  | { kind: "fail"; message: string };
+  // `error` is the thrown value, for callers that translate the BE's labelKey (apiErrorLabel).
+  | { kind: "fail"; message: string; error?: unknown };
 
 export function useResource<T>(
   fetcher: () => Promise<T>,
@@ -73,7 +74,7 @@ export function useResource<T>(
         if (active) setState({ kind: "ok", data });
       })
       .catch((err: unknown) => {
-        if (active) setState({ kind: "fail", message: apiErrorMessage(err) });
+        if (active) setState({ kind: "fail", message: apiErrorMessage(err), error: err });
       });
     return () => {
       active = false;

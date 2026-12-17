@@ -1,7 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { isValidDayRange, isValidHHMM, isValidLagAlertMinutes, isValidMinCallsForRate, settingsCenter } from "./callcenter-settings-form.ts";
+import {
+  isValidDayRange,
+  isValidHHMM,
+  isValidLagAlertMinutes,
+  isValidMinCallsForRate,
+  isValidBookingWindowMinutes,
+  alertCenterChoice,
+  alertCenterFromChoice,
+  NO_ALERT_CENTER,
+} from "./callcenter-settings-form.ts";
 
 test("isValidHHMM: accepts zero-padded 24h times", () => {
   assert.equal(isValidHHMM("08:00"), true);
@@ -57,26 +66,32 @@ test("isValidMinCallsForRate: outside the range, or not a whole call, is invalid
   assert.equal(isValidMinCallsForRate(NaN), false);
 });
 
-// The settings are still kept per center until cmr-be callcenter-redesign PR 2 (one set for the whole
-// call center); the lines are already one list. The settings panel opens on the working center when the
-// person has it, else on their first center, and has none when they have no center.
-test("settingsCenter: the working center when it is one of the person's", () => {
-  const centers = [{ id: "bay" }, { id: "cag" }];
-  assert.equal(settingsCenter(centers, "cag", null), "cag");
+// One call center (cmr-be be#910): the settings are one set, no center to pick. «Who gets the alert» is a
+// center or nobody (`alertCenterId: null`); the select needs a non-empty value for «nobody».
+test("alertCenterChoice: a center id shows as itself, null as the «nobody» option", () => {
+  assert.equal(alertCenterChoice("bay"), "bay");
+  assert.equal(alertCenterChoice(null), NO_ALERT_CENTER);
 });
 
-test("settingsCenter: a center picked on the panel wins over the working one", () => {
-  const centers = [{ id: "bay" }, { id: "cag" }];
-  assert.equal(settingsCenter(centers, "cag", "bay"), "bay");
+test("alertCenterFromChoice: the «nobody» option saves null, a center saves its id", () => {
+  assert.equal(alertCenterFromChoice(NO_ALERT_CENTER), null);
+  assert.equal(alertCenterFromChoice("cag"), "cag");
 });
 
-test("settingsCenter: the first center when the working one is not theirs or there is none (top bar on «Ambos»)", () => {
-  const centers = [{ id: "bay" }, { id: "cag" }];
-  assert.equal(settingsCenter(centers, "other", null), "bay");
-  assert.equal(settingsCenter(centers, null, null), "bay");
-  assert.equal(settingsCenter(centers, null, "gone"), "bay");
+test("alertCenterChoice: a saved center the person cannot see still round-trips unchanged", () => {
+  assert.equal(alertCenterFromChoice(alertCenterChoice("gone")), "gone");
 });
 
-test("settingsCenter: no centers, no settings center", () => {
-  assert.equal(settingsCenter([], "bay", "bay"), null);
+// cmr-be be#910: `bookingWindowMinutes` 1..120 whole minutes, default 10.
+test("isValidBookingWindowMinutes: within 1-120 whole minutes", () => {
+  assert.equal(isValidBookingWindowMinutes(1), true);
+  assert.equal(isValidBookingWindowMinutes(10), true);
+  assert.equal(isValidBookingWindowMinutes(120), true);
+});
+
+test("isValidBookingWindowMinutes: outside the range, or not a whole minute, is invalid", () => {
+  assert.equal(isValidBookingWindowMinutes(0), false);
+  assert.equal(isValidBookingWindowMinutes(121), false);
+  assert.equal(isValidBookingWindowMinutes(2.5), false);
+  assert.equal(isValidBookingWindowMinutes(NaN), false);
 });
