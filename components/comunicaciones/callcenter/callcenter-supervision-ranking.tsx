@@ -9,8 +9,10 @@ import type {
   MissedAssignedSupervisionRankMetric,
 } from "@/lib/api/callcenter-missed-assigned";
 import { formatHoursMinutes, formatRatePercent } from "@/lib/comunicaciones/callcenter-dashboard";
+import { missedShareDiffTone } from "@/lib/comunicaciones/callcenter-missed-distribution";
 import { cn } from "@/lib/utils";
 import { Panel, RecordTable, Th, Td, EmptyState } from "@/components/kit/panel";
+import { Tooltip } from "@/components/ui/tooltip";
 
 // cmr-be #915, handoff §Pantalla 3: one column per visible number, each wired to the ONE `rankBy`
 // metric it represents (every metric the BE accepts gets exactly one header to click — "Vencidas" has
@@ -49,6 +51,18 @@ export function CallcenterSupervisionRanking({
               <Th>{t("col.rank")}</Th>
               <Th>{t("col.operator")}</Th>
               <SortableTh metric="assigned" active={activeMetric === "assigned"} onClick={() => onRankBy("assigned")}>{t("col.assigned")}</SortableTh>
+              <Th right>
+                <Tooltip content={t("col.deliveredVsTargetHint")}>
+                  <span>{t("col.deliveredVsTarget")}</span>
+                </Tooltip>
+              </Th>
+              <Th right>
+                <Tooltip content={t("workedOfHers")}>
+                  <span>{t("col.workedCalledBackRate")}</span>
+                </Tooltip>
+              </Th>
+              <Th right>{t("col.workedContactedRate")}</Th>
+              <Th right>{t("col.workedBookedRate")}</Th>
               <SortableTh metric="calledBackRate" active={activeMetric === "calledBackRate"} onClick={() => onRankBy("calledBackRate")}>{t("col.calledBackRate")}</SortableTh>
               <SortableTh metric="calledBack" active={activeMetric === "calledBack"} onClick={() => onRankBy("calledBack")}>{t("col.calledBackByHer")}</SortableTh>
               <SortableTh metric="minutesToFirstCall" active={activeMetric === "minutesToFirstCall"} onClick={() => onRankBy("minutesToFirstCall")}>{t("col.minutesToFirstCall")}</SortableTh>
@@ -73,6 +87,12 @@ export function CallcenterSupervisionRanking({
                   ({row.byOrigin.portfolio.assigned}/{row.byOrigin.knownPatient.assigned}/{row.byOrigin.newCaller.assigned})
                 </span>
               </Td>
+              <Td className={cn("text-right tabular-nums", shareTone(missedShareDiffTone(row.shareOfAssigned ?? 0, row.targetShare)))}>
+                {formatRatePercent(row.shareOfAssigned)} / {row.targetShare == null ? t("excluded") : formatRatePercent(row.targetShare)}
+              </Td>
+              <Td className="text-right tabular-nums">{formatRatePercent(row.rates.calledBack)}</Td>
+              <Td className="text-right tabular-nums">{formatRatePercent(row.rates.contacted)}</Td>
+              <Td className="text-right tabular-nums">{formatRatePercent(row.rates.booked)}</Td>
               <Td className="text-right tabular-nums">{formatRatePercent(row.rates.calledBack)}</Td>
               <Td className="text-right tabular-nums">{row.calledBackByAssignee}</Td>
               <Td className="text-right tabular-nums">{formatHoursMinutes(row.minutesToFirstCall.median)}</Td>
@@ -90,6 +110,14 @@ export function CallcenterSupervisionRanking({
       )}
     </Panel>
   );
+}
+
+/** "Entregado/Objetivo" color (handoff §5): over the target = amber (more than her due share), under
+ *  = blue; within the ±5-point band or no target (excluded/out of the pool) = plain text. */
+function shareTone(tone: ReturnType<typeof missedShareDiffTone>): string | undefined {
+  if (tone === "over") return "text-warning-foreground";
+  if (tone === "under") return "text-info-foreground";
+  return undefined;
 }
 
 function SortableTh({

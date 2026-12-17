@@ -29,6 +29,7 @@ import { toastError } from "@/lib/api/errors"
 import { missingFields } from "@/lib/forms/missing"
 import { useResource } from "@/hooks/use-resource"
 import { ConfigGuard } from "@/components/configuracion/config-guard"
+import { CallcenterMissedDistributionPanel } from "@/components/comunicaciones/callcenter/callcenter-missed-distribution-panel"
 import {
   Panel,
   EmptyState,
@@ -67,6 +68,7 @@ export default function CallcenterConfigPage() {
         <PageHeader title={t("title")} description={t("help")} />
         <ChannelsPanel />
         <SettingsPanel />
+        <CallcenterMissedDistributionPanel />
       </PageContainer>
     </ConfigGuard>
   )

@@ -15,12 +15,16 @@ export type MissedAssignedStatus = "pending" | "got_through" | "called_back" | "
 
 export type MissedAssignedContact = {
   at: string;
-  kind: "inbound" | "outbound" | "callback" | "assistant" | "booking" | "manual" | "contacted";
+  // cmr-be #917: "outbound_call" = an outgoing call (any pbx) marked the number done by itself, not by
+  // anyone's click — `callId` names it. Never used for "Contactado" (only for "done").
+  kind: "inbound" | "outbound" | "callback" | "assistant" | "booking" | "manual" | "contacted" | "outbound_call";
   staffId: string | null;
   staffName: string | null;
+  extension: string | null;
+  callId?: string | null;
 };
 
-export type MissedAssignedAssigneeReason = "portfolio_owner" | "equal_split" | "reassigned";
+export type MissedAssignedAssigneeReason = "portfolio_owner" | "equal_split" | "reassigned" | "stale_reassigned";
 
 export type MissedAssignedAssignee = {
   staffId: string;
@@ -252,6 +256,8 @@ export type MissedAssignedSupervisionRow = {
   minutesToFirstCall: { median: number | null; average: number | null };
   contacted: number;
   done: number;
+  /** Of `done`, how many an outgoing call marked by itself (cmr-be #917 §6). */
+  doneAuto: number;
   calledIn: number;
   registered: number;
   booked: number;
@@ -280,6 +286,10 @@ export type MissedAssignedSupervisionByOperatorRow = MissedAssignedSupervisionRo
   staffId: string;
   staffName: string;
   rank: number;
+  /** cmr-be #917 §5: her share of the range's assigned numbers, and her target share (null = not in
+   *  the pool, or weight 0 / "Excluida"). */
+  shareOfAssigned: number | null;
+  targetShare: number | null;
 };
 
 export type MissedAssignedSupervisionByDayRow = MissedAssignedSupervisionRow & { day: string };
@@ -372,6 +382,9 @@ export type MissedAssignedSupervisionRowItem = {
   staffId: string | null;
   staffName: string | null;
   operatorRank: number | null;
+  /** cmr-be #917 §5: her share/target at the same range, repeated on every one of her rows. */
+  operatorShareOfAssigned: number | null;
+  operatorTargetShare: number | null;
   origin: MissedAssignedSupervisionRowOrigin;
   patientId: string | null;
   patientName: string | null;
@@ -384,6 +397,8 @@ export type MissedAssignedSupervisionRowItem = {
   answered: boolean;
   contacted: boolean;
   done: boolean;
+  /** Marked done by itself, by an outgoing call to the number (cmr-be #917 §6). */
+  autoDone: boolean;
   calledIn: boolean;
   registered: boolean;
   booked: boolean;

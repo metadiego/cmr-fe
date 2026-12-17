@@ -8653,6 +8653,7 @@
         "bookedBy": "Agendó · {staff} {time}",
         "done": "Cerrada",
         "doneBy": "Cerrada · {staff}",
+        "autoWorkedBy": "Marcado automático por llamada saliente · {staff}",
         "contacted": "Contactado",
         "contactedBy": "Contactado · {staff}"
       },
@@ -8672,7 +8673,8 @@
       "reason": {
         "portfolio_owner": "De su cartera",
         "equal_split": "Reparto",
-        "reassigned": "Reasignada"
+        "reassigned": "Reasignada",
+        "stale_reassigned": "Reasignada por falta de gestión"
       },
       "already_contacted": "Ya lo contactó {contactedByName}",
       "assignee_not_operator": "Esa persona no es operadora activa",
@@ -8729,6 +8731,7 @@
       "centerFilterLabel": "Centro de la cita",
       "noAppointmentCenter": "Sin cita",
       "unassigned": "Sin asignar",
+      "excluded": "Excluida",
       "totalRow": "TOTAL",
       "yes": "Sí",
       "no": "No",
@@ -8743,7 +8746,9 @@
         "booked": "Citas",
         "attended": "Asistieron",
         "untouchedExpired": "Sin tocar + vencidas",
-        "untouchedExpiredHint": "Sin tocar {untouched} · Vencidas {expired}"
+        "untouchedExpiredHint": "Sin tocar {untouched} · Vencidas {expired}",
+        "done": "Hechos",
+        "doneAutoHint": "{doneAuto} automáticos"
       },
       "ranking": {
         "title": "Ranking de operadoras",
@@ -8797,8 +8802,17 @@
         "firstCallback": "1.ª devolución",
         "bookedCenter": "Centro de la cita",
         "bookedDate": "Fecha de la cita",
-        "appointmentOutcome": "Resultado"
+        "appointmentOutcome": "Resultado",
+        "doneAuto": "Automáticos",
+        "deliveredVsTarget": "Entregado / Objetivo",
+        "deliveredVsTargetHint": "El objetivo usa los pesos y las operadoras de turno de HOY.",
+        "shareOfAssignedOperator": "Entregado",
+        "targetShare": "Objetivo",
+        "workedCalledBackRate": "Devolvió",
+        "workedContactedRate": "Contactó",
+        "workedBookedRate": "Con cita"
       },
+      "workedOfHers": "De lo que le tocó, cuánto trabajó",
       "centers": {
         "title": "Comparación por centro de la cita",
         "matrixTitle": "Operadora × centro",
@@ -8831,6 +8845,36 @@
         "attended": "Asistió",
         "upcoming": "Próxima",
         "not_attended": "No asistió"
+      },
+      "redistribution": {
+        "reassignStale": "Reasignar sin tocar",
+        "reassignStaleOff": "Reasignación automática apagada",
+        "move": "Mover números",
+        "preview": {
+          "title": "Vista previa — reasignar sin tocar",
+          "apply": "Aplicar",
+          "applied": "Se movieron {moved} números",
+          "remaining": "Quedan {remaining} para el siguiente pase (tope {staleMaxPerPass})",
+          "skipped": "{n} sin otra operadora disponible",
+          "note": "El sistema ya lo hace solo cada 5 minutos dentro del horario.",
+          "empty": "No hay números para reasignar.",
+          "col": { "number": "Número", "day": "Día", "from": "De", "to": "A" }
+        },
+        "moveDialog": {
+          "title": "Mover números",
+          "from": "De",
+          "to": "A",
+          "fromPlaceholder": "Elige la operadora",
+          "toPlaceholder": "Elige la operadora",
+          "sameOperator": "Elige dos operadoras distintas.",
+          "preview": "Vista previa",
+          "apply": "Aplicar",
+          "applied": "Se movieron {moved} números",
+          "hint": "Los números que ya trabajó se quedan con ella.",
+          "total": "{n} números",
+          "empty": "No hay números abiertos y sin tocar para mover.",
+          "col": { "number": "Número", "day": "Día" }
+        }
       }
     }
   },
@@ -8883,7 +8927,29 @@
     "pbxOptional": "Central (opcional)",
     "pbxHint": "ucm-bayamon, 3cx o vapi-marypili.",
     "defaultForPbx": "Línea por omisión de esta central",
-    "defaultForPbxNeedsPbx": "Indica la central para marcarla como línea por omisión."
+    "defaultForPbxNeedsPbx": "Indica la central para marcarla como línea por omisión.",
+    "distribution": {
+      "title": "Reparto de perdidas",
+      "help": "Los números ya asignados no se mueven al cambiar un peso: usa \"Mover números\".",
+      "noPermission": "No tienes permiso para ver el reparto de perdidas.",
+      "col": {
+        "operator": "Operadora",
+        "onDuty": "De turno hoy",
+        "weight": "Peso",
+        "estimatedShare": "Parte estimada"
+      },
+      "excludedBadge": "Excluida del reparto",
+      "ineligibleHint": "Tiene un peso guardado pero ya no es operadora activa con acceso.",
+      "staleDays": "Días ABIERTOS sin tocar antes de reasignar",
+      "staleDaysHint": "Cuenta solo días en que abre el call center (sin domingos ni feriados). Cada número se reasigna una sola vez.",
+      "staleDaysInvalid": "Pon un número entero entre 0 y 30 (0 = apagado).",
+      "staleMaxPerPass": "Máximo de números por pase",
+      "staleMaxPerPassInvalid": "Pon un número entero entre 1 y 500.",
+      "weightInvalid": "El peso debe estar entre 0 y 100.",
+      "save": "Guardar",
+      "saved": "Reparto guardado.",
+      "changeLog": "Historial de cambios"
+    }
   },
   "positions": {
     "admin": "Administrador",

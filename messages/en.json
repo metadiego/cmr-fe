@@ -8653,6 +8653,7 @@
         "bookedBy": "Booked · {staff} {time}",
         "done": "Closed",
         "doneBy": "Closed · {staff}",
+        "autoWorkedBy": "Auto-marked by outgoing call · {staff}",
         "contacted": "Contacted",
         "contactedBy": "Contacted · {staff}"
       },
@@ -8672,7 +8673,8 @@
       "reason": {
         "portfolio_owner": "From her portfolio",
         "equal_split": "Split",
-        "reassigned": "Reassigned"
+        "reassigned": "Reassigned",
+        "stale_reassigned": "Reassigned (untouched)"
       },
       "already_contacted": "Already contacted by {contactedByName}",
       "assignee_not_operator": "That person is not an active operator",
@@ -8729,6 +8731,7 @@
       "centerFilterLabel": "Appointment center",
       "noAppointmentCenter": "No appointment",
       "unassigned": "Unassigned",
+      "excluded": "Excluded",
       "totalRow": "TOTAL",
       "yes": "Yes",
       "no": "No",
@@ -8743,7 +8746,9 @@
         "booked": "Booked",
         "attended": "Attended",
         "untouchedExpired": "Untouched + expired",
-        "untouchedExpiredHint": "Untouched {untouched} · Expired {expired}"
+        "untouchedExpiredHint": "Untouched {untouched} · Expired {expired}",
+        "done": "Done",
+        "doneAutoHint": "{doneAuto} automatic"
       },
       "ranking": {
         "title": "Operator ranking",
@@ -8797,8 +8802,17 @@
         "firstCallback": "1st callback",
         "bookedCenter": "Appointment center",
         "bookedDate": "Appointment date",
-        "appointmentOutcome": "Outcome"
+        "appointmentOutcome": "Outcome",
+        "doneAuto": "Automatic",
+        "deliveredVsTarget": "Delivered / Target",
+        "deliveredVsTargetHint": "The target uses TODAY's weights and on-duty operators.",
+        "shareOfAssignedOperator": "Delivered",
+        "targetShare": "Target",
+        "workedCalledBackRate": "Called back",
+        "workedContactedRate": "Contacted",
+        "workedBookedRate": "Booked"
       },
+      "workedOfHers": "Of her share, how much she worked",
       "centers": {
         "title": "Comparison by appointment center",
         "matrixTitle": "Operator × center",
@@ -8831,6 +8845,36 @@
         "attended": "Attended",
         "upcoming": "Upcoming",
         "not_attended": "Not attended"
+      },
+      "redistribution": {
+        "reassignStale": "Reassign untouched",
+        "reassignStaleOff": "Automatic reassignment is off",
+        "move": "Move numbers",
+        "preview": {
+          "title": "Preview — reassign untouched",
+          "apply": "Apply",
+          "applied": "{moved} numbers moved",
+          "remaining": "{remaining} left for the next pass (cap {staleMaxPerPass})",
+          "skipped": "{n} with no other operator available",
+          "note": "The system already does this on its own every 5 minutes within hours.",
+          "empty": "No numbers to reassign.",
+          "col": { "number": "Number", "day": "Day", "from": "From", "to": "To" }
+        },
+        "moveDialog": {
+          "title": "Move numbers",
+          "from": "From",
+          "to": "To",
+          "fromPlaceholder": "Pick the operator",
+          "toPlaceholder": "Pick the operator",
+          "sameOperator": "Pick two different operators.",
+          "preview": "Preview",
+          "apply": "Apply",
+          "applied": "{moved} numbers moved",
+          "hint": "Numbers she already worked stay with her.",
+          "total": "{n} numbers",
+          "empty": "No open, untouched numbers to move.",
+          "col": { "number": "Number", "day": "Day" }
+        }
       }
     }
   },
@@ -8883,7 +8927,29 @@
     "pbxOptional": "Central (optional)",
     "pbxHint": "ucm-bayamon, 3cx, or vapi-marypili.",
     "defaultForPbx": "Default line for this central",
-    "defaultForPbxNeedsPbx": "Set the central to mark this line as its default."
+    "defaultForPbxNeedsPbx": "Set the central to mark this line as its default.",
+    "distribution": {
+      "title": "Missed-call split",
+      "help": "Numbers already assigned do not move when a weight changes: use \"Move numbers\".",
+      "noPermission": "You don't have permission to see the missed-call split.",
+      "col": {
+        "operator": "Operator",
+        "onDuty": "On duty today",
+        "weight": "Weight",
+        "estimatedShare": "Estimated share"
+      },
+      "excludedBadge": "Excluded from the split",
+      "ineligibleHint": "Has a saved weight but is no longer an active operator with access.",
+      "staleDays": "OPEN days untouched before reassigning",
+      "staleDaysHint": "Counts only days the call center is open (no Sundays or holidays). Each number is reassigned only once.",
+      "staleDaysInvalid": "Enter a whole number between 0 and 30 (0 = off).",
+      "staleMaxPerPass": "Max numbers per pass",
+      "staleMaxPerPassInvalid": "Enter a whole number between 1 and 500.",
+      "weightInvalid": "The weight must be between 0 and 100.",
+      "save": "Save",
+      "saved": "Split saved.",
+      "changeLog": "Change log"
+    }
   },
   "positions": {
     "admin": "Administrator",

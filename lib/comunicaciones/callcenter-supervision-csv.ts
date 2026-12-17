@@ -41,7 +41,16 @@ export function supervisionRankingCsv(
     t("col.attended"),
     t("col.untouched"),
     t("col.expired"),
+    t("col.doneAuto"),
+    t("col.shareOfAssignedOperator"),
+    t("col.targetShare"),
   ];
+  // `shareOfAssigned`/`targetShare` (cmr-be #917 §5) only exist on a `byOperator` row, never on
+  // `total` (no single operator to compare against a target) — the TOTAL line leaves them blank.
+  const shares = (r: MissedAssignedSupervisionRow | MissedAssignedSupervisionByOperatorRow): [string | number, string | number] =>
+    "shareOfAssigned" in r
+      ? [ratePercent(r.shareOfAssigned), r.targetShare == null ? t("excluded") : ratePercent(r.targetShare)]
+      : ["", ""];
   const line = (r: MissedAssignedSupervisionRow, rank: string | number, name: string): Row => [
     rank,
     name,
@@ -59,6 +68,8 @@ export function supervisionRankingCsv(
     r.attended,
     r.untouched,
     r.expired,
+    r.doneAuto,
+    ...shares(r),
   ];
   return [head, ...rows.map((r) => line(r, r.rank, r.staffName)), line(total, "", t("totalRow"))];
 }
@@ -108,6 +119,8 @@ export function supervisionDetailCsv(
     t("col.number"),
     t("col.operator"),
     t("col.rank"),
+    t("col.shareOfAssignedOperator"),
+    t("col.targetShare"),
     t("col.origin"),
     t("col.patient"),
     t("col.status"),
@@ -127,6 +140,8 @@ export function supervisionDetailCsv(
         it.number,
         it.staffName ?? "",
         it.operatorRank ?? "",
+        ratePercent(it.operatorShareOfAssigned),
+        it.operatorTargetShare == null ? t("excluded") : ratePercent(it.operatorTargetShare),
         tOrigin(it.origin),
         it.patientName ?? "",
         tStatus(it.status),

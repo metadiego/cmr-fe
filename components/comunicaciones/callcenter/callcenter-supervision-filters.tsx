@@ -98,6 +98,7 @@ export function CallcenterSupervisionFilters({
   onBasis,
   onStaffIds,
   onBookedCenterIds,
+  managerActions,
   exportAction,
 }: {
   rangeKind: CallcenterRangeKind;
@@ -114,6 +115,9 @@ export function CallcenterSupervisionFilters({
   onBasis: (basis: MissedAssignedSupervisionBasis) => void;
   onStaffIds: (ids: string[]) => void;
   onBookedCenterIds: (ids: string[]) => void;
+  /** cmr-be #917: the "Reasignar sin tocar"/"Mover números" tools (manager only) — absent for anyone
+   *  without `callcenter.missed.assign`'s redistribution actions (the caller decides, not this file). */
+  managerActions?: React.ReactNode;
   exportAction: React.ReactNode;
 }) {
   const t = useTranslations("callcenter.supervision");
@@ -143,7 +147,10 @@ export function CallcenterSupervisionFilters({
       </div>
       <MultiSelectFilter label={t("staffFilterLabel")} anyLabel={t("any")} options={staffOptions} picked={staffIds} onChange={onStaffIds} />
       <MultiSelectFilter label={t("centerFilterLabel")} anyLabel={t("any")} options={centerOptions} picked={bookedCenterIds} onChange={onBookedCenterIds} />
-      <div className="ml-auto">{exportAction}</div>
+      <div className="ml-auto flex items-center gap-2">
+        {managerActions}
+        {exportAction}
+      </div>
     </div>
   );
 }

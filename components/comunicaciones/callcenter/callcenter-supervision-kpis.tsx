@@ -48,6 +48,9 @@ export function CallcenterSupervisionKpis({ total }: { total: MissedAssignedSupe
           noTruncateValue
         />
       </Tooltip>
+      {/* cmr-be #917 §6: "Hechos" split out so a manager can see how much the system closed on its
+          own (an outgoing call) versus a person's own click. */}
+      <Stat label={t("kpi.done")} value={total.done} hint={t("kpi.doneAutoHint", { doneAuto: total.doneAuto })} wrapLabel noTruncateValue />
     </StatGrid>
   );
 }

@@ -28,6 +28,7 @@ function row(over: Partial<MissedAssignedSupervisionRow> = {}): MissedAssignedSu
     minutesToFirstCall: { median: 12, average: 15 },
     contacted: 4,
     done: 3,
+    doneAuto: 1,
     calledIn: 1,
     registered: 2,
     booked: 3,
@@ -50,14 +51,28 @@ function row(over: Partial<MissedAssignedSupervisionRow> = {}): MissedAssignedSu
 }
 
 test("supervisionRankingCsv: header, one row per operator, and a TOTAL row at the end", () => {
-  const byOperator: MissedAssignedSupervisionByOperatorRow[] = [{ ...row(), staffId: "s1", staffName: "Carla", rank: 1 }];
+  const byOperator: MissedAssignedSupervisionByOperatorRow[] = [
+    { ...row(), staffId: "s1", staffName: "Carla", rank: 1, shareOfAssigned: 32.5, targetShare: 25 },
+  ];
   const total = row({ assigned: 10 });
   const out = supervisionRankingCsv(byOperator, total, { t, formatMinutes: (m) => (m == null ? "—" : `${m}m`) });
   assert.equal(out.length, 3); // header + 1 operator + total
   assert.equal(out[1][0], 1);
   assert.equal(out[1][1], "Carla");
   assert.equal(out[1][5], "60%"); // calledBack rate
+  assert.equal(out[1][16], 1); // doneAuto
+  assert.equal(out[1][17], "32.5%"); // shareOfAssigned
+  assert.equal(out[1][18], "25%"); // targetShare
   assert.equal(out[2][1], "totalRow");
+  assert.equal(out[2][17], ""); // the TOTAL row has no operator share to compare
+});
+
+test("supervisionRankingCsv: targetShare null -> 'excluded', never blank or 'null'", () => {
+  const byOperator: MissedAssignedSupervisionByOperatorRow[] = [
+    { ...row(), staffId: "s2", staffName: "Ivelisse", rank: 2, shareOfAssigned: 0, targetShare: null },
+  ];
+  const out = supervisionRankingCsv(byOperator, row(), { t, formatMinutes: () => "—" });
+  assert.equal(out[1][18], "excluded");
 });
 
 test("supervisionCentersCsv: 'Sin cita' row keeps its own label, no re-sorting", () => {
@@ -82,6 +97,8 @@ test("supervisionDetailCsv: one row per number, first booking only", () => {
       staffId: "s1",
       staffName: "Carla",
       operatorRank: 1,
+      operatorShareOfAssigned: 32.5,
+      operatorTargetShare: 25,
       origin: "known_patient",
       patientId: "p1",
       patientName: "Ana Pérez",
@@ -94,6 +111,7 @@ test("supervisionDetailCsv: one row per number, first booking only", () => {
       answered: true,
       contacted: true,
       done: false,
+      autoDone: false,
       calledIn: false,
       registered: false,
       booked: true,
@@ -113,9 +131,11 @@ test("supervisionDetailCsv: one row per number, first booking only", () => {
   });
   assert.equal(out.length, 2);
   assert.equal(out[1][0], "787-555-0100");
-  assert.equal(out[1][3], "origin:known_patient");
-  assert.equal(out[1][10], "Caguas"); // only the first booking
-  assert.equal(out[1][11], "fmt:2026-12-20");
+  assert.equal(out[1][3], "32.5%"); // operatorShareOfAssigned
+  assert.equal(out[1][4], "25%"); // operatorTargetShare
+  assert.equal(out[1][5], "origin:known_patient");
+  assert.equal(out[1][12], "Caguas"); // only the first booking
+  assert.equal(out[1][13], "fmt:2026-12-20");
 });
 
 test("combineSupervisionCsvBlocks: one blank row between each block", () => {

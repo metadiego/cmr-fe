@@ -30,6 +30,7 @@ import { CallcenterSupervisionRanking } from "./callcenter-supervision-ranking";
 import { CallcenterSupervisionCenters } from "./callcenter-supervision-centers";
 import { CallcenterSupervisionByDay } from "./callcenter-supervision-byday";
 import { CallcenterSupervisionDetail } from "./callcenter-supervision-detail";
+import { CallcenterMissedRedistributionTools } from "./callcenter-missed-redistribution-tools";
 
 // cmr-be #915, handoff-callcenter-perdidas-supervision.md: the manager/admin view of "Perdidas
 // asignadas" — `callcenter.missed.assign` only (gated by the caller, `CallcenterMissedAssignedButton`).
@@ -69,7 +70,7 @@ export function CallcenterSupervisionPanel() {
     [from, to, basis, staffIds, bookedCenterIds, rankBy],
   );
 
-  const { state } = useResource(() => getMissedAssignedSupervision(params), [JSON.stringify(params)]);
+  const { state, reload } = useResource(() => getMissedAssignedSupervision(params), [JSON.stringify(params)]);
 
   // Operator options: "la lista de operadoras ya usada por el panel actual" (handoff §Pantalla 1) —
   // the same summary the shared button already fetches for its badge, not a second range-scoped call.
@@ -101,6 +102,7 @@ export function CallcenterSupervisionPanel() {
         onBasis={setBasis}
         onStaffIds={setStaffIds}
         onBookedCenterIds={setBookedCenterIds}
+        managerActions={<CallcenterMissedRedistributionTools onApplied={reload} />}
         exportAction={
           <ReportActions
             target={containerRef}
