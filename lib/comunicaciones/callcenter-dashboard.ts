@@ -151,8 +151,16 @@ export function canCallBack(call: CallbackCall): boolean {
 /** A line's display label (cmr-be #897 §1/§2): the BE's own `labelKey`, translated, when it resolves;
  *  otherwise the raw line formatted as a phone number — never raw digits, never invented text. The
  *  screen "pinta lo que venga," so an unmapped labelKey is expected, not an error. */
+const LITERAL_LINE_KEYS: Record<string, string> = {
+  unknown: "callcenter.line.unknown",
+  internal: "callcenter.line.internal",
+};
+
 export function lineLabel(line: { line: string; labelKey: string | null }, hasKey: (key: string) => boolean, translate: (key: string) => string): string {
   if (line.labelKey && hasKey(line.labelKey)) return translate(line.labelKey);
+  // The BE's catch-all lines carry no labelKey: name them in the user's language, never as raw English.
+  const fallbackKey = LITERAL_LINE_KEYS[line.line];
+  if (fallbackKey && hasKey(fallbackKey)) return translate(fallbackKey);
   return formatLineNumber(line.line);
 }
 
