@@ -176,7 +176,7 @@ test("duplicateCheckKey is stable and tells inputs and tenants apart", () => {
   assert.notEqual(duplicateCheckKey(a, "c1"), duplicateCheckKey(a, "c2"))
   assert.notEqual(
     duplicateCheckKey(a, "c1"),
-    duplicateCheckKey({ ...a, phone: "1" }, "c1")
+    duplicateCheckKey({ ...a, dateOfBirth: "2000-01-01" }, "c1")
   )
   assert.notEqual(duplicateCheckKey(a, undefined), duplicateCheckKey(a, "c1"))
 })
@@ -293,7 +293,7 @@ test("duplicateCheckKey ignores undefined entries", () => {
   const a = { firstName: "Ana" }
   assert.equal(
     duplicateCheckKey(a, "c1"),
-    duplicateCheckKey({ ...a, patientId: undefined, phone: undefined }, "c1")
+    duplicateCheckKey({ ...a, patientId: undefined, dateOfBirth: undefined }, "c1")
   )
 })
 

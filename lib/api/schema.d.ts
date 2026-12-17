@@ -21591,7 +21591,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2).
+         * The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; `phones` = at least one number).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/config-alta`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -21617,7 +21617,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2).
+         * The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; `phones` = at least one number).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/discharge-config`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -21643,7 +21643,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2).
+         * The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; `phones` = at least one number).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/config-alta`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -21669,7 +21669,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2).
+         * The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; `phones` = at least one number).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/discharge-config`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -21694,7 +21694,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2). */
+        /** The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; `phones` = at least one number). */
         get: operations["PacientesController_getConfigAlta[4]_v2"];
         /** Datos obligatorios del paciente: sobrescribe qué campos exige el alta. alcance:'centro' (por defecto) toca sólo el centro activo; alcance:'todos' los aplica a todos los centros y exige admin. Devuelve el alcance aplicado y los centros afectados. */
         put: operations["PacientesController_setConfigAlta[4]_v2"];
@@ -21712,7 +21712,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2). */
+        /** The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; `phones` = at least one number). */
         get: operations["PacientesController_getConfigAlta[5]_v2"];
         /** Datos obligatorios del paciente: sobrescribe qué campos exige el alta. alcance:'centro' (por defecto) toca sólo el centro activo; alcance:'todos' los aplica a todos los centros y exige admin. Devuelve el alcance aplicado y los centros afectados. */
         put: operations["PacientesController_setConfigAlta[5]_v2"];
@@ -21730,7 +21730,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2). */
+        /** The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; `phones` = at least one number). */
         get: operations["PacientesController_getConfigAlta[6]_v2"];
         /** Datos obligatorios del paciente: sobrescribe qué campos exige el alta. alcance:'centro' (por defecto) toca sólo el centro activo; alcance:'todos' los aplica a todos los centros y exige admin. Devuelve el alcance aplicado y los centros afectados. */
         put: operations["PacientesController_setConfigAlta[6]_v2"];
@@ -21748,7 +21748,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; the old telefono/telCasa/telOficina/whatsapp names read as phones until callcenter-redesign PR 2). */
+        /** The active center patient registration config: which fields are required besides the first names (system default: phones, zipcode, sexo; `phones` = at least one number). */
         get: operations["PacientesController_getConfigAlta[7]_v2"];
         /** Datos obligatorios del paciente: sobrescribe qué campos exige el alta. alcance:'centro' (por defecto) toca sólo el centro activo; alcance:'todos' los aplica a todos los centros y exige admin. Devuelve el alcance aplicado y los centros afectados. */
         put: operations["PacientesController_setConfigAlta[7]_v2"];
@@ -25121,7 +25121,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/notas`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Notes written in the centers where the caller holds patients.read (centerIds narrows). Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt }. At most 200. A patient outside the read scope is a 404.
+         *     Notes written in the centers where the caller holds patients.read (centerIds narrows), merged with the reasons typed when one of the patient's visits was cancelled, rescheduled, marked no-show or not served (kind stage_reason, read-only; the system's automatic closes are not listed). Newest first. Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt, kind: note | stage_reason, action: cancel | reschedule | no_show | not_serve | null }. At most 200. A patient outside the read scope is a 404.
          */
         get: operations["PatientNotesController_list[0]_v1"];
         put?: never;
@@ -25151,7 +25151,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/notes`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Notes written in the centers where the caller holds patients.read (centerIds narrows). Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt }. At most 200. A patient outside the read scope is a 404.
+         *     Notes written in the centers where the caller holds patients.read (centerIds narrows), merged with the reasons typed when one of the patient's visits was cancelled, rescheduled, marked no-show or not served (kind stage_reason, read-only; the system's automatic closes are not listed). Newest first. Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt, kind: note | stage_reason, action: cancel | reschedule | no_show | not_serve | null }. At most 200. A patient outside the read scope is a 404.
          */
         get: operations["PatientNotesController_list[1]_v1"];
         put?: never;
@@ -25181,7 +25181,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/notas`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Notes written in the centers where the caller holds patients.read (centerIds narrows). Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt }. At most 200. A patient outside the read scope is a 404.
+         *     Notes written in the centers where the caller holds patients.read (centerIds narrows), merged with the reasons typed when one of the patient's visits was cancelled, rescheduled, marked no-show or not served (kind stage_reason, read-only; the system's automatic closes are not listed). Newest first. Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt, kind: note | stage_reason, action: cancel | reschedule | no_show | not_serve | null }. At most 200. A patient outside the read scope is a 404.
          */
         get: operations["PatientNotesController_list[2]_v1"];
         put?: never;
@@ -25211,7 +25211,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/notes`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Notes written in the centers where the caller holds patients.read (centerIds narrows). Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt }. At most 200. A patient outside the read scope is a 404.
+         *     Notes written in the centers where the caller holds patients.read (centerIds narrows), merged with the reasons typed when one of the patient's visits was cancelled, rescheduled, marked no-show or not served (kind stage_reason, read-only; the system's automatic closes are not listed). Newest first. Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt, kind: note | stage_reason, action: cancel | reschedule | no_show | not_serve | null }. At most 200. A patient outside the read scope is a 404.
          */
         get: operations["PatientNotesController_list[3]_v1"];
         put?: never;
@@ -25238,7 +25238,7 @@ export interface paths {
         };
         /**
          * A patient's notes, newest first
-         * @description Notes written in the centers where the caller holds patients.read (centerIds narrows). Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt }. At most 200. A patient outside the read scope is a 404.
+         * @description Notes written in the centers where the caller holds patients.read (centerIds narrows), merged with the reasons typed when one of the patient's visits was cancelled, rescheduled, marked no-show or not served (kind stage_reason, read-only; the system's automatic closes are not listed). Newest first. Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt, kind: note | stage_reason, action: cancel | reschedule | no_show | not_serve | null }. At most 200. A patient outside the read scope is a 404.
          */
         get: operations["PatientNotesController_list[4]_v2"];
         put?: never;
@@ -25262,7 +25262,7 @@ export interface paths {
         };
         /**
          * A patient's notes, newest first
-         * @description Notes written in the centers where the caller holds patients.read (centerIds narrows). Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt }. At most 200. A patient outside the read scope is a 404.
+         * @description Notes written in the centers where the caller holds patients.read (centerIds narrows), merged with the reasons typed when one of the patient's visits was cancelled, rescheduled, marked no-show or not served (kind stage_reason, read-only; the system's automatic closes are not listed). Newest first. Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt, kind: note | stage_reason, action: cancel | reschedule | no_show | not_serve | null }. At most 200. A patient outside the read scope is a 404.
          */
         get: operations["PatientNotesController_list[5]_v2"];
         put?: never;
@@ -25286,7 +25286,7 @@ export interface paths {
         };
         /**
          * A patient's notes, newest first
-         * @description Notes written in the centers where the caller holds patients.read (centerIds narrows). Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt }. At most 200. A patient outside the read scope is a 404.
+         * @description Notes written in the centers where the caller holds patients.read (centerIds narrows), merged with the reasons typed when one of the patient's visits was cancelled, rescheduled, marked no-show or not served (kind stage_reason, read-only; the system's automatic closes are not listed). Newest first. Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt, kind: note | stage_reason, action: cancel | reschedule | no_show | not_serve | null }. At most 200. A patient outside the read scope is a 404.
          */
         get: operations["PatientNotesController_list[6]_v2"];
         put?: never;
@@ -25310,7 +25310,7 @@ export interface paths {
         };
         /**
          * A patient's notes, newest first
-         * @description Notes written in the centers where the caller holds patients.read (centerIds narrows). Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt }. At most 200. A patient outside the read scope is a 404.
+         * @description Notes written in the centers where the caller holds patients.read (centerIds narrows), merged with the reasons typed when one of the patient's visits was cancelled, rescheduled, marked no-show or not served (kind stage_reason, read-only; the system's automatic closes are not listed). Newest first. Optional appointmentId / sessionId filter. Each: { id, patientId, text, appointmentId, sessionId, clinicId, clinicName, authorStaffId, authorName, channel, createdAt, kind: note | stage_reason, action: cancel | reschedule | no_show | not_serve | null }. At most 200. A patient outside the read scope is a 404.
          */
         get: operations["PatientNotesController_list[7]_v2"];
         put?: never;
@@ -51781,7 +51781,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner and allowedActions. Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name.
+         * One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner, allowedActions and, on a cancelled or rescheduled row (includeCancelled), its cancellation {reason, byName, at}: the latest change that put it in that stage (null otherwise). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/citas/dia`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -51802,7 +51802,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner and allowedActions. Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name.
+         * One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner, allowedActions and, on a cancelled or rescheduled row (includeCancelled), its cancellation {reason, byName, at}: the latest change that put it in that stage (null otherwise). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/citas/day`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -51823,7 +51823,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner and allowedActions. Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name.
+         * One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner, allowedActions and, on a cancelled or rescheduled row (includeCancelled), its cancellation {reason, byName, at}: the latest change that put it in that stage (null otherwise). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/appointments/dia`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -51844,7 +51844,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner and allowedActions. Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name.
+         * One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner, allowedActions and, on a cancelled or rescheduled row (includeCancelled), its cancellation {reason, byName, at}: the latest change that put it in that stage (null otherwise). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/appointments/day`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -51864,7 +51864,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner and allowedActions. Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name. */
+        /** One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner, allowedActions and, on a cancelled or rescheduled row (includeCancelled), its cancellation {reason, byName, at}: the latest change that put it in that stage (null otherwise). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name. */
         get: operations["CitasController_day[4]_v2"];
         put?: never;
         post?: never;
@@ -51881,7 +51881,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner and allowedActions. Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name. */
+        /** One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner, allowedActions and, on a cancelled or rescheduled row (includeCancelled), its cancellation {reason, byName, at}: the latest change that put it in that stage (null otherwise). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name. */
         get: operations["CitasController_day[5]_v2"];
         put?: never;
         post?: never;
@@ -51898,7 +51898,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner and allowedActions. Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name. */
+        /** One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner, allowedActions and, on a cancelled or rescheduled row (includeCancelled), its cancellation {reason, byName, at}: the latest change that put it in that stage (null otherwise). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name. */
         get: operations["CitasController_day[6]_v2"];
         put?: never;
         post?: never;
@@ -51915,7 +51915,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner and allowedActions. Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name. */
+        /** One day's medical appointments and therapy sessions in one list: patient, time, type or service, booking and care stages, who created / confirmed it and how (confirmedVia), the visit and its arrival, the portfolio owner, allowedActions and, on a cancelled or rescheduled row (includeCancelled), its cancellation {reason, byName, at}: the latest change that put it in that stage (null otherwise). Each kind only in the centers where its read permission is held (appointments.read / frontdesk.read). Ordered by time (no time last), then patient name. */
         get: operations["CitasController_day[7]_v2"];
         put?: never;
         post?: never;
@@ -63379,6 +63379,942 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/recursos/grupos-de-puestos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The spot pools (rooms, chairs, beds therapies compete for) of every center the caller reads with resources.read, narrowed by centerIds: { id, clinicId, name, spots, active }[], retired ones included (active=false).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/grupos-de-puestos`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityModelController_listPools[0]_v1"];
+        put?: never;
+        /**
+         * Creates a spot pool { name, spots } in ONE center: the one in centerIds, else the session's (resources.config there). 409 CONFLICT when the center already has a pool with that name.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/grupos-de-puestos`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["AvailabilityModelController_createPool[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/spot-pools": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The spot pools (rooms, chairs, beds therapies compete for) of every center the caller reads with resources.read, narrowed by centerIds: { id, clinicId, name, spots, active }[], retired ones included (active=false).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/spot-pools`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityModelController_listPools[1]_v1"];
+        put?: never;
+        /**
+         * Creates a spot pool { name, spots } in ONE center: the one in centerIds, else the session's (resources.config there). 409 CONFLICT when the center already has a pool with that name.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/spot-pools`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["AvailabilityModelController_createPool[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/grupos-de-puestos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The spot pools (rooms, chairs, beds therapies compete for) of every center the caller reads with resources.read, narrowed by centerIds: { id, clinicId, name, spots, active }[], retired ones included (active=false).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/grupos-de-puestos`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityModelController_listPools[2]_v1"];
+        put?: never;
+        /**
+         * Creates a spot pool { name, spots } in ONE center: the one in centerIds, else the session's (resources.config there). 409 CONFLICT when the center already has a pool with that name.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/grupos-de-puestos`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["AvailabilityModelController_createPool[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/spot-pools": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The spot pools (rooms, chairs, beds therapies compete for) of every center the caller reads with resources.read, narrowed by centerIds: { id, clinicId, name, spots, active }[], retired ones included (active=false).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/spot-pools`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityModelController_listPools[3]_v1"];
+        put?: never;
+        /**
+         * Creates a spot pool { name, spots } in ONE center: the one in centerIds, else the session's (resources.config there). 409 CONFLICT when the center already has a pool with that name.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/spot-pools`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["AvailabilityModelController_createPool[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/grupos-de-puestos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The spot pools (rooms, chairs, beds therapies compete for) of every center the caller reads with resources.read, narrowed by centerIds: { id, clinicId, name, spots, active }[], retired ones included (active=false). */
+        get: operations["AvailabilityModelController_listPools[4]_v2"];
+        put?: never;
+        /** Creates a spot pool { name, spots } in ONE center: the one in centerIds, else the session's (resources.config there). 409 CONFLICT when the center already has a pool with that name. */
+        post: operations["AvailabilityModelController_createPool[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/spot-pools": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The spot pools (rooms, chairs, beds therapies compete for) of every center the caller reads with resources.read, narrowed by centerIds: { id, clinicId, name, spots, active }[], retired ones included (active=false). */
+        get: operations["AvailabilityModelController_listPools[5]_v2"];
+        put?: never;
+        /** Creates a spot pool { name, spots } in ONE center: the one in centerIds, else the session's (resources.config there). 409 CONFLICT when the center already has a pool with that name. */
+        post: operations["AvailabilityModelController_createPool[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/grupos-de-puestos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The spot pools (rooms, chairs, beds therapies compete for) of every center the caller reads with resources.read, narrowed by centerIds: { id, clinicId, name, spots, active }[], retired ones included (active=false). */
+        get: operations["AvailabilityModelController_listPools[6]_v2"];
+        put?: never;
+        /** Creates a spot pool { name, spots } in ONE center: the one in centerIds, else the session's (resources.config there). 409 CONFLICT when the center already has a pool with that name. */
+        post: operations["AvailabilityModelController_createPool[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/spot-pools": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The spot pools (rooms, chairs, beds therapies compete for) of every center the caller reads with resources.read, narrowed by centerIds: { id, clinicId, name, spots, active }[], retired ones included (active=false). */
+        get: operations["AvailabilityModelController_listPools[7]_v2"];
+        put?: never;
+        /** Creates a spot pool { name, spots } in ONE center: the one in centerIds, else the session's (resources.config there). 409 CONFLICT when the center already has a pool with that name. */
+        post: operations["AvailabilityModelController_createPool[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/grupos-de-puestos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edits a spot pool in its center: only what is sent changes. Never deleted: active=false retires it, refused with 400 VALIDATION_ERROR resources.spotPool.inUse (services[]) while an active recipe uses it. 404 when not visible, 403 without resources.config in its center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/grupos-de-puestos/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AvailabilityModelController_updatePool[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/spot-pools/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edits a spot pool in its center: only what is sent changes. Never deleted: active=false retires it, refused with 400 VALIDATION_ERROR resources.spotPool.inUse (services[]) while an active recipe uses it. 404 when not visible, 403 without resources.config in its center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/spot-pools/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AvailabilityModelController_updatePool[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/grupos-de-puestos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edits a spot pool in its center: only what is sent changes. Never deleted: active=false retires it, refused with 400 VALIDATION_ERROR resources.spotPool.inUse (services[]) while an active recipe uses it. 404 when not visible, 403 without resources.config in its center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/grupos-de-puestos/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AvailabilityModelController_updatePool[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/spot-pools/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edits a spot pool in its center: only what is sent changes. Never deleted: active=false retires it, refused with 400 VALIDATION_ERROR resources.spotPool.inUse (services[]) while an active recipe uses it. 404 when not visible, 403 without resources.config in its center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/spot-pools/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AvailabilityModelController_updatePool[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/grupos-de-puestos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edits a spot pool in its center: only what is sent changes. Never deleted: active=false retires it, refused with 400 VALIDATION_ERROR resources.spotPool.inUse (services[]) while an active recipe uses it. 404 when not visible, 403 without resources.config in its center. */
+        put: operations["AvailabilityModelController_updatePool[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/spot-pools/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edits a spot pool in its center: only what is sent changes. Never deleted: active=false retires it, refused with 400 VALIDATION_ERROR resources.spotPool.inUse (services[]) while an active recipe uses it. 404 when not visible, 403 without resources.config in its center. */
+        put: operations["AvailabilityModelController_updatePool[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/grupos-de-puestos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edits a spot pool in its center: only what is sent changes. Never deleted: active=false retires it, refused with 400 VALIDATION_ERROR resources.spotPool.inUse (services[]) while an active recipe uses it. 404 when not visible, 403 without resources.config in its center. */
+        put: operations["AvailabilityModelController_updatePool[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/spot-pools/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edits a spot pool in its center: only what is sent changes. Never deleted: active=false retires it, refused with 400 VALIDATION_ERROR resources.spotPool.inUse (services[]) while an active recipe uses it. 404 when not visible, 403 without resources.config in its center. */
+        put: operations["AvailabilityModelController_updatePool[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/recetas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Per active service of every center the caller reads (narrowed by centerIds): { clinicId, serviceId, serviceSlug, recipe: { id, poolId, minutes, per, staff ('needs' | 'nobody' | 'undecided'), active, needs: [{ functions, staffId, people, patientsPerPerson }] } | null }. null = not set up yet.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/recetas`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityModelController_listRecipes[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/recipes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Per active service of every center the caller reads (narrowed by centerIds): { clinicId, serviceId, serviceSlug, recipe: { id, poolId, minutes, per, staff ('needs' | 'nobody' | 'undecided'), active, needs: [{ functions, staffId, people, patientsPerPerson }] } | null }. null = not set up yet.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/recipes`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityModelController_listRecipes[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/recetas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Per active service of every center the caller reads (narrowed by centerIds): { clinicId, serviceId, serviceSlug, recipe: { id, poolId, minutes, per, staff ('needs' | 'nobody' | 'undecided'), active, needs: [{ functions, staffId, people, patientsPerPerson }] } | null }. null = not set up yet.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/recetas`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityModelController_listRecipes[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/recipes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Per active service of every center the caller reads (narrowed by centerIds): { clinicId, serviceId, serviceSlug, recipe: { id, poolId, minutes, per, staff ('needs' | 'nobody' | 'undecided'), active, needs: [{ functions, staffId, people, patientsPerPerson }] } | null }. null = not set up yet.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/recipes`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityModelController_listRecipes[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/recetas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Per active service of every center the caller reads (narrowed by centerIds): { clinicId, serviceId, serviceSlug, recipe: { id, poolId, minutes, per, staff ('needs' | 'nobody' | 'undecided'), active, needs: [{ functions, staffId, people, patientsPerPerson }] } | null }. null = not set up yet. */
+        get: operations["AvailabilityModelController_listRecipes[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/recipes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Per active service of every center the caller reads (narrowed by centerIds): { clinicId, serviceId, serviceSlug, recipe: { id, poolId, minutes, per, staff ('needs' | 'nobody' | 'undecided'), active, needs: [{ functions, staffId, people, patientsPerPerson }] } | null }. null = not set up yet. */
+        get: operations["AvailabilityModelController_listRecipes[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/recetas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Per active service of every center the caller reads (narrowed by centerIds): { clinicId, serviceId, serviceSlug, recipe: { id, poolId, minutes, per, staff ('needs' | 'nobody' | 'undecided'), active, needs: [{ functions, staffId, people, patientsPerPerson }] } | null }. null = not set up yet. */
+        get: operations["AvailabilityModelController_listRecipes[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/recipes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Per active service of every center the caller reads (narrowed by centerIds): { clinicId, serviceId, serviceSlug, recipe: { id, poolId, minutes, per, staff ('needs' | 'nobody' | 'undecided'), active, needs: [{ functions, staffId, people, patientsPerPerson }] } | null }. null = not set up yet. */
+        get: operations["AvailabilityModelController_listRecipes[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/recetas/{serviceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Replaces the whole recipe of a service, needs included, in the service's center. 400 RECIPE_INVALID with problems[] (inactiveService, needsWithoutNeeds, nobodyWithNeeds, noPoolNoStaff, needOneOfFunctionOrPerson, badCount, poolNotInCenter, unknownFunction, inactiveFunction, notInPersonFunction, staffNotInCenter) and the offending functions / staffIds; 404 when the service is not visible.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/recetas/{serviceId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AvailabilityModelController_putRecipe[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/recipes/{serviceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Replaces the whole recipe of a service, needs included, in the service's center. 400 RECIPE_INVALID with problems[] (inactiveService, needsWithoutNeeds, nobodyWithNeeds, noPoolNoStaff, needOneOfFunctionOrPerson, badCount, poolNotInCenter, unknownFunction, inactiveFunction, notInPersonFunction, staffNotInCenter) and the offending functions / staffIds; 404 when the service is not visible.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/recipes/{serviceId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AvailabilityModelController_putRecipe[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/recetas/{serviceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Replaces the whole recipe of a service, needs included, in the service's center. 400 RECIPE_INVALID with problems[] (inactiveService, needsWithoutNeeds, nobodyWithNeeds, noPoolNoStaff, needOneOfFunctionOrPerson, badCount, poolNotInCenter, unknownFunction, inactiveFunction, notInPersonFunction, staffNotInCenter) and the offending functions / staffIds; 404 when the service is not visible.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/recetas/{serviceId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AvailabilityModelController_putRecipe[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/recipes/{serviceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Replaces the whole recipe of a service, needs included, in the service's center. 400 RECIPE_INVALID with problems[] (inactiveService, needsWithoutNeeds, nobodyWithNeeds, noPoolNoStaff, needOneOfFunctionOrPerson, badCount, poolNotInCenter, unknownFunction, inactiveFunction, notInPersonFunction, staffNotInCenter) and the offending functions / staffIds; 404 when the service is not visible.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/recipes/{serviceId}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AvailabilityModelController_putRecipe[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/recetas/{serviceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Replaces the whole recipe of a service, needs included, in the service's center. 400 RECIPE_INVALID with problems[] (inactiveService, needsWithoutNeeds, nobodyWithNeeds, noPoolNoStaff, needOneOfFunctionOrPerson, badCount, poolNotInCenter, unknownFunction, inactiveFunction, notInPersonFunction, staffNotInCenter) and the offending functions / staffIds; 404 when the service is not visible. */
+        put: operations["AvailabilityModelController_putRecipe[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/recipes/{serviceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Replaces the whole recipe of a service, needs included, in the service's center. 400 RECIPE_INVALID with problems[] (inactiveService, needsWithoutNeeds, nobodyWithNeeds, noPoolNoStaff, needOneOfFunctionOrPerson, badCount, poolNotInCenter, unknownFunction, inactiveFunction, notInPersonFunction, staffNotInCenter) and the offending functions / staffIds; 404 when the service is not visible. */
+        put: operations["AvailabilityModelController_putRecipe[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/recetas/{serviceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Replaces the whole recipe of a service, needs included, in the service's center. 400 RECIPE_INVALID with problems[] (inactiveService, needsWithoutNeeds, nobodyWithNeeds, noPoolNoStaff, needOneOfFunctionOrPerson, badCount, poolNotInCenter, unknownFunction, inactiveFunction, notInPersonFunction, staffNotInCenter) and the offending functions / staffIds; 404 when the service is not visible. */
+        put: operations["AvailabilityModelController_putRecipe[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/recipes/{serviceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Replaces the whole recipe of a service, needs included, in the service's center. 400 RECIPE_INVALID with problems[] (inactiveService, needsWithoutNeeds, nobodyWithNeeds, noPoolNoStaff, needOneOfFunctionOrPerson, badCount, poolNotInCenter, unknownFunction, inactiveFunction, notInPersonFunction, staffNotInCenter) and the offending functions / staffIds; 404 when the service is not visible. */
+        put: operations["AvailabilityModelController_putRecipe[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/juntas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The global «together» rules, the same for every center: { serviceSlug, with (service slugs one patient may receive at the same time as this one, both ways), maxAtOnce (most different therapies, this one included, a patient may be getting at once while receiving this one; when several overlap the smallest wins; null = no rule) }[].
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/juntas`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityModelController_listTogether[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/together": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The global «together» rules, the same for every center: { serviceSlug, with (service slugs one patient may receive at the same time as this one, both ways), maxAtOnce (most different therapies, this one included, a patient may be getting at once while receiving this one; when several overlap the smallest wins; null = no rule) }[].
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/together`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityModelController_listTogether[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/juntas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The global «together» rules, the same for every center: { serviceSlug, with (service slugs one patient may receive at the same time as this one, both ways), maxAtOnce (most different therapies, this one included, a patient may be getting at once while receiving this one; when several overlap the smallest wins; null = no rule) }[].
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/juntas`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityModelController_listTogether[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/together": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The global «together» rules, the same for every center: { serviceSlug, with (service slugs one patient may receive at the same time as this one, both ways), maxAtOnce (most different therapies, this one included, a patient may be getting at once while receiving this one; when several overlap the smallest wins; null = no rule) }[].
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/together`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["AvailabilityModelController_listTogether[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/juntas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The global «together» rules, the same for every center: { serviceSlug, with (service slugs one patient may receive at the same time as this one, both ways), maxAtOnce (most different therapies, this one included, a patient may be getting at once while receiving this one; when several overlap the smallest wins; null = no rule) }[]. */
+        get: operations["AvailabilityModelController_listTogether[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/together": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The global «together» rules, the same for every center: { serviceSlug, with (service slugs one patient may receive at the same time as this one, both ways), maxAtOnce (most different therapies, this one included, a patient may be getting at once while receiving this one; when several overlap the smallest wins; null = no rule) }[]. */
+        get: operations["AvailabilityModelController_listTogether[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/juntas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The global «together» rules, the same for every center: { serviceSlug, with (service slugs one patient may receive at the same time as this one, both ways), maxAtOnce (most different therapies, this one included, a patient may be getting at once while receiving this one; when several overlap the smallest wins; null = no rule) }[]. */
+        get: operations["AvailabilityModelController_listTogether[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/together": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The global «together» rules, the same for every center: { serviceSlug, with (service slugs one patient may receive at the same time as this one, both ways), maxAtOnce (most different therapies, this one included, a patient may be getting at once while receiving this one; when several overlap the smallest wins; null = no rule) }[]. */
+        get: operations["AvailabilityModelController_listTogether[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/juntas/{serviceSlug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Sets which therapies one patient may receive at the same time as this service slug, and its max therapies at once, for every center (resources.together.config: a global medical rule). Replaces every pair touching that slug; { with: [], maxAtOnce: null } removes it all. A partner in the list that has no rule of its own gets maxAtOnce 2 in the same save (a list is never left without a max), named in partnersGivenDefaultMax of the response; a partner that already has a rule keeps it, and one that loses its last pair keeps its rule (with an empty list it does not apply). Removing pairs or the max is guarded (resources.together.remove): 428 ACTION_REQUIRES_CONFIRMATION with params { serviceSlug, removedPairs, removesMaxAtOnce } until repeated with X-Confirm-Action: resources.together.remove. Only a removal ({ with: [], maxAtOnce: null }) accepts a slug that is no service any more (clears a renamed or deleted one). 400 TOGETHER_INVALID with problems[] (selfPair, maxRequired, maxTooSmall, unknownService) and the unknown slugs.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/juntas/{serviceSlug}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AvailabilityModelController_putTogether[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recursos/together/{serviceSlug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Sets which therapies one patient may receive at the same time as this service slug, and its max therapies at once, for every center (resources.together.config: a global medical rule). Replaces every pair touching that slug; { with: [], maxAtOnce: null } removes it all. A partner in the list that has no rule of its own gets maxAtOnce 2 in the same save (a list is never left without a max), named in partnersGivenDefaultMax of the response; a partner that already has a rule keeps it, and one that loses its last pair keeps its rule (with an empty list it does not apply). Removing pairs or the max is guarded (resources.together.remove): 428 ACTION_REQUIRES_CONFIRMATION with params { serviceSlug, removedPairs, removesMaxAtOnce } until repeated with X-Confirm-Action: resources.together.remove. Only a removal ({ with: [], maxAtOnce: null }) accepts a slug that is no service any more (clears a renamed or deleted one). 400 TOGETHER_INVALID with problems[] (selfPair, maxRequired, maxTooSmall, unknownService) and the unknown slugs.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/together/{serviceSlug}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AvailabilityModelController_putTogether[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/juntas/{serviceSlug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Sets which therapies one patient may receive at the same time as this service slug, and its max therapies at once, for every center (resources.together.config: a global medical rule). Replaces every pair touching that slug; { with: [], maxAtOnce: null } removes it all. A partner in the list that has no rule of its own gets maxAtOnce 2 in the same save (a list is never left without a max), named in partnersGivenDefaultMax of the response; a partner that already has a rule keeps it, and one that loses its last pair keeps its rule (with an empty list it does not apply). Removing pairs or the max is guarded (resources.together.remove): 428 ACTION_REQUIRES_CONFIRMATION with params { serviceSlug, removedPairs, removesMaxAtOnce } until repeated with X-Confirm-Action: resources.together.remove. Only a removal ({ with: [], maxAtOnce: null }) accepts a slug that is no service any more (clears a renamed or deleted one). 400 TOGETHER_INVALID with problems[] (selfPair, maxRequired, maxTooSmall, unknownService) and the unknown slugs.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/juntas/{serviceSlug}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AvailabilityModelController_putTogether[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/resources/together/{serviceSlug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Sets which therapies one patient may receive at the same time as this service slug, and its max therapies at once, for every center (resources.together.config: a global medical rule). Replaces every pair touching that slug; { with: [], maxAtOnce: null } removes it all. A partner in the list that has no rule of its own gets maxAtOnce 2 in the same save (a list is never left without a max), named in partnersGivenDefaultMax of the response; a partner that already has a rule keeps it, and one that loses its last pair keeps its rule (with an empty list it does not apply). Removing pairs or the max is guarded (resources.together.remove): 428 ACTION_REQUIRES_CONFIRMATION with params { serviceSlug, removedPairs, removesMaxAtOnce } until repeated with X-Confirm-Action: resources.together.remove. Only a removal ({ with: [], maxAtOnce: null }) accepts a slug that is no service any more (clears a renamed or deleted one). 400 TOGETHER_INVALID with problems[] (selfPair, maxRequired, maxTooSmall, unknownService) and the unknown slugs.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/together/{serviceSlug}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["AvailabilityModelController_putTogether[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/juntas/{serviceSlug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Sets which therapies one patient may receive at the same time as this service slug, and its max therapies at once, for every center (resources.together.config: a global medical rule). Replaces every pair touching that slug; { with: [], maxAtOnce: null } removes it all. A partner in the list that has no rule of its own gets maxAtOnce 2 in the same save (a list is never left without a max), named in partnersGivenDefaultMax of the response; a partner that already has a rule keeps it, and one that loses its last pair keeps its rule (with an empty list it does not apply). Removing pairs or the max is guarded (resources.together.remove): 428 ACTION_REQUIRES_CONFIRMATION with params { serviceSlug, removedPairs, removesMaxAtOnce } until repeated with X-Confirm-Action: resources.together.remove. Only a removal ({ with: [], maxAtOnce: null }) accepts a slug that is no service any more (clears a renamed or deleted one). 400 TOGETHER_INVALID with problems[] (selfPair, maxRequired, maxTooSmall, unknownService) and the unknown slugs. */
+        put: operations["AvailabilityModelController_putTogether[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/recursos/together/{serviceSlug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Sets which therapies one patient may receive at the same time as this service slug, and its max therapies at once, for every center (resources.together.config: a global medical rule). Replaces every pair touching that slug; { with: [], maxAtOnce: null } removes it all. A partner in the list that has no rule of its own gets maxAtOnce 2 in the same save (a list is never left without a max), named in partnersGivenDefaultMax of the response; a partner that already has a rule keeps it, and one that loses its last pair keeps its rule (with an empty list it does not apply). Removing pairs or the max is guarded (resources.together.remove): 428 ACTION_REQUIRES_CONFIRMATION with params { serviceSlug, removedPairs, removesMaxAtOnce } until repeated with X-Confirm-Action: resources.together.remove. Only a removal ({ with: [], maxAtOnce: null }) accepts a slug that is no service any more (clears a renamed or deleted one). 400 TOGETHER_INVALID with problems[] (selfPair, maxRequired, maxTooSmall, unknownService) and the unknown slugs. */
+        put: operations["AvailabilityModelController_putTogether[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/juntas/{serviceSlug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Sets which therapies one patient may receive at the same time as this service slug, and its max therapies at once, for every center (resources.together.config: a global medical rule). Replaces every pair touching that slug; { with: [], maxAtOnce: null } removes it all. A partner in the list that has no rule of its own gets maxAtOnce 2 in the same save (a list is never left without a max), named in partnersGivenDefaultMax of the response; a partner that already has a rule keeps it, and one that loses its last pair keeps its rule (with an empty list it does not apply). Removing pairs or the max is guarded (resources.together.remove): 428 ACTION_REQUIRES_CONFIRMATION with params { serviceSlug, removedPairs, removesMaxAtOnce } until repeated with X-Confirm-Action: resources.together.remove. Only a removal ({ with: [], maxAtOnce: null }) accepts a slug that is no service any more (clears a renamed or deleted one). 400 TOGETHER_INVALID with problems[] (selfPair, maxRequired, maxTooSmall, unknownService) and the unknown slugs. */
+        put: operations["AvailabilityModelController_putTogether[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/resources/together/{serviceSlug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Sets which therapies one patient may receive at the same time as this service slug, and its max therapies at once, for every center (resources.together.config: a global medical rule). Replaces every pair touching that slug; { with: [], maxAtOnce: null } removes it all. A partner in the list that has no rule of its own gets maxAtOnce 2 in the same save (a list is never left without a max), named in partnersGivenDefaultMax of the response; a partner that already has a rule keeps it, and one that loses its last pair keeps its rule (with an empty list it does not apply). Removing pairs or the max is guarded (resources.together.remove): 428 ACTION_REQUIRES_CONFIRMATION with params { serviceSlug, removedPairs, removesMaxAtOnce } until repeated with X-Confirm-Action: resources.together.remove. Only a removal ({ with: [], maxAtOnce: null }) accepts a slug that is no service any more (clears a renamed or deleted one). 400 TOGETHER_INVALID with problems[] (selfPair, maxRequired, maxTooSmall, unknownService) and the unknown slugs. */
+        put: operations["AvailabilityModelController_putTogether[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/listas-del-dia/visor/{surface}": {
         parameters: {
             query?: never;
@@ -66771,12 +67707,12 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/canales`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Configuration, as data: a call touching one of these numbers takes its channel and the other number is the patient. One call center: callcenter.read in any center (those of centerIds) lists them all, each with clinicName.
+         *     Configuration, as data: a call touching one of these numbers takes its channel and the other number is the patient. One call center for the organization: the lines have no center; callcenter.read in any center lists them all.
          */
         get: operations["CallcenterController_listChannels[0]_v1"];
         put?: never;
         /**
-         * Add one of our lines with its channel (written in the session center).
+         * Add one of our lines with its channel (one call center: the line has no center).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/canales`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -66799,12 +67735,12 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/channels`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Configuration, as data: a call touching one of these numbers takes its channel and the other number is the patient. One call center: callcenter.read in any center (those of centerIds) lists them all, each with clinicName.
+         *     Configuration, as data: a call touching one of these numbers takes its channel and the other number is the patient. One call center for the organization: the lines have no center; callcenter.read in any center lists them all.
          */
         get: operations["CallcenterController_listChannels[1]_v1"];
         put?: never;
         /**
-         * Add one of our lines with its channel (written in the session center).
+         * Add one of our lines with its channel (one call center: the line has no center).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/channels`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -66824,11 +67760,11 @@ export interface paths {
         };
         /**
          * Our phone lines and the channel each stands for (Facebook, TV, general line).
-         * @description Configuration, as data: a call touching one of these numbers takes its channel and the other number is the patient. One call center: callcenter.read in any center (those of centerIds) lists them all, each with clinicName.
+         * @description Configuration, as data: a call touching one of these numbers takes its channel and the other number is the patient. One call center for the organization: the lines have no center; callcenter.read in any center lists them all.
          */
         get: operations["CallcenterController_listChannels[2]_v2"];
         put?: never;
-        /** Add one of our lines with its channel (written in the session center). */
+        /** Add one of our lines with its channel (one call center: the line has no center). */
         post: operations["CallcenterController_createChannel[2]_v2"];
         delete?: never;
         options?: never;
@@ -66845,11 +67781,11 @@ export interface paths {
         };
         /**
          * Our phone lines and the channel each stands for (Facebook, TV, general line).
-         * @description Configuration, as data: a call touching one of these numbers takes its channel and the other number is the patient. One call center: callcenter.read in any center (those of centerIds) lists them all, each with clinicName.
+         * @description Configuration, as data: a call touching one of these numbers takes its channel and the other number is the patient. One call center for the organization: the lines have no center; callcenter.read in any center lists them all.
          */
         get: operations["CallcenterController_listChannels[3]_v2"];
         put?: never;
-        /** Add one of our lines with its channel (written in the session center). */
+        /** Add one of our lines with its channel (one call center: the line has no center). */
         post: operations["CallcenterController_createChannel[3]_v2"];
         delete?: never;
         options?: never;
@@ -66953,19 +67889,19 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * A center's call-center settings: time zone, opening hours, silence threshold and the fewest calls before a rate shows.
+         * The call center's settings: time zone, opening hours, silence threshold, the fewest calls before a rate shows, who gets its alerts…
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/configuracion`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Effective values (system, center and override layers, then the defaults).
+         *     One call center: the organization's settings (system layer), then the defaults. A `centerId` sent is ignored.
          */
         get: operations["CallcenterController_getSettings[0]_v1"];
         /**
-         * Change a center's call-center settings (only what is sent).
+         * Change the call center's settings (only what is sent).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/configuracion`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Merged into the center preferences under `callcenter` on the server: no other module setting is touched. Needs callcenter.admin in that center.
+         *     Merged into the system preferences under `callcenter` on the server: no other module setting is touched. Needs callcenter.admin in some center. A `centerId` sent is ignored.
          */
         put: operations["CallcenterController_setSettings[0]_v1"];
         post?: never;
@@ -66983,19 +67919,19 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * A center's call-center settings: time zone, opening hours, silence threshold and the fewest calls before a rate shows.
+         * The call center's settings: time zone, opening hours, silence threshold, the fewest calls before a rate shows, who gets its alerts…
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/settings`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Effective values (system, center and override layers, then the defaults).
+         *     One call center: the organization's settings (system layer), then the defaults. A `centerId` sent is ignored.
          */
         get: operations["CallcenterController_getSettings[1]_v1"];
         /**
-         * Change a center's call-center settings (only what is sent).
+         * Change the call center's settings (only what is sent).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/settings`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Merged into the center preferences under `callcenter` on the server: no other module setting is touched. Needs callcenter.admin in that center.
+         *     Merged into the system preferences under `callcenter` on the server: no other module setting is touched. Needs callcenter.admin in some center. A `centerId` sent is ignored.
          */
         put: operations["CallcenterController_setSettings[1]_v1"];
         post?: never;
@@ -67013,13 +67949,13 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * A center's call-center settings: time zone, opening hours, silence threshold and the fewest calls before a rate shows.
-         * @description Effective values (system, center and override layers, then the defaults).
+         * The call center's settings: time zone, opening hours, silence threshold, the fewest calls before a rate shows, who gets its alerts…
+         * @description One call center: the organization's settings (system layer), then the defaults. A `centerId` sent is ignored.
          */
         get: operations["CallcenterController_getSettings[2]_v2"];
         /**
-         * Change a center's call-center settings (only what is sent).
-         * @description Merged into the center preferences under `callcenter` on the server: no other module setting is touched. Needs callcenter.admin in that center.
+         * Change the call center's settings (only what is sent).
+         * @description Merged into the system preferences under `callcenter` on the server: no other module setting is touched. Needs callcenter.admin in some center. A `centerId` sent is ignored.
          */
         put: operations["CallcenterController_setSettings[2]_v2"];
         post?: never;
@@ -67037,13 +67973,13 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * A center's call-center settings: time zone, opening hours, silence threshold and the fewest calls before a rate shows.
-         * @description Effective values (system, center and override layers, then the defaults).
+         * The call center's settings: time zone, opening hours, silence threshold, the fewest calls before a rate shows, who gets its alerts…
+         * @description One call center: the organization's settings (system layer), then the defaults. A `centerId` sent is ignored.
          */
         get: operations["CallcenterController_getSettings[3]_v2"];
         /**
-         * Change a center's call-center settings (only what is sent).
-         * @description Merged into the center preferences under `callcenter` on the server: no other module setting is touched. Needs callcenter.admin in that center.
+         * Change the call center's settings (only what is sent).
+         * @description Merged into the system preferences under `callcenter` on the server: no other module setting is touched. Needs callcenter.admin in some center. A `centerId` sent is ignored.
          */
         put: operations["CallcenterController_setSettings[3]_v2"];
         post?: never;
@@ -67487,7 +68423,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/comandos/tomar`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Called by the agent with its switchboard key (the center comes from the key). A recording order carries recordingFile and a signed upload URL.
+         *     Called by the agent with its switchboard key; the orders are those of `pbx` (one call center). A recording order carries recordingFile and a signed upload URL.
          */
         post: operations["CallcenterController_take[0]_v1"];
         delete?: never;
@@ -67510,7 +68446,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/commands/take`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Called by the agent with its switchboard key (the center comes from the key). A recording order carries recordingFile and a signed upload URL.
+         *     Called by the agent with its switchboard key; the orders are those of `pbx` (one call center). A recording order carries recordingFile and a signed upload URL.
          */
         post: operations["CallcenterController_take[1]_v1"];
         delete?: never;
@@ -67530,7 +68466,7 @@ export interface paths {
         put?: never;
         /**
          * Local agent: take the pending orders of its switchboard (they become taken).
-         * @description Called by the agent with its switchboard key (the center comes from the key). A recording order carries recordingFile and a signed upload URL.
+         * @description Called by the agent with its switchboard key; the orders are those of `pbx` (one call center). A recording order carries recordingFile and a signed upload URL.
          */
         post: operations["CallcenterController_take[2]_v2"];
         delete?: never;
@@ -67550,7 +68486,7 @@ export interface paths {
         put?: never;
         /**
          * Local agent: take the pending orders of its switchboard (they become taken).
-         * @description Called by the agent with its switchboard key (the center comes from the key). A recording order carries recordingFile and a signed upload URL.
+         * @description Called by the agent with its switchboard key; the orders are those of `pbx` (one call center). A recording order carries recordingFile and a signed upload URL.
          */
         post: operations["CallcenterController_take[3]_v2"];
         delete?: never;
@@ -67731,11 +68667,11 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Recibir un lote de eventos de una central telefónica.
+         * Receive a batch of events of a phone system.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/eventos`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     La central NO se consulta desde la nube: un agente local empuja aquí, autenticado con una API key (una por central, para poder revocar una sin tocar la otra). El CENTRO sale de la key, nunca del cuerpo: un agente no elige a qué clínica escribe. Es IDEMPOTENTE por (centro, central, idExterno): reenviar un lote no duplica llamadas, y el agente puede reintentar sin miedo cuando la red falla. Un evento inválido no tumba el lote — se aceptan los buenos y se devuelve cuántos se rechazaron. El estado atendida/perdida se DEDUCE de `contestadaEn`, no de la etiqueta que mande la central: el sistema legado marcaba todas como atendidas.
+         *     The cloud never reads the phone system: a local agent pushes here with an API key (one per phone system, so one can be revoked without touching the other). One call center for the organization: the calls carry no center, and the key only says who may push. IDEMPOTENT by (pbx, externalId): re-sending a batch never duplicates calls, so the agent can retry when the network fails. A bad event never drops the batch: the good ones enter and the answer says how many were rejected. Answered or missed is DEDUCED from `contestadaEn`, not from the label the phone system sends (the legacy marked every call answered).
          */
         post: operations["CallcenterController_eventos[0]_v1"];
         delete?: never;
@@ -67754,11 +68690,11 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Recibir un lote de eventos de una central telefónica.
+         * Receive a batch of events of a phone system.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/events`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     La central NO se consulta desde la nube: un agente local empuja aquí, autenticado con una API key (una por central, para poder revocar una sin tocar la otra). El CENTRO sale de la key, nunca del cuerpo: un agente no elige a qué clínica escribe. Es IDEMPOTENTE por (centro, central, idExterno): reenviar un lote no duplica llamadas, y el agente puede reintentar sin miedo cuando la red falla. Un evento inválido no tumba el lote — se aceptan los buenos y se devuelve cuántos se rechazaron. El estado atendida/perdida se DEDUCE de `contestadaEn`, no de la etiqueta que mande la central: el sistema legado marcaba todas como atendidas.
+         *     The cloud never reads the phone system: a local agent pushes here with an API key (one per phone system, so one can be revoked without touching the other). One call center for the organization: the calls carry no center, and the key only says who may push. IDEMPOTENT by (pbx, externalId): re-sending a batch never duplicates calls, so the agent can retry when the network fails. A bad event never drops the batch: the good ones enter and the answer says how many were rejected. Answered or missed is DEDUCED from `contestadaEn`, not from the label the phone system sends (the legacy marked every call answered).
          */
         post: operations["CallcenterController_eventos[1]_v1"];
         delete?: never;
@@ -67777,8 +68713,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Recibir un lote de eventos de una central telefónica.
-         * @description La central NO se consulta desde la nube: un agente local empuja aquí, autenticado con una API key (una por central, para poder revocar una sin tocar la otra). El CENTRO sale de la key, nunca del cuerpo: un agente no elige a qué clínica escribe. Es IDEMPOTENTE por (centro, central, idExterno): reenviar un lote no duplica llamadas, y el agente puede reintentar sin miedo cuando la red falla. Un evento inválido no tumba el lote — se aceptan los buenos y se devuelve cuántos se rechazaron. El estado atendida/perdida se DEDUCE de `contestadaEn`, no de la etiqueta que mande la central: el sistema legado marcaba todas como atendidas.
+         * Receive a batch of events of a phone system.
+         * @description The cloud never reads the phone system: a local agent pushes here with an API key (one per phone system, so one can be revoked without touching the other). One call center for the organization: the calls carry no center, and the key only says who may push. IDEMPOTENT by (pbx, externalId): re-sending a batch never duplicates calls, so the agent can retry when the network fails. A bad event never drops the batch: the good ones enter and the answer says how many were rejected. Answered or missed is DEDUCED from `contestadaEn`, not from the label the phone system sends (the legacy marked every call answered).
          */
         post: operations["CallcenterController_eventos[2]_v2"];
         delete?: never;
@@ -67797,8 +68733,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Recibir un lote de eventos de una central telefónica.
-         * @description La central NO se consulta desde la nube: un agente local empuja aquí, autenticado con una API key (una por central, para poder revocar una sin tocar la otra). El CENTRO sale de la key, nunca del cuerpo: un agente no elige a qué clínica escribe. Es IDEMPOTENTE por (centro, central, idExterno): reenviar un lote no duplica llamadas, y el agente puede reintentar sin miedo cuando la red falla. Un evento inválido no tumba el lote — se aceptan los buenos y se devuelve cuántos se rechazaron. El estado atendida/perdida se DEDUCE de `contestadaEn`, no de la etiqueta que mande la central: el sistema legado marcaba todas como atendidas.
+         * Receive a batch of events of a phone system.
+         * @description The cloud never reads the phone system: a local agent pushes here with an API key (one per phone system, so one can be revoked without touching the other). One call center for the organization: the calls carry no center, and the key only says who may push. IDEMPOTENT by (pbx, externalId): re-sending a batch never duplicates calls, so the agent can retry when the network fails. A bad event never drops the batch: the good ones enter and the answer says how many were rejected. Answered or missed is DEDUCED from `contestadaEn`, not from the label the phone system sends (the legacy marked every call answered).
          */
         post: operations["CallcenterController_eventos[3]_v2"];
         delete?: never;
@@ -67821,7 +68757,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/llamadas-de-asistente`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Machine door: a puller reads the provider and pushes here with an API key of one center (the center comes from the key). `pbx` must be configured in preferences callcenter.assistants (agent name, staff record, channel, tool → outcome map). Idempotent by the provider call id: re-sending updates what changed. Each call is tied to the switchboard call it continues (continuesCallId; the pair counts once) and to the appointment a tool booked or changed (appointmentId).
+         *     Machine door: a puller reads the provider and pushes here with an API key holding callcenter.assistant_calls (one call center: the calls carry no center). `pbx` must be configured in preferences callcenter.assistants (agent name, staff record, channel, tool → outcome map). Idempotent by the provider call id: re-sending updates what changed. Each call is tied to the switchboard call it continues (continuesCallId; the pair counts once) and to the appointment a tool booked or changed (appointmentId).
          */
         post: operations["CallcenterController_assistantCallsIngest[0]_v1"];
         delete?: never;
@@ -67844,7 +68780,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/assistant-calls`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Machine door: a puller reads the provider and pushes here with an API key of one center (the center comes from the key). `pbx` must be configured in preferences callcenter.assistants (agent name, staff record, channel, tool → outcome map). Idempotent by the provider call id: re-sending updates what changed. Each call is tied to the switchboard call it continues (continuesCallId; the pair counts once) and to the appointment a tool booked or changed (appointmentId).
+         *     Machine door: a puller reads the provider and pushes here with an API key holding callcenter.assistant_calls (one call center: the calls carry no center). `pbx` must be configured in preferences callcenter.assistants (agent name, staff record, channel, tool → outcome map). Idempotent by the provider call id: re-sending updates what changed. Each call is tied to the switchboard call it continues (continuesCallId; the pair counts once) and to the appointment a tool booked or changed (appointmentId).
          */
         post: operations["CallcenterController_assistantCallsIngest[1]_v1"];
         delete?: never;
@@ -67864,7 +68800,7 @@ export interface paths {
         put?: never;
         /**
          * Receive a batch of a voice assistant's calls (Marypili on VAPI), as the provider gives them.
-         * @description Machine door: a puller reads the provider and pushes here with an API key of one center (the center comes from the key). `pbx` must be configured in preferences callcenter.assistants (agent name, staff record, channel, tool → outcome map). Idempotent by the provider call id: re-sending updates what changed. Each call is tied to the switchboard call it continues (continuesCallId; the pair counts once) and to the appointment a tool booked or changed (appointmentId).
+         * @description Machine door: a puller reads the provider and pushes here with an API key holding callcenter.assistant_calls (one call center: the calls carry no center). `pbx` must be configured in preferences callcenter.assistants (agent name, staff record, channel, tool → outcome map). Idempotent by the provider call id: re-sending updates what changed. Each call is tied to the switchboard call it continues (continuesCallId; the pair counts once) and to the appointment a tool booked or changed (appointmentId).
          */
         post: operations["CallcenterController_assistantCallsIngest[2]_v2"];
         delete?: never;
@@ -67884,7 +68820,7 @@ export interface paths {
         put?: never;
         /**
          * Receive a batch of a voice assistant's calls (Marypili on VAPI), as the provider gives them.
-         * @description Machine door: a puller reads the provider and pushes here with an API key of one center (the center comes from the key). `pbx` must be configured in preferences callcenter.assistants (agent name, staff record, channel, tool → outcome map). Idempotent by the provider call id: re-sending updates what changed. Each call is tied to the switchboard call it continues (continuesCallId; the pair counts once) and to the appointment a tool booked or changed (appointmentId).
+         * @description Machine door: a puller reads the provider and pushes here with an API key holding callcenter.assistant_calls (one call center: the calls carry no center). `pbx` must be configured in preferences callcenter.assistants (agent name, staff record, channel, tool → outcome map). Idempotent by the provider call id: re-sending updates what changed. Each call is tied to the switchboard call it continues (continuesCallId; the pair counts once) and to the appointment a tool booked or changed (appointmentId).
          */
         post: operations["CallcenterController_assistantCallsIngest[3]_v2"];
         delete?: never;
@@ -67907,7 +68843,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/eventos-de-asistente`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Machine door: the provider pushes here (server URL with the API key in its headers) with a key of one center (the center comes from the key). `status-update` ringing/in-progress/forwarding upserts the live row (one per call, agent = the assistant staff record), `ended` removes it; `end-of-call-report` enters the final call by the same idempotent ingest as POST assistant-calls. The message types in the assistant `forwardTypes` are passed on unchanged to its `forwardUrl` (the previous destination, e.g. the Make end-of-call flow). Bodies up to 5 MB.
+         *     Machine door: the provider pushes here (server URL with the API key in its headers); one call center, the rows carry no center. `status-update` ringing/in-progress/forwarding upserts the live row (one per call, agent = the assistant staff record), `ended` removes it; `end-of-call-report` enters the final call by the same idempotent ingest as POST assistant-calls. The message types in the assistant `forwardTypes` are passed on unchanged to its `forwardUrl` (the previous destination, e.g. the Make end-of-call flow). Bodies up to 5 MB.
          */
         post: operations["CallcenterController_assistantEvent[0]_v1"];
         delete?: never;
@@ -67930,7 +68866,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/assistant-events`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Machine door: the provider pushes here (server URL with the API key in its headers) with a key of one center (the center comes from the key). `status-update` ringing/in-progress/forwarding upserts the live row (one per call, agent = the assistant staff record), `ended` removes it; `end-of-call-report` enters the final call by the same idempotent ingest as POST assistant-calls. The message types in the assistant `forwardTypes` are passed on unchanged to its `forwardUrl` (the previous destination, e.g. the Make end-of-call flow). Bodies up to 5 MB.
+         *     Machine door: the provider pushes here (server URL with the API key in its headers); one call center, the rows carry no center. `status-update` ringing/in-progress/forwarding upserts the live row (one per call, agent = the assistant staff record), `ended` removes it; `end-of-call-report` enters the final call by the same idempotent ingest as POST assistant-calls. The message types in the assistant `forwardTypes` are passed on unchanged to its `forwardUrl` (the previous destination, e.g. the Make end-of-call flow). Bodies up to 5 MB.
          */
         post: operations["CallcenterController_assistantEvent[1]_v1"];
         delete?: never;
@@ -67950,7 +68886,7 @@ export interface paths {
         put?: never;
         /**
          * Receive a voice assistant's server message (VAPI), live: its row in the live-calls panel while the call happens.
-         * @description Machine door: the provider pushes here (server URL with the API key in its headers) with a key of one center (the center comes from the key). `status-update` ringing/in-progress/forwarding upserts the live row (one per call, agent = the assistant staff record), `ended` removes it; `end-of-call-report` enters the final call by the same idempotent ingest as POST assistant-calls. The message types in the assistant `forwardTypes` are passed on unchanged to its `forwardUrl` (the previous destination, e.g. the Make end-of-call flow). Bodies up to 5 MB.
+         * @description Machine door: the provider pushes here (server URL with the API key in its headers); one call center, the rows carry no center. `status-update` ringing/in-progress/forwarding upserts the live row (one per call, agent = the assistant staff record), `ended` removes it; `end-of-call-report` enters the final call by the same idempotent ingest as POST assistant-calls. The message types in the assistant `forwardTypes` are passed on unchanged to its `forwardUrl` (the previous destination, e.g. the Make end-of-call flow). Bodies up to 5 MB.
          */
         post: operations["CallcenterController_assistantEvent[2]_v2"];
         delete?: never;
@@ -67970,7 +68906,7 @@ export interface paths {
         put?: never;
         /**
          * Receive a voice assistant's server message (VAPI), live: its row in the live-calls panel while the call happens.
-         * @description Machine door: the provider pushes here (server URL with the API key in its headers) with a key of one center (the center comes from the key). `status-update` ringing/in-progress/forwarding upserts the live row (one per call, agent = the assistant staff record), `ended` removes it; `end-of-call-report` enters the final call by the same idempotent ingest as POST assistant-calls. The message types in the assistant `forwardTypes` are passed on unchanged to its `forwardUrl` (the previous destination, e.g. the Make end-of-call flow). Bodies up to 5 MB.
+         * @description Machine door: the provider pushes here (server URL with the API key in its headers); one call center, the rows carry no center. `status-update` ringing/in-progress/forwarding upserts the live row (one per call, agent = the assistant staff record), `ended` removes it; `end-of-call-report` enters the final call by the same idempotent ingest as POST assistant-calls. The message types in the assistant `forwardTypes` are passed on unchanged to its `forwardUrl` (the previous destination, e.g. the Make end-of-call flow). Bodies up to 5 MB.
          */
         post: operations["CallcenterController_assistantEvent[3]_v2"];
         delete?: never;
@@ -67991,7 +68927,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/en-vivo`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Una fila por LLAMADA (callKey) de cada central, con canal (normal/facebook/tv, de call_channels), dirección, operador y paciente por nombre; las filas sin callKey son del feed viejo por extensión. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con callcenter.read en algún centro (los de centerIds, si vienen) se ve todo; cada fila con clinicName.
+         *     Una fila por LLAMADA (callKey) de cada central, con canal (normal/facebook/tv, de call_channels), dirección, operador y paciente por nombre; las filas sin callKey son del feed viejo por extensión. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con One call center for the organization: callcenter.read in any center shows every live call.
          */
         get: operations["CallcenterController_enVivo[0]_v1"];
         put?: never;
@@ -68014,7 +68950,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/live-at`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Una fila por LLAMADA (callKey) de cada central, con canal (normal/facebook/tv, de call_channels), dirección, operador y paciente por nombre; las filas sin callKey son del feed viejo por extensión. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con callcenter.read en algún centro (los de centerIds, si vienen) se ve todo; cada fila con clinicName.
+         *     Una fila por LLAMADA (callKey) de cada central, con canal (normal/facebook/tv, de call_channels), dirección, operador y paciente por nombre; las filas sin callKey son del feed viejo por extensión. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con One call center for the organization: callcenter.read in any center shows every live call.
          */
         get: operations["CallcenterController_enVivo[1]_v1"];
         put?: never;
@@ -68034,7 +68970,7 @@ export interface paths {
         };
         /**
          * Estado actual de cada extensión.
-         * @description Una fila por LLAMADA (callKey) de cada central, con canal (normal/facebook/tv, de call_channels), dirección, operador y paciente por nombre; las filas sin callKey son del feed viejo por extensión. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con callcenter.read en algún centro (los de centerIds, si vienen) se ve todo; cada fila con clinicName.
+         * @description Una fila por LLAMADA (callKey) de cada central, con canal (normal/facebook/tv, de call_channels), dirección, operador y paciente por nombre; las filas sin callKey son del feed viejo por extensión. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con One call center for the organization: callcenter.read in any center shows every live call.
          */
         get: operations["CallcenterController_enVivo[2]_v2"];
         put?: never;
@@ -68054,7 +68990,7 @@ export interface paths {
         };
         /**
          * Estado actual de cada extensión.
-         * @description Una fila por LLAMADA (callKey) de cada central, con canal (normal/facebook/tv, de call_channels), dirección, operador y paciente por nombre; las filas sin callKey son del feed viejo por extensión. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con callcenter.read en algún centro (los de centerIds, si vienen) se ve todo; cada fila con clinicName.
+         * @description Una fila por LLAMADA (callKey) de cada central, con canal (normal/facebook/tv, de call_channels), dirección, operador y paciente por nombre; las filas sin callKey son del feed viejo por extensión. `actualizadoEn` dice si el dato sigue vivo: si el agente murió, la pantalla debe decir «sin datos» en vez de enseñar lo de hace una hora como si fuera de ahora. Un solo call center para toda la organización: con One call center for the organization: callcenter.read in any center shows every live call.
          */
         get: operations["CallcenterController_enVivo[3]_v2"];
         put?: never;
@@ -68077,7 +69013,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/llamadas`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). One call center for the whole organization: callcenter.read in any center (those of centerIds) shows every call.
+         *     Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). One call center for the whole organization: callcenter.read in any center shows every call.
          */
         get: operations["CallcenterController_llamadas[0]_v1"];
         put?: never;
@@ -68100,7 +69036,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/calls`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). One call center for the whole organization: callcenter.read in any center (those of centerIds) shows every call.
+         *     Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). One call center for the whole organization: callcenter.read in any center shows every call.
          */
         get: operations["CallcenterController_llamadas[1]_v1"];
         put?: never;
@@ -68120,7 +69056,7 @@ export interface paths {
         };
         /**
          * A page of finished calls (CDR), newest first, with operator and patient by name.
-         * @description Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). One call center for the whole organization: callcenter.read in any center (those of centerIds) shows every call.
+         * @description Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). One call center for the whole organization: callcenter.read in any center shows every call.
          */
         get: operations["CallcenterController_llamadas[2]_v2"];
         put?: never;
@@ -68140,7 +69076,7 @@ export interface paths {
         };
         /**
          * A page of finished calls (CDR), newest first, with operator and patient by name.
-         * @description Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). One call center for the whole organization: callcenter.read in any center (those of centerIds) shows every call.
+         * @description Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). One call center for the whole organization: callcenter.read in any center shows every call.
          */
         get: operations["CallcenterController_llamadas[3]_v2"];
         put?: never;
@@ -68537,6 +69473,178 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/callcenter/asignaciones-de-perdidas/supervision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The supervisor view: per operator, center and day, how the numbers were split, how many each operator really called back and how fast, and how many became patients, appointments and visits.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/asignaciones-de-perdidas/supervision`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Managers only (callcenter.missed.assign: Gerente; Administrador by *); an operator gets 403 and keeps her own list. Days = the day the number was ASSIGNED (basis=assigned, default) or missed (basis=missed), on the call-center clock; no dates = today; at most 92 days; from after to = 400. Per row: assigned; byOrigin (portfolio = her own portfolio patient, knownPatient = an existing record, newCaller = no record: a potential new patient); calledBack split by who (ByAssignee = the operator it is assigned to now, ByOther, ByUnknown = no person on the leg); answered; minutesToFirstCall; contacted; done; calledIn; registered (a new record); booked (+bookedBy); attended / upcoming / notAttended (the appointment, followed through reschedules); worked / resolvedWithoutCallback / untouched (still on the list) / expired (left the look-back window untouched), which add up to assigned; rates in percent. ONE call center serves every center: operators and assignments are never split or hidden by a center of their own; the center is where each appointment was BOOKED: byBookedCenter (numbers, appointments, attended/upcoming/notAttended, newCallers, shareOfAssigned; centerId null = never booked, «sin cita») and byOperatorCenter. bookedCenterIds counts only bookings in those centers; staffIds narrows to those operators. byOperator is RANKED (rank; a full tie shares the position) by rankBy, else the call-center setting missedRankingOrder (default booked, bookedRate, calledBackRate); `ranking` says the order used and where it came from. Each byOperator row also carries shareOfAssigned (percent of the range assigned numbers she was given) and targetShare (percent she is meant to get: her weight over the weights of the current pool, missed_call_distribution.operator_weights; null = not in the pool or weight 0).
+         */
+        get: operations["MissedAssignmentsController_supervisionSummary[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/missed-assignments/supervision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The supervisor view: per operator, center and day, how the numbers were split, how many each operator really called back and how fast, and how many became patients, appointments and visits.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/missed-assignments/supervision`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Managers only (callcenter.missed.assign: Gerente; Administrador by *); an operator gets 403 and keeps her own list. Days = the day the number was ASSIGNED (basis=assigned, default) or missed (basis=missed), on the call-center clock; no dates = today; at most 92 days; from after to = 400. Per row: assigned; byOrigin (portfolio = her own portfolio patient, knownPatient = an existing record, newCaller = no record: a potential new patient); calledBack split by who (ByAssignee = the operator it is assigned to now, ByOther, ByUnknown = no person on the leg); answered; minutesToFirstCall; contacted; done; calledIn; registered (a new record); booked (+bookedBy); attended / upcoming / notAttended (the appointment, followed through reschedules); worked / resolvedWithoutCallback / untouched (still on the list) / expired (left the look-back window untouched), which add up to assigned; rates in percent. ONE call center serves every center: operators and assignments are never split or hidden by a center of their own; the center is where each appointment was BOOKED: byBookedCenter (numbers, appointments, attended/upcoming/notAttended, newCallers, shareOfAssigned; centerId null = never booked, «sin cita») and byOperatorCenter. bookedCenterIds counts only bookings in those centers; staffIds narrows to those operators. byOperator is RANKED (rank; a full tie shares the position) by rankBy, else the call-center setting missedRankingOrder (default booked, bookedRate, calledBackRate); `ranking` says the order used and where it came from. Each byOperator row also carries shareOfAssigned (percent of the range assigned numbers she was given) and targetShare (percent she is meant to get: her weight over the weights of the current pool, missed_call_distribution.operator_weights; null = not in the pool or weight 0).
+         */
+        get: operations["MissedAssignmentsController_supervisionSummary[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/asignaciones-de-perdidas/supervision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The supervisor view: per operator, center and day, how the numbers were split, how many each operator really called back and how fast, and how many became patients, appointments and visits.
+         * @description Managers only (callcenter.missed.assign: Gerente; Administrador by *); an operator gets 403 and keeps her own list. Days = the day the number was ASSIGNED (basis=assigned, default) or missed (basis=missed), on the call-center clock; no dates = today; at most 92 days; from after to = 400. Per row: assigned; byOrigin (portfolio = her own portfolio patient, knownPatient = an existing record, newCaller = no record: a potential new patient); calledBack split by who (ByAssignee = the operator it is assigned to now, ByOther, ByUnknown = no person on the leg); answered; minutesToFirstCall; contacted; done; calledIn; registered (a new record); booked (+bookedBy); attended / upcoming / notAttended (the appointment, followed through reschedules); worked / resolvedWithoutCallback / untouched (still on the list) / expired (left the look-back window untouched), which add up to assigned; rates in percent. ONE call center serves every center: operators and assignments are never split or hidden by a center of their own; the center is where each appointment was BOOKED: byBookedCenter (numbers, appointments, attended/upcoming/notAttended, newCallers, shareOfAssigned; centerId null = never booked, «sin cita») and byOperatorCenter. bookedCenterIds counts only bookings in those centers; staffIds narrows to those operators. byOperator is RANKED (rank; a full tie shares the position) by rankBy, else the call-center setting missedRankingOrder (default booked, bookedRate, calledBackRate); `ranking` says the order used and where it came from. Each byOperator row also carries shareOfAssigned (percent of the range assigned numbers she was given) and targetShare (percent she is meant to get: her weight over the weights of the current pool, missed_call_distribution.operator_weights; null = not in the pool or weight 0).
+         */
+        get: operations["MissedAssignmentsController_supervisionSummary[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/missed-assignments/supervision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The supervisor view: per operator, center and day, how the numbers were split, how many each operator really called back and how fast, and how many became patients, appointments and visits.
+         * @description Managers only (callcenter.missed.assign: Gerente; Administrador by *); an operator gets 403 and keeps her own list. Days = the day the number was ASSIGNED (basis=assigned, default) or missed (basis=missed), on the call-center clock; no dates = today; at most 92 days; from after to = 400. Per row: assigned; byOrigin (portfolio = her own portfolio patient, knownPatient = an existing record, newCaller = no record: a potential new patient); calledBack split by who (ByAssignee = the operator it is assigned to now, ByOther, ByUnknown = no person on the leg); answered; minutesToFirstCall; contacted; done; calledIn; registered (a new record); booked (+bookedBy); attended / upcoming / notAttended (the appointment, followed through reschedules); worked / resolvedWithoutCallback / untouched (still on the list) / expired (left the look-back window untouched), which add up to assigned; rates in percent. ONE call center serves every center: operators and assignments are never split or hidden by a center of their own; the center is where each appointment was BOOKED: byBookedCenter (numbers, appointments, attended/upcoming/notAttended, newCallers, shareOfAssigned; centerId null = never booked, «sin cita») and byOperatorCenter. bookedCenterIds counts only bookings in those centers; staffIds narrows to those operators. byOperator is RANKED (rank; a full tie shares the position) by rankBy, else the call-center setting missedRankingOrder (default booked, bookedRate, calledBackRate); `ranking` says the order used and where it came from. Each byOperator row also carries shareOfAssigned (percent of the range assigned numbers she was given) and targetShare (percent she is meant to get: her weight over the weights of the current pool, missed_call_distribution.operator_weights; null = not in the pool or weight 0).
+         */
+        get: operations["MissedAssignmentsController_supervisionSummary[3]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/asignaciones-de-perdidas/supervision/filas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The supervisor drill-down: one row per assigned number of the range, newest first, with its operator, origin, patient, callbacks and outcome.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/asignaciones-de-perdidas/supervision/filas`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Same range, operators (staffIds), booked centers (bookedCenterIds), ranking (rankBy) and permission as the supervisor view; each row carries operatorRank, operatorShareOfAssigned, operatorTargetShare and its bookings (center where booked, state, day, who booked). Filter status (worked, resolved_without_callback, untouched, expired). Every row of the range (no paging: at most 92 days), so the screen can export it.
+         */
+        get: operations["MissedAssignmentsController_supervisionRows[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/missed-assignments/supervision/rows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The supervisor drill-down: one row per assigned number of the range, newest first, with its operator, origin, patient, callbacks and outcome.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/missed-assignments/supervision/rows`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Same range, operators (staffIds), booked centers (bookedCenterIds), ranking (rankBy) and permission as the supervisor view; each row carries operatorRank, operatorShareOfAssigned, operatorTargetShare and its bookings (center where booked, state, day, who booked). Filter status (worked, resolved_without_callback, untouched, expired). Every row of the range (no paging: at most 92 days), so the screen can export it.
+         */
+        get: operations["MissedAssignmentsController_supervisionRows[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/asignaciones-de-perdidas/supervision/filas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The supervisor drill-down: one row per assigned number of the range, newest first, with its operator, origin, patient, callbacks and outcome.
+         * @description Same range, operators (staffIds), booked centers (bookedCenterIds), ranking (rankBy) and permission as the supervisor view; each row carries operatorRank, operatorShareOfAssigned, operatorTargetShare and its bookings (center where booked, state, day, who booked). Filter status (worked, resolved_without_callback, untouched, expired). Every row of the range (no paging: at most 92 days), so the screen can export it.
+         */
+        get: operations["MissedAssignmentsController_supervisionRows[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/missed-assignments/supervision/rows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The supervisor drill-down: one row per assigned number of the range, newest first, with its operator, origin, patient, callbacks and outcome.
+         * @description Same range, operators (staffIds), booked centers (bookedCenterIds), ranking (rankBy) and permission as the supervisor view; each row carries operatorRank, operatorShareOfAssigned, operatorTargetShare and its bookings (center where booked, state, day, who booked). Filter status (worked, resolved_without_callback, untouched, expired). Every row of the range (no paging: at most 92 days), so the screen can export it.
+         */
+        get: operations["MissedAssignmentsController_supervisionRows[3]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/callcenter/asignaciones-de-perdidas/eventos": {
         parameters: {
             query?: never;
@@ -68875,6 +69983,372 @@ export interface paths {
         get: operations["MissedAssignmentsController_summary[3]_v2"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/asignaciones-de-perdidas/reparto": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How the missed calls are split: each operator with her weight, and the days untouched before a number moves.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/asignaciones-de-perdidas/reparto`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     ONE call center (the organization row missed_call_distribution). operators = every active operator with a login (eligible) plus anyone with a stored weight: { staffId, staffName, weight (absent = defaultWeight 1; 0 = excluded: no split numbers, not even her own portfolio patients), eligible, onDuty (today) }. staleDays (open days; default 0 = off), staleMaxPerPass (default 20), rescueDailyPerOperator (old missed numbers released to each operator on duty per day, default 10, 0 = off; docs/specs/callcenter-perdidas-rescate.md). Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-pesos-y-reasignacion.md.
+         */
+        get: operations["MissedAssignmentsController_distribution[0]_v1"];
+        /**
+         * Set operator weights in the split of the missed calls and/or the days untouched before a number moves.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/asignaciones-de-perdidas/reparto`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Only what is sent changes: weights [{ staffId, weight 0..100 }] (2 = twice the share of a 1; 0 = excluded; 1 removes the entry), staleDays 0..30 (open days; 0 = off), staleMaxPerPass 1..500, rescueDailyPerOperator 0..100 (0 = rescue off). Saved in the organization row (one call center), in the change log with the value before (undo with POST change-log/:id/undo). Returns the same as the GET. The next split and the next stale pass use them; numbers already assigned keep their operator (use move).
+         */
+        put: operations["MissedAssignmentsController_setDistribution[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/missed-assignments/distribution": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How the missed calls are split: each operator with her weight, and the days untouched before a number moves.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/missed-assignments/distribution`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     ONE call center (the organization row missed_call_distribution). operators = every active operator with a login (eligible) plus anyone with a stored weight: { staffId, staffName, weight (absent = defaultWeight 1; 0 = excluded: no split numbers, not even her own portfolio patients), eligible, onDuty (today) }. staleDays (open days; default 0 = off), staleMaxPerPass (default 20), rescueDailyPerOperator (old missed numbers released to each operator on duty per day, default 10, 0 = off; docs/specs/callcenter-perdidas-rescate.md). Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-pesos-y-reasignacion.md.
+         */
+        get: operations["MissedAssignmentsController_distribution[1]_v1"];
+        /**
+         * Set operator weights in the split of the missed calls and/or the days untouched before a number moves.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/missed-assignments/distribution`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Only what is sent changes: weights [{ staffId, weight 0..100 }] (2 = twice the share of a 1; 0 = excluded; 1 removes the entry), staleDays 0..30 (open days; 0 = off), staleMaxPerPass 1..500, rescueDailyPerOperator 0..100 (0 = rescue off). Saved in the organization row (one call center), in the change log with the value before (undo with POST change-log/:id/undo). Returns the same as the GET. The next split and the next stale pass use them; numbers already assigned keep their operator (use move).
+         */
+        put: operations["MissedAssignmentsController_setDistribution[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/asignaciones-de-perdidas/reparto": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How the missed calls are split: each operator with her weight, and the days untouched before a number moves.
+         * @description ONE call center (the organization row missed_call_distribution). operators = every active operator with a login (eligible) plus anyone with a stored weight: { staffId, staffName, weight (absent = defaultWeight 1; 0 = excluded: no split numbers, not even her own portfolio patients), eligible, onDuty (today) }. staleDays (open days; default 0 = off), staleMaxPerPass (default 20), rescueDailyPerOperator (old missed numbers released to each operator on duty per day, default 10, 0 = off; docs/specs/callcenter-perdidas-rescate.md). Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-pesos-y-reasignacion.md.
+         */
+        get: operations["MissedAssignmentsController_distribution[2]_v2"];
+        /**
+         * Set operator weights in the split of the missed calls and/or the days untouched before a number moves.
+         * @description Only what is sent changes: weights [{ staffId, weight 0..100 }] (2 = twice the share of a 1; 0 = excluded; 1 removes the entry), staleDays 0..30 (open days; 0 = off), staleMaxPerPass 1..500, rescueDailyPerOperator 0..100 (0 = rescue off). Saved in the organization row (one call center), in the change log with the value before (undo with POST change-log/:id/undo). Returns the same as the GET. The next split and the next stale pass use them; numbers already assigned keep their operator (use move).
+         */
+        put: operations["MissedAssignmentsController_setDistribution[2]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/missed-assignments/distribution": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How the missed calls are split: each operator with her weight, and the days untouched before a number moves.
+         * @description ONE call center (the organization row missed_call_distribution). operators = every active operator with a login (eligible) plus anyone with a stored weight: { staffId, staffName, weight (absent = defaultWeight 1; 0 = excluded: no split numbers, not even her own portfolio patients), eligible, onDuty (today) }. staleDays (open days; default 0 = off), staleMaxPerPass (default 20), rescueDailyPerOperator (old missed numbers released to each operator on duty per day, default 10, 0 = off; docs/specs/callcenter-perdidas-rescate.md). Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-pesos-y-reasignacion.md.
+         */
+        get: operations["MissedAssignmentsController_distribution[3]_v2"];
+        /**
+         * Set operator weights in the split of the missed calls and/or the days untouched before a number moves.
+         * @description Only what is sent changes: weights [{ staffId, weight 0..100 }] (2 = twice the share of a 1; 0 = excluded; 1 removes the entry), staleDays 0..30 (open days; 0 = off), staleMaxPerPass 1..500, rescueDailyPerOperator 0..100 (0 = rescue off). Saved in the organization row (one call center), in the change log with the value before (undo with POST change-log/:id/undo). Returns the same as the GET. The next split and the next stale pass use them; numbers already assigned keep their operator (use move).
+         */
+        put: operations["MissedAssignmentsController_setDistribution[3]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/asignaciones-de-perdidas/rescate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Release today's batch of the rescue campaign: old missed numbers (outside the look-back window, never called back) to the operators on duty.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/asignaciones-de-perdidas/rescate`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     The same release the system runs inside the call-center hours. Candidates: numbers whose LAST call with us was an unanswered inbound one before the look-back window, never assigned, no appointment created since; newest first. Each operator on duty today (weight > 0) gets rescueDailyPerOperator scaled by her weight over the pool mean weight, ONCE a day (an operator who already got today's batch gets nothing more); the portfolio owner in the pool first. Rows: reason rescue (or portfolio_owner), rescue = true, day = today. dryRun: true returns the plan without writing. rescueDailyPerOperator 0 = off. Returns { dryRun, perOperator, released, operators [{ staffId, staffName, weight, quota, alreadyToday, given }], items [{ number, lastMissedAt, callId, patientId, toStaffId, toStaffName, reason }] }. Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-rescate.md.
+         */
+        post: operations["MissedAssignmentsController_releaseRescue[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/missed-assignments/rescue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Release today's batch of the rescue campaign: old missed numbers (outside the look-back window, never called back) to the operators on duty.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/missed-assignments/rescue`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     The same release the system runs inside the call-center hours. Candidates: numbers whose LAST call with us was an unanswered inbound one before the look-back window, never assigned, no appointment created since; newest first. Each operator on duty today (weight > 0) gets rescueDailyPerOperator scaled by her weight over the pool mean weight, ONCE a day (an operator who already got today's batch gets nothing more); the portfolio owner in the pool first. Rows: reason rescue (or portfolio_owner), rescue = true, day = today. dryRun: true returns the plan without writing. rescueDailyPerOperator 0 = off. Returns { dryRun, perOperator, released, operators [{ staffId, staffName, weight, quota, alreadyToday, given }], items [{ number, lastMissedAt, callId, patientId, toStaffId, toStaffName, reason }] }. Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-rescate.md.
+         */
+        post: operations["MissedAssignmentsController_releaseRescue[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/asignaciones-de-perdidas/rescate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Release today's batch of the rescue campaign: old missed numbers (outside the look-back window, never called back) to the operators on duty.
+         * @description The same release the system runs inside the call-center hours. Candidates: numbers whose LAST call with us was an unanswered inbound one before the look-back window, never assigned, no appointment created since; newest first. Each operator on duty today (weight > 0) gets rescueDailyPerOperator scaled by her weight over the pool mean weight, ONCE a day (an operator who already got today's batch gets nothing more); the portfolio owner in the pool first. Rows: reason rescue (or portfolio_owner), rescue = true, day = today. dryRun: true returns the plan without writing. rescueDailyPerOperator 0 = off. Returns { dryRun, perOperator, released, operators [{ staffId, staffName, weight, quota, alreadyToday, given }], items [{ number, lastMissedAt, callId, patientId, toStaffId, toStaffName, reason }] }. Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-rescate.md.
+         */
+        post: operations["MissedAssignmentsController_releaseRescue[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/missed-assignments/rescue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Release today's batch of the rescue campaign: old missed numbers (outside the look-back window, never called back) to the operators on duty.
+         * @description The same release the system runs inside the call-center hours. Candidates: numbers whose LAST call with us was an unanswered inbound one before the look-back window, never assigned, no appointment created since; newest first. Each operator on duty today (weight > 0) gets rescueDailyPerOperator scaled by her weight over the pool mean weight, ONCE a day (an operator who already got today's batch gets nothing more); the portfolio owner in the pool first. Rows: reason rescue (or portfolio_owner), rescue = true, day = today. dryRun: true returns the plan without writing. rescueDailyPerOperator 0 = off. Returns { dryRun, perOperator, released, operators [{ staffId, staffName, weight, quota, alreadyToday, given }], items [{ number, lastMissedAt, callId, patientId, toStaffId, toStaffName, reason }] }. Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-rescate.md.
+         */
+        post: operations["MissedAssignmentsController_releaseRescue[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/asignaciones-de-perdidas/reasignar-sin-tocar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move the numbers nobody touched for staleDays OPEN days to another operator, once (the same pass the system runs inside the call-center hours when staleDays > 0).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/asignaciones-de-perdidas/reasignar-sin-tocar`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Untouched = the supervisor view state: no outbound callback by anyone since it was assigned, not contacted, not closed, not resolved (booked or called in and answered), still in the look-back window; assigned staleDays open days ago or more (call-center weekdays minus global holidays that close the schedule). At most ONCE per number (stale_reassigned stays); a portfolio number stays with its owner unless she is at weight 0. Never to its current operator: to its patient portfolio owner when an operator with weight > 0, else the weighted split (operators on duty today; nobody on duty = all). At most staleMaxPerPass per call. reason stale_reassigned; each move is in the change log and the log (reassigned). dryRun: true returns the plan without moving. Returns { dryRun, staleDays, staleMaxPerPass, moved, remaining (over the cap), moves [{ assignmentId, number, day, fromStaffId, fromStaffName, toStaffId, toStaffName, reason }], skipped [{ assignmentId, number, fromStaffId }] }.
+         */
+        post: operations["MissedAssignmentsController_reassignStale[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/missed-assignments/reassign-stale": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move the numbers nobody touched for staleDays OPEN days to another operator, once (the same pass the system runs inside the call-center hours when staleDays > 0).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/missed-assignments/reassign-stale`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Untouched = the supervisor view state: no outbound callback by anyone since it was assigned, not contacted, not closed, not resolved (booked or called in and answered), still in the look-back window; assigned staleDays open days ago or more (call-center weekdays minus global holidays that close the schedule). At most ONCE per number (stale_reassigned stays); a portfolio number stays with its owner unless she is at weight 0. Never to its current operator: to its patient portfolio owner when an operator with weight > 0, else the weighted split (operators on duty today; nobody on duty = all). At most staleMaxPerPass per call. reason stale_reassigned; each move is in the change log and the log (reassigned). dryRun: true returns the plan without moving. Returns { dryRun, staleDays, staleMaxPerPass, moved, remaining (over the cap), moves [{ assignmentId, number, day, fromStaffId, fromStaffName, toStaffId, toStaffName, reason }], skipped [{ assignmentId, number, fromStaffId }] }.
+         */
+        post: operations["MissedAssignmentsController_reassignStale[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/asignaciones-de-perdidas/reasignar-sin-tocar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move the numbers nobody touched for staleDays OPEN days to another operator, once (the same pass the system runs inside the call-center hours when staleDays > 0).
+         * @description Untouched = the supervisor view state: no outbound callback by anyone since it was assigned, not contacted, not closed, not resolved (booked or called in and answered), still in the look-back window; assigned staleDays open days ago or more (call-center weekdays minus global holidays that close the schedule). At most ONCE per number (stale_reassigned stays); a portfolio number stays with its owner unless she is at weight 0. Never to its current operator: to its patient portfolio owner when an operator with weight > 0, else the weighted split (operators on duty today; nobody on duty = all). At most staleMaxPerPass per call. reason stale_reassigned; each move is in the change log and the log (reassigned). dryRun: true returns the plan without moving. Returns { dryRun, staleDays, staleMaxPerPass, moved, remaining (over the cap), moves [{ assignmentId, number, day, fromStaffId, fromStaffName, toStaffId, toStaffName, reason }], skipped [{ assignmentId, number, fromStaffId }] }.
+         */
+        post: operations["MissedAssignmentsController_reassignStale[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/missed-assignments/reassign-stale": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move the numbers nobody touched for staleDays OPEN days to another operator, once (the same pass the system runs inside the call-center hours when staleDays > 0).
+         * @description Untouched = the supervisor view state: no outbound callback by anyone since it was assigned, not contacted, not closed, not resolved (booked or called in and answered), still in the look-back window; assigned staleDays open days ago or more (call-center weekdays minus global holidays that close the schedule). At most ONCE per number (stale_reassigned stays); a portfolio number stays with its owner unless she is at weight 0. Never to its current operator: to its patient portfolio owner when an operator with weight > 0, else the weighted split (operators on duty today; nobody on duty = all). At most staleMaxPerPass per call. reason stale_reassigned; each move is in the change log and the log (reassigned). dryRun: true returns the plan without moving. Returns { dryRun, staleDays, staleMaxPerPass, moved, remaining (over the cap), moves [{ assignmentId, number, day, fromStaffId, fromStaffName, toStaffId, toStaffName, reason }], skipped [{ assignmentId, number, fromStaffId }] }.
+         */
+        post: operations["MissedAssignmentsController_reassignStale[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/asignaciones-de-perdidas/mover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move every OPEN and UNTOUCHED number (not done, not contacted, not called back, not resolved; in the look-back window) of one operator to another.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/asignaciones-de-perdidas/mover`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Same "untouched" as the stale pass: a number she already called back, or that booked, stays with her. toStaffId must be an active operator with a login (on duty or not, whatever her weight). reason reassigned, by the manager; each row in the change log (undoable one by one) and the log. dryRun: true returns the plan. Returns { dryRun, fromStaffId, toStaffId, moved, moves [...] }.
+         */
+        post: operations["MissedAssignmentsController_moveOpen[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/missed-assignments/move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move every OPEN and UNTOUCHED number (not done, not contacted, not called back, not resolved; in the look-back window) of one operator to another.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/missed-assignments/move`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Same "untouched" as the stale pass: a number she already called back, or that booked, stays with her. toStaffId must be an active operator with a login (on duty or not, whatever her weight). reason reassigned, by the manager; each row in the change log (undoable one by one) and the log. dryRun: true returns the plan. Returns { dryRun, fromStaffId, toStaffId, moved, moves [...] }.
+         */
+        post: operations["MissedAssignmentsController_moveOpen[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/asignaciones-de-perdidas/mover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move every OPEN and UNTOUCHED number (not done, not contacted, not called back, not resolved; in the look-back window) of one operator to another.
+         * @description Same "untouched" as the stale pass: a number she already called back, or that booked, stays with her. toStaffId must be an active operator with a login (on duty or not, whatever her weight). reason reassigned, by the manager; each row in the change log (undoable one by one) and the log. dryRun: true returns the plan. Returns { dryRun, fromStaffId, toStaffId, moved, moves [...] }.
+         */
+        post: operations["MissedAssignmentsController_moveOpen[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/missed-assignments/move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move every OPEN and UNTOUCHED number (not done, not contacted, not called back, not resolved; in the look-back window) of one operator to another.
+         * @description Same "untouched" as the stale pass: a number she already called back, or that booked, stays with her. toStaffId must be an active operator with a login (on duty or not, whatever her weight). reason reassigned, by the manager; each row in the change log (undoable one by one) and the log. dryRun: true returns the plan. Returns { dryRun, fromStaffId, toStaffId, moved, moves [...] }.
+         */
+        post: operations["MissedAssignmentsController_moveOpen[3]_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -86667,26 +88141,6 @@ export interface components {
              *     A value that is not a phone yet (still being typed) is skipped, never refused.
              */
             phones?: components["schemas"]["PatientPhoneInputDto"][];
-            /**
-             * @deprecated
-             * @description Use phones. Any format (v2 `phone`).
-             */
-            phone?: string | null;
-            /**
-             * @deprecated
-             * @description Use phones.
-             */
-            whatsapp?: string | null;
-            /**
-             * @deprecated
-             * @description Use phones. Any format (v2 `homePhone`).
-             */
-            homePhone?: string | null;
-            /**
-             * @deprecated
-             * @description Use phones. Any format (v2 `officePhone`).
-             */
-            officePhone?: string | null;
         };
         UpdateAltaConfigDto: {
             /**
@@ -86695,7 +88149,7 @@ export interface components {
              * @enum {string}
              */
             scope?: "centro" | "todos";
-            requiredFields: ("apellidos" | "docId" | "idType" | "sexo" | "fechaNacimiento" | "phones" | "telefono" | "telCasa" | "telOficina" | "whatsapp" | "email" | "direccion" | "zipcode" | "ciudadId" | "estadoId" | "paisId" | "nacionalidad" | "record" | "aseguradora")[];
+            requiredFields: ("apellidos" | "docId" | "idType" | "sexo" | "fechaNacimiento" | "phones" | "email" | "direccion" | "zipcode" | "ciudadId" | "estadoId" | "paisId" | "nacionalidad" | "record" | "aseguradora")[];
         };
         ConfigurarSerieDeRecordDto: {
             /**
@@ -86810,31 +88264,6 @@ export interface components {
              *     A value that is not a phone is a 400 PATIENT_PHONE_INVALID carrying `index` (which entry) and `value`.
              */
             phones?: components["schemas"]["PatientPhoneInputDto"][];
-            /**
-             * @deprecated
-             * @description Use phones. Becomes the primary number.
-             */
-            phone?: string | null;
-            /**
-             * @deprecated
-             * @description Use phones (label home).
-             */
-            homePhone?: string | null;
-            /**
-             * @deprecated
-             * @description Use phones (label work).
-             */
-            officePhone?: string | null;
-            /**
-             * @deprecated
-             * @description Use phones (whatsapp: true).
-             */
-            whatsapp?: string | null;
-            /**
-             * @deprecated
-             * @description Ignored: the primary number is the preferred one.
-             */
-            preferredPhone?: string | null;
             /** @description Accepted from older clients; clears nothing since 9-dec-2026 evening (a same-phone match needs familyLinks or duplicateReasons). */
             acknowledgedPatientIds?: string[];
             /** @description Family links created in the same transaction as the save: clears needs-family-link and warn-phone for that patient. At most 10. */
@@ -86906,11 +88335,6 @@ export interface components {
              *     number shown first. Read-only: phones are written through the list (PatientPhonesService).
              */
             primaryPhone: string | null;
-            /**
-             * @description WINDOW SHIM, removed in callcenter-redesign PR 2: the old `telefono` (v2 `phone`), now the
-             *     primary number, so the frontend in production keeps reading it until its own PR ships.
-             */
-            phone: string | null;
             email: string | null;
             address: string | null;
             zipCode: string | null;
@@ -86968,31 +88392,6 @@ export interface components {
              *     A value that is not a phone is a 400 PATIENT_PHONE_INVALID carrying `index` (which entry) and `value`.
              */
             phones?: components["schemas"]["PatientPhoneInputDto"][];
-            /**
-             * @deprecated
-             * @description Use phones. Becomes the primary number.
-             */
-            phone?: string | null;
-            /**
-             * @deprecated
-             * @description Use phones (label home).
-             */
-            homePhone?: string | null;
-            /**
-             * @deprecated
-             * @description Use phones (label work).
-             */
-            officePhone?: string | null;
-            /**
-             * @deprecated
-             * @description Use phones (whatsapp: true).
-             */
-            whatsapp?: string | null;
-            /**
-             * @deprecated
-             * @description Ignored: the primary number is the preferred one.
-             */
-            preferredPhone?: string | null;
             /** @description Accepted from older clients; clears nothing since 9-dec-2026 evening (a same-phone match needs familyLinks or duplicateReasons). */
             acknowledgedPatientIds?: string[];
             /** @description Family links created in the same transaction as the save: clears needs-family-link and warn-phone for that patient. At most 10. */
@@ -91288,6 +92687,88 @@ export interface components {
             /** @description false retires it (same as DELETE); true brings it back. */
             active?: boolean;
         };
+        CreateSpotPoolDto: {
+            /**
+             * @description Name on the setup screen. Unique per center.
+             * @example ESWT Room
+             */
+            name: string;
+            /**
+             * @description How many patients the pool holds at once. At least 1.
+             * @example 2
+             */
+            spots: number;
+        };
+        UpdateSpotPoolDto: {
+            /** @description New name. Unique per center. */
+            name?: string;
+            /** @description New number of spots. At least 1. */
+            spots?: number;
+            /** @description false retires the pool (never deleted: it stops applying, its history stays); true brings it back. */
+            active?: boolean;
+        };
+        RecipeStaffNeedDto: {
+            /** @description Function slugs the person must hold, ALL of them (active, done in person). Exactly one of functions or staffId. */
+            functions?: string[] | null;
+            /**
+             * Format: uuid
+             * @description One named staff member (staff.id) who works in the center. Exactly one of functions or staffId.
+             */
+            staffId?: string | null;
+            /**
+             * @description How many such people one session takes. At least 1.
+             * @default 1
+             */
+            people?: number;
+            /**
+             * @description How many patients one such person serves at once. At least 1.
+             * @default 1
+             */
+            patientsPerPerson?: number;
+        };
+        PutRecipeDto: {
+            /**
+             * Format: uuid
+             * @description The active spot pool of the same center one patient takes while the therapy lasts. Null = takes no spot (then staff cannot be nobody).
+             */
+            poolId: string | null;
+            /**
+             * @description How long the therapy takes; with per=area, the time PER AREA. 0 or more.
+             * @example 45
+             */
+            minutes: number;
+            /**
+             * @description 'session' = fixed minutes; 'area' = multiplied by the patient's areas/doses.
+             * @enum {string}
+             */
+            per: "session" | "area";
+            /**
+             * @description 'needs' = the listed needs are required (at least one); 'nobody' = explicitly no staff (needs a pool, no needs); 'undecided' = not set up yet.
+             * @enum {string}
+             */
+            staff: "needs" | "nobody" | "undecided";
+            /** @description The staff needs (at most 20). Replaces the whole list. */
+            needs: components["schemas"]["RecipeStaffNeedDto"][];
+            /**
+             * @description false retires the recipe (never deleted).
+             * @default true
+             */
+            active?: boolean;
+        };
+        PutTogetherDto: {
+            /**
+             * @description Service slugs one patient may receive at the same time as this therapy. Works both ways (at most 100); replaces every pair touching this therapy.
+             * @example [
+             *       "iv"
+             *     ]
+             */
+            with: string[];
+            /**
+             * @description Most different therapies (this one included) a patient may be getting at once while receiving this one, 2 or more; when several overlap, the smallest max wins. Required when the list is not empty; null with an empty list removes the rule. Every therapy in `with` that has no rule of its own gets 2 in the same save (listed in partnersGivenDefaultMax of the response).
+             * @example 2
+             */
+            maxAtOnce: number | null;
+        };
         DeskListSurfaceDto: {
             /** @description Se ve en esa pantalla en este centro. / Shown on that screen in this center. */
             on: boolean;
@@ -91498,7 +92979,6 @@ export interface components {
             kind: "vacation" | "leave";
         };
         CallChannelEntity: {
-            clinicRef?: Record<string, never>;
             number: string;
             channel: string;
             labelKey: string | null;
@@ -91506,7 +92986,6 @@ export interface components {
             defaultForPbx: boolean;
             active: boolean;
             id: string;
-            clinicId: string | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -91588,6 +93067,15 @@ export interface components {
             missedLookbackDays?: number;
             /** @description Slug of the staff function whose active members (with a login, on duty today) get the missed calls split among them (default `operator`). */
             missedOperatorFunction?: string;
+            /**
+             * Format: uuid
+             * @description The center whose staff receive the call center's alerts (a phone system that went silent); null = nobody.
+             */
+            alertCenterId?: string | null;
+            /** @description Minutes after a call within which an appointment of the caller counts as booked by it (1..120, default 10). */
+            bookingWindowMinutes?: number;
+            /** @description How the supervisor view of the assigned missed calls ranks the operators: 1..5 different metrics, each breaking the tie of the one before (default booked, bookedRate, calledBackRate). Validated by the service. */
+            missedRankingOrder?: ("booked" | "bookedRate" | "calledBackRate" | "answeredRate" | "minutesToFirstCall" | "registered" | "attended" | "contacted" | "calledBack" | "assigned" | "untouchedRate")[];
         };
         CallbackDto: {
             /**
@@ -91597,7 +93085,6 @@ export interface components {
             extension?: string;
         };
         CallCommandEntity: {
-            clinicRef?: Record<string, never>;
             pbx: string;
             /** @enum {string} */
             kind: "callback" | "recording";
@@ -91614,7 +93101,6 @@ export interface components {
             /** Format: date-time */
             finishedAt: string | null;
             id: string;
-            clinicId: string | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -91672,7 +93158,6 @@ export interface components {
             };
         };
         LlamadaEnVivoEntity: {
-            clinicRef?: Record<string, never>;
             pbx: string;
             extension: string;
             callKey: string | null;
@@ -91691,14 +93176,12 @@ export interface components {
             /** Format: date-time */
             agentReportedAt: string;
             id: string;
-            clinicId: string | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
         };
         LlamadaEntity: {
-            clinicRef?: Record<string, never>;
             pbx: string;
             externalId: string;
             from: string | null;
@@ -91733,11 +93216,47 @@ export interface components {
             endedReason: string | null;
             summary: string | null;
             id: string;
-            clinicId: string | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
+        };
+        MissedOperatorWeightDto: {
+            /**
+             * Format: uuid
+             * @description Staff record of the operator.
+             */
+            staffId: string;
+            /** @description Her share of the split: 1 = the default, 2 = twice the numbers of a 1, 0 = excluded (no split numbers and not even her own portfolio patients, which fall to the split). 0..100. */
+            weight: number;
+        };
+        SetMissedDistributionDto: {
+            /** @description Weights of these operators (the rest keep theirs). Weight 1 removes the entry (it is the default). */
+            weights?: components["schemas"]["MissedOperatorWeightDto"][];
+            /** @description OPEN days (call-center weekdays, minus global holidays that close the schedule) after the assignment with nobody touching the number before it moves to another operator, once (0..30; 0 = off, the default). */
+            staleDays?: number;
+            /** @description Most numbers one stale pass moves (1..500; default 20); the rest wait for the next pass. */
+            staleMaxPerPass?: number;
+            /** @description Rescue campaign: old missed numbers released to each operator on duty per day, scaled by her weight (0..100; default 10; 0 = off). docs/specs/callcenter-perdidas-rescate.md. */
+            rescueDailyPerOperator?: number;
+        };
+        ReassignStaleMissedDto: {
+            /** @description true = return the plan without moving anything. */
+            dryRun?: boolean;
+        };
+        MoveOpenMissedDto: {
+            /** @description true = return the plan without moving anything. */
+            dryRun?: boolean;
+            /**
+             * Format: uuid
+             * @description Operator whose open numbers move.
+             */
+            fromStaffId: string;
+            /**
+             * Format: uuid
+             * @description Operator who receives them (active, with a login; on duty or not, whatever her weight).
+             */
+            toStaffId: string;
         };
         ReassignMissedDto: {
             /**
@@ -91747,26 +93266,31 @@ export interface components {
             staffId: string;
         };
         MissedCallAssignmentEntity: {
-            clinicRef?: Record<string, never>;
             day: string;
             number: string;
             assigneeRef?: Record<string, never>;
             assigneeStaffId: string;
             /** @enum {string} */
-            reason: "reassigned" | "portfolio_owner" | "equal_split";
+            reason: "reassigned" | "rescue" | "portfolio_owner" | "equal_split" | "stale_reassigned";
             assignedByRef?: Record<string, never>;
             assignedBy: string | null;
             /** Format: date-time */
             doneAt: string | null;
             doneByRef?: Record<string, never>;
             doneBy: string | null;
+            doneByCallRef?: Record<string, never>;
+            doneByCallId: string | null;
             doneNote: string | null;
             /** Format: date-time */
             contactedAt: string | null;
             contactedByRef?: Record<string, never>;
             contactedBy: string | null;
+            rescue: boolean;
+            rescueCallRef?: Record<string, never>;
+            rescueCallId: string | null;
+            releasedToRef?: Record<string, never>;
+            releasedToStaffId: string | null;
             id: string;
-            clinicId: string | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -185308,6 +186832,1390 @@ export interface operations {
             };
         };
     };
+    "AvailabilityModelController_listPools[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_createPool[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSpotPoolDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listPools[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_createPool[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSpotPoolDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listPools[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_createPool[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSpotPoolDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listPools[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_createPool[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSpotPoolDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listPools[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_createPool[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSpotPoolDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listPools[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_createPool[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSpotPoolDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listPools[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_createPool[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSpotPoolDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listPools[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_createPool[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSpotPoolDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_updatePool[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSpotPoolDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_updatePool[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSpotPoolDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_updatePool[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSpotPoolDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_updatePool[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSpotPoolDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_updatePool[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSpotPoolDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_updatePool[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSpotPoolDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_updatePool[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSpotPoolDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_updatePool[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSpotPoolDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listRecipes[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listRecipes[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listRecipes[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listRecipes[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listRecipes[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listRecipes[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listRecipes[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listRecipes[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putRecipe[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                serviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutRecipeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putRecipe[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                serviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutRecipeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putRecipe[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                serviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutRecipeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putRecipe[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                serviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutRecipeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putRecipe[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                serviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutRecipeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putRecipe[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                serviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutRecipeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putRecipe[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                serviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutRecipeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putRecipe[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                serviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutRecipeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listTogether[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listTogether[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listTogether[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listTogether[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listTogether[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listTogether[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listTogether[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_listTogether[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putTogether[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                serviceSlug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutTogetherDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putTogether[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                serviceSlug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutTogetherDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putTogether[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                serviceSlug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutTogetherDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putTogether[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                serviceSlug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutTogetherDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putTogether[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                serviceSlug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutTogetherDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putTogether[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                serviceSlug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutTogetherDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putTogether[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                serviceSlug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutTogetherDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AvailabilityModelController_putTogether[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                serviceSlug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutTogetherDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
     "DeskListSurfacesController_viewer[0]_v1": {
         parameters: {
             query?: {
@@ -190510,10 +193418,7 @@ export interface operations {
     };
     "CallcenterController_listChannels[0]_v1": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -190555,10 +193460,7 @@ export interface operations {
     };
     "CallcenterController_listChannels[1]_v1": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -190600,10 +193502,7 @@ export interface operations {
     };
     "CallcenterController_listChannels[2]_v2": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -190645,10 +193544,7 @@ export interface operations {
     };
     "CallcenterController_listChannels[3]_v2": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -190690,10 +193586,7 @@ export interface operations {
     };
     "CallcenterController_updateChannel[0]_v1": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path: {
                 id: string;
@@ -190718,10 +193611,7 @@ export interface operations {
     };
     "CallcenterController_removeChannel[0]_v1": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path: {
                 id: string;
@@ -190740,10 +193630,7 @@ export interface operations {
     };
     "CallcenterController_updateChannel[1]_v1": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path: {
                 id: string;
@@ -190768,10 +193655,7 @@ export interface operations {
     };
     "CallcenterController_removeChannel[1]_v1": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path: {
                 id: string;
@@ -190790,10 +193674,7 @@ export interface operations {
     };
     "CallcenterController_updateChannel[2]_v2": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path: {
                 id: string;
@@ -190818,10 +193699,7 @@ export interface operations {
     };
     "CallcenterController_removeChannel[2]_v2": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path: {
                 id: string;
@@ -190840,10 +193718,7 @@ export interface operations {
     };
     "CallcenterController_updateChannel[3]_v2": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path: {
                 id: string;
@@ -190868,10 +193743,7 @@ export interface operations {
     };
     "CallcenterController_removeChannel[3]_v2": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path: {
                 id: string;
@@ -190890,9 +193762,12 @@ export interface operations {
     };
     "CallcenterController_getSettings[0]_v1": {
         parameters: {
-            query: {
-                /** @description Center whose settings are read or written. */
-                centerId: string;
+            query?: {
+                /**
+                 * @deprecated
+                 * @description Deprecated and ignored: one call center, its settings are the organization's. Accepted until the screen stops sending it.
+                 */
+                centerId?: string;
             };
             header?: never;
             path?: never;
@@ -190912,9 +193787,12 @@ export interface operations {
     };
     "CallcenterController_setSettings[0]_v1": {
         parameters: {
-            query: {
-                /** @description Center whose settings are read or written. */
-                centerId: string;
+            query?: {
+                /**
+                 * @deprecated
+                 * @description Deprecated and ignored: one call center, its settings are the organization's. Accepted until the screen stops sending it.
+                 */
+                centerId?: string;
             };
             header?: never;
             path?: never;
@@ -190938,9 +193816,12 @@ export interface operations {
     };
     "CallcenterController_getSettings[1]_v1": {
         parameters: {
-            query: {
-                /** @description Center whose settings are read or written. */
-                centerId: string;
+            query?: {
+                /**
+                 * @deprecated
+                 * @description Deprecated and ignored: one call center, its settings are the organization's. Accepted until the screen stops sending it.
+                 */
+                centerId?: string;
             };
             header?: never;
             path?: never;
@@ -190960,9 +193841,12 @@ export interface operations {
     };
     "CallcenterController_setSettings[1]_v1": {
         parameters: {
-            query: {
-                /** @description Center whose settings are read or written. */
-                centerId: string;
+            query?: {
+                /**
+                 * @deprecated
+                 * @description Deprecated and ignored: one call center, its settings are the organization's. Accepted until the screen stops sending it.
+                 */
+                centerId?: string;
             };
             header?: never;
             path?: never;
@@ -190986,9 +193870,12 @@ export interface operations {
     };
     "CallcenterController_getSettings[2]_v2": {
         parameters: {
-            query: {
-                /** @description Center whose settings are read or written. */
-                centerId: string;
+            query?: {
+                /**
+                 * @deprecated
+                 * @description Deprecated and ignored: one call center, its settings are the organization's. Accepted until the screen stops sending it.
+                 */
+                centerId?: string;
             };
             header?: never;
             path?: never;
@@ -191008,9 +193895,12 @@ export interface operations {
     };
     "CallcenterController_setSettings[2]_v2": {
         parameters: {
-            query: {
-                /** @description Center whose settings are read or written. */
-                centerId: string;
+            query?: {
+                /**
+                 * @deprecated
+                 * @description Deprecated and ignored: one call center, its settings are the organization's. Accepted until the screen stops sending it.
+                 */
+                centerId?: string;
             };
             header?: never;
             path?: never;
@@ -191034,9 +193924,12 @@ export interface operations {
     };
     "CallcenterController_getSettings[3]_v2": {
         parameters: {
-            query: {
-                /** @description Center whose settings are read or written. */
-                centerId: string;
+            query?: {
+                /**
+                 * @deprecated
+                 * @description Deprecated and ignored: one call center, its settings are the organization's. Accepted until the screen stops sending it.
+                 */
+                centerId?: string;
             };
             header?: never;
             path?: never;
@@ -191056,9 +193949,12 @@ export interface operations {
     };
     "CallcenterController_setSettings[3]_v2": {
         parameters: {
-            query: {
-                /** @description Center whose settings are read or written. */
-                centerId: string;
+            query?: {
+                /**
+                 * @deprecated
+                 * @description Deprecated and ignored: one call center, its settings are the organization's. Accepted until the screen stops sending it.
+                 */
+                centerId?: string;
             };
             header?: never;
             path?: never;
@@ -191714,10 +194610,7 @@ export interface operations {
     };
     "CallcenterController_completeCalls[0]_v1": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -191738,10 +194631,7 @@ export interface operations {
     };
     "CallcenterController_completeCalls[1]_v1": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -191762,10 +194652,7 @@ export interface operations {
     };
     "CallcenterController_completeCalls[2]_v2": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -191786,10 +194673,7 @@ export interface operations {
     };
     "CallcenterController_completeCalls[3]_v2": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -192098,10 +194982,7 @@ export interface operations {
     };
     "CallcenterController_enVivo[0]_v1": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -192120,10 +195001,7 @@ export interface operations {
     };
     "CallcenterController_enVivo[1]_v1": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -192142,10 +195020,7 @@ export interface operations {
     };
     "CallcenterController_enVivo[2]_v2": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -192164,10 +195039,7 @@ export interface operations {
     };
     "CallcenterController_enVivo[3]_v2": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -192187,8 +195059,6 @@ export interface operations {
     "CallcenterController_llamadas[0]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192235,8 +195105,6 @@ export interface operations {
     "CallcenterController_llamadas[1]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192283,8 +195151,6 @@ export interface operations {
     "CallcenterController_llamadas[2]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192331,8 +195197,6 @@ export interface operations {
     "CallcenterController_llamadas[3]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192379,8 +195243,6 @@ export interface operations {
     "CallcenterController_statistics[0]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192409,8 +195271,6 @@ export interface operations {
     "CallcenterController_statistics[1]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192439,8 +195299,6 @@ export interface operations {
     "CallcenterController_statistics[2]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192469,8 +195327,6 @@ export interface operations {
     "CallcenterController_statistics[3]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192499,8 +195355,6 @@ export interface operations {
     "CallcenterController_missedReport[0]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192527,8 +195381,6 @@ export interface operations {
     "CallcenterController_missedReport[1]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192555,8 +195407,6 @@ export interface operations {
     "CallcenterController_missedReport[2]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192583,8 +195433,6 @@ export interface operations {
     "CallcenterController_missedReport[3]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192611,8 +195459,6 @@ export interface operations {
     "CallcenterController_missedRecovery[0]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192639,8 +195485,6 @@ export interface operations {
     "CallcenterController_missedRecovery[1]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192667,8 +195511,6 @@ export interface operations {
     "CallcenterController_missedRecovery[2]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192695,8 +195537,6 @@ export interface operations {
     "CallcenterController_missedRecovery[3]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -192722,10 +195562,7 @@ export interface operations {
     };
     "CallcenterController_pushHealth[0]_v1": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -192744,10 +195581,7 @@ export interface operations {
     };
     "CallcenterController_pushHealth[1]_v1": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -192766,10 +195600,7 @@ export interface operations {
     };
     "CallcenterController_pushHealth[2]_v2": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -192788,10 +195619,7 @@ export interface operations {
     };
     "CallcenterController_pushHealth[3]_v2": {
         parameters: {
-            query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -192846,11 +195674,273 @@ export interface operations {
             };
         };
     };
+    "MissedAssignmentsController_supervisionSummary[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Desde (YYYY-MM-DD). / From. */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD). / To. */
+                to?: string;
+                /** @description `assigned` (default): the day the number was assigned (the first assignment pass takes the whole look-back backlog, so that day is inflated). `missed`: the day of the attempt that put it on the list. */
+                basis?: "assigned" | "missed";
+                /** @description Only these operators (staff ids, comma-separated): the numbers assigned now to any of them. None = every operator. */
+                staffIds?: string[];
+                /** @description Only appointments BOOKED in these centers count as booked (comma-separated center ids); every assigned number still counts as assigned. None = every center. */
+                bookedCenterIds?: string[];
+                /** @description Rank the operators by these metrics, comma-separated (1..5, each breaks the tie of the one before; minutesToFirstCall and untouchedRate: lower is better). None = the call-center setting missedRankingOrder (default booked, bookedRate, calledBackRate). */
+                rankBy?: ("booked" | "bookedRate" | "calledBackRate" | "answeredRate" | "minutesToFirstCall" | "registered" | "attended" | "contacted" | "calledBack" | "assigned" | "untouchedRate")[];
+                /** @description rescue = only the numbers released by the rescue campaign (old missed numbers, docs/specs/callcenter-perdidas-rescate.md); fresh = only the rest. None = all. */
+                kind?: "rescue" | "fresh";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_supervisionSummary[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Desde (YYYY-MM-DD). / From. */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD). / To. */
+                to?: string;
+                /** @description `assigned` (default): the day the number was assigned (the first assignment pass takes the whole look-back backlog, so that day is inflated). `missed`: the day of the attempt that put it on the list. */
+                basis?: "assigned" | "missed";
+                /** @description Only these operators (staff ids, comma-separated): the numbers assigned now to any of them. None = every operator. */
+                staffIds?: string[];
+                /** @description Only appointments BOOKED in these centers count as booked (comma-separated center ids); every assigned number still counts as assigned. None = every center. */
+                bookedCenterIds?: string[];
+                /** @description Rank the operators by these metrics, comma-separated (1..5, each breaks the tie of the one before; minutesToFirstCall and untouchedRate: lower is better). None = the call-center setting missedRankingOrder (default booked, bookedRate, calledBackRate). */
+                rankBy?: ("booked" | "bookedRate" | "calledBackRate" | "answeredRate" | "minutesToFirstCall" | "registered" | "attended" | "contacted" | "calledBack" | "assigned" | "untouchedRate")[];
+                /** @description rescue = only the numbers released by the rescue campaign (old missed numbers, docs/specs/callcenter-perdidas-rescate.md); fresh = only the rest. None = all. */
+                kind?: "rescue" | "fresh";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_supervisionSummary[2]_v2": {
+        parameters: {
+            query?: {
+                /** @description Desde (YYYY-MM-DD). / From. */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD). / To. */
+                to?: string;
+                /** @description `assigned` (default): the day the number was assigned (the first assignment pass takes the whole look-back backlog, so that day is inflated). `missed`: the day of the attempt that put it on the list. */
+                basis?: "assigned" | "missed";
+                /** @description Only these operators (staff ids, comma-separated): the numbers assigned now to any of them. None = every operator. */
+                staffIds?: string[];
+                /** @description Only appointments BOOKED in these centers count as booked (comma-separated center ids); every assigned number still counts as assigned. None = every center. */
+                bookedCenterIds?: string[];
+                /** @description Rank the operators by these metrics, comma-separated (1..5, each breaks the tie of the one before; minutesToFirstCall and untouchedRate: lower is better). None = the call-center setting missedRankingOrder (default booked, bookedRate, calledBackRate). */
+                rankBy?: ("booked" | "bookedRate" | "calledBackRate" | "answeredRate" | "minutesToFirstCall" | "registered" | "attended" | "contacted" | "calledBack" | "assigned" | "untouchedRate")[];
+                /** @description rescue = only the numbers released by the rescue campaign (old missed numbers, docs/specs/callcenter-perdidas-rescate.md); fresh = only the rest. None = all. */
+                kind?: "rescue" | "fresh";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_supervisionSummary[3]_v2": {
+        parameters: {
+            query?: {
+                /** @description Desde (YYYY-MM-DD). / From. */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD). / To. */
+                to?: string;
+                /** @description `assigned` (default): the day the number was assigned (the first assignment pass takes the whole look-back backlog, so that day is inflated). `missed`: the day of the attempt that put it on the list. */
+                basis?: "assigned" | "missed";
+                /** @description Only these operators (staff ids, comma-separated): the numbers assigned now to any of them. None = every operator. */
+                staffIds?: string[];
+                /** @description Only appointments BOOKED in these centers count as booked (comma-separated center ids); every assigned number still counts as assigned. None = every center. */
+                bookedCenterIds?: string[];
+                /** @description Rank the operators by these metrics, comma-separated (1..5, each breaks the tie of the one before; minutesToFirstCall and untouchedRate: lower is better). None = the call-center setting missedRankingOrder (default booked, bookedRate, calledBackRate). */
+                rankBy?: ("booked" | "bookedRate" | "calledBackRate" | "answeredRate" | "minutesToFirstCall" | "registered" | "attended" | "contacted" | "calledBack" | "assigned" | "untouchedRate")[];
+                /** @description rescue = only the numbers released by the rescue campaign (old missed numbers, docs/specs/callcenter-perdidas-rescate.md); fresh = only the rest. None = all. */
+                kind?: "rescue" | "fresh";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_supervisionRows[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Desde (YYYY-MM-DD). / From. */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD). / To. */
+                to?: string;
+                /** @description `assigned` (default): the day the number was assigned (the first assignment pass takes the whole look-back backlog, so that day is inflated). `missed`: the day of the attempt that put it on the list. */
+                basis?: "assigned" | "missed";
+                /** @description Only these operators (staff ids, comma-separated): the numbers assigned now to any of them. None = every operator. */
+                staffIds?: string[];
+                /** @description Only appointments BOOKED in these centers count as booked (comma-separated center ids); every assigned number still counts as assigned. None = every center. */
+                bookedCenterIds?: string[];
+                /** @description Rank the operators by these metrics, comma-separated (1..5, each breaks the tie of the one before; minutesToFirstCall and untouchedRate: lower is better). None = the call-center setting missedRankingOrder (default booked, bookedRate, calledBackRate). */
+                rankBy?: ("booked" | "bookedRate" | "calledBackRate" | "answeredRate" | "minutesToFirstCall" | "registered" | "attended" | "contacted" | "calledBack" | "assigned" | "untouchedRate")[];
+                /** @description rescue = only the numbers released by the rescue campaign (old missed numbers, docs/specs/callcenter-perdidas-rescate.md); fresh = only the rest. None = all. */
+                kind?: "rescue" | "fresh";
+                /** @description `worked` (a callback, contacted or closed by hand), `resolved_without_callback` (nobody worked it, but it booked or got through on its own), `untouched` (nobody touched it, still on the list), `expired` (nobody touched it and it left the look-back window). */
+                status?: "worked" | "resolved_without_callback" | "untouched" | "expired";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_supervisionRows[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Desde (YYYY-MM-DD). / From. */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD). / To. */
+                to?: string;
+                /** @description `assigned` (default): the day the number was assigned (the first assignment pass takes the whole look-back backlog, so that day is inflated). `missed`: the day of the attempt that put it on the list. */
+                basis?: "assigned" | "missed";
+                /** @description Only these operators (staff ids, comma-separated): the numbers assigned now to any of them. None = every operator. */
+                staffIds?: string[];
+                /** @description Only appointments BOOKED in these centers count as booked (comma-separated center ids); every assigned number still counts as assigned. None = every center. */
+                bookedCenterIds?: string[];
+                /** @description Rank the operators by these metrics, comma-separated (1..5, each breaks the tie of the one before; minutesToFirstCall and untouchedRate: lower is better). None = the call-center setting missedRankingOrder (default booked, bookedRate, calledBackRate). */
+                rankBy?: ("booked" | "bookedRate" | "calledBackRate" | "answeredRate" | "minutesToFirstCall" | "registered" | "attended" | "contacted" | "calledBack" | "assigned" | "untouchedRate")[];
+                /** @description rescue = only the numbers released by the rescue campaign (old missed numbers, docs/specs/callcenter-perdidas-rescate.md); fresh = only the rest. None = all. */
+                kind?: "rescue" | "fresh";
+                /** @description `worked` (a callback, contacted or closed by hand), `resolved_without_callback` (nobody worked it, but it booked or got through on its own), `untouched` (nobody touched it, still on the list), `expired` (nobody touched it and it left the look-back window). */
+                status?: "worked" | "resolved_without_callback" | "untouched" | "expired";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_supervisionRows[2]_v2": {
+        parameters: {
+            query?: {
+                /** @description Desde (YYYY-MM-DD). / From. */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD). / To. */
+                to?: string;
+                /** @description `assigned` (default): the day the number was assigned (the first assignment pass takes the whole look-back backlog, so that day is inflated). `missed`: the day of the attempt that put it on the list. */
+                basis?: "assigned" | "missed";
+                /** @description Only these operators (staff ids, comma-separated): the numbers assigned now to any of them. None = every operator. */
+                staffIds?: string[];
+                /** @description Only appointments BOOKED in these centers count as booked (comma-separated center ids); every assigned number still counts as assigned. None = every center. */
+                bookedCenterIds?: string[];
+                /** @description Rank the operators by these metrics, comma-separated (1..5, each breaks the tie of the one before; minutesToFirstCall and untouchedRate: lower is better). None = the call-center setting missedRankingOrder (default booked, bookedRate, calledBackRate). */
+                rankBy?: ("booked" | "bookedRate" | "calledBackRate" | "answeredRate" | "minutesToFirstCall" | "registered" | "attended" | "contacted" | "calledBack" | "assigned" | "untouchedRate")[];
+                /** @description rescue = only the numbers released by the rescue campaign (old missed numbers, docs/specs/callcenter-perdidas-rescate.md); fresh = only the rest. None = all. */
+                kind?: "rescue" | "fresh";
+                /** @description `worked` (a callback, contacted or closed by hand), `resolved_without_callback` (nobody worked it, but it booked or got through on its own), `untouched` (nobody touched it, still on the list), `expired` (nobody touched it and it left the look-back window). */
+                status?: "worked" | "resolved_without_callback" | "untouched" | "expired";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_supervisionRows[3]_v2": {
+        parameters: {
+            query?: {
+                /** @description Desde (YYYY-MM-DD). / From. */
+                from?: string;
+                /** @description Hasta (YYYY-MM-DD). / To. */
+                to?: string;
+                /** @description `assigned` (default): the day the number was assigned (the first assignment pass takes the whole look-back backlog, so that day is inflated). `missed`: the day of the attempt that put it on the list. */
+                basis?: "assigned" | "missed";
+                /** @description Only these operators (staff ids, comma-separated): the numbers assigned now to any of them. None = every operator. */
+                staffIds?: string[];
+                /** @description Only appointments BOOKED in these centers count as booked (comma-separated center ids); every assigned number still counts as assigned. None = every center. */
+                bookedCenterIds?: string[];
+                /** @description Rank the operators by these metrics, comma-separated (1..5, each breaks the tie of the one before; minutesToFirstCall and untouchedRate: lower is better). None = the call-center setting missedRankingOrder (default booked, bookedRate, calledBackRate). */
+                rankBy?: ("booked" | "bookedRate" | "calledBackRate" | "answeredRate" | "minutesToFirstCall" | "registered" | "attended" | "contacted" | "calledBack" | "assigned" | "untouchedRate")[];
+                /** @description rescue = only the numbers released by the rescue campaign (old missed numbers, docs/specs/callcenter-perdidas-rescate.md); fresh = only the rest. None = all. */
+                kind?: "rescue" | "fresh";
+                /** @description `worked` (a callback, contacted or closed by hand), `resolved_without_callback` (nobody worked it, but it booked or got through on its own), `untouched` (nobody touched it, still on the list), `expired` (nobody touched it and it left the look-back window). */
+                status?: "worked" | "resolved_without_callback" | "untouched" | "expired";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     "MissedAssignmentsController_events[0]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description The number (any format; its last 10 digits are used). One of number or assignmentId is required. */
                 number?: string;
                 /** @description One assignment (missed_call_assignments.id). */
@@ -192873,8 +195963,6 @@ export interface operations {
     "MissedAssignmentsController_events[1]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description The number (any format; its last 10 digits are used). One of number or assignmentId is required. */
                 number?: string;
                 /** @description One assignment (missed_call_assignments.id). */
@@ -192897,8 +195985,6 @@ export interface operations {
     "MissedAssignmentsController_events[2]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description The number (any format; its last 10 digits are used). One of number or assignmentId is required. */
                 number?: string;
                 /** @description One assignment (missed_call_assignments.id). */
@@ -192921,8 +196007,6 @@ export interface operations {
     "MissedAssignmentsController_events[3]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description The number (any format; its last 10 digits are used). One of number or assignmentId is required. */
                 number?: string;
                 /** @description One assignment (missed_call_assignments.id). */
@@ -192945,8 +196029,6 @@ export interface operations {
     "MissedAssignmentsController_funnel[0]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD). / To. */
@@ -192971,8 +196053,6 @@ export interface operations {
     "MissedAssignmentsController_funnel[1]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD). / To. */
@@ -192997,8 +196077,6 @@ export interface operations {
     "MissedAssignmentsController_funnel[2]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD). / To. */
@@ -193023,8 +196101,6 @@ export interface operations {
     "MissedAssignmentsController_funnel[3]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD). / To. */
@@ -193049,8 +196125,6 @@ export interface operations {
     "MissedAssignmentsController_list[0]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -193079,8 +196153,6 @@ export interface operations {
     "MissedAssignmentsController_list[1]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -193109,8 +196181,6 @@ export interface operations {
     "MissedAssignmentsController_list[2]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -193139,8 +196209,6 @@ export interface operations {
     "MissedAssignmentsController_list[3]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -193169,8 +196237,6 @@ export interface operations {
     "MissedAssignmentsController_summary[0]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -193195,8 +196261,6 @@ export interface operations {
     "MissedAssignmentsController_summary[1]_v1": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -193221,8 +196285,6 @@ export interface operations {
     "MissedAssignmentsController_summary[2]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -193247,8 +196309,6 @@ export interface operations {
     "MissedAssignmentsController_summary[3]_v2": {
         parameters: {
             query?: {
-                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
-                centerIds?: string[];
                 /** @description Desde (YYYY-MM-DD). / From. */
                 from?: string;
                 /** @description Hasta (YYYY-MM-DD, día completo). / To (whole day). */
@@ -193263,6 +196323,410 @@ export interface operations {
         requestBody?: never;
         responses: {
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_distribution[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_setDistribution[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetMissedDistributionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_distribution[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_setDistribution[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetMissedDistributionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_distribution[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_setDistribution[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetMissedDistributionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_distribution[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_setDistribution[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetMissedDistributionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_releaseRescue[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReassignStaleMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_releaseRescue[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReassignStaleMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_releaseRescue[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReassignStaleMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_releaseRescue[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReassignStaleMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_reassignStale[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReassignStaleMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_reassignStale[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReassignStaleMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_reassignStale[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReassignStaleMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_reassignStale[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReassignStaleMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_moveOpen[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoveOpenMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_moveOpen[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoveOpenMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_moveOpen[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoveOpenMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_moveOpen[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoveOpenMissedDto"];
+            };
+        };
+        responses: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
