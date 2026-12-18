@@ -1,12 +1,10 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { setConfirmHandler, type ConfirmRequest } from "@/lib/api/confirm-action";
 import { getPaciente } from "@/lib/api/pacientes";
-import { engineSwitchSummary } from "@/lib/resources/engine-compare";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -20,8 +18,7 @@ import {
 
 // The «¿Aceptar o no?» dialog of the safety shield (BE #529). Mounted ONCE in the app shell; the HTTP
 // client calls it on a 428 (lib/api/confirm-action.ts) and repeats the request only on «Aceptar».
-// Title = actionLabelKey, the translated effects, and the patient / date / status change from `params`;
-// for an engine switch, the latest comparison's surprises with a link to its report.
+// Title = actionLabelKey, the translated effects, and the patient / date / status change from `params`.
 type Pending = { req: ConfirmRequest; resolve: (ok: boolean) => void };
 
 export function ConfirmActionHost() {
@@ -56,8 +53,6 @@ export function ConfirmActionHost() {
   const req = pending?.req;
   const p = req?.params ?? {};
   const pid = typeof p.patientId === "string" ? p.patientId : null;
-  // Switching a center to the new availability engine: the latest comparison's surprises, and its report.
-  const engineSwitch = req?.action === "resources.engine.switch" ? engineSwitchSummary(p) : null;
   const statusChange = typeof p.from === "string" && typeof p.to === "string" ? `${tr(`changeLog.status.${p.from}`, p.from)} → ${tr(`changeLog.status.${p.to}`, p.to)}` : null;
 
   return (
@@ -75,20 +70,6 @@ export function ConfirmActionHost() {
                 <div className="text-muted-foreground">
                   {[typeof p.date === "string" ? p.date : null, statusChange].filter(Boolean).join(" · ")}
                 </div>
-              </div>
-            )}
-            {engineSwitch && (
-              <div className="rounded-md bg-muted px-3 py-2">
-                <p>{t(`engineSwitch.${engineSwitch.key}`, { n: engineSwitch.n ?? 0 })}</p>
-                {engineSwitch.runId && (
-                  <Link
-                    href={`/configuration/resources?tab=engine&run=${engineSwitch.runId}`}
-                    onClick={() => answer(false)}
-                    className="text-xs font-medium text-primary hover:underline"
-                  >
-                    {t("engineSwitch.openRun")}
-                  </Link>
-                )}
               </div>
             )}
             {req.effects.length > 0 && (

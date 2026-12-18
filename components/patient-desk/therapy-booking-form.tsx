@@ -53,7 +53,8 @@ import type { DaySlots } from "@/lib/agenda/booking/availability";
 import { weekdayOf } from "@/lib/agenda/recurring-plan";
 import { todayPR } from "@/lib/format/fecha";
 import { getServicios, type Servicio } from "@/lib/api/servicios";
-import { listResources, bookTrain, bookTrainSeries, type Resource } from "@/lib/api/resources";
+import { bookTrain, bookTrainSeries } from "@/lib/api/resources";
+import { useTherapyLookups } from "@/hooks/use-therapy-lookups";
 import { getCentrosDondePuedo, getMyCentros, type Centro } from "@/lib/api/centers";
 import { getTiposCita, type TipoCita } from "@/lib/api/citas";
 import { ApiError, type ApiWarning } from "@/lib/api/types";
@@ -111,7 +112,9 @@ export function TherapyBookingForm({
 
   // ---- Catalogues: names, per-area services, the booking center, the patient's balance.
   const servRes = useResource<Servicio[]>(() => getServicios(center), [center]);
-  const resRes = useResource<Resource[]>(() => listResources(center), [center]);
+  // Which therapies count per area: their recipe says so (GET /resources/recipes).
+  const lookups = useTherapyLookups(center);
+  const { perAreaIds } = lookups;
   const centersRes = useResource<Centro[]>(() => getMyCentros());
   const patientCentersRes = useResource<Centro[]>(() => getCentrosDondePuedo("pacientes.read"));
   const patientCenterIds = patientCentersRes.state.kind === "ok" ? patientCentersRes.state.data.map((c) => c.id) : [];
@@ -127,11 +130,6 @@ export function TherapyBookingForm({
     () => new Map((servRes.state.kind === "ok" ? servRes.state.data : []).map((s) => [s.id, s])),
     [servRes.state],
   );
-  const perAreaIds = React.useMemo(() => {
-    const ids = new Set<string>();
-    if (resRes.state.kind === "ok") for (const r of resRes.state.data) for (const s of r.services) if (s.per === "area") ids.add(s.serviceId);
-    return ids;
-  }, [resRes.state]);
   const serviceName = (id: string) => servById.get(id)?.name ?? "—";
   // What the patient already has booked (the Citas rail's list): shown beside the dates, never overwritten.
   const booked = usePatientAppointments(patient?.id, center);
@@ -254,7 +252,7 @@ export function TherapyBookingForm({
     ...(noDays ? [tSeries("days")] : []),
   ];
   // Without a patient there is no balance to judge yet: «Paciente» is the missing field, no reason.
-  const catalogueFailed = servRes.state.kind === "fail" || resRes.state.kind === "fail";
+  const catalogueFailed = servRes.state.kind === "fail" || lookups.failed;
   const why = !patient || noDays ? null : trainFormReason({
     permsReady,
     canBook,
@@ -429,7 +427,7 @@ export function TherapyBookingForm({
             }
             onRetryCatalogue={() => {
               if (servRes.state.kind === "fail") servRes.reload();
-              if (resRes.state.kind === "fail") resRes.reload();
+              lookups.reload();
             }}
             onRetryBalance={reloadBalance}
             pickable={pickable}

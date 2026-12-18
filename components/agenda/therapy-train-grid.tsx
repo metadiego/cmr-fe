@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { type PatientTrain, type Resource, type TrainSlot } from "@/lib/api/resources";
+import { type PatientTrain, type TrainSlot } from "@/lib/api/resources";
 import { type Servicio } from "@/lib/api/servicios";
 import { slotPickable } from "@/lib/agenda/slot-pick";
 import { cn } from "@/lib/utils";
@@ -33,7 +33,7 @@ export function TherapyTrainGrid({
   onDrop,
   blinkEnabled,
   servById,
-  recursosById,
+  poolNameById,
   dragHint,
 }: {
   train: PatientTrain | null;
@@ -44,7 +44,8 @@ export function TherapyTrainGrid({
   onDrop: (serviceId: string, time: string) => void;
   blinkEnabled: boolean;
   servById: Map<string, Servicio>;
-  recursosById: Map<string, Resource>;
+  /** Spot pool names by id, to name the pool a slot that does not fit is blocked by. */
+  poolNameById: Map<string, string>;
   dragHint: React.ReactNode;
 }) {
   const t = useTranslations("therapyPlanner");
@@ -58,7 +59,7 @@ export function TherapyTrainGrid({
     const keys = sl.reasonKeys?.length ? sl.reasonKeys : sl.reasonKey ? [sl.reasonKey] : [];
     const base = keys.map((k) => (tRoot.has(k) ? tRoot(k) : k)).join(" · ");
     const service = sl.serviceId ? servById.get(sl.serviceId)?.name : null;
-    const resource = sl.resourceId ? recursosById.get(sl.resourceId)?.name : null;
+    const resource = sl.resourceId ? poolNameById.get(sl.resourceId) : null;
     if (service && resource) return `${t("trainBlockedBy", { reason: base, service })} (${resource})`;
     if (service) return t("trainBlockedBy", { reason: base, service });
     if (resource) return t("blockedByResource", { reason: base, resource });
