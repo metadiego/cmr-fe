@@ -3334,7 +3334,15 @@
         "below_recorded": "No se cambió: el sistema ya registró más sesiones atendidas en el paquete {product} que las que dice el número.",
         "no_package": "No se cambió: el paciente no tiene un paquete activo de este servicio.",
         "unchanged": "El paquete ya dice {to}; no hay nada que cambiar.",
-        "generic": "La sesión NO se cambió."
+        "generic": "La sesión NO se cambió.",
+        "invoice_package": "No se cambió: el paquete {product} nació de una factura de este sistema y lo vendido no se corrige con el número tecleado. Si hay que ajustar sus sesiones, se hace desde facturación (corrección de entregadas)."
+      },
+      "setting": {
+        "title": "Número de sesión y paquetes de facturas",
+        "hint": "Apagado: el número tecleado en la celda de sesión solo corrige paquetes del sistema anterior o creados por el formato, nunca los vendidos en una factura de este sistema.",
+        "label": "El número de sesión tecleado corrige paquetes de facturas nuevas",
+        "saved": "Guardado",
+        "loadFail": "No se pudo leer la configuración del centro."
       }
     },
     "patientVial": {

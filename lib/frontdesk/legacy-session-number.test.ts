@@ -52,3 +52,19 @@ test("sessionNumberMessage picks the confirmation, the result and the refusals o
   const odd = sessionNumberMessage({ applied: false, reason: "something_new" }, "result", "1/2");
   assert.deepEqual([odd.key, odd.ok], ["reason.generic", false]);
 });
+
+test("sessionNumberMessage: invoice_package has its own message", async () => {
+  const { sessionNumberMessage } = await import("./legacy-session-number.ts");
+  const m = sessionNumberMessage({ applied: false, wouldApply: false, reason: "invoice_package", labelParams: { from: "1/6", to: "2/3", product: "Ondas de Choque" } }, "preview", "1/6");
+  assert.deepEqual([m.key, m.ok, m.params.product], ["reason.invoice_package", false, "Ondas de Choque"]);
+});
+
+test("withInvoicePackagesSwitch keeps the rest of the center layer", async () => {
+  const { withInvoicePackagesSwitch } = await import("./legacy-session-number.ts");
+  const layer = { colors: { primary: "#000" }, frontdesk: { attendRequiresPackage: true } };
+  assert.deepEqual(withInvoicePackagesSwitch(layer, true), {
+    colors: { primary: "#000" },
+    frontdesk: { attendRequiresPackage: true, sessionNumberCorrectsInvoicePackages: true },
+  });
+  assert.deepEqual(withInvoicePackagesSwitch({}, false), { frontdesk: { sessionNumberCorrectsInvoicePackages: false } });
+});

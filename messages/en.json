@@ -3334,7 +3334,15 @@
         "below_recorded": "Not changed: the system already recorded more attended sessions in package {product} than the number says.",
         "no_package": "Not changed: the patient has no active package for this service.",
         "unchanged": "The package already says {to}; nothing to change.",
-        "generic": "The session was NOT changed."
+        "generic": "The session was NOT changed.",
+        "invoice_package": "Not changed: the {product} package was born from an invoice of this system, and what was sold is not corrected by a typed number. To adjust its sessions use billing (delivered-sessions correction)."
+      },
+      "setting": {
+        "title": "Session number and invoice packages",
+        "hint": "Off: a number typed in the session cell only corrects packages from the previous system or created by the form, never those sold on an invoice of this system.",
+        "label": "A typed session number corrects packages from new invoices",
+        "saved": "Saved",
+        "loadFail": "Could not read the center's settings."
       }
     },
     "patientVial": {

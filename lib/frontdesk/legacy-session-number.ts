@@ -66,7 +66,7 @@ export function sessionNumberMessage(
     return { key: !answer.created && !from ? `${base}NoFrom` : base, params, ok: true };
   }
   const reason = answer.reason ?? "";
-  const known = ["invalid_number", "below_recorded", "no_package", "unchanged"];
+  const known = ["invalid_number", "below_recorded", "no_package", "unchanged", "invoice_package"];
   const key =
     reason === "unsafe" && (answer.detail === "exceeds_total" || answer.detail === "package_closed")
       ? `reason.unsafe.${answer.detail}`
@@ -74,4 +74,10 @@ export function sessionNumberMessage(
         ? `reason.${reason}`
         : "reason.generic";
   return { key, params, ok: false };
+}
+
+/** The center layer with `frontdesk.sessionNumberCorrectsInvoicePackages` set, every other key of
+ *  the layer (and of `frontdesk`) kept — the PUT replaces the whole layer. */
+export function withInvoicePackagesSwitch<T extends { frontdesk?: Record<string, unknown> }>(layer: T, on: boolean): T {
+  return { ...layer, frontdesk: { ...(layer.frontdesk ?? {}), sessionNumberCorrectsInvoicePackages: on } };
 }

@@ -79,6 +79,13 @@ export interface ThemeConfig {
    * BE change needed — confirmed via a real PUT/GET against production before this was typed.
    */
   availability?: { blinkEnabled?: boolean };
+  /**
+   * Front-desk behavior per center (center layer). `sessionNumberCorrectsInvoicePackages`: whether a
+   * typed session number may correct a package born from an invoice of this system (cmr-be,
+   * session-number-invoice-packages-handoff.md). Off when absent. Other keys of this object
+   * (e.g. `attendRequiresPackage`) are kept as they are.
+   */
+  frontdesk?: { sessionNumberCorrectsInvoicePackages?: boolean; [key: string]: unknown };
 }
 
 // Redesign navy (2026-09): el ÚNICO color personalizable es el color de marca
