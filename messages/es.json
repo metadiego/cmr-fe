@@ -269,7 +269,7 @@
       "dayLine": "El día del centro ({from}–{to})",
       "dayLineHint": "Cada bloque es una franja. Pulse uno para editarlo.",
       "listTitle": "Franjas de {resource}",
-      "empty": "Este recurso no tiene franjas: opera igual todo el día.",
+      "empty": "Este grupo no tiene franjas: opera igual todo el día.",
       "everyDay": "Todos",
       "stationsSplit": "{therapy} + {held} nuevos",
       "day": {
@@ -308,7 +308,7 @@
         "startsAt": "Desde",
         "endsAt": "Hasta (no incluida)",
         "capacity": "Puestos en total en esta franja",
-        "capacityHint": "Vacío = los del recurso ({n}).",
+        "capacityHint": "Vacío = los del grupo ({n}).",
         "reserved": "De esos, reservados para pacientes nuevos",
         "reservedHint": "Solo un paciente nuevo puede tomarlos.",
         "maxAreas": "Máximo de áreas por paciente",

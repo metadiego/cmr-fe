@@ -269,7 +269,7 @@
       "dayLine": "The clinic's day ({from}–{to})",
       "dayLineHint": "Each block is a window. Click one to edit it.",
       "listTitle": "Windows of {resource}",
-      "empty": "This resource has no windows: it runs the same all day.",
+      "empty": "This spot pool has no windows: it runs the same all day.",
       "everyDay": "Every day",
       "stationsSplit": "{therapy} + {held} new",
       "day": {
@@ -308,7 +308,7 @@
         "startsAt": "From",
         "endsAt": "To (not included)",
         "capacity": "Total stations in this window",
-        "capacityHint": "Empty = the resource's ({n}).",
+        "capacityHint": "Empty = the pool's ({n}).",
         "reserved": "Of those, held for new patients",
         "reservedHint": "Only a new patient can take them.",
         "maxAreas": "Max areas per patient",
