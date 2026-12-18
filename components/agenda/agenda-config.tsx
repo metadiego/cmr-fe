@@ -19,10 +19,11 @@ import { PageContainer, PageHeader } from "@/components/ui/page";
 // "Recursos" es el mismo componente que /configuration/resources (que sigue viva, standalone, por
 // si algo la enlaza). See docs/specs/recursos-reemplaza-cupos-servicio.md.
 //
-// One flat row of tabs: the two resource sections (list + per-service consumption) are top-level
-// tabs here rather than a tab bar nested inside a "Recursos" tab. They share one centre choice,
-// whose selector sits at the right of the tab row and only shows on those two tabs.
-const RESOURCE_TABS = new Set(["resources", "consumption", "time-windows"]);
+// One flat row of tabs. The therapy time windows (by spot pool) carry their own centre choice, whose
+// selector sits at the right of the tab row and only shows on that tab. The old «Recursos» and
+// «Consumo por servicio» tabs left with the old engine (cmr-be Plan 4 Part 2); pools, recipes and
+// «together» rules live on /configuration/resources.
+const RESOURCE_TABS = new Set(["time-windows"]);
 
 export function AgendaConfig() {
   const t = useTranslations("agenda");
@@ -39,8 +40,6 @@ export function AgendaConfig() {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <TabsList>
             <TabsTrigger value="slots">{t("cupos.tab")}</TabsTrigger>
-            <TabsTrigger value="resources">{t("recursos.tab")}</TabsTrigger>
-            <TabsTrigger value="consumption">{tRes("tabConsumo")}</TabsTrigger>
             <TabsTrigger value="time-windows">{tRes("timeWindows.tab")}</TabsTrigger>
             <TabsTrigger value="holidays">{t("festivos.tab")}</TabsTrigger>
           </TabsList>
@@ -50,16 +49,6 @@ export function AgendaConfig() {
         </div>
         <TabsContent value="slots">
           <CuposConfig />
-        </TabsContent>
-        <TabsContent value="resources">
-          <ConfigGuard permiso="resources.read">
-            <ResourcesSection estado={resourcesEstado} section="resources" />
-          </ConfigGuard>
-        </TabsContent>
-        <TabsContent value="consumption">
-          <ConfigGuard permiso="resources.read">
-            <ResourcesSection estado={resourcesEstado} section="consumption" />
-          </ConfigGuard>
         </TabsContent>
         <TabsContent value="time-windows">
           <ConfigGuard permiso="resources.read">

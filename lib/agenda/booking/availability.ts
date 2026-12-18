@@ -1,7 +1,7 @@
 // Type-only imports: the test runner must never load app code (see recurring-plan.ts).
 import type { SlotLibre } from "../../api/citas.ts";
 import type { Availability } from "../../api/resources.ts";
-import type { EngineWarning } from "../../api/availability-engine.ts";
+import type { EngineWarning } from "../../api/resources.ts";
 
 // Availability model for the booking calendar: one shape for medical bands and service slots.
 // Every time is normalised to "HH:mm" before it is compared (endpoints answer "7:00", "07:00", "07:00:00").

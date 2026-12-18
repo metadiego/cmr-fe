@@ -73,9 +73,10 @@ export interface TogetherSaved extends TogetherRule {
   partnersGivenDefaultMax: string[];
 }
 
-const at = (path: string, centerId: string) => oneCenterPath(path, centerId);
+// No center = the active one, as the old resources list read it.
+const at = (path: string, centerId: string | undefined) => oneCenterPath(path, centerId);
 
-export async function listSpotPools(centerId: string): Promise<SpotPool[]> {
+export async function listSpotPools(centerId?: string): Promise<SpotPool[]> {
   return apiFetch<SpotPool[]>(await at(`/resources/spot-pools`, centerId), {}, tenantOf(centerId));
 }
 
@@ -102,7 +103,7 @@ export async function updateSpotPool(
 }
 
 /** One entry per active service of the center, with or without a recipe. */
-export async function listRecipes(centerId: string): Promise<RecipeView[]> {
+export async function listRecipes(centerId?: string): Promise<RecipeView[]> {
   return apiFetch<RecipeView[]>(await at(`/resources/recipes`, centerId), {}, tenantOf(centerId));
 }
 

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { MoreHorizontalIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-import { listResources, type Resource } from "@/lib/api/resources";
+import { listSpotPools, type SpotPool } from "@/lib/api/availability-model";
 import { getCenters, type Centro } from "@/lib/api/centers";
 import {
   createTimeWindow,
@@ -43,15 +43,17 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 
 const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 
-// «Franjas horarias» of a resource (cmr-be #861, handoff laser-time-window-rules-handoff.md): Bayamón's
+// «Franjas horarias» of a spot pool (cmr-be #861, handoff laser-time-window-rules-handoff.md): Bayamón's
 // laser runs fewer rooms at lunch, caps the areas a patient may start with, and holds rooms for new
-// patients. One resource at a time: the day line shows the windows at a glance (click = edit), the table
+// patients. One pool at a time: the day line shows the windows at a glance (click = edit), the table
 // lists them, and a side sheet creates/edits in plain words. Breaking a window warns at booking; whether
 // it blocks is the center's call in the agenda rules. Editing needs resources.config.
 //
-// With `pool` (the «Spot pools» tab: a pool's id is its windows' resourceId) the section is fixed on that
-// pool and shows no resource picker.
-type WindowOwner = Pick<Resource, "id" | "name" | "capacity">;
+// A window belongs to a spot pool: its `resourceId` is the pool's id (a migrated pool kept its old
+// resource id; cmr-be Plan 4 Part 2 made the pool the only owner). With `pool` (the «Spot pools» tab)
+// the section is fixed on that pool and shows no picker; without it, it picks among the active pools.
+type WindowOwner = { id: string; name: string; capacity: number };
+const ownerOf = (p: SpotPool): WindowOwner => ({ id: p.id, name: p.name, capacity: p.spots });
 
 export function TimeWindowsSection({
   centroId,
@@ -65,19 +67,19 @@ export function TimeWindowsSection({
   pool?: WindowOwner;
 }) {
   const t = useTranslations("resources.timeWindows");
-  const resources = useResource<Resource[]>(() => listResources(centroId), [centroId]);
+  const pools = useResource<SpotPool[]>(() => listSpotPools(centroId), [centroId]);
   const centers = useResource<Centro[]>(() => getCenters(1, 100), []);
   const rooms = React.useMemo(
-    () => (resources.state.kind === "ok" ? resources.state.data.filter((r) => r.active) : []),
-    [resources.state],
+    () => (pools.state.kind === "ok" ? pools.state.data.filter((p) => p.active).map(ownerOf) : []),
+    [pools.state],
   );
   const [picked, setPicked] = React.useState<string | null>(null);
-  // Opens on the resource that already has windows (Bayamón's laser rooms), else the first room.
+  // Opens on the pool that already has windows (Bayamón's laser rooms), else the first pool.
   const allWindows = useResource<TimeWindow[]>(() => listTimeWindows(null, false, centroId), [centroId]);
   const withWindows = allWindows.state.kind === "ok" ? new Set(allWindows.state.data.map((w) => w.resourceId)) : new Set<string>();
   const resource: WindowOwner | null =
     pool ??
-    rooms.find((r) => r.id === picked) ?? rooms.find((r) => withWindows.has(r.id)) ?? rooms.find((r) => r.kind === "room") ?? rooms[0] ?? null;
+    rooms.find((r) => r.id === picked) ?? rooms.find((r) => withWindows.has(r.id)) ?? rooms[0] ?? null;
   const [showRetired, setShowRetired] = React.useState(false);
   const windows = useResource<TimeWindow[]>(
     () => (resource ? listTimeWindows(resource.id, showRetired, centroId) : Promise.resolve([])),
@@ -104,8 +106,8 @@ export function TimeWindowsSection({
     await toggle.submit(w);
   }
 
-  if (!pool && (resources.state.kind === "loading" || allWindows.state.kind === "loading")) return <LoadingPanel rows={3} />;
-  if (!pool && resources.state.kind === "fail") return <ErrorState message={resources.state.message} />;
+  if (!pool && (pools.state.kind === "loading" || allWindows.state.kind === "loading")) return <LoadingPanel rows={3} />;
+  if (!pool && pools.state.kind === "fail") return <ErrorState message={pools.state.message} />;
   if (!resource) return <EmptyState bare>{t("noResources")}</EmptyState>;
 
   const list = windows.state.kind === "ok" ? windows.state.data : [];

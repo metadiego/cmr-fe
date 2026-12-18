@@ -92,10 +92,6 @@ const NOT_BY_FUNCTION: Readonly<Record<string, Exemption>> = {
   "components/change-log/change-log-list.tsx": { kind: "not-a-picker", reason: "names of the log's actors" },
   "components/frontdesk/en-terapia-sin-asistir-banner.tsx": { kind: "not-a-picker", reason: "names of who left the sessions" },
   "components/admin/invite-dialog.tsx": { kind: "all-staff", reason: "links a login to ANY staff record without one" },
-  "components/configuracion/resources-config.tsx": {
-    kind: "all-staff",
-    reason: "a `person` resource can be anyone (doctor, nurse, technician); generic on purpose",
-  },
   "components/configuracion/recipes-section.tsx": {
     kind: "all-staff",
     reason: "a therapy recipe's named person is anyone who works in the center, not one function (handoff therapy-availability-setup §1.1)",

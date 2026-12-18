@@ -1,109 +1,26 @@
 import { apiFetch, apiFetchEnvelope } from "./client";
 import type { ConWarnings, Sesion } from "./frontdesk";
 import type { ApiWarning } from "./types";
-import type { EngineWarning } from "./availability-engine";
-import type { ConfigurationRow } from "@/lib/resources/line-staff-warning";
-import { toServiceResourceLineBody } from "@/lib/resources/service-line-body";
 
-// Agenda de terapias por RECURSOS (cuarto/silla/persona), no por servicio. El cuello es el recurso:
-// APEX ocupa un room de láser; las sillas de suero admiten varias terapias a la vez. Contrato:
-// cmr-be/docs/specs/HANDOFF-FE-agenda-de-terapias.md. Nada quemado: todo por API.
+// The therapy agenda: availability of one therapy on a day, the patient's train of therapies and its
+// series. Since cmr-be Plan 4 Part 2 there is one engine, the recipe engine: a therapy takes a spot in its
+// recipe's spot pool (GET /resources/spot-pools, GET /resources/recipes in ./availability-model). The old
+// resources list, per-service consumption lines, patient-day planner and day occupancy are gone.
 
-// `simultaneous` = varias terapias a la vez (silla de suero, ocupa lo que dure la más larga).
-// `sequential` = del mismo paciente se SUMAN, una tras otra (room de NPT).
-export type ResourceConcurrency = "simultaneous" | "sequential";
-// `staff` = a pool of people of one function (nursing), not a place: its `capacity` does not limit, the
-// ceiling is how many people of its `staffFunction` are on shift (BE PR #518). `machine` ya existía en el BE.
-export type ResourceKind = "room" | "chair" | "person" | "machine" | "staff" | string;
-
-export interface Resource {
+/** A spot pool as the engine answers it: the rooms/chairs a therapy takes one of. */
+export interface JudgePool {
   id: string;
-  slug: string;
   name: string;
-  labelKey?: string | null; // se dice igual (CAMPOS_IGUALES)
-  capacity: number; // cuántos pacientes a la vez
-  kind: ResourceKind;
-  concurrency: ResourceConcurrency;
-  maxMinutesPerPatient: number | null; // tope por paciente (90 en las sillas)
-  // EDITABLE task function of whoever attends the resource (`technician` | `nurse` | `doctor`); null = it
-  // needs no person (cmr-be PR 4 renamed the free `staffRole` word). Usually empty on purpose: the
-  // function goes on each service's line (see `effectiveStaffFunction`).
-  staffFunction: string | null;
-  // The function ALREADY RESOLVED by the BE (PR #368): paint the "Staff" column with THIS one. A resource
-  // shared by several functions (the NPT/GLP-1/NEUROCATCH room) carries `null` ON PURPOSE.
-  effectiveStaffFunction: string | null;
-  staffId: string | null; // cuando el recurso ES una persona (la doctora de EMPOWER)
-  blocksStaffAgenda: boolean; // si ocupa la agenda de consultas de esa persona
-  // Peso en el tren de terapias (BE PR #517): a más alto, antes va. Los recursos escasos (rooms de
-  // láser, sillas de suero, la doctora de EMPOWER) anclan el tren. Default 0.
-  trainWeight: number;
-  active: boolean;
-  // Servicios que consumen este recurso, con SUS minutos reales (PR cmr-be #371) — sin esto había
-  // que entrar a "Consumption per service" uno por uno para ver cuánto dura cada terapia aquí.
-  // NUNCA un solo número: un recurso compartido tiene duraciones distintas por servicio
-  // (laser_rooms: láser 10·área, APEX 60·sesión) y promediar sería inventar un dato falso.
-  services: Array<{ serviceId: string; slug: string; name: string; minutes: number; per: string }>;
+  spots: number;
 }
 
-// Payload de alta/edición (id/active los maneja el server; DELETE desactiva). `effectiveStaffFunction` y
-// `services` son SOLO LECTURA (los calcula el BE) — nunca se mandan de vuelta.
-export type ResourcePayload = Omit<Resource, "id" | "active" | "effectiveStaffFunction" | "services"> & { active?: boolean };
-
-function asArray<T>(res: unknown): T[] {
-  if (Array.isArray(res)) return res as T[];
-  const items = (res as { items?: unknown } | null)?.items;
-  return Array.isArray(items) ? (items as T[]) : [];
-}
-
-// --- CRUD de recursos (permiso resources.read / resources.config) ---
-export async function listResources(centroId?: string): Promise<Resource[]> {
-  return asArray<Resource>(await apiFetch(`/resources`, {}, centroId));
-}
-export function createResource(payload: ResourcePayload, centroId?: string): Promise<Resource> {
-  return apiFetch<Resource>(`/resources`, { method: "POST", body: JSON.stringify(payload) }, centroId);
-}
-export function updateResource(id: string, payload: Partial<ResourcePayload>, centroId?: string): Promise<Resource> {
-  return apiFetch<Resource>(`/resources/${id}`, { method: "PUT", body: JSON.stringify(payload) }, centroId);
-}
-// OJO: DESACTIVA, no borra (regla del dueño). La UI dice «Desactivar», nunca «Eliminar».
-export function deactivateResource(id: string, centroId?: string): Promise<void> {
-  return apiFetch<void>(`/resources/${id}`, { method: "DELETE" }, centroId);
-}
-
-// --- Lo que consume un servicio (GET/PUT reemplaza la lista entera) ---
-// `per`: "session" (fijo) o "area" (multiplica por las áreas del paciente).
-// `blocking: false` = ocupa su puesto pero NO al paciente (el Transcraneal es un casco durante el suero).
-export interface ServiceResourceLine {
-  resourceId: string;
-  minutes: number;
-  per: "session" | "area";
-  blocking: boolean;
-  // The FUNCTION goes on the THERAPY, not the resource: the same room takes a technician (NPT) or a nurse
-  // (GLP-1). Task-function slug; null = the resource's `staffFunction` (none there = needs no person).
-  staffFunction?: string | null;
-  // Cuántos pacientes lleva a la vez esa persona: 1 = uno-a-uno (láser); 6 = las cámaras. Vacío/null = 1.
-  patientsPerStaff?: number | null;
-}
-export async function getServiceResources(serviceId: string, centroId?: string): Promise<ServiceResourceLine[]> {
-  const r = await apiFetch<{ resources?: ServiceResourceLine[] } | ServiceResourceLine[]>(
-    `/resources/services/${serviceId}`,
-    {},
-    centroId,
-  );
-  return Array.isArray(r) ? r : (r?.resources ?? []);
-}
-// The configuration board (GET /resources/configuration): every active service of the center with its lines,
-// each line with `staffWarning` (cmr-be PR 3, handoff capacity-reads-functions §1.2). The consumption editor
-// reads it only for the warnings; the lines it edits still come from GET /resources/services/:id.
-export async function getResourcesConfiguration(centroId?: string): Promise<ConfigurationRow[]> {
-  return asArray<ConfigurationRow>(await apiFetch(`/resources/configuration`, {}, centroId));
-}
-export function setServiceResources(serviceId: string, resources: ServiceResourceLine[], centroId?: string): Promise<unknown> {
-  return apiFetch(
-    `/resources/services/${serviceId}`,
-    { method: "PUT", body: JSON.stringify({ resources: resources.map(toServiceResourceLineBody) }) },
-    centroId,
-  );
+/**
+ * cmr-be #919: what the engine cannot check for this service (who attends never decided, a need nobody
+ * holds). A soft notice, never a block.
+ */
+export interface EngineWarning {
+  warning: "whoAttendsNotDecided" | "needNotCheckable";
+  functions?: string[];
 }
 
 // --- Huecos de un servicio en un día (para la pantalla de programar) ---
@@ -118,16 +35,16 @@ export interface AvailabilitySlot {
   // (GET/PUT /agenda/rules/:centerId); el FE no vuelve a calcularlo (ver lib/agenda/slot-pick.ts).
   reasonKeys?: string[];
   selectable?: boolean;
-  // Con un servicio de varias líneas (BE PR #518), el recurso de la línea que bloquea.
+  // The spot pool that blocks (its id; name it from GET /resources/spot-pools).
   resourceId?: string | null;
 }
 export interface Availability {
-  configured: boolean; // false = el servicio no tiene recurso declarado → se cita como hoy, sin huecos
-  minutes: number; // ya calculado con las áreas
-  resource?: { slug: string; capacity: number; concurrency: ResourceConcurrency } | null;
+  configured: boolean; // false = the therapy has no recipe → booked as before, with no slots
+  minutes: number; // already counted with the areas
+  // The recipe's spot pool; null = no pool. Absent from a BE before Plan 4 Part 2 (it sent `resource`).
+  pool?: JudgePool | null;
   slots: AvailabilitySlot[];
-  // cmr-be #919: only on a center on the NEW engine, and only when there is one: what that engine
-  // cannot check for this service (who attends never decided, a need nobody holds). A soft notice.
+  // Only when there is one: what the engine cannot check for this service. A soft notice.
   engineWarnings?: EngineWarning[];
 }
 export function getAvailability(
@@ -164,27 +81,13 @@ export function setRecurringBookingConfig(
   );
 }
 
-// --- El día completo del paciente (calcula y valida; NO agenda; agendar sigue por frontdesk) ---
+// What booking the train blocks in a person's own agenda (EMPOWER blocks the doctor's agenda).
 export interface PatientDayStaffBlock {
   staffId: string;
   date: string;
   from: string;
   to: string;
   resourceSlug: string;
-}
-export interface PatientDayResult {
-  ok: boolean;
-  reasonKey?: string | null; // cuando el día no cabe
-  porRecurso: { resourceId: string; minutes: number; servicios: string[] }[];
-  minutosDelPaciente: number; // tiempo REAL en la clínica (no la suma de recursos; el casco no suma)
-  sinRecurso: string[]; // servicios pedidos que nadie configuró
-  staffBlocks: PatientDayStaffBlock[]; // agendar EMPOWER bloquea la agenda de la doctora
-}
-export function planPatientDay(
-  body: { serviceIds: string[]; date: string; time: string },
-  centroId?: string,
-): Promise<PatientDayResult> {
-  return apiFetch<PatientDayResult>(`/resources/patient-day`, { method: "POST", body: JSON.stringify(body) }, centroId);
 }
 
 // --- El tren de terapias: varias terapias desde UNA hora de entrada (BE PR #517) ---
@@ -202,10 +105,11 @@ export interface TrainLegInfo {
   configured: boolean;
   minutes: number;
   areas: number;
-  resourceId: string | null;
-  resourceSlug: string | null;
-  blocking: boolean;
-  trainWeight: number;
+  // True when its minutes count per area. Absent from a BE before Plan 4 Part 2.
+  perArea?: boolean;
+  // The recipe's spot pool; null = no recipe or no pool. Absent from a BE before Plan 4 Part 2 (it sent
+  // resourceId/resourceSlug/blocking/trainWeight, which nothing here reads).
+  pool?: JudgePool | null;
 }
 export interface TrainSlot {
   time: string;
@@ -215,7 +119,7 @@ export interface TrainSlot {
   reasonKeys?: string[];
   selectable?: boolean;
   serviceId?: string | null; // qué terapia bloquea cuando no cabe
-  resourceId?: string | null; // con varias líneas (BE PR #518), qué recurso de esa terapia bloquea
+  resourceId?: string | null; // the spot pool of that therapy that blocks
   endsAt: string;
   legs: TrainLegPlan[];
   staffBlocks: PatientDayStaffBlock[];
@@ -333,53 +237,4 @@ export function bookTrainSeries(
     warnings: env.meta.warnings ?? [],
     advertencias: env.meta.advertencias ?? [],
   }));
-}
-
-// --- Panorama del día por RECURSO × hora (GET /resources/day-occupancy) ---
-// Un corte de TODOS los recursos del centro y sus tramos, sin pedir servicio: la «agenda del recurso» (rooms
-// de láser, sillas de suero…) con puestos usados/libres por hora. Contrato verificado en prod 26-sep.
-// `cappedBy`: `stations` (no quedan puestos → otra hora) | `staff` (no hay quien lo dé → poner a alguien) |
-// null (queda hueco). `summary` = puestos-hora usados/disponibles y su % (el cuello de botella, ya calculado).
-export interface OccupancyCell {
-  time: string; // "HH:mm"
-  used: number;
-  // null = sin techo: un recurso `staff` (BE PR #518) sin turnos cargados para ese cargo — el motor
-  // tampoco lo cierra (regla 5). Pintar «—», sin barra.
-  free: number | null;
-  cappedBy: "stations" | "staff" | null;
-  // Solo en una sala de VARIOS cargos (npt_room: técnico y enfermera, BE PR #519): la respuesta de
-  // cada cargo por separado. `free` de la celda ya es el mejor de ellos; esto es para el detalle.
-  byRole?: Array<{ role: string; free: number; cappedBy: "stations" | "staff" | null }>;
-}
-export interface ResourceDayOccupancy {
-  id: string;
-  slug: string;
-  name: string;
-  labelKey: string;
-  capacity: number;
-  staffFunction: string | null;
-  staffOnShift: number | null; // gente de turno de ese cargo; null = sin techo humano (manda el puesto)
-  cells: OccupancyCell[];
-  // `available`/`pct` null junto con `free: null` de las celdas: mismo motivo, sin techo humano.
-  summary: { used: number; available: number | null; pct: number | null };
-}
-export interface DayOccupancy {
-  date: string;
-  slots: string[]; // "07:00"…"17:00" — las genera el BE, NO inventarlas
-  // BE #547: solo con `showOffStepStarts`, las franjas de `slots` que están fuera del paso de inicio
-  // del servicio (p. ej. las :30 con `start_step_minutes:60`) — pintarlas atenuadas, no ocultarlas:
-  // ya están en `slots`. Sin el parámetro, siempre `[]` (comportamiento de hoy, solo horas en punto).
-  notAStartTimes?: string[];
-  resources: ResourceDayOccupancy[];
-}
-export function getDayOccupancy(
-  date: string,
-  centroId?: string,
-  centerIds?: string[],
-  showOffStepStarts?: boolean,
-): Promise<DayOccupancy> {
-  const sp = new URLSearchParams({ date });
-  for (const c of centerIds ?? []) sp.append("centerIds", c);
-  if (showOffStepStarts) sp.set("showOffStepStarts", "true");
-  return apiFetch<DayOccupancy>(`/resources/day-occupancy?${sp.toString()}`, {}, centroId);
 }

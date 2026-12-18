@@ -8,7 +8,8 @@ import { DragDropIcon } from "@hugeicons/core-free-icons";
 
 import { getServicios, type Servicio } from "@/lib/api/servicios";
 import { getServiciosConSaldo, listSesionesRango, type ServicioConSaldo, type Sesion } from "@/lib/api/frontdesk";
-import { bookTrain, listResources, planPatientTrain, type PatientTrain, type Resource } from "@/lib/api/resources";
+import { bookTrain, planPatientTrain, type PatientTrain } from "@/lib/api/resources";
+import { useTherapyLookups } from "@/hooks/use-therapy-lookups";
 import { mostrarAvisos } from "@/lib/frontdesk/avisos";
 import { todayPR, inDaysPR } from "@/lib/format/fecha";
 import { ApiError } from "@/lib/api/types";
@@ -82,7 +83,7 @@ export function TherapyDayScheduler({
   const [selId, setSelId] = React.useState<string>(defaultServiceId ?? "");
   const [date, setDate] = React.useState(defaultDate ?? todayPR());
   const [time, setTime] = React.useState("");
-  // Apagado por defecto: el motor pone primero lo más pesado (trainWeight) y reordena lo ligero.
+  // Off by default: the engine puts the scarcest spot pool first and reorders the rest.
   const [keepOrder, setKeepOrder] = React.useState(false);
   // Which card's "schedule a series" modal is open (its serviceId), or null — additive-only feature,
   // fully independent from the single-date flow above.
@@ -100,19 +101,9 @@ export function TherapyDayScheduler({
   const servicios = servRes.state.kind === "ok" ? servRes.state.data : [];
   const servById = React.useMemo(() => new Map(servicios.map((s) => [s.id, s])), [servicios]);
 
-  // Para nombrar el recurso que bloquea en un servicio de varias líneas (BE PR #518, NPT: técnico Y
-  // enfermera): «Sin personal — Enfermería», no solo el id crudo.
-  const recRes = useResource<Resource[]>(() => listResources(centro), [centro]);
-  const recursos = recRes.state.kind === "ok" ? recRes.state.data : [];
-  const recursosById = React.useMemo(() => new Map(recursos.map((r) => [r.id, r])), [recursos]);
-  // «Areas» solo tiene sentido en una terapia que de verdad cobra por área (el Láser): antes salía en
-  // TODAS las tarjetas, Vit C y NPT incluidos, donde no significa nada. Un servicio es «por área» si
-  // CUALQUIERA de sus líneas lo es (`ServiceResourceLine.per`), visto desde `Resource.services[]`.
-  const areaServiceIds = React.useMemo(() => {
-    const ids = new Set<string>();
-    for (const r of recursos) for (const svc of r.services) if (svc.per === "area") ids.add(svc.serviceId);
-    return ids;
-  }, [recursos]);
+  // To name the spot pool that blocks («Sin cupo — Laser rooms»), and to show «Areas» only on a therapy
+  // whose recipe counts per area (the laser) — not on Vit C or NPT, where it means nothing.
+  const { perAreaIds: areaServiceIds, poolNameById } = useTherapyLookups(centro);
 
   // Whether the free-slot indicators pulse — a layered preference (system→center→user→override),
   // not a code decision: this exact behavior was flipped by hand twice in one week (removed as a
@@ -211,7 +202,7 @@ export function TherapyDayScheduler({
     const keys = sl.reasonKeys?.length ? sl.reasonKeys : sl.reasonKey ? [sl.reasonKey] : [];
     const base = keys.map((k) => (tRoot.has(k) ? tRoot(k) : k)).join(" · ");
     const service = sl.serviceId ? servById.get(sl.serviceId)?.name : null;
-    const resource = sl.resourceId ? recursosById.get(sl.resourceId)?.name : null;
+    const resource = sl.resourceId ? poolNameById.get(sl.resourceId) : null;
     if (service && resource) return `${t("trainBlockedBy", { reason: base, service })} (${resource})`;
     if (service) return t("trainBlockedBy", { reason: base, service });
     if (resource) return t("blockedByResource", { reason: base, resource });
@@ -390,7 +381,7 @@ export function TherapyDayScheduler({
               }}
               blinkEnabled={blinkEnabled}
               servById={servById}
-              recursosById={recursosById}
+              poolNameById={poolNameById}
               dragHint={dragHint}
             />
           )}

@@ -125,7 +125,6 @@ function PanelItemRow({ item, centro, onChanged }: { item: PanelItem; centro: st
   if (item.clave === "camposObligatorios") return <CamposRow item={item} label={label} />;
   if (item.clave === "blockingRules") return <AgendaRulesRow item={item} label={label} />;
   if (item.clave === "countMode") return <CountModeRow item={item} label={label} />;
-  if (item.clave === "availabilityEngine") return <EngineRow item={item} label={label} />;
   if (item.modulo === "inventario" && item.clave === "backdate") return <BackdateRow item={item} label={label} />;
   if (item.tipo === "otro" && typeof item.valor === "number") return <NumeroRow item={item} label={label} centro={centro} onChanged={onChanged} />;
   return null;
@@ -379,19 +378,6 @@ function CountModeRow({ item, label }: { item: PanelItem; label: string }) {
 
 // The center's therapy availability engine (cmr-be #919): switched only on its own screen, where a switch
 // to «new» shows the latest comparison's surprises first — never a loose toggle here.
-function EngineRow({ item, label }: { item: PanelItem; label: string }) {
-  const tRoot = useTranslations();
-  const engine = item.valor === "new" ? "new" : "old";
-  return (
-    <div className="flex items-center justify-between gap-3">
-      <Label>{label}</Label>
-      <Link href="/configuration/resources?tab=engine" className="text-xs font-medium text-primary hover:underline">
-        {tRoot(`resources.engineScreen.engine.${engine}`)}
-      </Link>
-    </div>
-  );
-}
-
 // Backdated inventory adjustments (cmr-be #646): window + negative-day policy, edited on their own screen.
 function BackdateRow({ item, label }: { item: PanelItem; label: string }) {
   const t = useTranslations("inventoryBackdateSettings");
