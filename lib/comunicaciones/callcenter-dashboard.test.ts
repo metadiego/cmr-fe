@@ -218,6 +218,19 @@ test("lineLabel: no labelKey at all falls back the same way", () => {
   assert.equal(lineLabel({ line: "7877807575", labelKey: null }, () => false, () => ""), "787-780-7575");
 });
 
+test("lineLabel: the literal unknown/internal lines with no labelKey are translated, never shown as raw English", () => {
+  const keys: Record<string, string> = { "callcenter.line.unknown": "Línea desconocida", "callcenter.line.internal": "Interna" };
+  const has = (k: string) => k in keys;
+  const t = (k: string) => keys[k] ?? k;
+  assert.equal(lineLabel({ line: "unknown", labelKey: null }, has, t), "Línea desconocida");
+  assert.equal(lineLabel({ line: "internal", labelKey: null }, has, t), "Interna");
+});
+
+test("lineLabel: a resolvable labelKey still wins over the unknown/internal fallback", () => {
+  const t = (k: string) => (k === "callcenter.channel.x" ? "X" : k);
+  assert.equal(lineLabel({ line: "unknown", labelKey: "callcenter.channel.x" }, () => true, t), "X");
+});
+
 test("lineLabel: a call with no line (outbound, internal) shows a muted dash, never an empty slot", () => {
   assert.equal(lineLabel({ line: null, labelKey: null }, () => false, () => ""), "—");
 });
