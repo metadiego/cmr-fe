@@ -255,7 +255,7 @@ export default function DailyKardexPage() {
         }
       />
 
-      <div className="no-print flex flex-wrap items-end gap-3">
+      <div className="no-print flex flex-wrap items-end gap-3 xl:flex-nowrap">
         <div className="flex min-w-56 flex-col gap-1">
           <Label>{t("mode.label")}</Label>
           <SegmentedControl
@@ -295,7 +295,7 @@ export default function DailyKardexPage() {
           </div>
         )}
         {mode === "product" && (
-          <div className="flex min-w-72 flex-col gap-1">
+          <div className="flex min-w-56 flex-1 flex-col gap-1">
             <Label>{t("product")}</Label>
             <ProductoPicker
               value={productId}
@@ -310,11 +310,11 @@ export default function DailyKardexPage() {
         <KardexMonthShortcut from={from} to={to} onRange={(r) => { setFrom(r.from); setTo(r.to); setDay(null) }} />
         <div className="flex flex-col gap-1">
           <Label htmlFor="kardex-from">{t("from")}</Label>
-          <DatePicker id="kardex-from" value={from} onChange={setFrom} />
+          <DatePicker id="kardex-from" value={from} onChange={setFrom} className="h-9 w-[150px]" />
         </div>
         <div className="flex flex-col gap-1">
           <Label htmlFor="kardex-to">{t("to")}</Label>
-          <DatePicker id="kardex-to" value={to} onChange={setTo} />
+          <DatePicker id="kardex-to" value={to} onChange={setTo} className="h-9 w-[150px]" />
         </div>
       </div>
 

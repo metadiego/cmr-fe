@@ -20,7 +20,7 @@ export function KardexMonthShortcut({ from, to, onRange }: { from: string; to: s
     <div className="flex flex-col gap-1">
       <Label htmlFor="kardex-month">{t("month")}</Label>
       <Select value={value} onValueChange={(ym) => onRange(kardexMonthRange(ym, today))}>
-        <SelectTrigger id="kardex-month" className="h-9 w-44">
+        <SelectTrigger id="kardex-month" className="h-9 w-40">
           <SelectValue placeholder={t("monthPlaceholder")} />
         </SelectTrigger>
         <SelectContent>
