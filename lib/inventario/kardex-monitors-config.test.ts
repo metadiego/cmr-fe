@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { monitorAllEstimated, monitorDuplicate, monitorSlug, readKardexMonitors, withKardexMonitors } from "./kardex-monitors-config.ts";
+import { monitorAllEstimated, monitorText, monitorDuplicate, monitorSlug, readKardexMonitors, withKardexMonitors } from "./kardex-monitors-config.ts";
 
 const m = { productId: "p1", slug: "infiltrations", name: "Infiltraciones", compositeProductIds: ["k1", "k2"] };
 
@@ -31,4 +31,13 @@ test("monitorAllEstimated: only when every row is estimated", () => {
   assert.equal(monitorAllEstimated([{ estimated: true }, { estimated: true }]), true);
   assert.equal(monitorAllEstimated([{ estimated: true }, { estimated: false }]), false);
   assert.equal(monitorAllEstimated([{}]), false);
+});
+
+test("monitorText: strings, numbers and named objects; never an object as text", () => {
+  assert.equal(monitorText("ANA RUIZ"), "ANA RUIZ");
+  assert.equal(monitorText(102676), "102676");
+  assert.equal(monitorText({ id: "x", name: "ANA RUIZ" }), "ANA RUIZ");
+  assert.equal(monitorText({ id: "x" }), null);
+  assert.equal(monitorText(null), null);
+  assert.equal(monitorText(""), null);
 });

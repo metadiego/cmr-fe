@@ -43,3 +43,16 @@ export function monitorDuplicate(all: readonly KardexMonitorConfig[], m: KardexM
 export function monitorAllEstimated(rows: readonly { estimated?: boolean }[]): boolean {
   return rows.length > 0 && rows.every((r) => r.estimated === true);
 }
+
+/** A value shown as text whatever shape it arrives in: a string, a number, or an object with a
+ *  `name`/`displayName` (the v2 layer has turned flat names into objects before). Never throws. */
+export function monitorText(v: unknown): string | null {
+  if (v == null || v === "") return null;
+  if (typeof v === "string" || typeof v === "number") return String(v);
+  if (typeof v === "object") {
+    const o = v as Record<string, unknown>;
+    const n = o.name ?? o.displayName ?? o.nombre;
+    return typeof n === "string" && n ? n : null;
+  }
+  return null;
+}

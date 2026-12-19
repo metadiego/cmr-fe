@@ -7,7 +7,7 @@ import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 
 import type { KardexMonitor } from "@/lib/api/inventory-kardex";
 import { parseDayUTC } from "@/lib/format/fecha";
-import { monitorAllEstimated } from "@/lib/inventario/kardex-monitors-config";
+import { monitorAllEstimated, monitorText } from "@/lib/inventario/kardex-monitors-config";
 import { Panel, RecordTable, Th, Td } from "@/components/kit/panel";
 import { Badge } from "@/components/ui/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -21,13 +21,17 @@ export function KardexMonitors({ monitors }: { monitors: readonly KardexMonitor[
   const format = useFormatter();
   if (monitors.length === 0) return null;
 
-  const day = (iso: string) => format.dateTime(parseDayUTC(iso) ?? new Date(iso), "dayMonthYear");
-  const qty = (n: number) => format.number(n, { maximumFractionDigits: 2 });
+  // Defensive on purpose: one odd value from the BE must not take the whole kardex screen down.
+  const day = (iso: unknown) => {
+    const d = parseDayUTC(iso) ?? (typeof iso === "string" ? new Date(iso) : null);
+    return d && !Number.isNaN(d.getTime()) ? format.dateTime(d, "dayMonthYear") : (monitorText(iso) ?? "—");
+  };
+  const qty = (n: unknown) => (typeof n === "number" && Number.isFinite(n) ? format.number(n, { maximumFractionDigits: 2 }) : "—");
 
   return (
     <div className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-2">
       {monitors.map((m) => {
-        const title = m.name ?? (m.labelKey && tRoot.has(m.labelKey) ? tRoot(m.labelKey) : m.slug);
+        const title = monitorText(m.name) ?? (m.labelKey && tRoot.has(m.labelKey) ? tRoot(m.labelKey) : m.slug);
         return (
           <Panel key={m.slug} title={title} description={m.compositeProductIds ? undefined : t("anyComposite")}>
             <div className="space-y-4 p-5">
@@ -38,9 +42,9 @@ export function KardexMonitors({ monitors }: { monitors: readonly KardexMonitor[
               </p>
               {m.byProduct.length > 0 && (
                 <ul className="space-y-1 text-sm">
-                  {m.byProduct.map((b) => (
-                    <li key={b.productId} className="flex justify-between gap-3">
-                      <span>{b.name ?? "—"}</span>
+                  {m.byProduct.map((b, i) => (
+                    <li key={i} className="flex justify-between gap-3">
+                      <span>{monitorText(b.name) ?? "—"}</span>
                       <span className="tabular-nums">{qty(b.quantity)}</span>
                     </li>
                   ))}
@@ -65,19 +69,19 @@ export function KardexMonitors({ monitors }: { monitors: readonly KardexMonitor[
                       }
                     >
                       {m.rows.map((r, i) => (
-                        <tr key={`${r.sessionId ?? i}-${r.appliedProductId}`}>
+                        <tr key={i}>
                           <Td className="tabular-nums">{day(r.date)}</Td>
                           <Td>
                             {r.patientId ? (
                               <Link href={`/patients/${r.patientId}`} className="text-primary hover:underline">
-                                {r.patient ?? "—"}
+                                {monitorText(r.patient) ?? "—"}
                               </Link>
                             ) : (
-                              (r.patient ?? "—")
+                              (monitorText(r.patient) ?? "—")
                             )}
                           </Td>
-                          <Td className="font-mono tabular-nums">{r.medicalRecordNumber ?? "—"}</Td>
-                          <Td>{r.product ?? "—"}</Td>
+                          <Td className="font-mono tabular-nums">{monitorText(r.medicalRecordNumber) ?? "—"}</Td>
+                          <Td>{monitorText(r.product) ?? "—"}</Td>
                           <Td className="text-right tabular-nums">
                             {r.estimated && <span className="mr-1.5 text-xs text-muted-foreground">{t("estimated")}</span>}
                             {qty(r.quantity)}
