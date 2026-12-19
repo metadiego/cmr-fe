@@ -5156,7 +5156,9 @@
       "estado": "Status",
       "motivo": "Reason",
       "acciones": "Actions",
-      "centro": "Clinic"
+      "centro": "Clinic",
+      "paciente": "Patient",
+      "record": "Record"
     }
   },
   "refund": {
@@ -5177,6 +5179,30 @@
     "reassign": {
       "staffNotActive": "That person is not active.",
       "notVoided": "Only a voided refund can change who voided it."
+    },
+    "total": {
+      "action": "Set total",
+      "title": "Set the refund total",
+      "help": "It refunds {current} today. Type the final figure: the system splits it across the lines proportionally and adjusts the reimbursements. Never more than what was paid.",
+      "amount": "Final total",
+      "reason": "Reason",
+      "needBoth": "Type the final total and the reason to see the split.",
+      "calculating": "Calculating the split…",
+      "line": "Line",
+      "quantity": "Quantity",
+      "previous": "Before",
+      "new": "Now",
+      "tax": "Tax",
+      "reimbursement": "Reimbursement",
+      "refundedAmount": "Total refunded",
+      "refundedTax": "Tax refunded",
+      "gap": "Reimbursement gap",
+      "apply": "Apply",
+      "applied": "Total applied",
+      "exceedsPaid": "This invoice's payments add up to ${paid}; no more can be refunded.",
+      "invalid": "The total must be greater than 0, with at most 2 decimals.",
+      "reasonRequired": "The reason is required.",
+      "noLines": "This refund has no lines to split."
     }
   },
   "patientMerge": {

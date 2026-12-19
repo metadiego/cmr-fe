@@ -477,7 +477,7 @@ export function emailFactura(facturaId: string, payload: { email?: string; body?
 // Anular (mismo día, error) ≠ Devolver (día siguiente/24h). El actor lo sella el BE (RequestContext).
 // displayNumber = correlativo PROPIO de la devolución (p. ej. "D-000001"), secuencia independiente de
 // facturas (BE PR #113). Lo proyecta el BE en la lista/detalle aunque no esté en la entidad base.
-export type Devolucion = components["schemas"]["DevolucionEntity"] & { displayNumber?: string | null; clinicName?: string | null };
+export type Devolucion = components["schemas"]["DevolucionEntity"] & { displayNumber?: string | null; clinicName?: string | null; patientId?: string | null; patientName?: string | null; medicalRecordNumber?: string | null };
 export type DevolverPayload = components["schemas"]["DevolverDto"];
 
 // Recibo PROPIO de una devolución (documento "Devolución #D-000001", no la factura). El BE no tipó la

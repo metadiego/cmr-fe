@@ -196,3 +196,42 @@ export function replaceRefundReimbursements(
 ): Promise<RefundDetail> {
   return apiFetch<RefundDetail>(`/invoices/${facturaId}/refunds/${devolucionId}/reimbursements`, { method: "PUT", body: JSON.stringify(payload) }, centroId);
 }
+
+// Desde el TOTAL (cmr-be #938, devolucion-desde-el-total-handoff-fe.md): write the final figure and
+// the BE prorates every line (quantities untouched, tax follows the amount) and rescales the active
+// reimbursements. Simulate writes nothing; the PUT asks the same 428 `refund.edit` confirmation as the
+// line editor (apiFetchEnvelope handles it). `changeReason` is mandatory for both.
+export type RefundTotalBody = { total: number; changeReason: string };
+export type RefundTotalLine = {
+  invoiceItemId: string;
+  invoiceItemComponentId: string | null;
+  quantity: number;
+  previousAmount: number;
+  amount: number;
+  taxAmount: number;
+  weight: number;
+};
+export type RefundTotalResult = {
+  total: number;
+  refundedAmount: number;
+  refundedTax: number;
+  lines: RefundTotalLine[];
+  reimbursements: Array<{ paymentMethodId: string; previousAmount: number; amount: number }>;
+  simulation: RefundEditResult;
+};
+export type RefundTotalResponse = { result: RefundTotalResult; warnings: RefundEditWarning[] };
+
+async function callRefundTotal(method: "POST" | "PUT", facturaId: string, devolucionId: string, suffix: string, body: RefundTotalBody, centroId?: string): Promise<RefundTotalResponse> {
+  const envelope = await apiFetchEnvelope<RefundTotalResult>(
+    `/invoices/${facturaId}/refunds/${devolucionId}/total${suffix}`,
+    { method, body: JSON.stringify(body) },
+    centroId,
+  );
+  return { result: envelope.data, warnings: (envelope.meta.warnings as RefundEditWarning[] | undefined) ?? [] };
+}
+export function simulateRefundTotal(facturaId: string, devolucionId: string, body: RefundTotalBody, centroId?: string): Promise<RefundTotalResponse> {
+  return callRefundTotal("POST", facturaId, devolucionId, "/simulate", body, centroId);
+}
+export function applyRefundTotal(facturaId: string, devolucionId: string, body: RefundTotalBody, centroId?: string): Promise<RefundTotalResponse> {
+  return callRefundTotal("PUT", facturaId, devolucionId, "", body, centroId);
+}

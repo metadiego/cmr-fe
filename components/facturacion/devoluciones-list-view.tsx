@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -51,7 +52,7 @@ const ESTADOS = ["activa", "anulada"];
 const money = (v: unknown) => `$${Number(v ?? 0).toFixed(2)}`;
 // refund, date, type, amount, status, reason, [clinic], actions — one loading bar per column.
 const loadingShapes = (withClinic: boolean): CellShape[] =>
-  ["short", "short", "text", "short", "badge", "long", ...(withClinic ? (["badge"] as const) : []), "button"];
+  ["short", "text", "short", "short", "text", "short", "badge", "long", ...(withClinic ? (["badge"] as const) : []), "button"];
 
 function EstadoBadge({ estado }: { estado: string }) {
   const t = useTranslations("devoluciones.estado");
@@ -82,7 +83,7 @@ export function DevolucionesListView({ contexto }: { contexto: "general" | "cons
   );
   const rows = state.kind === "ok" ? state.data.items : [];
   const loading = state.kind === "loading";
-  const colCount = 7 + (filter.showColumn ? 1 : 0);
+  const colCount = 9 + (filter.showColumn ? 1 : 0);
 
   const [anular, setAnular] = React.useState<Devolucion | null>(null);
   const [{ motivo }, setForm] = useDialogForm(() => ({ motivo: "" }), !!anular, anular?.id);
@@ -130,6 +131,8 @@ export function DevolucionesListView({ contexto }: { contexto: "general" | "cons
             <TableHeader>
               <TableRow>
                 <TableHead>{t("col.devolucion")}</TableHead>
+                <TableHead>{t("col.paciente")}</TableHead>
+                <TableHead>{t("col.record")}</TableHead>
                 <TableHead>{t("col.fecha")}</TableHead>
                 <TableHead>{t("col.tipo")}</TableHead>
                 <TableHead className="text-right">{t("col.monto")}</TableHead>
@@ -155,6 +158,20 @@ export function DevolucionesListView({ contexto }: { contexto: "general" | "cons
                       <span className="block text-xs text-muted-foreground">{t("fromInvoice", { n: d.invoiceNumber })}</span>
                     )}
                   </TableCell>
+                  <TableCell>
+                    {d.patientName && d.patientId ? (
+                      <Link
+                        href={`/patients/${d.patientId}`}
+                        className="text-primary hover:underline"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        {d.patientName}
+                      </Link>
+                    ) : (
+                      <span className="text-muted-foreground">{d.patientName ?? "—"}</span>
+                    )}
+                  </TableCell>
+                  <TableCell className="font-mono tabular-nums">{d.medicalRecordNumber ?? <span className="text-muted-foreground">—</span>}</TableCell>
                   <TableCell className="tabular-nums">{formatFechaSolo(d.date ?? d.createdAt) || "—"}</TableCell>
                   <TableCell>{t.has(`tipo.${d.type}`) ? t(`tipo.${d.type}`) : d.type}</TableCell>
                   <TableCell className="text-right font-medium tabular-nums">{money(d.refundedAmount)}</TableCell>

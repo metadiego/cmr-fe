@@ -26,6 +26,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { ReturnSummarySkeleton } from "@/components/facturacion/invoice-return-skeleton";
 import { RefundEditorBody } from "@/components/facturacion/refund-editor-body";
 import { RefundHistory } from "@/components/facturacion/refund-history";
+import { RefundTotalDialog } from "@/components/facturacion/refund-total-dialog";
 import { FormDialog, Field } from "@/components/kit/form-dialog";
 import { useDialogForm } from "@/components/kit/use-dialog-form";
 import { useSubmit } from "@/components/kit/use-submit";
@@ -60,6 +61,7 @@ export default function DevolucionDetallePage() {
   const [saveCount, setSaveCount] = React.useState(0);
   const [reassign, setReassign] = React.useState(false);
   const [reassignVoider, setReassignVoider] = React.useState(false);
+  const [totalOpen, setTotalOpen] = React.useState(false);
   function onSaved() {
     setSaveCount((n) => n + 1);
     refresh();
@@ -104,6 +106,12 @@ export default function DevolucionDetallePage() {
             count={<Badge variant={refund.status === "anulada" ? "destructive" : "success"}>{tEstado.has(refund.status) ? tEstado(refund.status) : refund.status || "—"}</Badge>}
             actions={
               <div className="flex flex-wrap gap-2">
+                {refund.status === "activa" && can("factura.refund.repair") && (
+                  <Button variant="outline" size="sm" onClick={() => setTotalOpen(true)}>
+                    <HugeiconsIcon icon={Edit02Icon} className="size-4" />
+                    {tRoot("refund.total.action")}
+                  </Button>
+                )}
                 <Button variant="outline" size="sm" asChild>
                   <Link href={printHref}>
                     <HugeiconsIcon icon={PrinterIcon} className="size-4" />
@@ -181,6 +189,19 @@ export default function DevolucionDetallePage() {
               hint={tRoot("reassignUser.voiderHint")}
               save={(staffId) => reassignRefundVoider(id, devId, staffId, centro)}
               onDone={onSaved}
+            />
+          )}
+
+          {refund.status === "activa" && can("factura.refund.repair") && (
+            <RefundTotalDialog
+              open={totalOpen}
+              onOpenChange={setTotalOpen}
+              detail={refund}
+              formas={formas}
+              invoiceId={id}
+              devId={devId}
+              centro={centro}
+              onApplied={onSaved}
             />
           )}
 

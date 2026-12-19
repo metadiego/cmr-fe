@@ -5156,7 +5156,9 @@
       "estado": "Estado",
       "motivo": "Motivo",
       "acciones": "Acciones",
-      "centro": "Centro"
+      "centro": "Centro",
+      "paciente": "Paciente",
+      "record": "Récord"
     }
   },
   "refund": {
@@ -5177,6 +5179,30 @@
     "reassign": {
       "staffNotActive": "Esa persona no está activa.",
       "notVoided": "Solo se puede cambiar quién anuló una devolución anulada."
+    },
+    "total": {
+      "action": "Fijar total",
+      "title": "Fijar el total de la devolución",
+      "help": "Hoy devuelve {current}. Escribe la cifra final: el sistema reparte el monto entre las líneas en proporción y ajusta los reembolsos. Nunca más de lo pagado.",
+      "amount": "Total final",
+      "reason": "Motivo",
+      "needBoth": "Escribe el total final y el motivo para ver el reparto.",
+      "calculating": "Calculando el reparto…",
+      "line": "Línea",
+      "quantity": "Cantidad",
+      "previous": "Antes",
+      "new": "Ahora",
+      "tax": "Impuesto",
+      "reimbursement": "Reembolso",
+      "refundedAmount": "Total devuelto",
+      "refundedTax": "Impuesto devuelto",
+      "gap": "Diferencia de reembolsos",
+      "apply": "Aplicar",
+      "applied": "Total aplicado",
+      "exceedsPaid": "Lo pagado de esta factura es ${paid}; no se puede devolver más.",
+      "invalid": "El total debe ser mayor que 0, con 2 decimales como máximo.",
+      "reasonRequired": "El motivo es obligatorio.",
+      "noLines": "Esta devolución no tiene líneas que repartir."
     }
   },
   "patientMerge": {
