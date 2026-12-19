@@ -86,6 +86,8 @@ export interface ThemeConfig {
    * (e.g. `attendRequiresPackage`) are kept as they are.
    */
   frontdesk?: { sessionNumberCorrectsInvoicePackages?: boolean; [key: string]: unknown };
+  /** Inventory per center: `kardexMonitors` (cmr-be #939) — see lib/inventario/kardex-monitors-config.ts. */
+  inventory?: { kardexMonitors?: unknown; [key: string]: unknown };
 }
 
 // Redesign navy (2026-09): el ÚNICO color personalizable es el color de marca

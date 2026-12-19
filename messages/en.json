@@ -7725,6 +7725,18 @@
       "totalNet": "Net",
       "totalsTitle": "Period totals",
       "undatedLegacy": "{packages} legacy load(s) with no invoice ({quantity} units): they land in no month."
+    },
+    "monitor": {
+      "inPeriod": "in the period",
+      "anyComposite": "Any composite product",
+      "showRows": "Show the {n} applications",
+      "col": {
+        "date": "Date",
+        "patient": "Patient",
+        "record": "Record",
+        "product": "Product",
+        "quantity": "Quantity"
+      }
     }
   },
   "inventoryReceipts": {
@@ -8124,6 +8136,11 @@
     "error": {
       "patient_vial_product_has_no_vial": "This product declares no vial content: there is no vial to open.",
       "patient_vial_opened_in_the_future": "A vial cannot be opened in the future."
+    },
+    "kardex": {
+      "monitor": {
+        "components": "Used as a component"
+      }
     }
   },
   "inventoryBackdateSettings": {
@@ -9650,6 +9667,32 @@
       "medicalConsultation": "Counts as a medical consultation",
       "medicalConsultationHint": "Counted in each operator's «booked consultations».",
       "active": "Active"
+    }
+  },
+  "kardexMonitorsConfig": {
+    "title": "Kardex monitors",
+    "hint": "A card in the product's daily kardex with what left inside the chosen composite products (e.g. infiltrations).",
+    "add": "Add monitor",
+    "empty": "No monitors: the kardex shows the default monitor (what left as a component).",
+    "loadFail": "Could not read the center's settings.",
+    "saved": "Saved",
+    "actions": "Actions",
+    "remove": "Remove",
+    "removeConfirm": "Remove this monitor?",
+    "anyComposite": "Any composite product",
+    "compositeCount": "{n} composite products",
+    "newTitle": "New kardex monitor",
+    "editTitle": "Edit kardex monitor",
+    "duplicate": "There is already a monitor with that product and key.",
+    "noComposites": "No composite product matches.",
+    "field": {
+      "product": "Product",
+      "name": "Name",
+      "slug": "Key",
+      "slugHint": "Lowercase and underscores, e.g. infiltrations.",
+      "composites": "Composite products",
+      "compositesHint": "{n} chosen",
+      "search": "Search by name or SKU"
     }
   }
 }

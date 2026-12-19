@@ -7725,6 +7725,18 @@
       "totalNet": "Neto",
       "totalsTitle": "Totales del periodo",
       "undatedLegacy": "{packages} cargas del legado sin factura ({quantity} unidades): no se ubican en ningún mes."
+    },
+    "monitor": {
+      "inPeriod": "en el periodo",
+      "anyComposite": "Cualquier producto compuesto",
+      "showRows": "Ver las {n} aplicaciones",
+      "col": {
+        "date": "Fecha",
+        "patient": "Paciente",
+        "record": "Récord",
+        "product": "Producto",
+        "quantity": "Cantidad"
+      }
     }
   },
   "inventoryReceipts": {
@@ -8124,6 +8136,11 @@
     "error": {
       "patient_vial_product_has_no_vial": "Este producto no declara contenido de vial: no hay vial que abrir.",
       "patient_vial_opened_in_the_future": "Un vial no se puede abrir en el futuro."
+    },
+    "kardex": {
+      "monitor": {
+        "components": "Salió como componente"
+      }
     }
   },
   "inventoryBackdateSettings": {
@@ -9650,6 +9667,32 @@
       "medicalConsultation": "Cuenta como consulta médica",
       "medicalConsultationHint": "Se cuenta en «consultas agendadas» de cada operadora.",
       "active": "Activo"
+    }
+  },
+  "kardexMonitorsConfig": {
+    "title": "Monitores del kardex",
+    "hint": "Una tarjeta en el kardex diario del producto con lo que salió dentro de los productos compuestos elegidos (p. ej. infiltraciones).",
+    "add": "Agregar monitor",
+    "empty": "Sin monitores: el kardex muestra el monitor por defecto (lo que salió como componente).",
+    "loadFail": "No se pudo leer la configuración del centro.",
+    "saved": "Guardado",
+    "actions": "Acciones",
+    "remove": "Quitar",
+    "removeConfirm": "¿Quitar este monitor?",
+    "anyComposite": "Cualquier producto compuesto",
+    "compositeCount": "{n} productos compuestos",
+    "newTitle": "Nuevo monitor del kardex",
+    "editTitle": "Editar monitor del kardex",
+    "duplicate": "Ya hay un monitor con ese producto y esa clave.",
+    "noComposites": "Ningún producto compuesto coincide.",
+    "field": {
+      "product": "Producto",
+      "name": "Nombre",
+      "slug": "Clave",
+      "slugHint": "Minúsculas y guiones bajos, p. ej. infiltrations.",
+      "composites": "Productos compuestos",
+      "compositesHint": "{n} elegidos",
+      "search": "Buscar por nombre o SKU"
     }
   }
 }

@@ -14,7 +14,29 @@ export type KardexDay = {
   closing: number;
 };
 export type KardexProduct = { id: string; sku: string; name: string; capacity: number | null };
-export type KardexDaily = { product: KardexProduct; days: KardexDay[] };
+// cmr-be #939 (kardex-monitor-de-infiltraciones-handoff-fe.md): what left this product as a component of
+// another (a kit / protocol applied at the desk), per configured monitor. `name` when the center named
+// it, else `labelKey` (the default `components` monitor). `compositeProductIds` null = any composite.
+export type KardexMonitorRow = {
+  date: string;
+  sessionId: string | null;
+  patientId: string | null;
+  patient: string | null;
+  medicalRecordNumber: string | null;
+  appliedProductId: string;
+  product: string | null;
+  quantity: number;
+};
+export type KardexMonitor = {
+  slug: string;
+  name: string | null;
+  labelKey: string | null;
+  compositeProductIds: string[] | null;
+  quantity: number;
+  byProduct: Array<{ productId: string; name: string | null; quantity: number }>;
+  rows: KardexMonitorRow[];
+};
+export type KardexDaily = { product: KardexProduct; days: KardexDay[]; monitors?: KardexMonitor[] };
 export type KardexDayMovement = {
   id: string;
   effectiveDate: string;
@@ -57,6 +79,7 @@ export type KardexSummary = {
   closing: number;
   /** cmr-be #626; absent until it is deployed. */
   ownerFormat?: KardexOwnerFormat;
+  monitors?: KardexMonitor[];
 };
 
 // Query params stay in Spanish (productoId, desde, hasta, fecha): that is the BE controller today, not a

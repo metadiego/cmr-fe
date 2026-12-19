@@ -39,6 +39,7 @@ import { ProductoPicker } from "@/components/inventario/producto-picker"
 import { ReportActions } from "@/components/reports/report-actions"
 import { KardexOwnerSummary } from "@/components/inventario/kardex-owner-summary"
 import { KardexDailyTable } from "@/components/inventario/kardex-daily-table"
+import { KardexMonitors } from "@/components/inventario/kardex-monitors"
 import { KardexDeliveryControlView } from "@/components/inventario/kardex-delivery-control"
 import { KardexPurchasesRefundsView } from "@/components/inventario/kardex-purchases-refunds"
 import { KardexOverviewView } from "@/components/inventario/kardex-overview"
@@ -373,6 +374,7 @@ export default function DailyKardexPage() {
                 appliedProportion={summary?.appliedProportion}
                 onViewDay={setDay}
               />
+              <KardexMonitors monitors={daily.monitors ?? summary?.monitors ?? []} />
             </TabsContent>
 
             {summary?.ownerFormat && (

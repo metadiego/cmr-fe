@@ -12,6 +12,7 @@ import { ThemeEditor } from "@/components/theme/theme-editor";
 import { SelfCheckInSettings } from "@/components/configuracion/self-check-in-settings";
 import { CompanionAreasSettings } from "@/components/configuracion/companion-areas-settings";
 import { SessionNumberInvoiceSetting } from "@/components/configuracion/session-number-invoice-setting";
+import { KardexMonitorsSettings } from "@/components/configuracion/kardex-monitors-settings";
 import { PrintHubSettings } from "@/components/configuracion/print-hub-settings";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -132,6 +133,7 @@ export function AparienciaCentroCard({ centro, canEdit, wide }: Props) {
               <SelfCheckInSettings centerId={centro.id} canEdit={canEdit} />
               <CompanionAreasSettings centerId={centro.id} canEdit={canEdit} />
               <SessionNumberInvoiceSetting key={centro.id} centerId={centro.id} canEdit={canEdit} />
+              <KardexMonitorsSettings key={`kardex-${centro.id}`} centerId={centro.id} canEdit={canEdit} />
             </div>
           </div>
 
