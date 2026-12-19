@@ -26,6 +26,8 @@ export type KardexMonitorRow = {
   appliedProductId: string;
   product: string | null;
   quantity: number;
+  /** cmr-be #940: the session moved no stock; quantity = composition × session quantity. */
+  estimated?: boolean;
 };
 export type KardexMonitor = {
   slug: string;

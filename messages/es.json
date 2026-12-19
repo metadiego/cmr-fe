@@ -7736,7 +7736,8 @@
         "record": "Récord",
         "product": "Producto",
         "quantity": "Cantidad"
-      }
+      },
+      "estimated": "estimado"
     }
   },
   "inventoryReceipts": {

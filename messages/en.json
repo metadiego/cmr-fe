@@ -7736,7 +7736,8 @@
         "record": "Record",
         "product": "Product",
         "quantity": "Quantity"
-      }
+      },
+      "estimated": "estimated"
     }
   },
   "inventoryReceipts": {

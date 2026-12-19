@@ -7,7 +7,9 @@ import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 
 import type { KardexMonitor } from "@/lib/api/inventory-kardex";
 import { parseDayUTC } from "@/lib/format/fecha";
+import { monitorAllEstimated } from "@/lib/inventario/kardex-monitors-config";
 import { Panel, RecordTable, Th, Td } from "@/components/kit/panel";
+import { Badge } from "@/components/ui/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 // cmr-be #939, kardex-monitor-de-infiltraciones-handoff-fe.md: one card per monitor under the daily
@@ -32,6 +34,7 @@ export function KardexMonitors({ monitors }: { monitors: readonly KardexMonitor[
               <p className="flex items-baseline gap-2">
                 <span className="text-3xl font-semibold tabular-nums">{qty(m.quantity)}</span>
                 <span className="text-sm text-muted-foreground">{t("inPeriod")}</span>
+                {monitorAllEstimated(m.rows) && <Badge variant="outline">{t("estimated")}</Badge>}
               </p>
               {m.byProduct.length > 0 && (
                 <ul className="space-y-1 text-sm">
@@ -75,7 +78,10 @@ export function KardexMonitors({ monitors }: { monitors: readonly KardexMonitor[
                           </Td>
                           <Td className="font-mono tabular-nums">{r.medicalRecordNumber ?? "—"}</Td>
                           <Td>{r.product ?? "—"}</Td>
-                          <Td className="text-right tabular-nums">{qty(r.quantity)}</Td>
+                          <Td className="text-right tabular-nums">
+                            {r.estimated && <span className="mr-1.5 text-xs text-muted-foreground">{t("estimated")}</span>}
+                            {qty(r.quantity)}
+                          </Td>
                         </tr>
                       ))}
                     </RecordTable>

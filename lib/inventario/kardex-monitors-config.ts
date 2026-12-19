@@ -38,3 +38,8 @@ export function monitorSlug(v: string): string {
 export function monitorDuplicate(all: readonly KardexMonitorConfig[], m: KardexMonitorConfig, editingIndex: number | null): boolean {
   return all.some((x, i) => i !== editingIndex && x.productId === m.productId && x.slug === m.slug);
 }
+
+/** A monitor's total is «estimated» only when every row is (cmr-be #940); no rows → not estimated. */
+export function monitorAllEstimated(rows: readonly { estimated?: boolean }[]): boolean {
+  return rows.length > 0 && rows.every((r) => r.estimated === true);
+}
