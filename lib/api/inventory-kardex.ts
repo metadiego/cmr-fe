@@ -21,7 +21,8 @@ export type KardexMonitorRow = {
   date: string;
   sessionId: string | null;
   patientId: string | null;
-  patient: string | null;
+  /** v2 sends the object {id, medicalRecordNumber, name} next to patientId; render via monitorText. */
+  patient: string | { id: string; medicalRecordNumber: string | null; name: string | null } | null;
   medicalRecordNumber: string | null;
   appliedProductId: string;
   product: string | null;
