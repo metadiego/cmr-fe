@@ -40,6 +40,7 @@ import { ReportActions } from "@/components/reports/report-actions"
 import { KardexOwnerSummary } from "@/components/inventario/kardex-owner-summary"
 import { KardexDailyTable } from "@/components/inventario/kardex-daily-table"
 import { KardexMonitors } from "@/components/inventario/kardex-monitors"
+import { KardexMonthShortcut } from "@/components/inventario/kardex-month-shortcut"
 import { KardexDeliveryControlView } from "@/components/inventario/kardex-delivery-control"
 import { KardexPurchasesRefundsView } from "@/components/inventario/kardex-purchases-refunds"
 import { KardexOverviewView } from "@/components/inventario/kardex-overview"
@@ -306,6 +307,7 @@ export default function DailyKardexPage() {
             />
           </div>
         )}
+        <KardexMonthShortcut from={from} to={to} onRange={(r) => { setFrom(r.from); setTo(r.to); setDay(null) }} />
         <div className="flex flex-col gap-1">
           <Label htmlFor="kardex-from">{t("from")}</Label>
           <DatePicker id="kardex-from" value={from} onChange={setFrom} />

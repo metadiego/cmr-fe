@@ -7,6 +7,31 @@ export function defaultKardexRange(today: string): { from: string; to: string } 
   return { from: `${today.slice(0, 7)}-01`, to: today };
 }
 
+/** The month shortcut's choices: the current month and the `n - 1` before it, newest first ("YYYY-MM"). */
+export function kardexMonthOptions(today: string, n = 12): string[] {
+  const y = Number(today.slice(0, 4));
+  const m = Number(today.slice(5, 7)) - 1;
+  return Array.from({ length: n }, (_, i) => {
+    const d = new Date(Date.UTC(y, m - i, 1));
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+  });
+}
+
+/** A whole month as a kardex range; the current month stops at today. */
+export function kardexMonthRange(ym: string, today: string): { from: string; to: string } {
+  const [y, m] = ym.split("-").map(Number);
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const end = `${ym}-${String(last).padStart(2, "0")}`;
+  return { from: `${ym}-01`, to: end > today ? today : end };
+}
+
+/** Which month the current range is exactly (so the shortcut shows it), else null. */
+export function kardexMonthOf(from: string, to: string, today: string): string | null {
+  const ym = from.slice(0, 7);
+  const r = kardexMonthRange(ym, today);
+  return r.from === from && r.to === to ? ym : null;
+}
+
 /** «3/10» when the movement belongs to a session plan; null otherwise. */
 export function sessionLabel(n: number | null | undefined, total: number | null | undefined): string | null {
   return n != null && total != null ? `${n}/${total}` : null;

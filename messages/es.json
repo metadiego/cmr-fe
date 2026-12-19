@@ -7738,7 +7738,9 @@
         "quantity": "Cantidad"
       },
       "estimated": "estimado"
-    }
+    },
+    "month": "Mes",
+    "monthPlaceholder": "Elige un mes"
   },
   "inventoryReceipts": {
     "tabReceive": "Recibir",

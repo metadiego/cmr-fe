@@ -122,3 +122,14 @@ test("ownerClosing: the owner's October sheet closes at 133", () => {
   assert.equal(ownerClosing({ ...october, manualOutputs: [{ quantity: -1 }, { quantity: -1 }] }), 133);
   assert.equal(ownerClosing({ ...october, correctionsNet: 2 }), 135);
 });
+
+test("kardex month shortcut: options, range and which month a range is", async () => {
+  const { kardexMonthOptions, kardexMonthRange, kardexMonthOf } = await import("./kardex.ts");
+  assert.deepEqual(kardexMonthOptions("2026-02-10", 3), ["2026-02", "2026-01", "2025-12"]);
+  assert.deepEqual(kardexMonthRange("2026-10", "2026-12-19"), { from: "2026-10-01", to: "2026-10-31" });
+  assert.deepEqual(kardexMonthRange("2026-02", "2026-12-19"), { from: "2026-02-01", to: "2026-02-28" });
+  assert.deepEqual(kardexMonthRange("2026-12", "2026-12-19"), { from: "2026-12-01", to: "2026-12-19" });
+  assert.equal(kardexMonthOf("2026-10-01", "2026-10-31", "2026-12-19"), "2026-10");
+  assert.equal(kardexMonthOf("2026-12-01", "2026-12-19", "2026-12-19"), "2026-12");
+  assert.equal(kardexMonthOf("2026-10-02", "2026-10-31", "2026-12-19"), null);
+});
