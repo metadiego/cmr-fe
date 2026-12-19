@@ -25,7 +25,9 @@ monitors: Array<{
     date: string;                     // YYYY-MM-DD
     sessionId: string | null;
     patientId: string | null;
-    patient: string | null;           // «NOMBRE APELLIDO»
+    patient: { id: string; medicalRecordNumber: string | null; name: string } | null;
+                                      // OBJETO, no string: el borde «el paciente viaja con su récord» lo
+                                      // enriquece en toda la API. Pintar patient?.name (crash del 19-dic)
     medicalRecordNumber: string | null;
     appliedProductId: string;         // el kit que se aplicó en el mostrador (PROTOCOLO RODILLA)
     product: string | null;           // su nombre
@@ -43,6 +45,11 @@ nuestro stock arranca en el cierre del 31-oct), es composición × cantidad de l
 son, junto al total.
 
 Los nombres son los verificados contra producción tras el despliegue (ver al final).
+
+## También en la pestaña «Control de entregas» (19-dic, pedido del dueño)
+`GET /inventory/reports/delivery-control?productoId&desde&hasta` lleva el mismo `monitors[]` (misma forma,
+misma fuente). Pintar la MISMA tarjeta de monitores en esa pestaña, reutilizando el componente del
+kardex diario: no duplicar.
 
 ## Qué pintar
 - En la pantalla del kardex, bajo la tabla por día (o junto al resumen), **una tarjeta por monitor**

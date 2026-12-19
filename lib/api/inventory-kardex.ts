@@ -168,6 +168,8 @@ export type KardexDeliveryControl = {
   protocols: KardexDeliveryProtocols;
   warehouse: KardexDeliveryWarehouse;
   warnings: KardexDeliveryWarning[];
+  /** cmr-be #941: the same monitors as daily-kardex (absent until deployed). */
+  monitors?: KardexMonitor[];
 };
 
 export function getKardexDeliveryControl(p: { productId: string; from: string; to: string }, centerId?: string | null) {

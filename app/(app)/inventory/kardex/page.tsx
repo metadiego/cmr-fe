@@ -484,6 +484,7 @@ export default function DailyKardexPage() {
                 <p className="text-sm text-destructive">{deliveryRes.state.message}</p>
               )}
               {delivery && <KardexDeliveryControlView data={delivery} />}
+              {delivery?.monitors && <KardexMonitors monitors={delivery.monitors} />}
             </TabsContent>
 
             <TabsContent value="purchasesRefunds">
