@@ -1,5 +1,7 @@
 # Handoff BE: solo cuentan las operadoras del call center
 
+> **CERRADO** por cmr-be PR #930 (18-dic-2026, verificado en prod por el BE): `consultation-bookings` cuenta solo al personal con la FUNCIÓN de operadora del call center (dato de la ficha). El canal del FE no cambia.
+
 **Origen:** el dueño, 18-dic-2026. En `/scheduling/booked`, Laesi Martínez Delgado sale contada como
 operadora del call center. Ella es de atención al paciente (recepción): no debe aparecer en los conteos
 ni en el ranking del call center.
