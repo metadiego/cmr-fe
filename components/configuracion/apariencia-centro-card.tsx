@@ -10,6 +10,7 @@ import { mezclarSoloTema } from "@/lib/theme/mezclar-capa";
 import { apiErrorMessage } from "@/lib/api/errors";
 import { ThemeEditor } from "@/components/theme/theme-editor";
 import { SelfCheckInSettings } from "@/components/configuracion/self-check-in-settings";
+import { DeskToolbarSettings } from "@/components/configuracion/desk-toolbar-settings";
 import { CompanionAreasSettings } from "@/components/configuracion/companion-areas-settings";
 import { SessionNumberInvoiceSetting } from "@/components/configuracion/session-number-invoice-setting";
 import { KardexMonitorsSettings } from "@/components/configuracion/kardex-monitors-settings";
@@ -131,6 +132,7 @@ export function AparienciaCentroCard({ centro, canEdit, wide }: Props) {
 
             <div className={wide ? "lg:border-l lg:pl-8" : undefined}>
               <SelfCheckInSettings centerId={centro.id} canEdit={canEdit} />
+              <DeskToolbarSettings key={`desk-toolbar-${centro.id}`} centerId={centro.id} canEdit={canEdit} />
               <CompanionAreasSettings centerId={centro.id} canEdit={canEdit} />
               <SessionNumberInvoiceSetting key={centro.id} centerId={centro.id} canEdit={canEdit} />
               <KardexMonitorsSettings key={`kardex-${centro.id}`} centerId={centro.id} canEdit={canEdit} />

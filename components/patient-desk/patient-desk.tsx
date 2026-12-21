@@ -28,23 +28,17 @@ import { cn } from "@/lib/utils"
 import { usePatientDay, useServiceBoards } from "@/hooks/use-patient-day"
 import { useCentroGate as useCenterGate } from "@/hooks/use-centro-gate"
 import { todayISO } from "@/components/frontdesk/frontdesk-board.helpers"
-import { UbicacionEnVivoWidget as LiveLocationWidget } from "@/components/frontdesk/ubicacion-en-vivo-widget"
-import { MedicosLibresWidget } from "@/components/frontdesk/medicos-libres-widget"
-import { NurseStatusButton } from "@/components/frontdesk/nurse-status-button"
-import { TechnicianStatusButton } from "@/components/frontdesk/technician-status-button"
-import { SelfCheckInQrButton } from "@/components/self-check-in/self-check-in-qr-button"
 import { ActiveFilterPills } from "@/components/patient-desk/active-filter-pills"
 import { useSelfCheckInToday } from "@/hooks/use-self-check-in-today"
 import { useSelfCheckInEnabled } from "@/hooks/use-self-check-in-enabled"
+import { usePatientDeskToolbar } from "@/hooks/use-patient-desk-toolbar"
 import { useDeskListsToday } from "@/hooks/use-desk-lists-today"
 import { usePatientDeskLiveEvents } from "@/hooks/use-patient-desk-live-events"
-import { DeskListBubble } from "@/components/desk-lists/desk-list-bubble"
-import { NoInvoiceChip } from "@/components/patient-desk/no-invoice-chip"
+import { PatientDeskToolbarRow } from "@/components/patient-desk/patient-desk-toolbar-row"
 import { EnSalaSummary } from "@/components/patient-desk/en-sala-summary"
 import { splitDeskListEntries } from "@/lib/desk-lists/split-by-presence"
 import { TherapyBookingForm } from "@/components/patient-desk/therapy-booking-form"
 import { BoardAppointmentModal } from "@/components/tablero/board-appointment-modal"
-import { BookMenu } from "@/components/patient-desk/book-menu"
 import { CentroPicker as CenterPicker } from "@/components/facturacion/centro-picker"
 import { PatientListView } from "@/components/patient-desk/patient-list-view"
 import { TherapyQueueStrip } from "@/components/patient-desk/therapy-queue-strip"
@@ -100,6 +94,20 @@ export function PatientDesk() {
 
   const selfCheckInToday = useSelfCheckInToday(gate.centro)
   const selfCheckInEnabled = useSelfCheckInEnabled(gate.centro)
+  // Per-center visibility of every OTHER optional toolbar/header element (cmr-be #943); self
+  // check-in keeps its own hook above (fails closed, the opposite of this one — see
+  // lib/frontdesk/desk-toolbar-visible.ts).
+  const toolbar = usePatientDeskToolbar(gate.centro)
+  const liveLocationVisible = toolbar.isVisible("liveLocation")
+  const freeDoctorsVisible = toolbar.isVisible("freeDoctors")
+  const nurseStatusVisible = toolbar.isVisible("nurseStatus")
+  const technicianStatusVisible = toolbar.isVisible("technicianStatus")
+  const deskListsVisible = toolbar.isVisible("deskLists")
+  const noInvoiceChipVisible = toolbar.isVisible("noInvoiceChip")
+  const bookMenuVisible = toolbar.isVisible("bookMenu")
+  const therapyQueueStripVisible = toolbar.isVisible("therapyQueueStrip")
+  const unconfirmedMatchesVisible = toolbar.isVisible("unconfirmedMatches")
+  const inRoomSummaryVisible = toolbar.isVisible("inRoomSummary")
   const deskLists = useDeskListsToday(gate.centro)
   const { onAutoregistro, onDeskList } = usePatientDeskLiveEvents(selfCheckInToday, deskLists)
   const day = usePatientDay(gate.centro, date, onAutoregistro, onDeskList)
@@ -136,9 +144,14 @@ export function PatientDesk() {
   const [selfCheckInFilter, setSelfCheckInFilter] = React.useState(false)
   // cmr-be #889: "Pacientes sin factura" — orthogonal like selfCheckInFilter, but switches to the
   // Consulta tab when turned on (consultations only, handoff-chip-presentes-sin-factura.md).
-  const [noInvoiceFilter, setNoInvoiceFilter] = React.useState(false)
+  const [noInvoiceFilterRaw, setNoInvoiceFilter] = React.useState(false)
   // cmr-be #804: at most ONE desk-list filter active at a time (clicking a bubble again clears it).
-  const [deskListFilter, setDeskListFilter] = React.useState<string | null>(null)
+  const [deskListFilterRaw, setDeskListFilter] = React.useState<string | null>(null)
+  // Never leave a filter active with its chip hidden (cmr-be #943): derived, not synced via an
+  // effect, so a center that switches an element off while someone has it filtered never leaves an
+  // invisible filter silently applied on screen, yet the raw pick survives if it comes back visible.
+  const noInvoiceFilter = noInvoiceChipVisible && noInvoiceFilterRaw
+  const deskListFilter = deskListsVisible ? deskListFilterRaw : null
   const pickServiceFilter = (serviceId: string | null, pendingOnly = false) => {
     setServiceFilter(serviceId)
     setServiceArrivedPending(serviceId ? pendingOnly : false)
@@ -429,76 +442,65 @@ export function PatientDesk() {
             </button>
           )}
         </div>
-        <div className="ml-auto flex flex-wrap items-center gap-2">
-          <LiveLocationWidget
-            centroId={gate.centro}
-            nombreServicio={serviceName}
-            iconOnly
-          />
-          <MedicosLibresWidget
-            rows={data.consultations?.rows ?? []}
-            date={date}
-            centroId={gate.centro}
-            centroNombre={gate.centroNombre}
-            inConsultation={therapyQueue.queue?.consultation?.inConsultation}
-            onSelectPatient={selectFromConsultationQueue}
-            iconOnly
-          />
-          <NurseStatusButton
-            centro={gate.centro}
-            fecha={date}
-            onChanged={data.refresh}
-          />
-          <TechnicianStatusButton centro={gate.centro} fecha={date} />
-          {selfCheckInEnabled && (
-            <SelfCheckInQrButton
-              centerId={gate.centro}
-              centerName={gate.centroNombre}
-              count={selfCheckInToday.count}
-              onBadgeClick={() => setSelfCheckInFilter((v) => !v)}
-            />
-          )}
-          {deskLists.lists.map((l) => (
-            <DeskListBubble key={l.slug} list={l} active={deskListFilter === l.slug} onToggle={() => setDeskListFilter((v) => (v === l.slug ? null : l.slug))} />
-          ))}
-          <NoInvoiceChip count={noInvoiceCount} active={noInvoiceFilter} onToggle={toggleNoInvoiceFilter} />
-          {/* «Citar» is the same menu in every tab, so the toolbar does not change; in Servicios a
-              filtered service is preselected. Self-contained: also owns cmr-be #805's desk-list
-              booking entries (data-driven, empty when the center has nothing bookable). */}
-          <BookMenu
-            center={gate.centro}
-            date={date}
-            onBookService={() =>
-              setSchedule({
-                open: true,
-                pacienteId: "",
-                servicioId: kind === "services" ? (serviceFilter ?? undefined) : undefined,
-              })
-            }
-            onBookConsultation={() => setAddingConsultation({ open: true })}
-            onBooked={deskLists.refresh}
-          />
-        </div>
+        <PatientDeskToolbarRow
+          centerId={gate.centro}
+          centerName={gate.centroNombre}
+          serviceName={serviceName}
+          consultationRows={data.consultations?.rows ?? []}
+          date={date}
+          inConsultation={therapyQueue.queue?.consultation?.inConsultation}
+          onSelectConsultationPatient={selectFromConsultationQueue}
+          onDataRefresh={data.refresh}
+          liveLocationVisible={liveLocationVisible}
+          freeDoctorsVisible={freeDoctorsVisible}
+          nurseStatusVisible={nurseStatusVisible}
+          technicianStatusVisible={technicianStatusVisible}
+          selfCheckInEnabled={selfCheckInEnabled}
+          selfCheckInCount={selfCheckInToday.count}
+          onToggleSelfCheckInFilter={() => setSelfCheckInFilter((v) => !v)}
+          deskListsVisible={deskListsVisible}
+          deskLists={deskLists.lists}
+          deskListFilter={deskListFilter}
+          onToggleDeskList={(slug) => setDeskListFilter((v) => (v === slug ? null : slug))}
+          onDeskListsRefresh={deskLists.refresh}
+          noInvoiceChipVisible={noInvoiceChipVisible}
+          noInvoiceCount={noInvoiceCount}
+          noInvoiceFilter={noInvoiceFilter}
+          onToggleNoInvoiceFilter={toggleNoInvoiceFilter}
+          bookMenuVisible={bookMenuVisible}
+          onBookService={() =>
+            setSchedule({
+              open: true,
+              pacienteId: "",
+              servicioId: kind === "services" ? (serviceFilter ?? undefined) : undefined,
+            })
+          }
+          onBookConsultation={() => setAddingConsultation({ open: true })}
+        />
       </div>
 
       {/* No margins here: PageContainer's gap spaces the rows, and a strip that renders nothing
           (no queue today) adds no gap, so no empty band is left behind. */}
-      <TherapyQueueStrip
-        centerId={gate.centro}
-        therapyQueue={therapyQueue}
-        date={date}
-        onSelectPatient={selectFromQueue}
-        onSelectConsultationPatient={selectFromConsultationQueue}
-        onOpenConsultations={() => pickKind("consultation")}
-      />
+      {therapyQueueStripVisible && (
+        <TherapyQueueStrip
+          centerId={gate.centro}
+          therapyQueue={therapyQueue}
+          date={date}
+          onSelectPatient={selectFromQueue}
+          onSelectConsultationPatient={selectFromConsultationQueue}
+          onOpenConsultations={() => pickKind("consultation")}
+        />
+      )}
       {/* Booked but unconfirmed appointments matching the finder, with «Confirmar y presente». */}
-      <UnconfirmedMatches
-        query={query}
-        centerId={gate.centro}
-        date={date}
-        today={todayISO()}
-        onDone={(id, hasMedical) => (hasMedical ? selectFromConsultationQueue(id) : selectFromQueue(id))}
-      />
+      {unconfirmedMatchesVisible && (
+        <UnconfirmedMatches
+          query={query}
+          centerId={gate.centro}
+          date={date}
+          today={todayISO()}
+          onDone={(id, hasMedical) => (hasMedical ? selectFromConsultationQueue(id) : selectFromQueue(id))}
+        />
+      )}
       {summaryOf && gate.centro && (
         <DaySummaryDialog
           open
@@ -538,7 +540,7 @@ export function PatientDesk() {
           activeDeskList={activeDeskList}
           headerEnd={
             // Consultation patients in the room: meaningful in Todos and Consulta, not in Servicios.
-            kind !== "services" && (
+            inRoomSummaryVisible && kind !== "services" && (
               <EnSalaSummary consultSubtypes={consultSubtypes} consultSubtypeCounts={consultSubtypeCounts} t={t} tRoot={tRoot} />
             )
           }
