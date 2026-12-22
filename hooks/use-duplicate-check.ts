@@ -16,6 +16,7 @@ import {
   guardView,
   liveCheckRequest,
   shownMatches,
+  splitByCenter,
   type GuardAction,
   type MatchChoice,
   type GuardState,
@@ -103,12 +104,15 @@ export function useGuardSteps(
   const [state, setState] = useDialogForm<GuardState>(() => GUARD_EMPTY, open, recordKey);
   const { conflict, answers } = guardView(state, identity);
   const dispatch = (a: GuardAction) => setState((s) => guardReducer(s, a));
-  const shown = shownMatches(conflict, live);
+  // A match in another center never blocks (owner, 22-dic-2026): it leaves the guard as `elsewhere`.
+  const { local: shown, elsewhere } = splitByCenter(shownMatches(conflict, live));
   const block = guardBlock(shown?.matches ?? [], answers);
 
   return {
-    /** The matches on screen (409 or live), or null. */
+    /** The matches on screen (409 or live) of THIS center, or null. */
     shown,
+    /** Matches in another center: an amber notice with «Traer de …», never a block. */
+    elsewhere,
     answers,
     block,
     /** The `patients.duplicate.*` key of the reason shown with `block` (blocked always comes with one). */

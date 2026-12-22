@@ -424,7 +424,7 @@ export function PacienteFormSheet({
 
         {/* Last thing before the buttons (owner, 9-dec-2026): what blocks the save and how to clear it. */}
         <DuplicateGuardPanel shown={guard.shown} answers={guard.answers} fechaNacimiento={form.fechaNacimiento}
-          onLink={guard.link} onReason={guard.setReason} onChoose={guard.choose} onPick={isEdit ? undefined : pickExisting} />
+          onLink={guard.link} onReason={guard.setReason} onChoose={guard.choose} onPick={isEdit ? undefined : pickExisting} elsewhere={guard.elsewhere} centerId={tenant} onBrought={pickExisting} />
       </div>
     </FormSheet>
   );

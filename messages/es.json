@@ -1793,7 +1793,18 @@
       "step2Family": "¿Qué es de {name}?",
       "step2Other": "¿Por qué es otra persona?",
       "blockNeedsChoice": "Falta responder «¿Quién es el paciente que estás creando?» en la coincidencia.",
-      "blockNeedsReason": "Falta escribir por qué es otra persona."
+      "blockNeedsReason": "Falta escribir por qué es otra persona.",
+      "elsewhere": {
+        "line": "Ya tiene ficha en {center} · tel. {phone}. Es la misma persona.",
+        "lineRecord": "Ya tiene ficha en {center} · tel. {phone}, récord {record}. Es la misma persona.",
+        "anotherCenter": "otro centro",
+        "bring": "Traer de {center}",
+        "confirmTitle": "¿Traer la ficha de {center} a este centro?",
+        "confirmBody": "La ficha y sus paquetes pasan a este centro.",
+        "confirmBodyRecord": "La ficha y sus paquetes pasan a este centro. Llegará con el récord {record}.",
+        "brought": "Ficha traída · récord {record}",
+        "pending": "El traslado quedó pendiente de aceptar en este centro."
+      }
     },
     "family": {
       "title": "Familia",

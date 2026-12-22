@@ -3,6 +3,8 @@ import assert from "node:assert/strict"
 
 import {
   activeRelations,
+  elsewhereLine,
+  splitByCenter,
   duplicateCheckInput,
   duplicateCheckKey,
   duplicateConflict,
@@ -560,4 +562,22 @@ test("masked matches still flow through the family-link and reason steps", () =>
   const done = ans({ links: linkTo("m1"), reasons: { m2: "su esposo" }, choices: { m1: "family", m2: "other" } })
   assert.equal(guardBlock(ms, done), null)
   assert.deepEqual(guardPayload(done, ms).duplicateReasons, [{ relatedPatientId: "m2", reason: "su esposo" }])
+})
+
+test("splitByCenter: other-center matches never reach the guard", () => {
+  const here = match("a", "same-person")
+  const there = { ...match("b", "same-person"), otherCenter: true, centerId: "c2", centerName: "CMR Bayamon", phoneLast4: "4387" }
+  assert.deepEqual(splitByCenter(null), { local: null, elsewhere: [] })
+  const onlyThere = splitByCenter({ matches: [there], total: 1 })
+  assert.equal(onlyThere.local, null)
+  assert.deepEqual(onlyThere.elsewhere.map((m) => m.id), ["b"])
+  const both = splitByCenter({ matches: [here, there], total: 5 })
+  assert.deepEqual(both.local, { matches: [here], total: 4 })
+  assert.equal(both.elsewhere.length, 1)
+})
+
+test("elsewhereLine: center, phone tail and record (empty when masked)", () => {
+  const there = { ...match("b", "same-person"), otherCenter: true, centerName: "CMR Bayamon", phoneLast4: "4387", medicalRecordNumber: "16371" }
+  assert.deepEqual(elsewhereLine(there, "otro centro"), { center: "CMR Bayamon", phone: "…4387", record: "16371" })
+  assert.deepEqual(elsewhereLine({ ...there, centerName: null, phoneLast4: null, medicalRecordNumber: null }, "otro centro"), { center: "otro centro", phone: "—", record: "" })
 })

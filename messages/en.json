@@ -1793,7 +1793,18 @@
       "step2Family": "What are they to {name}?",
       "step2Other": "Why is this someone else?",
       "blockNeedsChoice": "Answer «Who is the patient you are creating?» in the match.",
-      "blockNeedsReason": "Write why this is someone else."
+      "blockNeedsReason": "Write why this is someone else.",
+      "elsewhere": {
+        "line": "Already has a record in {center} · phone {phone}. It is the same person.",
+        "lineRecord": "Already has a record in {center} · phone {phone}, record {record}. It is the same person.",
+        "anotherCenter": "another center",
+        "bring": "Bring from {center}",
+        "confirmTitle": "Bring the record from {center} to this center?",
+        "confirmBody": "The record and its packages move to this center.",
+        "confirmBodyRecord": "The record and its packages move to this center. It arrives with record {record}.",
+        "brought": "Record brought · {record}",
+        "pending": "The move is waiting to be accepted at this center."
+      }
     },
     "family": {
       "title": "Family",
