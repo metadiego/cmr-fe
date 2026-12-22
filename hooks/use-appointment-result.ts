@@ -45,6 +45,7 @@ export function useShowAppointmentResult() {
       show(
         appointmentResult({
           saved: { date: saved?.date ? String(saved.date) : form.asked.date, time: saved?.time ?? form.asked.time },
+          id: saved?.id,
           moved: !!fromId,
           from: prev?.date ? { date: String(prev.date), time: prev.time } : null,
           typeName: form.typeName,

@@ -13,6 +13,8 @@ type From = { date: string; time?: string | null };
  */
 export function appointmentResult(input: {
   saved: When;
+  /** The saved appointment's id; set on a new booking only (a move offers no SMS and no source question). */
+  id?: string | null;
   moved: boolean;
   from?: From | null;
   typeName: string;
@@ -36,6 +38,7 @@ export function appointmentResult(input: {
         typeName: savedType?.name ?? input.typeName,
         kind: "medical",
         doctor: input.doctor,
+        ...(!input.moved && input.id ? { id: input.id } : {}),
         ...(input.moved && input.from ? { from: fromAt(input.from) } : {}),
       },
     ],

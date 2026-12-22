@@ -57,3 +57,13 @@ test("appointmentResult: an old appointment with a date but no time still shows 
   const r = appointmentResult({ ...base, moved: true, from: { date: "2026-11-30T00:00:00.000Z", time: null } });
   assert.deepEqual(r.items[0].from, { date: "2026-11-30" });
 });
+
+test("appointmentResult: a new appointment carries its id (the booking-source question and «Enviar por SMS» need it)", () => {
+  const r = appointmentResult({ ...base, id: "a1", moved: false });
+  assert.equal(r.items[0].id, "a1");
+});
+
+test("appointmentResult: a moved appointment carries no id (neither is offered on a move)", () => {
+  const r = appointmentResult({ ...base, id: "a1", moved: true, from: null });
+  assert.equal(r.items[0].id, undefined);
+});
