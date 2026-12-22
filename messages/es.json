@@ -1737,7 +1737,8 @@
       "cancelTitle": "Cancelar el pase",
       "cancelBody": "El pase a {center} no se hará. Escribe por qué.",
       "cancelled": "Pase cancelado",
-      "resolved": "{who}: {reason}"
+      "resolved": "{who}: {reason}",
+      "recordHeldNew": "Llegará con el récord {newRecord}; el original {originalRecord} queda guardado y se busca por ambos."
     },
     "duplicate": {
       "refused": "Ya existe un paciente con estos datos: no se puede crear otro.",
@@ -1903,6 +1904,13 @@
     "visitor": {
       "notice": "Ficha de {clinicName} · récord {record}. Se atiende aquí por su cita.",
       "tag": "{clinicName}"
+    },
+    "previousRecord": {
+      "label": "Récord anterior: {records}",
+      "reason": {
+        "center_transfer": "traslado de centro",
+        "inactivity": "inactividad"
+      }
     }
   },
   "common": {

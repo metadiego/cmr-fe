@@ -1737,7 +1737,8 @@
       "cancelTitle": "Cancel the move",
       "cancelBody": "The move to {center} will not happen. Write why.",
       "cancelled": "Move cancelled",
-      "resolved": "{who}: {reason}"
+      "resolved": "{who}: {reason}",
+      "recordHeldNew": "It will arrive with record {newRecord}; the original {originalRecord} is kept and both find it."
     },
     "duplicate": {
       "refused": "A patient with these details already exists: another one cannot be created.",
@@ -1903,6 +1904,13 @@
     "visitor": {
       "notice": "Record from {clinicName} · record {record}. Seen here for their appointment.",
       "tag": "{clinicName}"
+    },
+    "previousRecord": {
+      "label": "Previous record: {records}",
+      "reason": {
+        "center_transfer": "center transfer",
+        "inactivity": "inactivity"
+      }
     }
   },
   "common": {

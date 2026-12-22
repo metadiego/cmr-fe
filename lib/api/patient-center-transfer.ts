@@ -29,6 +29,11 @@ export type CenterTransferSimulation = {
     action: "create" | "use"
     id: string | null
     medicalRecordNumber: string | null
+    /** cmr-be #947: the record the patient has in the source; `recordHeld` when someone else holds it
+     *  in the destination (the chart is then created with the destination's next free record). */
+    originalRecord?: string | null
+    record?: string | null
+    recordHeld?: { count: number; charts?: CenterTransferChartRef[] } | null
   }
   /** `pending` is what the package holds, `sessions` what moves (cmr-be #809); `product` may be null. */
   packages: {

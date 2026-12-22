@@ -47,6 +47,7 @@ import { FichaCambioProtocolo } from "@/components/clientes/ficha-cambio-protoco
 import { FichaTransferirTratamiento } from "@/components/clientes/ficha-transferir-tratamiento";
 import { PriorityFlagsBadges } from "@/components/clientes/priority-flags-badges";
 import { PatientVisitorNotice } from "@/components/clientes/patient-visitor-notice";
+import { PreviousRecordLine } from "@/components/clientes/previous-record-line";
 import { OldRecordSuggestionBanner } from "@/components/clientes/old-record-suggestion-banner";
 import { Panel } from "@/components/kit/panel";
 import { PatientRecordSkeleton } from "@/components/clientes/patient-record-skeleton";
@@ -237,6 +238,7 @@ function PacienteDetail({
                   .filter(Boolean)
                   .join(" · ")}
               </p>
+              <PreviousRecordLine patient={p} />
             </div>
           </div>
 

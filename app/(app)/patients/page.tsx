@@ -29,6 +29,7 @@ import { Can } from "@/components/kit/can";
 import { PacienteFormSheet } from "@/components/clientes/paciente-form-sheet";
 import { AccionesPacienteSheet } from "@/components/clientes/acciones-paciente-sheet";
 import { formatPhone } from "@/lib/patients/phone-list";
+import { PreviousRecordLine } from "@/components/clientes/previous-record-line";
 
 const LIMIT = 20;
 
@@ -144,7 +145,10 @@ export default function ClientesPage() {
                 <TableCell className="w-10 text-right tabular-nums text-muted-foreground">
                   {(page - 1) * LIMIT + i + 1}
                 </TableCell>
-                <TableCell className="tabular-nums">{p.medicalRecordNumber ?? "—"}</TableCell>
+                <TableCell className="tabular-nums">
+                  {p.medicalRecordNumber ?? "—"}
+                  <PreviousRecordLine patient={p} compact />
+                </TableCell>
                 <TableCell>
                   <span>
                     {(p.displayName || [p.firstName, p.lastName].filter(Boolean).join(" "))}

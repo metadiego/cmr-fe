@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl"
 
 import type { CenterTransferSimulation } from "@/lib/api/patient-center-transfer"
 import { sessionsMoving, transferBlock } from "@/lib/patients/center-transfer"
+import { recordHeldNotice } from "@/lib/patients/previous-records"
 
 // What a same-patient center move would do, from POST /patients/:id/transfer-to-center/simulate (handoff
 // docs/specs/pasar-paciente-a-otro-centro.md): the destination chart used or created, the packages and
@@ -19,6 +20,7 @@ export function CenterTransferPreview({
   const record = sim.chart.medicalRecordNumber ?? "—"
   const sessions = sessionsMoving(sim)
   const block = transferBlock(sim)
+  const held = recordHeldNotice(sim.chart)
   return (
     <div className="space-y-3 rounded-lg border p-4 text-sm">
       <div>
@@ -30,6 +32,11 @@ export function CenterTransferPreview({
             ? t("chartUse", { center, record })
             : t("chartCreate", { center, record })}
         </p>
+        {held && (
+          <p className="mt-2 rounded-md bg-warning/10 px-3 py-2 text-warning-foreground">
+            {t("recordHeldNew", held)}
+          </p>
+        )}
       </div>
       <div>
         <p className="text-xs font-medium text-muted-foreground">

@@ -23,7 +23,12 @@ export type Paciente = components["schemas"]["PacienteEntity"] & {
   visitor?: boolean
   /** Record only: the in-scope center where that appointment is. */
   visitingAt?: string | null
+  /** Records this chart had before (cmr-be #947): a center transfer whose record was taken at the
+   *  destination got a new number and keeps the old one here, newest first. Read through
+   *  lib/patients/previous-records.ts (the inner record key may come as `medicalRecordNumber`). */
+  previousRecords?: PreviousRecordRaw[]
 }
+export type PreviousRecordRaw = { record?: string | null; medicalRecordNumber?: string | null; reason?: string | null; at?: string | null }
 // The duplicate guard's request fields (cmr-be, docs/specs/patient-duplicate-guard.md) are hand-added
 // until `npm run gen:api` runs against the new BE: the family links created with the save, and the
 // written reasons why a same-phone match is someone else (kept in patient_duplicate_reasons).
