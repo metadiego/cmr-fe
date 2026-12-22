@@ -367,6 +367,17 @@ export function paqueteTotales(p: PaqueteDisponibilidad): {
   return { totales, entregadas, pendiente };
 }
 
+// POST /invoices/packages/:id/void — voids an active package nobody used, with a mandatory reason.
+// Availability only: the invoice is untouched. RBAC `frontdesk.availability.edit` in the package's center
+// (404 outside it). Handoff anular-paquete (cmr-be #952).
+export function voidPackage(paqueteId: string, reason: string, centroId?: string): Promise<PaqueteDisponibilidad> {
+  return apiFetch<PaqueteDisponibilidad>(
+    `/invoices/packages/${encodeURIComponent(paqueteId)}/void`,
+    { method: "POST", body: JSON.stringify({ reason }) },
+    centroId,
+  );
+}
+
 // PATCH /facturas/paquetes/:id/ajuste — corrige la disponibilidad si facturación se equivocó.
 // Manda `sesionesTotales` explícito o `multiplicadores` (el BE recalcula N = cantidad × Π).
 // RBAC: `frontdesk.disponibilidad.editar`. El BE valida no bajar de lo ya consumido (400).

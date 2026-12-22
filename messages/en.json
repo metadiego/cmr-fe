@@ -3382,6 +3382,15 @@
       "effectiveDateHint": "To log a vial opened during a past visit. Defaults to right now.",
       "effectiveDateFuture": "The opening date cannot be in the future.",
       "opened": "New vial opened."
+    },
+    "voidPackage": {
+      "action": "Void package",
+      "title": "Void package",
+      "confirm": "This removes the package from the patient's availability; the invoice is not touched.",
+      "reason": "Reason",
+      "reasonShort": "The reason needs at least {n} characters.",
+      "submit": "Void package",
+      "done": "Package voided"
     }
   },
   "programarCitas": {

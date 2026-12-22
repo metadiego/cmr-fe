@@ -4,7 +4,7 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { PencilEdit01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { PencilEdit01Icon, ArrowRight01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
 
 import {
   getDisponibilidadServicio,
@@ -32,6 +32,8 @@ import {
   type FixSessionsWithoutPackageField,
 } from "@/lib/frontdesk/fix-sessions-without-package-missing";
 import { CorregirDisponibilidadDialog } from "@/components/frontdesk/corregir-disponibilidad-dialog";
+import { VoidPackageDialog } from "@/components/frontdesk/void-package-dialog";
+import { canVoidPackage } from "@/lib/frontdesk/void-package";
 import { FormDialog, Field } from "@/components/kit/form-dialog";
 import { RequiredLegend } from "@/components/kit/required-mark";
 import { useDialogForm } from "@/components/kit/use-dialog-form";
@@ -370,6 +372,7 @@ export function SesionesCell({
   const [fallo, setFallo] = React.useState(false);
   const [corrigiendo, setCorrigiendo] = React.useState<PaqueteDisponibilidad | null>(null);
   const [transfiriendo, setTransfiriendo] = React.useState<PaqueteDisponibilidad | null>(null);
+  const [anulando, setAnulando] = React.useState<PaqueteDisponibilidad | null>(null);
   const [fijando, setFijando] = React.useState(false);
 
   React.useEffect(() => {
@@ -439,6 +442,17 @@ export function SesionesCell({
                       >
                         <HugeiconsIcon icon={ArrowRight01Icon} className="h-3.5 w-3.5" />
                       </button>
+                      {canVoidPackage(p) && (
+                        <button
+                          type="button"
+                          onClick={() => setAnulando(p)}
+                          className="rounded p-1 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                          aria-label={t("voidPackage.action")}
+                          title={t("voidPackage.action")}
+                        >
+                          <HugeiconsIcon icon={Cancel01Icon} className="h-3.5 w-3.5" />
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>
@@ -477,6 +491,9 @@ export function SesionesCell({
         onClose={() => setCorrigiendo(null)}
         onDone={recargar}
       />
+    )}
+    {puedeCorregir && (
+      <VoidPackageDialog paquete={anulando} centro={centro} onClose={() => setAnulando(null)} onDone={recargar} />
     )}
     {puedeCorregir && (
       <TransferirTratamientoDialog

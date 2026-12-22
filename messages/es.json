@@ -3382,6 +3382,15 @@
       "effectiveDateHint": "Para registrar un vial abierto en una visita pasada. Por defecto, ahora mismo.",
       "effectiveDateFuture": "La fecha de apertura no puede ser en el futuro.",
       "opened": "Vial nuevo abierto."
+    },
+    "voidPackage": {
+      "action": "Anular paquete",
+      "title": "Anular paquete",
+      "confirm": "Esto quita el paquete de la disponibilidad del paciente; no toca la factura.",
+      "reason": "Motivo",
+      "reasonShort": "El motivo necesita al menos {n} caracteres.",
+      "submit": "Anular paquete",
+      "done": "Paquete anulado"
     }
   },
   "programarCitas": {
