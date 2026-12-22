@@ -324,6 +324,11 @@ export function guardPayload(
 
 export type GuardBlock = "refused" | "needsChoice" | "needsLink" | "needsReason" | null
 
+/** The guard's block, or `elsewhere` when only a same-person match in another center holds the save. */
+export function saveBlock(local: GuardBlock, elsewhere: DuplicateMatch[]): GuardBlock | "elsewhere" {
+  return local ?? (elsewhere.length ? "elsewhere" : null)
+}
+
 /**
  * Why the footer Save is held (each comes with its reason on screen), strictest first: a match that is
  * the same patient (by rule, or by the person's own step-1 answer), a step 1 not answered, a relation
@@ -464,17 +469,19 @@ export function activeRelations(types: RelationType[]): RelationType[] {
 }
 
 /**
- * Owner, 22-dic-2026 (coincidencia-en-otro-centro-aviso-no-bloqueo.md): one clinic, two locations —
- * a match in ANOTHER center never blocks. It is a one-line notice with «Traer de {center}»; only the
- * matches of the center being written go through the guard (and its steps) as before. `total` of the
- * local part drops the other-center ones shown, never below what is listed.
+ * The SAME person in another center (a refused match with `otherCenter`) is shown as a one-line notice
+ * with «Traer de {center}», and it blocks the save (owner, 22-dic-2026 12:29, cmr-be #950 reverted #948):
+ * the way out is to bring the record here, never a second one. Every other match — this center's, or a
+ * relative / shared phone elsewhere — goes through the guard and its steps as before. `total` of the
+ * local part drops the ones moved out, never below what is listed.
  */
 export function splitByCenter(
   shown: { matches: DuplicateMatch[]; total: number } | null
 ): { local: { matches: DuplicateMatch[]; total: number } | null; elsewhere: DuplicateMatch[] } {
   if (!shown) return { local: null, elsewhere: [] }
-  const elsewhere = shown.matches.filter((m) => m.otherCenter)
-  const matches = shown.matches.filter((m) => !m.otherCenter)
+  const away = (m: DuplicateMatch) => m.otherCenter && matchNeed(m) === "refused"
+  const elsewhere = shown.matches.filter(away)
+  const matches = shown.matches.filter((m) => !away(m))
   const local = matches.length ? { matches, total: Math.max(matches.length, shown.total - elsewhere.length) } : null
   return { local, elsewhere }
 }

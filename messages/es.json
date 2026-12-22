@@ -1805,7 +1805,8 @@
         "confirmBodyRecord": "La ficha y sus paquetes pasan a este centro. Llegará con el récord {record}.",
         "brought": "Ficha traída · récord {record}",
         "pending": "El traslado quedó pendiente de aceptar en este centro."
-      }
+      },
+      "blockElsewhere": "Ya tiene ficha en otro centro: tráigala aquí con «Traer de …» en lugar de crear otra."
     },
     "family": {
       "title": "Familia",

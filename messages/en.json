@@ -1805,7 +1805,8 @@
         "confirmBodyRecord": "The record and its packages move to this center. It arrives with record {record}.",
         "brought": "Record brought · {record}",
         "pending": "The move is waiting to be accepted at this center."
-      }
+      },
+      "blockElsewhere": "They already have a record in another center: bring it here with «Bring from …» instead of creating another."
     },
     "family": {
       "title": "Family",

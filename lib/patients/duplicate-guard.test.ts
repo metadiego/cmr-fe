@@ -5,6 +5,7 @@ import {
   activeRelations,
   elsewhereLine,
   splitByCenter,
+  saveBlock,
   duplicateCheckInput,
   duplicateCheckKey,
   duplicateConflict,
@@ -564,7 +565,22 @@ test("masked matches still flow through the family-link and reason steps", () =>
   assert.deepEqual(guardPayload(done, ms).duplicateReasons, [{ relatedPatientId: "m2", reason: "su esposo" }])
 })
 
-test("splitByCenter: other-center matches never reach the guard", () => {
+test("splitByCenter: a relative or shared phone in another center stays in the guard", () => {
+  const phone = { ...match("p", "warn-phone"), otherCenter: true }
+  const link = { ...match("l", "needs-family-link"), otherCenter: true }
+  const r = splitByCenter({ matches: [phone, link], total: 2 })
+  assert.deepEqual(r.elsewhere, [])
+  assert.deepEqual(r.local?.matches.map((m) => m.id), ["p", "l"])
+})
+
+test("saveBlock: the same person in another center blocks the save (cmr-be #950)", () => {
+  const there = { ...match("b", "same-person"), otherCenter: true }
+  assert.equal(saveBlock(null, [there]), "elsewhere")
+  assert.equal(saveBlock(null, []), null)
+  assert.equal(saveBlock("needsChoice", [there]), "needsChoice")
+})
+
+test("splitByCenter: the same person in another center leaves the guard as `elsewhere`", () => {
   const here = match("a", "same-person")
   const there = { ...match("b", "same-person"), otherCenter: true, centerId: "c2", centerName: "CMR Bayamon", phoneLast4: "4387" }
   assert.deepEqual(splitByCenter(null), { local: null, elsewhere: [] })
