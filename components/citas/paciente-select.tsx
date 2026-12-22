@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Badge } from "@/components/ui/badge";
 import { useTranslations } from "next-intl";
 
 import { listPacientes, type Paciente } from "@/lib/api/pacientes";
@@ -114,6 +115,9 @@ export function PacienteSelect({
                     <span className="text-muted-foreground"> · {p.clinicName}</span>
                   )}
                   {p.deceased && <span className="ml-1.5 text-xs font-medium text-destructive">{tp("deceased")}</span>}
+                  {p.visitor && !mixesCenters(rows) && (
+                    <Badge variant="outline" className="ml-1.5">{tp("visitor.tag", { clinicName: p.clinicName || "—" })}</Badge>
+                  )}
                 </span>
                 {p.medicalRecordNumber && (
                   <span className="font-mono text-xs text-muted-foreground">

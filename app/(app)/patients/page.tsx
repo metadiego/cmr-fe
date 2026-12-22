@@ -161,6 +161,7 @@ export default function ClientesPage() {
                       <Badge variant="outline">{t("inactive")}</Badge>
                     )}
                     {p.deceased && <Badge variant="destructive">{t("deceased")}</Badge>}
+                    {p.visitor && <Badge variant="outline">{t("visitor.tag", { clinicName: p.clinicName || "—" })}</Badge>}
                   </span>
                 </TableCell>
                 {scope.showColumn && (

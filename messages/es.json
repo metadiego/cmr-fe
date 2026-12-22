@@ -1888,7 +1888,11 @@
       "other": "Otro motivo",
       "deceasedBody": "El paciente seguirá visible en las listas y el historial, pero no se le podrá agendar, llamar ni escribir."
     },
-    "phoneInvalid": "Uno de los teléfonos no es un teléfono."
+    "phoneInvalid": "Uno de los teléfonos no es un teléfono.",
+    "visitor": {
+      "notice": "Ficha de {clinicName} · récord {record}. Se atiende aquí por su cita.",
+      "tag": "{clinicName}"
+    }
   },
   "common": {
     "sort": "Ordenar",

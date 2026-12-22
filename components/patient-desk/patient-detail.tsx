@@ -44,6 +44,7 @@ import { PacienteFormSheet as PatientFormSheet } from "@/components/clientes/pac
 import { Button } from "@/components/ui/button"
 import { useConfirm } from "@/components/kit/confirm-host"
 import { PriorityFlagsBadges } from "@/components/clientes/priority-flags-badges"
+import { PatientVisitorNoticeById } from "@/components/clientes/patient-visitor-notice"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -252,6 +253,7 @@ export function PatientDetail({
 
   return (
     <div className="space-y-4">
+      <PatientVisitorNoticeById patientId={patient.patientId} centerId={centerId} />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           {/* The priority flags (oxygen, wheelchair…) show in the list, next to the record; here is only

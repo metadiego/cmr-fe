@@ -1888,7 +1888,11 @@
       "other": "Other reason",
       "deceasedBody": "The patient stays visible in lists and history, but cannot be booked, called or written to."
     },
-    "phoneInvalid": "One of the phones is not a phone number."
+    "phoneInvalid": "One of the phones is not a phone number.",
+    "visitor": {
+      "notice": "Record from {clinicName} · record {record}. Seen here for their appointment.",
+      "tag": "{clinicName}"
+    }
   },
   "common": {
     "sort": "Sort",

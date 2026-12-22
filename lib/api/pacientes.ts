@@ -18,6 +18,11 @@ export type Paciente = components["schemas"]["PacienteEntity"] & {
   /** Every number, primary first, E.164 (cmr-be callcenter-redesign PR 1). Served by GET /patients and
    *  /patients/:id but not described in the BE's OpenAPI yet, so hand-added here. */
   phones?: PatientPhone[]
+  /** The record belongs to a center outside the caller's scope; the patient shows here because of an
+   *  appointment here (cmr-be, paciente-visitante-alerta-handoff-fe.md). List and record. */
+  visitor?: boolean
+  /** Record only: the in-scope center where that appointment is. */
+  visitingAt?: string | null
 }
 // The duplicate guard's request fields (cmr-be, docs/specs/patient-duplicate-guard.md) are hand-added
 // until `npm run gen:api` runs against the new BE: the family links created with the save, and the

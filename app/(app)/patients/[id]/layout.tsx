@@ -46,6 +46,7 @@ import { FichaAsistencia } from "@/components/clientes/ficha-asistencia";
 import { FichaCambioProtocolo } from "@/components/clientes/ficha-cambio-protocolo";
 import { FichaTransferirTratamiento } from "@/components/clientes/ficha-transferir-tratamiento";
 import { PriorityFlagsBadges } from "@/components/clientes/priority-flags-badges";
+import { PatientVisitorNotice } from "@/components/clientes/patient-visitor-notice";
 import { OldRecordSuggestionBanner } from "@/components/clientes/old-record-suggestion-banner";
 import { Panel } from "@/components/kit/panel";
 import { PatientRecordSkeleton } from "@/components/clientes/patient-record-skeleton";
@@ -205,6 +206,7 @@ function PacienteDetail({
 
   return (
     <div className="space-y-6">
+      <PatientVisitorNotice patient={p} />
       {/* Header card: identity on the left, actions on the right, the alerts band as its footer. */}
       <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
         <div className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center">
