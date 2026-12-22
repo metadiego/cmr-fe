@@ -5,9 +5,10 @@ BE: `cmr-be` PR «call analytics PR 1» (rama `feat/call-analytics`), spec `cmr-
 
 ## Qué es y por qué
 
-Cada cita que crea una operadora del call center se ata a la llamada de la que salió. Eso es lo que permite contar
-llamada → cita → llegada por operadora. La operadora lo dice en un paso aparte, justo después de guardar la cita.
-Si no lo dice, el sistema lo adivina (mismo teléfono, misma operadora, mismo día) y lo marca como adivinado.
+Cada cita nueva se ata a la llamada de la que salió. Eso es lo que permite contar llamada → cita → llegada por
+operadora. Quien crea la cita lo dice en un paso aparte, justo después de guardarla (dueño, 22-dic: **cualquiera que
+agende**, no solo las operadoras; cmr-be #954). Si no lo dice, el sistema lo adivina (mismo teléfono, misma
+operadora, mismo día) y lo marca como adivinado.
 
 Las operadoras tienen poca formación (dueño): **el modal tiene que ser muy simple**. Son dos opciones grandes con el
 número y la hora, nada marcado de antemano, y un botón.
@@ -22,8 +23,9 @@ número y la hora, nada marcado de antemano, y un botón.
   - Nunca sale con `moved` (una reprogramación conserva el origen de la cita original), ni con `upcoming`, ni para
     sesiones de servicio.
 - **El FE no decide a quién preguntar.** Llama a `GET callcenter/my-calls/today?patientId=<result.patient.id>`.
-  - Con `ask: false`, no muestra nada. Es lo que reciben recepción, admin y cualquiera que no tenga la función de
-    operadora más el permiso.
+  - Con `ask: false`, no muestra nada. Es lo que recibe quien no tiene `callcenter.booking_source.write` (desde
+    cmr-be #954 la tienen todos los roles con `appointments.create`). Quien no tiene llamadas propias hoy recibe
+    `ask: true` con listas vacías: el modal le ofrece solo «No salió de una llamada».
   - Nunca se filtra por rol en el FE.
 - **Un modal por reserva, no uno por cita** (decisión del autor, para mantenerlo simple). Si una reserva creó
   varias citas médicas (madre e hijo, por ejemplo), la elección se guarda en cada una: un `PUT` por `items[].id`.
@@ -102,7 +104,6 @@ cada uno.
 | HTTP | labelKey | Qué decir |
 |---|---|---|
 | 403 | `callcenter.booking_source.not_creator` | «Solo quien creó la cita puede decir de qué llamada salió.» |
-| 403 | `callcenter.booking_source.not_operator` | «Solo las operadoras del call center indican el origen de la cita.» |
 | 404 | `callcenter.booking_source.appointment_not_found` | «No se encontró la cita.» |
 | 422 | `callcenter.booking_source.reschedule` | (no debería pasar: el modal no sale en `moved`) |
 | 422 | `callcenter.booking_source.choice_mismatch` | (error de programación: `none` ⇔ `callId` nulo) |

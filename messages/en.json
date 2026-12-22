@@ -9107,7 +9107,6 @@
     },
     "booking_source": {
       "not_creator": "Only whoever created the appointment can say which call it came from.",
-      "not_operator": "Only call-center operators give an appointment’s source.",
       "appointment_not_found": "The appointment was not found.",
       "reschedule": "A rescheduled appointment keeps the original’s source.",
       "choice_mismatch": "The chosen option does not match the call.",

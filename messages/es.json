@@ -9107,7 +9107,6 @@
     },
     "booking_source": {
       "not_creator": "Solo quien creó la cita puede decir de qué llamada salió.",
-      "not_operator": "Solo las operadoras del call center indican el origen de la cita.",
       "appointment_not_found": "No se encontró la cita.",
       "reschedule": "Una cita reprogramada conserva el origen de la original.",
       "choice_mismatch": "La opción elegida no corresponde a la llamada.",
