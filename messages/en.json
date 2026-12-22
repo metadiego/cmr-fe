@@ -5107,7 +5107,14 @@
     "reopenWindowPlaceholder": "No limit",
     "transfersTitle": "Incoming transfers",
     "transfersRequireAcceptance": "Transfers coming into this center need acceptance",
-    "transfersRequireAcceptanceHelp": "When off, a patient or treatment another center moves here is applied at once, without waiting for anyone to accept it."
+    "transfersRequireAcceptanceHelp": "When off, a patient or treatment another center moves here is applied at once, without waiting for anyone to accept it.",
+    "sameDayChannels": {
+      "title": "Channels whose same-day bookings are born present",
+      "frontdesk": "Front desk",
+      "callcenter": "Call center",
+      "webhook": "External bridge",
+      "ia": "AI"
+    }
   },
   "devoluciones": {
     "title": "Returns",

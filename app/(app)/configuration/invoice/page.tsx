@@ -17,6 +17,8 @@ import { Panel } from "@/components/kit/panel";
 import { Switch } from "@/components/ui/switch";
 import { Field } from "@/components/kit/field";
 import { formatPhone } from "@/lib/patients/phone-list";
+import { Checkbox } from "@/components/ui/checkbox";
+import { SAME_DAY_CHANNELS, readSameDayChannels, toggleSameDayChannel } from "@/lib/centers/same-day-channels";
 
 // Configuración → Factura: header/footer fiscal POR CENTRO. Lee del Centro (getMyCentros trae los
 // campos crudos direccionFiscal+zip) y guarda con PUT /centros/:id/datos-fiscales (RBAC
@@ -90,6 +92,8 @@ type FormState = {
   pieFactura: string;
   frontdeskAutopresente: boolean;
   autoPresenteMismoDia: boolean;
+  /** null = the BE does not send the list yet: hidden and never sent. */
+  autoPresentChannels: string[] | null;
   frontdeskMuestraConsulta: boolean;
   frontdeskOrdenConsulta: string;
   reopenEnabled: boolean;
@@ -114,6 +118,7 @@ function seed(c: Centro): FormState {
     frontdeskAutopresente: c.frontdeskAutoPresent ?? true,
     // Auto-presente al AGENDAR para hoy. Default FALSE (al revés que el de saldar). Handoff el-tercer-interruptor.
     autoPresenteMismoDia: c.autoPresentSameDayBooking ?? false,
+    autoPresentChannels: readSameDayChannels(c.autoPresentSameDayChannels),
     // Pestaña Consulta en Frontdesk. Default mostrarla (lo mismo que decide el BE si el centro nunca
     // lo tocó); orden vacío = "al final".
     frontdeskMuestraConsulta: c.frontdeskShowsConsultation ?? true,
@@ -151,6 +156,7 @@ function FiscalForm({ centro, onSaved }: { centro: Centro; onSaved: () => void }
       invoiceFooter: form.pieFactura,
       frontdeskAutoPresent: form.frontdeskAutopresente,
       autoPresentSameDayBooking: form.autoPresenteMismoDia,
+      ...(form.autoPresentChannels != null ? { autoPresentSameDayChannels: form.autoPresentChannels } : {}),
       frontdeskShowsConsultation: form.frontdeskMuestraConsulta,
       frontdeskConsultationOrder: form.frontdeskOrdenConsulta.trim() === "" ? null : Number(form.frontdeskOrdenConsulta),
       invoiceReopenEnabled: form.reopenEnabled,
@@ -231,6 +237,25 @@ function FiscalForm({ centro, onSaved }: { centro: Centro; onSaved: () => void }
               onCheckedChange={(v) => setForm((p) => ({ ...p, autoPresenteMismoDia: v }))}
             />
           </div>
+          {form.autoPresentChannels != null && (
+            <fieldset className="space-y-2" disabled={!canWrite || !form.autoPresenteMismoDia}>
+              <legend className="text-xs font-medium text-muted-foreground">{t("sameDayChannels.title")}</legend>
+              <div className="flex flex-wrap gap-x-6 gap-y-2">
+                {SAME_DAY_CHANNELS.map((ch) => (
+                  <label key={ch} className="flex items-center gap-2 text-sm has-[:disabled]:opacity-50">
+                    <Checkbox
+                      checked={form.autoPresentChannels?.includes(ch) ?? false}
+                      disabled={!canWrite || !form.autoPresenteMismoDia}
+                      onCheckedChange={(v) =>
+                        setForm((p) => ({ ...p, autoPresentChannels: toggleSameDayChannel(p.autoPresentChannels ?? [], ch, v === true) }))
+                      }
+                    />
+                    {t(`sameDayChannels.${ch}`)}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
         </section>
 
         {/* Pestaña Consulta en Frontdesk (handoff consulta-como-pestana-del-frontdesk) */}

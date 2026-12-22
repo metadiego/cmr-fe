@@ -5107,7 +5107,14 @@
     "reopenWindowPlaceholder": "Sin límite",
     "transfersTitle": "Transferencias que llegan",
     "transfersRequireAcceptance": "Las transferencias que llegan a este centro requieren aceptación",
-    "transfersRequireAcceptanceHelp": "Si está apagado, un paciente o tratamiento que otro centro pasa aquí queda aplicado al momento, sin esperar a que alguien lo acepte."
+    "transfersRequireAcceptanceHelp": "Si está apagado, un paciente o tratamiento que otro centro pasa aquí queda aplicado al momento, sin esperar a que alguien lo acepte.",
+    "sameDayChannels": {
+      "title": "Canales que nacen presentes al agendar para hoy",
+      "frontdesk": "Mostrador",
+      "callcenter": "Call center",
+      "webhook": "Puente externo",
+      "ia": "IA"
+    }
   },
   "devoluciones": {
     "title": "Devoluciones",

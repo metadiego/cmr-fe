@@ -35,6 +35,9 @@ export interface Centro {
   // servicio agendado para hoy nace ya «presente». Por par (servicio,fecha); «hoy» lo decide el BE con la
   // zona del centro. Default FALSE (al revés que los otros dos). BE PR #382. Handoff el-tercer-interruptor-de-auto-presente.
   autoPresentSameDayBooking?: boolean | null;
+  // Which channels make a same-day booking born present (frontdesk | callcenter | webhook | ia).
+  // Absent until the BE ships feat/same-day-auto-present-by-channel. Handoff cita-del-mismo-dia-canales-config.
+  autoPresentSameDayChannels?: string[] | null;
   // Reopen an issued invoice to correct it (same number): on/off and how many days back (null = no
   // limit, 0 = same day only). Handoff reabrir-factura-handoff-fe.
   invoiceReopenEnabled?: components["schemas"]["CentroEntity"]["invoiceReopenEnabled"] | null;
