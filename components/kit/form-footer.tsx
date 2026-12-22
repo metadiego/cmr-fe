@@ -1,12 +1,13 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { footerState } from "@/lib/forms/missing";
+import { footerClick, footerState } from "@/lib/forms/missing";
 import { MissingHint } from "./missing-hint";
+import { focusFirstMissing, syncMissingMarks } from "./missing-marks";
 
 export type FooterAction = {
   label: string;
@@ -17,7 +18,9 @@ export type FooterAction = {
   busy?: boolean;
 };
 
-/** Hint above the buttons; primaries are disabled by `missing`/`blocked`/`submitting`. */
+/** Hint above the buttons. Primaries are natively disabled only while saving or `blocked`; with
+ *  fields `missing` they look disabled but a press marks the missing fields and focuses the first
+ *  one (pie-de-formulario-campos-que-faltan-visibles.md) — never a silent dead button. */
 export function FormFooter({
   primary,
   missing,
@@ -58,13 +61,31 @@ export function FormFooter({
   });
   const actions = Array.isArray(primary) ? primary : [primary];
   const anyBusy = actions.some((a) => a.busy);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [attempted, setAttempted] = useState(false);
+  const missingKey = (missing ?? []).join("\u0000");
+
+  // Keep the marks in step with what is still missing once the person has pressed the button.
+  useEffect(() => {
+    syncMissingMarks(rootRef.current, missing ?? [], attempted);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attempted, missingKey]);
+
+  function press(a: FooterAction) {
+    const outcome = footerClick({ missing, blocked, submitting });
+    if (outcome === "submit") return void a.onClick();
+    if (outcome === "reveal") {
+      setAttempted(true);
+      syncMissingMarks(rootRef.current, missing ?? [], true);
+      focusFirstMissing(rootRef.current, missing ?? []);
+    }
+  }
+  const nativeDisabled = !!submitting || !!blocked;
 
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
+    <div ref={rootRef} className={cn("flex flex-col gap-2", className)}>
       {notice}
-      <div className="sm:text-right">
-        <MissingHint id={id} missing={missing} reason={reason} blocked={blocked} />
-      </div>
+      <MissingHint id={id} missing={missing} reason={reason} blocked={blocked} attempted={attempted} />
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end">
         {extra}
         {onCancel && (
@@ -77,8 +98,10 @@ export function FormFooter({
             key={a.label}
             type="button"
             variant={a.variant}
-            onClick={() => a.onClick()}
-            disabled={disabled}
+            onClick={() => press(a)}
+            disabled={nativeDisabled}
+            aria-disabled={disabled || undefined}
+            className={cn(disabled && !nativeDisabled && "opacity-50")}
             aria-describedby={hint ? id : undefined}
           >
             {submitting && (anyBusy ? a.busy : true) ? (submittingLabel ?? t("saving")) : a.label}

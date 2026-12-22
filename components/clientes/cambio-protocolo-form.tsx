@@ -13,11 +13,12 @@ import { listStaffByFunction, type PersonalEnAlcance } from "@/lib/api/personal"
 import { pendingAreas, toggleSealedUnits } from "@/lib/pacientes/protocol-change-origin";
 import { originPrices, priceInvalid, priceOf } from "@/lib/pacientes/protocol-change-simulation";
 import { ProtocolChangeSimulation } from "@/components/clientes/protocol-change-simulation";
-import { isUsableLine, protocolChangeInvalid, protocolChangeMissing } from "@/lib/pacientes/protocol-change-missing";
+import { isUsableLine, lineNeedsSessions, protocolChangeInvalid, protocolChangeMissing } from "@/lib/pacientes/protocol-change-missing";
 import { callIfPermitted } from "@/lib/rbac/call-if-permitted";
 import { useResource } from "@/hooks/use-resource";
 import { useMe } from "@/hooks/use-me";
-import { Field } from "@/components/kit/field";
+import { Field, MISSING_MARK } from "@/components/kit/field";
+import { cn } from "@/lib/utils";
 import { FormFooter } from "@/components/kit/form-footer";
 import { RequiredLegend, RequiredMark } from "@/components/kit/required-mark";
 import { useSubmit } from "@/components/kit/use-submit";
@@ -168,7 +169,7 @@ export function CambioProtocoloForm({
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       {/* Paso 1: qué se reemplaza */}
-      <section className="space-y-2">
+      <section data-field-label={t("paso1")} className="space-y-2 rounded-md data-[missing=true]:ring-2 data-[missing=true]:ring-destructive/40">
         <h2 className="text-sm font-semibold">{t("paso1")}<RequiredMark /></h2>
         {pendRes.state.kind === "loading" && (
           <LoadingRegion>
@@ -236,7 +237,7 @@ export function CambioProtocoloForm({
           {lineas.map((l) => (
             <div key={l.key} className="rounded-md border bg-card p-2 shadow-xs">
               <span className="mb-1 block text-xs font-medium text-muted-foreground">{t("producto")}<RequiredMark /></span>
-              <div className="flex items-center gap-2">
+              <div data-field-label={t("producto")} className={cn("flex items-center gap-2", MISSING_MARK)}>
                 {catRes.state.kind === "loading" ? (
                   <ControlSkeleton className="w-auto flex-1" />
                 ) : (
@@ -259,6 +260,11 @@ export function CambioProtocoloForm({
                 <Campo label={t("areas")} value={l.areas} onChange={(v) => setLinea(l.key, { areas: v })} />
                 <Campo label={t("dosis")} value={l.dosis} onChange={(v) => setLinea(l.key, { dosis: v })} />
               </div>
+              {lineNeedsSessions(l) && (
+                <p className="mt-2 text-xs font-medium text-warning-foreground">
+                  {t("sessionsMissingFor", { product: catalogo.find((p) => p.id === l.productoId)?.name ?? t("producto") })}
+                </p>
+              )}
             </div>
           ))}
           <Button type="button" size="sm" variant="outline" onClick={() => setLineas((ls) => [...ls, nuevaLinea()])}>
@@ -318,7 +324,7 @@ export function CambioProtocoloForm({
 
 function Campo({ label, value, onChange, req }: { label: string; value: string; onChange: (v: string) => void; req?: boolean }) {
   return (
-    <label className="flex flex-col gap-1">
+    <label data-field-label={req ? label : undefined} className={cn("flex flex-col gap-1", MISSING_MARK)}>
       <span className="text-xs font-medium text-muted-foreground">{label}{req && <RequiredMark />}</span>
       <Input value={value} onChange={(e) => onChange(e.target.value)} inputMode="numeric" className="h-8 text-right tabular-nums" placeholder="—" />
     </label>

@@ -31,3 +31,9 @@ export function protocolChangeInvalid(lines: readonly ProtocolChangeLine[]): "se
   if (lines.some(isUsableLine)) return null;
   return lines.some((l) => l.productoId && l.sesiones.trim()) ? "sessionsAtLeastOne" : null;
 }
+
+/** A new line with a product chosen but no sessions typed: it gets its own notice under the line
+ *  («Falta el número de sesiones de {producto}»), not only the footer's list. */
+export function lineNeedsSessions(l: ProtocolChangeLine): boolean {
+  return !!l.productoId && !l.sesiones.trim();
+}

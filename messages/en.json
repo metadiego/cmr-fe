@@ -1903,8 +1903,9 @@
     "saving": "Saving…",
     "form": {
       "missingPrefix": "To continue, fill in:",
-      "required": "required",
-      "requiredLegend": "Required fields"
+      "required": "Required",
+      "requiredLegend": "Required fields",
+      "fixFirst": "Fill in what is marked to continue"
     },
     "cancel": "Cancel",
     "confirm": "Confirm",
@@ -5898,7 +5899,8 @@
         "withExisting": "already has {existing} · would have {total}"
       },
       "historialVer": "Show previous changes ({n})",
-      "historialOcultar": "Hide previous changes"
+      "historialOcultar": "Hide previous changes",
+      "sessionsMissingFor": "The number of sessions for {product} is missing"
     }
   },
   "perfiles": {

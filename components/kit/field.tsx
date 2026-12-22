@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -28,10 +29,13 @@ export function Field({
   className?: string;
   children: ReactNode;
 }) {
+  const t = useTranslations("common.form");
   const hintId = htmlFor ? `${htmlFor}-hint` : undefined;
   const errorId = htmlFor ? `${htmlFor}-error` : undefined;
+  // `data-field-label` lets the footer find and mark this field when it is missing (components/kit/
+  // missing-marks.ts); `data-missing` is set there, only after the person pressed the button.
   return (
-    <div className={cn("space-y-1.5", className)}>
+    <div data-field-label={label} className={cn("group/field space-y-1.5", MISSING_MARK, className)}>
       <Label htmlFor={htmlFor}>
         <span>
           {label}
@@ -44,14 +48,20 @@ export function Field({
           {hint}
         </p>
       )}
-      {error && (
+      {error ? (
         <p id={errorId} role="alert" className="text-xs text-destructive">
           {error}
         </p>
+      ) : (
+        <p className="hidden text-xs text-destructive group-data-[missing=true]/field:block">{t("required")}</p>
       )}
     </div>
   );
 }
+
+/** Red border on the control of a field marked missing. Shared with local field pieces. */
+export const MISSING_MARK =
+  "[&[data-missing=true]_:is(input,textarea,select,[role=combobox],[data-slot=select-trigger])]:border-destructive";
 
 /** General (non-field) error block above the footer; renders nothing when empty. */
 export function FormError({ message }: { message?: string | null }) {

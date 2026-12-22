@@ -1,32 +1,50 @@
 "use client";
 
 import { HugeiconsIcon } from "@hugeicons/react";
-import { InformationCircleIcon } from "@hugeicons/core-free-icons";
+import { Alert02Icon } from "@hugeicons/core-free-icons";
 import { useTranslations } from "next-intl";
 
 import { footerState } from "@/lib/forms/missing";
+import { cn } from "@/lib/utils";
 
-/** What is missing (or why submit is blocked), shown above the footer buttons. */
+/** What is missing (or why submit is blocked), above the footer buttons. Amber, full width, normal
+ *  text: a grey `text-xs` line in a corner was invisible (Bayamón, 22-dic-2026). After a press with
+ *  fields missing (`attempted`), it leads with «Completa lo marcado para continuar». */
 export function MissingHint({
   id,
   missing,
   reason,
   blocked,
+  attempted,
 }: {
   id: string;
   missing?: readonly string[];
   reason?: string | null;
   blocked?: boolean;
+  attempted?: boolean;
 }) {
   const t = useTranslations("common.form");
   const { hint } = footerState({ missing, reason, blocked });
   if (!hint) return null;
   return (
-    <p id={id} className="inline-flex items-start gap-1.5 text-xs text-muted-foreground">
-      <HugeiconsIcon icon={InformationCircleIcon} className="mt-px size-3.5 shrink-0" aria-hidden />
+    <div
+      id={id}
+      role={attempted ? "alert" : undefined}
+      className={cn(
+        "flex w-full items-start gap-2 rounded-lg border border-warning/40 bg-warning px-3 py-2 text-left text-sm text-warning-foreground",
+      )}
+    >
+      <HugeiconsIcon icon={Alert02Icon} className="mt-0.5 size-4 shrink-0" aria-hidden />
       <span>
-        {hint.kind === "missing" ? `${t("missingPrefix")} ${hint.items.join(" · ")}` : hint.text}
+        {hint.kind === "missing" ? (
+          <>
+            {attempted && <span className="block font-medium">{t("fixFirst")}</span>}
+            {`${t("missingPrefix")} ${hint.items.join(" · ")}`}
+          </>
+        ) : (
+          hint.text
+        )}
       </span>
-    </p>
+    </div>
   );
 }

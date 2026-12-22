@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { footerState, missingFields } from "./missing.ts";
+import { footerClick, footerState, missingFields } from "./missing.ts";
 
 test("missingFields keeps the order of the failing checks", () => {
   assert.deepEqual(missingFields([["Paciente", true], ["Hora", false], ["Motivo", false]]), ["Hora", "Motivo"]);
@@ -29,4 +29,12 @@ test("footerState: submitting disables", () => {
 });
 test("footerState: an empty reason counts as no reason", () => {
   assert.deepEqual(footerState({ reason: "" }), { disabled: false, hint: null });
+});
+
+test("footerClick: saving/blocked do nothing, missing reveals, otherwise submit", () => {
+  assert.equal(footerClick({ submitting: true, missing: ["A"] }), "none");
+  assert.equal(footerClick({ blocked: true }), "none");
+  assert.equal(footerClick({ missing: ["Sesiones"] }), "reveal");
+  assert.equal(footerClick({ missing: [], reason: "solo texto" }), "submit");
+  assert.equal(footerClick({}), "submit");
 });

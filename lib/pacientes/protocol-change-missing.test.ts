@@ -48,3 +48,10 @@ test("isUsableLine: product and sessions >= 1", () => {
   assert.equal(isUsableLine({ productoId: "p1", sesiones: "0.5" }), false);
   assert.equal(isUsableLine({ productoId: "", sesiones: "2" }), false);
 });
+
+test("lineNeedsSessions: product without sessions", async () => {
+  const { lineNeedsSessions } = await import("./protocol-change-missing.ts");
+  assert.equal(lineNeedsSessions({ productoId: "p", sesiones: "" }), true);
+  assert.equal(lineNeedsSessions({ productoId: "p", sesiones: " 9 " }), false);
+  assert.equal(lineNeedsSessions({ productoId: "", sesiones: "" }), false);
+});
