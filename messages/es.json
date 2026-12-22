@@ -1962,7 +1962,8 @@
     "saved": "Guardado.",
     "deleteConfirmTitle": "¿Eliminar este elemento?",
     "deleteConfirmBody": "Esta acción no se puede deshacer.",
-    "othersWithFunction": "Otros con esta función"
+    "othersWithFunction": "Otros con esta función",
+    "sectionError": "Esta parte no se pudo mostrar. El resto de la pantalla sigue funcionando."
   },
   "pending": {
     "title": "Acceso pendiente",

@@ -63,6 +63,7 @@ export const CORE_CONTROL_COMPONENT_BY_KEY: Record<string, DeskCoreControl> = {
  */
 export const EXCLUDED_COMPONENTS = [
   "PageContainer", // page chrome, not the desk itself
+  "SectionBoundary", // an error boundary around the toolbar row, renders nothing of its own
   "PageHeader", // page chrome (renders nothing on this sidebar destination — see its call site)
   "EnTerapiaSinAsistirBanner", // a banner about OTHER days' overdue visits, not this day's toolbar
   "PatientListView", // the list/detail body, not the toolbar or header

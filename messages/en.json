@@ -1962,7 +1962,8 @@
     "saved": "Saved.",
     "deleteConfirmTitle": "Delete this item?",
     "deleteConfirmBody": "This cannot be undone.",
-    "othersWithFunction": "Others with this function"
+    "othersWithFunction": "Others with this function",
+    "sectionError": "This part could not be shown. The rest of the screen keeps working."
   },
   "pending": {
     "title": "Access pending",

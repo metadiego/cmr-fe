@@ -1,6 +1,8 @@
 "use client"
 
 import * as React from "react"
+
+import { SectionBoundary } from "@/components/kit/section-boundary"
 import { useTranslations } from "next-intl"
 
 import type { useTherapyQueue } from "@/hooks/use-therapy-queue"
@@ -67,7 +69,16 @@ function serviceName(queue: FrontdeskQueue, serviceId: string): string {
 // está en terapia, y quién está libre para tomarla ahora. Desde el 1-dic-2026 la abre la burbuja de
 // CONSULTAS (cmr-be #782), que también se ve en la vista "Consulta". Verificado en navegador real
 // contra Bayamón (10-oct-2026, commit dd31008).
-export function TherapyQueueStrip({ centerId, therapyQueue, date, className, onSelectPatient, onSelectConsultationPatient, onOpenConsultations }: Props) {
+/** Fails alone (SectionBoundary): a bad queue entry never takes the whole patient desk down. */
+export function TherapyQueueStrip(props: Props) {
+  return (
+    <SectionBoundary compact>
+      <TherapyQueueStripInner {...props} />
+    </SectionBoundary>
+  )
+}
+
+function TherapyQueueStripInner({ centerId, therapyQueue, date, className, onSelectPatient, onSelectConsultationPatient, onOpenConsultations }: Props) {
   const t = useTranslations("patientDesk.queue")
   const tRoot = useTranslations()
   const { queue, refresh } = therapyQueue
