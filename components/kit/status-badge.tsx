@@ -81,6 +81,19 @@ const TONE: Record<string, Tone> = {
   running: "info",
   failed: "destructive",
   interrupted: "warning",
+  // inventory count-report ingest status (cmr-be #962): matched = all good, differences = needs a
+  // look, rejected (unauthorized sender) = same tone as a duplicate-guard block, ignored = neutral
+  // ("wasn't even a report"); `failed` (could not be read) already maps to destructive above.
+  matched: "success",
+  differences: "warning",
+  rejected: "destructive",
+  ignored: "secondary",
+  // per-line comparison status inside a count report's detail (same cmr-be #962): match = fine,
+  // difference = needs a look, unmapped = the nurse named something the center has no alias for yet.
+  match: "success",
+  difference: "warning",
+  unmapped: "destructive",
+  not_compared: "secondary",
 };
 const LABEL_NS = {
   medicalStatus: "lifecycle.label.medical",
@@ -100,6 +113,8 @@ const LABEL_NS = {
   missedSupervisionRow: "callcenter.supervision.status",
   spotPool: "resources.setup.pools.status",
   recipeStaff: "resources.setup.recipes.staff",
+  countReport: "inventory.countReport.status",
+  countReportLine: "inventory.countReport.lineStatus",
 } as const;
 
 export function StatusBadge({ kind, value }: { kind: keyof typeof LABEL_NS; value?: string | null }) {

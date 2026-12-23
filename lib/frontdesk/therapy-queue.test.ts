@@ -92,6 +92,14 @@ test("queueEntryDisplayName/Record: reads the nested `patient`, inTherapy entry"
   assert.equal(queueEntryRecord(e), "2")
 })
 
+test("queueEntryDisplayName/Record: a null nested patient falls back to the flat fields, never crashes", () => {
+  const w = { ...queue.services[0].waiting[0], patient: null, patientName: "TRES, C", medicalRecordNumber: "3" }
+  assert.equal(queueEntryDisplayName(w), "TRES, C")
+  assert.equal(queueEntryRecord(w), "3")
+  assert.equal(queueEntryDisplayName({ ...w, patientName: "" }), "—")
+  assert.equal(queueEntryRecord({ ...w, medicalRecordNumber: null }), null)
+})
+
 test("queuePhase: not in the queue at all today", () => {
   assert.equal(queuePhase("p3", queue), null)
 })

@@ -137,7 +137,15 @@ export function DuplicateGuardPanel({
       onBrought={onBrought}
     />
   ) : null
-  if (!shown || !matches.length) return others
+  // Alone, the other-center line is the anchor of the footer's «Ver coincidencias».
+  if (!shown || !matches.length)
+    return others && elsewhere.length ? (
+      <div id={PANEL_ID} className="scroll-mt-4">
+        {others}
+      </div>
+    ) : (
+      others
+    )
   const relations =
     relState.kind === "ok" && relState.data
       ? activeRelations(relState.data)

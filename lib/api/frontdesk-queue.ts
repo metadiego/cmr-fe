@@ -23,7 +23,7 @@ export type QueueWaitingEntry = {
   patientId: string;
   patientName: string;
   medicalRecordNumber: string | null;
-  patient: QueuePatientRef;
+  patient: QueuePatientRef | null;
   turn: number;
   arrivedAt: string; // ISO — primera llegada a ESTA terapia (ver el-turno-por-terapia.ts del BE)
   waitMinutes: number;
@@ -40,7 +40,7 @@ export type QueueInTherapyEntry = {
   patientId: string;
   patientName: string;
   medicalRecordNumber: string | null;
-  patient: QueuePatientRef;
+  patient: QueuePatientRef | null;
   technicianId: string | null;
   technicianName: string | null;
   since: string; // ISO

@@ -1805,7 +1805,8 @@
         "confirmBodyRecord": "The record and its packages move to this center. It arrives with record {record}.",
         "brought": "Record brought · {record}",
         "pending": "The move is waiting to be accepted at this center."
-      }
+      },
+      "blockElsewhere": "They already have a record in another center: bring it here with «Bring from …» instead of creating another."
     },
     "family": {
       "title": "Family",
@@ -1961,7 +1962,8 @@
     "saved": "Saved.",
     "deleteConfirmTitle": "Delete this item?",
     "deleteConfirmBody": "This cannot be undone.",
-    "othersWithFunction": "Others with this function"
+    "othersWithFunction": "Others with this function",
+    "sectionError": "This part could not be shown. The rest of the screen keeps working."
   },
   "pending": {
     "title": "Access pending",
@@ -2215,7 +2217,9 @@
     "incomingTransfers": "Transfers to accept",
     "incomingTransfersStock": "Transfers to receive",
     "serviceBalance": "Service balance",
-    "callcenterCaptures": "Operator captures"
+    "callcenterCaptures": "Operator captures",
+    "inventoryCountReports": "Count reports",
+    "inventoryCountReportsSettings": "Count report settings"
   },
   "admin": {
     "title": "Administration",
@@ -3381,6 +3385,15 @@
       "effectiveDateHint": "To log a vial opened during a past visit. Defaults to right now.",
       "effectiveDateFuture": "The opening date cannot be in the future.",
       "opened": "New vial opened."
+    },
+    "voidPackage": {
+      "action": "Void package",
+      "title": "Void package",
+      "confirm": "This removes the package from the patient's availability; the invoice is not touched.",
+      "reason": "Reason",
+      "reasonShort": "The reason needs at least {n} characters.",
+      "submit": "Void package",
+      "done": "Package voided"
     }
   },
   "programarCitas": {
@@ -8197,6 +8210,24 @@
       "monitor": {
         "components": "Used as a component"
       }
+    },
+    "countReport": {
+      "status": {
+        "rejected": "Sender not authorized",
+        "ignored": "Not a report",
+        "failed": "Could not be read",
+        "matched": "Matches",
+        "differences": "Has differences"
+      },
+      "lineStatus": {
+        "match": "Matches",
+        "difference": "Difference",
+        "unmapped": "Unmapped",
+        "ignored": "Ignored",
+        "not_compared": "Not compared"
+      },
+      "invalidSettings": "Invalid configuration",
+      "centerUnknown": "No center matches that prefix or chat"
     }
   },
   "inventoryBackdateSettings": {
@@ -9774,5 +9805,97 @@
       "compositesHint": "{n} chosen",
       "search": "Search by name or SKU"
     }
+  },
+  "inventoryCountReports": {
+    "title": "Count reports",
+    "subtitle": "Nightly vial summary nurses send by email or WhatsApp, compared against the kardex.",
+    "from": "From",
+    "to": "To",
+    "allStatuses": "All statuses",
+    "allSources": "All sources",
+    "allCenters": "All centers",
+    "empty": "No reports in this range.",
+    "col": {
+      "clinic": "Center",
+      "source": "Source",
+      "sender": "Sender",
+      "businessDay": "Day",
+      "receivedAt": "Received",
+      "status": "Status",
+      "mention": "Mention",
+      "product": "Product",
+      "reportedUsed": "Used (reported)",
+      "systemApplied": "Used (system)",
+      "usedDifference": "Difference",
+      "lineStatus": "Status"
+    },
+    "source": {
+      "email": "Email",
+      "whatsapp": "WhatsApp"
+    },
+    "businessDay": "Business day",
+    "originalText": "Original text",
+    "subject": "Subject",
+    "noBody": "No text.",
+    "rejectionReason": "Rejection reason",
+    "error": "Error",
+    "replySentAt": "Reply sent",
+    "replyError": "Reply error",
+    "noComparison": "This report has no comparison against the kardex.",
+    "lines": "Lines",
+    "noLines": "No lines.",
+    "internalChecks": "Internal checks",
+    "checkKind": {
+      "units": "Units",
+      "open_vial_grams": "Open vial grams"
+    },
+    "expected": "expected",
+    "systemOnly": "System only",
+    "hints": "Hints",
+    "issuesCount": "{count, plural, one {# difference} other {# differences}}"
+  },
+  "inventoryCountReportsSettings": {
+    "title": "Count reports",
+    "pageHelp": "Who may send the nightly vial summary and how the system reads it, per center.",
+    "help": "Applies to emails to cuadres@ and to the center's WhatsApp chat.",
+    "none": "This center has no configuration.",
+    "subjectPrefix": "Subject prefix",
+    "subjectPrefixHint": "1 to 10 letters or digits, or empty.",
+    "subjectPrefixInvalid": "1 to 10 letters or digits, no spaces or symbols.",
+    "whatsappChatIds": "WhatsApp chats",
+    "whatsappChatIdsHint": "Chat ids ending in @g.us.",
+    "whatsappChatIdsPlaceholder": "123456789@g.us",
+    "allowedSenders": "Allowed senders",
+    "allowedSendersHint": "Emails or phone numbers that may send the report.",
+    "allowedSendersPlaceholder": "name@example.com",
+    "notifyManagers": "Notify managers",
+    "notifyManagersHint": "Off by default.",
+    "managerRecipients": "Manager emails",
+    "managerRecipientsHint": "If left empty, whoever holds the notify permission is notified instead.",
+    "managerRecipientsPlaceholder": "manager@example.com",
+    "aliases": "What staff calls it",
+    "noAliases": "No aliases yet.",
+    "pickProduct": "Search product",
+    "noDeducts": "Doesn't deduct",
+    "newAliasPlaceholder": "What staff calls it",
+    "addAlias": "Add",
+    "removeAlias": "Remove",
+    "save": "Save",
+    "saved": "Settings saved",
+    "noChanges": "No changes.",
+    "readOnly": "Read only: changing it requires the inventory.count_report.settings permission.",
+    "confirmTitle": "Save these changes?",
+    "confirmSave": "Save",
+    "field": {
+      "subjectPrefix": "Subject prefix",
+      "notifyManagers": "Notify managers",
+      "whatsappChatIds": "WhatsApp chats",
+      "allowedSenders": "Allowed senders",
+      "managerRecipients": "Manager emails",
+      "aliases": "What staff calls it"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "empty": "(empty)"
   }
 }

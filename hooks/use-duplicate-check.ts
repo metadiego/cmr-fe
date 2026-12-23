@@ -17,6 +17,7 @@ import {
   liveCheckRequest,
   shownMatches,
   splitByCenter,
+  saveBlock,
   type GuardAction,
   type MatchChoice,
   type GuardState,
@@ -81,6 +82,7 @@ const BLOCK_REASON = {
   needsChoice: "blockNeedsChoice",
   needsLink: "blockNeedsLink",
   needsReason: "blockNeedsReason",
+  elsewhere: "blockElsewhere",
   none: null,
 } as const;
 
@@ -104,9 +106,9 @@ export function useGuardSteps(
   const [state, setState] = useDialogForm<GuardState>(() => GUARD_EMPTY, open, recordKey);
   const { conflict, answers } = guardView(state, identity);
   const dispatch = (a: GuardAction) => setState((s) => guardReducer(s, a));
-  // A match in another center never blocks (owner, 22-dic-2026): it leaves the guard as `elsewhere`.
+  // The same person in another center leaves the guard as `elsewhere` and blocks: bring it (cmr-be #950).
   const { local: shown, elsewhere } = splitByCenter(shownMatches(conflict, live));
-  const block = guardBlock(shown?.matches ?? [], answers);
+  const block = saveBlock(guardBlock(shown?.matches ?? [], answers), elsewhere);
 
   return {
     /** The matches on screen (409 or live) of THIS center, or null. */

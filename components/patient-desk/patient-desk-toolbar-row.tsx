@@ -11,6 +11,7 @@ import { SelfCheckInQrButton } from "@/components/self-check-in/self-check-in-qr
 import { DeskListBubble } from "@/components/desk-lists/desk-list-bubble"
 import { NoInvoiceChip } from "@/components/patient-desk/no-invoice-chip"
 import { BookMenu } from "@/components/patient-desk/book-menu"
+import { SectionBoundary } from "@/components/kit/section-boundary"
 
 // The right-hand icon row of the patient-desk toolbar, pulled out of patient-desk.tsx (which was
 // about to clear its 600-line CEILING) to make room for the per-center visibility wiring (cmr-be
@@ -75,57 +76,73 @@ export function PatientDeskToolbarRow({
   onBookConsultation: () => void
 }) {
   return (
-    <div className="ml-auto flex flex-wrap items-center gap-2">
-      {liveLocationVisible && (
-        <LiveLocationWidget centroId={centerId} nombreServicio={serviceName} iconOnly />
-      )}
-      {freeDoctorsVisible && (
-        <MedicosLibresWidget
-          rows={consultationRows}
-          date={date}
-          centroId={centerId}
-          centroNombre={centerName}
-          inConsultation={inConsultation}
-          onSelectPatient={onSelectConsultationPatient}
-          iconOnly
-        />
-      )}
-      {nurseStatusVisible && (
-        <NurseStatusButton centro={centerId} fecha={date} onChanged={onDataRefresh} />
-      )}
-      {technicianStatusVisible && <TechnicianStatusButton centro={centerId} fecha={date} />}
-      {selfCheckInEnabled && (
-        <SelfCheckInQrButton
-          centerId={centerId}
-          centerName={centerName}
-          count={selfCheckInCount}
-          onBadgeClick={onToggleSelfCheckInFilter}
-        />
-      )}
-      {deskListsVisible &&
-        deskLists.map((l) => (
-          <DeskListBubble
-            key={l.slug}
-            list={l}
-            active={deskListFilter === l.slug}
-            onToggle={() => onToggleDeskList(l.slug)}
+    <SectionBoundary compact>
+      <div className="ml-auto flex flex-wrap items-center gap-2">
+        {liveLocationVisible && (
+          <LiveLocationWidget
+            centroId={centerId}
+            nombreServicio={serviceName}
+            iconOnly
           />
-        ))}
-      {noInvoiceChipVisible && (
-        <NoInvoiceChip count={noInvoiceCount} active={noInvoiceFilter} onToggle={onToggleNoInvoiceFilter} />
-      )}
-      {/* «Citar» is the same menu in every tab, so the toolbar does not change; in Servicios a
+        )}
+        {freeDoctorsVisible && (
+          <MedicosLibresWidget
+            rows={consultationRows}
+            date={date}
+            centroId={centerId}
+            centroNombre={centerName}
+            inConsultation={inConsultation}
+            onSelectPatient={onSelectConsultationPatient}
+            iconOnly
+          />
+        )}
+        {nurseStatusVisible && (
+          <NurseStatusButton
+            centro={centerId}
+            fecha={date}
+            onChanged={onDataRefresh}
+          />
+        )}
+        {technicianStatusVisible && (
+          <TechnicianStatusButton centro={centerId} fecha={date} />
+        )}
+        {selfCheckInEnabled && (
+          <SelfCheckInQrButton
+            centerId={centerId}
+            centerName={centerName}
+            count={selfCheckInCount}
+            onBadgeClick={onToggleSelfCheckInFilter}
+          />
+        )}
+        {deskListsVisible &&
+          deskLists.map((l) => (
+            <DeskListBubble
+              key={l.slug}
+              list={l}
+              active={deskListFilter === l.slug}
+              onToggle={() => onToggleDeskList(l.slug)}
+            />
+          ))}
+        {noInvoiceChipVisible && (
+          <NoInvoiceChip
+            count={noInvoiceCount}
+            active={noInvoiceFilter}
+            onToggle={onToggleNoInvoiceFilter}
+          />
+        )}
+        {/* «Citar» is the same menu in every tab, so the toolbar does not change; in Servicios a
           filtered service is preselected. Self-contained: also owns cmr-be #805's desk-list
           booking entries (data-driven, empty when the center has nothing bookable). */}
-      {bookMenuVisible && (
-        <BookMenu
-          center={centerId}
-          date={date}
-          onBookService={onBookService}
-          onBookConsultation={onBookConsultation}
-          onBooked={onDeskListsRefresh}
-        />
-      )}
-    </div>
+        {bookMenuVisible && (
+          <BookMenu
+            center={centerId}
+            date={date}
+            onBookService={onBookService}
+            onBookConsultation={onBookConsultation}
+            onBooked={onDeskListsRefresh}
+          />
+        )}
+      </div>
+    </SectionBoundary>
   )
 }

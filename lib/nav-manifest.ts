@@ -68,6 +68,7 @@ export const NAV_MANIFEST: NavRoute[] = [
   { path: "/inventory/recipes", labelKey: "nav.recetas" },
   { path: "/inventory/transfers", labelKey: "nav.transferencias" },
   { path: "/inventory/planning", labelKey: "nav.planificacionCompras" },
+  { path: "/inventory/count-reports", labelKey: "nav.inventoryCountReports" },
   // Precios / Servicios
   { path: "/inventory/prices", labelKey: "nav.precios" },
   { path: "/configuration/services", labelKey: "nav.servicios_config" },
@@ -92,5 +93,6 @@ export const NAV_MANIFEST: NavRoute[] = [
   { path: "/configuration/board-modules", labelKey: "nav.tableroModulos" },
   { path: "/configuration/cash-count-mode", labelKey: "nav.cashCountMode" },
   { path: "/configuration/inventory-backdate", labelKey: "nav.inventoryBackdate" },
+  { path: "/configuration/inventory-count-reports", labelKey: "nav.inventoryCountReportsSettings" },
   { path: "/configuration/sms", labelKey: "nav.smsSettings" },
 ];

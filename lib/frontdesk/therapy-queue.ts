@@ -8,15 +8,15 @@ import type {
   QueueWaitingEntry,
 } from "@/lib/api/frontdesk-queue";
 
-// El BE manda el nombre "Apellidos, Nombre" anidado en `patient.name`, garantizado por un
-// interceptor global en cualquier objeto con `patientId` — confirmado por BE para `waiting` e
-// `inTherapy` por igual (10-oct-2026).
+// The BE nests the patient ("Apellidos, Nombre") in `patient`, but it can arrive null: Caguas,
+// 22-dic-2026, a service bubble crashed the patient desk («Cannot read properties of null (reading
+// 'name')»). The queue's own flat `patientName`/`medicalRecordNumber` are the fallback, then «—».
 export function queueEntryDisplayName(e: QueueWaitingEntry | QueueInTherapyEntry): string {
-  return e.patient.name;
+  return e.patient?.name || e.patientName || "—";
 }
 
 export function queueEntryRecord(e: QueueWaitingEntry | QueueInTherapyEntry): string | null {
-  return e.patient.medicalRecordNumber;
+  return e.patient?.medicalRecordNumber ?? e.medicalRecordNumber ?? null;
 }
 
 export type PatientTurn = {
