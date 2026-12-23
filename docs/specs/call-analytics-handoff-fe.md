@@ -141,6 +141,7 @@ opcional en este PR.
 - Cerrar no envía nada.
 - No se puede saltar (dueño, 23-dic): sin X ni «Cancelar», y Esc o un clic fuera no hacen nada. Solo si un
   guardado falla aparece «Cancelar», para que un fallo de red no deje a nadie atrapado (el BE adivina el origen).
-- Sin ninguna llamada a la que apuntar (ni recibida, ni hecha, ni de hoy) no se pregunta: se guarda «No salió de una
-  llamada» solo, en segundo plano, y sale directo el resultado (dueño, 23-dic). Si ese guardado falla, el BE adivina.
+- Sin ninguna llamada a la que apuntar (ni recibida, ni hecha, ni de hoy) no se pregunta y sale directo el resultado
+  (dueño, 23-dic). No se guarda nada: la lista solo trae llamadas TERMINADAS, así que una llamada en curso mientras se
+  agenda no sale en ella, y un «No salió» guardado sería un hecho falso que le gana a la adivinanza del BE.
 - El aviso amarillo dice «Para continuar, selecciona una opción» (dueño, 23-dic).

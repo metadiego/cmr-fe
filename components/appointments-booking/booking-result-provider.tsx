@@ -3,13 +3,8 @@
 import * as React from "react";
 
 import type { BookingResult } from "@/lib/agenda/booking/booking-result";
-import { getMyCallsToday, putBookingSource } from "@/lib/api/booking-sources";
-import {
-  bookingSourceTargets,
-  noCallsToday,
-  saveBookingSource,
-  type MyCallsToday,
-} from "@/lib/comunicaciones/booking-source";
+import { getMyCallsToday } from "@/lib/api/booking-sources";
+import { bookingSourceTargets, noCallsToday, type MyCallsToday } from "@/lib/comunicaciones/booking-source";
 import { BookingResultDialog } from "./booking-result-dialog";
 import { BookingSourceDialog } from "./booking-source-dialog";
 
@@ -21,8 +16,9 @@ import { BookingSourceDialog } from "./booking-source-dialog";
 // dialog follows when it closes (saved or dismissed). Otherwise, on a failed read, or when the read takes
 // longer than ASK_WAIT_MS, the result shows straight away with no question: the BE then guesses the
 // source, so nothing is lost and the result is never held up for long.
-// With no call at all to point at, «No salió de una llamada» is the only answer: it is saved in the
-// background and the question is skipped (owner, 23-dec). If that save fails, the BE guesses instead.
+// With no call at all to point at, the question is skipped (owner, 23-dec) and NOTHING is saved: the list
+// holds finished calls only, so a call still in progress while booking is missing from it, and a saved
+// «No salió» would be a false fact that beats the BE's own guess once that call ends.
 
 /** The longest the result dialog waits for «ask?» before showing without the question. */
 const ASK_WAIT_MS = 3000;
@@ -46,12 +42,7 @@ function sourceQuestion(r: BookingResult): Promise<SourceQuestion | null> {
   const read = getMyCallsToday(r.patient.id).then(
     (calls) => {
       if (!calls.ask) return null;
-      if (noCallsToday(calls)) {
-        void saveBookingSource(ids, { callId: null, choice: "none" }, (id, b) => putBookingSource(id, b, centerId)).catch(
-          () => undefined,
-        );
-        return null;
-      }
+      if (noCallsToday(calls)) return null;
       return { calls, appointmentIds: ids, patientName: r.patient.name, centerId };
     },
     () => null,

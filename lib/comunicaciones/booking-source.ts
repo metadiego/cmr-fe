@@ -54,8 +54,8 @@ export function sourceOptions(calls: MyCallsToday): { lastReceived: boolean; las
 
 /** The request body for a pick, or null when the pick points at a call the list no longer has. */
 /**
- * No call to point at (none received, none made, none today): the only answer is «No salió de una
- * llamada», so it is saved on its own and the question is not shown (owner, 23-dec).
+ * No call to point at (none received, none made, none today): the question is not shown (owner, 23-dec).
+ * Nothing is saved either: the list holds finished calls only, so a call still going on is not in it.
  */
 export function noCallsToday(calls: MyCallsToday): boolean {
   return !calls.lastReceived && !calls.lastMade && calls.today.length === 0;
