@@ -103,7 +103,8 @@ export function DuplicateGuardPanel({
   centerId,
   onBrought,
 }: {
-  /** Matches in another center (owner, 22-dic-2026): an amber line with «Traer de …», never a block. */
+  /** The same person in another center (owner, 22-dic-2026): an amber line, with «Traer de …» when
+   *  `onBrought` is given (a create: on an edit the record is already here). */
   elsewhere?: readonly DuplicateMatch[]
   centerId?: string
   onBrought?: (patientId: string) => Promise<void>
@@ -130,22 +131,20 @@ export function DuplicateGuardPanel({
     () => (wantsRelations ? listRelationTypes() : Promise.resolve(null)),
     [wantsRelations]
   )
-  const others = onBrought ? (
+  const others = (
     <OtherCenterMatches
       matches={elsewhere}
       centerId={centerId}
       onBrought={onBrought}
     />
-  ) : null
+  )
   // Alone, the other-center line is the anchor of the footer's «Ver coincidencias».
   if (!shown || !matches.length)
-    return others && elsewhere.length ? (
+    return elsewhere.length ? (
       <div id={PANEL_ID} className="scroll-mt-4">
         {others}
       </div>
-    ) : (
-      others
-    )
+    ) : null
   const relations =
     relState.kind === "ok" && relState.data
       ? activeRelations(relState.data)

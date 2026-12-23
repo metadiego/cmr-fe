@@ -34,6 +34,9 @@ export interface DuplicateMatch {
   centerName: string | null
   /** True when that center is not the one being written. */
   otherCenter: boolean
+  /** On an edit: the match is this same patient's chart in another center and does not refuse the save
+   *  (cmr-be docs/specs/traslado-posible-misma-persona.md). Absent on an older BE = it refuses. */
+  allowsEdit?: boolean
 }
 
 /** The form fields being typed, with the patient body's v2 names. Blank = omitted. `patientId` = the

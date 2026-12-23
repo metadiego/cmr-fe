@@ -34,6 +34,8 @@ export function transferBlock(
 ): TransferBlock {
   const c = sim?.conflict
   if (!sim || !c) return null
+  // A chart that may be this person is asked about on Confirmar (same-person-question.ts), never a block.
+  if (c.code === "PATIENT_POSSIBLE_SAME_PERSON_IN_CENTER") return null
   const center = sim.destination.name
   const charts = c.charts ?? []
   if (c.code === "PATIENT_DUPLICATE_CHARTS_IN_CENTER")

@@ -9,11 +9,21 @@ import type { ApiWarning } from "./types"
 export type CenterTransferConflictCode =
   | "PATIENT_RECORD_HELD_IN_CENTER"
   | "PATIENT_DUPLICATE_CHARTS_IN_CENTER"
+  | "PATIENT_POSSIBLE_SAME_PERSON_IN_CENTER"
 
 export type CenterTransferChartRef = {
   id: string
   name?: string | null
   medicalRecordNumber?: string | null
+  record?: string | null
+  /** Since cmr-be docs/specs/traslado-posible-misma-persona.md; an older BE leaves it out. */
+  dateOfBirth?: string | null
+}
+
+/** The user's answer about the destination charts that may be this person. Sent only after the BE asked. */
+export type SamePersonDecision = {
+  samePersonId?: string
+  otherPersonIds?: string[]
 }
 
 // Copied from the real v2 response (cmr-be #806, prod 2-dec-2026): the record is `medicalRecordNumber`.
@@ -101,7 +111,7 @@ export type CenterTransferHop = {
 export type CenterTransferBody = {
   centerId: string
   items?: { packageId: string; sessions: number }[]
-}
+} & SamePersonDecision
 
 export function simulateCenterTransfer(
   patientId: string,
@@ -143,11 +153,15 @@ export async function listCenterTransfers(
 /** The destination accepts a pending move (invoice.transfer.accept in the DESTINATION center). */
 export function acceptCenterTransfer(
   moveId: string,
-  tenant?: string
+  tenant?: string,
+  decision?: SamePersonDecision
 ): Promise<CenterTransferResult> {
   return apiFetch<CenterTransferResult>(
     `/patients/center-transfers/${encodeURIComponent(moveId)}/accept`,
-    { method: "POST" },
+    {
+      method: "POST",
+      ...(decision ? { body: JSON.stringify(decision) } : {}),
+    },
     tenant
   )
 }
