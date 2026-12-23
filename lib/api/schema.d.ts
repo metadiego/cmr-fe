@@ -3277,6 +3277,178 @@ export interface paths {
         patch: operations["CorreccionDeEntregadasController_corregir[7]_v2"];
         trace?: never;
     };
+    "/api/v1/facturas/paquetes/legado/devoluciones/sincronizar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Make the legacy-imported packages of a center's invoices reflect their active refunds (dry run unless apply=true).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/paquetes/legado/devoluciones/sincronizar`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     A refund of a replicated legacy invoice never reached the packages the importer created from it (they carry no invoice line). Recomputes refunded sessions and status from the active refunds; what a manager refunded by hand stays. No window: the refund already happened.
+         */
+        post: operations["LegacyPackageCorrectionController_syncRefunds[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/paquetes/legado/refunds/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Make the legacy-imported packages of a center's invoices reflect their active refunds (dry run unless apply=true).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/paquetes/legado/refunds/sync`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     A refund of a replicated legacy invoice never reached the packages the importer created from it (they carry no invoice line). Recomputes refunded sessions and status from the active refunds; what a manager refunded by hand stays. No window: the refund already happened.
+         */
+        post: operations["LegacyPackageCorrectionController_syncRefunds[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/packages/legacy/devoluciones/sincronizar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Make the legacy-imported packages of a center's invoices reflect their active refunds (dry run unless apply=true).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/packages/legacy/devoluciones/sincronizar`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     A refund of a replicated legacy invoice never reached the packages the importer created from it (they carry no invoice line). Recomputes refunded sessions and status from the active refunds; what a manager refunded by hand stays. No window: the refund already happened.
+         */
+        post: operations["LegacyPackageCorrectionController_syncRefunds[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/packages/legacy/refunds/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Make the legacy-imported packages of a center's invoices reflect their active refunds (dry run unless apply=true).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/packages/legacy/refunds/sync`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     A refund of a replicated legacy invoice never reached the packages the importer created from it (they carry no invoice line). Recomputes refunded sessions and status from the active refunds; what a manager refunded by hand stays. No window: the refund already happened.
+         */
+        post: operations["LegacyPackageCorrectionController_syncRefunds[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/paquetes/legado/devoluciones/sincronizar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Make the legacy-imported packages of a center's invoices reflect their active refunds (dry run unless apply=true).
+         * @description A refund of a replicated legacy invoice never reached the packages the importer created from it (they carry no invoice line). Recomputes refunded sessions and status from the active refunds; what a manager refunded by hand stays. No window: the refund already happened.
+         */
+        post: operations["LegacyPackageCorrectionController_syncRefunds[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/paquetes/legado/refunds/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Make the legacy-imported packages of a center's invoices reflect their active refunds (dry run unless apply=true).
+         * @description A refund of a replicated legacy invoice never reached the packages the importer created from it (they carry no invoice line). Recomputes refunded sessions and status from the active refunds; what a manager refunded by hand stays. No window: the refund already happened.
+         */
+        post: operations["LegacyPackageCorrectionController_syncRefunds[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/packages/legacy/devoluciones/sincronizar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Make the legacy-imported packages of a center's invoices reflect their active refunds (dry run unless apply=true).
+         * @description A refund of a replicated legacy invoice never reached the packages the importer created from it (they carry no invoice line). Recomputes refunded sessions and status from the active refunds; what a manager refunded by hand stays. No window: the refund already happened.
+         */
+        post: operations["LegacyPackageCorrectionController_syncRefunds[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/packages/legacy/refunds/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Make the legacy-imported packages of a center's invoices reflect their active refunds (dry run unless apply=true).
+         * @description A refund of a replicated legacy invoice never reached the packages the importer created from it (they carry no invoice line). Recomputes refunded sessions and status from the active refunds; what a manager refunded by hand stays. No window: the refund already happened.
+         */
+        post: operations["LegacyPackageCorrectionController_syncRefunds[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/facturas/paquetes/legado/ventana": {
         parameters: {
             query?: never;
@@ -17787,6 +17959,310 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/facturas/{id}/devoluciones/{devolucionId}/total/simular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Desde el TOTAL: se escribe la cifra final y el sistema calcula hacia atrás el monto y el impuesto de cada línea (prorrateados en proporción a lo que cada una devuelve hoy, cantidades intactas) y reescala los reembolsos; devuelve el reparto (montoAnterior → monto por línea, reembolsos) y la simulación completa de la edición. Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. No escribe nada. / From the final total: the prorated split and its dry run.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/{id}/devoluciones/{devolucionId}/total/simular`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["RefundRepairController_simulateTotal[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/{id}/refunds/{devolucionId}/total/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Desde el TOTAL: se escribe la cifra final y el sistema calcula hacia atrás el monto y el impuesto de cada línea (prorrateados en proporción a lo que cada una devuelve hoy, cantidades intactas) y reescala los reembolsos; devuelve el reparto (montoAnterior → monto por línea, reembolsos) y la simulación completa de la edición. Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. No escribe nada. / From the final total: the prorated split and its dry run.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/{id}/refunds/{devolucionId}/total/simulate`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["RefundRepairController_simulateTotal[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{id}/devoluciones/{devolucionId}/total/simular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Desde el TOTAL: se escribe la cifra final y el sistema calcula hacia atrás el monto y el impuesto de cada línea (prorrateados en proporción a lo que cada una devuelve hoy, cantidades intactas) y reescala los reembolsos; devuelve el reparto (montoAnterior → monto por línea, reembolsos) y la simulación completa de la edición. Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. No escribe nada. / From the final total: the prorated split and its dry run.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/{id}/devoluciones/{devolucionId}/total/simular`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["RefundRepairController_simulateTotal[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{id}/refunds/{devolucionId}/total/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Desde el TOTAL: se escribe la cifra final y el sistema calcula hacia atrás el monto y el impuesto de cada línea (prorrateados en proporción a lo que cada una devuelve hoy, cantidades intactas) y reescala los reembolsos; devuelve el reparto (montoAnterior → monto por línea, reembolsos) y la simulación completa de la edición. Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. No escribe nada. / From the final total: the prorated split and its dry run.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/{id}/refunds/{devolucionId}/total/simulate`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["RefundRepairController_simulateTotal[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/{id}/devoluciones/{devolucionId}/total/simular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Desde el TOTAL: se escribe la cifra final y el sistema calcula hacia atrás el monto y el impuesto de cada línea (prorrateados en proporción a lo que cada una devuelve hoy, cantidades intactas) y reescala los reembolsos; devuelve el reparto (montoAnterior → monto por línea, reembolsos) y la simulación completa de la edición. Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. No escribe nada. / From the final total: the prorated split and its dry run. */
+        post: operations["RefundRepairController_simulateTotal[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/{id}/refunds/{devolucionId}/total/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Desde el TOTAL: se escribe la cifra final y el sistema calcula hacia atrás el monto y el impuesto de cada línea (prorrateados en proporción a lo que cada una devuelve hoy, cantidades intactas) y reescala los reembolsos; devuelve el reparto (montoAnterior → monto por línea, reembolsos) y la simulación completa de la edición. Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. No escribe nada. / From the final total: the prorated split and its dry run. */
+        post: operations["RefundRepairController_simulateTotal[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/{id}/devoluciones/{devolucionId}/total/simular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Desde el TOTAL: se escribe la cifra final y el sistema calcula hacia atrás el monto y el impuesto de cada línea (prorrateados en proporción a lo que cada una devuelve hoy, cantidades intactas) y reescala los reembolsos; devuelve el reparto (montoAnterior → monto por línea, reembolsos) y la simulación completa de la edición. Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. No escribe nada. / From the final total: the prorated split and its dry run. */
+        post: operations["RefundRepairController_simulateTotal[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/{id}/refunds/{devolucionId}/total/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Desde el TOTAL: se escribe la cifra final y el sistema calcula hacia atrás el monto y el impuesto de cada línea (prorrateados en proporción a lo que cada una devuelve hoy, cantidades intactas) y reescala los reembolsos; devuelve el reparto (montoAnterior → monto por línea, reembolsos) y la simulación completa de la edición. Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. No escribe nada. / From the final total: the prorated split and its dry run. */
+        post: operations["RefundRepairController_simulateTotal[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/{id}/devoluciones/{devolucionId}/total": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Desde el TOTAL: aplica el reparto de …/total/simular por el mismo camino que la edición por líneas (misma confirmación 428 X-Confirm-Action: refund.edit, mismas reglas del centro, una transacción, registro de cambios con el motivo). Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. / Sets a refund final total: prorates the lines and applies the edit.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/{id}/devoluciones/{devolucionId}/total`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["RefundRepairController_setTotal[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/facturas/{id}/refunds/{devolucionId}/total": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Desde el TOTAL: aplica el reparto de …/total/simular por el mismo camino que la edición por líneas (misma confirmación 428 X-Confirm-Action: refund.edit, mismas reglas del centro, una transacción, registro de cambios con el motivo). Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. / Sets a refund final total: prorates the lines and applies the edit.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/facturas/{id}/refunds/{devolucionId}/total`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["RefundRepairController_setTotal[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{id}/devoluciones/{devolucionId}/total": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Desde el TOTAL: aplica el reparto de …/total/simular por el mismo camino que la edición por líneas (misma confirmación 428 X-Confirm-Action: refund.edit, mismas reglas del centro, una transacción, registro de cambios con el motivo). Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. / Sets a refund final total: prorates the lines and applies the edit.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/{id}/devoluciones/{devolucionId}/total`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["RefundRepairController_setTotal[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{id}/refunds/{devolucionId}/total": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Desde el TOTAL: aplica el reparto de …/total/simular por el mismo camino que la edición por líneas (misma confirmación 428 X-Confirm-Action: refund.edit, mismas reglas del centro, una transacción, registro de cambios con el motivo). Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. / Sets a refund final total: prorates the lines and applies the edit.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/invoices/{id}/refunds/{devolucionId}/total`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["RefundRepairController_setTotal[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/{id}/devoluciones/{devolucionId}/total": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Desde el TOTAL: aplica el reparto de …/total/simular por el mismo camino que la edición por líneas (misma confirmación 428 X-Confirm-Action: refund.edit, mismas reglas del centro, una transacción, registro de cambios con el motivo). Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. / Sets a refund final total: prorates the lines and applies the edit. */
+        put: operations["RefundRepairController_setTotal[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/facturas/{id}/refunds/{devolucionId}/total": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Desde el TOTAL: aplica el reparto de …/total/simular por el mismo camino que la edición por líneas (misma confirmación 428 X-Confirm-Action: refund.edit, mismas reglas del centro, una transacción, registro de cambios con el motivo). Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. / Sets a refund final total: prorates the lines and applies the edit. */
+        put: operations["RefundRepairController_setTotal[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/{id}/devoluciones/{devolucionId}/total": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Desde el TOTAL: aplica el reparto de …/total/simular por el mismo camino que la edición por líneas (misma confirmación 428 X-Confirm-Action: refund.edit, mismas reglas del centro, una transacción, registro de cambios con el motivo). Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. / Sets a refund final total: prorates the lines and applies the edit. */
+        put: operations["RefundRepairController_setTotal[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/invoices/{id}/refunds/{devolucionId}/total": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Desde el TOTAL: aplica el reparto de …/total/simular por el mismo camino que la edición por líneas (misma confirmación 428 X-Confirm-Action: refund.edit, mismas reglas del centro, una transacción, registro de cambios con el motivo). Nunca más de lo pagado (400 REFUND_TOTAL_EXCEEDS_PAID); motivo obligatorio. / Sets a refund final total: prorates the lines and applies the edit. */
+        put: operations["RefundRepairController_setTotal[7]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/facturas/{id}/items/{itemId}/agregar-componente": {
         parameters: {
             query?: never;
@@ -21091,7 +21567,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/duplicate-check`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         *     Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. A match in ANOTHER center (otherCenter: true) is listed but never refuses the save: it is the same person with a chart in the other location (owner, 22-dic-2026); the screen offers transfer-to-center. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
          */
         post: operations["DuplicateGuardController_check[0]_v1"];
         delete?: never;
@@ -21114,7 +21590,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/verificar-duplicado`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         *     Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. A match in ANOTHER center (otherCenter: true) is listed but never refuses the save: it is the same person with a chart in the other location (owner, 22-dic-2026); the screen offers transfer-to-center. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
          */
         post: operations["DuplicateGuardController_check[1]_v1"];
         delete?: never;
@@ -21137,7 +21613,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/duplicate-check`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         *     Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. A match in ANOTHER center (otherCenter: true) is listed but never refuses the save: it is the same person with a chart in the other location (owner, 22-dic-2026); the screen offers transfer-to-center. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
          */
         post: operations["DuplicateGuardController_check[2]_v1"];
         delete?: never;
@@ -21160,7 +21636,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/verificar-duplicado`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         *     Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. A match in ANOTHER center (otherCenter: true) is listed but never refuses the save: it is the same person with a chart in the other location (owner, 22-dic-2026); the screen offers transfer-to-center. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
          */
         post: operations["DuplicateGuardController_check[3]_v1"];
         delete?: never;
@@ -21180,7 +21656,7 @@ export interface paths {
         put?: never;
         /**
          * Existing patients of EVERY center the typed patient may duplicate, judged for ONE center (nothing is saved).
-         * @description Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         * @description Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. A match in ANOTHER center (otherCenter: true) is listed but never refuses the save: it is the same person with a chart in the other location (owner, 22-dic-2026); the screen offers transfer-to-center. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
          */
         post: operations["DuplicateGuardController_check[4]_v2"];
         delete?: never;
@@ -21200,7 +21676,7 @@ export interface paths {
         put?: never;
         /**
          * Existing patients of EVERY center the typed patient may duplicate, judged for ONE center (nothing is saved).
-         * @description Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         * @description Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. A match in ANOTHER center (otherCenter: true) is listed but never refuses the save: it is the same person with a chart in the other location (owner, 22-dic-2026); the screen offers transfer-to-center. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
          */
         post: operations["DuplicateGuardController_check[5]_v2"];
         delete?: never;
@@ -21220,7 +21696,7 @@ export interface paths {
         put?: never;
         /**
          * Existing patients of EVERY center the typed patient may duplicate, judged for ONE center (nothing is saved).
-         * @description Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         * @description Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. A match in ANOTHER center (otherCenter: true) is listed but never refuses the save: it is the same person with a chart in the other location (owner, 22-dic-2026); the screen offers transfer-to-center. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
          */
         post: operations["DuplicateGuardController_check[6]_v2"];
         delete?: never;
@@ -21240,7 +21716,7 @@ export interface paths {
         put?: never;
         /**
          * Existing patients of EVERY center the typed patient may duplicate, judged for ONE center (nothing is saved).
-         * @description Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
+         * @description Returns { matches: [{ id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, rule, strength, centerId, centerName, otherCenter }], total }. Matches come from every center; otherCenter = the match is in a center other than the one being written; a match in a center the caller cannot read (patients.read) has firstName, lastName, medicalRecordNumber and dateOfBirth null. rule = same-person (same name AND same phone, birth dates not known to differ: the patient already exists; the save is refused, open the existing patient) | same-name-and-birth-date (exact full name and same birth date, whatever the phones: refused the same way) | needs-family-link (similar name on the same phone, or the same name with a JR/SR suffix or a different known birth date: saved only with a familyLinks entry to that patient) | warn-phone (same phone, another name: saved only with a familyLinks entry or a duplicateReasons entry for that patient). Any other name match on a different phone is another person and never appears. A match in ANOTHER center (otherCenter: true) is listed but never refuses the save: it is the same person with a chart in the other location (owner, 22-dic-2026); the screen offers transfer-to-center. Matches come strictest first (rule, then name strength, then id), at most 10; `total` counts them all. The center being written: the edited patient's (`patientId`, 404 when not readable); else `centerIds`, which must leave exactly one center the caller reads with patients.read (403 when it names none the caller reads, 400 TENANT_REQUIRED when it leaves several); else the session center. An admin with neither gets 400 TENANT_REQUIRED (never every center).
          */
         post: operations["DuplicateGuardController_check[7]_v2"];
         delete?: never;
@@ -60877,7 +61353,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * «Sesión n/m» typed on a printed format ALWAYS corrects the package the visit consumes: n−1 delivered before this visit (plus this visit if it is attended and consumes it, plus later attended visits) and m in total. Legacy-loaded or billed here, no correction window, recorded under the signed-in person (or the person an API key acts for) with an automatic reason, in the change log and undoable from it. A visit with no package corrects the patient oldest ACTIVE package of the format product, else the service product, else the billing group; a legacy-only patient on a service that allows it gets one created. Refused only for an invalid number (invalid_number) or unsafe arithmetic (unsafe: exceeds_total | package_closed; below_recorded). Never blocks printing: 200 with applied=false and the reason. dryRun=true previews it for the confirmation.
+         * «Sesión n/m» typed on a printed format ALWAYS corrects the package the visit consumes: n−1 delivered before this visit (plus this visit if it is attended and consumes it, plus later attended visits) and m in total. Legacy-loaded packages always, no correction window; a package born from an invoice of this system only when the center switches it on (preference frontdesk.sessionNumberCorrectsInvoicePackages, off by default: it answers invoice_package and changes nothing), recorded under the signed-in person (or the person an API key acts for) with an automatic reason, in the change log and undoable from it. A visit with no package corrects the patient oldest ACTIVE package of the format product, else the service product, else the billing group; a legacy-only patient on a service that allows it gets one created. Refused only for an invalid number (invalid_number), an invoice package with the switch off (invoice_package) or unsafe arithmetic (unsafe: exceeds_total | package_closed; below_recorded). Never blocks printing: 200 with applied=false and the reason. dryRun=true previews it for the confirmation.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sesiones/{id}/numero-legado`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -60898,7 +61374,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * «Sesión n/m» typed on a printed format ALWAYS corrects the package the visit consumes: n−1 delivered before this visit (plus this visit if it is attended and consumes it, plus later attended visits) and m in total. Legacy-loaded or billed here, no correction window, recorded under the signed-in person (or the person an API key acts for) with an automatic reason, in the change log and undoable from it. A visit with no package corrects the patient oldest ACTIVE package of the format product, else the service product, else the billing group; a legacy-only patient on a service that allows it gets one created. Refused only for an invalid number (invalid_number) or unsafe arithmetic (unsafe: exceeds_total | package_closed; below_recorded). Never blocks printing: 200 with applied=false and the reason. dryRun=true previews it for the confirmation.
+         * «Sesión n/m» typed on a printed format ALWAYS corrects the package the visit consumes: n−1 delivered before this visit (plus this visit if it is attended and consumes it, plus later attended visits) and m in total. Legacy-loaded packages always, no correction window; a package born from an invoice of this system only when the center switches it on (preference frontdesk.sessionNumberCorrectsInvoicePackages, off by default: it answers invoice_package and changes nothing), recorded under the signed-in person (or the person an API key acts for) with an automatic reason, in the change log and undoable from it. A visit with no package corrects the patient oldest ACTIVE package of the format product, else the service product, else the billing group; a legacy-only patient on a service that allows it gets one created. Refused only for an invalid number (invalid_number), an invoice package with the switch off (invoice_package) or unsafe arithmetic (unsafe: exceeds_total | package_closed; below_recorded). Never blocks printing: 200 with applied=false and the reason. dryRun=true previews it for the confirmation.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/sessions/{id}/legacy-number`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -60918,7 +61394,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** «Sesión n/m» typed on a printed format ALWAYS corrects the package the visit consumes: n−1 delivered before this visit (plus this visit if it is attended and consumes it, plus later attended visits) and m in total. Legacy-loaded or billed here, no correction window, recorded under the signed-in person (or the person an API key acts for) with an automatic reason, in the change log and undoable from it. A visit with no package corrects the patient oldest ACTIVE package of the format product, else the service product, else the billing group; a legacy-only patient on a service that allows it gets one created. Refused only for an invalid number (invalid_number) or unsafe arithmetic (unsafe: exceeds_total | package_closed; below_recorded). Never blocks printing: 200 with applied=false and the reason. dryRun=true previews it for the confirmation. */
+        /** «Sesión n/m» typed on a printed format ALWAYS corrects the package the visit consumes: n−1 delivered before this visit (plus this visit if it is attended and consumes it, plus later attended visits) and m in total. Legacy-loaded packages always, no correction window; a package born from an invoice of this system only when the center switches it on (preference frontdesk.sessionNumberCorrectsInvoicePackages, off by default: it answers invoice_package and changes nothing), recorded under the signed-in person (or the person an API key acts for) with an automatic reason, in the change log and undoable from it. A visit with no package corrects the patient oldest ACTIVE package of the format product, else the service product, else the billing group; a legacy-only patient on a service that allows it gets one created. Refused only for an invalid number (invalid_number), an invoice package with the switch off (invoice_package) or unsafe arithmetic (unsafe: exceeds_total | package_closed; below_recorded). Never blocks printing: 200 with applied=false and the reason. dryRun=true previews it for the confirmation. */
         post: operations["SessionSheetController_legacyNumber[2]_v2"];
         delete?: never;
         options?: never;
@@ -60935,7 +61411,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** «Sesión n/m» typed on a printed format ALWAYS corrects the package the visit consumes: n−1 delivered before this visit (plus this visit if it is attended and consumes it, plus later attended visits) and m in total. Legacy-loaded or billed here, no correction window, recorded under the signed-in person (or the person an API key acts for) with an automatic reason, in the change log and undoable from it. A visit with no package corrects the patient oldest ACTIVE package of the format product, else the service product, else the billing group; a legacy-only patient on a service that allows it gets one created. Refused only for an invalid number (invalid_number) or unsafe arithmetic (unsafe: exceeds_total | package_closed; below_recorded). Never blocks printing: 200 with applied=false and the reason. dryRun=true previews it for the confirmation. */
+        /** «Sesión n/m» typed on a printed format ALWAYS corrects the package the visit consumes: n−1 delivered before this visit (plus this visit if it is attended and consumes it, plus later attended visits) and m in total. Legacy-loaded packages always, no correction window; a package born from an invoice of this system only when the center switches it on (preference frontdesk.sessionNumberCorrectsInvoicePackages, off by default: it answers invoice_package and changes nothing), recorded under the signed-in person (or the person an API key acts for) with an automatic reason, in the change log and undoable from it. A visit with no package corrects the patient oldest ACTIVE package of the format product, else the service product, else the billing group; a legacy-only patient on a service that allows it gets one created. Refused only for an invalid number (invalid_number), an invoice package with the switch off (invoice_package) or unsafe arithmetic (unsafe: exceeds_total | package_closed; below_recorded). Never blocks printing: 200 with applied=false and the reason. dryRun=true previews it for the confirmation. */
         post: operations["SessionSheetController_legacyNumber[3]_v2"];
         delete?: never;
         options?: never;
@@ -61409,6 +61885,94 @@ export interface paths {
         head?: never;
         /** Correct a booked visit that was not attended yet, without deleting it: each value goes through the service board's cell (same validation, history, change log with undo and realtime). Returns the session and the slot warnings of its day (warn, never block). 409 if attended (repair) or cancelled; 400 for a column the board does not offer or a value outside a select's options. */
         patch: operations["BookedSessionEditController_save[3]_v2"];
+        trace?: never;
+    };
+    "/api/v1/frontdesk/barra": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Elementos de la barra del mostrador y si cada centro los muestra (todos los del registro, con su labelKey; managedBy = otra ruta los gobierna). Los centros donde leo frontdesk; centerIds acota. / Patient-desk toolbar items and their visibility per center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/barra`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["PatientDeskToolbarController_get[0]_v1"];
+        /**
+         * Muestra u oculta elementos de la barra del mostrador en UN centro (centerIds[0] o el de la sesión); fusiona la capa del centro y devuelve lo anterior para revertir. / Shows or hides patient-desk toolbar items in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/barra`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["PatientDeskToolbarController_set[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/frontdesk/toolbar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Elementos de la barra del mostrador y si cada centro los muestra (todos los del registro, con su labelKey; managedBy = otra ruta los gobierna). Los centros donde leo frontdesk; centerIds acota. / Patient-desk toolbar items and their visibility per center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/toolbar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["PatientDeskToolbarController_get[1]_v1"];
+        /**
+         * Muestra u oculta elementos de la barra del mostrador en UN centro (centerIds[0] o el de la sesión); fusiona la capa del centro y devuelve lo anterior para revertir. / Shows or hides patient-desk toolbar items in one center.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/toolbar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["PatientDeskToolbarController_set[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/frontdesk/barra": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Elementos de la barra del mostrador y si cada centro los muestra (todos los del registro, con su labelKey; managedBy = otra ruta los gobierna). Los centros donde leo frontdesk; centerIds acota. / Patient-desk toolbar items and their visibility per center. */
+        get: operations["PatientDeskToolbarController_get[2]_v2"];
+        /** Muestra u oculta elementos de la barra del mostrador en UN centro (centerIds[0] o el de la sesión); fusiona la capa del centro y devuelve lo anterior para revertir. / Shows or hides patient-desk toolbar items in one center. */
+        put: operations["PatientDeskToolbarController_set[2]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/frontdesk/toolbar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Elementos de la barra del mostrador y si cada centro los muestra (todos los del registro, con su labelKey; managedBy = otra ruta los gobierna). Los centros donde leo frontdesk; centerIds acota. / Patient-desk toolbar items and their visibility per center. */
+        get: operations["PatientDeskToolbarController_get[3]_v2"];
+        /** Muestra u oculta elementos de la barra del mostrador en UN centro (centerIds[0] o el de la sesión); fusiona la capa del centro y devuelve lo anterior para revertir. / Shows or hides patient-desk toolbar items in one center. */
+        put: operations["PatientDeskToolbarController_set[3]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/recursos": {
@@ -64803,7 +65367,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read.
+         * One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to k, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/motor/comparaciones/{id}/diferencias`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -64824,7 +65388,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read.
+         * One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to k, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/recursos/motor/comparisons/{id}/differences`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -64845,7 +65409,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read.
+         * One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to k, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/engine/comparaciones/{id}/diferencias`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -64866,7 +65430,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read.
+         * One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to k, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/resources/engine/comparisons/{id}/differences`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -64886,7 +65450,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read. */
+        /** One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to k, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read. */
         get: operations["AvailabilityEngineController_comparisonDifferences[4]_v2"];
         put?: never;
         post?: never;
@@ -64903,7 +65467,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read. */
+        /** One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to k, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read. */
         get: operations["AvailabilityEngineController_comparisonDifferences[5]_v2"];
         put?: never;
         post?: never;
@@ -64920,7 +65484,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read. */
+        /** One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to k, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read. */
         get: operations["AvailabilityEngineController_comparisonDifferences[6]_v2"];
         put?: never;
         post?: never;
@@ -64937,7 +65501,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to i, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read. */
+        /** One page of the differences of a run (paginated { data, total, page, limit }; limit up to 200, default 50), filtered by expectedKind (a to k, or surprise = none), decidedBy and serviceId. 404 for a run of a center the caller does not read. */
         get: operations["AvailabilityEngineController_comparisonDifferences[7]_v2"];
         put?: never;
         post?: never;
@@ -69203,7 +69767,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/callcenter/llamadas/completar": {
+    "/api/v1/callcenter/llamadas/reconstruir": {
         parameters: {
             query?: never;
             header?: never;
@@ -69213,20 +69777,20 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Complete stored calls with channel, operator and patient (same rules as the ingest).
+         * Rebuild the journeys (line, channel, who handled it, outcome, patient, appointment) of a range of days from the stored facts.
          * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/llamadas/completar`, que devuelve lo mismo con los nombres en inglés.
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/llamadas/reconstruir`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Fills only what is empty, oldest first, `limit` per run. Returns `next`: send it as `after` to continue; null means done.
+         *     Runs the one derivation over the calls of `from`..`to` (call center days, at most 93), one day at a time. Idempotent: the same facts give the same journeys. Use it after a rule or a line changed, or to build the history once. Never changes a call (facts), only call_journeys and call_journey_legs.
          */
-        post: operations["CallcenterController_completeCalls[0]_v1"];
+        post: operations["CallcenterController_rebuildCalls[0]_v1"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/callcenter/calls/complete": {
+    "/api/v1/callcenter/calls/rebuild": {
         parameters: {
             query?: never;
             header?: never;
@@ -69236,20 +69800,20 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Complete stored calls with channel, operator and patient (same rules as the ingest).
+         * Rebuild the journeys (line, channel, who handled it, outcome, patient, appointment) of a range of days from the stored facts.
          * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/calls/complete`, que devuelve lo mismo con los nombres en inglés.
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/calls/rebuild`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Fills only what is empty, oldest first, `limit` per run. Returns `next`: send it as `after` to continue; null means done.
+         *     Runs the one derivation over the calls of `from`..`to` (call center days, at most 93), one day at a time. Idempotent: the same facts give the same journeys. Use it after a rule or a line changed, or to build the history once. Never changes a call (facts), only call_journeys and call_journey_legs.
          */
-        post: operations["CallcenterController_completeCalls[1]_v1"];
+        post: operations["CallcenterController_rebuildCalls[1]_v1"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v2/callcenter/llamadas/completar": {
+    "/api/v2/callcenter/llamadas/reconstruir": {
         parameters: {
             query?: never;
             header?: never;
@@ -69259,17 +69823,17 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Complete stored calls with channel, operator and patient (same rules as the ingest).
-         * @description Fills only what is empty, oldest first, `limit` per run. Returns `next`: send it as `after` to continue; null means done.
+         * Rebuild the journeys (line, channel, who handled it, outcome, patient, appointment) of a range of days from the stored facts.
+         * @description Runs the one derivation over the calls of `from`..`to` (call center days, at most 93), one day at a time. Idempotent: the same facts give the same journeys. Use it after a rule or a line changed, or to build the history once. Never changes a call (facts), only call_journeys and call_journey_legs.
          */
-        post: operations["CallcenterController_completeCalls[2]_v2"];
+        post: operations["CallcenterController_rebuildCalls[2]_v2"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v2/callcenter/calls/complete": {
+    "/api/v2/callcenter/calls/rebuild": {
         parameters: {
             query?: never;
             header?: never;
@@ -69279,10 +69843,96 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Complete stored calls with channel, operator and patient (same rules as the ingest).
-         * @description Fills only what is empty, oldest first, `limit` per run. Returns `next`: send it as `after` to continue; null means done.
+         * Rebuild the journeys (line, channel, who handled it, outcome, patient, appointment) of a range of days from the stored facts.
+         * @description Runs the one derivation over the calls of `from`..`to` (call center days, at most 93), one day at a time. Idempotent: the same facts give the same journeys. Use it after a rule or a line changed, or to build the history once. Never changes a call (facts), only call_journeys and call_journey_legs.
          */
-        post: operations["CallcenterController_completeCalls[3]_v2"];
+        post: operations["CallcenterController_rebuildCalls[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/llamadas/sin-trayecto": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recent calls with no journey: what the repair job could not rebuild, per phone system.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/llamadas/sin-trayecto`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Calls of the last `lookbackHours` (48) that started more than 5 minutes ago and have no journey leg. A job rebuilds them every 5 minutes; `total` above 0 after that means the rebuild keeps failing (see the server log). `lastRepair` = what the last run did in this server (null until it has run). Read-only.
+         */
+        get: operations["CallcenterController_callsWithoutJourney[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/calls/without-journey": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recent calls with no journey: what the repair job could not rebuild, per phone system.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/calls/without-journey`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Calls of the last `lookbackHours` (48) that started more than 5 minutes ago and have no journey leg. A job rebuilds them every 5 minutes; `total` above 0 after that means the rebuild keeps failing (see the server log). `lastRepair` = what the last run did in this server (null until it has run). Read-only.
+         */
+        get: operations["CallcenterController_callsWithoutJourney[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/llamadas/sin-trayecto": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recent calls with no journey: what the repair job could not rebuild, per phone system.
+         * @description Calls of the last `lookbackHours` (48) that started more than 5 minutes ago and have no journey leg. A job rebuilds them every 5 minutes; `total` above 0 after that means the rebuild keeps failing (see the server log). `lastRepair` = what the last run did in this server (null until it has run). Read-only.
+         */
+        get: operations["CallcenterController_callsWithoutJourney[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/calls/without-journey": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recent calls with no journey: what the repair job could not rebuild, per phone system.
+         * @description Calls of the last `lookbackHours` (48) that started more than 5 minutes ago and have no journey leg. A job rebuilds them every 5 minutes; `total` above 0 after that means the rebuild keeps failing (see the server log). `lastRepair` = what the last run did in this server (null until it has run). Read-only.
+         */
+        get: operations["CallcenterController_callsWithoutJourney[3]_v2"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -69645,7 +70295,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/llamadas`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). One call center for the whole organization: callcenter.read in any center shows every call.
+         *     Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all; a leg whose journey the assistant answered is desviada, never missed), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). Each row carries appointments[] ({ appointmentId, link: picked | assistant | phone | operator }, earliest appointment first; empty when the call booked nothing); appointmentId stays the first. One call center for the whole organization: callcenter.read in any center shows every call.
          */
         get: operations["CallcenterController_llamadas[0]_v1"];
         put?: never;
@@ -69668,7 +70318,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/calls`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). One call center for the whole organization: callcenter.read in any center shows every call.
+         *     Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all; a leg whose journey the assistant answered is desviada, never missed), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). Each row carries appointments[] ({ appointmentId, link: picked | assistant | phone | operator }, earliest appointment first; empty when the call booked nothing); appointmentId stays the first. One call center for the whole organization: callcenter.read in any center shows every call.
          */
         get: operations["CallcenterController_llamadas[1]_v1"];
         put?: never;
@@ -69688,7 +70338,7 @@ export interface paths {
         };
         /**
          * A page of finished calls (CDR), newest first, with operator and patient by name.
-         * @description Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). One call center for the whole organization: callcenter.read in any center shows every call.
+         * @description Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all; a leg whose journey the assistant answered is desviada, never missed), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). Each row carries appointments[] ({ appointmentId, link: picked | assistant | phone | operator }, earliest appointment first; empty when the call booked nothing); appointmentId stays the first. One call center for the whole organization: callcenter.read in any center shows every call.
          */
         get: operations["CallcenterController_llamadas[2]_v2"];
         put?: never;
@@ -69708,7 +70358,7 @@ export interface paths {
         };
         /**
          * A page of finished calls (CDR), newest first, with operator and patient by name.
-         * @description Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). One call center for the whole organization: callcenter.read in any center shows every call.
+         * @description Filters: desde/hasta (v2: from/to; days on the center clock, hasta whole; no dates = the whole history, said in meta.window.allHistory), tab (answered | missed | all; a leg whose journey the assistant answered is desviada, never missed), channel, extension, staffId, number (digits, either end), direction, line (10 digits), journeyId (the legs of one customer call); page and limit (max 500). Each row carries appointments[] ({ appointmentId, link: picked | assistant | phone | operator }, earliest appointment first; empty when the call booked nothing); appointmentId stays the first. One call center for the whole organization: callcenter.read in any center shows every call.
          */
         get: operations["CallcenterController_llamadas[3]_v2"];
         put?: never;
@@ -71324,6 +71974,200 @@ export interface paths {
          */
         get: operations["ConsultationBookingsController_list[3]_v2"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/mis-llamadas/hoy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Whether to ask which call a booking came from, and the caller's own answered calls of today.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/mis-llamadas/hoy`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     ask = the caller holds the call-center operator function (missedOperatorFunction) AND callcenter.booking_source.write; when false the lists are empty and the FE shows nothing. lastReceived / lastMade = her latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest.
+         */
+        get: operations["BookingSourcesController_myCallsToday[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/my-calls/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Whether to ask which call a booking came from, and the caller's own answered calls of today.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/my-calls/today`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     ask = the caller holds the call-center operator function (missedOperatorFunction) AND callcenter.booking_source.write; when false the lists are empty and the FE shows nothing. lastReceived / lastMade = her latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest.
+         */
+        get: operations["BookingSourcesController_myCallsToday[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/mis-llamadas/hoy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Whether to ask which call a booking came from, and the caller's own answered calls of today.
+         * @description ask = the caller holds the call-center operator function (missedOperatorFunction) AND callcenter.booking_source.write; when false the lists are empty and the FE shows nothing. lastReceived / lastMade = her latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest.
+         */
+        get: operations["BookingSourcesController_myCallsToday[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/my-calls/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Whether to ask which call a booking came from, and the caller's own answered calls of today.
+         * @description ask = the caller holds the call-center operator function (missedOperatorFunction) AND callcenter.booking_source.write; when false the lists are empty and the FE shows nothing. lastReceived / lastMade = her latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest.
+         */
+        get: operations["BookingSourcesController_myCallsToday[3]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/origen-de-citas/{appointmentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * An appointment's booking source: the operator's pick and the derived link to a call journey.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/origen-de-citas/{appointmentId}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     pick = what the operator said (a fact) or null; link = the journey it is tied to and by which rule (picked | assistant | phone | operator) or null. callcenter.read reads appointments of its centers; the write key alone, only the appointments the caller created in a center where she holds it (else 404).
+         */
+        get: operations["BookingSourcesController_getSource[0]_v1"];
+        /**
+         * The operator says which call an appointment she booked came from.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/origen-de-citas/{appointmentId}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     One pick per appointment; a second one replaces the first. Then the links of the appointment's day are rebuilt. last_received names an inbound call, last_made an outbound one, other_today either. Responses: 404 the appointment does not exist or is in a center where the caller lacks the write key. 403 not the appointment's creator or not an operator. 422 a reschedule, none with a call (or a call choice without one), a call that is not hers, not answered or not of the day the appointment was booked, or a call whose direction contradicts the choice (labelKey callcenter.booking_source.choice_direction). Returns the booking source.
+         */
+        put: operations["BookingSourcesController_setSource[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/booking-sources/{appointmentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * An appointment's booking source: the operator's pick and the derived link to a call journey.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/booking-sources/{appointmentId}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     pick = what the operator said (a fact) or null; link = the journey it is tied to and by which rule (picked | assistant | phone | operator) or null. callcenter.read reads appointments of its centers; the write key alone, only the appointments the caller created in a center where she holds it (else 404).
+         */
+        get: operations["BookingSourcesController_getSource[1]_v1"];
+        /**
+         * The operator says which call an appointment she booked came from.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/booking-sources/{appointmentId}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     One pick per appointment; a second one replaces the first. Then the links of the appointment's day are rebuilt. last_received names an inbound call, last_made an outbound one, other_today either. Responses: 404 the appointment does not exist or is in a center where the caller lacks the write key. 403 not the appointment's creator or not an operator. 422 a reschedule, none with a call (or a call choice without one), a call that is not hers, not answered or not of the day the appointment was booked, or a call whose direction contradicts the choice (labelKey callcenter.booking_source.choice_direction). Returns the booking source.
+         */
+        put: operations["BookingSourcesController_setSource[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/origen-de-citas/{appointmentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * An appointment's booking source: the operator's pick and the derived link to a call journey.
+         * @description pick = what the operator said (a fact) or null; link = the journey it is tied to and by which rule (picked | assistant | phone | operator) or null. callcenter.read reads appointments of its centers; the write key alone, only the appointments the caller created in a center where she holds it (else 404).
+         */
+        get: operations["BookingSourcesController_getSource[2]_v2"];
+        /**
+         * The operator says which call an appointment she booked came from.
+         * @description One pick per appointment; a second one replaces the first. Then the links of the appointment's day are rebuilt. last_received names an inbound call, last_made an outbound one, other_today either. Responses: 404 the appointment does not exist or is in a center where the caller lacks the write key. 403 not the appointment's creator or not an operator. 422 a reschedule, none with a call (or a call choice without one), a call that is not hers, not answered or not of the day the appointment was booked, or a call whose direction contradicts the choice (labelKey callcenter.booking_source.choice_direction). Returns the booking source.
+         */
+        put: operations["BookingSourcesController_setSource[2]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/booking-sources/{appointmentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * An appointment's booking source: the operator's pick and the derived link to a call journey.
+         * @description pick = what the operator said (a fact) or null; link = the journey it is tied to and by which rule (picked | assistant | phone | operator) or null. callcenter.read reads appointments of its centers; the write key alone, only the appointments the caller created in a center where she holds it (else 404).
+         */
+        get: operations["BookingSourcesController_getSource[3]_v2"];
+        /**
+         * The operator says which call an appointment she booked came from.
+         * @description One pick per appointment; a second one replaces the first. Then the links of the appointment's day are rebuilt. last_received names an inbound call, last_made an outbound one, other_today either. Responses: 404 the appointment does not exist or is in a center where the caller lacks the write key. 403 not the appointment's creator or not an operator. 422 a reschedule, none with a call (or a call choice without one), a call that is not hers, not answered or not of the day the appointment was booked, or a call whose direction contradicts the choice (labelKey callcenter.booking_source.choice_direction). Returns the booking source.
+         */
+        put: operations["BookingSourcesController_setSource[3]_v2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -86759,6 +87603,7 @@ export interface components {
             invoiceReopenWindowDays: number | null;
             transfersRequireAcceptance: boolean;
             portfolioClaimChannels: string[];
+            portfolioCascadeToAppointments: boolean;
             warehouseMonitorDays: number[];
             warehouseMonitorStart: string;
             warehouseMonitorEnd: string;
@@ -86796,6 +87641,8 @@ export interface components {
             closesAt?: string | null;
             /** @description Booking channels on which a booking claims an ownerless patient for the booker (the portfolio owner). Default callcenter + webhook; front desk never claims and is refused here (owner rule of 22-sep-2026). Empty = nobody claims here. See docs/specs/patient-portfolio-owner.md. */
             portfolioClaimChannels?: ("callcenter" | "webhook" | "ia")[];
+            /** @description Whether a change of a patient's owner by hand (one patient or a whole portfolio) re-stamps that patient's live appointments in this center from today on. Default true. See docs/specs/portfolio-owner-cascades-to-appointments.md. */
+            portfolioCascadeToAppointments?: boolean;
         };
         DatosFiscalesDto: {
             /** @description Razón social / nombre legal. */
@@ -87095,8 +87942,8 @@ export interface components {
             emisorIdRef?: Record<string, never>;
             createdBy: string | null;
             creadoPorRef?: Record<string, never>;
-            courtesyReasonId: string | null;
-            courtesyNote: string | null;
+            motivoCortesiaId: string | null;
+            notaCortesia: string | null;
             motivoCortesiaRef?: Record<string, never>;
             issuedBy: string | null;
             emitidoPorRef?: Record<string, never>;
@@ -87187,7 +88034,7 @@ export interface components {
              * Format: uuid
              * @description Another patient receives the sessions. Omitted = the same patient (then a center is needed).
              */
-            destinationPatientId?: string;
+            pacienteDestinoId?: string;
             /**
              * Format: uuid
              * @description Omitted = the same center.
@@ -87245,7 +88092,7 @@ export interface components {
             clinicDestinoIdRef?: Record<string, never>;
             patientId: string;
             pacienteIdRef?: Record<string, never>;
-            destinationPatientId: string | null;
+            pacienteDestinoId: string | null;
             pacienteDestinoIdRef?: Record<string, never>;
             productId: string;
             productoIdRef?: Record<string, never>;
@@ -87282,7 +88129,7 @@ export interface components {
              * Format: uuid
              * @description Another patient receives the sessions (v2 destinationPatientId). Omitted = the same patient.
              */
-            destinationPatientId?: string;
+            pacienteDestinoId?: string;
             sessions?: number;
             /** @enum {string} */
             mode?: "virtual" | "fisica";
@@ -87377,8 +88224,8 @@ export interface components {
             emisorIdRef?: Record<string, never>;
             createdBy: string | null;
             creadoPorRef?: Record<string, never>;
-            courtesyReasonId: string | null;
-            courtesyNote: string | null;
+            motivoCortesiaId: string | null;
+            notaCortesia: string | null;
             motivoCortesiaRef?: Record<string, never>;
             issuedBy: string | null;
             emitidoPorRef?: Record<string, never>;
@@ -87785,7 +88632,7 @@ export interface components {
         };
         DevolverDto: {
             /** @description Por dónde salió el dinero, repartido entre formas de pago. Si suma el monto devuelto al centavo, un reembolso por forma; si no, todo va a la primera y la respuesta trae reimbursementMismatch para corregirlo en el editor. Sin él, formaReembolsoId como siempre. */
-            reimbursements?: components["schemas"]["ReimbursementLineDto"][];
+            reembolsos?: components["schemas"]["ReimbursementLineDto"][];
             items: components["schemas"]["DevolverItemDto"][];
             reason: string;
             /** @enum {string} */
@@ -87860,8 +88707,8 @@ export interface components {
             notes: string | null;
             reference: string | null;
             /** Format: date-time */
-            cancelledAt: string | null;
-            cancelledBy: string | null;
+            anuladoEn: string | null;
+            anuladoPor: string | null;
             anuladoPorRef?: Record<string, never>;
             cancellationReason: string | null;
             replacesId: string | null;
@@ -88019,7 +88866,7 @@ export interface components {
              * @description Reason id or slug; null clears it.
              * @example cortesia
              */
-            courtesyReasonId: string | null;
+            motivoCortesiaId: string | null;
             /**
              * @description Optional free-text explanation (e.g. with the reason «otro»). Never required; omitted keeps the current one.
              * @example Paciente esperó 2 horas
@@ -88310,6 +89157,8 @@ export interface components {
             quantity: number;
             /** @description Monto devuelto de la línea, con impuesto. Sin él: se conserva si la cantidad no cambió; si cambió, el proporcional. */
             amount?: number | null;
+            /** @description Impuesto devuelto de la línea. Sin él: el impuesto de la línea en proporción a las unidades. El atajo del total lo manda para que el impuesto siga al monto. */
+            taxAmount?: number | null;
         };
         EditRefundDto: {
             /** @description TODAS las líneas que debe tener la devolución. Una línea que estaba y no viene (o viene con 0) sale. */
@@ -88330,9 +89179,9 @@ export interface components {
              */
             refundMethodId?: string | null;
             /** @description Por dónde salió el dinero, si se corrige a la vez. Sin él, los reembolsos se quedan y la respuesta trae el hueco. */
-            reimbursements?: components["schemas"]["ReimbursementLineDto"][];
+            reembolsos?: components["schemas"]["ReimbursementLineDto"][];
             /** @description Por qué se edita (queda en los reembolsos que se reemplazan). */
-            changeReason?: string;
+            motivoCambio?: string;
         };
         ChangeLogEntryEntity: {
             clinicRef?: Record<string, never>;
@@ -88367,9 +89216,15 @@ export interface components {
             updatedAt: string;
         };
         ReplaceRefundReimbursementsDto: {
-            reimbursements: components["schemas"]["ReimbursementLineDto"][];
+            reembolsos: components["schemas"]["ReimbursementLineDto"][];
             /** @description Por qué se corrige (queda en los reembolsos anulados). */
             reason: string;
+        };
+        SetRefundTotalDto: {
+            /** @description Total final de la devolución, con impuesto (> 0). El sistema prorratea cada línea en proporción a lo que devuelve hoy, el impuesto sigue al monto y los reembolsos activos se reescalan. Nunca más de lo pagado de la factura (400 REFUND_TOTAL_EXCEEDS_PAID). */
+            total: number;
+            /** @description Por qué cambia el total (obligatorio): queda en el registro de cambios de la devolución, de sus líneas y de los reembolsos anulados. */
+            motivoCambio: string;
         };
         ReassignPaymentUserDto: {
             /** @description Staff id of who charged the payment. In /api/v2: userId. */
@@ -89175,7 +90030,7 @@ export interface components {
             /** @description Por qué se fusionan (queda en el registro de cambios). / Why both records are the same person. */
             reason: string;
             /** @description true = se acepta que cambien los conteos de PERSONAS de periodos pasados (pacientes distintos, nuevo vs seguimiento) que la simulación avisa. El dinero no cambia nunca. / Accept the past patient-count changes the simulation reports; money never changes. */
-            acceptPastReportImpact?: boolean;
+            aceptarCambioEnReportesPasados?: boolean;
         };
         SetPatientOwnerDto: {
             /**
@@ -89260,7 +90115,7 @@ export interface components {
             extension: string;
         };
         SetStaffPhoneExtensionsDto: {
-            extensions: components["schemas"]["StaffPhoneExtensionDto"][];
+            extensiones: components["schemas"]["StaffPhoneExtensionDto"][];
         };
         CreatePersonalDto: {
             /**
@@ -93145,6 +94000,21 @@ export interface components {
              */
             values: Record<string, never>;
         };
+        PatientDeskToolbarItemDto: {
+            /**
+             * @description Clave del elemento en el registro de la barra (GET frontdesk/toolbar). / Item key from the toolbar registry.
+             * @example noInvoiceChip
+             */
+            key: string;
+            /**
+             * @description Se ve en el mostrador de este centro. / Shown on this center desk.
+             * @example false
+             */
+            visible: boolean;
+        };
+        SetPatientDeskToolbarDto: {
+            items: components["schemas"]["PatientDeskToolbarItemDto"][];
+        };
         CreateResourceDto: {
             /**
              * @description Task function (functions.slug) of who attends this resource; a line may set its own. Null = needs no person.
@@ -93337,7 +94207,6 @@ export interface components {
         ResourceTimeWindowEntity: {
             clinicRef?: Record<string, never>;
             resourceId: string;
-            resourceRef?: Record<string, never>;
             name: string | null;
             weekdays: number[] | null;
             startsAt: string;
@@ -93357,7 +94226,7 @@ export interface components {
         CreateResourceTimeWindowDto: {
             /**
              * Format: uuid
-             * @description The resource (laser_rooms) the window applies to.
+             * @description The resource (laser_rooms) or the spot pool (a pool created on the new screen has no resource) the window applies to, in its center.
              */
             resourceId: string;
             /** @description Name on screen ("Technicians lunch"). */
@@ -93879,11 +94748,17 @@ export interface components {
             /** @description What it reported (a recording reports `path`, the uploaded object). */
             result?: Record<string, never>;
         };
-        CompleteCallsDto: {
-            /** @description How many stored calls to complete in this run (default 500, max 5000). */
-            limit?: number;
-            /** @description Continue after this cursor: the `next` of the previous run (`<start ISO>~<id>`; a bare start time also works). */
-            after?: string;
+        RebuildCallsDto: {
+            /**
+             * @description First day to rebuild (YYYY-MM-DD, call center clock). With `to`, at most 93 days per request.
+             * @example 2026-12-01
+             */
+            from: string;
+            /**
+             * @description Last day to rebuild, included (YYYY-MM-DD).
+             * @example 2026-12-15
+             */
+            to: string;
         };
         IngestaDto: {
             /**
@@ -93939,6 +94814,55 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
         };
+        CallJourneyAppointmentEntity: {
+            journeyId: string;
+            journey?: components["schemas"]["CallJourneyEntity"];
+            appointmentId: string;
+            appointment?: Record<string, never>;
+            /** @enum {string} */
+            link: "phone" | "assistant" | "operator" | "picked";
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        CallJourneyEntity: {
+            entryCallId: string;
+            lineNumber: string | null;
+            channel: string;
+            callerNumber: string | null;
+            /** Format: date-time */
+            startedAt: string | null;
+            direction: string | null;
+            answered: boolean;
+            handledBy: string;
+            outcome: string | null;
+            patientId: string | null;
+            appointmentId: string | null;
+            ruleVersion: number;
+            /** Format: date-time */
+            builtAt: string;
+            legs?: components["schemas"]["CallJourneyLegEntity"][];
+            bookings?: components["schemas"]["CallJourneyAppointmentEntity"][];
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        CallJourneyLegEntity: {
+            callId: string;
+            call?: Record<string, never>;
+            journeyId: string;
+            journey?: components["schemas"]["CallJourneyEntity"];
+            role: string;
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
         LlamadaEntity: {
             pbx: string;
             externalId: string;
@@ -93947,32 +94871,25 @@ export interface components {
             extension: string | null;
             address: string | null;
             reportedDirection: string | null;
-            lineNumber: string | null;
-            journeyId: string | null;
-            journeyRole: string | null;
             /** Format: date-time */
             startedAt: string | null;
             /** Format: date-time */
             answeredAt: string | null;
+            reportedStatus: string | null;
             /** Format: date-time */
             endedAt: string | null;
             durationSeconds: number;
             talkTimeSeconds: number;
-            /** @enum {string} */
-            status: "desconocido" | "perdida" | "fallida" | "contestada" | "ocupada";
             recordingFile: string | null;
-            channel: string;
             staffId: string | null;
-            patientId: string | null;
             transcript: string | null;
             /** Format: date-time */
             transcribedAt: string | null;
             recordingPath: string | null;
-            outcome: string | null;
-            appointmentId: string | null;
-            continuesCallId: string | null;
             endedReason: string | null;
             summary: string | null;
+            /** @description Its place in a journey: a GUESS rebuilt by the derivation (call_journey_legs), never a column here. */
+            leg?: components["schemas"]["CallJourneyLegEntity"];
             id: string;
             /** Format: date-time */
             createdAt: string;
@@ -94029,7 +94946,7 @@ export interface components {
             assigneeRef?: Record<string, never>;
             assigneeStaffId: string;
             /** @enum {string} */
-            reason: "reassigned" | "rescue" | "portfolio_owner" | "equal_split" | "stale_reassigned";
+            reason: "reassigned" | "portfolio_owner" | "rescue" | "equal_split" | "stale_reassigned";
             assignedByRef?: Record<string, never>;
             assignedBy: string | null;
             /** Format: date-time */
@@ -94057,6 +94974,18 @@ export interface components {
         CloseMissedDto: {
             /** @description What the customer said (optional). */
             note?: string;
+        };
+        BookingSourceDto: {
+            /**
+             * Format: uuid
+             * @description The call the appointment came from (one of yours, answered, of the day it was booked); null with choice current (the call you are on: it has no id yet) or none.
+             */
+            callId: string | null;
+            /**
+             * @description last_received | last_made | other_today | current (the call you are on now; tied to it once it ends) | none (the appointment came from no call).
+             * @enum {string}
+             */
+            choice: "last_received" | "last_made" | "other_today" | "current" | "none";
         };
         RequestUploadUrlDto: {
             /** @enum {string} */
@@ -101004,6 +101933,214 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PaqueteSesionEntity"];
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_syncRefunds[0]_v1": {
+        parameters: {
+            query: {
+                /** @description Center whose invoices are swept (the caller must be able to correct legacy packages there). */
+                centerId: string;
+                /** @description Only this invoice (must belong to the center). */
+                invoiceId?: string;
+                /** @description true writes the packages; by default it is a dry run that returns what would change. */
+                apply?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_syncRefunds[1]_v1": {
+        parameters: {
+            query: {
+                /** @description Center whose invoices are swept (the caller must be able to correct legacy packages there). */
+                centerId: string;
+                /** @description Only this invoice (must belong to the center). */
+                invoiceId?: string;
+                /** @description true writes the packages; by default it is a dry run that returns what would change. */
+                apply?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_syncRefunds[2]_v1": {
+        parameters: {
+            query: {
+                /** @description Center whose invoices are swept (the caller must be able to correct legacy packages there). */
+                centerId: string;
+                /** @description Only this invoice (must belong to the center). */
+                invoiceId?: string;
+                /** @description true writes the packages; by default it is a dry run that returns what would change. */
+                apply?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_syncRefunds[3]_v1": {
+        parameters: {
+            query: {
+                /** @description Center whose invoices are swept (the caller must be able to correct legacy packages there). */
+                centerId: string;
+                /** @description Only this invoice (must belong to the center). */
+                invoiceId?: string;
+                /** @description true writes the packages; by default it is a dry run that returns what would change. */
+                apply?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_syncRefunds[4]_v2": {
+        parameters: {
+            query: {
+                /** @description Center whose invoices are swept (the caller must be able to correct legacy packages there). */
+                centerId: string;
+                /** @description Only this invoice (must belong to the center). */
+                invoiceId?: string;
+                /** @description true writes the packages; by default it is a dry run that returns what would change. */
+                apply?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_syncRefunds[5]_v2": {
+        parameters: {
+            query: {
+                /** @description Center whose invoices are swept (the caller must be able to correct legacy packages there). */
+                centerId: string;
+                /** @description Only this invoice (must belong to the center). */
+                invoiceId?: string;
+                /** @description true writes the packages; by default it is a dry run that returns what would change. */
+                apply?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_syncRefunds[6]_v2": {
+        parameters: {
+            query: {
+                /** @description Center whose invoices are swept (the caller must be able to correct legacy packages there). */
+                centerId: string;
+                /** @description Only this invoice (must belong to the center). */
+                invoiceId?: string;
+                /** @description true writes the packages; by default it is a dry run that returns what would change. */
+                apply?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "LegacyPackageCorrectionController_syncRefunds[7]_v2": {
+        parameters: {
+            query: {
+                /** @description Center whose invoices are swept (the caller must be able to correct legacy packages there). */
+                centerId: string;
+                /** @description Only this invoice (must belong to the center). */
+                invoiceId?: string;
+                /** @description true writes the packages; by default it is a dry run that returns what would change. */
+                apply?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
                 };
             };
         };
@@ -121141,6 +122278,438 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["ReplaceRefundReimbursementsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_simulateTotal[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_simulateTotal[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_simulateTotal[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_simulateTotal[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_simulateTotal[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_simulateTotal[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_simulateTotal[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_simulateTotal[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_setTotal[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_setTotal[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_setTotal[2]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_setTotal[3]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_setTotal[4]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_setTotal[5]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_setTotal[6]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "RefundRepairController_setTotal[7]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+                refundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRefundTotalDto"];
             };
         };
         responses: {
@@ -184202,6 +185771,182 @@ export interface operations {
             };
         };
     };
+    "PatientDeskToolbarController_get[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientDeskToolbarController_set[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPatientDeskToolbarDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientDeskToolbarController_get[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientDeskToolbarController_set[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPatientDeskToolbarDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientDeskToolbarController_get[2]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientDeskToolbarController_set[2]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPatientDeskToolbarDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientDeskToolbarController_get[3]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "PatientDeskToolbarController_set[3]_v2": {
+        parameters: {
+            query?: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPatientDeskToolbarDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     "ResourcesController_list[0]_v1": {
         parameters: {
             query?: {
@@ -189720,7 +191465,7 @@ export interface operations {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
                 /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
-                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "j" | "k" | "h" | "i" | "surprise";
                 decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
                 /** @description Only the differences of this service. */
                 serviceId?: string;
@@ -189749,7 +191494,7 @@ export interface operations {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
                 /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
-                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "j" | "k" | "h" | "i" | "surprise";
                 decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
                 /** @description Only the differences of this service. */
                 serviceId?: string;
@@ -189778,7 +191523,7 @@ export interface operations {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
                 /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
-                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "j" | "k" | "h" | "i" | "surprise";
                 decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
                 /** @description Only the differences of this service. */
                 serviceId?: string;
@@ -189807,7 +191552,7 @@ export interface operations {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
                 /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
-                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "j" | "k" | "h" | "i" | "surprise";
                 decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
                 /** @description Only the differences of this service. */
                 serviceId?: string;
@@ -189836,7 +191581,7 @@ export interface operations {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
                 /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
-                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "j" | "k" | "h" | "i" | "surprise";
                 decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
                 /** @description Only the differences of this service. */
                 serviceId?: string;
@@ -189865,7 +191610,7 @@ export interface operations {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
                 /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
-                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "j" | "k" | "h" | "i" | "surprise";
                 decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
                 /** @description Only the differences of this service. */
                 serviceId?: string;
@@ -189894,7 +191639,7 @@ export interface operations {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
                 /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
-                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "j" | "k" | "h" | "i" | "surprise";
                 decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
                 /** @description Only the differences of this service. */
                 serviceId?: string;
@@ -189923,7 +191668,7 @@ export interface operations {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
                 /** @description Only the differences of this expected kind; `surprise` = the ones no kind explains. */
-                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "surprise";
+                expectedKind?: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "j" | "k" | "h" | "i" | "surprise";
                 decidedBy?: "pool" | "team" | "patient" | "window" | "maxPerPatient" | "time" | "count" | "configuration";
                 /** @description Only the differences of this service. */
                 serviceId?: string;
@@ -196338,7 +198083,7 @@ export interface operations {
             };
         };
     };
-    "CallcenterController_completeCalls[0]_v1": {
+    "CallcenterController_rebuildCalls[0]_v1": {
         parameters: {
             query?: never;
             header?: never;
@@ -196347,7 +198092,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CompleteCallsDto"];
+                "application/json": components["schemas"]["RebuildCallsDto"];
             };
         };
         responses: {
@@ -196359,7 +198104,7 @@ export interface operations {
             };
         };
     };
-    "CallcenterController_completeCalls[1]_v1": {
+    "CallcenterController_rebuildCalls[1]_v1": {
         parameters: {
             query?: never;
             header?: never;
@@ -196368,7 +198113,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CompleteCallsDto"];
+                "application/json": components["schemas"]["RebuildCallsDto"];
             };
         };
         responses: {
@@ -196380,7 +198125,7 @@ export interface operations {
             };
         };
     };
-    "CallcenterController_completeCalls[2]_v2": {
+    "CallcenterController_rebuildCalls[2]_v2": {
         parameters: {
             query?: never;
             header?: never;
@@ -196389,7 +198134,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CompleteCallsDto"];
+                "application/json": components["schemas"]["RebuildCallsDto"];
             };
         };
         responses: {
@@ -196401,7 +198146,7 @@ export interface operations {
             };
         };
     };
-    "CallcenterController_completeCalls[3]_v2": {
+    "CallcenterController_rebuildCalls[3]_v2": {
         parameters: {
             query?: never;
             header?: never;
@@ -196410,7 +198155,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CompleteCallsDto"];
+                "application/json": components["schemas"]["RebuildCallsDto"];
             };
         };
         responses: {
@@ -196419,6 +198164,82 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    "CallcenterController_callsWithoutJourney[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CallcenterController_callsWithoutJourney[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CallcenterController_callsWithoutJourney[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CallcenterController_callsWithoutJourney[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
         };
     };
@@ -198857,6 +200678,278 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "BookingSourcesController_myCallsToday[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description The patient just booked: calls whose number is one of their phones come first (isPatientNumber). */
+                patientId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "BookingSourcesController_myCallsToday[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description The patient just booked: calls whose number is one of their phones come first (isPatientNumber). */
+                patientId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "BookingSourcesController_myCallsToday[2]_v2": {
+        parameters: {
+            query?: {
+                /** @description The patient just booked: calls whose number is one of their phones come first (isPatientNumber). */
+                patientId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "BookingSourcesController_myCallsToday[3]_v2": {
+        parameters: {
+            query?: {
+                /** @description The patient just booked: calls whose number is one of their phones come first (isPatientNumber). */
+                patientId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "BookingSourcesController_getSource[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "BookingSourcesController_setSource[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookingSourceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "BookingSourcesController_getSource[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "BookingSourcesController_setSource[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookingSourceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "BookingSourcesController_getSource[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "BookingSourcesController_setSource[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookingSourceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "BookingSourcesController_getSource[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "BookingSourcesController_setSource[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookingSourceDto"];
+            };
+        };
         responses: {
             200: {
                 headers: {

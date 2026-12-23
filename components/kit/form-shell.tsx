@@ -3,6 +3,7 @@
 import { useId, type KeyboardEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
+import { canCloseForm } from "@/lib/forms/close";
 import { footerState } from "@/lib/forms/missing";
 import { shouldSubmitOnEnter } from "@/lib/forms/enter";
 import { FormFooter, type FooterAction } from "./form-footer";
@@ -28,9 +29,13 @@ export type FormShellProps = {
   extra?: ReactNode;
   /** A full-width notice at the top of the footer, always in view (e.g. why the save is blocked). */
   notice?: ReactNode;
+  /** Replaces the whole «Para continuar, completa: …» sentence of the missing-fields hint. */
+  missingText?: string;
+  /** The form must be saved to go on: no X, no Cancel, and Esc / outside clicks do nothing. */
+  required?: boolean;
 };
 
-/** Behaviour common to both shells: blocked close while submitting, Enter to submit, footer. */
+/** Behaviour common to both shells: blocked close while submitting (always, if required), Enter to submit, footer. */
 export function useFormShell(p: FormShellProps) {
   const t = useTranslations("common");
   const hintId = `${useId()}-hint`;
@@ -44,15 +49,16 @@ export function useFormShell(p: FormShellProps) {
     submitting,
   });
 
+  const closable = canCloseForm({ submitting, required: p.required });
   const onOpenChange = (o: boolean) => {
-    if (!o && submitting) return;
+    if (!o && !closable) return;
     p.onOpenChange(o);
   };
-  // Radix content props that make Esc and outside clicks no-ops while saving.
+  // Radix content props that make Esc and outside clicks no-ops while the shell cannot close.
   const contentGuards = {
-    onEscapeKeyDown: (e: Event) => submitting && e.preventDefault(),
-    onPointerDownOutside: (e: Event) => submitting && e.preventDefault(),
-    onInteractOutside: (e: Event) => submitting && e.preventDefault(),
+    onEscapeKeyDown: (e: Event) => !closable && e.preventDefault(),
+    onPointerDownOutside: (e: Event) => !closable && e.preventDefault(),
+    onInteractOutside: (e: Event) => !closable && e.preventDefault(),
   };
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     // Portalled content (Select options, popovers, nested dialogs) bubbles through React but is not in the body.
@@ -90,12 +96,13 @@ export function useFormShell(p: FormShellProps) {
       blocked={blocked}
       submitting={submitting}
       submittingLabel={p.submittingLabel}
-      onCancel={() => onOpenChange(false)}
+      onCancel={p.required ? undefined : () => onOpenChange(false)}
       cancelLabel={p.cancelLabel}
       extra={p.extra}
       notice={p.notice}
+      missingText={p.missingText}
     />
   );
 
-  return { onOpenChange, contentGuards, onKeyDown, footer, submitting };
+  return { onOpenChange, contentGuards, onKeyDown, footer, submitting, closable };
 }

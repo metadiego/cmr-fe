@@ -16,12 +16,15 @@ export function MissingHint({
   reason,
   blocked,
   attempted,
+  missingText,
 }: {
   id: string;
   missing?: readonly string[];
   reason?: string | null;
   blocked?: boolean;
   attempted?: boolean;
+  /** One sentence that replaces «Para continuar, completa: …» (e.g. a choice, where field names read oddly). */
+  missingText?: string;
 }) {
   const t = useTranslations("common.form");
   const { hint } = footerState({ missing, reason, blocked });
@@ -29,6 +32,8 @@ export function MissingHint({
   return (
     <div
       id={id}
+      // FormDialog tightens the space above its footer while this box shows (owner, 23-dec).
+      data-missing-hint=""
       role={attempted ? "alert" : undefined}
       className={cn(
         "flex w-full items-start gap-2 rounded-lg border border-warning/40 bg-warning px-3 py-2 text-left text-sm text-warning-foreground",
@@ -36,7 +41,9 @@ export function MissingHint({
     >
       <HugeiconsIcon icon={Alert02Icon} className="mt-0.5 size-4 shrink-0" aria-hidden />
       <span>
-        {hint.kind === "missing" ? (
+        {hint.kind === "missing" && missingText ? (
+          missingText
+        ) : hint.kind === "missing" ? (
           <>
             {attempted && <span className="block font-medium">{t("fixFirst")}</span>}
             {`${t("missingPrefix")} ${hint.items.join(" · ")}`}

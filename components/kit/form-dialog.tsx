@@ -60,13 +60,13 @@ function useCutOff(): [React.RefCallback<HTMLDivElement>, boolean] {
 }
 
 export function FormDialog(p: FormShellProps & { size?: FormSize }) {
-  const { onOpenChange, contentGuards, onKeyDown, footer, submitting } = useFormShell(p);
+  const { onOpenChange, contentGuards, onKeyDown, footer, closable } = useFormShell(p);
   const [bodyRef, cutOff] = useCutOff();
   return (
     <Dialog open={p.open} onOpenChange={onOpenChange}>
       <DialogContent
         className={cn("flex max-h-[90dvh] flex-col", WIDTH[p.size ?? "md"])}
-        showCloseButton={!submitting}
+        showCloseButton={closable}
         {...contentGuards}
       >
         <DialogHeader className="shrink-0">
@@ -81,8 +81,15 @@ export function FormDialog(p: FormShellProps & { size?: FormSize }) {
         >
           {p.children}
         </div>
-        {/* Same box either way (the -mt cancels the pt inside the dialog's gap): only the line comes and goes. */}
-        <div className={cn("-mx-6 -mt-4 shrink-0 border-t px-6 pt-4 transition-colors", !cutOff && "border-transparent")}>
+        {/* Same box either way: only the line comes and goes. -mt-6 cancels the dialog's whole gap-6; the space
+            above the footer is then pt-3 for the buttons alone, and pt-0.5 while the yellow missing-fields hint
+            shows, so the hint sits as close to the last field as to the buttons (owner, 23-dec). */}
+        <div
+          className={cn(
+            "-mx-6 -mt-6 shrink-0 border-t px-6 pt-3 transition-colors has-[[data-missing-hint]]:pt-0.5",
+            !cutOff && "border-transparent",
+          )}
+        >
           {footer}
         </div>
       </DialogContent>

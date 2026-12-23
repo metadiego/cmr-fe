@@ -1,0 +1,154 @@
+# Handoff FE: «¿De qué llamada salió esta cita?» (call analytics, paso 1)
+
+BE: `cmr-be` PR «call analytics PR 1» (rama `feat/call-analytics`), spec `cmr-be/docs/specs/call-analytics.md`
+§4.1 y §6. Esta rama (`feat/call-source-modal`) es la del PR FE que construye el modal.
+
+## Qué es y por qué
+
+Cada cita nueva se ata a la llamada de la que salió. Eso es lo que permite contar llamada → cita → llegada por
+operadora. Quien crea la cita lo dice en un paso aparte, justo después de guardarla (dueño, 22-dic: **cualquiera que
+agende**, no solo las operadoras; cmr-be #954). Si no lo dice, el sistema lo adivina (mismo teléfono, misma
+operadora, mismo día) y lo marca como adivinado.
+
+Las operadoras tienen poca formación (dueño): **el modal tiene que ser muy simple**. Son dos opciones grandes con el
+número y la hora, nada marcado de antemano, y un botón.
+
+## Cuándo sale
+
+- Sale después de **cada reserva nueva**. Todas las reservas terminan en `useBookingResult().show(result)`
+  (`components/appointments-booking/booking-result-provider.tsx`, montado una vez en `app-shell.tsx`). El modal se
+  encadena ahí y sale **antes del diálogo de resultado** (dueño, 23-dic). El resultado («1 cita agendada»,
+  Imprimir, SMS) se abre cuando la pregunta se cierra, se guarde o no. Así lo reciben todos los formularios de
+  reserva sin cablear cada uno.
+  - Si el GET de `my-calls/today` falla o tarda más de 3 s, el resultado sale sin la pregunta (el BE adivina el
+    origen). Con `ask: false` el resultado sale directo.
+- Solo sale si `result.mode === 'booked'` y hay al menos un `items[]` con `kind === 'medical'` y `id`.
+  - Nunca sale con `moved` (una reprogramación conserva el origen de la cita original), ni con `upcoming`, ni para
+    sesiones de servicio.
+- **El FE no decide a quién preguntar.** Llama a `GET callcenter/my-calls/today?patientId=<result.patient.id>`.
+  - Con `ask: false`, no muestra nada. Es lo que recibe quien no tiene `callcenter.booking_source.write` (desde
+    cmr-be #954 la tienen todos los roles con `appointments.create`). Quien no tiene llamadas propias hoy recibe
+    `ask: true` con listas vacías: el modal le ofrece solo «No salió de una llamada».
+  - Nunca se filtra por rol en el FE.
+- **Un modal por reserva, no uno por cita** (decisión del autor, para mantenerlo simple). Si una reserva creó
+  varias citas médicas (madre e hijo, por ejemplo), la elección se guarda en cada una: un `PUT` por `items[].id`.
+- Si se cierra con la ✕ o con Esc, no se guarda nada y el modal no vuelve para esa reserva. El sistema adivinará el
+  origen.
+
+## Cómo se ve
+
+```
+¿De qué llamada salió esta cita?
+Paciente: María Pérez
+
+ ○ La última llamada que recibí    787-555-1234 · 10:42 am
+ ○ La última llamada que hice      939-555-8877 · 11:05 am
+ ○ Otra llamada de hoy  ›
+ ○ No salió de una llamada
+                                         [ Guardar ]
+```
+
+- **Opciones:**
+  - «La última llamada que recibí»: es `lastReceived`. Se oculta si es `null`.
+  - «La última llamada que hice»: es `lastMade`. Se oculta si es `null`.
+  - «Otra llamada de hoy»: despliega `today[]` en el orden en que llega, con los números del paciente primero.
+    - Cada fila muestra `número · hora · Entrante/Saliente`.
+    - Las filas con `isPatientNumber` llevan la etiqueta «del paciente».
+    - Se oculta si `today[]` está vacío.
+  - «No salió de una llamada»: siempre está.
+- **Guardar:**
+  - Nada viene marcado. «Guardar» se activa al elegir una opción, para evitar clics por reflejo (dueño).
+  - Guardar cierra el modal. Un error se muestra con su `labelKey` (ver abajo) y deja el modal abierto.
+- **Formato:**
+  - El número se muestra como `787-555-1234` (el API lo da en E.164: `+17875551234`).
+  - Si el número es `null` (llamada con número oculto), se muestra «Número oculto».
+  - La hora es `answeredAt` en la hora del centro, con el formato de hora que ya usa el resto de la app.
+- **Componente:** el Dialog de shadcn, con el mismo patrón que `booking-result-dialog.tsx`. Radios grandes, una
+  opción por fila, y teclado completo (flechas + Enter).
+
+## API
+
+Las rutas son v2 (`apiFetch`) y van envueltas en `{ data, meta }`.
+
+### `GET callcenter/my-calls/today?patientId=<uuid opcional>`
+
+```ts
+type MyCall = {
+  callId: string;
+  number: string | null;          // the other party, E.164
+  direction: 'entrante' | 'saliente';
+  answeredAt: string;             // ISO
+  isPatientNumber: boolean;       // only meaningful with patientId
+};
+type MyCallsToday = {
+  ask: boolean;                   // false → show nothing
+  lastReceived: MyCall | null;    // her latest answered inbound call of today (center clock)
+  lastMade: MyCall | null;        // her latest answered outbound call of today
+  today: MyCall[];                // her answered calls of today, patient's numbers first, then newest
+};
+```
+
+### `PUT callcenter/booking-sources/:appointmentId`
+
+Cuerpo `{ callId: string | null, choice: 'last_received' | 'last_made' | 'other_today' | 'none' }`:
+
+| Opción elegida | `choice` | `callId` |
+|---|---|---|
+| La última que recibí | `last_received` | `lastReceived.callId` |
+| La última que hice | `last_made` | `lastMade.callId` |
+| Otra llamada de hoy | `other_today` | el `callId` de la fila elegida |
+| No salió de una llamada | `none` | `null` |
+
+Responde lo mismo que el GET de abajo. Si se envía otra vez, la nueva elección reemplaza a la anterior.
+
+Rechazos (`error.details.labelKey`, o la forma en que el cliente ya lea `labelKey`): hay que añadir textos i18n para
+cada uno.
+
+| HTTP | labelKey | Qué decir |
+|---|---|---|
+| 403 | `callcenter.booking_source.not_creator` | «Solo quien creó la cita puede decir de qué llamada salió.» |
+| 404 | `callcenter.booking_source.appointment_not_found` | «No se encontró la cita.» |
+| 422 | `callcenter.booking_source.reschedule` | (no debería pasar: el modal no sale en `moved`) |
+| 422 | `callcenter.booking_source.choice_mismatch` | (error de programación: `none` ⇔ `callId` nulo) |
+| 422 | `callcenter.booking_source.call_not_yours` | «Esa llamada no es tuya.» |
+| 422 | `callcenter.booking_source.call_not_answered` | «Esa llamada no se contestó.» |
+| 422 | `callcenter.booking_source.call_other_day` | «Esa llamada no es del día en que se creó la cita.» |
+| 422 | `callcenter.booking_source.choice_direction` | (error de programación: «recibí» tiene que ser entrante y «hice», saliente) |
+| 409 | — | Dos guardados a la vez: se reintenta una vez. |
+
+### `GET callcenter/booking-sources/:appointmentId`
+
+Pide `callcenter.read` o `callcenter.booking_source.write`. Responde
+`{ appointmentId, pick: { callId, choice, pickedByStaffId, pickedAt } | null, link: { journeyId, link } | null }`.
+`link` vale `picked | assistant | phone | operator`. El modal no lo necesita; sirve para enseñar el origen en el
+detalle de la cita más adelante.
+
+### La lista de llamadas
+
+Cada fila de `GET callcenter/calls` trae ahora `appointments: { appointmentId, link }[]` (todas las citas de la
+llamada, la primera es la más antigua). `appointmentId` sigue igual. Se puede enseñar «2 citas» en la fila. Es
+opcional en este PR.
+
+## Pruebas que debe tener el PR FE
+
+- `ask: false` no muestra el modal.
+- `mode: 'moved'` no llama al API.
+- Solo con sesiones de servicio, no llama al API.
+- Sin `lastMade`, se oculta esa opción.
+- «Guardar» está desactivado hasta elegir.
+- Al elegir «No salió», envía `{ callId: null, choice: 'none' }`, una vez por cita médica de la reserva.
+- Un 422 se muestra con su texto y deja el modal abierto.
+- Cerrar no envía nada.
+- No se puede saltar (dueño, 23-dic): sin X ni «Cancelar», y Esc o un clic fuera no hacen nada. Solo si un
+  guardado falla aparece «Cancelar», para que un fallo de red no deje a nadie atrapado (el BE adivina el origen).
+- Sin ninguna llamada a la que apuntar (ni recibida, ni hecha, ni de hoy) no se pregunta y sale directo el resultado
+  (dueño, 23-dic). No se guarda nada: la lista solo trae llamadas TERMINADAS, así que una llamada en curso mientras se
+  agenda no sale en ella, y un «No salió» guardado sería un hecho falso que le gana a la adivinanza del BE.
+- El aviso amarillo dice «Para continuar, selecciona una opción» (dueño, 23-dic).
+- **«La llamada en curso» (dueño, 23-dic; BE metadiego/cmr-be#967, spec BE §4.1.1).** `my-calls/today` trae
+  `current: { number, direction, startedAt, isPatientNumber } | null`: la llamada en la que está quien agendó AHORA
+  (las listas solo traen llamadas terminadas). Si existe, va PRIMERA, como «La llamada en curso · número · hora ·
+  Entrante/Saliente», sin preseleccionar. Guardar envía `{ callId: null, choice: 'current' }`; el BE la ata a esa
+  llamada cuando termina. Si ya no hay llamada (ni una suya terminada hace poco), el BE responde 422
+  `no_current_call` y el modal lo muestra con su texto. Con `current` presente la pregunta SÍ se muestra aunque no
+  haya otras llamadas hoy.
