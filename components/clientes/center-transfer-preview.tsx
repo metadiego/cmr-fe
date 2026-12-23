@@ -20,6 +20,7 @@ export function CenterTransferPreview({
   const record = sim.chart.medicalRecordNumber ?? "—"
   const sessions = sessionsMoving(sim)
   const block = transferBlock(sim)
+  const possible = sim.conflict?.code === "PATIENT_POSSIBLE_SAME_PERSON_IN_CENTER"
   const held = recordHeldNotice(sim.chart)
   return (
     <div className="space-y-3 rounded-lg border p-4 text-sm">
@@ -28,11 +29,13 @@ export function CenterTransferPreview({
           {t("chartLabel")}
         </p>
         <p>
-          {sim.chart.action === "use"
-            ? t("chartUse", { center, record })
-            : t("chartCreate", { center, record })}
+          {possible
+            ? t("chartPossible", { center })
+            : sim.chart.action === "use"
+              ? t("chartUse", { center, record })
+              : t("chartCreate", { center, record })}
         </p>
-        {held && (
+        {held && !possible && (
           <p className="mt-2 rounded-md bg-warning/10 px-3 py-2 text-warning-foreground">
             {t("recordHeldNew", held)}
           </p>

@@ -22,6 +22,7 @@ import {
   oldestFirst,
   recordOf,
 } from "@/lib/transfers/incoming"
+import { withSamePersonQuestion } from "@/lib/patients/same-person-question"
 import { clinicFilterChoice, topBarSelection } from "@/lib/clinic-read-scope"
 import { getActiveCentro, isClinicViewAll } from "@/lib/tenant"
 import { centersWhere } from "@/hooks/use-can-in-center"
@@ -35,6 +36,7 @@ import {
   Panel,
 } from "@/components/kit/panel"
 import { StatusBadge } from "@/components/kit/status-badge"
+import { useSamePersonQuestion } from "@/components/transfers/same-person-dialog"
 import { CloseTransferDialog } from "@/components/transfers/close-transfer-dialog"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -149,6 +151,7 @@ export function IncomingTransfers() {
   const tRoot = useTranslations()
   const format = useFormatter()
   const confirm = useConfirm()
+  const { ask, dialog: samePersonDialog } = useSamePersonQuestion()
   const { can } = useCan()
   // Patient moves and treatments are answered with invoice.transfer.accept, stock with inventory.receive
   // (cmr-be #815); the BE filters each kind by its own permission, so the list asks for the union.
@@ -216,7 +219,14 @@ export function IncomingTransfers() {
     if (!ok) return
     setBusyId(row.id)
     try {
-      await respondIncoming(row, "accept")
+      const answered = await withSamePersonQuestion(
+        async (d) => {
+          await respondIncoming(row, "accept", undefined, d)
+          return true
+        },
+        ask
+      )
+      if (!answered) return
       toast.success(t("accepted"))
     } catch (err) {
       toastError(err, tRoot)
@@ -320,6 +330,7 @@ export function IncomingTransfers() {
           </ul>
         </Panel>
       )}
+      {samePersonDialog}
       <CloseTransferDialog
         open={!!rejecting}
         onOpenChange={(o) => !o && setRejecting(null)}

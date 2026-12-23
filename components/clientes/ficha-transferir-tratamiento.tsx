@@ -13,6 +13,8 @@ import { simulateCenterTransfer, transferToCenter, type CenterTransferSimulation
 import { centerMoveItems, confirmedRecord, destinationCenters, transferBlock } from "@/lib/patients/center-transfer";
 import { CenterTransferPreview } from "@/components/clientes/center-transfer-preview";
 import { PatientCenterTransfers } from "@/components/clientes/patient-center-transfers";
+import { withSamePersonQuestion } from "@/lib/patients/same-person-question";
+import { useSamePersonQuestion } from "@/components/transfers/same-person-dialog";
 import { CloseTransferDialog } from "@/components/transfers/close-transfer-dialog";
 import { respondTreatmentTransfer } from "@/lib/api/incoming-transfers";
 import {
@@ -72,6 +74,7 @@ export function FichaTransferirTratamiento({
   const t = useTranslations("patients.transferTreatment");
   const tRoot = useTranslations();
   const confirm = useConfirm();
+  const { ask, dialog: samePersonDialog } = useSamePersonQuestion();
   const { can } = useCan();
   const me = useMe();
   const permissions = me.kind === "ok" ? me.me.permissions : [];
@@ -231,11 +234,17 @@ export function FichaTransferirTratamiento({
   const centerSubmit = useSubmit(
     async () => {
       if (!sim) throw new Error(tRoot("patients.centerTransfer.simulating"));
-      const out = await transferToCenter(pacienteId, { centerId: destClinicId, items: moveItems, reason: reason.trim() }, centro);
-      return { out, center: sim.destination.name };
+      const out = await withSamePersonQuestion(
+        (d) => transferToCenter(pacienteId, { centerId: destClinicId, items: moveItems, reason: reason.trim(), ...d }, centro),
+        ask,
+      );
+      // null = the question was closed: nothing moved and the draft stays.
+      return out && { out, center: sim.destination.name };
     },
     {
-      onSuccess: ({ out, center }) => {
+      onSuccess: (moved) => {
+        if (!moved) return;
+        const { out, center } = moved;
         // cmr-be #813: the move may wait for the destination to accept it (status «pendiente»); since #882 the
         // destination decides, and «aplicada» means done now. A failed auto-accept is a notice, not an error.
         const outcome = transferOutcome([out.status], out.warnings);
@@ -305,6 +314,7 @@ export function FichaTransferirTratamiento({
 
   return (
     <div className="space-y-6">
+      {samePersonDialog}
       <Panel title={t("title")} description={t("help")}>
         <div className="grid gap-6 p-5 lg:grid-cols-2">
           {/* Packages: every pending one, all checked by default */}

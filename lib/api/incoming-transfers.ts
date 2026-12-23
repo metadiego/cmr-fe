@@ -2,6 +2,7 @@ import { apiFetch } from "./client"
 import {
   acceptCenterTransfer,
   closeCenterTransfer,
+  type SamePersonDecision,
 } from "./patient-center-transfer"
 import { rechazarTransferencia } from "./transferencias"
 
@@ -90,7 +91,8 @@ export function respondTreatmentTransfer(
 export function respondIncoming(
   row: Pick<IncomingTransfer, "kind" | "id" | "destination">,
   action: "accept" | "reject",
-  reason?: string
+  reason?: string,
+  decision?: SamePersonDecision
 ): Promise<unknown> {
   const tenant = row.destination.clinicId
   if (row.kind === "inventory") {
@@ -102,7 +104,7 @@ export function respondIncoming(
   }
   if (row.kind === "patient_move")
     return action === "accept"
-      ? acceptCenterTransfer(row.id, tenant)
+      ? acceptCenterTransfer(row.id, tenant, decision)
       : closeCenterTransfer(row.id, "reject", reason ?? "", tenant)
   return respondTreatmentTransfer(row.id, action, reason, tenant)
 }

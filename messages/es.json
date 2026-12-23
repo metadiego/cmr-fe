@@ -1738,7 +1738,20 @@
       "cancelBody": "El pase a {center} no se hará. Escribe por qué.",
       "cancelled": "Pase cancelado",
       "resolved": "{who}: {reason}",
-      "recordHeldNew": "Llegará con el récord {newRecord}; el original {originalRecord} queda guardado y se busca por ambos."
+      "recordHeldNew": "Llegará con el récord {newRecord}; el original {originalRecord} queda guardado y se busca por ambos.",
+      "chartPossible": "En {center} hay una ficha que puede ser de esta persona. Al confirmar te preguntamos cuál es.",
+      "samePerson": {
+        "title": "¿Es una de estas fichas la misma persona?",
+        "help": "En el centro de destino hay fichas con un nombre parecido y otro dato en común. Confírmalo con el paciente.",
+        "choice": "Elegir una opción",
+        "record": "Récord {record}",
+        "noRecord": "Sin récord",
+        "born": "Nació el {date}",
+        "noBirthDate": "Sin fecha de nacimiento",
+        "none": "Ninguna: es otra persona",
+        "noneHelp": "Se crea su ficha en el centro de destino.",
+        "continue": "Continuar"
+      }
     },
     "duplicate": {
       "refused": "Ya existe un paciente con estos datos: no se puede crear otro.",
@@ -4737,7 +4750,8 @@
     "TRANSFER_NOT_PENDING": "Esa transferencia ya se respondió. Recarga para ver cómo quedó.",
     "TRANSFER_SOURCE_NOT_ACTIVE": "El paquete de origen ya no está activo: solo se puede rechazar o cancelar.",
     "TRANSFER_PART_OF_CENTER_MOVE": "Esta transferencia es parte de un pase de paciente: respóndela desde el pase.",
-    "TRANSFER_PENDING_ON_PACKAGE": "Ese paquete tiene una transferencia pendiente: resuélvela primero."
+    "TRANSFER_PENDING_ON_PACKAGE": "Ese paquete tiene una transferencia pendiente: resuélvela primero.",
+    "PATIENT_POSSIBLE_SAME_PERSON_IN_CENTER": "En el centro de destino hay una ficha que puede ser de esta persona. Alguien de ese centro tiene que decir si lo es."
   },
   "transferencia": {
     "sesionesExcedenDisponible": "Pediste más sesiones de las que quedan pendientes en ese paquete.",

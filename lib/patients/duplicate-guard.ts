@@ -324,9 +324,10 @@ export function guardPayload(
 
 export type GuardBlock = "refused" | "needsChoice" | "needsLink" | "needsReason" | null
 
-/** The guard's block, or `elsewhere` when only a same-person match in another center holds the save. */
+/** The guard's block, or `elsewhere` when only a same-person match in another center holds the save. On an
+ *  edit, the patient's own chart there (`allowsEdit`) holds nothing: it is only shown. */
 export function saveBlock(local: GuardBlock, elsewhere: DuplicateMatch[]): GuardBlock | "elsewhere" {
-  return local ?? (elsewhere.length ? "elsewhere" : null)
+  return local ?? (elsewhere.some((m) => !m.allowsEdit) ? "elsewhere" : null)
 }
 
 /**
@@ -471,7 +472,8 @@ export function activeRelations(types: RelationType[]): RelationType[] {
 /**
  * The SAME person in another center (a refused match with `otherCenter`) is shown as a one-line notice
  * with «Traer de {center}», and it blocks the save (owner, 22-dic-2026 12:29, cmr-be #950 reverted #948):
- * the way out is to bring the record here, never a second one. Every other match — this center's, or a
+ * the way out is to bring the record here, never a second one. On an EDIT there is nothing to bring (the
+ * record is already here): the notice has no button. Every other match — this center's, or a
  * relative / shared phone elsewhere — goes through the guard and its steps as before. `total` of the
  * local part drops the ones moved out, never below what is listed.
  */

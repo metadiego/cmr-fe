@@ -83,6 +83,12 @@ test("no conflict never blocks; each conflict blocks with its own sentence", () 
   )
 })
 
+test("a chart that may be this person does not block: it is asked about on Confirmar", () => {
+  const code = "PATIENT_POSSIBLE_SAME_PERSON_IN_CENTER" as const
+  assert.equal(transferBlock(sim({ conflict: { code, charts: [{ id: "a" }] } })), null)
+  assert.equal(transferBlock(sim({ conflict: { code, count: 1, charts: [] } })), null)
+})
+
 test("sessions moving: the BE total, else the packages' sum", () => {
   assert.equal(sessionsMoving(sim()), 3)
   assert.equal(

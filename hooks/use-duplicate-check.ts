@@ -106,20 +106,21 @@ export function useGuardSteps(
   const [state, setState] = useDialogForm<GuardState>(() => GUARD_EMPTY, open, recordKey);
   const { conflict, answers } = guardView(state, identity);
   const dispatch = (a: GuardAction) => setState((s) => guardReducer(s, a));
-  // The same person in another center leaves the guard as `elsewhere` and blocks: bring it (cmr-be #950).
+  // The same person in another center leaves the guard as `elsewhere` and blocks: bring it (cmr-be #950);
+  // on an edit it only blocks when the BE says so (`allowsEdit`).
   const { local: shown, elsewhere } = splitByCenter(shownMatches(conflict, live));
   const block = saveBlock(guardBlock(shown?.matches ?? [], answers), elsewhere);
 
   return {
     /** The matches on screen (409 or live) of THIS center, or null. */
     shown,
-    /** Matches in another center: an amber notice with «Traer de …», never a block. */
+    /** The same person in another center: an amber notice, with «Traer de …» on a create. */
     elsewhere,
     answers,
     block,
     /** The `patients.duplicate.*` key of the reason shown with `block` (blocked always comes with one). */
-    // On an edit there is no «Usar este paciente»: the reason only says to change the data.
-    reasonKey: BLOCK_REASON[block === "refused" && isEdit ? "refusedEdit" : (block ?? "none")],
+    // On an edit there is no «Usar este paciente» nor «Traer de …»: the reason only says to change the data.
+    reasonKey: BLOCK_REASON[isEdit && (block === "refused" || block === "elsewhere") ? "refusedEdit" : (block ?? "none")],
     /** The guard fields of the save body. */
     payload: () => guardPayload(answers, shown?.matches ?? []),
     /** onError of the save: true when the error was one of the guard's 409s (now on screen). */

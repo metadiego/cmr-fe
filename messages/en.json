@@ -1738,7 +1738,20 @@
       "cancelBody": "The move to {center} will not happen. Write why.",
       "cancelled": "Move cancelled",
       "resolved": "{who}: {reason}",
-      "recordHeldNew": "It will arrive with record {newRecord}; the original {originalRecord} is kept and both find it."
+      "recordHeldNew": "It will arrive with record {newRecord}; the original {originalRecord} is kept and both find it.",
+      "chartPossible": "{center} has a chart that may be this person. When you confirm, we ask you which one it is.",
+      "samePerson": {
+        "title": "Is one of these charts the same person?",
+        "help": "The destination center has charts with a similar name and something else in common. Confirm it with the patient.",
+        "choice": "Choose an option",
+        "record": "Record {record}",
+        "noRecord": "No record",
+        "born": "Born {date}",
+        "noBirthDate": "No birth date",
+        "none": "None: it is another person",
+        "noneHelp": "Their chart is created in the destination center.",
+        "continue": "Continue"
+      }
     },
     "duplicate": {
       "refused": "A patient with these details already exists: another one cannot be created.",
@@ -4737,7 +4750,8 @@
     "TRANSFER_NOT_PENDING": "That transfer was already answered. Reload to see how it ended.",
     "TRANSFER_SOURCE_NOT_ACTIVE": "The source package is no longer active: it can only be rejected or cancelled.",
     "TRANSFER_PART_OF_CENTER_MOVE": "This transfer is part of a patient move: answer the move instead.",
-    "TRANSFER_PENDING_ON_PACKAGE": "That package has a pending transfer: resolve it first."
+    "TRANSFER_PENDING_ON_PACKAGE": "That package has a pending transfer: resolve it first.",
+    "PATIENT_POSSIBLE_SAME_PERSON_IN_CENTER": "The destination center has a chart that may be this person. Someone from that center has to say if it is."
   },
   "transferencia": {
     "sesionesExcedenDisponible": "You asked for more sessions than are still pending on that package.",
