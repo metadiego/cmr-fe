@@ -17,8 +17,8 @@ import { FROM_CLASS } from "@/components/appointments-booking/availability-month
 import { parseDayUTC } from "@/lib/format/fecha";
 import { cn } from "@/lib/utils";
 
-// The selected day's times: Morning and Afternoon groups in a 4-column grid. Open times are green with
-// "{n} left"; full ones are dashed grey and still clickable (overbook); unavailable ones are dashed,
+// The selected day's times: Morning and Afternoon groups, as many columns as fit an hour on one line.
+// Open times are green with "{n} left"; full ones are dashed grey and still clickable (overbook); unavailable ones are dashed,
 // inert, and say why on hover. Below the grid: the move dialog while moving an appointment, or the
 // picked-time slot (`children`: the service booking dialog, or a medical no-permission note). Scrolls inside itself.
 // The Day view shows it as the main area (`large`): bigger times, more per row, and "Closed" on a closed
@@ -168,6 +168,10 @@ export function DayPanel({
 // The full reason is in the box's tooltip.
 const SLOT_LABEL = "w-full truncate text-center text-[11px]";
 
+// The hour is always one line: "10:00 a. m." broke before "m." in the narrow panel (owner, 2026-12-22).
+// The grid's minimum column width leaves room for the longest hour, so it is never cut either.
+const SLOT_TIME = "whitespace-nowrap font-medium tabular-nums";
+
 function TimeGroup({
   title,
   slots,
@@ -195,7 +199,9 @@ function TimeGroup({
       <div
         className={cn(
           "grid",
-          large ? "grid-cols-4 gap-2 @min-[640px]:grid-cols-6 @min-[960px]:grid-cols-8" : "grid-cols-4 gap-1.5",
+          large
+            ? "grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-2 @min-[640px]:grid-cols-6 @min-[960px]:grid-cols-8"
+            : "grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-1.5",
         )}
       >
         {slots.map((s) => {
@@ -212,7 +218,7 @@ function TimeGroup({
                 className={cn(timeClass, "border border-primary", FROM_CLASS)}
                 aria-label={`${formatTime12(format, s.time)} · ${tm("currentBadge")}`}
               >
-                <span className="font-medium tabular-nums">{formatTime12(format, s.time)}</span>
+                <span className={SLOT_TIME}>{formatTime12(format, s.time)}</span>
                 <span className={SLOT_LABEL}>{tm("currentBadge")}</span>
               </span>
             );
@@ -226,7 +232,7 @@ function TimeGroup({
                   aria-disabled
                   aria-label={`${formatTime12(format, s.time)} · ${reason}`}
                 >
-                  <span className="font-medium tabular-nums">{formatTime12(format, s.time)}</span>
+                  <span className={SLOT_TIME}>{formatTime12(format, s.time)}</span>
                   <span className={SLOT_LABEL}>{t("unavailable")}</span>
                 </span>
               </Tooltip>
@@ -250,7 +256,7 @@ function TimeGroup({
                   aria-pressed={isPicked}
                   onClick={() => onPick(s.time)}
                 >
-                  <span className="font-medium tabular-nums">{formatTime12(format, s.time)}</span>
+                  <span className={SLOT_TIME}>{formatTime12(format, s.time)}</span>
                   <span className={SLOT_LABEL}>{t("full")}</span>
                 </button>
               </Tooltip>
@@ -268,7 +274,7 @@ function TimeGroup({
               aria-pressed={isPicked}
               onClick={() => onPick(s.time)}
             >
-              <span className="font-medium tabular-nums">{formatTime12(format, s.time)}</span>
+              <span className={SLOT_TIME}>{formatTime12(format, s.time)}</span>
               <span className={SLOT_LABEL}>{t("left", { n: s.free })}</span>
             </button>
           );
