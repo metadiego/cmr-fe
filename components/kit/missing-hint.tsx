@@ -29,6 +29,8 @@ export function MissingHint({
   return (
     <div
       id={id}
+      // FormDialog tightens the space above its footer while this box shows (owner, 23-dec).
+      data-missing-hint=""
       role={attempted ? "alert" : undefined}
       className={cn(
         "flex w-full items-start gap-2 rounded-lg border border-warning/40 bg-warning px-3 py-2 text-left text-sm text-warning-foreground",
