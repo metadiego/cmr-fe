@@ -17,8 +17,11 @@ número y la hora, nada marcado de antemano, y un botón.
 
 - Sale después de **cada reserva nueva**. Todas las reservas terminan en `useBookingResult().show(result)`
   (`components/appointments-booking/booking-result-provider.tsx`, montado una vez en `app-shell.tsx`). El modal se
-  encadena ahí y se abre **cuando se cierra el diálogo de resultado**. Así lo reciben todos los formularios de
+  encadena ahí y sale **antes del diálogo de resultado** (dueño, 23-dic). El resultado («1 cita agendada»,
+  Imprimir, SMS) se abre cuando la pregunta se cierra, se guarde o no. Así lo reciben todos los formularios de
   reserva sin cablear cada uno.
+  - Si el GET de `my-calls/today` falla o tarda más de 3 s, el resultado sale sin la pregunta (el BE adivina el
+    origen). Con `ask: false` el resultado sale directo.
 - Solo sale si `result.mode === 'booked'` y hay al menos un `items[]` con `kind === 'medical'` y `id`.
   - Nunca sale con `moved` (una reprogramación conserva el origen de la cita original), ni con `upcoming`, ni para
     sesiones de servicio.
