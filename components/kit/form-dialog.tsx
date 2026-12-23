@@ -60,13 +60,13 @@ function useCutOff(): [React.RefCallback<HTMLDivElement>, boolean] {
 }
 
 export function FormDialog(p: FormShellProps & { size?: FormSize }) {
-  const { onOpenChange, contentGuards, onKeyDown, footer, submitting } = useFormShell(p);
+  const { onOpenChange, contentGuards, onKeyDown, footer, closable } = useFormShell(p);
   const [bodyRef, cutOff] = useCutOff();
   return (
     <Dialog open={p.open} onOpenChange={onOpenChange}>
       <DialogContent
         className={cn("flex max-h-[90dvh] flex-col", WIDTH[p.size ?? "md"])}
-        showCloseButton={!submitting}
+        showCloseButton={closable}
         {...contentGuards}
       >
         <DialogHeader className="shrink-0">

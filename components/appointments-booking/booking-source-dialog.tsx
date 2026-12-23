@@ -54,8 +54,9 @@ function Choice({ value, className, children }: { value: string; className?: str
 /**
  * «¿De qué llamada salió esta cita?», asked of a call-center operator after a new booking
  * (docs/specs/call-analytics-handoff-fe.md). One pick for the whole booking, saved on each of its
- * medical appointments. Nothing is preselected, so «Guardar» needs a deliberate choice; closing saves
- * nothing and the BE guesses the source instead.
+ * medical appointments. Nothing is preselected, so «Guardar» needs a deliberate choice. It cannot be
+ * skipped (owner, 23-dec): no X, no Cancel, Esc and outside clicks do nothing, until a save fails;
+ * then Cancel appears so a broken network never traps the person (the BE guesses the source instead).
  */
 export function BookingSourceDialog({
   calls,
@@ -75,6 +76,8 @@ export function BookingSourceDialog({
   // One radio group (one arrow-key path): the options, and the rows of today's calls under «Otra».
   const [value, setValue] = React.useState<string | null>(null);
   const [error, setError] = React.useState<string | null>(null);
+  // Set on the first failed save and never cleared: from then on the person may leave without answering.
+  const [saveFailed, setSaveFailed] = React.useState(false);
   const shown = sourceOptions(calls);
   const open = otherTodayOpen(value);
 
@@ -95,6 +98,7 @@ export function BookingSourceDialog({
       onSuccess: onClose,
       onError: (err) => {
         setError(apiErrorLabel(err, tRoot));
+        setSaveFailed(true);
         return true;
       },
     },
@@ -114,6 +118,7 @@ export function BookingSourceDialog({
       onOpenChange={(o) => {
         if (!o) onClose();
       }}
+      required={!saveFailed}
       title={t("title")}
       description={t("patient", { name: patientName })}
       onSubmit={submit}

@@ -22,13 +22,13 @@ const WIDTH: Record<FormSheetSize, string> = {
 
 /** Same contract as FormDialog, as a right-hand sheet. */
 export function FormSheet(p: FormShellProps & { size?: FormSheetSize }) {
-  const { onOpenChange, contentGuards, onKeyDown, footer, submitting } = useFormShell(p);
+  const { onOpenChange, contentGuards, onKeyDown, footer, closable } = useFormShell(p);
   return (
     <Sheet open={p.open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
         className={cn("flex max-h-[100dvh] flex-col", WIDTH[p.size ?? "md"])}
-        showCloseButton={!submitting}
+        showCloseButton={closable}
         {...contentGuards}
       >
         <SheetHeader className="shrink-0">

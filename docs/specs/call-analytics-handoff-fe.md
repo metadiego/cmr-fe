@@ -139,3 +139,5 @@ opcional en este PR.
 - Al elegir «No salió», envía `{ callId: null, choice: 'none' }`, una vez por cita médica de la reserva.
 - Un 422 se muestra con su texto y deja el modal abierto.
 - Cerrar no envía nada.
+- No se puede saltar (dueño, 23-dic): sin X ni «Cancelar», y Esc o un clic fuera no hacen nada. Solo si un
+  guardado falla aparece «Cancelar», para que un fallo de red no deje a nadie atrapado (el BE adivina el origen).
