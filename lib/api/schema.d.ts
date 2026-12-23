@@ -94978,14 +94978,14 @@ export interface components {
         BookingSourceDto: {
             /**
              * Format: uuid
-             * @description The call the appointment came from (one of yours, answered, of the day it was booked); null only with choice none.
+             * @description The call the appointment came from (one of yours, answered, of the day it was booked); null with choice current (the call you are on: it has no id yet) or none.
              */
             callId: string | null;
             /**
-             * @description last_received | last_made | other_today | none (the appointment came from no call).
+             * @description last_received | last_made | other_today | current (the call you are on now; tied to it once it ends) | none (the appointment came from no call).
              * @enum {string}
              */
-            choice: "last_received" | "last_made" | "other_today" | "none";
+            choice: "last_received" | "last_made" | "other_today" | "current" | "none";
         };
         RequestUploadUrlDto: {
             /** @enum {string} */

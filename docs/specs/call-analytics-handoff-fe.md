@@ -145,3 +145,10 @@ opcional en este PR.
   (dueño, 23-dic). No se guarda nada: la lista solo trae llamadas TERMINADAS, así que una llamada en curso mientras se
   agenda no sale en ella, y un «No salió» guardado sería un hecho falso que le gana a la adivinanza del BE.
 - El aviso amarillo dice «Para continuar, selecciona una opción» (dueño, 23-dic).
+- **«La llamada en curso» (dueño, 23-dic; BE metadiego/cmr-be#967, spec BE §4.1.1).** `my-calls/today` trae
+  `current: { number, direction, startedAt, isPatientNumber } | null`: la llamada en la que está quien agendó AHORA
+  (las listas solo traen llamadas terminadas). Si existe, va PRIMERA, como «La llamada en curso · número · hora ·
+  Entrante/Saliente», sin preseleccionar. Guardar envía `{ callId: null, choice: 'current' }`; el BE la ata a esa
+  llamada cuando termina. Si ya no hay llamada (ni una suya terminada hace poco), el BE responde 422
+  `no_current_call` y el modal lo muestra con su texto. Con `current` presente la pregunta SÍ se muestra aunque no
+  haya otras llamadas hoy.

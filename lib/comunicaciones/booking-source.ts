@@ -15,16 +15,29 @@ export type MyCall = {
   isPatientNumber: boolean;
 };
 
+/**
+ * The call the caller is on right now (BE §4.1.1). A call reaches the lists below only when it ends, so this
+ * is the only way to point at it; it has no call id yet and the BE ties the pick to it once it ends.
+ */
+export type CurrentCall = {
+  number: string | null;
+  direction: "entrante" | "saliente";
+  startedAt: string | null;
+  isPatientNumber: boolean;
+};
+
 export type MyCallsToday = {
-  /** False → show nothing (not a call-center operator, or no write key). */
+  /** False → show nothing (no write key, or not staff). */
   ask: boolean;
+  /** Their call in progress («La llamada en curso»), or null. */
+  current: CurrentCall | null;
   lastReceived: MyCall | null;
   lastMade: MyCall | null;
   /** Patient's numbers first, then newest; rendered in this order. */
   today: MyCall[];
 };
 
-export type BookingSourceChoice = "last_received" | "last_made" | "other_today" | "none";
+export type BookingSourceChoice = "last_received" | "last_made" | "other_today" | "current" | "none";
 
 /** The `PUT callcenter/booking-sources/:appointmentId` body. */
 export type BookingSourceBody = { callId: string | null; choice: BookingSourceChoice };
@@ -34,6 +47,7 @@ export type SourcePick =
   | { choice: "last_received" }
   | { choice: "last_made" }
   | { choice: "other_today"; callId: string }
+  | { choice: "current" }
   | { choice: "none" };
 
 /**
@@ -47,20 +61,33 @@ export function bookingSourceTargets(result: BookingResult): string[] {
   return [...new Set(ids)];
 }
 
-/** Which options the modal lists: each «last» only when there is one, «other» only with calls today. */
-export function sourceOptions(calls: MyCallsToday): { lastReceived: boolean; lastMade: boolean; otherToday: boolean } {
-  return { lastReceived: !!calls.lastReceived, lastMade: !!calls.lastMade, otherToday: calls.today.length > 0 };
+/**
+ * Which options the modal lists: «La llamada en curso» only during a call, each «last» only when there is
+ * one, «other» only with calls today.
+ */
+export function sourceOptions(calls: MyCallsToday): {
+  current: boolean;
+  lastReceived: boolean;
+  lastMade: boolean;
+  otherToday: boolean;
+} {
+  return {
+    current: !!calls.current,
+    lastReceived: !!calls.lastReceived,
+    lastMade: !!calls.lastMade,
+    otherToday: calls.today.length > 0,
+  };
+}
+
+/**
+ * No call to point at (none in progress, none received, none made, none today): the question is not shown
+ * (owner, 23-dec), and nothing is saved, so the BE's own guess decides.
+ */
+export function noCallsToday(calls: MyCallsToday): boolean {
+  return !calls.current && !calls.lastReceived && !calls.lastMade && calls.today.length === 0;
 }
 
 /** The request body for a pick, or null when the pick points at a call the list no longer has. */
-/**
- * No call to point at (none received, none made, none today): the question is not shown (owner, 23-dec).
- * Nothing is saved either: the list holds finished calls only, so a call still going on is not in it.
- */
-export function noCallsToday(calls: MyCallsToday): boolean {
-  return !calls.lastReceived && !calls.lastMade && calls.today.length === 0;
-}
-
 export function pickBody(pick: SourcePick, calls: MyCallsToday): BookingSourceBody | null {
   switch (pick.choice) {
     case "last_received":
@@ -69,6 +96,8 @@ export function pickBody(pick: SourcePick, calls: MyCallsToday): BookingSourceBo
       return calls.lastMade ? { callId: calls.lastMade.callId, choice: "last_made" } : null;
     case "other_today":
       return calls.today.some((c) => c.callId === pick.callId) ? { callId: pick.callId, choice: "other_today" } : null;
+    case "current":
+      return calls.current ? { callId: null, choice: "current" } : null;
     case "none":
       return { callId: null, choice: "none" };
   }
@@ -97,7 +126,7 @@ export async function saveBookingSource(
   }
 }
 
-/** The modal is ONE radio group: the four options plus, under «Otra llamada de hoy», one row per call. */
+/** The modal is ONE radio group: the options plus, under «Otra llamada de hoy», one row per call. */
 const CALL_ROW = "call:";
 
 /** The radio value of a row of «Otra llamada de hoy». */
@@ -115,7 +144,9 @@ export function otherTodayOpen(value: string | null): boolean {
  * no call chosen yet (then «Guardar» stays off).
  */
 export function pickFromValue(value: string | null): SourcePick | null {
-  if (value === "last_received" || value === "last_made" || value === "none") return { choice: value };
+  if (value === "current" || value === "last_received" || value === "last_made" || value === "none") {
+    return { choice: value };
+  }
   if (value?.startsWith(CALL_ROW) && value.length > CALL_ROW.length) {
     return { choice: "other_today", callId: value.slice(CALL_ROW.length) };
   }

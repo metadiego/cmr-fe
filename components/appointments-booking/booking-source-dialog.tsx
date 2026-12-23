@@ -16,6 +16,7 @@ import {
   pickFromValue,
   saveBookingSource,
   sourceOptions,
+  type CurrentCall,
   type MyCall,
   type MyCallsToday,
 } from "@/lib/comunicaciones/booking-source";
@@ -30,6 +31,18 @@ function CallText({ call, withDirection }: { call: MyCall; withDirection?: boole
     formatPhone(call.number) ?? t("hiddenNumber"),
     format.dateTime(new Date(call.answeredAt), "time"),
     ...(withDirection ? [call.direction === "entrante" ? t("inbound") : t("outbound")] : []),
+  ];
+  return <span className="tabular-nums text-muted-foreground">{parts.join(" · ")}</span>;
+}
+
+/** The call in progress: number · started at · in/out (it has no answer time from the list yet). */
+function CurrentText({ call }: { call: CurrentCall }) {
+  const t = useTranslations("callcenter.bookingSource");
+  const format = useFormatter();
+  const parts = [
+    formatPhone(call.number) ?? t("hiddenNumber"),
+    ...(call.startedAt ? [format.dateTime(new Date(call.startedAt), "time")] : []),
+    call.direction === "entrante" ? t("inbound") : t("outbound"),
   ];
   return <span className="tabular-nums text-muted-foreground">{parts.join(" · ")}</span>;
 }
@@ -137,6 +150,12 @@ export function BookingSourceDialog({
         onKeyDown={enterSaves}
         className="space-y-2"
       >
+        {shown.current && calls.current && (
+          <Choice value="current">
+            <span className="font-medium">{t("current")}</span>
+            <CurrentText call={calls.current} />
+          </Choice>
+        )}
         {shown.lastReceived && calls.lastReceived && (
           <Choice value="last_received">
             <span className="font-medium">{t("lastReceived")}</span>

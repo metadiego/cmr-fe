@@ -12,6 +12,7 @@ import {
   noCallsToday,
   sourceOptions,
   type BookingSourceBody,
+  type CurrentCall,
   type MyCall,
   type MyCallsToday,
 } from "./booking-source.ts";
@@ -35,8 +36,16 @@ const call = (callId: string, direction: MyCall["direction"], over: Partial<MyCa
   ...over,
 });
 
+const live: CurrentCall = {
+  number: "+17875559999",
+  direction: "entrante",
+  startedAt: "2026-12-22T15:00:00Z",
+  isPatientNumber: true,
+};
+
 const calls = (over: Partial<MyCallsToday> = {}): MyCallsToday => ({
   ask: true,
+  current: null,
   lastReceived: call("in1", "entrante"),
   lastMade: call("out1", "saliente"),
   today: [call("in1", "entrante"), call("out1", "saliente"), call("in0", "entrante")],
@@ -77,11 +86,17 @@ test("bookingSourceTargets: without a patient id there is nothing to ask", () =>
 });
 
 test("sourceOptions: without lastMade that option is hidden", () => {
-  assert.deepEqual(sourceOptions(calls({ lastMade: null })), { lastReceived: true, lastMade: false, otherToday: true });
+  assert.deepEqual(sourceOptions(calls({ lastMade: null })), {
+    current: false,
+    lastReceived: true,
+    lastMade: false,
+    otherToday: true,
+  });
 });
 
 test("sourceOptions: no calls today hides «Otra llamada de hoy»", () => {
   assert.deepEqual(sourceOptions(calls({ lastReceived: null, lastMade: null, today: [] })), {
+    current: false,
     lastReceived: false,
     lastMade: false,
     otherToday: false,
@@ -170,3 +185,22 @@ test("noCallsToday: true only when there is no last received, no last made and n
   assert.equal(noCallsToday(calls({ lastReceived: null, today: [] })), false);
   assert.equal(noCallsToday(calls({ lastReceived: null, lastMade: null })), false);
 });
+
+test("sourceOptions: «La llamada en curso» only while a call is in progress", () => {
+  assert.equal(sourceOptions(calls()).current, false);
+  assert.equal(sourceOptions(calls({ current: live })).current, true);
+});
+
+test("pickBody: current goes without a call id; it needs a call in progress", () => {
+  assert.deepEqual(pickBody({ choice: "current" }, calls({ current: live })), { callId: null, choice: "current" });
+  assert.equal(pickBody({ choice: "current" }, calls()), null);
+});
+
+test("pickFromValue: current", () => {
+  assert.deepEqual(pickFromValue("current"), { choice: "current" });
+});
+
+test("noCallsToday: a call in progress counts, so the question is asked", () => {
+  assert.equal(noCallsToday(calls({ current: live, lastReceived: null, lastMade: null, today: [] })), false);
+});
+

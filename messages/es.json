@@ -9125,6 +9125,7 @@
     "bookingSource": {
       "title": "¿De qué llamada salió esta cita?",
       "patient": "Paciente: {name}",
+      "current": "La llamada en curso",
       "lastReceived": "La última llamada que recibí",
       "lastMade": "La última llamada que hice",
       "otherToday": "Otra llamada de hoy",
@@ -9145,7 +9146,8 @@
       "call_not_yours": "Esa llamada no es tuya.",
       "call_not_answered": "Esa llamada no se contestó.",
       "call_other_day": "Esa llamada no es del día en que se creó la cita.",
-      "choice_direction": "Esa llamada no es de la dirección elegida (recibida o hecha)."
+      "choice_direction": "Esa llamada no es de la dirección elegida (recibida o hecha).",
+      "no_current_call": "No estás en ninguna llamada ahora. Elige otra opción."
     }
   },
   "callcenterConfig": {
