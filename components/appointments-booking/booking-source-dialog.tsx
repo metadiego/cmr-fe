@@ -119,6 +119,7 @@ export function BookingSourceDialog({
         if (!o) onClose();
       }}
       required={!saveFailed}
+      missingText={t("chooseToContinue")}
       title={t("title")}
       description={t("patient", { name: patientName })}
       onSubmit={submit}

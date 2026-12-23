@@ -16,12 +16,15 @@ export function MissingHint({
   reason,
   blocked,
   attempted,
+  missingText,
 }: {
   id: string;
   missing?: readonly string[];
   reason?: string | null;
   blocked?: boolean;
   attempted?: boolean;
+  /** One sentence that replaces «Para continuar, completa: …» (e.g. a choice, where field names read oddly). */
+  missingText?: string;
 }) {
   const t = useTranslations("common.form");
   const { hint } = footerState({ missing, reason, blocked });
@@ -38,7 +41,9 @@ export function MissingHint({
     >
       <HugeiconsIcon icon={Alert02Icon} className="mt-0.5 size-4 shrink-0" aria-hidden />
       <span>
-        {hint.kind === "missing" ? (
+        {hint.kind === "missing" && missingText ? (
+          missingText
+        ) : hint.kind === "missing" ? (
           <>
             {attempted && <span className="block font-medium">{t("fixFirst")}</span>}
             {`${t("missingPrefix")} ${hint.items.join(" · ")}`}

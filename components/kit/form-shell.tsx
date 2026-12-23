@@ -29,6 +29,8 @@ export type FormShellProps = {
   extra?: ReactNode;
   /** A full-width notice at the top of the footer, always in view (e.g. why the save is blocked). */
   notice?: ReactNode;
+  /** Replaces the whole «Para continuar, completa: …» sentence of the missing-fields hint. */
+  missingText?: string;
   /** The form must be saved to go on: no X, no Cancel, and Esc / outside clicks do nothing. */
   required?: boolean;
 };
@@ -98,6 +100,7 @@ export function useFormShell(p: FormShellProps) {
       cancelLabel={p.cancelLabel}
       extra={p.extra}
       notice={p.notice}
+      missingText={p.missingText}
     />
   );
 

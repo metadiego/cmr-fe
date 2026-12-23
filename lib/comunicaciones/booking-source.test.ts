@@ -9,6 +9,7 @@ import {
   pickBody,
   pickFromValue,
   saveBookingSource,
+  noCallsToday,
   sourceOptions,
   type BookingSourceBody,
   type MyCall,
@@ -161,4 +162,11 @@ test("otherTodayOpen: open on «Otra» and on any of its rows, closed otherwise"
   assert.equal(otherTodayOpen(callRowValue("in0")), true);
   assert.equal(otherTodayOpen("none"), false);
   assert.equal(otherTodayOpen(null), false);
+});
+
+test("noCallsToday: true only when there is no last received, no last made and no call today", () => {
+  assert.equal(noCallsToday(calls({ lastReceived: null, lastMade: null, today: [] })), true);
+  assert.equal(noCallsToday(calls({ lastMade: null, today: [] })), false);
+  assert.equal(noCallsToday(calls({ lastReceived: null, today: [] })), false);
+  assert.equal(noCallsToday(calls({ lastReceived: null, lastMade: null })), false);
 });

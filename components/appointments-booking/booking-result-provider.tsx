@@ -3,8 +3,13 @@
 import * as React from "react";
 
 import type { BookingResult } from "@/lib/agenda/booking/booking-result";
-import { getMyCallsToday } from "@/lib/api/booking-sources";
-import { bookingSourceTargets, type MyCallsToday } from "@/lib/comunicaciones/booking-source";
+import { getMyCallsToday, putBookingSource } from "@/lib/api/booking-sources";
+import {
+  bookingSourceTargets,
+  noCallsToday,
+  saveBookingSource,
+  type MyCallsToday,
+} from "@/lib/comunicaciones/booking-source";
 import { BookingResultDialog } from "./booking-result-dialog";
 import { BookingSourceDialog } from "./booking-source-dialog";
 
@@ -16,6 +21,8 @@ import { BookingSourceDialog } from "./booking-source-dialog";
 // dialog follows when it closes (saved or dismissed). Otherwise, on a failed read, or when the read takes
 // longer than ASK_WAIT_MS, the result shows straight away with no question: the BE then guesses the
 // source, so nothing is lost and the result is never held up for long.
+// With no call at all to point at, «No salió de una llamada» is the only answer: it is saved in the
+// background and the question is skipped (owner, 23-dec). If that save fails, the BE guesses instead.
 
 /** The longest the result dialog waits for «ask?» before showing without the question. */
 const ASK_WAIT_MS = 3000;
@@ -35,8 +42,18 @@ const BookingResultContext = React.createContext<BookingResultValue | null>(null
 function sourceQuestion(r: BookingResult): Promise<SourceQuestion | null> {
   const ids = bookingSourceTargets(r);
   if (ids.length === 0 || !r.patient.id) return Promise.resolve(null);
+  const centerId = r.center.id;
   const read = getMyCallsToday(r.patient.id).then(
-    (calls) => (calls.ask ? { calls, appointmentIds: ids, patientName: r.patient.name, centerId: r.center.id } : null),
+    (calls) => {
+      if (!calls.ask) return null;
+      if (noCallsToday(calls)) {
+        void saveBookingSource(ids, { callId: null, choice: "none" }, (id, b) => putBookingSource(id, b, centerId)).catch(
+          () => undefined,
+        );
+        return null;
+      }
+      return { calls, appointmentIds: ids, patientName: r.patient.name, centerId };
+    },
     () => null,
   );
   const tooSlow = new Promise<null>((resolve) => setTimeout(() => resolve(null), ASK_WAIT_MS));

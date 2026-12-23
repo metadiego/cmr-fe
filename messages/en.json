@@ -9134,7 +9134,8 @@
       "hiddenNumber": "Hidden number",
       "patientNumber": "patient’s",
       "missingChoice": "the call",
-      "missingCall": "which call from today"
+      "missingCall": "which call from today",
+      "chooseToContinue": "To continue, choose an option"
     },
     "booking_source": {
       "not_creator": "Only whoever created the appointment can say which call it came from.",

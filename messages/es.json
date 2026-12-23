@@ -9134,7 +9134,8 @@
       "hiddenNumber": "Número oculto",
       "patientNumber": "del paciente",
       "missingChoice": "la llamada",
-      "missingCall": "cuál llamada de hoy"
+      "missingCall": "cuál llamada de hoy",
+      "chooseToContinue": "Para continuar, selecciona una opción"
     },
     "booking_source": {
       "not_creator": "Solo quien creó la cita puede decir de qué llamada salió.",
