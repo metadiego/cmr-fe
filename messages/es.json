@@ -2217,7 +2217,9 @@
     "incomingTransfers": "Transferencias por aceptar",
     "incomingTransfersStock": "Transferencias por recibir",
     "serviceBalance": "Saldo de servicios",
-    "callcenterCaptures": "Incorporaciones de operadora"
+    "callcenterCaptures": "Incorporaciones de operadora",
+    "inventoryCountReports": "Reportes de cuadre",
+    "inventoryCountReportsSettings": "Configuración de reportes de cuadre"
   },
   "admin": {
     "title": "Administración",
@@ -8208,6 +8210,24 @@
       "monitor": {
         "components": "Salió como componente"
       }
+    },
+    "countReport": {
+      "status": {
+        "rejected": "Remitente no autorizado",
+        "ignored": "No era un reporte",
+        "failed": "No se pudo leer",
+        "matched": "Cuadra",
+        "differences": "Hay diferencias"
+      },
+      "lineStatus": {
+        "match": "Cuadra",
+        "difference": "Diferencia",
+        "unmapped": "Sin identificar",
+        "ignored": "Ignorado",
+        "not_compared": "No comparado"
+      },
+      "invalidSettings": "Configuración inválida",
+      "centerUnknown": "Ningún centro tiene ese prefijo o chat"
     }
   },
   "inventoryBackdateSettings": {
@@ -9761,5 +9781,97 @@
       "compositesHint": "{n} elegidos",
       "search": "Buscar por nombre o SKU"
     }
+  },
+  "inventoryCountReports": {
+    "title": "Reportes de cuadre",
+    "subtitle": "Resumen de viales que las enfermeras mandan cada noche por correo o WhatsApp, comparado con el kardex.",
+    "from": "Desde",
+    "to": "Hasta",
+    "allStatuses": "Todos los estados",
+    "allSources": "Todos los orígenes",
+    "allCenters": "Todos los centros",
+    "empty": "No hay reportes en este rango.",
+    "col": {
+      "clinic": "Centro",
+      "source": "Origen",
+      "sender": "Remitente",
+      "businessDay": "Día",
+      "receivedAt": "Recibido",
+      "status": "Estado",
+      "mention": "Mención",
+      "product": "Producto",
+      "reportedUsed": "Usado (reportado)",
+      "systemApplied": "Usado (sistema)",
+      "usedDifference": "Diferencia",
+      "lineStatus": "Estado"
+    },
+    "source": {
+      "email": "Correo",
+      "whatsapp": "WhatsApp"
+    },
+    "businessDay": "Día de negocio",
+    "originalText": "Texto original",
+    "subject": "Asunto",
+    "noBody": "Sin texto.",
+    "rejectionReason": "Motivo de rechazo",
+    "error": "Error",
+    "replySentAt": "Respuesta enviada",
+    "replyError": "Error al responder",
+    "noComparison": "Este reporte no tiene comparación contra el kardex.",
+    "lines": "Líneas",
+    "noLines": "Sin líneas.",
+    "internalChecks": "Verificaciones internas",
+    "checkKind": {
+      "units": "Unidades",
+      "open_vial_grams": "Gramos del vial abierto"
+    },
+    "expected": "esperado",
+    "systemOnly": "Solo en el sistema",
+    "hints": "Avisos",
+    "issuesCount": "{count, plural, one {# diferencia} other {# diferencias}}"
+  },
+  "inventoryCountReportsSettings": {
+    "title": "Reportes de cuadre",
+    "pageHelp": "Quién puede mandar el resumen nocturno de viales y cómo lo lee el sistema, por centro.",
+    "help": "Se aplica a los correos a cuadres@ y al chat de WhatsApp del centro.",
+    "none": "Este centro no tiene configuración.",
+    "subjectPrefix": "Prefijo del asunto",
+    "subjectPrefixHint": "De 1 a 10 letras o dígitos, o vacío.",
+    "subjectPrefixInvalid": "De 1 a 10 letras o dígitos, sin espacios ni símbolos.",
+    "whatsappChatIds": "Chats de WhatsApp",
+    "whatsappChatIdsHint": "Ids de chat terminados en @g.us.",
+    "whatsappChatIdsPlaceholder": "123456789@g.us",
+    "allowedSenders": "Remitentes permitidos",
+    "allowedSendersHint": "Correos o teléfonos de quienes pueden mandar el reporte.",
+    "allowedSendersPlaceholder": "correo@ejemplo.com",
+    "notifyManagers": "Avisar a gerencia",
+    "notifyManagersHint": "Apagado por defecto.",
+    "managerRecipients": "Correos de gerencia",
+    "managerRecipientsHint": "Si queda vacío, se avisa a quienes tienen el permiso de notificación.",
+    "managerRecipientsPlaceholder": "gerente@ejemplo.com",
+    "aliases": "Cómo lo llama el personal",
+    "noAliases": "Sin alias todavía.",
+    "pickProduct": "Buscar producto",
+    "noDeducts": "No descuenta",
+    "newAliasPlaceholder": "Cómo lo llama el personal",
+    "addAlias": "Agregar",
+    "removeAlias": "Quitar",
+    "save": "Guardar",
+    "saved": "Configuración guardada",
+    "noChanges": "No hay cambios.",
+    "readOnly": "Solo lectura: cambiarla requiere el permiso inventory.count_report.settings.",
+    "confirmTitle": "¿Guardar estos cambios?",
+    "confirmSave": "Guardar",
+    "field": {
+      "subjectPrefix": "Prefijo del asunto",
+      "notifyManagers": "Avisar a gerencia",
+      "whatsappChatIds": "Chats de WhatsApp",
+      "allowedSenders": "Remitentes permitidos",
+      "managerRecipients": "Correos de gerencia",
+      "aliases": "Cómo lo llama el personal"
+    },
+    "yes": "Sí",
+    "no": "No",
+    "empty": "(vacío)"
   }
 }
