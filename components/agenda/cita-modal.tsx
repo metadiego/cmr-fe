@@ -532,7 +532,7 @@ export function CitaModal({
             <AppointmentWhenFields
               date={fechaSel}
               onDateChange={(d) => { setFechaSel(d); setWarn(null); }}
-              shortcuts={returnVisit && <ReturnShortcuts value={fechaSel} onChange={(d) => { setFechaSel(d); setWarn(null); }} doctorId={medicoId || undefined} centro={effectiveCentro || undefined} />}
+              shortcuts={!isEdit && <ReturnShortcuts value={fechaSel} onChange={(d) => { setFechaSel(d); setWarn(null); }} doctorId={medicoId || undefined} centro={effectiveCentro || undefined} />}
               dateLocked={isEdit}
               min={isEdit ? undefined : returnVisit ? addDaysToDay(todayPR(), 1) : todayPR()}
               slots={slots}

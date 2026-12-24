@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 type ResolvedChip = { date: string; moved: boolean; reason?: string | null };
 
 // "When is the patient back?": 1 week / 2 weeks / 1 month / 3 months chips, counted from today. Shown over
-// the week strip of the appointment dialog when it books a return visit.
+// the week strip of the appointment dialog when it books (not on edit).
 //
 // Handoff-citas-domingos-y-feriados (27-nov-2026): a candidate that lands on Sunday or a closing
 // holiday is resolved to the next OPEN day before the chip ever shows it — not left for the BE to

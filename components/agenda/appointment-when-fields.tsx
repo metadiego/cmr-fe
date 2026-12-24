@@ -45,7 +45,7 @@ export function AppointmentWhenFields({
   /** For the strip's per-day free places. */
   clinicId: string;
   typeId: string;
-  /** Quick days above the week strip (a return visit: 1 week, 2 weeks…). */
+  /** Quick days above the week strip (1 week, 2 weeks, 1 month, 3 months from today). */
   shortcuts?: React.ReactNode;
 }) {
   const t = useTranslations("agenda.modal");
