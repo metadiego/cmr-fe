@@ -40,13 +40,19 @@ export function dayFree(slots: readonly HourSlot[]): number | null {
   return slots.length ? slots.reduce((n, s) => n + Math.max(0, s.vacios), 0) : null;
 }
 
+/** The holiday that closes the day (an informative one does not), or null. */
+export function closingHoliday<T extends { blocksSchedule: boolean }>(holidays: readonly T[] | null | undefined): T | null {
+  return holidays?.find((h) => h.blocksSchedule) ?? null;
+}
+
 /**
  * The hour the dialog really books. A preset hour (the desk opens it at the current hour) that the
  * loaded day does not offer is dropped, so the footer never shows an hour nobody chose. Kept as given
  * on edit or when picked on a calendar (`keep`), while the hours load, and for a type with no hours
- * (the free dropdown).
+ * (the free dropdown). A closed day books no hour at all: the BE would move it to the next open day.
  */
-export function chosenTime(p: { time: string; slots: readonly HourSlot[]; loaded: boolean; keep: boolean }): string {
+export function chosenTime(p: { time: string; slots: readonly HourSlot[]; loaded: boolean; keep: boolean; closed?: boolean }): string {
+  if (p.closed) return "";
   if (p.keep || !p.loaded || p.slots.length === 0) return p.time;
   return p.slots.some((s) => s.time === p.time) ? p.time : "";
 }

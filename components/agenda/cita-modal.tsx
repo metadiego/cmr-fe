@@ -159,12 +159,15 @@ export function CitaModal({
 
   // One time, from the type's SLOTS that day; never blocking (hooks/use-appointment-slots.ts).
   const { slots, loaded: slotsLoaded, duration: slotDuration, holiday: festivoHoy } = useAppointmentSlots(effectiveCentro, fechaSel, tipoCitaId);
+  // A closed day books nothing: the BE would move it to the next open day on its own.
+  const closedDay = !isEdit && !!festivoHoy?.blocksSchedule;
   // The hour really booked: a preset hour the day does not offer is dropped (lib/agenda/appointment-when.ts),
   // kept on edit and when it was picked on a calendar.
   const hora = chosenTime({
     time: horaSet,
     slots,
     loaded: slotsLoaded,
+    closed: closedDay,
     keep: isEdit || keepsTime(moving, { date: fechaSel, time: horaSet }) || startsWithChoiceMade({ isEdit, typeId: tipoCitaIdInicial, time: horaInicial }),
   });
   const horaFin = hora ? horaFinSet : "";
@@ -248,7 +251,7 @@ export function CitaModal({
   const missingKeys = appointmentMissing({
     clinicPicker: needsCentro,
     clinicId: effectiveCentro,
-    date: fechaSel,
+    date: closedDay ? "" : fechaSel,
     time: hora,
     endTime: horaFin,
     patientId: paciente?.id,
@@ -480,7 +483,7 @@ export function CitaModal({
     <FormDialog
       open={open}
       onOpenChange={onOpenChange}
-      size={showChoice ? "2xl" : "xl"}
+      size={showChoice || closedDay ? "2xl" : "xl"}
       title={isEdit ? t("editTitle") : returnVisit ? tRoot("nextAppointment.title") : t("title")}
       // Booking over an overlap is a deliberate override: once the warning shows, only the button does it.
       onSubmit={warn ? () => {} : () => submit()}
@@ -512,7 +515,7 @@ export function CitaModal({
 
       {isEdit && <p className="text-xs text-muted-foreground">{t("editLocked")}</p>}
 
-      {showChoice ? (
+      {showChoice || closedDay ? (
         // Picking the day and hour: what on a tinted panel, when beside it (one column below lg).
         <div className="grid gap-x-6 gap-y-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="min-w-0 space-y-4 rounded-xl bg-muted/40 p-4 dark:bg-muted/20">

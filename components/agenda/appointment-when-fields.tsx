@@ -18,7 +18,8 @@ type Holiday = { name: string; blocksSchedule: boolean };
 // The «Cuándo» side of the appointment dialog (components/agenda/cita-modal.tsx). A week strip (Monday
 // to Saturday, each day with the type's free places that day) with ‹ › to move a week and «Elegir otra
 // fecha…» for the calendar, the picked day spelled out, then its hours split into morning and
-// afternoon. Nothing here blocks: a full hour can still be picked (the BE warns).
+// afternoon. A full hour can still be
+// picked (the BE warns); a past day or one closed by a holiday cannot.
 export function AppointmentWhenFields({
   date,
   onDateChange,
@@ -57,6 +58,7 @@ export function AppointmentWhenFields({
   const week = weekStrip(day, dateLocked ? "0000-00-00" : (min ?? "0000-00-00"));
   const free = useWeekFree(clinicId, dateLocked ? [] : week.map((d) => d.date), typeId);
   const slotFull = !!time && slots.some((s) => s.time === time && s.vacios <= 0);
+  const closed = !dateLocked && !!holiday?.blocksSchedule;
   const picked = parseDayUTC(day);
   const parts = dayParts(slots);
   const label = (d: string, f: "dayWeekdayOnly" | "dayWeekdayLong") => {
@@ -82,33 +84,40 @@ export function AppointmentWhenFields({
           </Button>
           <div className="grid flex-1 grid-cols-6 gap-1.5">
             {week.map((d) => {
-              const on = !!date && d.date === day;
-              const n = free[d.date];
+              const { free: n = null, closed: closedBy = null } = free[d.date] ?? {};
+              const on = !!date && d.date === day && !closedBy && !closed;
+              // Off = plain grey text, no box: a day that cannot be picked does not look like a button.
+              const off = !on && (dateLocked || d.past || !!closedBy);
               return (
                 <button
                   key={d.date}
                   type="button"
-                  disabled={dateLocked || d.past}
+                  disabled={dateLocked || off}
                   aria-pressed={on}
-                  aria-label={label(d.date, "dayWeekdayLong")}
+                  aria-label={label(d.date, "dayWeekdayLong") + (closedBy ? `, ${t("closedDay")}` : "")}
+                  title={closedBy ?? undefined}
                   onClick={() => onDateChange(d.date)}
                   className={cn(
                     "flex min-w-0 flex-col items-center rounded-lg border px-1 py-1.5 text-center transition-colors",
-                    "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-40",
-                    on ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary",
+                    "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                    on
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : off
+                        ? "border-transparent text-muted-foreground/70"
+                        : "bg-card hover:border-primary",
                   )}
                 >
-                  <span className={cn("text-[11px] capitalize", on ? "opacity-85" : "text-muted-foreground")}>
+                  <span className={cn("text-[11px] capitalize", on ? "opacity-85" : !off && "text-muted-foreground")}>
                     {label(d.date, "dayWeekdayOnly")}
                   </span>
-                  <span className="text-base leading-tight font-semibold tabular-nums">{d.date.slice(8, 10).replace(/^0/, "")}</span>
+                  <span className={cn("text-base leading-tight tabular-nums", off ? "font-normal" : "font-semibold")}>{d.date.slice(8, 10).replace(/^0/, "")}</span>
                   <span
                     className={cn(
                       "h-4 truncate text-[10.5px] font-medium tabular-nums",
-                      on ? "" : "text-muted-foreground",
+                      !on && !off && "text-muted-foreground",
                     )}
                   >
-                    {n != null && !d.past ? tSlot("free", { n }) : ""}
+                    {d.past ? "" : closedBy ? t("closedDay") : n != null ? tSlot("free", { n }) : ""}
                   </span>
                 </button>
               );
@@ -146,19 +155,11 @@ export function AppointmentWhenFields({
 
       <Field label={t("time")} required>
         {holiday && (
-          <p
-            role="status"
-            className={
-              "mb-2 rounded-md border px-3 py-2 text-xs " +
-              (holiday.blocksSchedule
-                ? "border-destructive/30 bg-destructive/10 text-destructive"
-                : "border-warning/40 bg-warning/10 text-warning-foreground")
-            }
-          >
-            {holiday.blocksSchedule ? t("holidayClosed", { name: holiday.name }) : t("holidayInfo", { name: holiday.name })}
+          <p role="status" className="mb-2 text-sm text-muted-foreground">
+            {closed ? t("holidayClosed", { name: holiday.name }) : t("holidayInfo", { name: holiday.name })}
           </p>
         )}
-        {slots.length === 0 ? (
+        {closed ? null : slots.length === 0 ? (
           <SlotPicker slots={slots} value={time} onChange={onTimeChange} variant="chips" />
         ) : (
           <div className="space-y-3">
