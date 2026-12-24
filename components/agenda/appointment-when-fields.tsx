@@ -6,7 +6,6 @@ import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
 import { Field } from "@/components/kit/form-dialog";
 import { Button } from "@/components/ui/button";
-import { DatePicker } from "@/components/ui/date-picker";
 import { SlotPicker, type Slot } from "@/components/agenda/slot-picker";
 import { useWeekFree } from "@/hooks/use-week-free";
 import { dayParts, shiftWeek, weekStrip } from "@/lib/agenda/appointment-when";
@@ -15,11 +14,11 @@ import { cn } from "@/lib/utils";
 
 type Holiday = { name: string; blocksSchedule: boolean };
 
-// The «Cuándo» side of the appointment dialog (components/agenda/cita-modal.tsx). A week strip (Monday
-// to Saturday, each day with the type's free places that day) with ‹ › to move a week and «Elegir otra
-// fecha…» for the calendar, the picked day spelled out, then its hours split into morning and
-// afternoon. A full hour can still be
-// picked (the BE warns); a past day or one closed by a holiday cannot.
+// The «Cuándo» side of the appointment dialog (components/agenda/cita-modal.tsx). One date selector: a
+// week strip (Monday to Saturday, each day with the type's free places that day) with ‹ › to move a week
+// and its month on top; no second one with a calendar (owner, 24-dic-2026). Then the day's hours split
+// into morning and afternoon. A full hour can still be picked (the BE warns); a past day or one closed
+// by a holiday cannot.
 export function AppointmentWhenFields({
   date,
   onDateChange,
@@ -59,7 +58,15 @@ export function AppointmentWhenFields({
   const free = useWeekFree(clinicId, dateLocked ? [] : week.map((d) => d.date), typeId);
   const slotFull = !!time && slots.some((s) => s.time === time && s.vacios <= 0);
   const closed = !dateLocked && !!holiday?.blocksSchedule;
-  const picked = parseDayUTC(day);
+  // The strip only has day numbers: this says their month («diciembre de 2026», «dic – ene 2027»).
+  const first = parseDayUTC(week[0].date);
+  const last = parseDayUTC(week[week.length - 1].date);
+  const month =
+    !first || !last
+      ? ""
+      : first.getUTCMonth() === last.getUTCMonth()
+        ? format.dateTime(last, "monthYear")
+        : `${format.dateTime(first, "monthShort")} – ${format.dateTime(last, "monthShort")} ${last.getUTCFullYear()}`;
   const parts = dayParts(slots);
   const label = (d: string, f: "dayWeekdayOnly" | "dayWeekdayLong") => {
     const x = parseDayUTC(d);
@@ -68,7 +75,10 @@ export function AppointmentWhenFields({
 
   return (
     <>
-      <Field label={t("date")} required>
+      <Field label={t("date")} required className="relative">
+        <span aria-live="polite" className="absolute top-0 right-0 text-xs text-muted-foreground first-letter:uppercase">
+          {month}
+        </span>
         {shortcuts && <div className="mb-2">{shortcuts}</div>}
         <div className="flex items-stretch gap-1.5">
           <Button
@@ -134,22 +144,6 @@ export function AppointmentWhenFields({
           >
             <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
           </Button>
-        </div>
-        {/* The picked day spelled out (on the phone people say "el jueves"); it opens the calendar for
-            a day outside this week. */}
-        <div className="mt-1.5 flex items-center gap-2 text-sm">
-          <DatePicker
-            variant="button"
-            displayFormat="dayWeekdayShort"
-            value={date ? day : ""}
-            onChange={(v) => v && onDateChange(v)}
-            min={min}
-            disabled={dateLocked}
-            aria-label={t("otherDate")}
-            title={t("otherDate")}
-            className="h-8 w-auto px-2.5"
-          />
-          {picked && !dateLocked && <span className="text-xs text-muted-foreground">{t("otherDateHint")}</span>}
         </div>
       </Field>
 
