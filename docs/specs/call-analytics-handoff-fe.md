@@ -152,3 +152,107 @@ opcional en este PR.
   llamada cuando termina. Si ya no hay llamada (ni una suya terminada hace poco), el BE responde 422
   `no_current_call` y el modal lo muestra con su texto. Con `current` presente la pregunta SÍ se muestra aunque no
   haya otras llamadas hoy.
+
+---
+
+# Paso 2: la pantalla del call center lee `GET statistics/calls` (FE 2)
+
+BE: metadiego/cmr-be#969 (rama `feat/call-analytics-cube`), spec `cmr-be/docs/specs/call-analytics.md` §5. Tiene que
+estar desplegado antes de mezclar el FE. Los reportes viejos (`callcenter/statistics`, `callcenter/missed-report`,
+`callcenter/consultation-bookings`) siguen vivos hasta que esta pantalla deje de usarlos; después los retira el BE 3.
+
+## Qué se cambia
+
+Pantalla viva: `app/(app)/communications/callcenter/page.tsx`. Llamadas al API hoy: `lib/api/callcenter.ts`
+(`getCallStatistics`, `getMissedReport`) y `lib/api/callcenter-missed-assigned.ts` (consultas agendadas).
+
+| Hoy | Petición nueva |
+|---|---|
+| `journeys.totals` | `unit=calls&by=direction&direction=in` → `total` |
+| `journeys.outbound` / `journeys.internal` | `direction=out` / `direction=internal` → `total` |
+| `journeys.byLine` / `byChannel` / `byHour` / `byHandler` | `by=line` / `channel` / `hour` / `handledBy`, con `direction=in` |
+| `byOutcome` (Marypili) | `by=outcome&direction=in` (`null` = sin resultado) |
+| `byOperator` | `by=operator` (**los números cambian**, ver abajo) |
+| `missed-report` por hora | `by=hour&direction=in` → `missed` |
+| `missed-report` por extensión | `by=operator&direction=in` → `missed` (por persona, no por extensión) |
+| consultas agendadas (ranking) | `unit=bookings&by=bookedBy&consultationOnly=true&operatorsOnly=true&rank=true` |
+
+`operatorsOnly=true` es obligatorio para que el ranking dé lo mismo que hoy. Sin él cuentan también las citas que otras
+personas (la recepción) agendaron desde una llamada.
+
+Lo que NO está en el endpoint nuevo: el filtro `pbx` (se filtra por `line`), `firstCallAt` / `lastCallAt`, y la extensión.
+Si la pantalla los necesita, hay que decirlo antes del BE 3.
+
+## API
+
+`GET /api/v2/statistics/calls`
+
+| Parámetro | Valor |
+|---|---|
+| `from`, `to` | `YYYY-MM-DD`, incluidos. `unit=calls`: día de la llamada, máx. 93 días. `unit=bookings`: día de la visita, máx. 366 |
+| `unit` | `calls` (por defecto) o `bookings` |
+| `by` | 1 a 3, separados por coma |
+| `direction`, `line`, `channel`, `handledBy`, `staffIds`, `links`, `centerIds` | listas separadas por coma |
+| `consultationOnly`, `operatorsOnly`, `rank` | `true` / `false` |
+| `sort` | una medida de la unidad |
+| `limit` | 200 por defecto, máx. 2000 |
+
+- Cortes de `calls`: `day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient`.
+- Cortes de `bookings`: los nueve primeros (de la llamada; `null` si la cita no salió de una) más
+  `bookedBy, link, clinic, doctor, appointmentType, visitType, status, patient`.
+- En `unit=calls`, los filtros de citas limitan qué citas se cuentan, nunca qué llamadas. `centerIds` también.
+
+```ts
+type CallsReport<M> = {
+  from: string; to: string; unit: "calls" | "bookings"; by: string[];
+  minCallsForRate: number;
+  rows: ({ group: Record<string, string | null>; labels: Record<string, string | null>; rank?: number } & M)[];
+  total: { group: {} } & M;
+  truncated: number;            // filas que no caben en `limit`
+};
+type CallMeasures = {
+  calls: number; answered: number; missed: number; byAssistant: number; avgTalkSeconds: number;
+  answerRate: number | null;    // %, un decimal; null con pocos casos → «—»
+  withBooking: number; bookings: number; arrived: number; attended: number;
+  bookingRate: number | null;   // de las contestadas
+  arrivalRate: number | null;   // de las citas
+};
+type BookingMeasures = {
+  bookings: number; arrived: number; attended: number; noShows: number; cancelled: number; scheduled: number;
+  unrecorded: number;           // cita pasada que nadie marcó
+  patients: number; newPatients: number;                          // personas distintas
+  newBookings: number; newArrived: number; newAttended: number;   // primeras visitas
+};
+```
+
+`arrived` = el paciente vino. `attended` = se le atendió. Son palabras distintas en la pantalla.
+`weekday`: `1` lunes … `7` domingo. `hour`: texto de dos cifras, hora del centro.
+
+## Acceso (lo decide el BE; el FE nunca mira el rol)
+
+- Con solo `callcenter.missed.work`, llegan únicamente sus filas.
+- `rank`, y `sort` con un corte por persona, dan 403 sin `callcenter.missed.assign`: el FE solo los pide si la persona
+  tiene ese permiso. Sin él las personas llegan por nombre.
+- Pedir solo centros donde no tiene `callcenter.read` da 403.
+
+## Errores (400 salvo el último): `labelKey` → texto
+
+| labelKey | Cuándo |
+|---|---|
+| `callcenter.range_too_long` | rango al revés, día que no existe o demasiado largo |
+| `statistics.calls_cut_of_other_unit` / `statistics.calls_measure_of_other_unit` | error de programación |
+| `statistics.repeated_cut` / `statistics.rank_needs_person` | error de programación |
+| `callcenter.ranking_not_allowed` (403) | pidió ordenar personas sin permiso |
+
+## Lo que hay que avisar en la pantalla
+
+- **Por operadora los números no serán los de antes.** Una llamada transferida cuenta para cada persona que contestó, así
+  que la suma de las filas puede pasar del total. Una nota corta bajo la tabla, y el total sale de `total`, nunca de sumar.
+- `truncated > 0`: decir que hay más filas.
+
+## Pruebas del PR FE
+
+- Totales de la pantalla iguales a los de hoy para el mismo rango (entrantes, salientes, internas).
+- Ranking igual al de hoy con `operatorsOnly=true`.
+- Una operadora ve solo su fila y no se pide `rank`.
+- Tasa `null` se pinta «—», nunca 0 %.
