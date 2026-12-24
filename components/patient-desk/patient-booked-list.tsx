@@ -124,7 +124,8 @@ export function PatientBookedList({
               <li
                 key={a.id}
                 className={cn(
-                  "grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)_auto_auto] items-center gap-x-3 border-b px-3 py-1.5 last:border-b-0",
+                  // The date column fits the longest date and hour («mié, 30 dic · 10:00 a. m.»); on a phone it wraps.
+                  "grid grid-cols-[minmax(0,6rem)_minmax(0,1fr)_auto_auto] items-center gap-x-3 border-b px-3 py-1.5 last:border-b-0 sm:grid-cols-[11rem_minmax(0,1fr)_auto_auto]",
                   clash && "bg-warning/40 text-warning-foreground",
                 )}
               >
@@ -137,7 +138,7 @@ export function PatientBookedList({
                     onMoved={data.reload}
                   />
                 ) : (
-                  <span className="truncate font-medium first-letter:uppercase">{label(a.date, a.time)}</span>
+                  <span className="font-medium first-letter:uppercase">{label(a.date, a.time)}</span>
                 )}
                 <span className="truncate">{nameOf(a)}</span>
                 <span className={cn("shrink-0", !clash && "text-muted-foreground")}>
