@@ -458,7 +458,7 @@ function SelectCelda({
   return (
     <div onClick={(e) => e.stopPropagation()}>
       <Select value={current || undefined} onValueChange={change} disabled={busy || (opciones.length === 0 && !current)}>
-        <SelectTrigger size="sm" className="h-8 min-w-[150px] border-transparent bg-transparent px-2 hover:bg-muted/60 focus:bg-background">
+        <SelectTrigger size="sm" className="min-w-[150px] px-2">
           <SelectValue placeholder={display == null || display === "" ? "—" : String(display)} />
         </SelectTrigger>
         <SelectContent>
