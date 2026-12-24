@@ -8,7 +8,7 @@ import { ArrowDown01Icon, ArrowUp01Icon, Cancel01Icon, DragDropVerticalIcon } fr
 import { Button } from "@/components/ui/button";
 import { Stepper } from "@/components/appointments-booking/series-frequency";
 import { moveItem } from "@/lib/agenda/booking/train-why";
-import { serviceBalanceLabel, type ServiceBalanceParts } from "@/lib/agenda/service-balance";
+import { leftCount, serviceBalanceLabel, type ServiceBalanceParts } from "@/lib/agenda/service-balance";
 import { cn } from "@/lib/utils";
 
 export interface PickableTherapy {
@@ -33,17 +33,23 @@ const MAX_AREAS = 6;
 // on phones), each with its areas stepper when charged per area and a ✕ to take it out; the patient's
 // time at the clinic closes the list. «Añadir terapia»: the others the patient has sessions left for.
 
+// The sessions first («Quedan 2 de 2», then what is already booked), how long it takes under them. One
+// green run of four numbers was confusing (owner, 24-dic-2026); the full count (bought, used, left,
+// booked) stays as the tooltip, from the shared label.
 function Meta({ s }: { s: PickableTherapy }) {
   const t = useTranslations("therapyBooking");
   return (
-    <span className="text-xs text-muted-foreground tabular-nums">
-      {s.minutes != null && (
-        <>
-          {s.perArea ? t("minutesPerArea", { n: s.minutes }) : t("minutes", { n: s.minutes })}
-          <span aria-hidden> · </span>
-        </>
-      )}
-      <span className="font-medium text-success-foreground">{serviceBalanceLabel(t, s.balance, s.bookable)}</span>
+    <span
+      className="flex flex-col text-xs text-muted-foreground tabular-nums"
+      title={serviceBalanceLabel(t, s.balance, s.bookable)}
+    >
+      <span className="flex flex-wrap gap-x-2">
+        <span className="font-medium whitespace-nowrap text-foreground">
+          {s.balance ? t("balanceLeftOf", { left: leftCount(s.balance), purchased: s.balance.purchased }) : t("remaining", { n: s.bookable })}
+        </span>
+        {!!s.balance?.booked && <span className="whitespace-nowrap">{t("balanceBooked", { n: s.balance.booked })}</span>}
+      </span>
+      {s.minutes != null && <span>{s.perArea ? t("minutesPerArea", { n: s.minutes }) : t("minutes", { n: s.minutes })}</span>}
     </span>
   );
 }

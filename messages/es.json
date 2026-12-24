@@ -8424,7 +8424,9 @@
     "sameDateAsVisit": "misma fecha",
     "sameDayOthers": "Ese día ya tiene: {list}",
     "bornConfirmed": "Agendar ya confirmada",
-    "printAppointments": "Imprimir citas"
+    "printAppointments": "Imprimir citas",
+    "balanceLeftOf": "Quedan {left} de {purchased}",
+    "balanceBooked": "{n, plural, one {# ya agendada} other {# ya agendadas}}"
   },
   "lifecycle": {
     "bookedUnconfirmed": "Cita agendada sin confirmar: no tienes permiso para confirmar en este centro. Hay que confirmarla para que aparezca en el tablero de atención.",

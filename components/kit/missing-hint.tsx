@@ -7,8 +7,9 @@ import { useTranslations } from "next-intl";
 import { footerState } from "@/lib/forms/missing";
 import { cn } from "@/lib/utils";
 
-/** What is missing (or why submit is blocked), above the footer buttons. Amber, full width, normal
- *  text: a grey `text-xs` line in a corner was invisible (Bayamón, 22-dic-2026). After a press with
+/** What is missing (or why submit is blocked), above the footer buttons. Amber, because a
+ *  grey line in a corner was invisible (Bayamón, 22-dic-2026), but only as big as its text: the
+ *  full-width bar weighed more than the form (owner, 24-dic-2026). After a press with
  *  fields missing (`attempted`), it leads with «Completa lo marcado para continuar». */
 export function MissingHint({
   id,
@@ -36,10 +37,10 @@ export function MissingHint({
       data-missing-hint=""
       role={attempted ? "alert" : undefined}
       className={cn(
-        "flex w-full items-start gap-2 rounded-lg border border-warning/40 bg-warning px-3 py-2 text-left text-sm text-warning-foreground",
+        "flex w-fit max-w-full items-start gap-1.5 rounded-md border border-warning/40 bg-warning px-2 py-1 text-left text-xs text-warning-foreground",
       )}
     >
-      <HugeiconsIcon icon={Alert02Icon} className="mt-0.5 size-4 shrink-0" aria-hidden />
+      <HugeiconsIcon icon={Alert02Icon} className="mt-px size-3.5 shrink-0" aria-hidden />
       <span>
         {hint.kind === "missing" && missingText ? (
           missingText

@@ -8424,7 +8424,9 @@
     "sameDateAsVisit": "same date",
     "sameDayOthers": "Already that day: {list}",
     "bornConfirmed": "Book as confirmed",
-    "printAppointments": "Print appointments"
+    "printAppointments": "Print appointments",
+    "balanceLeftOf": "{left} of {purchased} left",
+    "balanceBooked": "{n} already booked"
   },
   "lifecycle": {
     "bookedUnconfirmed": "Appointment booked unconfirmed: you can't confirm in this center. It needs confirming before it shows on the care board.",

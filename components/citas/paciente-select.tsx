@@ -9,6 +9,20 @@ import { mixesCenters, withoutPatient } from "@/lib/patients/family";
 import { useResource } from "@/hooks/use-resource";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
+
+// A dialog blocks the wheel and touch scroll of anything outside it, and the list is portalled out of it:
+// keep those events from reaching the dialog's lock so the list scrolls.
+function letItScroll(el: HTMLDivElement | null) {
+  if (!el) return;
+  const stop = (e: Event) => e.stopPropagation();
+  el.addEventListener("wheel", stop, { passive: true });
+  el.addEventListener("touchmove", stop, { passive: true });
+  return () => {
+    el.removeEventListener("wheel", stop);
+    el.removeEventListener("touchmove", stop);
+  };
+}
 
 // Async patient picker: type to search (server-side `q`), click a result to
 // select. Once selected, shows the patient with a "change" affordance.
@@ -33,6 +47,7 @@ export function PacienteSelect({
   const [query, setQuery] = React.useState("");
   const [debounced, setDebounced] = React.useState("");
   const [open, setOpen] = React.useState(false);
+  const inputRef = React.useRef<HTMLInputElement>(null);
 
   // Debounce the query that drives the search request.
   React.useEffect(() => {
@@ -78,20 +93,34 @@ export function PacienteSelect({
   }
 
   return (
-    <div className="relative">
-      <Input
-        id={id}
-        value={query}
-        onChange={(e) => {
-          setQuery(e.target.value);
-          setOpen(true);
+    // In a popover (portal), not an absolute box: inside a dialog the scrolling body cut the list off at
+    // the footer (owner, 24-dic-2026). It opens upwards when there is no room below.
+    <Popover open={open && debounced.length >= 1} onOpenChange={setOpen}>
+      <PopoverAnchor asChild>
+        <Input
+          ref={inputRef}
+          id={id}
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setOpen(true);
+          }}
+          onFocus={() => setOpen(true)}
+          placeholder={t("searchPatient")}
+          autoComplete="off"
+        />
+      </PopoverAnchor>
+      <PopoverContent
+        ref={letItScroll}
+        align="start"
+        className="max-h-[min(17rem,var(--radix-popover-content-available-height))] w-(--radix-popover-trigger-width) gap-0 overflow-y-auto rounded-md p-1"
+        // The person keeps typing: focus never leaves the field, and clicking it does not close the list.
+        onOpenAutoFocus={(e) => e.preventDefault()}
+        onCloseAutoFocus={(e) => e.preventDefault()}
+        onInteractOutside={(e) => {
+          if (inputRef.current?.contains(e.target as Node)) e.preventDefault();
         }}
-        onFocus={() => setOpen(true)}
-        placeholder={t("searchPatient")}
-        autoComplete="off"
-      />
-      {open && debounced.length >= 1 && (
-        <div className="absolute z-50 mt-1 max-h-64 w-full overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md">
+      >
           {state.kind === "loading" && (
             <p className="px-2 py-1.5 text-sm text-muted-foreground">{t("searching")}</p>
           )}
@@ -126,8 +155,7 @@ export function PacienteSelect({
                 )}
               </button>
             ))}
-        </div>
-      )}
-    </div>
+      </PopoverContent>
+    </Popover>
   );
 }
