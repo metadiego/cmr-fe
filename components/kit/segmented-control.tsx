@@ -10,6 +10,8 @@ export type SegmentedOption<V extends string> = {
   label: string;
   /** Optional colour dot before the label (a catalogue colour, e.g. an appointment status). */
   dot?: string;
+  /** This option alone cannot be chosen (yet). */
+  disabled?: boolean;
 };
 
 /**
@@ -38,7 +40,9 @@ export function SegmentedControl<V extends string>({
     const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
-    const next = (i + step + options.length) % options.length;
+    let next = (i + step + options.length) % options.length;
+    while (options[next].disabled && next !== i) next = (next + step + options.length) % options.length;
+    if (next === i) return;
     onChange(options[next].value);
     refs.current[next]?.focus();
   }
@@ -62,7 +66,7 @@ export function SegmentedControl<V extends string>({
             aria-checked={active}
             // Roving tab stop: the chosen option (or the first, when none is) is the one Tab reaches.
             tabIndex={active || (current === -1 && i === 0) ? 0 : -1}
-            disabled={disabled}
+            disabled={disabled || o.disabled}
             onClick={() => onChange(o.value)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className={cn(

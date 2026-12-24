@@ -37,6 +37,7 @@ export function SeriesFrequency({
   limitedBy20,
   onTotal,
   disabled,
+  weeklyDisabled,
 }: {
   mode: SeriesMode;
   onMode: (mode: SeriesMode) => void;
@@ -52,6 +53,8 @@ export function SeriesFrequency({
   limitedBy20: boolean;
   onTotal: (total: number) => void;
   disabled?: boolean;
+  /** Nothing to book yet: Semanal cannot be chosen. */
+  weeklyDisabled?: boolean;
 }) {
   const t = useTranslations("appointmentsBooking.series");
   const format = useFormatter();
@@ -67,7 +70,7 @@ export function SeriesFrequency({
           value={mode}
           options={[
             { value: "manual", label: t("manual") },
-            { value: "weekly", label: t("weeklyPattern") },
+            { value: "weekly", label: t("weeklyPattern"), disabled: weeklyDisabled },
           ]}
           onChange={onMode}
         />

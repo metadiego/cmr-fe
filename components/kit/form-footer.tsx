@@ -18,9 +18,10 @@ export type FooterAction = {
   busy?: boolean;
 };
 
-/** Hint above the buttons. Primaries are natively disabled only while saving or `blocked`; with
- *  fields `missing` they look disabled but a press marks the missing fields and focuses the first
- *  one (pie-de-formulario-campos-que-faltan-visibles.md) — never a silent dead button. */
+/** Hint in the buttons' row (owner, 24-dic-2026), on its own line only when both do not fit.
+ *  Primaries are natively disabled only while saving or `blocked`; with fields
+ *  `missing` they look disabled but a press marks the missing fields and focuses the first one
+ *  (pie-de-formulario-campos-que-faltan-visibles.md) — never a silent dead button. */
 export function FormFooter({
   primary,
   missing,
@@ -88,8 +89,14 @@ export function FormFooter({
   return (
     <div ref={rootRef} className={cn("flex flex-col gap-2", className)}>
       {notice}
-      <MissingHint id={id} missing={missing} reason={reason} blocked={blocked} attempted={attempted} missingText={missingText} />
-      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end">
+      <div className="group/actions flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
+        {hint && (
+          // order-last = on top in the phone's reversed column. A footer summary keeps the left side, so
+          // the hint then sits beside the buttons.
+          <div className="order-last min-w-0 sm:order-none sm:flex-1 sm:basis-52 sm:group-has-[[data-footer-summary]]/actions:max-w-1/2 sm:group-has-[[data-footer-summary]]/actions:flex-none sm:group-has-[[data-footer-summary]]/actions:basis-auto">
+            <MissingHint id={id} missing={missing} reason={reason} blocked={blocked} attempted={attempted} missingText={missingText} />
+          </div>
+        )}
         {extra}
         {onCancel && (
           <Button type="button" variant="outline" onClick={onCancel} disabled={submitting}>

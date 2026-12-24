@@ -159,7 +159,7 @@ export function ClinicField({
 export function BookingFooterSummary({ when, rest }: { when: string | null; rest: string }) {
   const t = useTranslations("agenda.modal");
   return (
-    <div className="min-w-0 sm:mr-auto">
+    <div data-footer-summary="" className="min-w-0 sm:order-first sm:flex-1 sm:basis-48">
       <p className={when ? "truncate text-sm font-semibold tabular-nums" : "truncate text-sm text-muted-foreground"}>
         {when ?? t("pickTime")}
       </p>

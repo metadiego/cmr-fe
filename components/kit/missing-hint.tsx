@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { footerState } from "@/lib/forms/missing";
 import { cn } from "@/lib/utils";
 
-/** What is missing (or why submit is blocked), above the footer buttons. Amber, because a
+/** What is missing (or why submit is blocked), with the footer buttons. Amber, because a
  *  grey line in a corner was invisible (Bayamón, 22-dic-2026), but only as big as its text: the
  *  full-width bar weighed more than the form (owner, 24-dic-2026). After a press with
  *  fields missing (`attempted`), it leads with «Completa lo marcado para continuar». */
