@@ -30,6 +30,7 @@ export function AppointmentWhenFields({
   holiday,
   clinicId,
   typeId,
+  shortcuts,
 }: {
   date: string;
   onDateChange: (date: string) => void;
@@ -44,12 +45,15 @@ export function AppointmentWhenFields({
   /** For the strip's per-day free places. */
   clinicId: string;
   typeId: string;
+  /** Quick days above the week strip (a return visit: 1 week, 2 weeks…). */
+  shortcuts?: React.ReactNode;
 }) {
   const t = useTranslations("agenda.modal");
   const tSlot = useTranslations("agenda.slot");
   const format = useFormatter();
   const today = todayPR();
-  const day = date ? date.slice(0, 10) : today;
+  // With no day chosen yet the strip opens on the first bookable week, and no day shows as picked.
+  const day = date ? date.slice(0, 10) : (min ?? today);
   const week = weekStrip(day, dateLocked ? "0000-00-00" : (min ?? "0000-00-00"));
   const free = useWeekFree(clinicId, dateLocked ? [] : week.map((d) => d.date), typeId);
   const slotFull = !!time && slots.some((s) => s.time === time && s.vacios <= 0);
@@ -63,6 +67,7 @@ export function AppointmentWhenFields({
   return (
     <>
       <Field label={t("date")} required>
+        {shortcuts && <div className="mb-2">{shortcuts}</div>}
         <div className="flex items-stretch gap-1.5">
           <Button
             type="button"
@@ -77,7 +82,7 @@ export function AppointmentWhenFields({
           </Button>
           <div className="grid flex-1 grid-cols-6 gap-1.5">
             {week.map((d) => {
-              const on = d.date === day;
+              const on = !!date && d.date === day;
               const n = free[d.date];
               return (
                 <button
@@ -127,7 +132,7 @@ export function AppointmentWhenFields({
           <DatePicker
             variant="button"
             displayFormat="dayWeekdayShort"
-            value={day}
+            value={date ? day : ""}
             onChange={(v) => v && onDateChange(v)}
             min={min}
             disabled={dateLocked}

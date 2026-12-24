@@ -27,7 +27,6 @@ const RENDERS_OPTIONS = /<(SelectItem|option)\b/;
  */
 const NOT_A_STAFF_PICKER: Readonly<Record<string, string>> = {
   "components/agenda/dia-view.tsx": "passes the doctors to CitaModal (DoctorField); its own select is the center",
-  "components/agenda/cita-modal.tsx": "passes the doctors to DoctorField; its own selects are center, type and time",
   "components/tablero/generic-board.tsx": "fetches board options and passes them to CeldaSelect; its own select is the center",
   "components/paneles/panel-secciones-admin.tsx": "`capacidad: \"\"` is a form field; its select lists capacity words, not people",
 };

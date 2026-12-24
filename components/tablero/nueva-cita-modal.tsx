@@ -2,62 +2,25 @@
 
 import * as React from "react";
 import { useTranslations, useFormatter } from "next-intl";
-import { toast } from "sonner";
 
 import type { CitaFila } from "@/lib/api/agenda-dia";
-import {
-  crearCitaAgenda,
-  getCita,
-  getTiposCita,
-  getVisitasRecientes,
-  type TipoCita,
-  type Cita,
-  type CreateCitaPayload,
-} from "@/lib/api/citas";
-import { mostrarAvisos } from "@/lib/frontdesk/avisos";
-import { getOpciones, ejecutarAccion, type Opcion } from "@/lib/api/tablero";
-import { pickDoctor } from "@/lib/tablero/pick-doctor";
-import { patientDoctorOption } from "@/lib/medicos/patient-doctor-option";
+import { getTiposCita, getVisitasRecientes, type TipoCita, type Cita } from "@/lib/api/citas";
+import { ejecutarAccion } from "@/lib/api/tablero";
 import { asignarRecord } from "@/lib/api/pacientes";
-import { nextAppointmentMissing } from "@/lib/board/next-appointment-missing";
-import { parseDayUTC } from "@/lib/format/fecha";
+import { addDaysToDay, skipSundayClient } from "@/lib/agenda/next-appointment";
+import { parseDayUTC, todayPR } from "@/lib/format/fecha";
 import { useCan } from "@/hooks/use-can";
-import { useCanInCenter } from "@/hooks/use-can-in-center";
-import { bookedUnconfirmedNotice, CONFIRM_PERMISSION, createConfirmed } from "@/lib/lifecycle/confirm-on-create";
 import {
   Dialog,
   DialogContent,
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { StaffSelectItems } from "@/components/kit/staff-options";
-import { ReturnDatePicker } from "@/components/citas/return-date-picker";
-import { AvisoDisponibilidad } from "@/components/citas/aviso-disponibilidad";
-import { Textarea } from "@/components/ui/textarea";
+import { ReturnVisitDialog } from "@/components/citas/return-visit-dialog";
 import { Button } from "@/components/ui/button";
 import { FormFooter } from "@/components/kit/form-footer";
-import { RequiredMark } from "@/components/kit/required-mark";
 import { useSubmit } from "@/components/kit/use-submit";
 
-const NO_MEDICO = "__none__";
-
-type BusyKind = "save" | "open" | "exit" | "record";
-
-function plusDaysISO(days: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
-function todayISO(): string {
-  return plusDaysISO(0);
-}
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return "?";
@@ -78,8 +41,8 @@ function fmtFechaCorta(iso: string, format: ReturnType<typeof useFormatter>): st
 }
 
 // SCHEDULING dialog after marking ATTENDED (through `render.postAccion`, not hardcoded).
-// "Visit card" UI: hero with avatar + timeline of the visit just completed + quick booking of the
-// next one. See docs/specs/ap-board — handoff PR #35.
+// "Visit card" UI: hero with avatar + timeline of the visit just completed. The next one is booked in
+// the appointment dialog (ReturnVisitDialog), which asks for its time. See docs/specs/ap-board — handoff PR #35.
 export function NuevaCitaModal({
   tablero,
   fila,
@@ -96,10 +59,8 @@ export function NuevaCitaModal({
   onSaved?: () => void;
 }) {
   const t = useTranslations("nuevaCita");
-  const tRoot = useTranslations();
   const format = useFormatter();
   const { can } = useCan();
-  const canConfirmHere = useCanInCenter(CONFIRM_PERMISSION, centroId);
 
   const agendarEnabled = render?.agendar_cita !== false; // módulo de agendamiento (plugged por config)
 
@@ -107,71 +68,19 @@ export function NuevaCitaModal({
   const paciente = String(fila.paciente ?? fila.pacienteNombre ?? "");
 
   const [tipos, setTipos] = React.useState<TipoCita[]>([]);
-  const [medicos, setMedicos] = React.useState<Opcion[]>([]);
   const [recientes, setRecientes] = React.useState<Cita[]>([]);
   const [record, setRecord] = React.useState<string>(String(fila.record ?? ""));
 
-  const [tipoId, setTipoId] = React.useState<string>("");
-  const [medicoId, setMedicoId] = React.useState<string>(NO_MEDICO);
-  // Médico de la cita cuando NO está en `medicos` (las opciones activas del tablero): se añade como
-  // opción extra, con su nombre, para que no "desaparezca" al ir a Asistido (reporte del dueño,
-  // 14-oct-2026 / 20-oct-2026). Sin el centro del médico (GET /appointments no lo trae, solo
-  // doctorId+doctorName) no se puede decir si está retirado o es de otro centro — se muestra el
-  // nombre solo, nunca una etiqueta que no se pueda verificar.
-  const [doctorExtra, setDoctorExtra] = React.useState<{ id: string; name: string } | null>(null);
-  const [fecha, setFecha] = React.useState<string>("");
-  const [notas, setNotas] = React.useState<string>("");
-  // Which footer/header action is running: one guard for all of them, so only one runs at a time.
-  const [busyKind, setBusyKind] = React.useState<BusyKind | null>(null);
-  const { submitting, submit } = useSubmit(async (kind: BusyKind, fn: () => Promise<void>) => {
-    setBusyKind(kind);
-    try {
-      await fn();
-    } finally {
-      setBusyKind(null);
-    }
-  });
+  // The appointment dialog is open: on a day of its own (`date`), or asking for it.
+  const [booking, setBooking] = React.useState<{ date?: string } | null>(null);
+  // One guard for the header and footer actions, so only one runs at a time.
+  const { submitting, submit } = useSubmit((fn: () => Promise<void>) => fn());
 
-  // Data-driven catalogues (types + doctors per center + history). Nothing hardcoded.
+  // Data-driven catalogues (types + history). Nothing hardcoded.
   React.useEffect(() => {
     let active = true;
     getTiposCita()
-      .then((ts) => {
-        if (!active) return;
-        setTipos(ts);
-        const seg = ts.find((x) => x.slug === "seguimiento") ?? ts[0];
-        if (seg) setTipoId(seg.id);
-      })
-      .catch(() => {});
-    // The appointment's doctor, read FRESH (the row in hand may predate a doctor just set on the board),
-    // preselected by id; the row's own id/name are the fallback. Owner's report, 14-oct-2026.
-    Promise.all([
-      getOpciones(tablero, "medico", centroId),
-      getCita(String(fila.id)).catch(() => null),
-    ])
-      .then(([o, cita]) => {
-        if (!active) return;
-        setMedicos(o);
-        const doctorId = cita?.doctorId ?? (fila.medico__valor as string | undefined) ?? null;
-        const doctorName = cita?.doctorName || String(fila.medico ?? "");
-        const id = pickDoctor(o, { id: doctorId, name: doctorName });
-        if (id) {
-          setMedicoId(id);
-          setDoctorExtra(null);
-          return;
-        }
-        // No está entre las opciones activas: añadirlo igual, en vez de caer en "Sin médico"
-        // (lib/medicos/patient-doctor-option.ts, la misma pieza de facturación y agregar-cita).
-        const extra = patientDoctorOption(
-          o.map((m) => m.value),
-          { doctorId, doctorName },
-          centroId,
-        );
-        if (extra) {
-          setMedicoId(extra.id);
-          setDoctorExtra({ id: extra.id, name: extra.name });
-        }
-      })
+      .then((ts) => active && setTipos(ts))
       .catch(() => {});
     if (pacienteId) {
       getVisitasRecientes(pacienteId, centroId)
@@ -181,7 +90,7 @@ export function NuevaCitaModal({
     return () => {
       active = false;
     };
-  }, [tablero, centroId, fila.id, fila.medico, fila.medico__valor, pacienteId]);
+  }, [centroId, pacienteId]);
 
   const canWrite = can("citas.create");
 
@@ -196,7 +105,7 @@ export function NuevaCitaModal({
 
   // Visits before today, most recent first (max 4). Clinical context.
   const historial = React.useMemo(() => {
-    const hoy = todayISO();
+    const hoy = todayPR();
     return [...recientes]
       .filter((c) => String(c.date) < hoy)
       .sort((a, b) => String(b.date).localeCompare(String(a.date)))
@@ -210,39 +119,6 @@ export function NuevaCitaModal({
     { key: "stepAttended", at: fila.asistido, current: true },
   ];
 
-  async function crear(tId: string, f: string) {
-    // Never report a booking that did not happen: a row without a patient cannot be booked.
-    if (!pacienteId) throw new Error(t("noPatient"));
-    const { advertencias } = await crearCitaAgenda(
-      {
-        patientId: pacienteId,
-        appointmentTypeId: tId,
-        date: f,
-        ...(medicoId !== NO_MEDICO ? { doctorId: medicoId } : {}),
-        ...(notas.trim() ? { notes: notas.trim() } : {}),
-        // An appointment given at the desk is made with the person present (no call center), so it is born
-        // CONFIRMED for any date, which is why it shows on its day's board. `confirmed` (cmr-be 4a) needs
-        // appointments.confirm in this clinic; without it the appointment is born booked, never a 403.
-        confirmed: createConfirmed(true, canConfirmHere),
-      } as CreateCitaPayload,
-      centroId,
-    );
-    // Born booked because appointments.confirm is missing here: say so, or the patient never reaches the board.
-    if (bookedUnconfirmedNotice(true, canConfirmHere)) toast.warning(tRoot("lifecycle.bookedUnconfirmed"));
-    mostrarAvisos(advertencias, tRoot, format);
-    onSaved?.();
-    onClose();
-  }
-
-  const onGuardar = () => submit("save", () => crear(tipoId, fecha));
-
-  // "Open" (follow-up): next one at +30 days, no manual date needed.
-  function onAbierto() {
-    const seg = tipos.find((x) => x.slug === "seguimiento") ?? tipos.find((x) => x.id === tipoId);
-    if (!seg) return;
-    void submit("open", () => crear(seg.id, plusDaysISO(30)));
-  }
-
   // "DISCHARGE": books no next appointment, only closes (patient attended).
   function onAlta() {
     onSaved?.();
@@ -251,7 +127,7 @@ export function NuevaCitaModal({
 
   // "Exit": reverts ATTENDED (back to en_consulta) and closes, also when the revert fails.
   const onSalir = () =>
-    submit("exit", async () => {
+    submit(async () => {
       try {
         await ejecutarAccion({ boardSlug: tablero, entityId: fila.id, action: "volver_en_consulta" }, centroId);
         onSaved?.();
@@ -261,16 +137,30 @@ export function NuevaCitaModal({
     });
 
   const onGenerarRecord = () =>
-    submit("record", async () => {
+    submit(async () => {
       if (!pacienteId) throw new Error(t("noPatient"));
       const p = await asignarRecord(pacienteId, centroId);
       setRecord(p.medicalRecordNumber ?? "");
     });
 
-  const canSave = canWrite && agendarEnabled;
-  const missing = canSave
-    ? nextAppointmentMissing({ typeId: tipoId, date: fecha }).map((f) => (f === "date" ? t("whenBack") : t("type")))
-    : [];
+  const canBook = canWrite && agendarEnabled && !!pacienteId;
+
+  // One dialog at a time: closing the appointment dialog without saving comes back to this card.
+  if (booking) {
+    return (
+      <ReturnVisitDialog
+        visitId={String(fila.id)}
+        patientId={pacienteId}
+        centroId={centroId}
+        date={booking.date}
+        onClose={() => setBooking(null)}
+        onSaved={() => {
+          onSaved?.();
+          onClose();
+        }}
+      />
+    );
+  }
 
   return (
     <Dialog open onOpenChange={(o) => !o && !submitting && onClose()}>
@@ -355,91 +245,28 @@ export function NuevaCitaModal({
             </div>
           )}
 
-          {/* Quick booking (agendar_cita module, switched on by config) */}
-          {agendarEnabled && (
-          <>
-          <div className="space-y-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t("whenBack")}{canSave && <RequiredMark />}</span>
-            <ReturnDatePicker value={fecha} onChange={setFecha} doctorId={medicoId !== NO_MEDICO ? medicoId : undefined} centro={centroId} />
-          </div>
-
-          {/* Availability notice: if the doctor is not in that day, explains and offers the next date. */}
-          <AvisoDisponibilidad
-            doctorId={medicoId !== NO_MEDICO ? medicoId : undefined}
-            date={fecha}
-            centro={centroId}
-            onUseSuggested={setFecha}
-          />
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <label className="flex flex-col gap-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t("doctor")}</span>
-              <Select value={medicoId} onValueChange={setMedicoId}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder={t("noDoctor")} />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NO_MEDICO}>{t("noDoctor")}</SelectItem>
-                  <StaffSelectItems
-                    items={medicos}
-                    value={(m) => m.value}
-                    label={(m) => m.label}
-                    afterOtherItems
-                    current={doctorExtra && { value: doctorExtra.id, label: doctorExtra.name }}
-                  />
-                </SelectContent>
-              </Select>
-            </label>
-
-            <div className="flex flex-col gap-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t("type")}{canSave && <RequiredMark />}</span>
-              <div className="flex flex-wrap gap-1.5">
-                {tipos.map((tp) => {
-                  const active = tp.id === tipoId;
-                  const c = tp.color ?? undefined;
-                  return (
-                    <button
-                      key={tp.id}
-                      type="button"
-                      onClick={() => setTipoId(tp.id)}
-                      aria-pressed={active}
-                      className={
-                        "rounded-md border px-3 py-1.5 text-sm font-medium transition-colors " +
-                        (active ? "" : "border-input text-muted-foreground hover:border-primary/50 hover:text-foreground")
-                      }
-                      style={active && c ? { borderColor: c, color: c, backgroundColor: `${c}1a` } : undefined}
-                    >
-                      {tp.name}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t("notes")}</span>
-            <Textarea value={notas} onChange={(e) => setNotas(e.target.value)} placeholder={t("notesPlaceholder")} rows={2} />
-          </label>
-          </>
-          )}
         </div>
 
-        {/* Footer: "Save appointment" is the form's submit; the others are standalone actions. */}
+        {/* Footer: booking opens the appointment dialog; the others are standalone actions. */}
         <FormFooter
           className="shrink-0 border-t bg-muted/30 px-6 py-4"
-          primary={canSave ? { label: t("save"), onClick: () => onGuardar(), busy: busyKind === "save" } : []}
-          missing={missing}
+          primary={canBook ? { label: t("book"), onClick: () => setBooking({}) } : []}
           submitting={submitting}
-          // Another action running keeps "Save appointment" disabled but does not relabel it.
-          submittingLabel={busyKind === "save" ? undefined : t("save")}
+          // Another action running keeps the button disabled but does not relabel it.
+          submittingLabel={t("book")}
           extra={
             <>
               <Button type="button" variant="ghost" className="sm:mr-auto" onClick={() => onSalir()} disabled={submitting}>
                 {t("exit")}
               </Button>
-              {canSave && (
-                <Button type="button" variant="outline" onClick={onAbierto} disabled={submitting || tipos.length === 0}>
+              {/* "Open" (follow-up): the same dialog, starting about a month from today. */}
+              {canBook && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setBooking({ date: skipSundayClient(addDaysToDay(todayPR(), 30)) })}
+                  disabled={submitting}
+                >
                   {t("open")}
                 </Button>
               )}

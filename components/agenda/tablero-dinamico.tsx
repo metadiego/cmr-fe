@@ -402,15 +402,15 @@ export function TableroDinamico({
         />
       );
     }
-    // "Next appt" (render.kind="nextAppointment"): the date opens a popover that moves the next
-    // appointment (or books one) with the return shortcuts. The render says what it is, not the binding.
+    // "Next appt" (render.kind="nextAppointment"): the date opens the appointment dialog on the
+    // next appointment (or books one) with the return shortcuts. The render says what it is, not the binding.
     if ((col.render as { kind?: string } | null)?.kind === "nextAppointment") {
-      const f = fila as { pacienteId?: unknown; medico__valor?: unknown };
+      const f = fila as { pacienteId?: unknown };
       return (
         <NextAppointmentCell
           value={fila[col.clave]}
           patientId={f.pacienteId != null ? String(f.pacienteId) : undefined}
-          doctorId={typeof f.medico__valor === "string" ? f.medico__valor : undefined}
+          visitId={String(fila.id)}
           centroId={centroId}
           onChanged={onRefresh}
         />
