@@ -157,8 +157,9 @@ opcional en este PR.
 
 # Paso 2: la pantalla del call center lee `GET statistics/calls` (FE 2)
 
-BE: metadiego/cmr-be#969 (rama `feat/call-analytics-cube`), spec `cmr-be/docs/specs/call-analytics.md` §5. Tiene que
-estar desplegado antes de mezclar el FE. Los reportes viejos (`callcenter/statistics`, `callcenter/missed-report`,
+BE: metadiego/cmr-be#969, desplegado el 24-dic-2026, spec `cmr-be/docs/specs/call-analytics.md` §5. **Falta en el BE** (PR
+«BE 2b», `todo/HANDOFF-call-analytics-be2b.md`): el filtro `pbx` y el acceso de quien solo tiene
+`callcenter.missed.assign`. No mezclar este FE antes: la página abre en `ucm-bayamon` y todos sus números cambiarían. Los reportes viejos (`callcenter/statistics`, `callcenter/missed-report`,
 `callcenter/consultation-bookings`) siguen vivos hasta que esta pantalla deje de usarlos; después los retira el BE 3.
 
 ## Qué se cambia
@@ -171,17 +172,25 @@ Pantalla viva: `app/(app)/communications/callcenter/page.tsx`. Llamadas al API h
 | `journeys.totals` | `unit=calls&by=direction&direction=in` → `total` |
 | `journeys.outbound` / `journeys.internal` | `direction=out` / `direction=internal` → `total` (`line=internal` también pide las internas) |
 | `journeys.byLine` / `byChannel` / `byHour` / `byHandler` | `by=line` / `channel` / `hour` / `handledBy`, con `direction=in` |
-| `byOutcome` (Marypili) | `by=outcome&direction=in` (`null` = sin resultado) |
-| `byOperator` | `by=operator` (**los números cambian**, ver abajo) |
+| `byOutcome` (Marypili) | `by=outcome&direction=in,out,internal` (hoy cuenta todas; se ignora la fila `null`) |
+| `byOperator` | `by=operator&direction=in,out,internal` (hoy cuenta todas; **los números cambian**, ver abajo) |
 | `missed-report` por hora | `by=hour&direction=in` → `missed` |
-| `missed-report` por extensión | `by=operator&direction=in` → `missed` (por persona, no por extensión) |
+| `missed-report` por extensión | `by=operator&direction=in` → `missed` (por persona, no por extensión; con `sort=missed` solo si puede ordenar personas) |
 | consultas agendadas (ranking) | `unit=bookings&by=bookedBy&consultationOnly=true&operatorsOnly=true&rank=true` |
 
 `operatorsOnly=true` es obligatorio para que el ranking dé lo mismo que hoy. Sin él cuentan también las citas que otras
 personas (la recepción) agendaron desde una llamada.
 
-Lo que NO está en el endpoint nuevo: el filtro `pbx` (se filtra por `line`), `firstCallAt` / `lastCallAt`, y la extensión.
-Si la pantalla los necesita, hay que decirlo antes del BE 3.
+- «Hoy» y «Nuevo» llevan los mismos filtros de la página: `line`, `handledBy` y `pbx` (este, cuando salga el BE 2b).
+- Las tarjetas por línea piden `by=line,handledBy`; el nombre de la línea sale de `GET callcenter/channels` (`labelKey`).
+- `by=hour` no trae las horas sin llamadas: el FE rellena de 0 a 23. La hora pico es la fila mayor.
+- Consultas de seguimiento = `bookings - newBookings` (igual con `arrived` y `attended`).
+- En «mis consultas» (`showRanking={false}`), quien tiene `callcenter.read` sin `callcenter.missed.assign` recibiría las de
+  todos: el FE manda `staffIds=<su staff id>`.
+- `window` no viene: la página ya manda siempre `from` y `to`.
+
+Lo que desaparece: la extensión (las llamadas sin persona conocida llegan en una sola fila) y `firstCallAt` / `lastCallAt`
+(la pantalla no los pinta).
 
 ## API
 
