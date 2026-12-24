@@ -169,7 +169,7 @@ Pantalla viva: `app/(app)/communications/callcenter/page.tsx`. Llamadas al API h
 | Hoy | Petición nueva |
 |---|---|
 | `journeys.totals` | `unit=calls&by=direction&direction=in` → `total` |
-| `journeys.outbound` / `journeys.internal` | `direction=out` / `direction=internal` → `total` |
+| `journeys.outbound` / `journeys.internal` | `direction=out` / `direction=internal` → `total` (`line=internal` también pide las internas) |
 | `journeys.byLine` / `byChannel` / `byHour` / `byHandler` | `by=line` / `channel` / `hour` / `handledBy`, con `direction=in` |
 | `byOutcome` (Marypili) | `by=outcome&direction=in` (`null` = sin resultado) |
 | `byOperator` | `by=operator` (**los números cambian**, ver abajo) |
@@ -206,7 +206,7 @@ Si la pantalla los necesita, hay que decirlo antes del BE 3.
 type CallsReport<M> = {
   from: string; to: string; unit: "calls" | "bookings"; by: string[];
   minCallsForRate: number;
-  rows: ({ group: Record<string, string | null>; labels: Record<string, string | null>; rank?: number } & M)[];
+  rows: ({ group: Record<string, string | null>; labels: Record<string, string | null>; rank?: number | null } & M)[];
   total: { group: {} } & M;
   truncated: number;            // filas que no caben en `limit`
 };
@@ -249,6 +249,7 @@ type BookingMeasures = {
 - **Por operadora los números no serán los de antes.** Una llamada transferida cuenta para cada persona que contestó, así
   que la suma de las filas puede pasar del total. Una nota corta bajo la tabla, y el total sale de `total`, nunca de sumar.
 - `truncated > 0`: decir que hay más filas.
+- La fila sin persona conocida (`group` nulo) llega con `rank: null`: se pinta «—», nunca como un puesto.
 
 ## Pruebas del PR FE
 
