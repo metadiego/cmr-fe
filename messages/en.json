@@ -1742,7 +1742,7 @@
       "chartPossible": "{center} has a chart that may be this person. When you confirm, we ask you which one it is.",
       "samePerson": {
         "title": "Is one of these charts the same person?",
-        "help": "The destination center has charts with a similar name and something else in common. Confirm it with the patient.",
+        "help": "The destination center has charts with a similar name and something else in common. Confirm it with the patient: the answer is saved and not asked again.",
         "choice": "Choose an option",
         "record": "Record {record}",
         "noRecord": "No record",
@@ -5266,7 +5266,8 @@
   "patientMerge": {
     "same": "A record cannot be merged with itself",
     "conflict": "Something needs to be resolved before merging",
-    "changesPastReports": "This changes past-period counts — it must be accepted before merging"
+    "changesPastReports": "This changes past-period counts — it must be accepted before merging",
+    "acrossCenters": "Charts from different clinics can't be merged yet"
   },
   "cash": {
     "pastDay": {

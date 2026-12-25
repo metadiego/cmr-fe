@@ -1742,7 +1742,7 @@
       "chartPossible": "En {center} hay una ficha que puede ser de esta persona. Al confirmar te preguntamos cuál es.",
       "samePerson": {
         "title": "¿Es una de estas fichas la misma persona?",
-        "help": "En el centro de destino hay fichas con un nombre parecido y otro dato en común. Confírmalo con el paciente.",
+        "help": "En el centro de destino hay fichas con un nombre parecido y otro dato en común. Confírmalo con el paciente: la respuesta se guarda y no se vuelve a preguntar.",
         "choice": "Elegir una opción",
         "record": "Récord {record}",
         "noRecord": "Sin récord",
@@ -5266,7 +5266,8 @@
   "patientMerge": {
     "same": "No se puede fusionar una ficha consigo misma",
     "conflict": "Hay algo sin resolver antes de fusionar",
-    "changesPastReports": "Esto cambia conteos de periodos pasados — hay que aceptarlo antes de fusionar"
+    "changesPastReports": "Esto cambia conteos de periodos pasados — hay que aceptarlo antes de fusionar",
+    "acrossCenters": "Todavía no se pueden fusionar fichas de clínicas distintas"
   },
   "cash": {
     "pastDay": {
