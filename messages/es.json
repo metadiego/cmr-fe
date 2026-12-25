@@ -5266,7 +5266,8 @@
   "patientMerge": {
     "same": "No se puede fusionar una ficha consigo misma",
     "conflict": "Hay algo sin resolver antes de fusionar",
-    "changesPastReports": "Esto cambia conteos de periodos pasados — hay que aceptarlo antes de fusionar"
+    "changesPastReports": "Esto cambia conteos de periodos pasados — hay que aceptarlo antes de fusionar",
+    "acrossCenters": "Todavía no se pueden fusionar fichas de clínicas distintas"
   },
   "cash": {
     "pastDay": {

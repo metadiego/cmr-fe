@@ -5266,7 +5266,8 @@
   "patientMerge": {
     "same": "A record cannot be merged with itself",
     "conflict": "Something needs to be resolved before merging",
-    "changesPastReports": "This changes past-period counts — it must be accepted before merging"
+    "changesPastReports": "This changes past-period counts — it must be accepted before merging",
+    "acrossCenters": "Charts from different clinics can't be merged yet"
   },
   "cash": {
     "pastDay": {
