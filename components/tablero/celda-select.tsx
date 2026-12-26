@@ -81,7 +81,7 @@ export function CeldaSelect({
 
   return (
     <Select value={current} onValueChange={onChange} disabled={busy}>
-      <SelectTrigger className="h-8 w-full min-w-[9rem] border-transparent bg-transparent px-2 hover:bg-muted/60 focus:bg-background">
+      <SelectTrigger size="sm" className="w-full min-w-[9rem] px-2">
         <SelectValue placeholder="—" />
       </SelectTrigger>
       <SelectContent>

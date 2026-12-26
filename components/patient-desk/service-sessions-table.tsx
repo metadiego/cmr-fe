@@ -233,10 +233,9 @@ export function ServiceSessionsTable({
     <section
       className={cn(
         "overflow-hidden rounded-xl border bg-card shadow-xs",
-        // Concluded keeps its own colors (owner, 12-nov: gray read as disabled or cancelled); a green
-        // ring and the «Atendido» badge say it is done. Only a cancelled-only service goes gray.
-        cancelledOnly && "bg-muted/50 grayscale",
-        concluded && !cancelledOnly && "border-success/60 ring-1 ring-success/60"
+        // Concluded keeps its own colors (owner, 12-nov: gray read as disabled or cancelled) and the
+        // normal border; the «Atendido» badge says it is done. Only a cancelled-only service goes gray.
+        cancelledOnly && "bg-muted/50 grayscale"
       )}
     >
       <header className="flex h-10 items-center gap-2 border-b bg-muted/40 px-3">

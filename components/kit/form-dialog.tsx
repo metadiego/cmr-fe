@@ -82,11 +82,11 @@ export function FormDialog(p: FormShellProps & { size?: FormSize }) {
           {p.children}
         </div>
         {/* Same box either way: only the line comes and goes. -mt-6 cancels the dialog's whole gap-6; the space
-            above the footer is then pt-3 for the buttons alone, and pt-0.5 while the yellow missing-fields hint
-            shows, so the hint sits as close to the last field as to the buttons (owner, 23-dec). */}
+            above the footer is then pt-3, and on phones pt-0.5 while the yellow missing-fields hint shows on
+            top of the buttons, so it sits as close to the last field as to them (owner, 23-dec). */}
         <div
           className={cn(
-            "-mx-6 -mt-6 shrink-0 border-t px-6 pt-3 transition-colors has-[[data-missing-hint]]:pt-0.5",
+            "-mx-6 -mt-6 shrink-0 border-t px-6 pt-3 transition-colors max-sm:has-[[data-missing-hint]]:pt-0.5",
             !cutOff && "border-transparent",
           )}
         >

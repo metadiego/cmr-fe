@@ -108,7 +108,7 @@ export function BookedRowMover({
           aria-label={t("open")}
           className="group -mx-1 inline-flex min-w-0 items-center gap-1 rounded px-1 text-left font-medium hover:bg-primary/10 hover:text-primary"
         >
-          <span className="truncate first-letter:uppercase">{label}</span>
+          <span className="first-letter:uppercase">{label}</span>
           <HugeiconsIcon icon={Calendar03Icon} className="size-3 shrink-0 opacity-50 group-hover:opacity-100" />
         </button>
       </PopoverTrigger>

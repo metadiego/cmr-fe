@@ -129,14 +129,14 @@ export function SeriesRows({
                 disabled={disabled}
                 aria-label={t("changeDate", { date: dayLabel(r.date) })}
                 title={t("changeDate", { date: dayLabel(r.date) })}
-                className="h-8 w-36 border-transparent bg-transparent px-2 font-medium shadow-none hover:border-input hover:bg-muted/50"
+                className="h-8 w-36 px-2 font-medium"
               />
               <Select value={r.time} onValueChange={(v) => onTime(r.index, v)} disabled={disabled || loading}>
                 <SelectTrigger
                   size="sm"
                   aria-label={t("time")}
                   className={cn(
-                    "w-40 border-transparent bg-transparent tabular-nums shadow-none hover:border-input hover:bg-muted/50",
+                    "w-40 tabular-nums",
                     // A given hint can be long (the train's reasons): the menu says it, the closed select only the hour.
                     optionHint && "[&_[data-hint]]:hidden",
                   )}

@@ -160,7 +160,8 @@ export function TherapyBookingForm({
   // The first visit: the desk's day when still to come, else tomorrow (fixed once the form opens).
   const [startDate] = React.useState(() => firstVisitDate(defaultDate, todayPR()));
   const startDay = weekdayOf(startDate);
-  const [mode, setMode] = React.useState<SeriesMode>("manual");
+  const [modeChoice, setModeChoice] = React.useState<SeriesMode>("manual");
+  const mode: SeriesMode = selected.length > 0 ? modeChoice : "manual"; // no therapy yet = nothing to repeat
   const [days, setDays] = React.useState<number[]>(() => (startDay === 0 ? [] : [startDay]));
   const [totalChoice, setTotalChoice] = React.useState<number | null>(null);
   // The visits start at the smallest balance among the ticked (every therapy on every day) and may go up
@@ -476,7 +477,7 @@ export function TherapyBookingForm({
           <SeriesFrequency
             mode={mode}
             onMode={(m) => {
-              setMode(m);
+              setModeChoice(m);
               setEdits(null);
             }}
             days={days}
@@ -494,6 +495,7 @@ export function TherapyBookingForm({
               setEdits(null);
             }}
             disabled={busy}
+            weeklyDisabled={selected.length === 0}
           />
 
           {selected.length > 0 && !noDays && (
