@@ -51,6 +51,8 @@ interface Props {
   centerId: string | undefined
   selectedId: string | null
   onSelect: (id: string) => void
+  /** The toolbar's «Citar» is hidden in this center: the patient's own one shows instead. */
+  showBook: boolean
   onSchedule: (r: ScheduleRequest) => void
   onScheduleConsultation: (r: ScheduleRequest) => void
 }
@@ -73,6 +75,7 @@ export function PatientListView({
   centerId,
   selectedId,
   onSelect,
+  showBook,
   onSchedule,
   onScheduleConsultation,
 }: Props) {
@@ -244,6 +247,7 @@ export function PatientListView({
               serviceFilter={serviceFilter}
               date={date}
               centerId={centerId}
+              showBook={showBook}
               onSchedule={onSchedule}
               onScheduleConsultation={onScheduleConsultation}
               onFlagsChange={() => flags.reload(selected.patientId)}
