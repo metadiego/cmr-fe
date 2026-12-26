@@ -6835,7 +6835,6 @@
     "serviceArrivedPendingHint": "Ver a quién le falta asistir en este servicio",
     "clearSearch": "Limpiar búsqueda",
     "enSala": "En sala",
-    "enSalaTotal": "Total",
     "kind": {
       "all": "Todos",
       "services": "Servicios",
@@ -7099,6 +7098,8 @@
     "reservedHint": "En transferencias abiertas a otro centro: el estante debería tener lo contable menos lo reservado."
   },
   "nextAppointment": {
+    "add": "Agendar",
+    "addHint": "Agendar la próxima cita",
     "title": "Próxima cita",
     "open": "Ver o cambiar la próxima cita",
     "defaultReason": "Cambio de fecha desde el tablero",

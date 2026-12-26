@@ -6835,7 +6835,6 @@
     "serviceArrivedPendingHint": "See who's still unattended for this service",
     "clearSearch": "Clear search",
     "enSala": "In the room",
-    "enSalaTotal": "Total",
     "kind": {
       "all": "All",
       "services": "Services",
@@ -7099,6 +7098,8 @@
     "reservedHint": "In open transfers to another center: the shelf should hold book minus reserved."
   },
   "nextAppointment": {
+    "add": "Book",
+    "addHint": "Book the next appointment",
     "title": "Next appointment",
     "open": "See or change the next appointment",
     "defaultReason": "Date changed from the board",

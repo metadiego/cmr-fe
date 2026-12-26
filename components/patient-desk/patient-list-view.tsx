@@ -93,7 +93,7 @@ export function PatientListView({
     <div
       ref={gridRef}
       style={fillHeight ? { height: fillHeight } : undefined}
-      className="grid gap-4 lg:grid-cols-[minmax(280px,360px)_1fr]"
+      className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(280px,360px)_1fr]"
     >
       {/* The count heads the list it counts: it follows the tab, filters and search, so it is "patients
           in this list", not the day's bookings (owner, 17-nov-2026). */}
@@ -127,9 +127,9 @@ export function PatientListView({
                 onClick={() => onSelect(p.patientId)}
                 aria-current={p.patientId === selectedId}
                 className={cn(
-                  "w-full rounded-md px-3 py-2 text-left transition",
+                  "w-full rounded-lg border px-3 py-2 text-left transition",
                   p.patientId === selectedId
-                    ? "bg-primary/10 ring-1 ring-primary/40"
+                    ? "border-primary/40 bg-primary/10"
                     : "hover:bg-muted/60",
                   p.allCancelled && "opacity-60"
                 )}
@@ -141,7 +141,8 @@ export function PatientListView({
                   {/* Llegada real (presente), no la hora de la cita — el dueño lo pidió 10-oct-2026: la
                     cola se ordena por llegada, así que la lista debe mostrar eso, no la cita. La cita
                     queda en el tooltip (misma frase que ya usa el panel de detalle). */}
-                  {/* Present = the word and the time in green, as the staff are used to (owner, 14-oct-2026). */}
+                  {/* Present = a check and the time in green; the word is on hover, it repeated on every row
+                      and cut the names (owner, 26-dic-2026). */}
                   <span
                     className={cn(
                       "shrink-0 text-[11px] tabular-nums",
@@ -150,14 +151,20 @@ export function PatientListView({
                         : "font-mono text-muted-foreground"
                     )}
                     title={
-                      p.presentAt && p.earliestTime
-                        ? t("firstAt", { time: p.earliestTime })
+                      p.presentAt
+                        ? [t("presentAt", { time: fmtHora(p.presentAt) }), p.earliestTime && t("firstAt", { time: p.earliestTime })].filter(Boolean).join(" · ")
                         : undefined
                     }
                   >
-                    {p.presentAt
-                      ? t("presentAt", { time: fmtHora(p.presentAt) })
-                      : (p.earliestTime ?? "")}
+                    {p.presentAt ? (
+                      <>
+                        <span aria-hidden>✓ </span>
+                        <span className="sr-only">{t("presentAt", { time: "" })}</span>
+                        {fmtHora(p.presentAt)}
+                      </>
+                    ) : (
+                      (p.earliestTime ?? "")
+                    )}
                   </span>
                 </div>
                 <div className="mb-1 flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground">
