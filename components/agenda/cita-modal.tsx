@@ -9,6 +9,7 @@ import {
   crearCitaAgenda,
   getVisitKind,
   actualizarCitaAgenda,
+  reagendarCitaAgenda,
   type Cita,
   type TipoCita,
   type CitaConflicto,
@@ -21,14 +22,14 @@ import { getMyCentros, type Centro } from "@/lib/api/centers";
 import { AppointmentWhenFields } from "@/components/agenda/appointment-when-fields";
 import { chosenTime } from "@/lib/agenda/appointment-when";
 import { visitTypeId } from "@/lib/agenda/booking/type-list";
-import { BookingFooterSummary, ClinicField, DoctorField, StatusField } from "@/components/agenda/cita-modal-fields";
+import { BookingFooterSummary, ClinicField, DoctorField, OverlapNotice, StatusField, TypeField } from "@/components/agenda/cita-modal-fields";
 import { StepLabel } from "@/components/kit/step-label";
 import { getActiveCentro, isClinicViewAll, setActiveCentro } from "@/lib/tenant";
 import { createClinicReady, formCreateClinic } from "@/lib/create-clinic";
 import { mostrarAvisos } from "@/lib/frontdesk/avisos";
 import { datosFaltantesDe } from "@/lib/api/ehr-gate";
 import { citaBlockingCode } from "@/lib/api/cita-errors";
-import { apiErrorLabel } from "@/lib/api/errors";
+import { apiErrorLabel, toastError } from "@/lib/api/errors";
 import type { EhrReadinessField } from "@/lib/api/ehr-integration";
 import { EhrReadinessModal } from "@/components/tablero/ehr-readiness-modal";
 import { useResource } from "@/hooks/use-resource";
@@ -36,6 +37,9 @@ import { useAppointmentSlots } from "@/hooks/use-appointment-slots";
 import { useMe } from "@/hooks/use-me";
 import { useShowAppointmentResult } from "@/hooks/use-appointment-result";
 import { addMinutes } from "@/lib/agenda/calendar";
+import { addDaysToDay } from "@/lib/agenda/next-appointment";
+import { initialTimes, keepsTime, moveAction } from "@/lib/agenda/return-visit";
+import { ReturnShortcuts } from "@/components/citas/return-shortcuts";
 import { appointmentMissing, type AppointmentField } from "@/lib/agenda/appointment-missing";
 import { citaEditPayload } from "@/lib/agenda/cita-edit-payload";
 import { bookingSummary, clinicIsFixed, startsWithChoiceMade, timeRange } from "@/lib/agenda/appointment-form";
@@ -45,13 +49,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { FormDialog, Field } from "@/components/kit/form-dialog";
 import { RequiredLegend } from "@/components/kit/required-mark";
 import { useSubmit } from "@/components/kit/use-submit";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { PatientPickerWithCreate } from "@/components/citas/patient-picker-with-create";
 import { CitaActions } from "@/components/citas/cita-actions";
 import { useCanInCenter } from "@/hooks/use-can-in-center";
@@ -72,6 +69,7 @@ export function CitaModal({
   medicos: medicosProp,
   canal,
   confirmedInitial,
+  returnVisit,
   allowedActions,
   onOpenChange,
   onSaved,
@@ -92,6 +90,9 @@ export function CitaModal({
   canal?: "frontdesk" | "callcenter";
   // Create only: whether the toggle starts on confirmed, over the channel's default (a board's walk-in: true).
   confirmedInitial?: boolean;
+  // The patient's RETURN, from the consultation board (components/citas/return-visit-dialog.tsx): adds the
+  // «1 semana…» shortcuts and opens with no time. `moving` = the next appointment they already have.
+  returnVisit?: { doctor: { id: string; name: string } | null; moving: Cita | null };
   // Edit only: the row's `allowedActions` when opened from a list that has them (CitaActions draws them).
   allowedActions?: string[] | null;
   onOpenChange: (open: boolean) => void;
@@ -105,16 +106,17 @@ export function CitaModal({
   const tRoot = useTranslations();
   const format = useFormatter();
   const isEdit = !!cita;
+  const moving = returnVisit?.moving ?? null;
 
   const me = useMe();
   const callcenterId = me.kind === "ok" ? me.me.staffId ?? undefined : undefined;
-  const boardStatuses = useStatusColours(isEdit);
+  const boardStatuses = useStatusColours(isEdit || !!moving);
 
   const centrosRes = useResource<Centro[]>(() => getMyCentros());
   const centros = centrosRes.state.kind === "ok" ? centrosRes.state.data : [];
   // An hour picked from one clinic's availability keeps that clinic (lib/agenda/appointment-form.ts).
   const clinicFixed = clinicIsFixed({ isEdit, givenClinic: centroId, givenTime: horaInicial });
-  const needsCentro = !isEdit && !clinicFixed && centros.length > 1;
+  const needsCentro = !isEdit && !returnVisit && !clinicFixed && centros.length > 1;
   const [centroSel, setCentroSel] = React.useState("");
   // The record's clinic on edit, else the one it was opened in, else the top bar's; on «Ambos» with no
   // clinic given it starts empty and asks (lib/create-clinic.ts).
@@ -144,27 +146,29 @@ export function CitaModal({
   // El médico llega PRESELECCIONADO: el de la cita (edición) o el asignado al paciente (`paciente.doctorId`).
   // Vacío = "Sin médico" (opción nula, nunca un registro comodín). Handoff agenda-estado-y-el-medico-comodin.
   const medicoDelPaciente = (p: Paciente | null) => fileDoctorChoice(p, medicos.map((m) => m.id)).preselect; // never an inactive one
-  const [medicoId, setMedicoId] = React.useState(cita?.doctorId ?? medicoDelPaciente(pacienteInicial ?? null));
-  const [horaSet, setHora] = React.useState(cita?.time ?? horaInicial ?? "09:00");
-  const [horaFinSet, setHoraFin] = React.useState(() => {
-    if (cita?.endTime) return cita.endTime;
-    const tp = tipos.find((x) => x.id === (cita?.appointmentTypeId ?? tipoCitaIdInicial));
-    const start = cita?.time ?? horaInicial ?? "09:00";
-    // La hora de fin SIEMPRE deriva del inicio (+ duración del tipo, o 30 min por defecto). Antes caía a
-    // "09:30" fija cuando aún no había tipo, y con inicio a las 14:00 la cita "terminaba" a las 9:30 AM
-    // (antes de empezar). Handoff bug-agenda-sin-selector-de-fecha §3.
-    return addMinutes(start, tp?.durationMinutes ?? 30);
-  });
+  const [medicoId, setMedicoId] = React.useState(cita?.doctorId ?? returnVisit?.doctor?.id ?? medicoDelPaciente(pacienteInicial ?? null));
+  // The end ALWAYS derives from the start; a saved appointment without a time opens empty (initialTimes).
+  const [inicio] = React.useState(() =>
+    initialTimes({
+      saved: cita ?? moving, preset: horaInicial, asksTime: !!returnVisit,
+      minutes: tipos.find((x) => x.id === (cita?.appointmentTypeId ?? tipoCitaIdInicial))?.durationMinutes ?? 30,
+    }),
+  );
+  const [horaSet, setHora] = React.useState(inicio.time);
+  const [horaFinSet, setHoraFin] = React.useState(inicio.endTime);
 
   // One time, from the type's SLOTS that day; never blocking (hooks/use-appointment-slots.ts).
   const { slots, loaded: slotsLoaded, duration: slotDuration, holiday: festivoHoy } = useAppointmentSlots(effectiveCentro, fechaSel, tipoCitaId);
+  // A closed day books nothing: the BE would move it to the next open day on its own.
+  const closedDay = !isEdit && !!festivoHoy?.blocksSchedule;
   // The hour really booked: a preset hour the day does not offer is dropped (lib/agenda/appointment-when.ts),
   // kept on edit and when it was picked on a calendar.
   const hora = chosenTime({
     time: horaSet,
     slots,
     loaded: slotsLoaded,
-    keep: isEdit || startsWithChoiceMade({ isEdit, typeId: tipoCitaIdInicial, time: horaInicial }),
+    closed: closedDay,
+    keep: isEdit || keepsTime(moving, { date: fechaSel, time: horaSet }) || startsWithChoiceMade({ isEdit, typeId: tipoCitaIdInicial, time: horaInicial }),
   });
   const horaFin = hora ? horaFinSet : "";
   // La hora elegida ya no tiene cupo → aviso NO bloqueante (el BE deja agendar igual).
@@ -180,8 +184,8 @@ export function CitaModal({
   // (lib/lifecycle/confirm-on-create.ts) until the person flips the toggle. Still editable below.
   const [confirmedPicked, setConfirmedPicked] = React.useState<boolean | null>(null);
   const confirmedWanted = confirmedPicked ?? bornConfirmedByDefault(canal, confirmedInitial);
-  const [motivo, setMotivo] = React.useState(cita?.reason ?? "");
-  const [notas, setNotas] = React.useState(cita?.notes ?? "");
+  const [motivo, setMotivo] = React.useState((cita ?? moving)?.reason ?? "");
+  const [notas, setNotas] = React.useState((cita ?? moving)?.notes ?? "");
   const [warn, setWarn] = React.useState<CitaConflicto[] | null>(null);
   // VISIT_IN_PROGRESS / APPOINTMENT_DATE_IN_PAST (cmr-be #696/#697): a hard block discovered only on
   // submit, shown inline (never a toast) until the next attempt — handoff
@@ -200,7 +204,7 @@ export function CitaModal({
   const [showChoice, setShowChoice] = React.useState(
     () => !startsWithChoiceMade({ isEdit, typeId: tipoCitaIdInicial, time: horaInicial }),
   );
-  const [notesOpen, setNotesOpen] = React.useState(!!cita?.notes);
+  const [notesOpen, setNotesOpen] = React.useState(!!(cita ?? moving)?.notes);
 
   const tipo = tipos.find((x) => x.id === tipoCitaId);
   // New or follow-up is a FACT of the patient's history, decided by the BE (owner's rule, 7-nov-2026):
@@ -231,7 +235,7 @@ export function CitaModal({
     setTipoTouched(true); // el usuario lo cambió a mano → no volver a autoseleccionar
     setTipoCitaId(id);
     const tp = tipos.find((x) => x.id === id);
-    if (tp) setHoraFin(addMinutes(hora, tp.durationMinutes));
+    if (tp && hora) setHoraFin(addMinutes(hora, tp.durationMinutes));
     setWarn(null);
   }
   function onHoraChange(value: string) {
@@ -247,7 +251,7 @@ export function CitaModal({
   const missingKeys = appointmentMissing({
     clinicPicker: needsCentro,
     clinicId: effectiveCentro,
-    date: fechaSel,
+    date: closedDay ? "" : fechaSel,
     time: hora,
     endTime: horaFin,
     patientId: paciente?.id,
@@ -299,7 +303,7 @@ export function CitaModal({
           time: hora,
           endTime: horaFin,
           appointmentTypeId: tipoCitaId,
-          excluirCitaId: cita?.id,
+          excluirCitaId: (cita ?? moving)?.id,
         },
         effectiveCentro || undefined,
       );
@@ -308,9 +312,23 @@ export function CitaModal({
 
     // Edit = PUT with only the fields the update accepts (lib/agenda/cita-edit-payload.ts); the
     // date, type and patient are locked in edit mode (a new date or type is a reschedule).
+    // The next appointment of a return visit is edited too while its day and type stay (keeps it confirmed).
+    const editing = cita ?? (moving && moveAction(moving, { date: fechaSel, appointmentTypeId: tipoCitaId }) === "edit" ? moving : null);
+    if (moving && !editing) {
+      const { cita: saved, advertencias } = await reagendarCitaAgenda(
+        moving.id,
+        { date: fechaSel, time: hora, doctorId: medicoId || undefined, appointmentTypeId: tipoCitaId, reason: motivo.trim() || tRoot("nextAppointment.defaultReason") },
+        effectiveCentro || undefined,
+      );
+      // The BE writes a new row without the notes: put them on it. The move is done, so a failure only warns.
+      if (saved?.id && notas.trim()) {
+        await actualizarCitaAgenda(saved.id, { notes: notas.trim() }, effectiveCentro || undefined).catch((err) => toastError(err, tRoot));
+      }
+      return { kind: "saved", saved, advertencias, patient: paciente };
+    }
     let editPayload = null;
-    if (isEdit) {
-      const edit = citaEditPayload(cita!, {
+    if (editing) {
+      const edit = citaEditPayload(editing, {
         patientId: paciente.id,
         appointmentTypeId: tipoCitaId,
         doctorId: medicoId,
@@ -336,8 +354,8 @@ export function CitaModal({
       reason: motivo.trim() || undefined,
       notes: notas.trim() || undefined,
     };
-    const { cita: saved, advertencias } = isEdit
-      ? await actualizarCitaAgenda(cita!.id, editPayload ?? {}, effectiveCentro || undefined)
+    const { cita: saved, advertencias } = editing
+      ? await actualizarCitaAgenda(editing.id, editPayload ?? {}, effectiveCentro || undefined)
       : await crearCitaAgenda(
           { ...payload, confirmed: createConfirmed(confirmedWanted, canConfirmHere), bookedByStaffId: callcenterId },
           effectiveCentro || undefined,
@@ -352,7 +370,7 @@ export function CitaModal({
         return;
       }
       if (effectiveCentro) setActiveCentro(effectiveCentro);
-      if (isEdit) {
+      if (isEdit || moving) {
         toast.success(t("updated"));
         // BE #547: interpolates date/time/opensAt/etc. into the labelKey. Not blocking: already saved.
         mostrarAvisos(r.advertencias, tRoot, format);
@@ -389,16 +407,22 @@ export function CitaModal({
       onChange={(v) => { setMedicoId(v); setWarn(null); }}
       medicoRequired={medicoRequired}
       medicos={medicos} fileDoctorNotListed={isEdit ? null : fileDoctorChoice(paciente, medicos.map((m) => m.id)).notListed}
-      saved={cita?.doctorId && medicoId === cita.doctorId ? { value: cita.doctorId, label: cita.doctorName || cita.doctorId } : null}
+      saved={
+        cita?.doctorId && medicoId === cita.doctorId
+          ? { value: cita.doctorId, label: cita.doctorName || cita.doctorId }
+          : returnVisit?.doctor && medicoId === returnVisit.doctor.id
+            ? { value: returnVisit.doctor.id, label: returnVisit.doctor.name }
+            : null
+      }
     />
   );
   // On create, the state it is born with (BE allowlist): two options, so a toggle. Colours and labels
   // come from the status catalogue. On edit, the current status as a badge.
   const statusField = (
     <StatusField
-      isEdit={isEdit}
+      isEdit={isEdit || !!moving}
       statuses={boardStatuses}
-      cita={cita ?? null}
+      cita={cita ?? moving}
       confirmed={canConfirmHere !== false && confirmedWanted}
       canConfirm={confirmToggleShown(canConfirmHere)}
       onChange={setConfirmedPicked}
@@ -409,8 +433,8 @@ export function CitaModal({
   // and their doctor, and the type decides which hours are free.
   const patientField = (
     <Field label={t("patient")} required>
-      {isEdit ? (
-        // Locked in edit mode: the update cannot move an appointment to another patient.
+      {isEdit || returnVisit ? (
+        // Locked: neither an update nor a return visit can move an appointment to another patient.
         <div className="flex h-9 items-center truncate rounded-md border border-input bg-muted/40 px-3 text-sm font-medium">
           {paciente ? paciente.displayName || [paciente.firstName, paciente.lastName].filter(Boolean).join(" ") : "—"}
         </div>
@@ -434,7 +458,7 @@ export function CitaModal({
       </Field>
       {notesOpen ? (
         <Field label={t("notes")}>
-          <Textarea value={notas} onChange={(e) => setNotas(e.target.value)} rows={2} autoFocus={!cita?.notes} />
+          <Textarea value={notas} onChange={(e) => setNotas(e.target.value)} rows={2} autoFocus={!(cita ?? moving)?.notes} />
         </Field>
       ) : (
         <Button type="button" variant="ghost" size="sm" className="-ml-2 text-muted-foreground" onClick={() => setNotesOpen(true)}>
@@ -450,16 +474,7 @@ export function CitaModal({
           aquí viene del slot del día, así que solo informa; el usuario decide). */}
       <AvisoDisponibilidad doctorId={medicoId || undefined} date={fechaSel} centro={effectiveCentro || undefined} />
 
-      {warn && (
-        <div className="rounded-md border border-warning/40 bg-warning px-3 py-2 text-sm">
-          <p className="font-medium text-warning-foreground">{t("overlapWarn")}</p>
-          <ul className="mt-1 text-xs text-muted-foreground">
-            {warn.map((c) => (
-              <li key={c.appointmentId}>· {c.time}–{c.endTime}</li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {warn && <OverlapNotice conflicts={warn} />}
     </>
   );
 
@@ -468,8 +483,8 @@ export function CitaModal({
     <FormDialog
       open={open}
       onOpenChange={onOpenChange}
-      size={showChoice ? "2xl" : "xl"}
-      title={isEdit ? t("editTitle") : t("title")}
+      size={showChoice || closedDay ? "2xl" : "xl"}
+      title={isEdit ? t("editTitle") : returnVisit ? tRoot("nextAppointment.title") : t("title")}
       // Booking over an overlap is a deliberate override: once the warning shows, only the button does it.
       onSubmit={warn ? () => {} : () => submit()}
       submitLabel={t("save")}
@@ -500,29 +515,13 @@ export function CitaModal({
 
       {isEdit && <p className="text-xs text-muted-foreground">{t("editLocked")}</p>}
 
-      {showChoice ? (
+      {showChoice || closedDay ? (
         // Picking the day and hour: what on a tinted panel, when beside it (one column below lg).
         <div className="grid gap-x-6 gap-y-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="min-w-0 space-y-4 rounded-xl bg-muted/40 p-4 dark:bg-muted/20">
             <StepLabel n={1}>{t("stepAppointment")}</StepLabel>
             {patientField}
-            <Field label={t("type")} required>
-              <Select value={tipoCitaId || undefined} onValueChange={onTipoChange} disabled={isEdit}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder={t("typePlaceholder")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {tipos.map((x) => (
-                    <SelectItem key={x.id} value={x.id}>
-                      <span className="inline-flex items-center gap-2">
-                        <span className="size-2.5 rounded-full" style={{ backgroundColor: x.color }} />
-                        {x.name}
-                      </span>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
+            <TypeField tipos={tipos} value={tipoCitaId} onChange={onTipoChange} disabled={isEdit || !!returnVisit} />
             {doctorField}
             {statusField}
             {notesFields}
@@ -532,9 +531,10 @@ export function CitaModal({
             <StepLabel n={2}>{t("stepWhen")}</StepLabel>
             <AppointmentWhenFields
               date={fechaSel}
-              onDateChange={setFechaSel}
+              onDateChange={(d) => { setFechaSel(d); setWarn(null); }}
+              shortcuts={!isEdit && <ReturnShortcuts value={fechaSel} onChange={(d) => { setFechaSel(d); setWarn(null); }} doctorId={medicoId || undefined} centro={effectiveCentro || undefined} />}
               dateLocked={isEdit}
-              min={isEdit ? undefined : todayPR()}
+              min={isEdit ? undefined : returnVisit ? addDaysToDay(todayPR(), 1) : todayPR()}
               slots={slots}
               time={hora}
               clinicId={effectiveCentro}

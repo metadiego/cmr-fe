@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { getCuposLibres, type CuposLibres } from "@/lib/api/citas";
 import type { Slot } from "@/components/agenda/slot-picker";
+import { closingHoliday } from "@/lib/agenda/appointment-when";
 import { useResource } from "@/hooks/use-resource";
 
 /**
@@ -30,6 +31,6 @@ export function useAppointmentSlots(clinicId: string, date: string, typeId: stri
     duration: data?.durationMinutes ?? null,
     // The picked day's holiday (BE handoff booking-availability-fixes §D): explains an empty picker
     // (`closedByHoliday`); the informative kind (not blocking) is shown too.
-    holiday: data?.holidays?.[0] ?? null,
+    holiday: closingHoliday(data?.holidays) ?? data?.holidays?.[0] ?? null,
   };
 }

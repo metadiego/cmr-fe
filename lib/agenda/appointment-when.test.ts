@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { chosenTime, dayFree, dayParts, shiftWeek, weekStrip } from "./appointment-when.ts";
+import { chosenTime, closingHoliday, dayFree, dayParts, shiftWeek, weekStrip } from "./appointment-when.ts";
 
 const slot = (time: string, vacios: number) => ({ time, vacios, cupo: 6 });
 
@@ -47,4 +47,18 @@ test("chosenTime drops a preset hour the day does not offer, so nothing unseen i
   // Hours still loading, or a type with no hours (free dropdown): left alone.
   assert.equal(chosenTime({ time: "22:00", slots: [], loaded: false, keep: false }), "22:00");
   assert.equal(chosenTime({ time: "10:00", slots: [], loaded: true, keep: false }), "10:00");
+});
+
+test("closingHoliday finds the holiday that closes the day, not an informative one", () => {
+  const info = { name: "Día informativo", blocksSchedule: false };
+  const closes = { name: "Nochebuena", blocksSchedule: true };
+  assert.equal(closingHoliday([info, closes]), closes);
+  assert.equal(closingHoliday([info]), null);
+  assert.equal(closingHoliday(undefined), null);
+});
+
+test("chosenTime books no hour on a closed day, even one picked on a calendar", () => {
+  assert.equal(chosenTime({ time: "14:00", slots: [], loaded: true, keep: false, closed: true }), "");
+  assert.equal(chosenTime({ time: "14:00", slots: [], loaded: true, keep: true, closed: true }), "");
+  assert.equal(chosenTime({ time: "14:00", slots: [], loaded: true, keep: true, closed: false }), "14:00");
 });

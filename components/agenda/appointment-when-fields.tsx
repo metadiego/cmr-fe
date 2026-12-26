@@ -6,7 +6,6 @@ import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
 import { Field } from "@/components/kit/form-dialog";
 import { Button } from "@/components/ui/button";
-import { DatePicker } from "@/components/ui/date-picker";
 import { SlotPicker, type Slot } from "@/components/agenda/slot-picker";
 import { useWeekFree } from "@/hooks/use-week-free";
 import { dayParts, shiftWeek, weekStrip } from "@/lib/agenda/appointment-when";
@@ -15,10 +14,11 @@ import { cn } from "@/lib/utils";
 
 type Holiday = { name: string; blocksSchedule: boolean };
 
-// The «Cuándo» side of the appointment dialog (components/agenda/cita-modal.tsx). A week strip (Monday
-// to Saturday, each day with the type's free places that day) with ‹ › to move a week and «Elegir otra
-// fecha…» for the calendar, the picked day spelled out, then its hours split into morning and
-// afternoon. Nothing here blocks: a full hour can still be picked (the BE warns).
+// The «Cuándo» side of the appointment dialog (components/agenda/cita-modal.tsx). One date selector: a
+// week strip (Monday to Saturday, each day with the type's free places that day) with ‹ › to move a week
+// and its month on top; no second one with a calendar (owner, 24-dic-2026). Then the day's hours split
+// into morning and afternoon. A full hour can still be picked (the BE warns); a past day or one closed
+// by a holiday cannot.
 export function AppointmentWhenFields({
   date,
   onDateChange,
@@ -30,6 +30,7 @@ export function AppointmentWhenFields({
   holiday,
   clinicId,
   typeId,
+  shortcuts,
 }: {
   date: string;
   onDateChange: (date: string) => void;
@@ -44,16 +45,28 @@ export function AppointmentWhenFields({
   /** For the strip's per-day free places. */
   clinicId: string;
   typeId: string;
+  /** Quick days above the week strip (1 week, 2 weeks, 1 month, 3 months from today). */
+  shortcuts?: React.ReactNode;
 }) {
   const t = useTranslations("agenda.modal");
   const tSlot = useTranslations("agenda.slot");
   const format = useFormatter();
   const today = todayPR();
-  const day = date ? date.slice(0, 10) : today;
+  // With no day chosen yet the strip opens on the first bookable week, and no day shows as picked.
+  const day = date ? date.slice(0, 10) : (min ?? today);
   const week = weekStrip(day, dateLocked ? "0000-00-00" : (min ?? "0000-00-00"));
   const free = useWeekFree(clinicId, dateLocked ? [] : week.map((d) => d.date), typeId);
   const slotFull = !!time && slots.some((s) => s.time === time && s.vacios <= 0);
-  const picked = parseDayUTC(day);
+  const closed = !dateLocked && !!holiday?.blocksSchedule;
+  // The strip only has day numbers: this says their month («diciembre de 2026», «dic – ene 2027»).
+  const first = parseDayUTC(week[0].date);
+  const last = parseDayUTC(week[week.length - 1].date);
+  const month =
+    !first || !last
+      ? ""
+      : first.getUTCMonth() === last.getUTCMonth()
+        ? format.dateTime(last, "monthYear")
+        : `${format.dateTime(first, "monthShort")} – ${format.dateTime(last, "monthShort")} ${last.getUTCFullYear()}`;
   const parts = dayParts(slots);
   const label = (d: string, f: "dayWeekdayOnly" | "dayWeekdayLong") => {
     const x = parseDayUTC(d);
@@ -62,7 +75,11 @@ export function AppointmentWhenFields({
 
   return (
     <>
-      <Field label={t("date")} required>
+      <Field label={t("date")} required className="relative">
+        <span aria-live="polite" className="absolute top-0 right-0 text-xs text-muted-foreground first-letter:uppercase">
+          {month}
+        </span>
+        {shortcuts && <div className="mb-2">{shortcuts}</div>}
         <div className="flex items-stretch gap-1.5">
           <Button
             type="button"
@@ -77,33 +94,40 @@ export function AppointmentWhenFields({
           </Button>
           <div className="grid flex-1 grid-cols-6 gap-1.5">
             {week.map((d) => {
-              const on = d.date === day;
-              const n = free[d.date];
+              const { free: n = null, closed: closedBy = null } = free[d.date] ?? {};
+              const on = !!date && d.date === day && !closedBy && !closed;
+              // Off = plain grey text, no box: a day that cannot be picked does not look like a button.
+              const off = !on && (dateLocked || d.past || !!closedBy);
               return (
                 <button
                   key={d.date}
                   type="button"
-                  disabled={dateLocked || d.past}
+                  disabled={dateLocked || off}
                   aria-pressed={on}
-                  aria-label={label(d.date, "dayWeekdayLong")}
+                  aria-label={label(d.date, "dayWeekdayLong") + (closedBy ? `, ${t("closedDay")}` : "")}
+                  title={closedBy ?? undefined}
                   onClick={() => onDateChange(d.date)}
                   className={cn(
                     "flex min-w-0 flex-col items-center rounded-lg border px-1 py-1.5 text-center transition-colors",
-                    "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-40",
-                    on ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary",
+                    "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                    on
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : off
+                        ? "border-transparent text-muted-foreground/70"
+                        : "bg-card hover:border-primary",
                   )}
                 >
-                  <span className={cn("text-[11px] capitalize", on ? "opacity-85" : "text-muted-foreground")}>
+                  <span className={cn("text-[11px] capitalize", on ? "opacity-85" : !off && "text-muted-foreground")}>
                     {label(d.date, "dayWeekdayOnly")}
                   </span>
-                  <span className="text-base leading-tight font-semibold tabular-nums">{d.date.slice(8, 10).replace(/^0/, "")}</span>
+                  <span className={cn("text-base leading-tight tabular-nums", off ? "font-normal" : "font-semibold")}>{d.date.slice(8, 10).replace(/^0/, "")}</span>
                   <span
                     className={cn(
                       "h-4 truncate text-[10.5px] font-medium tabular-nums",
-                      on ? "" : "text-muted-foreground",
+                      !on && !off && "text-muted-foreground",
                     )}
                   >
-                    {n != null && !d.past ? tSlot("free", { n }) : ""}
+                    {d.past ? "" : closedBy ? t("closedDay") : n != null ? tSlot("free", { n }) : ""}
                   </span>
                 </button>
               );
@@ -121,39 +145,15 @@ export function AppointmentWhenFields({
             <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
           </Button>
         </div>
-        {/* The picked day spelled out (on the phone people say "el jueves"); it opens the calendar for
-            a day outside this week. */}
-        <div className="mt-1.5 flex items-center gap-2 text-sm">
-          <DatePicker
-            variant="button"
-            displayFormat="dayWeekdayShort"
-            value={day}
-            onChange={(v) => v && onDateChange(v)}
-            min={min}
-            disabled={dateLocked}
-            aria-label={t("otherDate")}
-            title={t("otherDate")}
-            className="h-8 w-auto px-2.5"
-          />
-          {picked && !dateLocked && <span className="text-xs text-muted-foreground">{t("otherDateHint")}</span>}
-        </div>
       </Field>
 
       <Field label={t("time")} required>
         {holiday && (
-          <p
-            role="status"
-            className={
-              "mb-2 rounded-md border px-3 py-2 text-xs " +
-              (holiday.blocksSchedule
-                ? "border-destructive/30 bg-destructive/10 text-destructive"
-                : "border-warning/40 bg-warning/10 text-warning-foreground")
-            }
-          >
-            {holiday.blocksSchedule ? t("holidayClosed", { name: holiday.name }) : t("holidayInfo", { name: holiday.name })}
+          <p role="status" className="mb-2 text-sm text-muted-foreground">
+            {closed ? t("holidayClosed", { name: holiday.name }) : t("holidayInfo", { name: holiday.name })}
           </p>
         )}
-        {slots.length === 0 ? (
+        {closed ? null : slots.length === 0 ? (
           <SlotPicker slots={slots} value={time} onChange={onTimeChange} variant="chips" />
         ) : (
           <div className="space-y-3">

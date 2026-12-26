@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
+import type { CitaConflicto, TipoCita } from "@/lib/api/citas";
 import type { Personal } from "@/lib/api/personal";
 import { Field } from "@/components/kit/form-dialog";
 import { SegmentedControl } from "@/components/kit/segmented-control";
@@ -111,6 +112,55 @@ export function StatusField({
         />
       )}
     </Field>
+  );
+}
+
+/** The appointment type, with its catalogue colour. */
+export function TypeField({
+  tipos,
+  value,
+  onChange,
+  disabled,
+}: {
+  tipos: TipoCita[];
+  value: string;
+  onChange: (id: string) => void;
+  disabled?: boolean;
+}) {
+  const t = useTranslations("agenda.modal");
+  return (
+    <Field label={t("type")} required>
+      <Select value={value || undefined} onValueChange={onChange} disabled={disabled}>
+        <SelectTrigger className="w-full">
+          <SelectValue placeholder={t("typePlaceholder")} />
+        </SelectTrigger>
+        <SelectContent>
+          {tipos.map((x) => (
+            <SelectItem key={x.id} value={x.id}>
+              <span className="inline-flex items-center gap-2">
+                <span className="size-2.5 rounded-full" style={{ backgroundColor: x.color }} />
+                {x.name}
+              </span>
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </Field>
+  );
+}
+
+/** The doctor's other appointments this one overlaps: a second «Guardar» books anyway. */
+export function OverlapNotice({ conflicts }: { conflicts: CitaConflicto[] }) {
+  const t = useTranslations("agenda.modal");
+  return (
+    <div className="rounded-md border border-warning/40 bg-warning px-3 py-2 text-sm">
+      <p className="font-medium text-warning-foreground">{t("overlapWarn")}</p>
+      <ul className="mt-1 text-xs text-muted-foreground">
+        {conflicts.map((c) => (
+          <li key={c.appointmentId}>· {c.time}–{c.endTime}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
