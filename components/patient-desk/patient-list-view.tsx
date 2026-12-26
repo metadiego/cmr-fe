@@ -127,9 +127,9 @@ export function PatientListView({
                 onClick={() => onSelect(p.patientId)}
                 aria-current={p.patientId === selectedId}
                 className={cn(
-                  "w-full rounded-md px-3 py-2 text-left transition",
+                  "w-full rounded-lg border px-3 py-2 text-left transition",
                   p.patientId === selectedId
-                    ? "bg-primary/10 ring-1 ring-primary/40"
+                    ? "border-primary/40 bg-primary/10"
                     : "hover:bg-muted/60",
                   p.allCancelled && "opacity-60"
                 )}
