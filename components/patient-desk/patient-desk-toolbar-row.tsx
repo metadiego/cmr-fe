@@ -10,7 +10,7 @@ import { TechnicianStatusButton } from "@/components/frontdesk/technician-status
 import { SelfCheckInQrButton } from "@/components/self-check-in/self-check-in-qr-button"
 import { DeskListBubble } from "@/components/desk-lists/desk-list-bubble"
 import { NoInvoiceChip } from "@/components/patient-desk/no-invoice-chip"
-import { BookMenu } from "@/components/patient-desk/book-menu"
+import { BookMenu, type BookPatient } from "@/components/patient-desk/book-menu"
 import { SectionBoundary } from "@/components/kit/section-boundary"
 
 // The right-hand icon row of the patient-desk toolbar, pulled out of patient-desk.tsx (which was
@@ -44,6 +44,7 @@ export function PatientDeskToolbarRow({
   noInvoiceFilter,
   onToggleNoInvoiceFilter,
   bookMenuVisible,
+  bookPatient,
   onBookService,
   onBookConsultation,
 }: {
@@ -72,8 +73,9 @@ export function PatientDeskToolbarRow({
   noInvoiceFilter: boolean
   onToggleNoInvoiceFilter: () => void
   bookMenuVisible: boolean
-  onBookService: () => void
-  onBookConsultation: () => void
+  bookPatient: BookPatient | null
+  onBookService: (patient: BookPatient | null) => void
+  onBookConsultation: (patient: BookPatient | null) => void
 }) {
   return (
     <SectionBoundary compact>
@@ -137,6 +139,7 @@ export function PatientDeskToolbarRow({
           <BookMenu
             center={centerId}
             date={date}
+            patient={bookPatient}
             onBookService={onBookService}
             onBookConsultation={onBookConsultation}
             onBooked={onDeskListsRefresh}
