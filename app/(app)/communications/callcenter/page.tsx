@@ -5,8 +5,11 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations, useFormatter } from "next-intl";
 
-import { getCallStatistics, getLiveCalls, getMissedReport, getPushHealth, type CallHandledBy } from "@/lib/api/callcenter";
-import { pbxParam, quickRange, describeWindow, type CallcenterPbx, type QuickRangeKind } from "@/lib/comunicaciones/callcenter-dashboard";
+import { getLiveCalls, getPushHealth, listCallcenterChannels, type CallHandledBy } from "@/lib/api/callcenter";
+import { getCallsPageReports } from "@/lib/api/calls-report";
+import { apiErrorLabel } from "@/lib/api/errors";
+import { callsPageStats } from "@/lib/comunicaciones/calls-page-stats";
+import { pbxParam, quickRange, rangeDays, type CallcenterPbx, type QuickRangeKind } from "@/lib/comunicaciones/callcenter-dashboard";
 import { isCallCenterNoAccess } from "@/lib/comunicaciones/callcenter-access";
 import { parseDayUTC } from "@/lib/format/fecha";
 import { useResource } from "@/hooks/use-resource";
@@ -39,6 +42,7 @@ function readInitialRange(sp: URLSearchParams): { kind: CallcenterRangeKind; fro
 
 export default function CallcenterPage() {
   const t = useTranslations("callcenter");
+  const tRoot = useTranslations();
   const format = useFormatter();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -91,13 +95,19 @@ export default function CallcenterPage() {
   const [handledBy, setHandledBy] = React.useState<CallHandledBy | "all">("all");
 
   const statsKey = `${from}|${to}|${pbx}|${line}|${handledBy}`;
-  const { state: statsState, refresh: refreshStats } = useResource(
-    () => getCallStatistics(from, to, pbxParam(pbx), null, line.trim() || undefined, handledBy === "all" ? undefined : handledBy),
+  const { state: reportsState, refresh: refreshReports } = useResource(
+    () => getCallsPageReports({ from, to, pbx: pbxParam(pbx), line: line.trim(), handledBy: handledBy === "all" ? undefined : handledBy }),
     [statsKey],
   );
-  const { state: missedState, refresh: refreshMissed } = useResource(
-    () => (section === "missed" ? getMissedReport(from, to, undefined, pbxParam(pbx), null) : Promise.resolve(null)),
-    [statsKey, section],
+  // Only for the name of each line: without them the cards show its number.
+  const { state: linesState } = useResource(() => listCallcenterChannels(), []);
+  const canRankPeople = can("callcenter.missed.assign");
+  const stats = React.useMemo(
+    () =>
+      reportsState.kind === "ok" && linesState.kind !== "loading"
+        ? callsPageStats(reportsState.data, linesState.kind === "ok" ? linesState.data : [], canRankPeople)
+        : null,
+    [reportsState, linesState, canRankPeople],
   );
   const { state: liveState, refresh: refreshLive } = useResource(() => getLiveCalls(null), []);
   const { state: healthState, refresh: refreshHealth } = useResource(() => getPushHealth(null), []);
@@ -110,8 +120,7 @@ export default function CallcenterPage() {
     path: "/api/v2/callcenter/stream",
     debounceMs: 2000,
     onInvalidate: () => {
-      refreshStats();
-      refreshMissed();
+      refreshReports();
       refreshLive();
       refreshHealth();
       setRefreshKey((k) => k + 1); // also nudges the calls table's own useResource key
@@ -131,7 +140,7 @@ export default function CallcenterPage() {
     return <PageContainer className="text-center text-sm text-muted-foreground">{t("noPermission")}</PageContainer>;
   }
   // cmr-be be#910: the key held in no center is a 403 on every call-center read; say it once, not per panel.
-  if (statsState.kind === "fail" && isCallCenterNoAccess(statsState.error)) {
+  if (reportsState.kind === "fail" && isCallCenterNoAccess(reportsState.error)) {
     return (
       <PageContainer>
         <PageHeader title={t("title")} description={t("help")} />
@@ -143,22 +152,18 @@ export default function CallcenterPage() {
   const health = healthState.kind === "ok" ? healthState.data : [];
   const live = liveState.kind === "ok" ? liveState.data : [];
 
-  // The window the BE actually resolved, not what was asked (handoff §2): a stale filter or a BE
-  // default ("sin fechas = hoy") must read back on screen, not be silently applied.
-  const window = statsState.kind === "ok" ? statsState.data.window : null;
-  const windowText = window
-    ? (() => {
-        const desc = describeWindow(window);
-        if (desc.kind === "today") return t("windowToday");
-        const fromDay = parseDayUTC(window.from);
-        const toDay = parseDayUTC(window.to);
-        return t("windowRange", {
-          from: fromDay ? format.dateTime(fromDay, "dayMonth") : window.from,
-          to: toDay ? format.dateTime(toDay, "dayMonthYear") : window.to,
-          days: desc.days,
-        });
-      })()
-    : null;
+  // The days the BE answered for, said on screen: a count without its dates misleads (handoff §2).
+  const windowText = (() => {
+    if (reportsState.kind !== "ok") return null;
+    const { from: first, to: last } = reportsState.data.lines;
+    const fromDay = parseDayUTC(first);
+    const toDay = parseDayUTC(last);
+    return t("windowRange", {
+      from: fromDay ? format.dateTime(fromDay, "dayMonth") : first,
+      to: toDay ? format.dateTime(toDay, "dayMonthYear") : last,
+      days: rangeDays(first, last),
+    });
+  })();
 
   return (
     <PageContainer>
@@ -211,9 +216,13 @@ export default function CallcenterPage() {
 
       <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
         <div className="min-w-0 space-y-4">
-          {statsState.kind === "loading" && <LoadingPanel rows={3} />}
-          {statsState.kind === "fail" && <ErrorState message={statsState.message} />}
-          {statsState.kind === "ok" && <CallcenterStatsSection stats={statsState.data} />}
+          {reportsState.kind === "fail" ? (
+            <ErrorState message={apiErrorLabel(reportsState.error, tRoot)} />
+          ) : stats ? (
+            <CallcenterStatsSection stats={stats} />
+          ) : (
+            <LoadingPanel rows={3} />
+          )}
 
           <SegmentedControl
             ariaLabel={t("sectionAriaLabel")}
@@ -238,13 +247,12 @@ export default function CallcenterPage() {
               onOpenAppointment={(patientId) => router.push(`/patients/${patientId}/appointments`)}
             />
           )}
-          {section === "missed" && (
-            <>
-              {missedState.kind === "loading" && <LoadingPanel rows={3} />}
-              {missedState.kind === "fail" && <ErrorState message={missedState.message} />}
-              {missedState.kind === "ok" && missedState.data && <CallcenterMissedReport report={missedState.data} />}
-            </>
-          )}
+          {section === "missed" &&
+            (stats ? (
+              <CallcenterMissedReport report={stats.missed} byHour={stats.byHour} />
+            ) : (
+              reportsState.kind !== "fail" && <LoadingPanel rows={3} />
+            ))}
         </div>
 
         <div className="space-y-4 lg:sticky lg:top-4 lg:self-start">
