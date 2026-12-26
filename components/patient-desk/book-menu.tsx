@@ -92,7 +92,7 @@ export function BookMenu({
               <DropdownMenuSeparator />
               {/* One item that switches both ways, so the keyboard focus stays on it. */}
               <DropdownMenuItem
-                className="break-words text-muted-foreground"
+                className="break-words"
                 onSelect={(e) => {
                   e.preventDefault()
                   setOther((v) => !v)
