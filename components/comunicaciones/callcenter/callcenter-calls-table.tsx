@@ -150,7 +150,7 @@ export function CallcenterCallsTable({
       header: "",
       cell: (c) => (
         <div className="flex items-center justify-end gap-1.5">
-          {c.appointmentId && c.patientId && (
+          {c.appointments?.length > 0 && c.patientId && (
             <button
               type="button"
               className="text-xs text-primary hover:underline"

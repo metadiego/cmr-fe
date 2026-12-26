@@ -2,14 +2,14 @@
 
 import { useTranslations } from "next-intl";
 
-import type { MissedReport } from "@/lib/api/callcenter";
+import type { CallsPageStats } from "@/lib/comunicaciones/calls-page-stats";
 import { Panel, EmptyState, RecordTable, Th, Td } from "@/components/kit/panel";
 
-// Handoff §3: an hourly chart + a per-extension table, with the peak hour and the worst extension
-// called out — the two numbers a manager actually scans for first.
-export function CallcenterMissedReport({ report }: { report: MissedReport }) {
+// Handoff §3: an hourly chart + a per-person table (whoever it last rang at), with the peak hour and,
+// for whoever may rank people, the person with the most missed calls called out.
+export function CallcenterMissedReport({ report, byHour }: { report: CallsPageStats["missed"]; byHour: CallsPageStats["byHour"] }) {
   const t = useTranslations("callcenter");
-  const maxHour = Math.max(1, ...report.byHour.map((h) => h.missed));
+  const maxHour = Math.max(1, ...byHour.map((h) => h.missed));
 
   if (report.total === 0) {
     return <EmptyState>{t("missedEmpty")}</EmptyState>;
@@ -28,11 +28,11 @@ export function CallcenterMissedReport({ report }: { report: MissedReport }) {
             <p className="mt-1 text-xl font-semibold tabular-nums">{t("hourlyTooltip", { hour: report.peakHour.hour, total: report.peakHour.missed })}</p>
           </div>
         )}
-        {report.topExtension && (
+        {report.topPerson && (
           <div className="rounded-xl border bg-card p-4 shadow-xs">
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("missedTopExtension")}</p>
+            <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("missedTopPerson")}</p>
             <p className="mt-1 text-xl font-semibold tabular-nums">
-              {report.topExtension.staffName ?? report.topExtension.extension} ({report.topExtension.missed})
+              {report.topPerson.staffName ?? t("unknownPerson")} ({report.topPerson.missed})
             </p>
           </div>
         )}
@@ -40,7 +40,7 @@ export function CallcenterMissedReport({ report }: { report: MissedReport }) {
 
       <Panel title={t("hourlyTitle")}>
         <div className="flex gap-1 px-5 py-4" style={{ height: 140 }}>
-          {report.byHour.map((h) => (
+          {byHour.map((h) => (
             <div key={h.hour} className="flex min-w-0 flex-1 flex-col items-center gap-1" title={t("hourlyTooltip", { hour: h.hour, total: h.missed })}>
               <div className="flex w-full flex-1 items-end">
                 <div className="w-full rounded-t bg-destructive/70" style={{ height: `${Math.max(2, (h.missed / maxHour) * 100)}%` }} />
@@ -51,20 +51,18 @@ export function CallcenterMissedReport({ report }: { report: MissedReport }) {
         </div>
       </Panel>
 
-      <Panel title={t("missedByExtensionTitle")}>
+      <Panel title={t("missedByPersonTitle")}>
         <RecordTable
           head={
             <>
-              <Th>{t("colExtension")}</Th>
               <Th>{t("colOperator")}</Th>
               <Th right>{t("missedColCount")}</Th>
             </>
           }
         >
-          {report.byExtension.map((e) => (
-            <tr key={e.extension}>
-              <Td className="tabular-nums">{e.extension}</Td>
-              <Td>{e.staffName ?? <span className="text-muted-foreground">{t("unassigned")}</span>}</Td>
+          {report.people.map((e) => (
+            <tr key={e.staffId ?? "unknown"}>
+              <Td>{e.staffName ?? <span className="text-muted-foreground">{t("unknownPerson")}</span>}</Td>
               <Td className="text-right tabular-nums">{e.missed}</Td>
             </tr>
           ))}
