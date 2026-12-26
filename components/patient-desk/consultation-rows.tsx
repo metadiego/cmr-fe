@@ -98,9 +98,12 @@ export function ConsultationRows({
         <h3 className="text-sm font-semibold">
           {label}
         </h3>
-        <span className="text-xs text-muted-foreground">
-          {t("sessionsCount", { n: rows.length })}
-        </span>
+        {/* One is what the block already shows; the count is for two or more. */}
+        {rows.length !== 1 && (
+          <span className="text-xs text-muted-foreground">
+            {t("sessionsCount", { n: rows.length })}
+          </span>
+        )}
         {notify && (
           <span className="ml-auto flex items-center gap-2">
             {rows.map((row) => {

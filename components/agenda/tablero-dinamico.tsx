@@ -19,6 +19,7 @@ import { parseDayUTC } from "@/lib/format/fecha";
 import { usePersistenciaToast } from "@/hooks/use-persistencia-toast";
 import { useCan } from "@/hooks/use-can";
 import { Badge } from "@/components/ui/badge";
+import { TipoConsultaCell } from "@/components/agenda/consultation-type-cell";
 import { CeldaEditable } from "@/components/tablero/celda-editable";
 import { PriorityFlagsBadges } from "@/components/clientes/priority-flags-badges";
 import { CeldaSelect } from "@/components/tablero/celda-select";
@@ -115,17 +116,6 @@ function FacturaCell({ value, citaId, centroId }: { value: unknown; citaId?: str
       <HugeiconsIcon icon={ArrowRight01Icon} className="ml-auto size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
     </button>
   );
-}
-
-// Tipo de consulta como badge coloreado (render.kind="tipoConsulta"). Acepta objeto
-// {clave,nombre,color} (ideal BE) o string (mínimo). Reusable en cualquier tablero.
-function TipoConsultaCell({ value }: { value: unknown }) {
-  const o = value && typeof value === "object" ? (value as { nombre?: unknown; color?: unknown }) : null;
-  const nombre = o?.nombre != null ? String(o.nombre) : value != null && value !== "" ? String(value) : "";
-  if (!nombre) return <span className="text-muted-foreground">—</span>;
-  const color = o?.color ? String(o.color) : null;
-  const style = color ? { color, borderColor: color, backgroundColor: `color-mix(in srgb, ${color} 14%, transparent)` } : undefined;
-  return <Badge variant="secondary" style={style}>{nombre}</Badge>;
 }
 
 // Fecha corta y legible (binding fecha, p.ej. cita.proxCita). null → "—".
@@ -416,6 +406,9 @@ export function TableroDinamico({
         />
       );
     }
+    if (leadWidths && (col.render as { kind?: string } | null)?.kind === "tipoConsulta") {
+      return <TipoConsultaCell value={fila[col.clave]} columnName={col.label ?? tRoot(col.labelKey)} />;
+    }
     if (col.tipo === "accion") {
       return renderAccion?.(fila, col) ?? <Cell col={col} value={fila[col.clave]} />;
     }
@@ -518,7 +511,7 @@ export function TableroDinamico({
                 <th
                   key={g.col.clave}
                   className={cn(
-                    "px-3 py-2 text-left whitespace-nowrap",
+                    "relative px-3 py-2 text-left whitespace-nowrap",
                     leadWidths ? "font-semibold" : "font-medium",
                     leadWidths && gi === 0 && "w-52",
                   )}
@@ -526,7 +519,7 @@ export function TableroDinamico({
                   {(() => {
                     const c = leadWidths ? null : colColor(g.col);
                     return (
-                      <span className="inline-flex items-center gap-1.5" style={c ? { color: c } : undefined}>
+                      <span className={leadWidths && g.col.tipo === "accion" ? "sr-only" : "inline-flex items-center gap-1.5"} style={c ? { color: c } : undefined}>
                         {c && <span className="inline-block size-1.5 rounded-full" style={{ backgroundColor: c }} />}
                         {/* Nombre propio del negocio (render.label) si lo hay; si no, la traducción. */}
                         {g.col.label ?? tRoot(g.col.labelKey)}

@@ -16,21 +16,17 @@ export function EnSalaSummary({
   tRoot: ReturnType<typeof useTranslations>
 }) {
   if (consultSubtypes.length === 0) return null
+  const strong = (n: number) => <span className="font-semibold text-foreground tabular-nums">{n}</span>
   return (
-    <span className="inline-flex flex-wrap items-center gap-x-3">
-      <span>{t("enSala")}:</span>
-      {consultSubtypes.map((s) => (
+    <span>
+      {t("enSala")} {strong([...consultSubtypeCounts.values()].reduce((sum, n) => sum + n, 0))} (
+      {consultSubtypes.map((s, i) => (
         <span key={s.slug} className="whitespace-nowrap">
-          {consultSubtypeLabel(s, t, tRoot)}{" "}
-          <span className="font-semibold text-foreground tabular-nums">{consultSubtypeCounts.get(s.slug) ?? 0}</span>
+          {i > 0 && " · "}
+          {consultSubtypeLabel(s, t, tRoot)} {strong(consultSubtypeCounts.get(s.slug) ?? 0)}
         </span>
       ))}
-      <span className="whitespace-nowrap">
-        {t("enSalaTotal")}{" "}
-        <span className="font-semibold text-foreground tabular-nums">
-          {[...consultSubtypeCounts.values()].reduce((sum, n) => sum + n, 0)}
-        </span>
-      </span>
+      )
     </span>
   )
 }

@@ -255,9 +255,8 @@ export function PatientDetail({
     <div className="space-y-4">
       <PatientVisitorNoticeById patientId={patient.patientId} centerId={centerId} />
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          {/* The priority flags (oxygen, wheelchair…) show in the list, next to the record; here is only
-              the menu that sets them. */}
+        {/* Takes the room there is and wraps inside, so a long name never drops the buttons to a line of their own. */}
+        <div className="min-w-0 flex-1 basis-80">
           <div className="flex flex-wrap items-center gap-2">
             {/* El nombre ABRE la ficha igual que el botón "Ficha": al volver (flecha de la ficha,
                 router.back()), Next restaura este mismo patient-desk tal cual estaba — fecha, filtro,
@@ -271,50 +270,9 @@ export function PatientDetail({
                 {patient.name || "—"}
               </Link>
             </h2>
-            <PriorityFlagsBadges
-              patientId={patient.patientId}
-              centroId={centerId}
-              showBadges={false}
-              onChange={onFlagsChange}
-            />
-          </div>
-          {deskLists.length > 0 && (
-            <div className="mt-1">
-              <DeskListCheckboxes patientId={patient.patientId} centerId={centerId} lists={deskLists} onChanged={onDeskListsChanged ?? (() => {})} />
-            </div>
-          )}
-          <div className="mt-1.5 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
-            {patient.record ? (
-              <span>
-                {t("record")} #{patient.record}
-              </span>
-            ) : (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="h-6 px-2 text-xs"
-                disabled={recordBusy}
-                onClick={handleGenerateRecord}
-              >
-                {tRoot("nuevaCita.generateRecord")}
-              </Button>
-            )}
-            <button
-              type="button"
-              disabled={recordBusy}
-              onClick={handleOpenEdit}
-              title={tRoot("patients.form.editTitle")}
-              className="rounded p-0.5 text-muted-foreground/70 hover:bg-muted hover:text-foreground disabled:opacity-50"
-            >
-              <HugeiconsIcon icon={PencilEdit02Icon} className="size-3.5" />
-            </button>
-            {patient.earliestTime
-              ? `· ${t("firstAt", { time: patient.earliestTime })}`
-              : ""}
-          {/* Presence sits on the record line, after the first-appointment time (owner, 27-nov-2026:
-              saves a line); compact h-6 controls so the line keeps the text's height. */}
-          <div className="ml-2 flex flex-wrap items-center gap-1">
+            {/* Presence sits beside the name: the state first, the record and its toggles below (owner,
+                26-dic-2026); compact h-6 controls so the header stays two lines. */}
+            <div className="flex flex-wrap items-center gap-1">
           {/* Un único botón para servicios Y consulta, indistinto de cuál tenga el paciente (13-oct-2026):
               antes solo aparecía con servicios, dejando a quien SOLO tiene consulta sin forma de llegar
               aquí salvo por su propia fila — justo la fila que acabamos de ocultar. */}
@@ -376,7 +334,49 @@ export function PatientDetail({
                 {t("markPresent")}
               </Button>
             ))}
+            </div>
           </div>
+          <div className="mt-1.5 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
+            {patient.record ? (
+              <span>
+                {t("record")} #{patient.record}
+              </span>
+            ) : (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-6 px-2 text-xs"
+                disabled={recordBusy}
+                onClick={handleGenerateRecord}
+              >
+                {tRoot("nuevaCita.generateRecord")}
+              </Button>
+            )}
+            <button
+              type="button"
+              disabled={recordBusy}
+              onClick={handleOpenEdit}
+              title={tRoot("patients.form.editTitle")}
+              className="rounded p-0.5 text-muted-foreground/70 hover:bg-muted hover:text-foreground disabled:opacity-50"
+            >
+              <HugeiconsIcon icon={PencilEdit02Icon} className="size-3.5" />
+            </button>
+            {patient.earliestTime
+              ? `· ${t("firstAt", { time: patient.earliestTime })}`
+              : ""}
+            <span className="ml-1 inline-flex flex-wrap items-center gap-1.5 text-foreground">
+              {/* The flags themselves (oxygen, wheelchair…) show in the list; here is only the menu that sets them. */}
+              <PriorityFlagsBadges
+                patientId={patient.patientId}
+                centroId={centerId}
+                showBadges={false}
+                onChange={onFlagsChange}
+              />
+              {deskLists.length > 0 && (
+                <DeskListCheckboxes patientId={patient.patientId} centerId={centerId} lists={deskLists} onChanged={onDeskListsChanged ?? (() => {})} />
+              )}
+            </span>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2">

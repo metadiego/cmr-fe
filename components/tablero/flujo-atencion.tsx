@@ -196,6 +196,9 @@ export function FlujoAtencion({
     await runAccion(col, checked, action);
   }
 
+  // The step to take now, in its own colour like the therapy rows' next step; later ones stay faint.
+  const next = orderedCols.find((c) => { const r = resolved(c); return !r.checked && !r.disabled; })?.clave;
+
   return (
     <div className="flex items-center justify-center gap-1">
       {orderedCols.map((col, i) => {
@@ -230,13 +233,19 @@ export function FlujoAtencion({
                       ? "cursor-not-allowed border-dashed border-muted-foreground/30 text-muted-foreground/40"
                       : "cursor-pointer border-input text-muted-foreground hover:border-primary hover:text-primary")
                 }
-                style={checked ? { backgroundColor: color ?? "var(--primary)", color: "#fff" } : undefined}
+                style={
+                  checked
+                    ? { backgroundColor: color ?? "var(--primary)", color: "#fff" }
+                    : col.clave === next
+                      ? { borderColor: color ?? "var(--primary)", color: color ?? "var(--primary)", boxShadow: `inset 0 0 0 1px ${color ?? "var(--primary)"}` }
+                      : undefined
+                }
               >
                 <span
                   aria-hidden
                   className={cn(
                     "flex size-4 shrink-0 items-center justify-center rounded-[6px] border transition-shadow",
-                    checked ? "border-white/70 bg-white/20 text-white" : "border-input",
+                    checked ? "border-white/70 bg-white/20 text-white" : col.clave === next ? "border-current" : "border-input",
                     disabled && "opacity-50",
                   )}
                 >
@@ -244,7 +253,7 @@ export function FlujoAtencion({
                 </span>
                 {hora && <span className="font-mono">{hora}</span>}
               </button>
-              <span className="whitespace-nowrap text-[9px] font-semibold uppercase tracking-wide text-muted-foreground">{tRoot(col.labelKey)}</span>
+              <span className={cn("whitespace-nowrap text-[9px] font-semibold uppercase tracking-wide", col.clave === next ? "text-foreground" : "text-muted-foreground")}>{tRoot(col.labelKey)}</span>
             </div>
           </React.Fragment>
         );

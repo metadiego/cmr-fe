@@ -2,14 +2,18 @@
 
 import * as React from "react";
 import { useTranslations } from "next-intl";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Add01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 
 import { addToDeskList, removeFromDeskList } from "@/lib/api/desk-lists";
 import { toastError } from "@/lib/api/errors";
 import { useCan } from "@/hooks/use-can";
 import type { DeskListView } from "@/hooks/use-desk-lists-today";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-// Patient header checkbox row (cmr-be #804 handoff §FE.2): same checkbox both adds (PUT) and removes
+// Patient header toggles, same pill as «+ Prioridad» beside them: «+» = not on the list, filled with a
+// check = on it (cmr-be #804 handoff §FE.2). The same button both adds (PUT) and removes
 // (DELETE) — no separate "remove" action. Optimistic (flips before the next `today` refetch lands);
 // reverts on a failed write. Shown read-only (disabled, not hidden) without `desk_lists.write`.
 export function DeskListCheckboxes({
@@ -51,17 +55,27 @@ export function DeskListCheckboxes({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <>
       {lists.map((l) => {
         const checked = optimistic[l.slug] ?? l.patientIds.includes(patientId);
         const label = tRoot.has(l.labelKey) ? tRoot(l.labelKey) : l.slug;
         return (
-          <label key={l.slug} className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Checkbox checked={checked} disabled={!writable || busySlug === l.slug} onCheckedChange={(v) => toggle(l.slug, !!v)} />
+          <Button
+            key={l.slug}
+            type="button"
+            variant="outline"
+            size="sm"
+            role="checkbox"
+            aria-checked={checked}
+            disabled={!writable || busySlug === l.slug}
+            onClick={() => toggle(l.slug, !checked)}
+            className={cn("h-6 gap-1 rounded-full px-2 text-xs", checked && "border-primary/40 bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary")}
+          >
+            <HugeiconsIcon icon={checked ? Tick02Icon : Add01Icon} className="size-3" />
             {label}
-          </label>
+          </Button>
         );
       })}
-    </div>
+    </>
   );
 }
