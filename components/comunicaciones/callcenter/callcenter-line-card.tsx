@@ -29,8 +29,8 @@ function HandledByBar({ handledBy, total }: { handledBy: Record<CallHandledBy, n
         const count = handledBy[k] ?? 0;
         if (count === 0) return null;
         return (
-          <Tooltip key={k} content={`${t(`handledBy.${k}`)}: ${count}`}>
-            <div className={cn("h-full", HANDLED_BY_TOKEN[k])} style={{ width: `${(count / total) * 100}%` }} />
+          <Tooltip key={k} content={`${t(`handledBy.${k}`)}: ${count}`} style={{ width: `${(count / total) * 100}%` }}>
+            <div className={cn("size-full", HANDLED_BY_TOKEN[k])} />
           </Tooltip>
         );
       })}

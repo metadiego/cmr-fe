@@ -12,10 +12,13 @@ export function Tooltip({
   content,
   children,
   className,
+  style,
 }: {
   content: React.ReactNode;
   children: React.ReactNode;
   className?: string;
+  /** On the trigger span: a size that depends on the parent must go here, not on `children`. */
+  style?: React.CSSProperties;
 }) {
   const [open, setOpen] = React.useState(false);
   const triggerRef = React.useRef<HTMLSpanElement>(null);
@@ -71,6 +74,7 @@ export function Tooltip({
     <span
       ref={triggerRef}
       className={cn("relative inline-flex", className)}
+      style={style}
       onMouseEnter={show}
       onMouseLeave={hide}
       onFocus={show}
