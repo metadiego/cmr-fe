@@ -2,7 +2,8 @@
 
 import { useTranslations } from "next-intl";
 
-import type { CallHandledBy, CallLineStats } from "@/lib/api/callcenter";
+import type { CallHandledBy } from "@/lib/api/callcenter";
+import type { CallLineCount } from "@/lib/comunicaciones/calls-page-stats";
 import { formatMinSec, lineLabel } from "@/lib/comunicaciones/callcenter-dashboard";
 import { isSparseCard, isZeroCard } from "@/lib/comunicaciones/callcenter-rate";
 import { cn } from "@/lib/utils";
@@ -37,10 +38,10 @@ function HandledByBar({ handledBy, total }: { handledBy: Record<CallHandledBy, n
   );
 }
 
-// A card per `journeys.byLine` entry (cmr-be #897 §1) — the screen's new primary axis, central (pbx)
+// A card per line of ours (cmr-be #897 §1) — the screen's new primary axis, central (pbx)
 // now secondary. `internal` gets its own visually distinct card from the caller (muted tone), it is
 // never folded in with the customer lines.
-export function CallcenterLineCard({ line, minCallsForRate, internal }: { line: CallLineStats; minCallsForRate: number; internal?: boolean }) {
+export function CallcenterLineCard({ line, minCallsForRate, internal }: { line: CallLineCount; minCallsForRate: number; internal?: boolean }) {
   const t = useTranslations("callcenter");
   const tRoot = useTranslations();
   const label = lineLabel(line, tRoot.has, tRoot);

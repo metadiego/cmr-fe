@@ -20,7 +20,7 @@ export type CallTab = "answered" | "missed" | "all";
 export type CallOutcome = "booked" | "rescheduled" | "cancelled" | "confirmed" | "transferred" | "ended";
 
 // The date window the BE actually resolved, same shape under `meta.window` (ApiMeta) for /calls and
-// top-level here for /statistics and /missed-report (cmr-be #891).
+// top-level on the other call-center reads (cmr-be #891).
 export type CallWindow = {
   from: string;
   to: string;
@@ -32,108 +32,10 @@ export type CallWindow = {
   allHistory: boolean;
 };
 
-export type CallBreakdown = {
-  total: number;
-  answered: number;
-  missed: number;
-  /** Percentage with one decimal (e.g. 82.2); `null` below `minCallsForRate` calls (cmr-be #891) —
-   *  never render 0%/100% off too few calls, render "—" instead (see callcenter-rate.ts). */
-  answerRate: number | null;
-  avgTalkSeconds: number;
-  firstCallAt: string | null;
-  lastCallAt: string | null;
-};
-
 // Who (or what) handled a journey's customer-facing leg (cmr-be #897). A switchboard-only call is
 // "human"; one Marypili never transferred is "assistant"; one she handed off is
 // "assistant_then_human"; one nobody ever picked up is "nobody" (never counted as a Marypili miss).
 export type CallHandledBy = "assistant" | "assistant_then_human" | "human" | "nobody";
-
-// Stats for one LINE (the number a customer actually dialed), cmr-be #897 §1 — the screen's new
-// primary axis, central (`pbx`) now secondary. Includes the synthetic "unknown"/"internal" lines.
-export type CallLineStats = CallBreakdown & {
-  line: string;
-  labelKey: string | null;
-  channel: string | null;
-  pbx: string | null;
-  handledBy: Record<CallHandledBy, number>;
-};
-
-export type CallHandlerStats = CallBreakdown & { handledBy: CallHandledBy };
-
-// One call counted once even when it crosses line → Marypili → person (cmr-be #897 §1): `totals`
-// here is CUSTOMER calls only — `outbound`/`internal` are separate cubes, never folded back in.
-export type CallOperatorStats = CallBreakdown & { extension: string; staffId: string | null; staffName: string | null };
-export type CallOutcomeCount = { outcome: CallOutcome; total: number };
-
-export type CallJourneyStats = {
-  totals: CallBreakdown;
-  byLine: CallLineStats[];
-  byHandler: CallHandlerStats[];
-  byChannel: (CallBreakdown & { channel: string })[];
-  byHour: (CallBreakdown & { hour: number })[];
-  outbound: CallBreakdown;
-  internal: CallBreakdown;
-  /** Backend PR 3 of the redesign: the person who handled each journey (same row shape as the old
-   *  top-level `byOperator`). Read through `statsOperators` until the top level is gone. */
-  byOperator?: CallOperatorStats[];
-  /** Backend PR 3: Marypili's outcomes per journey. Read through `statsOutcomes`. */
-  byOutcome?: CallOutcomeCount[];
-};
-
-export type CallStatistics = {
-  window: CallWindow;
-  /** The minimum calls a block needs before `answerRate` stops being `null` (cmr-be #891 setting). */
-  minCallsForRate: number;
-  totals: CallBreakdown;
-  byDirection: (CallBreakdown & { direction: CallDirection })[];
-  byChannel: (CallBreakdown & { channel: string })[];
-  /** Removed by backend PR 3 (moved into `journeys`): read through `statsOperators`. */
-  byOperator?: CallOperatorStats[];
-  byHour: (CallBreakdown & { hour: number })[];
-  /** Marypili's own outcomes (cmr-be #892 §2). Removed by backend PR 3: read through `statsOutcomes`. */
-  byOutcome?: CallOutcomeCount[];
-  /** By LINE and by journey (cmr-be #897 §1): additive during the migration — the fields above stay
-   *  until the screen reads this and the BE is told to retire them (see the FE handoff). */
-  journeys?: CallJourneyStats;
-};
-
-export function getCallStatistics(
-  from: string,
-  to: string,
-  pbx?: string,
-  centroId?: string | null,
-  line?: string,
-  handledBy?: string,
-): Promise<CallStatistics> {
-  const sp = new URLSearchParams({ from, to });
-  if (pbx) sp.set("pbx", pbx);
-  if (line) sp.set("line", line);
-  if (handledBy) sp.set("handledBy", handledBy);
-  return apiFetch<CallStatistics>(`/callcenter/statistics?${sp.toString()}`, {}, centroId);
-}
-
-export type MissedReport = {
-  window: CallWindow;
-  total: number;
-  byHour: { hour: number; missed: number }[];
-  byExtension: { extension: string; staffId: string | null; staffName: string | null; missed: number }[];
-  peakHour: { hour: number; missed: number } | null;
-  topExtension: { extension: string; staffId: string | null; staffName: string | null; missed: number } | null;
-};
-
-export function getMissedReport(
-  from: string,
-  to: string,
-  direction?: CallDirection,
-  pbx?: string,
-  centroId?: string | null,
-): Promise<MissedReport> {
-  const sp = new URLSearchParams({ from, to });
-  if (direction) sp.set("direction", direction);
-  if (pbx) sp.set("pbx", pbx);
-  return apiFetch<MissedReport>(`/callcenter/missed-report?${sp.toString()}`, {}, centroId);
-}
 
 export type Call = {
   id: string;
@@ -173,7 +75,8 @@ export type Call = {
   // Marypili (IA), cmr-be #892 §1: null on a switchboard call, set only on her own calls.
   outcome: CallOutcome | null;
   summary: string | null;
-  appointmentId: string | null;
+  /** Every appointment that came out of the call, oldest first. */
+  appointments: { appointmentId: string; link: string }[];
   /** Technical, secondary (a tooltip, never the main chip). */
   endedReason: string | null;
   /** The switchboard call Marypili continued — already excluded from this same list (counted once). */

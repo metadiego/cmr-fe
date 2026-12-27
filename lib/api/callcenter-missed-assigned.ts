@@ -430,29 +430,3 @@ export function getMissedAssignedSupervisionRows(
   const qs = sp.toString();
   return apiFetch<MissedAssignedSupervisionRows>(`/callcenter/missed-assignments/supervision/rows${qs ? `?${qs}` : ""}`, {}, centroId);
 }
-
-// cmr-be #925, citas-de-consulta-por-operadora-handoff-fe.md: medical consultations each operator
-// booked herself and how they ended. The BE scopes it: an operator gets only her own row and
-// `ranked: false` (no `rank` key); managers get every operator ranked.
-export type ConsultationBookingSplit = { booked: number; arrived: number; attended: number };
-export type ConsultationBookingCounts = ConsultationBookingSplit & {
-  noShow: number;
-  cancelled: number;
-  newPatients: ConsultationBookingSplit;
-  followUps: ConsultationBookingSplit;
-};
-export type ConsultationBookingRow = ConsultationBookingCounts & { staffId: string; staffName: string | null; rank?: number };
-export type ConsultationBookings = {
-  from: string;
-  to: string;
-  centerIds: string[] | null;
-  ranked: boolean;
-  total: ConsultationBookingCounts;
-  byOperator: ConsultationBookingRow[];
-};
-
-export function getConsultationBookings(from: string, to: string, centerIds?: readonly string[]): Promise<ConsultationBookings> {
-  const sp = new URLSearchParams({ from, to });
-  if (centerIds && centerIds.length) sp.set("centerIds", centerIds.join(","));
-  return apiFetch<ConsultationBookings>(`/callcenter/consultation-bookings?${sp.toString()}`, {}, null);
-}

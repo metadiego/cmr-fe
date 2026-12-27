@@ -5,7 +5,6 @@ import { resolveRange,
   callbackNumberOf,
   callcenterTabParams,
   canCallBack,
-  describeWindow,
   filterLiveCalls,
   formatCallTimestamp,
   formatHoursMinutes,
@@ -19,8 +18,7 @@ import { resolveRange,
   missedAssignedBadgeCount,
   pbxParam,
   quickRange,
-  statsOperators,
-  statsOutcomes,
+  rangeDays,
   supervisionSummaryValues,
   undoneEventIds,
 } from "./callcenter-dashboard.ts";
@@ -114,12 +112,13 @@ test("quickRange: lastMonth across a year boundary", () => {
   assert.deepEqual(quickRange("lastMonth", new Date("2026-01-15T15:00:00")), { from: "2025-12-01", to: "2025-12-31" });
 });
 
-test("describeWindow: defaultedToToday reads as 'today', whatever days says", () => {
-  assert.deepEqual(describeWindow({ defaultedToToday: true, days: 1 }), { kind: "today" });
+test("rangeDays: both days count", () => {
+  assert.equal(rangeDays("2026-12-26", "2026-12-26"), 1);
+  assert.equal(rangeDays("2026-02-27", "2026-03-02"), 4);
 });
 
-test("describeWindow: an explicit window reads as a range with its day count", () => {
-  assert.deepEqual(describeWindow({ defaultedToToday: false, days: 42 }), { kind: "range", days: 42 });
+test("rangeDays: a clock change inside the range does not lose a day", () => {
+  assert.equal(rangeDays("2026-03-01", "2026-03-31"), 31);
 });
 
 test("formatCallTimestamp: es is weekday + dd-mm-yyyy + 12h am/pm glued, in the PR zone", () => {
@@ -320,25 +319,6 @@ test("funnelRangeIncludesBacklogDay: a range spanning 14-dic is flagged", () => 
 test("funnelRangeIncludesBacklogDay: a range before or after 14-dic is not flagged", () => {
   assert.equal(funnelRangeIncludesBacklogDay("2026-12-10", "2026-12-13"), false);
   assert.equal(funnelRangeIncludesBacklogDay("2026-12-15", "2026-12-20"), false);
-});
-
-// Backend PR 3 of the call-center redesign moves the operator table and Marypili's outcomes into
-// `journeys` and then removes the top-level fields; until it is live the screen reads either.
-test("statsOperators: the journey-level operators when present, else the top-level ones", () => {
-  const op = (extension: string) => ({ extension, staffId: null, staffName: null, total: 1, answered: 1, missed: 0, answerRate: null, avgTalkSeconds: 0, firstCallAt: null, lastCallAt: null });
-  assert.deepEqual(statsOperators({ byOperator: [op("2201")] }), [op("2201")]);
-  assert.deepEqual(statsOperators({ byOperator: [op("2201")], journeys: { byOperator: [op("2250")] } }), [op("2250")]);
-  assert.deepEqual(statsOperators({ journeys: { byOperator: [] } }), []);
-  assert.deepEqual(statsOperators({}), []);
-});
-
-test("statsOutcomes: the journey-level outcomes when present, else the top-level ones", () => {
-  assert.deepEqual(statsOutcomes({ byOutcome: [{ outcome: "booked", total: 2 }] }), [{ outcome: "booked", total: 2 }]);
-  assert.deepEqual(
-    statsOutcomes({ byOutcome: [{ outcome: "booked", total: 2 }], journeys: { byOutcome: [{ outcome: "booked", total: 3 }] } }),
-    [{ outcome: "booked", total: 3 }],
-  );
-  assert.deepEqual(statsOutcomes({}), []);
 });
 
 test("resolveRange: presets resolve against now, custom keeps the typed days", () => {

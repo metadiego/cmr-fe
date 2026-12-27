@@ -66,12 +66,9 @@ export function resolveRange(
   return kind === "custom" ? { from: customFrom, to: customTo } : quickRange(kind, now);
 }
 
-/** Which text the window banner shows (handoff §2): "Hoy" when the BE defaulted with no filter
- *  asked at all, else "Del X al Y (N días)" — the dates/translation are the caller's job, this only
- *  decides WHICH shape, so it is testable without mounting a component. */
-export type WindowDescription = { kind: "today" } | { kind: "range"; days: number };
-export function describeWindow(window: { defaultedToToday: boolean; days: number }): WindowDescription {
-  return window.defaultedToToday ? { kind: "today" } : { kind: "range", days: window.days };
+/** How many days an inclusive range of ISO days covers. */
+export function rangeDays(from: string, to: string): number {
+  return Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000) + 1;
 }
 
 /** Seconds as "m:ss" for an average-duration stat (never negative, never NaN). */
@@ -278,20 +275,4 @@ const FUNNEL_BACKLOG_DAY = "2026-12-14";
  *  true whenever the selected [from, to] range (inclusive ISO days) includes that one date. */
 export function funnelRangeIncludesBacklogDay(from: string, to: string): boolean {
   return from <= FUNNEL_BACKLOG_DAY && FUNNEL_BACKLOG_DAY <= to;
-}
-
-// Backend PR 3 of the call-center redesign (cmr-fe docs/specs/callcenter-redesign-handoff-be.md § PR 3):
-// the operator table and Marypili's outcomes move into `journeys` (a call counted once across its
-// journey, the operator = the person who handled it) and the top-level fields go. Read the journey
-// ones when present, else today's top level. Delete the fallback once that backend is live (step 7 of
-// the tracker in todo/README.md).
-type WithOperators<O> = { byOperator?: O[]; journeys?: { byOperator?: O[] } };
-type WithOutcomes<R> = { byOutcome?: R[]; journeys?: { byOutcome?: R[] } };
-
-export function statsOperators<O>(stats: WithOperators<O>): O[] {
-  return stats.journeys?.byOperator ?? stats.byOperator ?? [];
-}
-
-export function statsOutcomes<R>(stats: WithOutcomes<R>): R[] {
-  return stats.journeys?.byOutcome ?? stats.byOutcome ?? [];
 }
