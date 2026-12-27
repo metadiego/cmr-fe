@@ -6857,7 +6857,9 @@
       "nothingToChange": "No change was sent"
     },
     "queue": {
-      "pillLabel": "{waiting} waiting · {inTherapy} in therapy",
+      "pillWaiting": "{n} waiting",
+      "pillInTherapy": "{n} in therapy",
+      "overdueShort": "{n} overdue",
       "panelTitle": "{service} queue",
       "openViewer": "View {service}'s general viewer",
       "openInPatientDesk": "Open in the Patient Desk",
@@ -6896,6 +6898,7 @@
           "inConsultation": "With the doctor"
         },
         "noDoctor": "No doctor assigned",
+        "inConsultationShort": "{n} in consultation",
         "inConsultationBadge": "{n} in consultation: still to be marked attended"
       }
     },

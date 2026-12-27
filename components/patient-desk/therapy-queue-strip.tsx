@@ -4,6 +4,8 @@ import * as React from "react"
 
 import { SectionBoundary } from "@/components/kit/section-boundary"
 import { useTranslations } from "next-intl"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Alert02Icon } from "@hugeicons/core-free-icons"
 
 import type { useTherapyQueue } from "@/hooks/use-therapy-queue"
 import {
@@ -172,8 +174,7 @@ function TherapyQueueStripInner({ centerId, therapyQueue, date, className, onSel
                   setOpenServiceId(svc.serviceId)
                 }
               }}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition hover:bg-muted/60"
-              style={{ borderColor: svc.color ?? undefined }}
+              className="inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition hover:bg-muted/60"
             >
               <span
                 className="h-2 w-2 shrink-0 rounded-full"
@@ -182,7 +183,7 @@ function TherapyQueueStripInner({ centerId, therapyQueue, date, className, onSel
                 }}
               />
               <span
-                className="max-w-[120px] truncate underline decoration-dotted underline-offset-2"
+                className="max-w-[200px] min-w-0 truncate decoration-dotted underline-offset-2 hover:underline"
                 title={t("openViewer", { service: svc.name })}
                 onClick={(e) => {
                   e.stopPropagation()
@@ -191,11 +192,14 @@ function TherapyQueueStripInner({ centerId, therapyQueue, date, className, onSel
               >
                 {svc.name}
               </span>
-              <span className="text-muted-foreground">
-                {t("pillLabel", {
-                  waiting: svc.waiting.length,
-                  inTherapy: svc.inTherapy.length,
-                })}
+              {/* A zero says nothing (owner, 26-dec-2026); `visible` guarantees at least one of the two. */}
+              <span className="shrink-0 text-muted-foreground tabular-nums">
+                {[
+                  svc.waiting.length > 0 ? t("pillWaiting", { n: svc.waiting.length }) : null,
+                  svc.inTherapy.length > 0 ? t("pillInTherapy", { n: svc.inTherapy.length }) : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
               </span>
               {overdue > 0 ? (
                 <span
@@ -215,9 +219,10 @@ function TherapyQueueStripInner({ centerId, therapyQueue, date, className, onSel
                       setOpenServiceId(svc.serviceId)
                     }
                   }}
-                  className="inline-flex h-4 min-w-4 shrink-0 items-center justify-center rounded-sm bg-destructive px-1 text-[10px] font-semibold text-destructive-foreground tabular-nums"
+                  className="-mr-1 inline-flex h-4.5 shrink-0 items-center gap-1 rounded-full bg-destructive px-1.5 text-[11px] font-semibold text-destructive-foreground tabular-nums"
                 >
-                  {overdue}
+                  <HugeiconsIcon icon={Alert02Icon} className="size-3" />
+                  {t("overdueShort", { n: overdue })}
                 </span>
               ) : null}
             </div>

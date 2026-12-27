@@ -6857,7 +6857,9 @@
       "nothingToChange": "No se envió ningún cambio"
     },
     "queue": {
-      "pillLabel": "{waiting} en sala · {inTherapy} en terapia",
+      "pillWaiting": "{n} en sala",
+      "pillInTherapy": "{n} en terapia",
+      "overdueShort": "{n, plural, one {# atrasado} other {# atrasados}}",
       "panelTitle": "Cola de {service}",
       "openViewer": "Ver el visor general de {service}",
       "openInPatientDesk": "Abrir en el Centro de Pacientes",
@@ -6896,6 +6898,7 @@
           "inConsultation": "En consulta"
         },
         "noDoctor": "Sin médico asignado",
+        "inConsultationShort": "{n} en consulta",
         "inConsultationBadge": "{n} en consulta: pendientes de marcar atendido"
       }
     },
