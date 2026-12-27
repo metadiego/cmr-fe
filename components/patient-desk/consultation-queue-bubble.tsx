@@ -64,7 +64,7 @@ export function ConsultationQueueBubble({
         onKeyDown={keyOpen(() => setOpen(true))}
         className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition hover:bg-muted/60"
       >
-        <span className="h-2 w-2 shrink-0 rounded-full bg-warning" />
+        <span className="h-2 w-2 shrink-0 rounded-full bg-primary" />
         <span
           role="button"
           tabIndex={0}
