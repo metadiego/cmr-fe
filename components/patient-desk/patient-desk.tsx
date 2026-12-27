@@ -321,6 +321,9 @@ export function PatientDesk() {
   const serviceName = (slug: string) =>
     [...data.servicesById.values()].find((s) => s.slug === slug)?.name
 
+  // Whom «Citar» books for: only a patient really on screen, never one behind the skeleton or an error.
+  const shownPatient = loadingDay || data.error ? null : (patients.find((p) => p.patientId === effectiveSelected) ?? null)
+
   return (
     <PageContainer>
       {/* Title only: on this sidebar destination the shell shows it, so PageHeader renders nothing.
@@ -457,14 +460,16 @@ export function PatientDesk() {
           noInvoiceFilter={noInvoiceFilter}
           onToggleNoInvoiceFilter={toggleNoInvoiceFilter}
           bookMenuVisible={bookMenuVisible}
-          onBookService={() =>
+          bookPatient={shownPatient && { id: shownPatient.patientId, name: shownPatient.name }}
+          onBookService={(p) =>
             setSchedule({
               open: true,
-              pacienteId: "",
+              pacienteId: p?.id ?? "",
+              pacienteNombre: p?.name,
               servicioId: kind === "services" ? (serviceFilter ?? undefined) : undefined,
             })
           }
-          onBookConsultation={() => setAddingConsultation({ open: true })}
+          onBookConsultation={(p) => setAddingConsultation({ open: true, pacienteId: p?.id, pacienteNombre: p?.name })}
         />
       </div>
 
@@ -540,6 +545,7 @@ export function PatientDesk() {
           date={date}
           centerId={gate.centro}
           selectedId={effectiveSelected}
+          showBook={!bookMenuVisible}
           onSelect={setSelectedId}
           onSchedule={(r) => setSchedule({ open: true, ...r })}
           onScheduleConsultation={(r) =>

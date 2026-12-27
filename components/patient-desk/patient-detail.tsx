@@ -75,6 +75,7 @@ export function PatientDetail({
   serviceFilter = null,
   date,
   centerId,
+  showBook,
   onSchedule,
   onScheduleConsultation,
   onFlagsChange,
@@ -87,6 +88,8 @@ export function PatientDetail({
   serviceFilter?: string | null
   date: string
   centerId: string | undefined
+  /** Own «Citar», only where the center hides the toolbar's (book-menu.tsx), which already follows this patient. */
+  showBook: boolean
   onSchedule: (r: ScheduleRequest) => void
   onScheduleConsultation: (r: ScheduleRequest) => void
   onFlagsChange?: () => void
@@ -387,7 +390,7 @@ export function PatientDetail({
               decidido por lo que este paciente realmente tiene hoy, no por el filtro Todos/
               Servicios/Consulta que esté activo en pantalla (antes SIEMPRE abría el de servicio,
               aun en un paciente solo-consulta). */}
-          {patient.services.length > 0 && patient.consultationIds.length > 0 ? (
+          {!showBook ? null : patient.services.length > 0 && patient.consultationIds.length > 0 ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button size="sm" variant="outline">
