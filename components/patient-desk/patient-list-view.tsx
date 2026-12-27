@@ -120,7 +120,9 @@ export function PatientListView({
           {headerEnd}
         </div>
         <ul
-          className="min-h-0 flex-1 space-y-1.5 overflow-y-auto p-2"
+          // relative on both scroll boxes: hidden (sr-only) text inside is absolute, and without an
+          // anchor here it lands below the window and the whole page scrolls into empty space.
+          className="relative min-h-0 flex-1 space-y-1.5 overflow-y-auto p-2"
           aria-label={t("patients")}
         >
           {patients.map((p) => (
@@ -243,7 +245,7 @@ export function PatientListView({
             ))}
         </ul>
       </div>
-      <div className="min-w-0 overflow-y-auto rounded-xl border bg-card p-4 shadow-xs">
+      <div className="relative min-w-0 overflow-y-auto rounded-xl border bg-card p-4 shadow-xs">
         {selected ? (
           <SectionBoundary key={selected.patientId}>
             <PatientDetail
