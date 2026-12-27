@@ -696,6 +696,9 @@
     "slugTaken": "A list with that key already exists.",
     "bookPharmacy": "Book pharmacy",
     "viewBookings": "View bookings",
+    "viewBookingsOf": {
+      "pharmacy": "View pharmacy bookings"
+    },
     "pastDay": "That date has already passed.",
     "notBookable": "That list isn't bookable at this center.",
     "alreadyBooked": "That patient already has a booking for that list that day.",
@@ -6904,7 +6907,8 @@
     "bookConsultation": "Book a consultation",
     "bookFor": "For {name}",
     "bookOther": "Another patient",
-    "bookForOther": "For another patient",
+    "bookPatient": "Patient",
+    "bookOtherHint": "Another, chosen when booking",
     "cancelled": "Cancelled",
     "presentAt": "Present {time}",
     "markPendingPresent": "Mark present (pending: {n})",

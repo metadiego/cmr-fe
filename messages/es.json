@@ -696,6 +696,9 @@
     "slugTaken": "Ya existe una lista con esa clave.",
     "bookPharmacy": "Citar farmacia",
     "viewBookings": "Ver citas",
+    "viewBookingsOf": {
+      "pharmacy": "Ver citas de farmacia"
+    },
     "pastDay": "Esa fecha ya pasó.",
     "notBookable": "Esa lista no se puede citar en este centro.",
     "alreadyBooked": "Ese paciente ya tiene una cita para esa lista ese día.",
@@ -6904,7 +6907,8 @@
     "bookConsultation": "Citar consulta",
     "bookFor": "Para {name}",
     "bookOther": "Otro paciente",
-    "bookForOther": "Para otro paciente",
+    "bookPatient": "Paciente",
+    "bookOtherHint": "Otro, se elige al citar",
     "cancelled": "Cancelada",
     "presentAt": "Presente {time}",
     "markPendingPresent": "Marcar presente (pendientes: {n})",

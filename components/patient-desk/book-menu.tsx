@@ -2,12 +2,19 @@
 
 import * as React from "react"
 import { useTranslations } from "next-intl"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowDown01Icon, Calendar03Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
+import {
+  Activity01Icon,
+  ArrowDown01Icon,
+  Calendar03Icon,
+  Stethoscope02Icon,
+  UserSwitchIcon,
+} from "@hugeicons/core-free-icons"
 
 import { useCan } from "@/hooks/use-can"
 import { useBookableDeskLists } from "@/hooks/use-bookable-desk-lists"
 import { DeskListBookingForm } from "@/components/desk-lists/desk-list-booking-form"
+import { deskListIcon } from "@/components/desk-lists/registry"
 import { DeskListBookingsSheet } from "@/components/desk-lists/desk-list-bookings-sheet"
 import type { DeskListBookableItem } from "@/lib/api/desk-lists"
 import { Button } from "@/components/ui/button"
@@ -73,46 +80,69 @@ export function BookMenu({
             <HugeiconsIcon icon={ArrowDown01Icon} className="size-3.5" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className={patient ? "w-64" : undefined}>
+        <DropdownMenuContent align="end" className={patient ? "w-72" : "w-56"}>
           {patient && (
-            <DropdownMenuLabel className="text-sm break-words text-foreground">
-              {who ? t("bookFor", { name: who.name || "—" }) : t("bookForOther")}
-            </DropdownMenuLabel>
+            <>
+              <DropdownMenuLabel className="pb-2">
+                {t("bookPatient")}
+                <span className="block text-sm font-medium break-words text-foreground">
+                  {who ? who.name || "—" : t("bookOtherHint")}
+                </span>
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+            </>
           )}
-          {canBookService && <DropdownMenuItem onSelect={() => onBookService(who)}>{t("bookService")}</DropdownMenuItem>}
-          {canCreate && <DropdownMenuItem onSelect={() => onBookConsultation(who)}>{t("bookConsultation")}</DropdownMenuItem>}
+          {canBookService && (
+            <DropdownMenuItem onSelect={() => onBookService(who)}>
+              <ItemIcon icon={Activity01Icon} />
+              {t("bookService")}
+            </DropdownMenuItem>
+          )}
+          {canCreate && (
+            <DropdownMenuItem onSelect={() => onBookConsultation(who)}>
+              <ItemIcon icon={Stethoscope02Icon} />
+              {t("bookConsultation")}
+            </DropdownMenuItem>
+          )}
           {canBookLists &&
             bookable.items.map((item) => (
               <DropdownMenuItem key={item.id} onSelect={() => setBooking({ list: item, patient: who })}>
+                <ItemIcon icon={deskListIcon(item.icon)} />
                 {labelOf(item.bookingLabelKey, item.slug)}
               </DropdownMenuItem>
             ))}
+          {(patient || canBookLists) && <DropdownMenuSeparator />}
           {patient && (
-            <>
-              <DropdownMenuSeparator />
-              {/* One item that switches both ways, so the keyboard focus stays on it. */}
-              <DropdownMenuItem
-                className="break-words"
-                onSelect={(e) => {
-                  e.preventDefault()
-                  setOther((v) => !v)
-                }}
-              >
-                {who ? t("bookOther") : t("bookFor", { name: patient.name || "—" })}
-              </DropdownMenuItem>
-            </>
+            // One item that switches both ways, so the keyboard focus stays on it.
+            <DropdownMenuItem
+              onSelect={(e) => {
+                e.preventDefault()
+                setOther((v) => !v)
+              }}
+            >
+              <ItemIcon icon={UserSwitchIcon} />
+              <span className="min-w-0 break-words">{who ? t("bookOther") : t("bookFor", { name: patient.name || "—" })}</span>
+            </DropdownMenuItem>
           )}
-          {canBookLists && <DropdownMenuSeparator />}
           {canBookLists &&
-            bookable.items.map((item) => (
-              // The list's label (e.g. "En lista para farmacia") is a status phrase, not a noun — it
-              // reads badly spliced into a sentence ("Citas de En lista para farmacia"), so it goes
-              // underneath as a caption instead of inside deskLists.viewBookings's text.
-              <DropdownMenuItem key={item.id} onSelect={() => setViewing(item)} className="flex-col items-start gap-0">
-                <span>{tRoot("deskLists.viewBookings")}</span>
-                <span className="text-xs text-muted-foreground">{labelOf(item.labelKey, item.slug)}</span>
-              </DropdownMenuItem>
-            ))}
+            bookable.items.map((item) => {
+              // A list's label ("En lista para farmacia") is a status phrase that reads badly inside a
+              // sentence, so a list can bring its own text here; one without it shows the label below.
+              const own = `deskLists.viewBookingsOf.${item.slug}`
+              return (
+                <DropdownMenuItem key={item.id} onSelect={() => setViewing(item)}>
+                  <ItemIcon icon={Calendar03Icon} />
+                  {tRoot.has(own) ? (
+                    tRoot(own)
+                  ) : (
+                    <span className="flex min-w-0 flex-col">
+                      {tRoot("deskLists.viewBookings")}
+                      <span className="text-xs text-muted-foreground">{labelOf(item.labelKey, item.slug)}</span>
+                    </span>
+                  )}
+                </DropdownMenuItem>
+              )
+            })}
         </DropdownMenuContent>
       </DropdownMenu>
 
@@ -134,4 +164,8 @@ export function BookMenu({
       )}
     </>
   )
+}
+
+function ItemIcon({ icon }: { icon: IconSvgElement }) {
+  return <HugeiconsIcon icon={icon} className="size-4 text-muted-foreground" />
 }
