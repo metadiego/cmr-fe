@@ -51,6 +51,8 @@ interface Props {
   centerId: string | undefined
   selectedId: string | null
   onSelect: (id: string) => void
+  /** The toolbar's «Citar» is hidden in this center: the patient's own one shows instead. */
+  showBook: boolean
   onSchedule: (r: ScheduleRequest) => void
   onScheduleConsultation: (r: ScheduleRequest) => void
 }
@@ -73,6 +75,7 @@ export function PatientListView({
   centerId,
   selectedId,
   onSelect,
+  showBook,
   onSchedule,
   onScheduleConsultation,
 }: Props) {
@@ -93,7 +96,7 @@ export function PatientListView({
     <div
       ref={gridRef}
       style={fillHeight ? { height: fillHeight } : undefined}
-      className="grid gap-4 lg:grid-cols-[minmax(280px,360px)_1fr]"
+      className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(280px,360px)_1fr]"
     >
       {/* The count heads the list it counts: it follows the tab, filters and search, so it is "patients
           in this list", not the day's bookings (owner, 17-nov-2026). */}
@@ -117,7 +120,9 @@ export function PatientListView({
           {headerEnd}
         </div>
         <ul
-          className="min-h-0 flex-1 space-y-1.5 overflow-y-auto p-2"
+          // relative on both scroll boxes: hidden (sr-only) text inside is absolute, and without an
+          // anchor here it lands below the window and the whole page scrolls into empty space.
+          className="relative min-h-0 flex-1 space-y-1.5 overflow-y-auto p-2"
           aria-label={t("patients")}
         >
           {patients.map((p) => (
@@ -127,9 +132,9 @@ export function PatientListView({
                 onClick={() => onSelect(p.patientId)}
                 aria-current={p.patientId === selectedId}
                 className={cn(
-                  "w-full rounded-md px-3 py-2 text-left transition",
+                  "w-full rounded-lg border px-3 py-2 text-left transition",
                   p.patientId === selectedId
-                    ? "bg-primary/10 ring-1 ring-primary/40"
+                    ? "border-primary/40 bg-primary/10"
                     : "hover:bg-muted/60",
                   p.allCancelled && "opacity-60"
                 )}
@@ -141,7 +146,8 @@ export function PatientListView({
                   {/* Llegada real (presente), no la hora de la cita — el dueño lo pidió 10-oct-2026: la
                     cola se ordena por llegada, así que la lista debe mostrar eso, no la cita. La cita
                     queda en el tooltip (misma frase que ya usa el panel de detalle). */}
-                  {/* Present = the word and the time in green, as the staff are used to (owner, 14-oct-2026). */}
+                  {/* Present = a check and the time in green; the word is on hover, it repeated on every row
+                      and cut the names (owner, 26-dic-2026). */}
                   <span
                     className={cn(
                       "shrink-0 text-[11px] tabular-nums",
@@ -150,14 +156,20 @@ export function PatientListView({
                         : "font-mono text-muted-foreground"
                     )}
                     title={
-                      p.presentAt && p.earliestTime
-                        ? t("firstAt", { time: p.earliestTime })
+                      p.presentAt
+                        ? [t("presentAt", { time: fmtHora(p.presentAt) }), p.earliestTime && t("firstAt", { time: p.earliestTime })].filter(Boolean).join(" · ")
                         : undefined
                     }
                   >
-                    {p.presentAt
-                      ? t("presentAt", { time: fmtHora(p.presentAt) })
-                      : (p.earliestTime ?? "")}
+                    {p.presentAt ? (
+                      <>
+                        <span aria-hidden>✓ </span>
+                        <span className="sr-only">{t("presentAt", { time: "" })}</span>
+                        {fmtHora(p.presentAt)}
+                      </>
+                    ) : (
+                      (p.earliestTime ?? "")
+                    )}
                   </span>
                 </div>
                 <div className="mb-1 flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground">
@@ -233,7 +245,7 @@ export function PatientListView({
             ))}
         </ul>
       </div>
-      <div className="min-w-0 overflow-y-auto rounded-xl border bg-card p-4 shadow-xs">
+      <div className="relative min-w-0 overflow-y-auto rounded-xl border bg-card p-4 shadow-xs">
         {selected ? (
           <SectionBoundary key={selected.patientId}>
             <PatientDetail
@@ -244,6 +256,7 @@ export function PatientListView({
               serviceFilter={serviceFilter}
               date={date}
               centerId={centerId}
+              showBook={showBook}
               onSchedule={onSchedule}
               onScheduleConsultation={onScheduleConsultation}
               onFlagsChange={() => flags.reload(selected.patientId)}

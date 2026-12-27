@@ -696,6 +696,9 @@
     "slugTaken": "Ya existe una lista con esa clave.",
     "bookPharmacy": "Citar farmacia",
     "viewBookings": "Ver citas",
+    "viewBookingsOf": {
+      "pharmacy": "Ver citas de farmacia"
+    },
     "pastDay": "Esa fecha ya pasó.",
     "notBookable": "Esa lista no se puede citar en este centro.",
     "alreadyBooked": "Ese paciente ya tiene una cita para esa lista ese día.",
@@ -2143,8 +2146,6 @@
     "pacientes": "Pacientes",
     "personal": "Personal",
     "precios": "Precios",
-    "signOut": "Cerrar sesión",
-    "signingOut": "Saliendo…",
     "dashboard": "Dashboard",
     "inventario_amp": "Presentaciones de proveedor",
     "inventario_recibir": "Recibir compra",
@@ -6835,7 +6836,6 @@
     "serviceArrivedPendingHint": "Ver a quién le falta asistir en este servicio",
     "clearSearch": "Limpiar búsqueda",
     "enSala": "En sala",
-    "enSalaTotal": "Total",
     "kind": {
       "all": "Todos",
       "services": "Servicios",
@@ -6858,7 +6858,9 @@
       "nothingToChange": "No se envió ningún cambio"
     },
     "queue": {
-      "pillLabel": "{waiting} en sala · {inTherapy} en terapia",
+      "pillWaiting": "{n} en sala",
+      "pillInTherapy": "{n} en terapia",
+      "overdueShort": "{n, plural, one {# atrasado} other {# atrasados}}",
       "panelTitle": "Cola de {service}",
       "openViewer": "Ver el visor general de {service}",
       "openInPatientDesk": "Abrir en el Centro de Pacientes",
@@ -6897,11 +6899,16 @@
           "inConsultation": "En consulta"
         },
         "noDoctor": "Sin médico asignado",
+        "inConsultationShort": "{n} en consulta",
         "inConsultationBadge": "{n} en consulta: pendientes de marcar atendido"
       }
     },
     "bookService": "Citar servicio",
     "bookConsultation": "Citar consulta",
+    "bookFor": "Para {name}",
+    "bookOther": "Otro paciente",
+    "bookPatient": "Paciente",
+    "bookOtherHint": "Otro, se elige al citar",
     "cancelled": "Cancelada",
     "presentAt": "Presente {time}",
     "markPendingPresent": "Marcar presente (pendientes: {n})",
@@ -7099,6 +7106,8 @@
     "reservedHint": "En transferencias abiertas a otro centro: el estante debería tener lo contable menos lo reservado."
   },
   "nextAppointment": {
+    "add": "Agendar",
+    "addHint": "Agendar la próxima cita",
     "title": "Próxima cita",
     "open": "Ver o cambiar la próxima cita",
     "defaultReason": "Cambio de fecha desde el tablero",

@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { useTranslations } from "next-intl";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { HistoryIcon } from "@hugeicons/core-free-icons";
 
 import { useCan } from "@/hooks/use-can";
 import { Button } from "@/components/ui/button";
@@ -28,7 +30,8 @@ export function PatientDayChangesButton({
   if (!can("change_log.read")) return null;
   return (
     <>
-      <Button size="sm" variant="ghost" onClick={() => setOpen(true)}>
+      <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
+        <HugeiconsIcon icon={HistoryIcon} className="size-4" />
         {t("dayTitle")}
       </Button>
       <ChangeLogSheet

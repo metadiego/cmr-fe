@@ -14,7 +14,6 @@ import { buildNavGroups, type NavNode } from "@/lib/nav/nav-groups";
 import { useMenu } from "@/hooks/use-menu";
 import { useMe } from "@/hooks/use-me";
 import { useCan } from "@/hooks/use-can";
-import { signOutAndLog } from "@/lib/auth/sign-out";
 import { Button } from "@/components/ui/button";
 import {
   Sidebar,
@@ -222,14 +221,6 @@ export function AppSidebar({ onHoverChange }: { onHoverChange?: (hovering: boole
     </Collapsible>
   );
 
-  const [signingOut, setSigningOut] = React.useState(false);
-  async function signOut() {
-    setSigningOut(true);
-    await signOutAndLog();
-    // Navegación DURA (igual que user-menu.tsx): limpia todo el estado de sesión.
-    window.location.assign("/login");
-  }
-
   const fullName = session
     ? [session.name, session.lastName].filter(Boolean).join(" ").trim()
     : "";
@@ -332,17 +323,7 @@ export function AppSidebar({ onHoverChange }: { onHoverChange?: (hovering: boole
                 </p>
               ) : null}
             </div>
-            <Button
-              size="sm"
-              variant="outline"
-              className="w-full group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:px-0"
-              onClick={signOut}
-              disabled={signingOut}
-            >
-              <span className="group-data-[collapsible=icon]:hidden">
-                {signingOut ? t("signingOut") : t("signOut")}
-              </span>
-            </Button>
+            {/* Signing out lives only in the avatar menu (user-menu.tsx; owner, 27-dec-2026). */}
             {/* Marca de versión: qué build sirve el navegador AHORA. Permite confirmar en un vistazo
                 si la pantalla tiene ya el arreglo desplegado. Handoff atencion-la-segunda-casilla. */}
             <p className="px-2 font-mono text-[10px] text-sidebar-foreground/40 group-data-[collapsible=icon]:hidden">

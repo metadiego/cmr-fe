@@ -62,13 +62,13 @@ export function ConsultationQueueBubble({
         tabIndex={0}
         onClick={() => setOpen(true)}
         onKeyDown={keyOpen(() => setOpen(true))}
-        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-warning px-2.5 py-1 text-xs font-medium transition hover:bg-muted/60"
+        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition hover:bg-muted/60"
       >
-        <span className="h-2 w-2 shrink-0 rounded-full bg-warning" />
+        <span className="h-2 w-2 shrink-0 rounded-full bg-primary" />
         <span
           role="button"
           tabIndex={0}
-          className="underline decoration-dotted underline-offset-2"
+          className="decoration-dotted underline-offset-2 hover:underline"
           title={t("openView")}
           onClick={(e) => {
             e.stopPropagation()
@@ -78,9 +78,9 @@ export function ConsultationQueueBubble({
         >
           {t("name")}
         </span>
-        <span className="text-muted-foreground tabular-nums">
+        <span className="text-muted-foreground tabular-nums empty:hidden">
           {[
-            t("waiting", { n: totals.waiting }),
+            totals.waiting > 0 ? t("waiting", { n: totals.waiting }) : null,
             totals.triage > 0 ? t("inTriage", { n: totals.triage }) : null,
           ]
             .filter(Boolean)
@@ -93,9 +93,9 @@ export function ConsultationQueueBubble({
           <span
             title={t("inConsultationBadge", { n: totals.inConsultation })}
             aria-label={t("inConsultationBadge", { n: totals.inConsultation })}
-            className="inline-flex h-4 min-w-4 shrink-0 items-center justify-center rounded-sm bg-primary px-1 text-[10px] font-semibold text-primary-foreground tabular-nums"
+            className="-mr-1 inline-flex h-4.5 shrink-0 items-center rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground tabular-nums"
           >
-            {totals.inConsultation}
+            {t("inConsultationShort", { n: totals.inConsultation })}
           </span>
         ) : null}
       </div>

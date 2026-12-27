@@ -68,6 +68,7 @@ export function DeskListBookingForm({
       onOpenChange={(v) => !v && onClose()}
       size="sm"
       title={label}
+      description={givenPatient?.name}
       missing={missing}
       submitting={submitting}
       onSubmit={() => submit()}

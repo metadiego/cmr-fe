@@ -3,13 +3,15 @@
 import * as React from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Calendar03Icon } from "@hugeicons/core-free-icons";
+import { Add01Icon, Calendar03Icon } from "@hugeicons/core-free-icons";
 
 import { parseDayUTC } from "@/lib/format/fecha";
+import { cn } from "@/lib/utils";
 import { ReturnVisitDialog } from "@/components/citas/return-visit-dialog";
 
 // "Next appt" board column (render.kind = "nextAppointment"): the date, clickable. It opens the
 // appointment dialog with the return shortcuts, to book the next appointment or change the one there is.
+// None yet: «+ Agendar», not a dash that hides that it can be clicked.
 export function NextAppointmentCell({
   value,
   visitId,
@@ -37,15 +39,21 @@ export function NextAppointmentCell({
     <>
       <button
         type="button"
-        title={t("open")}
+        title={t(current ? "open" : "addHint")}
         onClick={() => setOpen(true)}
-        className="group inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-1.5 py-1 tabular-nums transition-colors hover:bg-primary/10 hover:text-primary"
+        className={cn(
+          "group inline-flex items-center whitespace-nowrap rounded-md transition-colors hover:bg-primary/10 hover:text-primary",
+          current ? "gap-1.5 px-1.5 py-1 tabular-nums" : "gap-1 border border-input px-2 py-1 text-xs font-medium hover:border-primary"
+        )}
       >
-        <span>{label}</span>
-        <HugeiconsIcon
-          icon={Calendar03Icon}
-          className="size-3.5 text-muted-foreground opacity-60 group-hover:text-primary group-hover:opacity-100"
-        />
+        {!current && <HugeiconsIcon icon={Add01Icon} className="size-3" />}
+        <span>{current ? label : t("add")}</span>
+        {current && (
+          <HugeiconsIcon
+            icon={Calendar03Icon}
+            className="size-3.5 text-muted-foreground opacity-60 group-hover:text-primary group-hover:opacity-100"
+          />
+        )}
       </button>
       {open && (
         <ReturnVisitDialog

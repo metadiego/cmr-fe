@@ -696,6 +696,9 @@
     "slugTaken": "A list with that key already exists.",
     "bookPharmacy": "Book pharmacy",
     "viewBookings": "View bookings",
+    "viewBookingsOf": {
+      "pharmacy": "View pharmacy bookings"
+    },
     "pastDay": "That date has already passed.",
     "notBookable": "That list isn't bookable at this center.",
     "alreadyBooked": "That patient already has a booking for that list that day.",
@@ -2143,8 +2146,6 @@
     "pacientes": "Patients",
     "personal": "Staff",
     "precios": "Pricing",
-    "signOut": "Sign out",
-    "signingOut": "Signing out…",
     "dashboard": "Dashboard",
     "inventario_amp": "Supplier presentations",
     "inventario_recibir": "Receive purchase",
@@ -6835,7 +6836,6 @@
     "serviceArrivedPendingHint": "See who's still unattended for this service",
     "clearSearch": "Clear search",
     "enSala": "In the room",
-    "enSalaTotal": "Total",
     "kind": {
       "all": "All",
       "services": "Services",
@@ -6858,7 +6858,9 @@
       "nothingToChange": "No change was sent"
     },
     "queue": {
-      "pillLabel": "{waiting} waiting · {inTherapy} in therapy",
+      "pillWaiting": "{n} waiting",
+      "pillInTherapy": "{n} in therapy",
+      "overdueShort": "{n} overdue",
       "panelTitle": "{service} queue",
       "openViewer": "View {service}'s general viewer",
       "openInPatientDesk": "Open in the Patient Desk",
@@ -6897,11 +6899,16 @@
           "inConsultation": "With the doctor"
         },
         "noDoctor": "No doctor assigned",
+        "inConsultationShort": "{n} in consultation",
         "inConsultationBadge": "{n} in consultation: still to be marked attended"
       }
     },
     "bookService": "Book a service",
     "bookConsultation": "Book a consultation",
+    "bookFor": "For {name}",
+    "bookOther": "Another patient",
+    "bookPatient": "Patient",
+    "bookOtherHint": "Another, chosen when booking",
     "cancelled": "Cancelled",
     "presentAt": "Present {time}",
     "markPendingPresent": "Mark present (pending: {n})",
@@ -7099,6 +7106,8 @@
     "reservedHint": "In open transfers to another center: the shelf should hold book minus reserved."
   },
   "nextAppointment": {
+    "add": "Book",
+    "addHint": "Book the next appointment",
     "title": "Next appointment",
     "open": "See or change the next appointment",
     "defaultReason": "Date changed from the board",

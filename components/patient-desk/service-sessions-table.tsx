@@ -254,7 +254,8 @@ export function ServiceSessionsTable({
             ✓ {t("serviceDone")}
           </span>
         )}
-        {board || cancelledOnly ? (
+        {/* One is what the block already shows; the count is for two or more. */}
+        {!cancelledOnly && (board ? rows.length : sessionIds.length) === 1 ? null : board || cancelledOnly ? (
           <span className="text-xs text-muted-foreground">
             {cancelledOnly
               ? t("cancelled")
@@ -314,8 +315,8 @@ export function ServiceSessionsTable({
                     </th>
                   )
                 )}
-                <th className="px-3 py-2 text-right font-semibold">
-                  {tRoot("fd.col.acciones")}
+                <th className="relative px-3 py-2">
+                  <span className="sr-only">{tRoot("fd.col.acciones")}</span>
                 </th>
               </tr>
             </thead>
