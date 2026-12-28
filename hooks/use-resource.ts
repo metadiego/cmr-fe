@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { apiErrorMessage } from "@/lib/api/errors";
+import { createRefreshGate, STALE_LOAD_MS } from "@/lib/async/refresh-gate";
 
 // Generalizes the load-once-with-cleanup pattern repeated across list/detail
 // pages (see the original components/admin/users-list.tsx): a discriminated
@@ -30,6 +31,8 @@ export function useResource<T>(
   });
   // Bumped to re-run the load effect on manual reload().
   const [nonce, setNonce] = React.useState(0);
+  // One refresh() at a time, and one more if asked meanwhile (lib/async/refresh-gate.ts).
+  const [gate] = React.useState(() => createRefreshGate());
 
   // Always call the latest fetcher without making it an effect dependency
   // (callers pass an inline closure each render). Re-runs are driven by `deps`.
@@ -69,17 +72,27 @@ export function useResource<T>(
 
   React.useEffect(() => {
     let active = true;
+    const token = gate.started();
+    // A load that never answers must not swallow a refresh asked meanwhile (a person's own save).
+    const stale = setTimeout(() => {
+      if (gate.overdue(token)) setNonce((n) => n + 1);
+    }, STALE_LOAD_MS);
     fetcherRef.current()
       .then((data) => {
         if (active) setState({ kind: "ok", data });
       })
       .catch((err: unknown) => {
         if (active) setState({ kind: "fail", message: apiErrorMessage(err), error: err });
+      })
+      .finally(() => {
+        clearTimeout(stale);
+        if (active && gate.settled(token)) setNonce((n) => n + 1);
       });
     return () => {
       active = false;
+      clearTimeout(stale);
     };
-  }, [depsKey, nonce]);
+  }, [depsKey, nonce, gate]);
 
   const reload = React.useCallback(() => {
     setState({ kind: "loading" });
@@ -87,10 +100,11 @@ export function useResource<T>(
   }, []);
 
   // Silent refetch: re-runs the fetcher WITHOUT flipping to "loading", so the
-  // current data stays on screen (used for live SSE-driven refreshes).
+  // current data stays on screen (used for live SSE-driven refreshes). During a load it
+  // waits for it and runs once, however many times it is asked.
   const refresh = React.useCallback(() => {
-    setNonce((n) => n + 1);
-  }, []);
+    if (gate.request()) setNonce((n) => n + 1);
+  }, [gate]);
 
   return { state: effectiveState, reload, refresh };
 }

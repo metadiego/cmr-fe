@@ -39,7 +39,7 @@ export function ServiceBoardViewer({
   const [serviceEhrGate, setServiceEhrGate] = React.useState<EhrGateCtx | null>(null);
 
   const data = usePatientDay(open ? centro : undefined, fecha);
-  const boardsBySlug = useServiceBoards(open ? centro : undefined, fecha, open ? [servicio.slug] : [], data.refreshTick);
+  const boardsBySlug = useServiceBoards(open ? centro : undefined, fecha, open ? [servicio.slug] : [], data.refreshTick, null);
   const board = boardsBySlug[servicio.slug];
   const sessionIds = React.useMemo(() => (board?.rows ?? []).map((r) => r.id), [board]);
 
