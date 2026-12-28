@@ -133,6 +133,9 @@ export const NAV_MANIFEST: NavEntry[] = [
   // BE slug "callcenter" (cmr-be #717, handoff-callcenter-en-comunicaciones): its own `path` is the
   // pre-route-reorg "/comunicaciones/callcenter", which 404s today — this is the FE-owned fix.
   { clave: "callcenter", route: "/communications/callcenter", group: "communications", order: 2 },
+  // Switchboard forwarding control (cmr-be #981, handoff-control-desvio-central.md): BE-seeded clave
+  // "callcenter-switchboard", gated on callcenter.switchboard.manage (today only admin).
+  { clave: "callcenter-switchboard", route: "/communications/callcenter/switchboard", group: "communications", order: 3 },
   // Admin (top-level, decision #1)
   { clave: "admin", route: "/admin", group: "admin", order: 1 },
   // Configuration (+ staff decision #5, + audit)
