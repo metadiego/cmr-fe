@@ -11,22 +11,19 @@ import {
   getColumnasCatalogo,
   getColumnasEfectivas,
   setComposicionBulk,
-  personalizarColumna,
   type ColumnaCatalogo,
 } from "@/lib/api/tablero";
 import type { ColumnaEfectiva } from "@/lib/api/agenda-dia";
 import { toBlocks, moveBlock, flatten, normalize } from "@/lib/tablero/column-blocks";
 import { toastError } from "@/lib/api/errors";
 import { useResource } from "@/hooks/use-resource";
-import { useCan } from "@/hooks/use-can";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 
 // Generic column builder for ANY board (tablero key). Pick which columns show and
-// in what order. Board-level (needs tablero.config) → composición/bulk; otherwise
-// personalizes the user's own view. This is the "configure, not code" brick.
+// in what order, for everyone (composición/bulk; the page needs tablero.config). This is the "configure, not code" brick.
 export function TableroEditor({ tablero }: { tablero: string }) {
   const t = useTranslations("tableroEditor");
   const tc = useTranslations("common");
@@ -131,8 +128,6 @@ function Editor({
   const t = useTranslations("tableroEditor");
   const tc = useTranslations("common");
   const tRoot = useTranslations();
-  const { can } = useCan();
-  const boardMode = can("tablero.config"); // else: personalize own view
   const [rows, setRows] = React.useState<Row[]>(() => buildRows(catalog, efectivas));
   const [saving, setSaving] = React.useState(false);
 
@@ -150,18 +145,10 @@ function Editor({
   async function save() {
     setSaving(true);
     try {
-      if (boardMode) {
-        await setComposicionBulk(
-          tablero,
-          rows.map((r, i) => ({ columnId: r.columnaId, sortOrder: i, visible: r.visible, pinned: r.fijo, active: true })),
-        );
-      } else {
-        await Promise.all(
-          rows.map((r, i) =>
-            personalizarColumna({ boardSlug: tablero, columnId: r.columnaId, visible: r.visible, sortOrder: i, pinned: r.fijo }),
-          ),
-        );
-      }
+      await setComposicionBulk(
+        tablero,
+        rows.map((r, i) => ({ columnId: r.columnaId, sortOrder: i, visible: r.visible, pinned: r.fijo, active: true })),
+      );
       toast.success(t("saved"));
       onSaved();
     } catch (err) {
@@ -174,7 +161,7 @@ function Editor({
   return (
     <div className="space-y-4">
       <p className="text-xs text-muted-foreground">
-        {boardMode ? t("boardMode") : t("personalMode")}
+        {t("boardMode")}
       </p>
 
       <ul className="space-y-2">

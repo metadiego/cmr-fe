@@ -21,22 +21,12 @@ import { useIsDark } from "@/hooks/use-is-dark";
 // (no hay CSS var para eso; ver BackgroundPicker más abajo para su preview inline propia) pero
 // imageUrl SÍ escribe --app-bg-image aquí igual que el color — con LIMPIEZA explícita al desmontar o
 // al cambiar `value`, para que quitar el fondo (o cambiarlo) no deje una var vieja pegada en <html>.
-// `disabled` apaga TODO el editor de una vez — el bloqueo del centro es de la capa entera, no campo
-// por campo (handoff apariencia-personal-restaurar-y-bloqueo-de-centro).
 export function ThemeEditor({
   value,
   onChange,
-  disabled,
-  wide,
 }: {
   value: ThemeConfig;
   onChange: (next: ThemeConfig) => void;
-  disabled?: boolean;
-  // Side by side instead of stacked: only when the container is ACTUALLY full width (today, just
-  // Sistema in Configuración → Apariencia). The other callers (personal appearance, admin theme
-  // settings, overrides) sit inside a narrow card or a 2-column dialog grid already — stacking there
-  // is correct, not a fallback. Owner, 04-dic-2026: stacked color + background wasted the row.
-  wide?: boolean;
 }) {
   const t = useTranslations("appearance");
   const isDark = useIsDark();
@@ -72,7 +62,7 @@ export function ThemeEditor({
   const pick = (primary: string) => onChange({ ...value, colors: { primary } });
 
   return (
-    <div className={wide ? "grid gap-x-10 gap-y-6 lg:grid-cols-2" : "space-y-6"}>
+    <div className="grid gap-x-10 gap-y-6 lg:grid-cols-2">
       <div className="space-y-2.5">
         <Label>{t("brandColor")}</Label>
         <div className="flex flex-wrap gap-2.5">
@@ -82,12 +72,11 @@ export function ThemeEditor({
               <button
                 key={b.key}
                 type="button"
-                disabled={disabled}
                 onClick={() => pick(b.primary)}
                 aria-pressed={selected}
                 title={t(`brand_${b.key}`)}
                 className={cn(
-                  "grid size-9 place-items-center rounded-full ring-1 ring-foreground/15 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
+                  "grid size-9 place-items-center rounded-full ring-1 ring-foreground/15 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   selected && "ring-2 ring-ring ring-offset-2 ring-offset-background",
                 )}
                 style={{ background: b.primary }}
@@ -106,7 +95,7 @@ export function ThemeEditor({
         <p className="text-xs text-muted-foreground">{t("brandHint")}</p>
       </div>
 
-      <BackgroundPicker value={value} onChange={onChange} disabled={disabled} />
+      <BackgroundPicker value={value} onChange={onChange} />
     </div>
   );
 }
@@ -118,11 +107,9 @@ export function ThemeEditor({
 function BackgroundPicker({
   value,
   onChange,
-  disabled,
 }: {
   value: ThemeConfig;
   onChange: (next: ThemeConfig) => void;
-  disabled?: boolean;
 }) {
   const t = useTranslations("appearance");
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -162,11 +149,10 @@ function BackgroundPicker({
           <button
             key={k}
             type="button"
-            disabled={disabled}
             onClick={() => setKind(k)}
             aria-pressed={kind === k}
             className={cn(
-              "inline-flex items-center gap-1.5 px-3 py-1.5 text-sm first:rounded-l-md last:rounded-r-md disabled:pointer-events-none disabled:opacity-40",
+              "inline-flex items-center gap-1.5 px-3 py-1.5 text-sm first:rounded-l-md last:rounded-r-md",
               kind === k ? "bg-primary text-primary-foreground" : "hover:bg-muted",
             )}
           >
@@ -184,19 +170,17 @@ function BackgroundPicker({
             // eslint-disable-next-line @next/next/no-img-element -- external Supabase Storage URL, no static import
             <img src={url} alt="" className="aspect-video w-full object-cover" />
           )}
-          {!disabled && (
-            <Button
-              type="button"
-              size="icon"
-              variant="secondary"
-              className="absolute right-1.5 top-1.5 size-7"
-              onClick={quitar}
-              aria-label={t("backgroundRemove")}
-              title={t("backgroundRemove")}
-            >
-              <HugeiconsIcon icon={Delete02Icon} className="size-4" />
-            </Button>
-          )}
+          <Button
+            type="button"
+            size="icon"
+            variant="secondary"
+            className="absolute right-1.5 top-1.5 size-7"
+            onClick={quitar}
+            aria-label={t("backgroundRemove")}
+            title={t("backgroundRemove")}
+          >
+            <HugeiconsIcon icon={Delete02Icon} className="size-4" />
+          </Button>
         </div>
       ) : (
         <p className="text-xs text-muted-foreground">{t("backgroundEmpty")}</p>
@@ -209,13 +193,13 @@ function BackgroundPicker({
           accept={kind === "video" ? "video/mp4,video/webm" : "image/*"}
           className="hidden"
           onChange={onFile}
-          disabled={disabled || busy}
+          disabled={busy}
         />
         <Button
           type="button"
           variant="outline"
           size="sm"
-          disabled={disabled || busy}
+          disabled={busy}
           onClick={() => inputRef.current?.click()}
         >
           {busy ? t("uploading") : t("backgroundUpload")}

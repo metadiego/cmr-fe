@@ -8,7 +8,6 @@ import { toast } from "sonner";
 
 import type { CitaFila } from "@/lib/api/agenda-dia";
 import { facturarCita, nuevaFacturaAdicional } from "@/lib/api/facturas";
-import { saveCallOrigin } from "@/lib/scheduling/call-origin";
 import { useCan } from "@/hooks/use-can";
 import { useSubmit } from "@/components/kit/use-submit";
 import {
@@ -54,15 +53,11 @@ export function AccionesModal({
   actions,
   fila,
   centroId,
-  saveOrigin,
   volverHref,
 }: {
   actions: AccionItem[];
   fila: CitaFila;
   centroId?: string;
-  /** True on the call-center bridge day view: remembers this URL so the ficha can jump straight
-   * back to the call mid-visit, instead of the agent hunting for the date/center again. */
-  saveOrigin?: boolean;
   /** Override explícito de a dónde volver (p. ej. Frontdesk manda su propio slug de pestaña, que no
    * vive en la URL). Sin esto, se usa la URL ACTUAL (pathname+query) de quien invocó: "devolver a
    * quien llamó", no un destino fijo — este mismo modal se abre desde la ficha del paciente, la
@@ -138,7 +133,6 @@ export function AccionesModal({
                   key={a.key}
                   href={resolve(a.href, fila)}
                   onClick={() => {
-                    if (saveOrigin) saveCallOrigin(window.location.pathname + window.location.search);
                     setOpen(false);
                   }}
                   className={cls}

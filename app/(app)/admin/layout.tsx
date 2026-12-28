@@ -6,7 +6,6 @@ import { useMe, isAdmin } from "@/hooks/use-me";
 import { StaffPanel } from "@/app/(app)/configuration/staff/page";
 import { CentersList } from "@/components/admin/centers-list";
 import { PendingProfiles } from "@/components/admin/pending-profiles";
-import { ThemeSettings } from "@/components/admin/theme-settings";
 import { RbacSettings } from "@/components/admin/rbac-settings";
 import { PermisosCatalogo } from "@/components/admin/permisos-catalogo";
 import { MenuAdmin } from "@/components/admin/menu-admin";
@@ -19,7 +18,7 @@ import { ADMIN_TABS } from "@/lib/nav/tab-routes";
 
 // ADMINISTRATION tabs (users/roles/permissions/menu…): only an admin sees them. Staff is seen with the
 // staff permission (the menu already gates the entry), so a manager reaches their record the same way.
-const TABS_ADMIN = new Set<string>(["roles", "permissions", "role-editor", "pending", "centers", "theme", "menu", "api-keys"]);
+const TABS_ADMIN = new Set<string>(["roles", "permissions", "role-editor", "pending", "centers", "menu", "api-keys"]);
 
 // "Staff and access": one page instead of Administration + Staff behind two doors (handoff
 // personal-y-accesos-una-sola-pagina). Staff comes FIRST (the person exists before their access) and
@@ -56,7 +55,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           {admin && <TabsTrigger value="role-editor">{t("tabs.editorRol")}</TabsTrigger>}
           {admin && <TabsTrigger value="pending">{t("tabs.pending")}</TabsTrigger>}
           {admin && <TabsTrigger value="centers">{t("tabs.centers")}</TabsTrigger>}
-          {admin && <TabsTrigger value="theme">{t("tabs.theme")}</TabsTrigger>}
           {admin && <TabsTrigger value="menu">{t("tabs.menu")}</TabsTrigger>}
           {admin && <TabsTrigger value="api-keys">{t("tabs.apiKeys")}</TabsTrigger>}
         </TabsList>
@@ -72,7 +70,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <TabsContent value="role-editor" className="mt-4"><EditorRolUnificado /></TabsContent>
             <TabsContent value="pending" className="mt-4"><PendingProfiles /></TabsContent>
             <TabsContent value="centers" className="mt-4"><CentersList /></TabsContent>
-            <TabsContent value="theme" className="mt-4"><ThemeSettings /></TabsContent>
             <TabsContent value="menu" className="mt-4"><MenuAdmin /></TabsContent>
             <TabsContent value="api-keys" className="mt-4"><ApiKeysAdmin /></TabsContent>
           </>

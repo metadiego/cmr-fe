@@ -38,7 +38,6 @@ import { boardKind, storedStatus } from "@/lib/lifecycle/board-catalogue";
 import { kpiChips } from "@/lib/board/kpi-chips";
 import { AccionesModal, type AccionItem } from "@/components/tablero/acciones-modal";
 import { BoardAppointmentModal } from "@/components/tablero/board-appointment-modal";
-import { readDensity, type Density } from "@/hooks/use-board-prefs";
 import { coincide } from "@/lib/frontdesk/search";
 import { useCan } from "@/hooks/use-can";
 import { Button } from "@/components/ui/button";
@@ -129,14 +128,6 @@ export function GenericBoard({
     };
   }, [def, tablero, centroId]);
 
-  // View density: read-only here (set in Settings › Tableros, persisted per user).
-  // Read the persisted value AFTER mount to avoid an SSR/localStorage hydration
-  // mismatch — the correct place for a one-time read from an external store.
-  const [density, setDensity] = React.useState<Density>("comodo");
-  React.useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of persisted pref
-    setDensity(readDensity(tablero));
-  }, [tablero]);
   // KPI filter: click a card to filter rows by estado.
   const [estadoFiltro, setEstadoFiltro] = React.useState<string>("");
   // `initialEstado` (preferencia de la persona) fija la SELECCIÓN inicial una sola vez, al llegar el dato
@@ -258,7 +249,7 @@ export function GenericBoard({
       {loading && filasRes.state.kind !== "fail" && (
         <>
           <KpiTilesSkeleton allLabel={t("all")} />
-          <TableroDinamico columnas={def?.columns ?? []} filas={[]} loading density={density} />
+          <TableroDinamico columnas={def?.columns ?? []} filas={[]} loading />
         </>
       )}
       {filasRes.state.kind === "fail" && (
@@ -332,7 +323,6 @@ export function GenericBoard({
           transiciones={def.transitions}
           kind={kind}
           estados={def.statuses.map((e) => ({ clave: e.slug, orden: e.sortOrder, color: e.color, group: e.group }))}
-          density={density}
           emptyLabel={t("empty")}
           renderAccion={(fila, col) => {
             // Decide por LA COLUMNA (su render), no por el binding: una columna accion con `actions`

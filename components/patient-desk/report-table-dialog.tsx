@@ -25,7 +25,7 @@ const REPORT_LOGO = "/img/logo_cmr.png"
 
 /**
  * The shared shell of every patient-desk "day summary" report: letterhead, a column-picker dropdown
- * backed by the viewer's preferences, per-column filters, the table itself, an optional footer-totals
+ * kept only while the dialog is open, per-column filters, the table itself, an optional footer-totals
  * row, and the Imprimir/CSV/Email bar — all generic over the row shape `R` and the column set `C`.
  * The day summary by service (cmr-be #632) and the one by doctor (cmr-be #637) both render through
  * THIS component; neither keeps its own copy, per the owner's "reutilizarlo, no copiarlo". Anything

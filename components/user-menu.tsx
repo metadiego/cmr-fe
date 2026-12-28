@@ -24,6 +24,8 @@ import { useCan } from "@/hooks/use-can";
 import { useMenu } from "@/hooks/use-menu";
 import { routeForClave } from "@/lib/nav/manifest";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { AvatarUploader } from "@/components/media/avatar-uploader";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tooltip } from "@/components/ui/tooltip";
 import {
   DropdownMenu,
@@ -55,6 +57,7 @@ export function UserMenu() {
   const { theme, setTheme } = useTheme();
 
   const [signingOut, setSigningOut] = React.useState(false);
+  const [photoOpen, setPhotoOpen] = React.useState(false);
   async function signOut() {
     setSigningOut(true);
     await signOutAndLog();
@@ -110,104 +113,110 @@ export function UserMenu() {
   }
 
   return (
-    <DropdownMenu>
-      <Tooltip content={displayName}>
-        <DropdownMenuTrigger
-          aria-label={displayName}
-          className="rounded-full outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <Avatar className="size-8">
-            {session.avatarUrl ? <AvatarImage src={session.avatarUrl} alt="" /> : null}
-            <AvatarFallback className="text-xs">{initials}</AvatarFallback>
-          </Avatar>
-        </DropdownMenuTrigger>
-      </Tooltip>
+    <>
+      <DropdownMenu>
+        <Tooltip content={displayName}>
+          <DropdownMenuTrigger
+            aria-label={displayName}
+            className="rounded-full outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Avatar className="size-8">
+              {session.avatarUrl ? <AvatarImage src={session.avatarUrl} alt="" /> : null}
+              <AvatarFallback className="text-xs">{initials}</AvatarFallback>
+            </Avatar>
+          </DropdownMenuTrigger>
+        </Tooltip>
 
-      <DropdownMenuContent align="end" className="w-64">
-        <DropdownMenuLabel className="flex flex-col gap-0.5">
-          <span className="truncate text-sm font-medium">{displayName}</span>
-          {email ? (
-            <span className="truncate text-xs font-normal text-muted-foreground">{email}</span>
-          ) : null}
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
+        <DropdownMenuContent align="end" className="w-64">
+          <DropdownMenuLabel className="flex flex-col gap-0.5">
+            <span className="truncate text-sm font-medium">{displayName}</span>
+            {email ? (
+              <span className="truncate text-xs font-normal text-muted-foreground">{email}</span>
+            ) : null}
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
 
-        {/* Idioma */}
-        <DropdownMenuLabel className="text-xs text-muted-foreground">
-          {t("language")}
-        </DropdownMenuLabel>
-        <DropdownMenuRadioGroup value={locale} onValueChange={changeLocale}>
-          {idiomas.map((l) => (
-            <DropdownMenuRadioItem key={l} value={l}>
-              {tRoot.has(`userMenu.lang_${l}`) ? t(`lang_${l}`) : l.toUpperCase()}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-        <DropdownMenuSeparator />
+          {/* Idioma */}
+          <DropdownMenuLabel className="text-xs text-muted-foreground">
+            {t("language")}
+          </DropdownMenuLabel>
+          <DropdownMenuRadioGroup value={locale} onValueChange={changeLocale}>
+            {idiomas.map((l) => (
+              <DropdownMenuRadioItem key={l} value={l}>
+                {tRoot.has(`userMenu.lang_${l}`) ? t(`lang_${l}`) : l.toUpperCase()}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+          <DropdownMenuSeparator />
 
-        {/* Tema — Claro/Oscuro, mismo patrón de radio group que el idioma. Elección explícita, no
-            enableSystem: cambiar de tema solo porque el SO del usuario está en oscuro sería
-            sorpresivo. Owner's request, 2026-09-24. */}
-        <DropdownMenuLabel className="text-xs text-muted-foreground">
-          {t("theme")}
-        </DropdownMenuLabel>
-        <DropdownMenuRadioGroup value={theme ?? "light"} onValueChange={changeTheme}>
-          <DropdownMenuRadioItem value="light">{t("themeLight")}</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="dark">{t("themeDark")}</DropdownMenuRadioItem>
-        </DropdownMenuRadioGroup>
-        <DropdownMenuSeparator />
+          {/* Tema — Claro/Oscuro, mismo patrón de radio group que el idioma. Elección explícita, no
+              enableSystem: cambiar de tema solo porque el SO del usuario está en oscuro sería
+              sorpresivo. Owner's request, 2026-09-24. */}
+          <DropdownMenuLabel className="text-xs text-muted-foreground">
+            {t("theme")}
+          </DropdownMenuLabel>
+          <DropdownMenuRadioGroup value={theme ?? "light"} onValueChange={changeTheme}>
+            <DropdownMenuRadioItem value="light">{t("themeLight")}</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="dark">{t("themeDark")}</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+          <DropdownMenuSeparator />
 
-        {/* Ajustes de la app (rutas reales existentes) */}
-        <DropdownMenuGroup>
-          {/* «Configuración de la app» solo a quien tenga algo que configurar: el BE ya filtra el grupo
-              g-configuracion por permiso en /me/menu (sus hijos son /configuracion/*). Si no le llega
-              ninguna sección, no hay nada que abrir — y ahí dentro está la apariencia CORPORATIVA, que
-              pisa la personal, así que no es de cualquiera. Derivado del menú, no de un permiso fijo:
-              conceder una sola sección hace aparecer el ítem solo. Handoff configuracion-delicada-solo-admin. */}
-          {puedeConfigurar && (
-            <DropdownMenuItem asChild>
-              <Link href="/configuration">
-                <HugeiconsIcon icon={Settings02Icon} className="size-4" />
-                {t("appSettings")}
-              </Link>
-            </DropdownMenuItem>
-          )}
-          {/* Módulos de tablero = administración de tableros: solo quien los administra. Un call-center
-              que solo hace Citas no debe verlo. */}
-          {can("tablero.admin") && (
-            <DropdownMenuItem asChild>
-              <Link href="/configuration/board-modules">
-                <HugeiconsIcon icon={DashboardSquare01Icon} className="size-4" />
-                {t("boardModules")}
-              </Link>
-            </DropdownMenuItem>
-          )}
-          {/* MI apariencia: colores, radio y fondo propios (capa `usuario` de preferencias). La tiene
-              cualquier usuario y cualquier rol —incluido el administrador, que también quiere sus
-              colores—; la corporativa (sistema, centro y overrides) vive en Configuración.
-              See docs/specs/apariencia-personal-en-el-avatar-y-corporativa-en-configuracion.md */}
-          <DropdownMenuItem asChild>
-            <Link href="/configuration/preferences/appearance">
+          {/* Ajustes de la app (rutas reales existentes) */}
+          <DropdownMenuGroup>
+            {/* «Configuración de la app» solo a quien tenga algo que configurar: el BE ya filtra el grupo
+                g-configuracion por permiso en /me/menu (sus hijos son /configuracion/*). Si no le llega
+                ninguna sección, no hay nada que abrir. Derivado del menú, no de un permiso fijo:
+                conceder una sola sección hace aparecer el ítem solo. Handoff configuracion-delicada-solo-admin. */}
+            {puedeConfigurar && (
+              <DropdownMenuItem asChild>
+                <Link href="/configuration">
+                  <HugeiconsIcon icon={Settings02Icon} className="size-4" />
+                  {t("appSettings")}
+                </Link>
+              </DropdownMenuItem>
+            )}
+            {/* Módulos de tablero = administración de tableros: solo quien los administra. Un call-center
+                que solo hace Citas no debe verlo. */}
+            {can("tablero.admin") && (
+              <DropdownMenuItem asChild>
+                <Link href="/configuration/board-modules">
+                  <HugeiconsIcon icon={DashboardSquare01Icon} className="size-4" />
+                  {t("boardModules")}
+                </Link>
+              </DropdownMenuItem>
+            )}
+            {/* The photo is the person's own; colors and background are the whole app's, set by an admin in
+                Configuration. See docs/specs/app-wide-look.md */}
+            <DropdownMenuItem onSelect={() => setPhotoOpen(true)}>
               <HugeiconsIcon icon={UserCircleIcon} className="size-4" />
-              {t("myAppearance")}
-            </Link>
-          </DropdownMenuItem>
-          {/* Cambiar la propia contraseña sin depender del admin: antes solo se llegaba a /change-password
-              cuando el sistema forzaba el cambio. Handoff configuracion-y-cambiar-clave. */}
-          <DropdownMenuItem asChild>
-            <Link href="/change-password">
-              <HugeiconsIcon icon={SquareLock02Icon} className="size-4" />
-              {t("changePassword")}
-            </Link>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
+              {t("profilePhoto")}
+            </DropdownMenuItem>
+            {/* Cambiar la propia contraseña sin depender del admin: antes solo se llegaba a /change-password
+                cuando el sistema forzaba el cambio. Handoff configuracion-y-cambiar-clave. */}
+            <DropdownMenuItem asChild>
+              <Link href="/change-password">
+                <HugeiconsIcon icon={SquareLock02Icon} className="size-4" />
+                {t("changePassword")}
+              </Link>
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
+          <DropdownMenuSeparator />
 
-        <DropdownMenuItem onSelect={signOut} disabled={signingOut}>
-          <HugeiconsIcon icon={Logout03Icon} className="size-4" />
-          {signingOut ? t("signingOut") : t("signOut")}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          <DropdownMenuItem onSelect={signOut} disabled={signingOut}>
+            <HugeiconsIcon icon={Logout03Icon} className="size-4" />
+            {signingOut ? t("signingOut") : t("signOut")}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <Dialog open={photoOpen} onOpenChange={setPhotoOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t("profilePhoto")}</DialogTitle>
+            <DialogDescription>{t("profilePhotoHint")}</DialogDescription>
+          </DialogHeader>
+          <AvatarUploader />
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
