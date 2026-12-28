@@ -33,7 +33,7 @@ test("an empty page is missing, not invalid", () => {
 
 test("changing an issue into a feature does not send how bad it was", () => {
   const f = { ...emptyReport(""), type: "feature" as const, severity: "blocking" as const, description: " Excel " };
-  assert.deepEqual(toPayload(f), { type: "feature", urgent: false, description: "Excel" });
+  assert.deepEqual(toPayload(f), { type: "feature", description: "Excel" });
 });
 
 test("the list asks only for the filters in use", () => {

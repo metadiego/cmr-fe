@@ -17,7 +17,6 @@ export interface IssueReport {
   number: number;
   type: ReportType;
   severity: ReportSeverity | null;
-  urgent: boolean;
   description: string;
   pageUrl: string | null;
   status: ReportStatus;
@@ -47,7 +46,6 @@ export interface IssueReportChanges {
   assignedToId?: string | null;
   type?: ReportType;
   severity?: ReportSeverity;
-  urgent?: boolean;
 }
 
 /** Sent with the active center: it is recorded on the report. */

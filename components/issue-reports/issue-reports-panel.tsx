@@ -49,13 +49,7 @@ export function IssueReportsPanel() {
     {
       key: "severity",
       header: t("severity"),
-      cell: (r) => (
-        <div className="flex flex-wrap items-center gap-1.5">
-          {r.severity && <span>{t(`severities.${r.severity}`)}</span>}
-          {r.urgent && <Badge variant="destructive">{t("urgentTag")}</Badge>}
-          {!r.severity && !r.urgent && <span className="text-muted-foreground">—</span>}
-        </div>
-      ),
+      cell: (r) => (r.severity ? t(`severities.${r.severity}`) : "—"),
     },
     {
       key: "description",

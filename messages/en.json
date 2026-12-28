@@ -9933,8 +9933,6 @@
       "slows": "It slows me down",
       "minor": "Minor"
     },
-    "urgent": "It is urgent",
-    "urgentTag": "Urgent",
     "describe": {
       "issue": {
         "label": "What issue are you having",

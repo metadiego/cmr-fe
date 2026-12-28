@@ -24,7 +24,6 @@ import { useResource } from "@/hooks/use-resource";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Field } from "@/components/kit/field";
 import { ErrorState, LoadingPanel } from "@/components/kit/panel";
@@ -162,15 +161,6 @@ function ReportBody({
             />
           </Field>
         )}
-        <label htmlFor="report-is-urgent" className="flex items-center gap-3 text-sm sm:col-span-2">
-          <Switch
-            id="report-is-urgent"
-            checked={report.urgent}
-            disabled={change.submitting}
-            onCheckedChange={(urgent) => change.submit({ urgent })}
-          />
-          {t("urgentTag")}
-        </label>
       </section>
 
       <section className="space-y-3">

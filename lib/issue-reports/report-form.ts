@@ -16,7 +16,6 @@ export const REPORT_URL_MAX = 2000;
 export interface ReportForm {
   type: ReportType;
   severity: ReportSeverity | "";
-  urgent: boolean;
   description: string;
   pageUrl: string;
 }
@@ -24,7 +23,6 @@ export interface ReportForm {
 export interface NewReport {
   type: ReportType;
   severity?: ReportSeverity;
-  urgent: boolean;
   description: string;
   pageUrl?: string;
 }
@@ -32,7 +30,6 @@ export interface NewReport {
 export const emptyReport = (pageUrl: string): ReportForm => ({
   type: "issue",
   severity: "",
-  urgent: false,
   description: "",
   pageUrl,
 });
@@ -68,7 +65,6 @@ export function toPayload(f: ReportForm): NewReport {
   return {
     type: f.type,
     ...(f.type === "issue" && f.severity ? { severity: f.severity } : {}),
-    urgent: f.urgent,
     description: f.description.trim(),
     ...(pageUrl ? { pageUrl } : {}),
   };
