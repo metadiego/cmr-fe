@@ -19,13 +19,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Field, FormDialog } from "@/components/kit/form-dialog";
 import { RequiredLegend } from "@/components/kit/required-mark";
-import { SegmentedControl } from "@/components/kit/segmented-control";
 import { useDialogForm } from "@/components/kit/use-dialog-form";
 import { useSubmit } from "@/components/kit/use-submit";
-
-// On a phone the options stack: side by side their labels would be cut off.
-const OPTIONS =
-  "h-10 max-sm:h-auto max-sm:flex-col max-sm:[&>button]:min-h-10 sm:[&>button>span]:justify-center";
+import { ChoiceButtons } from "./choice-buttons";
 
 // One field per line, top to bottom, no columns (owner, 28-dec-2026).
 // «Report a problem»: opened from the bug button at the foot of the sidebar, on any screen. The page is
@@ -66,9 +62,8 @@ export function ReportIssueDialog({ open, onOpenChange }: { open: boolean; onOpe
     >
       <RequiredLegend className="block text-xs text-muted-foreground" />
       <Field label={t("type")} required>
-        <SegmentedControl
+        <ChoiceButtons
           ariaLabel={t("type")}
-          className={OPTIONS}
           options={REPORT_TYPES.map((v) => ({ value: v, label: t(`types.${v}`) }))}
           value={form.type}
           onChange={(type) => update({ type })}
@@ -76,9 +71,8 @@ export function ReportIssueDialog({ open, onOpenChange }: { open: boolean; onOpe
       </Field>
       {issue && (
         <Field label={t("severity")} required>
-          <SegmentedControl
+          <ChoiceButtons
             ariaLabel={t("severity")}
-            className={OPTIONS}
             options={REPORT_SEVERITIES.map((v) => ({ value: v, label: t(`severities.${v}`) }))}
             value={form.severity}
             onChange={(severity) => update({ severity })}
