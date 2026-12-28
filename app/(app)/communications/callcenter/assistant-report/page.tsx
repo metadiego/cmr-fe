@@ -32,11 +32,14 @@ export default function AssistantDailyReportPage() {
   const { can, ready } = useCan();
   const canSee = can("callcenter.missed.assign");
 
-  // No explicit day picked yet: the BE's own "yesterday" default decides it. Once a report loads, its
-  // own `day`/`timeZone` become the source of truth for the stepper and all further prev/next picks —
-  // same "derive, don't sync" pattern as the switchboard screen's pbx selection.
+  // `day` is REQUIRED by the BE contract (a bare GET with none answers 400 VALIDATION_ERROR) — no
+  // explicit pick yet defaults to today in the CLINIC's own timezone, never the BE's own default and
+  // never `toISOString()` (UTC drifts a day late after 8pm AST, same trap documented on `todayPR()`
+  // itself). Once a report loads, its own `day`/`timeZone` become the source of truth for the stepper
+  // and all further prev/next picks — same "derive, don't sync" pattern as the switchboard screen's
+  // pbx selection.
   const [dayOverride, setDayOverride] = React.useState<string | null>(null);
-  const { state } = useResource(() => getAssistantDailyReport(dayOverride ?? undefined), [dayOverride]);
+  const { state } = useResource(() => getAssistantDailyReport(dayOverride ?? todayPR()), [dayOverride]);
   const data = state.kind === "ok" ? state.data : null;
   const effectiveDay = dayOverride ?? data?.day ?? todayPR();
 
