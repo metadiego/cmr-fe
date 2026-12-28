@@ -10016,6 +10016,9 @@
     "addComment": "Comment",
     "notFound": "That report no longer exists.",
     "severityRequired": "An issue must say how bad it is.",
-    "notAssignable": "Only an administrator can be assigned."
+    "notAssignable": "Only an administrator can be assigned.",
+    "reportedAt": "Reported on",
+    "lastUpdate": "Last update",
+    "newComment": "New comment"
   }
 }

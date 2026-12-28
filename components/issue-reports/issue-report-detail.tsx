@@ -11,6 +11,7 @@ import {
   type IssueReportChanges,
   type IssueReportDetail as Report,
 } from "@/lib/api/issue-reports";
+import { lastActivity, newestFirst } from "@/lib/issue-reports/activity";
 import {
   isWebAddress,
   REPORT_SEVERITIES,
@@ -38,7 +39,6 @@ const NOBODY = "__nobody__"; // Radix Select takes no value=""
 export function IssueReportDetail({ id }: { id: string }) {
   const t = useTranslations("issueReports");
   const tAdmin = useTranslations("admin");
-  const format = useFormatter();
   const { state, refresh } = useResource(() => getIssueReport(id), [id]);
   const people = useResource(() => getIssueReportAssignees());
   const report = state.kind === "ok" ? state.data : null;
@@ -47,15 +47,7 @@ export function IssueReportDetail({ id }: { id: string }) {
   return (
     <PageContainer>
       <ShellCrumb label={title} parents={[{ label: tAdmin("tabs.reports"), href: "/admin/reports" }]} />
-      <PageHeader
-        title={title}
-        description={
-          report &&
-          [report.reportedByName, report.centerName, format.dateTime(new Date(report.createdAt), "dateAndTime")]
-            .filter(Boolean)
-            .join(" · ")
-        }
-      />
+      <PageHeader title={title} />
       {state.kind === "loading" && <LoadingPanel rows={6} />}
       {state.kind === "fail" && <ErrorState message={state.message} />}
       {report && (
@@ -98,14 +90,23 @@ function ReportBody({
   const changeType = (type: ReportType) =>
     change.submit(type === "issue" && !report.severity ? { type, severity: "minor" } : { type });
 
+  const when = (date: Date) => format.dateTime(date, "dateAndTime");
+  const facts: [string, React.ReactNode][] = [
+    [t("reportedBy"), report.reportedByName ?? "—"],
+    [t("center"), report.centerName ?? "—"],
+    [t("reportedAt"), when(new Date(report.createdAt))],
+    [t("lastUpdate"), when(lastActivity(report))],
+    [t("comments"), report.comments.length],
+  ];
+
   return (
     // Description and comments take the page; what an admin decides is a sidebar on the right. Below lg it is one
-    // column, with the sidebar between the two (hence the grid placement and not two nested columns). It reaches the bottom of
+    // column, with the sidebar after the description (hence the grid placement and not two nested columns). It reaches the bottom of
     // the window (a minimum: many comments make the page longer) and the comments take what the description leaves.
     <div
       ref={bodyRef}
       style={{ minHeight: fillHeight }}
-      className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr]"
+      className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_auto_1fr]"
     >
       <Panel title={t("description")}>
         <div className="space-y-2 px-5 py-4">
@@ -123,7 +124,7 @@ function ReportBody({
         </div>
       </Panel>
 
-      <Panel className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <Panel className="lg:col-start-2 lg:row-span-3 lg:row-start-1">
         <div className="grid gap-4 px-5 py-4 sm:max-lg:grid-cols-2">
           <Field label={t("status")} htmlFor="report-status">
             <Pick
@@ -164,26 +165,22 @@ function ReportBody({
             </Field>
           )}
         </div>
+        <dl className="grid gap-4 border-t px-5 py-4 text-sm sm:max-lg:grid-cols-2">
+          {facts.map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-xs text-muted-foreground">{label}</dt>
+              <dd className="mt-0.5 break-words tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </Panel>
 
-      <Panel title={t("comments")} className="flex flex-col lg:col-start-1">
-        <div className="flex flex-1 flex-col gap-3 px-5 py-4">
-          {report.comments.length === 0 && <p className="text-sm text-muted-foreground">{t("noComments")}</p>}
-          <ul className="space-y-3">
-            {report.comments.map((c) => (
-              <li key={c.id} className="rounded-lg border px-3 py-2">
-                <p className="text-xs text-muted-foreground tabular-nums">
-                  {c.authorName ?? "—"} · {format.dateTime(new Date(c.createdAt), "dateAndTime")}
-                </p>
-                <p className="mt-1 text-sm break-words whitespace-pre-wrap">{c.body}</p>
-              </li>
-            ))}
-          </ul>
+      <Panel title={t("newComment")} className="lg:col-start-1">
+        <div className="space-y-3 px-5 py-4">
           <Textarea
-            className="mt-auto min-h-24"
+            className="min-h-24"
             aria-label={t("writeComment")}
             placeholder={t("writeComment")}
-            rows={3}
             maxLength={REPORT_TEXT_MAX}
             value={comment}
             onChange={(e) => setComment(e.target.value)}
@@ -194,6 +191,23 @@ function ReportBody({
             </Button>
           </div>
         </div>
+      </Panel>
+
+      <Panel title={t("comments")} className="lg:col-start-1">
+        {report.comments.length === 0 ? (
+          <p className="px-5 py-4 text-sm text-muted-foreground">{t("noComments")}</p>
+        ) : (
+          <ul className="divide-y">
+            {newestFirst(report.comments).map((c) => (
+              <li key={c.id} className="px-5 py-3">
+                <p className="text-xs text-muted-foreground tabular-nums">
+                  {c.authorName ?? "—"} · {when(new Date(c.createdAt))}
+                </p>
+                <p className="mt-1 text-sm break-words whitespace-pre-wrap">{c.body}</p>
+              </li>
+            ))}
+          </ul>
+        )}
       </Panel>
     </div>
   );

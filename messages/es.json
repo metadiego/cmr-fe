@@ -10016,6 +10016,9 @@
     "addComment": "Comentar",
     "notFound": "Ese reporte ya no existe.",
     "severityRequired": "Un problema debe decir qué tan grave es.",
-    "notAssignable": "Solo se puede asignar a un administrador."
+    "notAssignable": "Solo se puede asignar a un administrador.",
+    "reportedAt": "Reportado el",
+    "lastUpdate": "Última actualización",
+    "newComment": "Nuevo comentario"
   }
 }
