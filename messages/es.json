@@ -2205,6 +2205,7 @@
     "serviceBalance": "Saldo de servicios",
     "callcenterCaptures": "Incorporaciones de operadora",
     "callcenterSwitchboard": "Desvío de la central",
+    "callcenterAssistantReport": "Marypili — informe diario",
     "inventoryCountReports": "Reportes de cuadre",
     "inventoryCountReportsSettings": "Configuración de reportes de cuadre",
     "reportIssue": "Reportar un problema"
@@ -8984,6 +8985,55 @@
         "linesEmpty": "Sin líneas todavía."
       }
     },
+    "assistantReport": {
+      "title": "Marypili — informe diario",
+      "help": "Las llamadas que atendió Marypili en el día elegido.",
+      "noPermission": "No tienes permiso para ver el informe diario.",
+      "kpiCalls": "Llamadas",
+      "kpiAnswered": "Atendidas",
+      "kpiBooked": "Agendadas",
+      "kpiTransferred": "Transferidas",
+      "kpiQuickHangups": "Colgaron rápido",
+      "kpiCalledBack": "Devueltas",
+      "kpiNoAnswerShare": "% sin contestar en horario",
+      "timeZoneNote": "Horario de {timeZone}",
+      "filterReason": "Motivo",
+      "filterResult": "Resultado",
+      "filterAll": "Todos",
+      "colTime": "Hora",
+      "colCaller": "Quién llamó",
+      "colLine": "Línea",
+      "colReason": "Motivo",
+      "colRang": "Sonó",
+      "colOperators": "En llamada / Libres",
+      "colTalked": "Habló",
+      "colResult": "Resultado",
+      "colSummary": "Resumen",
+      "colCalledBack": "Devuelta",
+      "calledBackAfter": "{name} a los {minutes} min",
+      "seeMore": "Ver más",
+      "whatCallerSaid": "Lo que dijo la persona",
+      "freeNote": "Libres = operadoras que ese día ya habían empezado y aún no terminaban, y no estaban en llamada. La central no guarda cuánto sonó cada extensión.",
+      "scheduleUnknownBanner": "La central aún no reportó su horario.",
+      "empty": "Sin llamadas ese día.",
+      "reason": {
+        "no_answer": "Nadie contestó (en horario)",
+        "off_hours": "Fuera de horario",
+        "holiday": "Feriado",
+        "direct": "Directa",
+        "schedule_unknown": "Horario sin reportar"
+      },
+      "result": {
+        "booked": "Agendó",
+        "rescheduled": "Reagendó",
+        "confirmed": "Confirmó",
+        "cancelled": "Canceló",
+        "transferred": "Transferida",
+        "quick_hangup": "Colgó rápido",
+        "info": "Información"
+      },
+      "invalid_day": "Día inválido"
+    },
     "supervision": {
       "title": "Supervisión de perdidas asignadas",
       "summaryRangeSameDay": "El {from}",
@@ -9262,6 +9312,19 @@
     "pbxHint": "ucm-bayamon, 3cx o vapi-marypili.",
     "defaultForPbx": "Línea por omisión de esta central",
     "defaultForPbxNeedsPbx": "Indica la central para marcarla como línea por omisión.",
+    "assistantReport": {
+      "title": "Informe diario de Marypili",
+      "help": "Correo diario con las llamadas que atendió Marypili. Apagado por defecto.",
+      "enabled": "Enviar el correo diario",
+      "recipients": "Destinatarios",
+      "recipientsHint": "Hasta 20 correos. Enter o coma para añadir uno.",
+      "sendAt": "Hora de envío",
+      "quickHangupSeconds": "Colgó rápido si habló menos de (seg)",
+      "quickHangupSecondsHint": "Entre 1 y 120 segundos.",
+      "quickHangupSecondsInvalid": "Pon un número entero entre 1 y 120.",
+      "recipientsInvalid": "Pon hasta 20 correos válidos.",
+      "saved": "Informe diario actualizado"
+    },
     "distribution": {
       "title": "Reparto de perdidas",
       "help": "Los números ya asignados no se mueven al cambiar un peso: usa \"Mover números\".",

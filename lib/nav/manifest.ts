@@ -136,6 +136,9 @@ export const NAV_MANIFEST: NavEntry[] = [
   // Switchboard forwarding control (cmr-be #981, handoff-control-desvio-central.md): BE-seeded clave
   // "callcenter-switchboard", gated on callcenter.switchboard.manage (today only admin).
   { clave: "callcenter-switchboard", route: "/communications/callcenter/switchboard", group: "communications", order: 3 },
+  // Marypili's daily call report (cmr-be #986, handoff-informe-diario-maripili.md): BE-seeded clave
+  // "callcenter-assistant-report", gated on callcenter.missed.assign (managers).
+  { clave: "callcenter-assistant-report", route: "/communications/callcenter/assistant-report", group: "communications", order: 4 },
   // Admin (top-level, decision #1)
   { clave: "admin", route: "/admin", group: "admin", order: 1 },
   // Configuration (+ staff decision #5, + audit)

@@ -1,0 +1,148 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { useTranslations, useFormatter } from "next-intl";
+
+import type { AssistantReportCall } from "@/lib/api/callcenter-assistant-report";
+import {
+  ASSISTANT_REPORT_FILTER_ALL,
+  assistantReportMatchesFilter,
+} from "@/lib/comunicaciones/assistant-daily-report";
+import { channelLabelKey, formatLineNumber, formatMinSec, lineLabel } from "@/lib/comunicaciones/callcenter-dashboard";
+import { useCallcenterChannelLabels } from "@/hooks/use-callcenter-channel-labels";
+import { Panel, EmptyState, RecordTable, Th, Td } from "@/components/kit/panel";
+import { StatusBadge } from "@/components/kit/status-badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+
+// cmr-be PR #986, handoff-informe-diario-maripili.md: one row per call Marypili handled that day.
+// Client-side filters only (the day's whole call list is already in memory) — no extra round trip.
+export function AssistantReportTable({ calls }: { calls: readonly AssistantReportCall[] }) {
+  const t = useTranslations("callcenter.assistantReport");
+  const format = useFormatter();
+  const channelLabels = useCallcenterChannelLabels();
+  const [reasonFilter, setReasonFilter] = React.useState(ASSISTANT_REPORT_FILTER_ALL);
+  const [resultFilter, setResultFilter] = React.useState(ASSISTANT_REPORT_FILTER_ALL);
+
+  const reasons = Array.from(new Set(calls.map((c) => c.reason)));
+  const results = Array.from(new Set(calls.map((c) => c.result)));
+  const filtered = calls.filter((c) => assistantReportMatchesFilter(c, reasonFilter, resultFilter));
+
+  return (
+    <Panel
+      title={t("title")}
+      actions={
+        <div className="no-print flex flex-wrap items-center gap-2">
+          <Select value={reasonFilter} onValueChange={setReasonFilter}>
+            <SelectTrigger aria-label={t("filterReason")} className="h-8 w-auto">
+              <SelectValue placeholder={t("filterReason")} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ASSISTANT_REPORT_FILTER_ALL}>{t("filterReason")}: {t("filterAll")}</SelectItem>
+              {reasons.map((r) => (
+                <SelectItem key={r} value={r}>
+                  {t.has(`reason.${r}`) ? t(`reason.${r}`) : r}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select value={resultFilter} onValueChange={setResultFilter}>
+            <SelectTrigger aria-label={t("filterResult")} className="h-8 w-auto">
+              <SelectValue placeholder={t("filterResult")} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ASSISTANT_REPORT_FILTER_ALL}>{t("filterResult")}: {t("filterAll")}</SelectItem>
+              {results.map((r) => (
+                <SelectItem key={r} value={r}>
+                  {t.has(`result.${r}`) ? t(`result.${r}`) : r}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      }
+    >
+      {filtered.length === 0 ? (
+        <EmptyState>{t("empty")}</EmptyState>
+      ) : (
+        <RecordTable
+          head={
+            <>
+              <Th>{t("colTime")}</Th>
+              <Th>{t("colCaller")}</Th>
+              <Th>{t("colLine")}</Th>
+              <Th>{t("colReason")}</Th>
+              <Th right>{t("colRang")}</Th>
+              <Th>{t("colOperators")}</Th>
+              <Th right>{t("colTalked")}</Th>
+              <Th>{t("colResult")}</Th>
+              <Th>{t("colSummary")}</Th>
+              <Th>{t("colCalledBack")}</Th>
+            </>
+          }
+        >
+          {filtered.map((c) => (
+            <tr key={c.callId}>
+              <Td className="tabular-nums whitespace-nowrap">{format.dateTime(new Date(c.startedAt), "time")}</Td>
+              <Td>
+                <div className="font-medium tabular-nums">{formatLineNumber(c.callerNumber)}</div>
+                {c.patientId ? (
+                  <Link href={`/patients/${c.patientId}`} className="text-xs text-primary hover:underline">
+                    {c.patientName}
+                    {c.medicalRecordNumber ? ` #${c.medicalRecordNumber}` : ""}
+                  </Link>
+                ) : c.patientName ? (
+                  <div className="text-xs text-muted-foreground">{c.patientName}</div>
+                ) : null}
+              </Td>
+              <Td className="whitespace-nowrap">{lineLabel({ line: c.line, labelKey: channelLabelKey(c.channel, channelLabels) }, t.has, t)}</Td>
+              <Td><StatusBadge kind="assistantReportReason" value={c.reason} /></Td>
+              <Td className="text-right tabular-nums">{c.secondsBeforeAssistant}</Td>
+              <Td className="tabular-nums whitespace-nowrap">{c.operatorsOnCall} / {c.operatorsFree}</Td>
+              <Td className="text-right tabular-nums">{formatMinSec(c.talkSeconds)}</Td>
+              <Td><StatusBadge kind="assistantReportResult" value={c.result} /></Td>
+              <Td className="max-w-56">
+                {c.summary || c.callerSaid ? (
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button variant="link" size="sm" className="h-auto p-0 text-left font-normal">
+                        <span className="truncate">{c.summary || t("seeMore")}</span>
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-80 text-sm">
+                      {c.summary && <p>{c.summary}</p>}
+                      {c.callerSaid && (
+                        <div className="mt-2 border-t pt-2">
+                          <div className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t("whatCallerSaid")}</div>
+                          <p className="mt-1">{c.callerSaid}</p>
+                        </div>
+                      )}
+                    </PopoverContent>
+                  </Popover>
+                ) : (
+                  <span className="text-muted-foreground">—</span>
+                )}
+              </Td>
+              <Td className="whitespace-nowrap">
+                {c.calledBack ? (
+                  t("calledBackAfter", { name: c.calledBack.staffName, minutes: c.calledBack.minutesAfter })
+                ) : (
+                  <span className="text-muted-foreground">—</span>
+                )}
+              </Td>
+            </tr>
+          ))}
+        </RecordTable>
+      )}
+      <p className="border-t px-5 py-3 text-xs text-muted-foreground">{t("freeNote")}</p>
+    </Panel>
+  );
+}

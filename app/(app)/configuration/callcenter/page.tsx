@@ -33,6 +33,7 @@ import { missingFields } from "@/lib/forms/missing"
 import { useResource } from "@/hooks/use-resource"
 import { ConfigGuard } from "@/components/configuracion/config-guard"
 import { CallcenterMissedDistributionPanel } from "@/components/comunicaciones/callcenter/callcenter-missed-distribution-panel"
+import { AssistantReportSettingsPanel } from "@/components/comunicaciones/callcenter/assistant-report-settings"
 import { AppointmentTypesPanel } from "@/components/configuracion/appointment-types-panel"
 import {
   Panel,
@@ -70,6 +71,7 @@ export default function CallcenterConfigPage() {
         <PageHeader title={t("title")} description={t("help")} />
         <ChannelsPanel />
         <SettingsPanel />
+        <AssistantReportSettingsPanel />
         <CallcenterMissedDistributionPanel />
         <AppointmentTypesPanel />
       </PageContainer>

@@ -2205,6 +2205,7 @@
     "serviceBalance": "Service balance",
     "callcenterCaptures": "Operator captures",
     "callcenterSwitchboard": "Switchboard forwarding",
+    "callcenterAssistantReport": "Marypili — daily report",
     "inventoryCountReports": "Count reports",
     "inventoryCountReportsSettings": "Count report settings",
     "reportIssue": "Report a problem"
@@ -8984,6 +8985,55 @@
         "linesEmpty": "No lines yet."
       }
     },
+    "assistantReport": {
+      "title": "Marypili — daily report",
+      "help": "The calls Marypili handled on the chosen day.",
+      "noPermission": "You don't have permission to see the daily report.",
+      "kpiCalls": "Calls",
+      "kpiAnswered": "Answered",
+      "kpiBooked": "Booked",
+      "kpiTransferred": "Transferred",
+      "kpiQuickHangups": "Quick hang-ups",
+      "kpiCalledBack": "Called back",
+      "kpiNoAnswerShare": "% unanswered during office hours",
+      "timeZoneNote": "{timeZone} time",
+      "filterReason": "Reason",
+      "filterResult": "Result",
+      "filterAll": "All",
+      "colTime": "Time",
+      "colCaller": "Who called",
+      "colLine": "Line",
+      "colReason": "Reason",
+      "colRang": "Rang",
+      "colOperators": "On call / Free",
+      "colTalked": "Talked",
+      "colResult": "Result",
+      "colSummary": "Summary",
+      "colCalledBack": "Called back",
+      "calledBackAfter": "{name}, {minutes} min later",
+      "seeMore": "See more",
+      "whatCallerSaid": "What the caller said",
+      "freeNote": "Free = operators who had already started and hadn't finished that day, and weren't on a call. The switchboard doesn't keep how long each extension rang.",
+      "scheduleUnknownBanner": "The switchboard hasn't reported its hours yet.",
+      "empty": "No calls that day.",
+      "reason": {
+        "no_answer": "No answer (office hours)",
+        "off_hours": "Off hours",
+        "holiday": "Holiday",
+        "direct": "Direct",
+        "schedule_unknown": "Schedule unknown"
+      },
+      "result": {
+        "booked": "Booked",
+        "rescheduled": "Rescheduled",
+        "confirmed": "Confirmed",
+        "cancelled": "Cancelled",
+        "transferred": "Transferred",
+        "quick_hangup": "Quick hang-up",
+        "info": "Information"
+      },
+      "invalid_day": "Invalid day"
+    },
     "supervision": {
       "title": "Missed-assignment supervision",
       "summaryRangeSameDay": "On {from}",
@@ -9262,6 +9312,19 @@
     "pbxHint": "ucm-bayamon, 3cx, or vapi-marypili.",
     "defaultForPbx": "Default line for this central",
     "defaultForPbxNeedsPbx": "Set the central to mark this line as its default.",
+    "assistantReport": {
+      "title": "Marypili daily report",
+      "help": "A daily email with the calls Marypili handled. Off by default.",
+      "enabled": "Send the daily email",
+      "recipients": "Recipients",
+      "recipientsHint": "Up to 20 emails. Enter or comma to add one.",
+      "sendAt": "Send time",
+      "quickHangupSeconds": "Counts as a quick hang-up under (sec)",
+      "quickHangupSecondsHint": "Between 1 and 120 seconds.",
+      "quickHangupSecondsInvalid": "Enter a whole number between 1 and 120.",
+      "recipientsInvalid": "Enter up to 20 valid emails.",
+      "saved": "Daily report updated"
+    },
     "distribution": {
       "title": "Missed-call split",
       "help": "Numbers already assigned do not move when a weight changes: use \"Move numbers\".",

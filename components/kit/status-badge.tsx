@@ -101,6 +101,16 @@ const TONE: Record<string, Tone> = {
   // switchboard change queue (cmr-be #981): `pending`/`failed` already have a tone above; `taken`
   // (the office agent picked it up but hasn't finished yet) is its own in-between state.
   taken: "info",
+  // Marypili's daily report (cmr-be #986): a call's reason — `no_answer` is the one the report exists
+  // to surface, hence red; `booked`/`confirmed`/`cancelled`/`transferred`/`rescheduled` below are
+  // shared with the appointment-lifecycle/Marypili-outcome tones above (same meaning, reused on purpose).
+  no_answer: "destructive",
+  off_hours: "warning",
+  holiday: "info",
+  direct: "secondary",
+  schedule_unknown: "warning",
+  quick_hangup: "warning",
+  info: "secondary",
 };
 const LABEL_NS = {
   medicalStatus: "lifecycle.label.medical",
@@ -124,6 +134,8 @@ const LABEL_NS = {
   countReportLine: "inventory.countReport.lineStatus",
   issueReport: "issueReports.statuses",
   switchboardChange: "callcenter.switchboard.changeStatus",
+  assistantReportReason: "callcenter.assistantReport.reason",
+  assistantReportResult: "callcenter.assistantReport.result",
 } as const;
 
 export function StatusBadge({ kind, value }: { kind: keyof typeof LABEL_NS; value?: string | null }) {

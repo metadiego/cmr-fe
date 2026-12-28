@@ -217,12 +217,25 @@ export type CallcenterSettings = {
   alertCenterId: string | null;
   /** Minutes after a call within which the caller's new appointment counts as booked by it, 1..120, default 10. */
   bookingWindowMinutes: number;
+  /** Marypili's daily call-report email (cmr-be #986) — off by default. */
+  assistantDailyReport: {
+    enabled: boolean;
+    recipients: string[];
+    sendAt: string; // 'HH:MM'
+    quickHangupSeconds: number;
+  };
 };
 
 export type CallcenterSettingsPayload = Partial<
   Pick<
     CallcenterSettings,
-    "timeZone" | "hours" | "lagAlertMinutes" | "minCallsForRate" | "alertCenterId" | "bookingWindowMinutes"
+    | "timeZone"
+    | "hours"
+    | "lagAlertMinutes"
+    | "minCallsForRate"
+    | "alertCenterId"
+    | "bookingWindowMinutes"
+    | "assistantDailyReport"
   >
 >;
 

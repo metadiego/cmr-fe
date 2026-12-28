@@ -131,6 +131,15 @@ test("callcenter-switchboard resolves under communications, after callcenter", (
   assert.ok(orderForClave("callcenter-switchboard") > orderForClave("callcenter"));
 });
 
+test("callcenter-assistant-report resolves under communications, after callcenter-switchboard", () => {
+  assert.equal(
+    routeForClave("callcenter-assistant-report", "/SENTINEL_BE_PATH"),
+    "/communications/callcenter/assistant-report",
+  );
+  assert.equal(groupForClave("callcenter-assistant-report"), "communications");
+  assert.ok(orderForClave("callcenter-assistant-report") > orderForClave("callcenter-switchboard"));
+});
+
 test("unknown clave has no group and sorts last", () => {
   assert.equal(groupForClave("operaciones"), undefined);
   assert.equal(orderForClave("operaciones"), Number.MAX_SAFE_INTEGER);

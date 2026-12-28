@@ -36,6 +36,9 @@ export const NAV_MANIFEST: NavRoute[] = [
   // Control del desvío de la central (cmr-be #981, handoff-control-desvio-central.md): gated on
   // callcenter.switchboard.manage (today only admin) — an admin registers it from the menu editor.
   { path: "/communications/callcenter/switchboard", labelKey: "nav.callcenterSwitchboard" },
+  // Marypili's daily call report (cmr-be #986, handoff-informe-diario-maripili.md): gated on
+  // callcenter.missed.assign (managers) — an admin registers it from the menu editor.
+  { path: "/communications/callcenter/assistant-report", labelKey: "nav.callcenterAssistantReport" },
   // Facturación → Billing (route-reorg Phase 1)
   { path: "/billing/invoices", labelKey: "nav.facturacion" },
   { path: "/billing/invoices/new", labelKey: "nav.facturacion_general" },
