@@ -94,6 +94,10 @@ const TONE: Record<string, Tone> = {
   difference: "warning",
   unmapped: "destructive",
   not_compared: "secondary",
+  // reports about CMR itself (cmr-be docs/specs/issue-reports.md); done is already green above
+  new: "warning",
+  in_progress: "info",
+  wont_do: "secondary",
 };
 const LABEL_NS = {
   medicalStatus: "lifecycle.label.medical",
@@ -115,6 +119,7 @@ const LABEL_NS = {
   recipeStaff: "resources.setup.recipes.staff",
   countReport: "inventory.countReport.status",
   countReportLine: "inventory.countReport.lineStatus",
+  issueReport: "issueReports.statuses",
 } as const;
 
 export function StatusBadge({ kind, value }: { kind: keyof typeof LABEL_NS; value?: string | null }) {

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Stethoscope02Icon, ArrowRight01Icon, SidebarLeft01Icon } from "@hugeicons/core-free-icons";
+import { Bug01Icon, Stethoscope02Icon, ArrowRight01Icon, SidebarLeft01Icon } from "@hugeicons/core-free-icons";
 
 import { isActive } from "@/lib/nav";
 import { routeForClave } from "@/lib/nav/manifest";
@@ -65,14 +65,20 @@ const COLLAPSE_ANIM =
 // (buildNavGroups) y se testea ahí. El respaldo del esquema anterior:
 // docs/specs/backups/nav-manifest-y-buckets-respaldo-2026-09-03.md.
 
-export function AppSidebar({ onHoverChange }: { onHoverChange?: (hovering: boolean) => void }) {
+export function AppSidebar({
+  onHoverChange,
+  onReportIssue,
+}: {
+  onHoverChange?: (hovering: boolean) => void;
+  onReportIssue: () => void;
+}) {
   const pathname = usePathname();
   const tRoot = useTranslations();
   const t = useTranslations("nav");
   const menu = useMenu();
   const me = useMe();
   const { can } = useCan();
-  const { state: sidebarState, toggleSidebar, isMobile } = useSidebar();
+  const { state: sidebarState, toggleSidebar, isMobile, setOpenMobile } = useSidebar();
   const navOpen = useNavOpenState();
   // En modo icono (rail colapsado) forzamos abierto: si no, no habría destinos que
   // mostrar. En modo expandido respetamos la preferencia (por defecto cerrado).
@@ -323,6 +329,23 @@ export function AppSidebar({ onHoverChange }: { onHoverChange?: (hovering: boole
                 </p>
               ) : null}
             </div>
+            {/* «Report a problem», on every screen. Here and not floating in the bottom-right corner, where it
+                would cover the Save buttons of the screens with a sticky footer. */}
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  tooltip={t("reportIssue")}
+                  className="cursor-pointer"
+                  onClick={() => {
+                    if (isMobile) setOpenMobile(false);
+                    onReportIssue();
+                  }}
+                >
+                  <HugeiconsIcon icon={Bug01Icon} className="size-4 shrink-0" />
+                  <span>{t("reportIssue")}</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
             {/* Signing out lives only in the avatar menu (user-menu.tsx; owner, 27-dec-2026). */}
             {/* Marca de versión: qué build sirve el navegador AHORA. Permite confirmar en un vistazo
                 si la pantalla tiene ya el arreglo desplegado. Handoff atencion-la-segunda-casilla. */}

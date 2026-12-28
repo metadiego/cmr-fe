@@ -2232,7 +2232,8 @@
     "serviceBalance": "Saldo de servicios",
     "callcenterCaptures": "Incorporaciones de operadora",
     "inventoryCountReports": "Reportes de cuadre",
-    "inventoryCountReportsSettings": "Configuración de reportes de cuadre"
+    "inventoryCountReportsSettings": "Configuración de reportes de cuadre",
+    "reportIssue": "Reportar un problema"
   },
   "admin": {
     "title": "Administración",
@@ -2249,7 +2250,8 @@
       "menu": "Menú",
       "permisos": "Permisos",
       "editorRol": "Editor de Rol (beta)",
-      "apiKeys": "API keys"
+      "apiKeys": "API keys",
+      "reports": "Reportes"
     },
     "editorRol": {
       "title": "Editor de Rol unificado (beta)",
@@ -4992,7 +4994,8 @@
       "transferencia_recepcion": "Transferencia por recibir",
       "transferencia_enviada": "Transferencia enviada (pendiente de recepción)",
       "transferencia_observacion": "Transferencia en observación",
-      "transferencia_observacion_origen": "Transferencia en observación (faltante reservado)"
+      "transferencia_observacion_origen": "Transferencia en observación (faltante reservado)",
+      "issue_reports_new": "Reporte nuevo #{number}"
     }
   },
   "alertTypesConfig": {
@@ -5031,7 +5034,8 @@
       "transferencia_recepcion": "Transferencia por recibir",
       "transferencia_enviada": "Transferencia enviada",
       "transferencia_observacion": "Transferencia en observación",
-      "transferencia_observacion_origen": "Transferencia en observación (origen)"
+      "transferencia_observacion_origen": "Transferencia en observación (origen)",
+      "issue_reports_new": "Reporte nuevo del sistema"
     }
   },
   "fac": {
@@ -9913,5 +9917,72 @@
     "yes": "Sí",
     "no": "No",
     "empty": "(vacío)"
+  },
+  "issueReports": {
+    "title": "Reportar un problema o pedir un cambio",
+    "subtitle": "Cuéntanos qué pasa o qué necesitas en el sistema. Tu nombre y tu centro se envían solos.",
+    "type": "Tipo",
+    "types": {
+      "issue": "Problema",
+      "feature": "Función nueva",
+      "other": "Otro"
+    },
+    "severity": "Qué tan grave es",
+    "severities": {
+      "blocking": "No puedo trabajar",
+      "slows": "Me retrasa",
+      "minor": "Leve"
+    },
+    "urgent": "Es urgente",
+    "urgentTag": "Urgente",
+    "describe": {
+      "issue": {
+        "label": "Qué problema tienes",
+        "placeholder": "Qué estabas haciendo, qué pasó y qué esperabas que pasara."
+      },
+      "feature": {
+        "label": "Qué función necesitas",
+        "placeholder": "Qué debería hacer y para qué te serviría."
+      },
+      "other": {
+        "label": "Qué nos quieres decir",
+        "placeholder": "Escríbelo con el mayor detalle posible."
+      }
+    },
+    "page": "Enlace de la página",
+    "pageHint": "Es la página donde estás ahora. Cámbialo si ocurre en otra.",
+    "pageInvalid": "El enlace debe empezar con http:// o https://",
+    "send": "Enviar",
+    "sent": "Reporte #{number} enviado",
+    "adminHelp": "Problemas y pedidos sobre el sistema que envía el personal de todos los centros.",
+    "description": "Descripción",
+    "reportedBy": "Reportado por",
+    "center": "Centro",
+    "date": "Fecha",
+    "status": "Estado",
+    "assignedTo": "Asignado a",
+    "statuses": {
+      "new": "Nuevo",
+      "in_progress": "En progreso",
+      "done": "Hecho",
+      "wont_do": "No se hará"
+    },
+    "statusOpen": "Abiertos",
+    "allStatuses": "Todos",
+    "allTypes": "Todos",
+    "anyone": "Cualquiera",
+    "nobody": "Nadie",
+    "empty": "No hay reportes con estos filtros.",
+    "commentCount": "{n, plural, one {# comentario} other {# comentarios}}",
+    "detailTitle": "Reporte #{number}",
+    "loadingReport": "Reporte",
+    "saved": "Cambio guardado",
+    "comments": "Comentarios",
+    "noComments": "Todavía no hay comentarios.",
+    "writeComment": "Escribe un comentario",
+    "addComment": "Comentar",
+    "notFound": "Ese reporte ya no existe.",
+    "severityRequired": "Un problema debe decir qué tan grave es.",
+    "notAssignable": "Solo se puede asignar a un administrador."
   }
 }
