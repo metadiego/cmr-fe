@@ -22,6 +22,7 @@ import {
   type ReportType,
 } from "@/lib/issue-reports/report-form";
 import { ShellCrumb } from "@/components/shell-crumb";
+import { useFillViewportHeight } from "@/hooks/use-fill-viewport-height";
 import { useResource } from "@/hooks/use-resource";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -75,6 +76,8 @@ function ReportBody({
 }) {
   const t = useTranslations("issueReports");
   const format = useFormatter();
+  const bodyRef = React.useRef<HTMLDivElement>(null);
+  const fillHeight = useFillViewportHeight(bodyRef);
   const [comment, setComment] = React.useState("");
   const change = useSubmit((changes: IssueReportChanges) => updateIssueReport(report.id, changes), {
     successMessage: t("saved"),
@@ -97,8 +100,13 @@ function ReportBody({
 
   return (
     // Description and comments take the page; what an admin decides is a sidebar on the right. Below lg it is one
-    // column, with the sidebar between the two (hence the grid placement and not two nested columns).
-    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr]">
+    // column, with the sidebar between the two (hence the grid placement and not two nested columns). It reaches the bottom of
+    // the window (a minimum: many comments make the page longer) and the comments take what the description leaves.
+    <div
+      ref={bodyRef}
+      style={{ minHeight: fillHeight }}
+      className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr]"
+    >
       <Panel title={t("description")}>
         <div className="space-y-2 px-5 py-4">
           <p className="text-sm break-words whitespace-pre-wrap">{report.description}</p>
@@ -158,8 +166,8 @@ function ReportBody({
         </div>
       </Panel>
 
-      <Panel title={t("comments")} className="lg:col-start-1">
-        <div className="space-y-3 px-5 py-4">
+      <Panel title={t("comments")} className="flex flex-col lg:col-start-1">
+        <div className="flex flex-1 flex-col gap-3 px-5 py-4">
           {report.comments.length === 0 && <p className="text-sm text-muted-foreground">{t("noComments")}</p>}
           <ul className="space-y-3">
             {report.comments.map((c) => (
@@ -172,6 +180,7 @@ function ReportBody({
             ))}
           </ul>
           <Textarea
+            className="mt-auto min-h-24"
             aria-label={t("writeComment")}
             placeholder={t("writeComment")}
             rows={3}
