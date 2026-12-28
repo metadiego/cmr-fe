@@ -8886,6 +8886,12 @@
       "title": "Desvío de la central",
       "help": "Enciende o apaga el paso de llamadas a Marypili por línea, el grupo de timbre y sus segundos, y edita el horario de oficina y los feriados.",
       "noPermission": "No tienes permiso para ver el desvío de la central.",
+      "eyebrow": "Central telefónica",
+      "agentStatus": {
+        "green": "Reportando",
+        "amber": "Con demora",
+        "red": "Sin respuesta"
+      },
       "tabMain": "Control",
       "tabSettings": "Ajustes",
       "readAgo": "Leído hace {minutes} min",

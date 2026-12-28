@@ -5,8 +5,11 @@ import {
   isSwitchboardStateStale,
   switchboardAgentDot,
   switchboardChangeInFlight,
+  switchboardChangeScalar,
   switchboardChangeTargetsLine,
   switchboardChangeTargetsRingGroup,
+  switchboardHolidayDateOrNull,
+  switchboardHumanLabel,
   switchboardLineLabelKey,
   switchboardLineUnavailable,
   switchboardMinutesSince,
@@ -149,4 +152,67 @@ test("switchboardRingGroupSeconds: an error-only report (no seconds) has no seco
 
 test("switchboardRingGroupSeconds: a report with seconds returns the number", () => {
   assert.equal(switchboardRingGroupSeconds({ seconds: 30 }), 30);
+});
+
+// 28-dic-2026 design-pass fix: a recurring holiday reported from production without month/day used
+// to render Intl's own "Invalid Date" text — this must return null instead, so the screen can show a
+// muted "—" (never a guess).
+test("switchboardHolidayDateOrNull: a normal holiday with year is valid", () => {
+  const d = switchboardHolidayDateOrNull({ month: 7, day: 4, year: 2027 });
+  assert.ok(d);
+  assert.equal(d.getUTCFullYear(), 2027);
+});
+
+test("switchboardHolidayDateOrNull: a normal every-year holiday (no year) is valid", () => {
+  const d = switchboardHolidayDateOrNull({ month: 1, day: 1 });
+  assert.ok(d);
+  assert.equal(d.getUTCMonth(), 0);
+  assert.equal(d.getUTCDate(), 1);
+});
+
+test("switchboardHolidayDateOrNull: a missing month is null, not Invalid Date", () => {
+  assert.equal(switchboardHolidayDateOrNull({ month: undefined, day: 1 }), null);
+});
+
+test("switchboardHolidayDateOrNull: a missing day is null, not Invalid Date", () => {
+  assert.equal(switchboardHolidayDateOrNull({ month: 1, day: undefined }), null);
+});
+
+test("switchboardHolidayDateOrNull: a numeric-string month/day still resolves", () => {
+  const d = switchboardHolidayDateOrNull({ month: "12", day: "25" });
+  assert.ok(d);
+  assert.equal(d.getUTCMonth(), 11);
+  assert.equal(d.getUTCDate(), 25);
+});
+
+test("switchboardHumanLabel: plain text is unchanged", () => {
+  assert.equal(switchboardHumanLabel("Facebook"), "Facebook");
+});
+
+test("switchboardHumanLabel: a single underscore becomes a space", () => {
+  assert.equal(switchboardHumanLabel("Ano_Nuevo"), "Ano Nuevo");
+});
+
+test("switchboardHumanLabel: multiple underscores each become a space", () => {
+  assert.equal(switchboardHumanLabel("Piloto_Maripili_6404"), "Piloto Maripili 6404");
+});
+
+test("switchboardHumanLabel: leading/trailing underscores are trimmed away", () => {
+  assert.equal(switchboardHumanLabel("_Reyes_"), "Reyes");
+});
+
+test("switchboardChangeScalar: a string passes through", () => {
+  assert.equal(switchboardChangeScalar("6404"), "6404");
+});
+
+test("switchboardChangeScalar: numbers and booleans stringify", () => {
+  assert.equal(switchboardChangeScalar(30), "30");
+  assert.equal(switchboardChangeScalar(true), "true");
+});
+
+test("switchboardChangeScalar: an object, array, null or undefined is never rendered", () => {
+  assert.equal(switchboardChangeScalar({ a: 1 }), null);
+  assert.equal(switchboardChangeScalar([1, 2]), null);
+  assert.equal(switchboardChangeScalar(null), null);
+  assert.equal(switchboardChangeScalar(undefined), null);
 });

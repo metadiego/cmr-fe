@@ -3,6 +3,8 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Alert02Icon, AntennaIcon, InformationCircleIcon } from "@hugeicons/core-free-icons";
 
 import {
   getSwitchboardChanges,
@@ -16,6 +18,7 @@ import {
   switchboardAgentDot,
   switchboardChangeInFlight,
   switchboardMinutesSince,
+  type SwitchboardAgentDot,
 } from "@/lib/comunicaciones/switchboard";
 import { apiErrorLabel } from "@/lib/api/errors";
 import { useResource } from "@/hooks/use-resource";
@@ -24,8 +27,9 @@ import { PageContainer, PageHeader } from "@/components/ui/page";
 import { ErrorState, LoadingPanel } from "@/components/kit/panel";
 import { SegmentedControl } from "@/components/kit/segmented-control";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import { ShellCrumb } from "@/components/shell-crumb";
-import { cn } from "@/lib/utils";
 import { SwitchboardLineCard } from "@/components/comunicaciones/callcenter/switchboard-line-card";
 import { SwitchboardOfficeHours } from "@/components/comunicaciones/callcenter/switchboard-office-hours";
 import { SwitchboardHolidays } from "@/components/comunicaciones/callcenter/switchboard-holidays";
@@ -34,10 +38,10 @@ import { SwitchboardSettingsTab } from "@/components/comunicaciones/callcenter/s
 
 const POLL_MS = 4000;
 
-const DOT_CLASS: Record<string, string> = {
-  green: "bg-success-foreground",
-  amber: "bg-warning-foreground",
-  red: "bg-destructive",
+const AGENT_TONE: Record<SwitchboardAgentDot, "success" | "warning" | "destructive"> = {
+  green: "success",
+  amber: "warning",
+  red: "destructive",
 };
 
 // "Desvío de la central" (cmr-be PR #981, handoff-control-desvio-central.md): the PBX is never
@@ -116,34 +120,60 @@ export default function SwitchboardPage() {
 
       {boardsState.kind === "ok" && board && (
         <>
-          {boards.length > 1 && (
-            <SegmentedControl
-              ariaLabel={t("title")}
-              value={pbx ?? ""}
-              onChange={setPbxOverride}
-              options={boards.map((b) => ({ value: b.pbx, label: b.pbx }))}
-            />
-          )}
-
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-lg font-semibold">{board.pbx}</span>
-            <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-              <span className={cn("size-2.5 rounded-full", DOT_CLASS[switchboardAgentDot(board.stateReportedAt, new Date())])} />
-              {board.stateReportedAt
-                ? t("readAgo", { minutes: Math.round(switchboardMinutesSince(board.stateReportedAt, new Date())) })
-                : t("neverReported")}
-            </span>
+          <div className="relative overflow-hidden rounded-xl border bg-gradient-to-br from-primary/10 via-primary/5 to-transparent px-5 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/15 text-primary ring-2 ring-primary/25 ring-offset-2 ring-offset-background">
+                  <HugeiconsIcon icon={AntennaIcon} className="size-5" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-primary/80">{t("eyebrow")}</span>
+                  <h2 className="truncate text-xl font-semibold tracking-tight">{board.pbx}</h2>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                {boards.length > 1 && (
+                  <SegmentedControl
+                    ariaLabel={t("title")}
+                    value={pbx ?? ""}
+                    onChange={setPbxOverride}
+                    options={boards.map((b) => ({ value: b.pbx, label: b.pbx }))}
+                  />
+                )}
+                <div className="flex items-center gap-2">
+                  <Badge variant={AGENT_TONE[switchboardAgentDot(board.stateReportedAt, new Date())]}>
+                    {t(`agentStatus.${switchboardAgentDot(board.stateReportedAt, new Date())}`)}
+                  </Badge>
+                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                    {board.stateReportedAt
+                      ? t("readAgo", { minutes: Math.round(switchboardMinutesSince(board.stateReportedAt, new Date())) })
+                      : t("neverReported")}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {isSwitchboardStateStale(board.stateReportedAt, new Date()) && (
-            <p className="rounded-md bg-warning-foreground/10 px-3 py-2 text-sm text-warning-foreground">{t("staleWarning")}</p>
-          )}
-          {!board.state && (
-            <p className="rounded-md bg-warning-foreground/10 px-3 py-2 text-sm text-warning-foreground">{t("stateMissingBanner")}</p>
-          )}
-          {board.state && !board.state.writesEnabled && (
-            <p className="rounded-md bg-muted px-3 py-2 text-sm text-muted-foreground">{t("writesDisabledBanner")}</p>
-          )}
+          <div className="space-y-2">
+            {isSwitchboardStateStale(board.stateReportedAt, new Date()) && (
+              <Alert variant="warning">
+                <HugeiconsIcon icon={Alert02Icon} />
+                <AlertDescription>{t("staleWarning")}</AlertDescription>
+              </Alert>
+            )}
+            {!board.state && (
+              <Alert variant="warning">
+                <HugeiconsIcon icon={Alert02Icon} />
+                <AlertDescription>{t("stateMissingBanner")}</AlertDescription>
+              </Alert>
+            )}
+            {board.state && !board.state.writesEnabled && (
+              <Alert variant="info">
+                <HugeiconsIcon icon={InformationCircleIcon} />
+                <AlertDescription>{t("writesDisabledBanner")}</AlertDescription>
+              </Alert>
+            )}
+          </div>
 
           <Tabs defaultValue="main">
             <TabsList>

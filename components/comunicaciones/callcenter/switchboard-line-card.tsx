@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Loading03Icon } from "@hugeicons/core-free-icons";
+import { ArrowTurnForwardIcon, Call02Icon, Loading03Icon } from "@hugeicons/core-free-icons";
 
 import {
   postSwitchboardChange,
@@ -15,6 +15,7 @@ import {
 import {
   switchboardChangeTargetsLine,
   switchboardChangeTargetsRingGroup,
+  switchboardHumanLabel,
   switchboardLineLabelKey,
   switchboardLineUnavailable,
   switchboardPendingChange,
@@ -24,6 +25,8 @@ import { formatLineNumber } from "@/lib/comunicaciones/callcenter-dashboard";
 import { toastError } from "@/lib/api/errors";
 import type { CallcenterChannel } from "@/lib/api/callcenter";
 import { Panel } from "@/components/kit/panel";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
@@ -89,19 +92,39 @@ export function SwitchboardLineCard({
   const applying = !!linePending || !!secondsPending;
 
   return (
-    <Panel title={name} actions={<span className="text-sm text-muted-foreground">{formatLineNumber(line.number)}</span>}>
-      <div className="space-y-4">
-        {liveLine?.error && <p className="text-sm text-destructive">{liveLine.error}</p>}
-        <div className="flex items-center justify-between gap-3">
-          <label htmlFor={`sw-forward-${line.id}`} className="text-sm font-medium">
-            {t("forwardLabel")}
-          </label>
+    <Panel
+      title={
+        <span className="flex items-center gap-2">
+          <HugeiconsIcon icon={Call02Icon} className="size-4 text-muted-foreground" />
+          {name}
+        </span>
+      }
+      actions={
+        <span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs tabular-nums text-muted-foreground">
+          {formatLineNumber(line.number)}
+        </span>
+      }
+    >
+      <div className="space-y-4 px-5 py-4">
+        {liveLine?.error && (
+          <Alert variant="destructive">
+            <AlertDescription>{liveLine.error}</AlertDescription>
+          </Alert>
+        )}
+
+        <div className="flex items-center justify-between gap-3 rounded-lg border bg-muted/30 px-3 py-2.5">
+          <div className="flex items-center gap-2">
+            <HugeiconsIcon icon={ArrowTurnForwardIcon} className="size-4 shrink-0 text-muted-foreground" />
+            <label htmlFor={`sw-forward-${line.id}`} className="text-sm font-medium">
+              {t("forwardLabel")}
+            </label>
+          </div>
           <div className="flex items-center gap-2">
             {applying && (
-              <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <HugeiconsIcon icon={Loading03Icon} className="size-3.5 animate-spin" />
+              <Badge variant="info" className="gap-1">
+                <HugeiconsIcon icon={Loading03Icon} className="size-3 animate-spin" />
                 {t("applying")}
-              </span>
+              </Badge>
             )}
             <Switch
               id={`sw-forward-${line.id}`}
@@ -112,31 +135,33 @@ export function SwitchboardLineCard({
           </div>
         </div>
 
-        <Field label={t("ringGroupLabel")} htmlFor={`sw-ringgroup-${line.id}`}>
-          <Select value={ringGroup ?? undefined} disabled={busy || lineUnavailable} onValueChange={changeRingGroup}>
-            <SelectTrigger id={`sw-ringgroup-${line.id}`} className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {(switchboard.state?.ringGroups ?? []).map((g) => (
-                <SelectItem key={g.ringGroup} value={g.ringGroup}>
-                  {g.name ? `${g.name} (${g.ringGroup})` : g.ringGroup}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Field>
+        <div className="space-y-3 rounded-lg border p-3">
+          <Field label={t("ringGroupLabel")} htmlFor={`sw-ringgroup-${line.id}`}>
+            <Select value={ringGroup ?? undefined} disabled={busy || lineUnavailable} onValueChange={changeRingGroup}>
+              <SelectTrigger id={`sw-ringgroup-${line.id}`} className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {(switchboard.state?.ringGroups ?? []).map((g) => (
+                  <SelectItem key={g.ringGroup} value={g.ringGroup}>
+                    {g.name ? `${switchboardHumanLabel(g.name)} (${g.ringGroup})` : g.ringGroup}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
 
-        {ringGroup && ringGroupState && (
-          <SwitchboardSecondsField
-            key={ringGroup}
-            pbx={switchboard.pbx}
-            ringGroup={ringGroup}
-            ringGroupState={ringGroupState}
-            lineId={line.id}
-            onChanged={onChanged}
-          />
-        )}
+          {ringGroup && ringGroupState && (
+            <SwitchboardSecondsField
+              key={ringGroup}
+              pbx={switchboard.pbx}
+              ringGroup={ringGroup}
+              ringGroupState={ringGroupState}
+              lineId={line.id}
+              onChanged={onChanged}
+            />
+          )}
+        </div>
       </div>
     </Panel>
   );

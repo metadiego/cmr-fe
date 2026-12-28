@@ -4,14 +4,15 @@ import * as React from "react";
 import { useTranslations, useFormatter } from "next-intl";
 import { toast } from "sonner";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Add01Icon, Delete02Icon } from "@hugeicons/core-free-icons";
+import { Add01Icon, Calendar03Icon, Delete02Icon } from "@hugeicons/core-free-icons";
 
 import { postSwitchboardChange, type SwitchboardHoliday } from "@/lib/api/callcenter-switchboards";
-import { switchboardHolidayDate, switchboardMonthDate } from "@/lib/comunicaciones/switchboard";
+import { switchboardHolidayDateOrNull, switchboardHumanLabel, switchboardMonthDate } from "@/lib/comunicaciones/switchboard";
 import { toastError } from "@/lib/api/errors";
 import { useConfirm } from "@/components/kit/confirm-host";
 import { useSubmit } from "@/components/kit/use-submit";
-import { Panel, EmptyState } from "@/components/kit/panel";
+import { Panel, EmptyState, RecordTable, Th, Td } from "@/components/kit/panel";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -36,7 +37,7 @@ export function SwitchboardHolidays({
   const [busyIndex, setBusyIndex] = React.useState<number | null>(null);
 
   async function remove(h: SwitchboardHoliday) {
-    const ok = await confirm({ title: t("remove"), description: h.name });
+    const ok = await confirm({ title: t("remove"), description: switchboardHumanLabel(h.name) });
     if (!ok) return;
     setBusyIndex(h.index);
     try {
@@ -51,35 +52,63 @@ export function SwitchboardHolidays({
   }
 
   return (
-    <Panel title={t("holidaysTitle")}>
-      <div className="space-y-4">
-        {holidays.length === 0 ? (
-          <EmptyState>{t("holidaysEmpty")}</EmptyState>
-        ) : (
-          <ul className="divide-y">
-            {holidays.map((h) => (
-              <li key={h.index} className="flex items-center justify-between gap-3 py-2 text-sm">
-                <span>
-                  <span className="tabular-nums">{format.dateTime(switchboardHolidayDate(h), h.year ? "dayMonthYear" : "dayMonth")}</span>
-                  {!h.year && <span className="text-muted-foreground"> · {t("holidayEveryYear")}</span>}
-                  <span className="ml-2 font-medium">{h.name}</span>
-                </span>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={t("remove")}
-                  title={t("remove")}
-                  disabled={busyIndex === h.index}
-                  onClick={() => remove(h)}
-                >
-                  <HugeiconsIcon icon={Delete02Icon} className="size-4" />
-                </Button>
-              </li>
-            ))}
-          </ul>
-        )}
-        <AddHolidayForm pbx={pbx} onChanged={onChanged} />
-      </div>
+    <Panel
+      title={
+        <span className="flex items-center gap-2">
+          <HugeiconsIcon icon={Calendar03Icon} className="size-4 text-muted-foreground" />
+          {t("holidaysTitle")}
+        </span>
+      }
+    >
+      {holidays.length === 0 ? (
+        <EmptyState>{t("holidaysEmpty")}</EmptyState>
+      ) : (
+        <RecordTable
+          head={
+            <>
+              <Th>{t("holidayDay")}</Th>
+              <Th>{t("holidayName")}</Th>
+              <Th right>{""}</Th>
+            </>
+          }
+        >
+          {holidays.map((h) => {
+            const date = switchboardHolidayDateOrNull(h);
+            return (
+              <tr key={h.index}>
+                <Td className="whitespace-nowrap">
+                  <span className="tabular-nums">
+                    {date ? (
+                      format.dateTime(date, h.year ? "dayMonthYear" : "dayMonth")
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
+                  </span>
+                  {!h.year && (
+                    <Badge variant="outline" className="ml-2">
+                      {t("holidayEveryYear")}
+                    </Badge>
+                  )}
+                </Td>
+                <Td className="font-medium">{switchboardHumanLabel(h.name)}</Td>
+                <Td className="text-right">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={t("remove")}
+                    title={t("remove")}
+                    disabled={busyIndex === h.index}
+                    onClick={() => remove(h)}
+                  >
+                    <HugeiconsIcon icon={Delete02Icon} className="size-4" />
+                  </Button>
+                </Td>
+              </tr>
+            );
+          })}
+        </RecordTable>
+      )}
+      <AddHolidayForm pbx={pbx} onChanged={onChanged} />
     </Panel>
   );
 }
@@ -114,7 +143,7 @@ function AddHolidayForm({ pbx, onChanged }: { pbx: string; onChanged: () => void
   const canSubmit = !!name.trim() && Number(day) >= 1 && Number(day) <= 31;
 
   return (
-    <div className="flex flex-wrap items-end gap-3 border-t pt-4">
+    <div className="flex flex-wrap items-end gap-3 border-t px-5 py-4">
       <Field label={t("holidayName")} htmlFor="sw-holiday-name" className="w-48">
         <Input id="sw-holiday-name" value={name} onChange={(e) => setName(e.target.value)} />
       </Field>

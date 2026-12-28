@@ -131,3 +131,29 @@ export function switchboardMonthDate(month: number): Date {
 export function switchboardHolidayDate(h: { month: number; day: number; year?: number | null }): Date {
   return new Date(Date.UTC(h.year ?? 2024, h.month - 1, h.day, 12));
 }
+
+/** Same as `switchboardHolidayDate`, but `null` instead of an unrenderable `Invalid Date` when
+ *  `month`/`day` don't actually form one (28-dic-2026: a recurring "every year" holiday reported
+ *  from production without them — never let `Intl`'s own "Invalid Date" text reach the screen). */
+export function switchboardHolidayDateOrNull(h: { month: unknown; day: unknown; year?: number | null }): Date | null {
+  const month = Number(h.month);
+  const day = Number(h.day);
+  if (!Number.isFinite(month) || !Number.isFinite(day)) return null;
+  const d = new Date(Date.UTC(h.year ?? 2024, month - 1, day, 12));
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+/** Cosmetic only, never a guess: a PBX-reported name can be machine naming ("Piloto_Maripili",
+ *  "Ano_Nuevo") — this swaps underscores for spaces so it reads as text, nothing more (no
+ *  translation, no reconstructing accents). CLAUDE.md "data reads as text". */
+export function switchboardHumanLabel(raw: string): string {
+  return raw.replace(/_+/g, " ").trim();
+}
+
+/** A `before`/`after` value only renders when it's a plain scalar — never guess at rendering an
+ *  arbitrary nested object (honest data, not a guess). */
+export function switchboardChangeScalar(v: unknown): string | null {
+  if (typeof v === "string") return v;
+  if (typeof v === "number" || typeof v === "boolean") return String(v);
+  return null;
+}

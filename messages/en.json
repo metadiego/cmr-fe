@@ -8886,6 +8886,12 @@
       "title": "Switchboard forwarding",
       "help": "Turn call forwarding to Marypili on or off per line, set the ring group and its seconds, and edit office hours and holidays.",
       "noPermission": "You don't have permission to see the switchboard forwarding screen.",
+      "eyebrow": "Switchboard",
+      "agentStatus": {
+        "green": "Reporting",
+        "amber": "Delayed",
+        "red": "Not responding"
+      },
       "tabMain": "Control",
       "tabSettings": "Settings",
       "readAgo": "Read {minutes} min ago",

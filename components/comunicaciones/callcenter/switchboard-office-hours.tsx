@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { useTranslations, useFormatter } from "next-intl";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Clock01Icon } from "@hugeicons/core-free-icons";
 
 import { postSwitchboardChange, type SwitchboardOfficeTime } from "@/lib/api/callcenter-switchboards";
 import { SWITCHBOARD_WEEK_DAYS, switchboardWeekdayDate, type SwitchboardWeekDay } from "@/lib/comunicaciones/switchboard";
@@ -27,11 +29,18 @@ export function SwitchboardOfficeHours({
 }) {
   const t = useTranslations("callcenter.switchboard");
   return (
-    <Panel title={t("officeHoursTitle")}>
+    <Panel
+      title={
+        <span className="flex items-center gap-2">
+          <HugeiconsIcon icon={Clock01Icon} className="size-4 text-muted-foreground" />
+          {t("officeHoursTitle")}
+        </span>
+      }
+    >
       {officeTimes.length === 0 ? (
         <EmptyState>{t("officeHoursEmpty")}</EmptyState>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-4 px-5 py-4">
           {officeTimes.map((ot) => (
             <OfficeTimeRow key={ot.index} pbx={pbx} officeTime={ot} onChanged={onChanged} />
           ))}
@@ -70,7 +79,7 @@ function OfficeTimeRow({
   }
 
   return (
-    <div className="space-y-3 rounded-lg border p-3">
+    <div className="space-y-3 rounded-lg border bg-card p-4 shadow-xs">
       <div className="flex flex-wrap gap-1.5" role="group">
         {SWITCHBOARD_WEEK_DAYS.map((day) => (
           <button
@@ -79,8 +88,10 @@ function OfficeTimeRow({
             onClick={() => toggleDay(day)}
             aria-pressed={weekDays.includes(day)}
             className={cn(
-              "rounded-md border px-2 py-1 text-xs font-medium capitalize",
-              weekDays.includes(day) ? "border-primary bg-primary/10 text-primary" : "border-input bg-card text-muted-foreground",
+              "rounded-full border px-3 py-1 text-xs font-medium capitalize transition-colors",
+              weekDays.includes(day)
+                ? "border-primary bg-primary/10 text-primary"
+                : "border-input bg-card text-muted-foreground hover:bg-muted",
             )}
           >
             {format.dateTime(switchboardWeekdayDate(day), "dayWeekdayOnly")}
@@ -96,7 +107,7 @@ function OfficeTimeRow({
         </Field>
         <Button
           size="sm"
-          variant="outline"
+          variant={dirty ? "default" : "outline"}
           disabled={!dirty || submitting || weekDays.length === 0}
           onClick={() => submit()}
         >
