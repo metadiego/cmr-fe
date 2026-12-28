@@ -82,7 +82,7 @@ export function alertaHref(a: Alerta): string | null {
   const lk = a.metadata?.labelKey;
   if (typeof lk === "string" && lk.startsWith("transfers.incoming.")) return "/patients/incoming-transfers";
   // A report about CMR itself: only admins receive it.
-  if (a.sourceEntity === "issue_report") return "/admin/reports";
+  if (a.sourceEntity === "issue_report") return a.sourceId ? `/admin/reports/${a.sourceId}` : "/admin/reports";
   return null;
 }
 

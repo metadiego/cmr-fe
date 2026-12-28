@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { getIssueReportAssignees, listIssueReports, type IssueReport } from "@/lib/api/issue-reports";
@@ -11,18 +13,25 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DataTable, type Column } from "@/components/kit/data-table";
 import { StatusBadge } from "@/components/kit/status-badge";
-import { IssueReportSheet } from "./issue-report-sheet";
 
 const ALL = "__all__"; // Radix Select takes no value=""
+
+const reportHref = (id: string) => `/admin/reports/${id}`;
+
+// The filters last used, so coming back from a report finds the list as it was left (until a reload).
+let lastFilters: ReportFilters = { status: "open", type: "", assignedTo: "", page: 1 };
 
 // Administración › Reportes: the problems and requests staff send with the bug button, from every
 // center. Admin-only tab (the backend enforces it). Contract: cmr-be docs/specs/issue-reports.md.
 export function IssueReportsPanel() {
   const t = useTranslations("issueReports");
   const format = useFormatter();
-  const [filters, setFilters] = React.useState<ReportFilters>({ status: "open", type: "", assignedTo: "", page: 1 });
-  const [openId, setOpenId] = React.useState<string | null>(null);
-  const { state, reload, refresh } = useResource(() => listIssueReports(filters), [filters]);
+  const [filters, setFilters] = React.useState<ReportFilters>(lastFilters);
+  const router = useRouter();
+  const { state, reload } = useResource(() => listIssueReports(filters), [filters]);
+  React.useEffect(() => {
+    lastFilters = filters;
+  }, [filters]);
   const people = useResource(() => getIssueReportAssignees());
   const assignees = people.state.kind === "ok" ? people.state.data : [];
 
@@ -39,10 +48,10 @@ export function IssueReportsPanel() {
       key: "number",
       header: "#",
       cell: (r) => (
-        // A real button, so the row also opens from the keyboard.
-        <button type="button" className="font-medium tabular-nums hover:underline" onClick={() => setOpenId(r.id)}>
+        // A real link: opens from the keyboard and in a new tab.
+        <Link href={reportHref(r.id)} className="font-medium tabular-nums hover:underline" onClick={(e) => e.stopPropagation()}>
           {r.number}
-        </button>
+        </Link>
       ),
     },
     { key: "type", header: t("type"), cell: (r) => <Badge variant="outline">{t(`types.${r.type}`)}</Badge> },
@@ -101,13 +110,10 @@ export function IssueReportsPanel() {
         state={rows}
         getRowKey={(r) => r.id}
         onReload={reload}
-        onRowClick={(r) => setOpenId(r.id)}
+        onRowClick={(r) => router.push(reportHref(r.id))}
         labels={{ empty: t("empty") }}
         pagination={{ meta, onPageChange: (page) => setFilters((f) => ({ ...f, page })) }}
       />
-      {openId && (
-        <IssueReportSheet key={openId} id={openId} assignees={assignees} onClose={() => setOpenId(null)} onChanged={refresh} />
-      )}
     </div>
   );
 }
