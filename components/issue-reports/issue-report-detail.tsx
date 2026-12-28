@@ -44,7 +44,7 @@ export function IssueReportDetail({ id }: { id: string }) {
   const title = report ? t("detailTitle", { number: report.number }) : t("loadingReport");
 
   return (
-    <PageContainer className="w-full max-w-4xl">
+    <PageContainer>
       <ShellCrumb label={title} parents={[{ label: tAdmin("tabs.reports"), href: "/admin/reports" }]} />
       <PageHeader
         title={title}
@@ -96,7 +96,9 @@ function ReportBody({
     change.submit(type === "issue" && !report.severity ? { type, severity: "minor" } : { type });
 
   return (
-    <>
+    // Description and comments take the page; what an admin decides is a sidebar on the right. Below lg it is one
+    // column, with the sidebar between the two (hence the grid placement and not two nested columns).
+    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr]">
       <Panel title={t("description")}>
         <div className="space-y-2 px-5 py-4">
           <p className="text-sm break-words whitespace-pre-wrap">{report.description}</p>
@@ -113,8 +115,8 @@ function ReportBody({
         </div>
       </Panel>
 
-      <Panel>
-        <div className="grid gap-4 px-5 py-4 sm:grid-cols-2">
+      <Panel className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div className="grid gap-4 px-5 py-4 sm:max-lg:grid-cols-2">
           <Field label={t("status")} htmlFor="report-status">
             <Pick
               id="report-status"
@@ -156,7 +158,7 @@ function ReportBody({
         </div>
       </Panel>
 
-      <Panel title={t("comments")}>
+      <Panel title={t("comments")} className="lg:col-start-1">
         <div className="space-y-3 px-5 py-4">
           {report.comments.length === 0 && <p className="text-sm text-muted-foreground">{t("noComments")}</p>}
           <ul className="space-y-3">
@@ -184,7 +186,7 @@ function ReportBody({
           </div>
         </div>
       </Panel>
-    </>
+    </div>
   );
 }
 
