@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { apiErrorMessage } from "@/lib/api/errors";
-import { createRefreshGate } from "@/lib/async/refresh-gate";
+import { createRefreshGate, STALE_LOAD_MS } from "@/lib/async/refresh-gate";
 
 // Generalizes the load-once-with-cleanup pattern repeated across list/detail
 // pages (see the original components/admin/users-list.tsx): a discriminated
@@ -73,6 +73,10 @@ export function useResource<T>(
   React.useEffect(() => {
     let active = true;
     const token = gate.started();
+    // A load that never answers must not swallow a refresh asked meanwhile (a person's own save).
+    const stale = setTimeout(() => {
+      if (gate.overdue(token)) setNonce((n) => n + 1);
+    }, STALE_LOAD_MS);
     fetcherRef.current()
       .then((data) => {
         if (active) setState({ kind: "ok", data });
@@ -81,10 +85,12 @@ export function useResource<T>(
         if (active) setState({ kind: "fail", message: apiErrorMessage(err), error: err });
       })
       .finally(() => {
+        clearTimeout(stale);
         if (active && gate.settled(token)) setNonce((n) => n + 1);
       });
     return () => {
       active = false;
+      clearTimeout(stale);
     };
   }, [depsKey, nonce, gate]);
 

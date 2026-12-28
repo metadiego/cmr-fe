@@ -38,7 +38,7 @@ that groups events.
 
 - `refresh()` during a load marks «once more»; when the load ends, successfully or not, it runs once more. The last
   reload always starts after the last request, so a person's own change is never missed.
-- A load running for more than 10 s no longer holds the others back.
+- A load running for more than 10 s no longer holds the others back, and a refresh asked during it then runs.
 - `reload()` and a change of `deps` start at once, as today.
 
 ### Hidden tabs (`useCitaStream`, every screen)
@@ -54,15 +54,16 @@ that groups events.
 
 | Event (`entity`) | Day list and queue | Open patient's boards |
 |---|---|---|
-| `sesion`, `disponibilidad`, `factura` with `status.patientId` | Reload | Only if it is the open patient |
+| `sesion`, `disponibilidad`, `factura`, `panel_notificacion` (a nurse accepting writes their name on the session) with `status.patientId` | Reload | Only if it is the open patient |
 | The same without `patientId` | Reload | Reload |
 | `cita` | Reload | No: a consultation is not a row of a service board |
-| `alerta`, `panel_notificacion`, `nota_dia`, `personal`, `pick_ticket`, `desk-list` | No | No |
+| `personal` (a status change says who is free) | Only the queue | No |
+| `alerta`, `nota_dia`, `pick_ticket`, `desk-list` | No | No |
 | Any other, including `autoregistro` | Reload | Reload |
 
 Reloading after the person's own action, on returning to the tab, or by the fallback poll always covers everything.
 The single-service viewer (`ServiceBoardViewer`) shows all patients, so it reloads its board on every event that
-reloads the day.
+can change a service board, whoever the patient is.
 
 ### Only the open patient's rows
 

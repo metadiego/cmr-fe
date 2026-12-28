@@ -30,9 +30,9 @@ test("a settled load with nothing queued does not run again", () => {
 test("a load older than 10 s does not hold others", () => {
   const { gate, clock } = gateAt()
   gate.started()
-  clock.t = 10_000
+  clock.t = 9_999
   assert.equal(gate.request(), false)
-  clock.t = 10_001
+  clock.t = 10_000
   assert.equal(gate.request(), true)
 })
 
@@ -42,4 +42,22 @@ test("an old load settling late changes nothing", () => {
   gate.started()
   assert.equal(gate.settled(old), false)
   assert.equal(gate.request(), false)
+})
+
+test("asked during a load that never answers: it is due once the load is stale", () => {
+  const { gate } = gateAt()
+  const hung = gate.started()
+  assert.equal(gate.overdue(hung), false) // nobody asked
+  gate.request()
+  assert.equal(gate.overdue(hung), true)
+  gate.started()
+  assert.equal(gate.overdue(hung), false) // superseded
+})
+
+test("a load that ended is never overdue", () => {
+  const { gate } = gateAt()
+  const token = gate.started()
+  gate.request()
+  gate.settled(token)
+  assert.equal(gate.overdue(token), false)
 })

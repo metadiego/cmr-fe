@@ -1,6 +1,11 @@
 import { NOT_ABOUT_THE_DAY } from "../api/live-refresh.ts"
 
-const OF_ONE_PATIENT: ReadonlySet<string> = new Set(["sesion", "disponibilidad", "factura"])
+const OF_ONE_PATIENT: ReadonlySet<string> = new Set([
+  "sesion",
+  "disponibilidad",
+  "factura",
+  "panel_notificacion", // accepting a notice writes who attends on the session
+])
 
 /**
  * Whether a live event can change the service boards of the open patient. `patientId` null = every

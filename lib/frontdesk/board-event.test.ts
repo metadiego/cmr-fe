@@ -7,7 +7,7 @@ import { touchesBoardsOf } from "./board-event.ts"
 // The table of docs/specs/patient-desk-live-refresh.md, row by row.
 const event = (entity: string, patientId?: string) => ({ entity, status: patientId ? { patientId } : {} })
 
-for (const entity of ["sesion", "disponibilidad", "factura"]) {
+for (const entity of ["sesion", "disponibilidad", "factura", "panel_notificacion"]) {
   test(`${entity}: only the open patient's, or nobody's in particular`, () => {
     assert.equal(touchesBoardsOf(event(entity, "p1"), "p1"), true)
     assert.equal(touchesBoardsOf(event(entity, "p2"), "p1"), false)

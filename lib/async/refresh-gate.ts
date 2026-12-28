@@ -3,6 +3,9 @@
 // request, and a burst of live events costs two loads, not one each.
 // See docs/specs/patient-desk-live-refresh.md.
 
+/** A load older than this holds nobody back (a request that never answers). */
+export const STALE_LOAD_MS = 10_000
+
 export interface RefreshGate {
   /** True = start now. False = one is running; it will be followed by one more. */
   request(): boolean
@@ -10,11 +13,12 @@ export interface RefreshGate {
   started(): number
   /** That load ended (well or not). True = run once more. */
   settled(token: number): boolean
+  /** Asked once it is stale: true = it never answered and somebody is waiting, so start another. */
+  overdue(token: number): boolean
 }
 
 export function createRefreshGate({
-  // A load older than this holds nobody back (a request that never answers).
-  staleAfterMs = 10_000,
+  staleAfterMs = STALE_LOAD_MS,
   now = Date.now,
 }: { staleAfterMs?: number; now?: () => number } = {}): RefreshGate {
   let last = 0
@@ -22,7 +26,7 @@ export function createRefreshGate({
   let again = false
   return {
     request() {
-      if (runningSince === null || now() - runningSince > staleAfterMs) return true
+      if (runningSince === null || now() - runningSince >= staleAfterMs) return true
       again = true
       return false
     },
@@ -36,5 +40,6 @@ export function createRefreshGate({
       runningSince = null
       return again
     },
+    overdue: (token) => token === last && runningSince !== null && again,
   }
 }
