@@ -3,7 +3,12 @@
 // agent applies it, normally within 10-20s. These helpers decide what the screen shows while that's
 // in flight, and never talk to the network themselves (tested in lib/, per repo rule 5).
 
-import type { SwitchboardChange, SwitchboardChangeKind } from "@/lib/api/callcenter-switchboards";
+import type {
+  SwitchboardChange,
+  SwitchboardChangeKind,
+  SwitchboardLineState,
+  SwitchboardRingGroupState,
+} from "@/lib/api/callcenter-switchboards";
 
 /** `stateReportedAt` older than this ⇒ "the office agent isn't responding" (handoff §state). */
 const STALE_MINUTES = 3;
@@ -39,6 +44,23 @@ export function switchboardLineLabelKey(
   channels: readonly { number: string; labelKey: string | null }[],
 ): string | null {
   return channels.find((c) => c.number === number)?.labelKey ?? null;
+}
+
+// A PBX line/ring-group report can arrive error-only (`{ lineId, number, inboundRoute, error }` or
+// `{ ringGroup, error }` alone, no forward/seconds at all) when the central couldn't be read for it
+// (28-dic-2026 crash fix, handoff §Corrección 28-dic 15:10). Both helpers below decide whether the
+// rest of the report is actually usable, instead of the caller assuming `.forward.enabled` is there.
+
+/** `liveLine` looks present but its own report is error-only (no `forward`) — treat as unavailable. */
+export function switchboardLineUnavailable(liveLine: Pick<SwitchboardLineState, "forward"> | null): boolean {
+  return !liveLine || !liveLine.forward;
+}
+
+/** Only render/use a ring group's seconds once the report actually included a number. */
+export function switchboardRingGroupSeconds(
+  ringGroupState: Pick<SwitchboardRingGroupState, "seconds"> | null,
+): number | null {
+  return ringGroupState && typeof ringGroupState.seconds === "number" ? ringGroupState.seconds : null;
 }
 
 /** A change still being applied by the office agent (not yet `done`/`failed`). */

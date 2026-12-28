@@ -8887,6 +8887,7 @@
       "readAgo": "Leído hace {minutes} min",
       "neverReported": "Nunca reportó",
       "staleWarning": "El agente de la oficina no responde: lo que ves puede no estar al día.",
+      "stateMissingBanner": "La central aún no ha reportado: los controles están deshabilitados.",
       "writesDisabledBanner": "Los cambios quedan en espera: el agente aún no aplica cambios.",
       "linesEmpty": "Esta central no tiene líneas.",
       "forwardLabel": "Pasa a Marypili fuera de horario",

@@ -16,7 +16,9 @@ import {
   switchboardChangeTargetsLine,
   switchboardChangeTargetsRingGroup,
   switchboardLineLabelKey,
+  switchboardLineUnavailable,
   switchboardPendingChange,
+  switchboardRingGroupSeconds,
 } from "@/lib/comunicaciones/switchboard";
 import { formatLineNumber } from "@/lib/comunicaciones/callcenter-dashboard";
 import { toastError } from "@/lib/api/errors";
@@ -48,13 +50,16 @@ export function SwitchboardLineCard({
   const tRoot = useTranslations();
   const [busy, setBusy] = React.useState(false);
 
-  const liveLine = switchboard.state.lines.find((l) => l.lineId === line.id) ?? null;
+  const liveLine = switchboard.state?.lines.find((l) => l.lineId === line.id) ?? null;
+  const lineUnavailable = switchboardLineUnavailable(liveLine);
   const labelKey = switchboardLineLabelKey(line.number, channels);
   const name = labelKey && tRoot.has(labelKey) ? tRoot(labelKey) : formatLineNumber(line.number);
 
   const linePending = switchboardPendingChange(pendingChanges, (c) => switchboardChangeTargetsLine(c, line.id));
   const ringGroup = liveLine?.ringGroup ?? null;
-  const ringGroupState = ringGroup ? switchboard.state.ringGroups.find((g) => g.ringGroup === ringGroup) : null;
+  const ringGroupStateRaw = ringGroup ? (switchboard.state?.ringGroups.find((g) => g.ringGroup === ringGroup) ?? null) : null;
+  // Only render the seconds field once the report actually included a number (not an error-only one).
+  const ringGroupState = switchboardRingGroupSeconds(ringGroupStateRaw) !== null ? ringGroupStateRaw : null;
   const secondsPending = ringGroup ? switchboardPendingChange(pendingChanges, (c) => switchboardChangeTargetsRingGroup(c, ringGroup)) : null;
 
   async function toggleForward(enabled: boolean) {
@@ -100,22 +105,22 @@ export function SwitchboardLineCard({
             )}
             <Switch
               id={`sw-forward-${line.id}`}
-              checked={liveLine?.forward.enabled ?? false}
-              disabled={busy || !liveLine}
+              checked={liveLine?.forward?.enabled ?? false}
+              disabled={busy || lineUnavailable}
               onCheckedChange={toggleForward}
             />
           </div>
         </div>
 
         <Field label={t("ringGroupLabel")} htmlFor={`sw-ringgroup-${line.id}`}>
-          <Select value={ringGroup ?? undefined} disabled={busy || !liveLine} onValueChange={changeRingGroup}>
+          <Select value={ringGroup ?? undefined} disabled={busy || lineUnavailable} onValueChange={changeRingGroup}>
             <SelectTrigger id={`sw-ringgroup-${line.id}`} className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {switchboard.state.ringGroups.map((g) => (
+              {(switchboard.state?.ringGroups ?? []).map((g) => (
                 <SelectItem key={g.ringGroup} value={g.ringGroup}>
-                  {g.name} ({g.ringGroup})
+                  {g.name ? `${g.name} (${g.ringGroup})` : g.ringGroup}
                 </SelectItem>
               ))}
             </SelectContent>

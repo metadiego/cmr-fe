@@ -8,10 +8,12 @@ import {
   switchboardChangeTargetsLine,
   switchboardChangeTargetsRingGroup,
   switchboardLineLabelKey,
+  switchboardLineUnavailable,
   switchboardMinutesSince,
   switchboardHolidayDate,
   switchboardMonthDate,
   switchboardPendingChange,
+  switchboardRingGroupSeconds,
   switchboardUndoableChanges,
   switchboardWeekdayDate,
 } from "./switchboard.ts";
@@ -122,4 +124,29 @@ test("switchboardHolidayDate: an explicit year is used, an omitted one falls bac
   const everyYear = switchboardHolidayDate({ month: 12, day: 25 });
   assert.equal(everyYear.getUTCMonth(), 11);
   assert.equal(everyYear.getUTCDate(), 25);
+});
+
+// 28-dic-2026 crash fix: a line/ring-group PBX report can arrive error-only, with no forward/seconds.
+test("switchboardLineUnavailable: no report at all is unavailable", () => {
+  assert.equal(switchboardLineUnavailable(null), true);
+});
+
+test("switchboardLineUnavailable: an error-only report (no forward) is unavailable", () => {
+  assert.equal(switchboardLineUnavailable({ forward: undefined }), true);
+});
+
+test("switchboardLineUnavailable: a report with forward is available", () => {
+  assert.equal(switchboardLineUnavailable({ forward: { enabled: true, destination: "x", timetype: "y" } }), false);
+});
+
+test("switchboardRingGroupSeconds: no report at all has no seconds", () => {
+  assert.equal(switchboardRingGroupSeconds(null), null);
+});
+
+test("switchboardRingGroupSeconds: an error-only report (no seconds) has no seconds", () => {
+  assert.equal(switchboardRingGroupSeconds({ seconds: undefined }), null);
+});
+
+test("switchboardRingGroupSeconds: a report with seconds returns the number", () => {
+  assert.equal(switchboardRingGroupSeconds({ seconds: 30 }), 30);
 });

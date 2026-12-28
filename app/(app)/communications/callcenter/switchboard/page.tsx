@@ -138,7 +138,10 @@ export default function SwitchboardPage() {
           {isSwitchboardStateStale(board.stateReportedAt, new Date()) && (
             <p className="rounded-md bg-warning-foreground/10 px-3 py-2 text-sm text-warning-foreground">{t("staleWarning")}</p>
           )}
-          {!board.state.writesEnabled && (
+          {!board.state && (
+            <p className="rounded-md bg-warning-foreground/10 px-3 py-2 text-sm text-warning-foreground">{t("stateMissingBanner")}</p>
+          )}
+          {board.state && !board.state.writesEnabled && (
             <p className="rounded-md bg-muted px-3 py-2 text-sm text-muted-foreground">{t("writesDisabledBanner")}</p>
           )}
 
@@ -167,8 +170,8 @@ export default function SwitchboardPage() {
                       ))}
                   </div>
                 )}
-                <SwitchboardOfficeHours pbx={board.pbx} officeTimes={board.state.officeTimes} onChanged={onChanged} />
-                <SwitchboardHolidays pbx={board.pbx} holidays={board.state.holidays} onChanged={onChanged} />
+                <SwitchboardOfficeHours pbx={board.pbx} officeTimes={board.state?.officeTimes ?? []} onChanged={onChanged} />
+                <SwitchboardHolidays pbx={board.pbx} holidays={board.state?.holidays ?? []} onChanged={onChanged} />
               </div>
               <SwitchboardHistoryPanel changes={changes} onChanged={onChanged} />
             </TabsContent>

@@ -8887,6 +8887,7 @@
       "readAgo": "Read {minutes} min ago",
       "neverReported": "Never reported",
       "staleWarning": "The office agent isn't responding: what you see may be out of date.",
+      "stateMissingBanner": "The switchboard hasn't reported yet: controls are disabled.",
       "writesDisabledBanner": "Changes stay queued: the agent isn't applying changes yet.",
       "linesEmpty": "This switchboard has no lines.",
       "forwardLabel": "Forwards to Marypili outside office hours",

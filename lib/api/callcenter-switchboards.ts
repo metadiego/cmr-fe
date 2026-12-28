@@ -22,23 +22,27 @@ export type SwitchboardRingGroupConfig = {
   destination?: string;
 };
 
+// The PBX report for a line can arrive error-only (`{ lineId, number, inboundRoute, error }`, no
+// forward/ringGroup/name/permission at all) when the central couldn't be read for that line —
+// everything past `error` is therefore optional, never assume it's there (28-dic-2026 crash fix).
 export type SwitchboardLineState = {
   lineId: string;
   number: string;
   inboundRoute: string;
-  name: string;
-  ringGroup: string;
-  permission: string;
-  forward: { enabled: boolean; destination: string; timetype: string };
+  name?: string;
+  ringGroup?: string;
+  permission?: string;
+  forward?: { enabled: boolean; destination: string; timetype: string };
   error?: string;
 };
 
+// Same error-only shape as SwitchboardLineState above: `{ ringGroup, error }` alone is valid.
 export type SwitchboardRingGroupState = {
   ringGroup: string;
-  name: string;
-  seconds: number;
-  destinationType: string;
-  destination: string;
+  name?: string;
+  seconds?: number;
+  destinationType?: string;
+  destination?: string;
   error?: string;
 };
 
@@ -72,7 +76,8 @@ export type Switchboard = {
   pbx: string;
   forwardDestination: string;
   ringGroups: SwitchboardRingGroupConfig[];
-  state: SwitchboardState;
+  // null when the central hasn't reported at all yet (28-dic-2026 crash fix) — never assume it's there.
+  state: SwitchboardState | null;
   stateReportedAt: string | null;
   lines: SwitchboardLine[];
 };
