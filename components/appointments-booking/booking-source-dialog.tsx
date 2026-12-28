@@ -11,6 +11,7 @@ import { apiErrorLabel } from "@/lib/api/errors";
 import { putBookingSource } from "@/lib/api/booking-sources";
 import {
   callRowValue,
+  isJustEndedCall,
   otherTodayOpen,
   pickBody,
   pickFromValue,
@@ -152,7 +153,7 @@ export function BookingSourceDialog({
       >
         {shown.current && calls.current && (
           <Choice value="current">
-            <span className="font-medium">{t("current")}</span>
+            <span className="font-medium">{t(isJustEndedCall(calls.current) ? "justEnded" : "current")}</span>
             <CurrentText call={calls.current} />
           </Choice>
         )}

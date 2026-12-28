@@ -24,6 +24,10 @@ export type CurrentCall = {
   direction: "entrante" | "saliente";
   startedAt: string | null;
   isPatientNumber: boolean;
+  /** Null while the call is still live; a timestamp once the operator hung up but the call record
+   *  has not arrived yet (BE §4.1.1, up to `bookingWindowMinutes`) — the modal then calls it «the
+   *  call I just ended» instead of «in progress», though it is picked the same way. */
+  endedAt: string | null;
 };
 
 export type MyCallsToday = {
@@ -59,6 +63,12 @@ export function bookingSourceTargets(result: BookingResult): string[] {
   if (result.mode !== "booked" || !result.patient.id) return [];
   const ids = result.items.filter((i) => i.kind === "medical" && i.id).map((i) => i.id!);
   return [...new Set(ids)];
+}
+
+/** Whether the current call has already ended (BE §4.1.1): the modal then reads «the call I just
+ *  ended» instead of «in progress», everything else about the pick stays the same. */
+export function isJustEndedCall(call: CurrentCall): boolean {
+  return call.endedAt !== null;
 }
 
 /**

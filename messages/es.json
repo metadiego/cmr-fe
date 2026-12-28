@@ -9138,6 +9138,7 @@
       "title": "¿De qué llamada salió esta cita?",
       "patient": "Paciente: {name}",
       "current": "La llamada en curso",
+      "justEnded": "La llamada que acabo de terminar",
       "lastReceived": "La última llamada que recibí",
       "lastMade": "La última llamada que hice",
       "otherToday": "Otra llamada de hoy",

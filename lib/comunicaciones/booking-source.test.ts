@@ -5,6 +5,7 @@ import type { BookingResult } from "../agenda/booking/booking-result.ts";
 import {
   bookingSourceTargets,
   callRowValue,
+  isJustEndedCall,
   otherTodayOpen,
   pickBody,
   pickFromValue,
@@ -41,6 +42,7 @@ const live: CurrentCall = {
   direction: "entrante",
   startedAt: "2026-12-22T15:00:00Z",
   isPatientNumber: true,
+  endedAt: null,
 };
 
 const calls = (over: Partial<MyCallsToday> = {}): MyCallsToday => ({
@@ -79,6 +81,14 @@ test("bookingSourceTargets: a medical item without id is skipped; several medica
     ],
   });
   assert.deepEqual(bookingSourceTargets(r), ["a1", "a2"]);
+});
+
+test("isJustEndedCall: a live call (endedAt null) is not just-ended", () => {
+  assert.equal(isJustEndedCall(live), false);
+});
+
+test("isJustEndedCall: a call with an endedAt timestamp is just-ended", () => {
+  assert.equal(isJustEndedCall({ ...live, endedAt: "2026-12-28T15:05:00Z" }), true);
 });
 
 test("bookingSourceTargets: without a patient id there is nothing to ask", () => {
