@@ -40,6 +40,12 @@ export function useHasCustomBackground(): boolean {
 export function PresentationProvider({ children }: { children: React.ReactNode }) {
   const isDark = useIsDark();
   const { setTheme } = useTheme();
+  // `setTheme` changes identity on every theme change, so it cannot be a dependency of the fetch below:
+  // each switch re-read the profile before its save landed and put the old theme back.
+  const setThemeRef = React.useRef(setTheme);
+  React.useEffect(() => {
+    setThemeRef.current = setTheme;
+  }, [setTheme]);
   const [effective, setEffective] = React.useState<ThemeConfig | null>(null);
   const [hasBackground, setHasBackground] = React.useState(false);
 
@@ -61,20 +67,19 @@ export function PresentationProvider({ children }: { children: React.ReactNode }
         // El tema vive en el PERFIL, no en el navegador: se aplica el que resuelve el BE (claro por
         // defecto; oscuro solo si el usuario lo eligió), IGNORANDO lo que hubiera en localStorage — eso
         // es justo lo que antes dejaba el oscuro pegado en un Chrome. Handoff be-el-tema-arranca-en-claro.
-        if (session) setTheme(appThemeFromPreferences(res as MyPreferences));
+        if (session) setThemeRef.current(appThemeFromPreferences(res as MyPreferences));
       } catch {
         // No preferences / not reachable → keep globals.css defaults, and fall back to LIGHT rather
         // than whatever mode this browser last stored: the theme belongs to the profile, so an
         // unreadable profile must not leave a stale dark mode on screen.
-        if (active) setTheme("light");
+        if (active) setThemeRef.current("light");
       }
     })();
 
     return () => {
       active = false;
     };
-    // setTheme de next-themes es estable; se incluye para satisfacer exhaustive-deps sin re-fetch.
-  }, [setTheme]);
+  }, []);
 
   React.useEffect(() => {
     if (!effective) return;
