@@ -45,6 +45,10 @@ that groups events.
 
 - With the tab hidden, an event does not call `onInvalidate`. `onEvent` still runs, so notices and toasts work.
 - When the tab is seen again it reloads once, as today.
+- The nursing panel is the exception (`whileHidden`): its alarm sounds from the data it loads, so it must ring in a
+  hidden tab too.
+- `onInvalidate` is told why: a live event, or a recovery (tab seen again, network back, poll). A recovery may have
+  missed events, so it always reloads everything, whatever the events seen said.
 
 ### Which event reloads what (patient desk)
 
