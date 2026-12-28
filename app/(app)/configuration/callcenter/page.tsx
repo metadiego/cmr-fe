@@ -163,9 +163,11 @@ function ChannelRow({
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium">{channel.number}</p>
         <p className="truncate text-xs text-muted-foreground">
-          {t.has(`channelName.${channel.channel}`)
-            ? t(`channelName.${channel.channel}`)
-            : channel.channel}
+          {channel.labelKey && tRoot.has(channel.labelKey)
+            ? tRoot(channel.labelKey)
+            : t.has(`channelName.${channel.channel}`)
+              ? t(`channelName.${channel.channel}`)
+              : channel.channel}
           {channel.pbx && <> · {channel.pbx}</>}
           {channel.defaultForPbx && <> · {t("defaultForPbx")}</>}
         </p>

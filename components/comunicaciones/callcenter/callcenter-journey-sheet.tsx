@@ -4,8 +4,9 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { listCalls, type Call } from "@/lib/api/callcenter";
-import { lineLabel } from "@/lib/comunicaciones/callcenter-dashboard";
+import { channelLabelKey, lineLabel } from "@/lib/comunicaciones/callcenter-dashboard";
 import { apiErrorLabel } from "@/lib/api/errors";
+import { useCallcenterChannelLabels } from "@/hooks/use-callcenter-channel-labels";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { EmptyState, ErrorState, LoadingPanel } from "@/components/kit/panel";
 import { StatusBadge } from "@/components/kit/status-badge";
@@ -17,13 +18,13 @@ function fmtTime(iso: string | null): string {
   return new Date(iso).toLocaleTimeString("es-PR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 }
 
-function legLineLabelKey(c: Call): string | null {
+function legLineLabelKey(c: Call, channelLabels: Map<string, string> | null): string | null {
   if (c.lineNumber === "unknown") return "callcenter.line.unknown";
   if (c.lineNumber === "internal") return "callcenter.line.internal";
-  return c.channel ? `callcenter.channel.${c.channel}` : null;
+  return c.channel ? channelLabelKey(c.channel, channelLabels) : null;
 }
 
-function JourneyLegRow({ call, current }: { call: Call; current: boolean }) {
+function JourneyLegRow({ call, current, channelLabels }: { call: Call; current: boolean; channelLabels: Map<string, string> | null }) {
   const t = useTranslations("callcenter");
   const tRoot = useTranslations();
   const roleLabel = call.journeyRole ? t(`journeyRole.${call.journeyRole}`) : "—";
@@ -34,7 +35,7 @@ function JourneyLegRow({ call, current }: { call: Call; current: boolean }) {
         <span className="text-xs tabular-nums text-muted-foreground">{fmtTime(call.startedAt)}</span>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">
-        {lineLabel({ line: call.lineNumber, labelKey: legLineLabelKey(call) }, tRoot.has, tRoot)}
+        {lineLabel({ line: call.lineNumber, labelKey: legLineLabelKey(call, channelLabels) }, tRoot.has, tRoot)}
         {call.staffName ? ` · ${call.staffName}` : call.extension ? ` · ${call.extension}` : ""}
       </p>
       <div className="mt-2">
@@ -47,6 +48,7 @@ function JourneyLegRow({ call, current }: { call: Call; current: boolean }) {
 function JourneyBody({ journeyId, currentCallId, from, to }: { journeyId: string; currentCallId: string; from: string; to: string }) {
   const t = useTranslations("callcenter");
   const tRoot = useTranslations();
+  const channelLabels = useCallcenterChannelLabels();
   const [state, setState] = React.useState<FetchState>({ kind: "loading" });
 
   React.useEffect(() => {
@@ -72,7 +74,7 @@ function JourneyBody({ journeyId, currentCallId, from, to }: { journeyId: string
   return (
     <div className="space-y-2">
       {state.data.map((c) => (
-        <JourneyLegRow key={c.id} call={c} current={c.id === currentCallId} />
+        <JourneyLegRow key={c.id} call={c} current={c.id === currentCallId} channelLabels={channelLabels} />
       ))}
     </div>
   );

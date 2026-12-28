@@ -3,9 +3,10 @@
 import { useTranslations } from "next-intl";
 
 import { listCalls, type Call } from "@/lib/api/callcenter";
-import { lineLabel, pbxParam, type CallcenterPbx } from "@/lib/comunicaciones/callcenter-dashboard";
+import { channelLabelKey, lineLabel, pbxParam, type CallcenterPbx } from "@/lib/comunicaciones/callcenter-dashboard";
 import { extensionDisplay } from "@/lib/comunicaciones/call-row";
 import { useResource } from "@/hooks/use-resource";
+import { useCallcenterChannelLabels } from "@/hooks/use-callcenter-channel-labels";
 import { Panel, EmptyState, LoadingPanel, ErrorState } from "@/components/kit/panel";
 import { CallcenterRecordingButton } from "./callcenter-recording-button";
 import { CallcenterTranscriptButton } from "./callcenter-transcript-button";
@@ -15,10 +16,10 @@ function fmtTime(iso: string | null): string {
   return new Date(iso).toLocaleTimeString("es-PR", { hour: "2-digit", minute: "2-digit" });
 }
 
-function rowLineLabelKey(c: Call): string | null {
+function rowLineLabelKey(c: Call, channelLabels: Map<string, string> | null): string | null {
   if (c.lineNumber === "unknown") return "callcenter.line.unknown";
   if (c.lineNumber === "internal") return "callcenter.line.internal";
-  return c.channel ? `callcenter.channel.${c.channel}` : null;
+  return c.channel ? channelLabelKey(c.channel, channelLabels) : null;
 }
 
 const TITLE_KEY: Record<CallcenterPbx, string> = {
@@ -41,6 +42,7 @@ export function CallcenterTodayPanel({ from, pbx, refreshKey }: { from: string; 
   const tRoot = useTranslations();
   const key = `${from}|${pbx}|${refreshKey}`;
   const { state } = useResource(() => listCalls({ from, to: from, pbx: pbxParam(pbx), limit: 50 }, null), [key]);
+  const channelLabels = useCallcenterChannelLabels();
 
   return (
     <Panel title={t(TITLE_KEY[pbx])}>
@@ -57,7 +59,7 @@ export function CallcenterTodayPanel({ from, pbx, refreshKey }: { from: string; 
                   {pbx === "all" && TAG_KEY[c.pbx] && <> · {t(TAG_KEY[c.pbx])}</>}
                 </span>
                 <span className="block truncate text-muted-foreground">
-                  {lineLabel({ line: c.lineNumber, labelKey: rowLineLabelKey(c) }, tRoot.has, tRoot)} · {extensionDisplay(c.extension, tRoot)} · {c.from ?? "—"} →{" "}
+                  {lineLabel({ line: c.lineNumber, labelKey: rowLineLabelKey(c, channelLabels) }, tRoot.has, tRoot)} · {extensionDisplay(c.extension, tRoot)} · {c.from ?? "—"} →{" "}
                   {c.toNumber ?? "—"} · {c.status}
                 </span>
               </span>

@@ -5,6 +5,8 @@ import { resolveRange,
   callbackNumberOf,
   callcenterTabParams,
   canCallBack,
+  channelLabelKey,
+  channelLabelKeyMap,
   filterLiveCalls,
   formatCallTimestamp,
   formatHoursMinutes,
@@ -241,6 +243,26 @@ test("formatLineNumber: 10 digits group as 3-3-4", () => {
 test("formatLineNumber: a non-10-digit line (e.g. 'unknown'/'internal') passes through unchanged", () => {
   assert.equal(formatLineNumber("unknown"), "unknown");
   assert.equal(formatLineNumber("internal"), "internal");
+});
+
+test("channelLabelKeyMap: keys by channel, skipping a null labelKey", () => {
+  const map = channelLabelKeyMap([
+    { channel: "tv", labelKey: "callcenter.channel.promoFutura" },
+    { channel: "facebook", labelKey: null },
+  ]);
+  assert.equal(map.get("tv"), "callcenter.channel.promoFutura");
+  assert.equal(map.has("facebook"), false);
+});
+
+test("channelLabelKey: prefers the catalogue's current labelKey over the historical interpolated guess — the exact bug a renamed line (787-710-2800, channel stays 'tv') hit", () => {
+  const map = channelLabelKeyMap([{ channel: "tv", labelKey: "callcenter.channel.promoFutura" }]);
+  assert.equal(channelLabelKey("tv", map), "callcenter.channel.promoFutura");
+});
+
+test("channelLabelKey: falls back to the interpolated key when the channel is unmapped, the map has no entry, or the catalogue hasn't loaded yet", () => {
+  const map = channelLabelKeyMap([{ channel: "tv", labelKey: "callcenter.channel.promoFutura" }]);
+  assert.equal(channelLabelKey("facebook", map), "callcenter.channel.facebook");
+  assert.equal(channelLabelKey("tv", null), "callcenter.channel.tv");
 });
 
 test("filterLiveCalls: 'all' returns every row, including the old per-extension feed's", () => {

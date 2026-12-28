@@ -8696,7 +8696,8 @@
       "tv": "TV",
       "general": "Principal",
       "3cx": "3CX",
-      "marypili": "Marypili"
+      "marypili": "Marypili",
+      "promoFutura": "Promo - Futura"
     },
     "hourlyTitle": "Llamadas por hora",
     "hourlyTooltip": "{hour}:00 · {total}",

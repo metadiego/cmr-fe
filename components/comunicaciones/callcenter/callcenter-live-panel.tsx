@@ -4,7 +4,8 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import type { LiveCall } from "@/lib/api/callcenter";
-import { filterLiveCalls, formatMinSec, isLiveRowStale, type LiveDirectionFilter } from "@/lib/comunicaciones/callcenter-dashboard";
+import { channelLabelKey, filterLiveCalls, formatMinSec, isLiveRowStale, type LiveDirectionFilter } from "@/lib/comunicaciones/callcenter-dashboard";
+import { useCallcenterChannelLabels } from "@/hooks/use-callcenter-channel-labels";
 import { Panel, RecordTable, Th, Td, EmptyState } from "@/components/kit/panel";
 import { Badge } from "@/components/ui/badge";
 import { SegmentedControl } from "@/components/kit/segmented-control";
@@ -24,6 +25,8 @@ const PBX_LABEL_KEY: Record<string, "pbxUcm" | "pbx3cx"> = {
 // legacy screen never had.
 export function CallcenterLivePanel({ calls }: { calls: LiveCall[] }) {
   const t = useTranslations("callcenter");
+  const tRoot = useTranslations();
+  const channelLabels = useCallcenterChannelLabels();
   const [now, setNow] = React.useState(() => new Date());
   const [filter, setFilter] = React.useState<LiveDirectionFilter>("all");
   React.useEffect(() => {
@@ -104,7 +107,10 @@ export function CallcenterLivePanel({ calls }: { calls: LiveCall[] }) {
                   </span>
                   {c.direction && <span className="block text-xs text-muted-foreground">{t(`direction.${c.direction}`)}</span>}
                 </Td>
-                <Td>{t.has(`channel.${c.channel}`) ? t(`channel.${c.channel}`) : c.channel}</Td>
+                <Td>{(() => {
+                  const key = channelLabelKey(c.channel, channelLabels);
+                  return tRoot.has(key) ? tRoot(key) : c.channel;
+                })()}</Td>
               </tr>
             );
           })}

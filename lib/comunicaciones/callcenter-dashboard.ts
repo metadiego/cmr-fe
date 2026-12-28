@@ -180,6 +180,26 @@ export function formatLineNumber(line: string): string {
   return `${line.slice(0, 3)}-${line.slice(3, 6)}-${line.slice(6)}`;
 }
 
+/** Each channel's CURRENT catalogue `labelKey` (cmr-be's own `call_channels`), keyed by `channel`
+ *  (e.g. "tv" → "callcenter.channel.promoFutura"). A call record only ever carries the raw `channel`
+ *  value, which the BE keeps stable even when the line behind it is renamed (handoff
+ *  handoff-canal-promo-futura.md: 787-710-2800 stayed `channel: "tv"` after its labelKey moved from
+ *  `callcenter.channel.tv` to `callcenter.channel.promoFutura`) — so a key built by interpolating the
+ *  raw channel (`` `callcenter.channel.${channel}` ``) silently freezes on the OLD name. Resolve
+ *  through this map instead of interpolating. */
+export function channelLabelKeyMap(channels: readonly { channel: string; labelKey: string | null }[]): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const c of channels) if (c.labelKey) map.set(c.channel, c.labelKey);
+  return map;
+}
+
+/** The label key for a call's `channel`: the catalogue's current one when known, else the historical
+ *  `callcenter.channel.<channel>` guess (same fallback this code used before the catalogue existed —
+ *  keeps working offline or while the channels list is still loading). */
+export function channelLabelKey(channel: string, map: Map<string, string> | null): string {
+  return map?.get(channel) ?? `callcenter.channel.${channel}`;
+}
+
 /** The "Perdidas asignadas" bubble's own count (cmr-be #900): her own pending items when she has any;
  *  otherwise the team-wide pending total. A manager with no personal assignments always has `mine ===
  *  0` — showing a bare 0 there would read as "nothing to do" when the team may have hundreds pending. */

@@ -4,8 +4,9 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { listCalls, type Call } from "@/lib/api/callcenter";
-import { callcenterTabParams, canCallBack, formatMinSec, lineLabel, pbxParam, type CallcenterPbx, type CallcenterTab } from "@/lib/comunicaciones/callcenter-dashboard";
+import { callcenterTabParams, canCallBack, channelLabelKey, formatMinSec, lineLabel, pbxParam, type CallcenterPbx, type CallcenterTab } from "@/lib/comunicaciones/callcenter-dashboard";
 import { useResource } from "@/hooks/use-resource";
+import { useCallcenterChannelLabels } from "@/hooks/use-callcenter-channel-labels";
 import { useCan } from "@/hooks/use-can";
 import { SegmentedControl } from "@/components/kit/segmented-control";
 import { StatusBadge } from "@/components/kit/status-badge";
@@ -20,12 +21,14 @@ import { CallcenterJourneyButton } from "./callcenter-journey-button";
 import { extensionDisplay } from "@/lib/comunicaciones/call-row";
 
 // A call's own line label, from fields the row already carries: `unknown`/`internal` map to their
-// own catalogue labelKey; any other line uses its `channel` (1:1 with the line in the catalogue, the
-// same dimension the "Canal" column already reads) — falls back to the formatted number either way.
-function callLineLabelKey(c: Call): string | null {
+// own catalogue labelKey; any other line uses its `channel`, resolved through the live channel
+// catalogue (1:1 with the line, the same dimension the "Canal" column reads) rather than by
+// interpolating `channel` into a key by hand — that freezes on a renamed line's OLD labelKey
+// (handoff-canal-promo-futura.md). Falls back to the formatted number either way.
+function callLineLabelKey(c: Call, channelLabels: Map<string, string> | null): string | null {
   if (c.lineNumber === "unknown") return "callcenter.line.unknown";
   if (c.lineNumber === "internal") return "callcenter.line.internal";
-  return c.channel ? `callcenter.channel.${c.channel}` : null;
+  return c.channel ? channelLabelKey(c.channel, channelLabels) : null;
 }
 
 const TABS: readonly { value: CallcenterTab; labelKey: string }[] = [
@@ -87,6 +90,7 @@ export function CallcenterCallsTable({
   };
   const key = JSON.stringify(params) + "|" + refreshKey;
   const { state } = useResource(() => listCalls(params, null), [key]);
+  const channelLabels = useCallcenterChannelLabels();
   const rowsState = state.kind === "ok" ? ({ kind: "ok" as const, data: state.data.items }) : state;
   const meta = state.kind === "ok" ? state.data.pagination : { total: 0, page, limit: 50 };
 
@@ -95,7 +99,7 @@ export function CallcenterCallsTable({
     {
       key: "line",
       header: t("colLine"),
-      cell: (c) => lineLabel({ line: c.lineNumber, labelKey: callLineLabelKey(c) }, tRoot.has, tRoot),
+      cell: (c) => lineLabel({ line: c.lineNumber, labelKey: callLineLabelKey(c, channelLabels) }, tRoot.has, tRoot),
     },
     { key: "direction", header: t("colDirection"), cell: (c) => (c.direction ? t(`direction.${c.direction}`) : "—") },
     { key: "from", header: t("colFrom"), cell: (c) => c.from ?? "—" },
@@ -132,7 +136,14 @@ export function CallcenterCallsTable({
       header: t("colOutcome"),
       cell: (c) => (c.outcome ? <StatusBadge kind="callOutcome" value={c.outcome} /> : "—"),
     },
-    { key: "channel", header: t("colChannel"), cell: (c) => (t.has(`channel.${c.channel}`) ? t(`channel.${c.channel}`) : c.channel) },
+    {
+      key: "channel",
+      header: t("colChannel"),
+      cell: (c) => {
+        const key = channelLabelKey(c.channel, channelLabels);
+        return tRoot.has(key) ? tRoot(key) : c.channel;
+      },
+    },
     {
       key: "summary",
       header: t("colSummary"),
