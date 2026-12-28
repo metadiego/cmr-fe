@@ -20,6 +20,7 @@ export interface CitaStreamEvent {
     isFirstVisit: boolean;
     doctorId: string | null;
     vitalsNurseId: string | null;
+    patientId?: string; // whose: sessions always, invoices when known
   };
   actorId: string | null;
   version: number;

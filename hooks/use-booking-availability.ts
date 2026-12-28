@@ -327,9 +327,9 @@ export function useBookingLive(p: {
     onEvent: (e) => {
       collected.current.push(e.status?.date)
     },
-    onInvalidate: () => {
-      const events =
-        collected.current.length > 0 ? collected.current : [undefined]
+    onInvalidate: (cause) => {
+      // A recovery may have missed events: every visible day, not just the collected ones.
+      const events = cause === "event" && collected.current.length > 0 ? collected.current : [undefined]
       collected.current = []
       const dates = datesToRefresh(events, latest.current.visible)
       if (dates.length > 0) latest.current.onRefresh(dates)

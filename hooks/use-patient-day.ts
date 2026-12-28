@@ -30,6 +30,9 @@ import { terminalChecker } from "@/lib/lifecycle/board-catalogue"
 import { useResource } from "@/hooks/use-resource"
 import { useCitaStream as useLiveStream } from "@/hooks/use-cita-stream"
 import type { CitaStreamEvent } from "@/lib/api/citas-stream"
+import { NOT_ABOUT_THE_DAY, type RefreshCause } from "@/lib/api/live-refresh"
+import { touchesBoardsOf } from "@/lib/frontdesk/board-event"
+import { boardKey } from "@/lib/frontdesk/board-request"
 import { CONSULTATION_BOARD, isConsultationBoard } from "@/lib/frontdesk/consultation-board"
 
 export interface PatientDayData {
@@ -66,7 +69,10 @@ export function usePatientDay(
   onAutoregistro?: (e: CitaStreamEvent) => void,
   // cmr-be #804: fired on the SSE `entity: "desk-list"` event (a patient was added to/removed from a
   // desk list elsewhere — another tab, another person). Same reasoning as onAutoregistro above.
-  onDeskList?: (e: CitaStreamEvent) => void
+  onDeskList?: (e: CitaStreamEvent) => void,
+  // The patient whose boards are on screen: another patient's event leaves them alone. Without it,
+  // every patient is on screen (the one-service viewer).
+  openPatient?: React.RefObject<string | null>
 ): Omit<PatientDayData, "boardsBySlug"> {
   const tabsRes = useResource<FrontdeskTab[]>(
     () =>
@@ -194,23 +200,35 @@ export function usePatientDay(
     [sessions]
   )
 
-  // Bumped on every refresh (action or live event) so the open patient's boards
-  // (useServiceBoards) refetch together with the day.
+  // Bumped on every refresh that can change the open patient's boards (useServiceBoards), so they
+  // refetch together with the day.
   const [refreshTick, setRefreshTick] = React.useState(0)
   const refresh = React.useCallback(() => {
     sessionsRes.refresh()
     consultRes.refresh()
     setRefreshTick((n) => n + 1)
   }, [sessionsRes, consultRes])
+  // A live event reloads the day, and the boards only if one of the events was about them. A recovery
+  // (tab seen again, network back) may have missed events: always everything.
+  const boardsTouched = React.useRef(false)
+  const onLiveRefresh = (cause: RefreshCause) => {
+    const boardsToo = cause === "recovery" || boardsTouched.current
+    boardsTouched.current = false
+    if (boardsToo) return refresh()
+    sessionsRes.refresh()
+    consultRes.refresh()
+  }
 
   const { live } = useLiveStream({
     centroId: centerId ?? null,
     enabled: !!centerId,
-    onInvalidate: refresh,
-    onEvent: (onAutoregistro || onDeskList) && ((e) => {
+    ignoreEntities: NOT_ABOUT_THE_DAY,
+    onInvalidate: onLiveRefresh,
+    onEvent: (e) => {
+      if (touchesBoardsOf(e, openPatient?.current ?? null)) boardsTouched.current = true
       if (e.entity === "autoregistro") onAutoregistro?.(e)
       if (e.entity === "desk-list") onDeskList?.(e)
-    }),
+    },
   })
 
   const fail = [sessionsRes, servicesRes, serviceDefRes]
@@ -246,10 +264,12 @@ export function useServiceBoards(
   centerId: string | undefined,
   date: string,
   slugs: string[],
-  refreshTick: number
+  refreshTick: number,
+  // Only this patient's rows; null = everyone's (the one-service viewer).
+  patientId: string | null
 ): Record<string, ServiceBoard> {
   const slugsKey = [...new Set(slugs)].sort().join(",")
-  // Last good board per center/day/slug: a failed refetch (a 429, a network blip) keeps the table the
+  // Last good board per center/day/slug/patient: a failed refetch (a 429, a network blip) keeps the table the
   // desk was looking at instead of blanking it to bare column titles.
   const lastGood = React.useRef(new Map<string, ServiceBoard>())
   const res = useResource<Record<string, ServiceBoard>>(
@@ -257,11 +277,11 @@ export function useServiceBoards(
       centerId && slugsKey
         ? Promise.all(
             slugsKey.split(",").map(async (slug) => {
-              const key = `${centerId}|${date}|${slug}`
+              const key = boardKey(centerId, date, slug, patientId)
               // A rejected load (429 / blip) is retried twice with a pause before giving up.
               for (let attempt = 0; attempt < 3; attempt++) {
                 try {
-                  const b = await getServiceBoard(slug, date, centerId)
+                  const b = await getServiceBoard(slug, date, centerId, undefined, patientId ? [patientId] : undefined)
                   lastGood.current.set(key, b)
                   return [slug, b] as const
                 } catch {
@@ -277,7 +297,7 @@ export function useServiceBoards(
             Object.fromEntries(pairs.filter((p) => p !== null))
           )
         : Promise.resolve({}),
-    [centerId, date, slugsKey]
+    [centerId, date, slugsKey, patientId]
   )
   // A refresh (action or live event) refetches in place, keeping the tables on screen meanwhile.
   const { refresh } = res

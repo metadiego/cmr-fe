@@ -110,7 +110,8 @@ export function PatientDesk() {
   const inRoomSummaryVisible = toolbar.isVisible("inRoomSummary")
   const deskLists = useDeskListsToday(gate.centro)
   const { onAutoregistro, onDeskList } = usePatientDeskLiveEvents(selfCheckInToday, deskLists)
-  const day = usePatientDay(gate.centro, date, onAutoregistro, onDeskList)
+  const openPatient = React.useRef<string | null>(null)
+  const day = usePatientDay(gate.centro, date, onAutoregistro, onDeskList, openPatient)
   // One queue subscription for the strip and the doctors dropdown («En consulta ahora»).
   const therapyQueue = useTherapyQueue(gate.centro, date)
   // Services / consultation / all. Starts on consultation for whoever has «lands on Consulta» in their
@@ -281,12 +282,16 @@ export function PatientDesk() {
   const effectiveSelected = patients.some((p) => p.patientId === selectedId)
     ? selectedId
     : (patients[0]?.patientId ?? null)
+  React.useEffect(() => {
+    openPatient.current = effectiveSelected
+  }, [effectiveSelected])
   // Only the open patient's service boards are fetched (and refetched on every refresh).
   const boardsBySlug = useServiceBoards(
     gate.centro,
     date,
     (day.patients.find((p) => p.patientId === effectiveSelected)?.services ?? []).map((s) => s.slug),
-    day.refreshTick
+    day.refreshTick,
+    effectiveSelected
   )
   const data = React.useMemo(() => ({ ...day, boardsBySlug }), [day, boardsBySlug])
 

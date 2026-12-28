@@ -3,6 +3,7 @@ import type { ApiWarning, BookingChannel } from "./types";
 import { apiFetch, apiFetchEnvelope, oneCenterPath, tenantOf } from "./client";
 import type { CenterChoice } from "@/lib/clinic-read-scope";
 import { bookableServicesPath } from "@/lib/frontdesk/bookable-services-path";
+import { boardQuery } from "@/lib/frontdesk/board-request";
 import { normalizeBookMultipleResult, type BookMultipleResultRaw } from "./book-multiple";
 
 // Escritura con avisos NO bloqueantes (BE PR #168): la operación se realiza y el BE adjunta
@@ -276,13 +277,10 @@ export function getFrontdeskTablero(
   centroId?: string,
   // Rango (2 fechas, solo gerente — PR #141): desde/hasta mandan sobre `fecha`.
   rango?: { desde: string; hasta: string },
+  patientIds?: string[], // only their rows
 ): Promise<FrontdeskTablero> {
-  const sp = new URLSearchParams({ service: servicio, date: fecha });
-  if (rango) {
-    sp.set("from", rango.desde);
-    sp.set("to", rango.hasta);
-  }
-  return apiFetch<FrontdeskTablero>(`/frontdesk/tablero?${sp.toString()}`, {}, centroId);
+  const query = boardQuery({ service: servicio, date: fecha, from: rango?.desde, to: rango?.hasta, patientIds });
+  return apiFetch<FrontdeskTablero>(`/frontdesk/tablero?${query}`, {}, centroId);
 }
 
 // Confirm / unconfirm a therapy session (cmr-be 4a, permission `appointments.confirm` in the session's

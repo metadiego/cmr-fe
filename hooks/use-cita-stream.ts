@@ -3,19 +3,25 @@
 import * as React from "react";
 
 import { subscribeCitas, type CitaStreamEvent } from "@/lib/api/citas-stream";
+import { eventRefreshes, type RefreshCause } from "@/lib/api/live-refresh";
 import { classifyStreamFailure, type StreamFailure } from "@/lib/api/stream-retry";
+
+const isVisible = () => document.visibilityState === "visible";
 
 // Subscribes to the citas SSE stream for a scope and calls onInvalidate
 // (debounced) whenever something changes — so every open window refreshes live.
 // Reconnects with backoff and resumes via Last-Event-ID. Returns { live } plus
 // `failure`: why the loop gave up, so a screen can say "pick a center" instead of
 // pretending the stream is merely offline.
+// A HIDDEN tab does not reload on events: it catches up once when seen (onEvent still runs).
 //   centroId: string → that clinic; null → combined (all permitted).
 export function useCitaStream(opts: {
   centroId?: string | null;
   enabled?: boolean;
   entidad?: string; // only react to events of this entity (cita|sesion|…)
-  onInvalidate: () => void;
+  ignoreEntities?: ReadonlySet<string>; // events that never reload this screen (onEvent still gets them)
+  whileHidden?: boolean; // keep reloading in a hidden tab (a screen that sounds an alarm)
+  onInvalidate: (cause: RefreshCause) => void;
   onEvent?: (e: CitaStreamEvent) => void;
   debounceMs?: number;
   pollMs?: number; // safety-net refetch interval while NOT live (SSE down)
@@ -51,9 +57,9 @@ export function useCitaStream(opts: {
     const onVisible = () => {
       // Coming back to the tab tries ONE recovery refetch even after a failure (the session may have
       // been renewed elsewhere); the interval below is what must never loop.
-      if (document.visibilityState === "visible") cbRef.current.onInvalidate();
+      if (document.visibilityState === "visible") cbRef.current.onInvalidate("recovery");
     };
-    const onOnline = () => cbRef.current.onInvalidate();
+    const onOnline = () => cbRef.current.onInvalidate("recovery");
     document.addEventListener("visibilitychange", onVisible);
     window.addEventListener("online", onOnline);
     const poll = setInterval(() => {
@@ -61,7 +67,7 @@ export function useCitaStream(opts: {
       // heals by retrying. Only poll a VISIBLE tab whose stream is merely offline (no hard failure).
       if (document.visibilityState !== "visible") return;
       if (failureRef.current) return;
-      if (!liveRef.current) cbRef.current.onInvalidate();
+      if (!liveRef.current) cbRef.current.onInvalidate("recovery");
     }, pollMs);
     return () => {
       document.removeEventListener("visibilitychange", onVisible);
@@ -80,7 +86,10 @@ export function useCitaStream(opts: {
 
     const scheduleInvalidate = () => {
       if (debounceT) clearTimeout(debounceT);
-      debounceT = setTimeout(() => cbRef.current.onInvalidate(), debounceMs);
+      debounceT = setTimeout(() => {
+        // Hidden meanwhile: coming back to the tab reloads it.
+        if (isVisible() || cbRef.current.whileHidden) cbRef.current.onInvalidate("event");
+      }, debounceMs);
     };
 
     const run = async () => {
@@ -103,7 +112,8 @@ export function useCitaStream(opts: {
               // Single bus for all verticals → ignore events of other entities.
               if (cbRef.current.entidad && e.entity !== cbRef.current.entidad) return;
               cbRef.current.onEvent?.(e);
-              scheduleInvalidate();
+              const { ignoreEntities: ignore, whileHidden } = cbRef.current;
+              if (eventRefreshes(e, { ignore, whileHidden, visible: isVisible() })) scheduleInvalidate();
             },
           });
         } catch (err) {

@@ -143,6 +143,7 @@ export function PanelEnfermeria({ centro }: { centro?: string }) {
     centroId: centro ?? null,
     entidad: "panel_notificacion",
     enabled: !!centro,
+    whileHidden: true, // the alarm sounds from this data: it must ring in a hidden tab too
     onInvalidate: refetch,
   });
 
