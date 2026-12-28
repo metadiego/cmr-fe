@@ -51,7 +51,7 @@ import type { ScheduleRequest } from "@/components/patient-desk/patient-detail"
 import { EnTerapiaSinAsistirBanner } from "@/components/frontdesk/en-terapia-sin-asistir-banner"
 import type { OverdueVisit } from "@/lib/frontdesk/overdue-visits"
 import { PageContainer, PageHeader } from "@/components/ui/page"
-import { Input } from "@/components/ui/input"
+import { SearchInput } from "@/components/kit/search-input"
 import { DayStepper } from "@/components/kit/day-stepper"
 
 // Patient desk — the frontdesk turned around (alternative to /boards/frontdesk, which stays as is):
@@ -410,7 +410,7 @@ export function PatientDesk() {
             icon={Search01Icon}
             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
           />
-          <Input
+          <SearchInput
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onFocus={(e) => e.currentTarget.select()}

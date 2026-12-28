@@ -17,7 +17,7 @@ import { LiveStockHistorySheet, type HistoryTarget } from "@/components/inventar
 import { PageContainer, PageHeader } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -131,7 +131,7 @@ export function LiveStockView() {
               <TabsTrigger value="products">{t("byProduct")}</TabsTrigger>
               <TabsTrigger value="pads">{t("byScale")}</TabsTrigger>
             </TabsList>
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("searchPh")} className="w-64" />
+            <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("searchPh")} className="w-64" />
             <p className="ml-auto text-xs text-muted-foreground">{t("bookNote")}</p>
           </div>
           <TabsContent value="products">

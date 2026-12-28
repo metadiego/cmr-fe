@@ -42,6 +42,7 @@ import { DescargaSimuladaPanel } from "@/components/inventario/descarga-simulada
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 import { Toggle, CatalogSelect } from "@/components/inventario/producto-form-controls";
 import { Tooltip } from "@/components/ui/tooltip";
 import { PageContainer, PageHeader } from "@/components/ui/page";
@@ -179,7 +180,7 @@ export function ProductosAdmin() {
       <p className="max-w-2xl text-sm text-muted-foreground">{t("help")}</p>
 
       <div className="flex flex-wrap items-center gap-3">
-        <Input
+        <SearchInput
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("search")}

@@ -4,7 +4,7 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 import { useResource } from "@/hooks/use-resource";
 import type { BookingTypes } from "@/hooks/use-booking-types";
 import type { PatientBookingRules } from "@/hooks/use-patient-booking-rules";
@@ -162,14 +162,13 @@ export function TypeListPanel({
         </div>
       ) : (
         <>
-          <Input
+          <SearchInput
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onSearchKey}
             placeholder={t("typePicker.searchPlaceholder")}
             aria-label={t("typePicker.searchLabel")}
-            autoComplete="off"
           />
           <div ref={listRef} className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-0.5 py-0.5" onKeyDown={onListKey}>
             {loading ? (

@@ -10,6 +10,7 @@ import { listColumnasFacturacion, type ColumnaFacturacion } from "@/lib/api/fact
 import { useResource } from "@/hooks/use-resource";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { ProductOptionsSkeleton } from "@/components/facturacion/invoice-detail-skeleton";
@@ -114,7 +115,7 @@ function CatalogoCombobox({
 
   return (
     <div ref={rootRef} className="relative">
-      <Input
+      <SearchInput
         id={id}
         value={open ? query : etiqueta}
         onChange={(e) => { setQuery(e.target.value); if (!open) setOpen(true); }}

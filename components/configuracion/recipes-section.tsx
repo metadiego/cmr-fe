@@ -18,7 +18,7 @@ import { RecipeSheet } from "@/components/configuracion/recipe-sheet";
 import { staffName } from "@/components/configuracion/recipe-need-row";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 import { Switch } from "@/components/ui/switch";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
@@ -87,7 +87,7 @@ export function RecipesSection({ centerId, centroId, canWrite }: { centerId: str
             <span className={cn("text-sm tabular-nums", undecided > 0 ? "text-warning-foreground" : "text-muted-foreground")}>
               {t("undecidedCount", { n: undecided })}
             </span>
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("search")} aria-label={t("search")} className="h-8 w-48" />
+            <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("search")} aria-label={t("search")} className="h-8 w-48" />
             <label className="flex h-8 items-center gap-2 text-sm">
               <Switch checked={onlyUndecided} onCheckedChange={setOnlyUndecided} />
               {t("onlyUndecided")}

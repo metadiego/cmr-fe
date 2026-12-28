@@ -45,6 +45,7 @@ import { FormFooter } from "@/components/kit/form-footer";
 import { StatusBadge } from "@/components/kit/status-badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -411,7 +412,7 @@ export function FichaTransferirTratamiento({
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <Input id="transfer-patient-search" value={patientQuery} onChange={(e) => setPatientQuery(e.target.value)} placeholder={t("searchPatientPlaceholder")} />
+                  <SearchInput id="transfer-patient-search" value={patientQuery} onChange={(e) => setPatientQuery(e.target.value)} placeholder={t("searchPatientPlaceholder")} />
                   <div className="max-h-48 space-y-1 overflow-y-auto">
                     {term.length < 2 && <p className="py-2 text-center text-xs text-muted-foreground">{t("searchHint")}</p>}
                     {searching && <p className="py-2 text-center text-xs text-muted-foreground">{tRoot("common.loading")}</p>}

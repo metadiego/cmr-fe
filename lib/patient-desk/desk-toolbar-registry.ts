@@ -49,8 +49,9 @@ export const TOOLBAR_COMPONENT_BY_KEY: Record<string, DeskToolbarKey> = {
 export const CORE_CONTROL_COMPONENT_BY_KEY: Record<string, DeskCoreControl> = {
   ActiveFilterPills: "activeFilterPills",
   DayStepper: "dayStepper",
-  // The buscador itself: a plain shadcn Input, not a dedicated component.
-  Input: "search",
+  // The buscador itself: a SearchInput (autoComplete="off" by default, see
+  // handoff-autocomplete-off-buscadores.md), not a dedicated component.
+  SearchInput: "search",
   // The active kind tab (Todos/Servicios/Consulta) is built from raw <button>s, not its own
   // component; its sub-filter MENU is this dropdown, so it counts as part of kindTabs.
   ServiceFilterDropdown: "kindTabs",

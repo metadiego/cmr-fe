@@ -21,6 +21,7 @@ import { CentroPicker } from "@/components/facturacion/centro-picker";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { LoadingRegion } from "@/components/kit/skeletons";
 import { ShellCrumb } from "@/components/shell-crumb";
@@ -153,7 +154,7 @@ function Finder({ centro, contexto, listaHref }: { centro?: string; contexto: "g
       {/* The session's center is the one in the app header's center selector (no bar here). */}
       <div className="mb-3 flex items-center gap-2 rounded-md border px-3">
         <HugeiconsIcon icon={Search01Icon} className="size-4 opacity-60" />
-        <Input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} className="border-0 px-0 shadow-none focus-visible:ring-0" />
+        <SearchInput autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} className="border-0 px-0 shadow-none focus-visible:ring-0" />
       </div>
 
       {/* Paciente SELECCIONADO: banner claro (no queda duda de que el clic funcionó) con acción a la vista. */}

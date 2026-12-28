@@ -12,7 +12,7 @@ import { apiErrorLabel } from "@/lib/api/errors";
 import { changePatientMissing } from "@/lib/facturacion/change-patient-missing";
 import { useResource } from "@/hooks/use-resource";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 import { Textarea } from "@/components/ui/textarea";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { DialogRowsSkeleton } from "@/components/facturacion/invoice-detail-skeleton";
@@ -151,7 +151,7 @@ export function ChangeInvoicePatientButton({ invoiceId, centerId, currentPatient
             </div>
           ) : (
             <div className="space-y-2">
-              <Input id="change-patient-search" autoFocus value={q} onChange={(e) => setForm({ q: e.target.value })} placeholder={t("searchPlaceholder")} />
+              <SearchInput id="change-patient-search" autoFocus value={q} onChange={(e) => setForm({ q: e.target.value })} placeholder={t("searchPlaceholder")} />
               <div className="max-h-60 space-y-1 overflow-y-auto">
                 {term.length < 2 && <p className="py-4 text-center text-sm text-muted-foreground">{t("searchHint")}</p>}
                 {loading && <DialogRowsSkeleton sub trailing={null} />}

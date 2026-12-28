@@ -15,7 +15,7 @@ import {
 } from "@/lib/inventory/kardex-overview"
 import { SegmentedControl } from "@/components/kit/segmented-control"
 import { EmptyState } from "@/components/kit/panel"
-import { Input } from "@/components/ui/input"
+import { SearchInput } from "@/components/kit/search-input"
 import {
   Table,
   TableBody,
@@ -96,7 +96,7 @@ export function KardexOverviewView({
             options={VIEWS.map((v) => ({ value: v, label: t(`overview.view.${v}`) }))}
           />
         </div>
-        <Input
+        <SearchInput
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("overview.search")}

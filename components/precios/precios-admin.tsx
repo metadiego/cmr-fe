@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 import {
   Select,
   SelectContent,
@@ -192,7 +193,7 @@ export function PreciosAdmin() {
       ) : (
         <>
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <Input
+        <SearchInput
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("search")}

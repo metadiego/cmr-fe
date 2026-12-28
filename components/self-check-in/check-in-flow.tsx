@@ -17,7 +17,7 @@ import { apiErrorLabel } from "@/lib/api/errors";
 import { selfCheckInSummaryKind } from "@/lib/self-check-in/items-summary";
 import { canSubmitIdentifierQuery, identifierQueryParam } from "@/lib/self-check-in/identifier-query";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 import { Label } from "@/components/ui/label";
 import { PhoneInput } from "@/components/kit/phone-input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -134,11 +134,10 @@ export function CheckInFlow({ c, t }: { c: string; t: string }) {
               {isRecord ? tr("recordLabel") : tr("searchLabel")}
             </Label>
             {isRecord ? (
-              <Input
+              <SearchInput
                 id="ci-query"
                 autoFocus
                 inputMode="numeric"
-                autoComplete="off"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={tr("recordPlaceholder")}

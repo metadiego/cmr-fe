@@ -8,7 +8,7 @@ import { listPacientes, type Paciente } from "@/lib/api/pacientes";
 import { mixesCenters, withoutPatient } from "@/lib/patients/family";
 import { useResource } from "@/hooks/use-resource";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 
 // A dialog blocks the wheel and touch scroll of anything outside it, and the list is portalled out of it:
@@ -97,7 +97,7 @@ export function PacienteSelect({
     // the footer (owner, 24-dic-2026). It opens upwards when there is no room below.
     <Popover open={open && debounced.length >= 1} onOpenChange={setOpen}>
       <PopoverAnchor asChild>
-        <Input
+        <SearchInput
           ref={inputRef}
           id={id}
           value={query}
@@ -107,7 +107,6 @@ export function PacienteSelect({
           }}
           onFocus={() => setOpen(true)}
           placeholder={t("searchPatient")}
-          autoComplete="off"
         />
       </PopoverAnchor>
       <PopoverContent
@@ -121,40 +120,40 @@ export function PacienteSelect({
           if (inputRef.current?.contains(e.target as Node)) e.preventDefault();
         }}
       >
-          {state.kind === "loading" && (
-            <p className="px-2 py-1.5 text-sm text-muted-foreground">{t("searching")}</p>
-          )}
-          {state.kind === "ok" && withoutPatient(state.data.items, excludeId).length === 0 && (
-            <p className="px-2 py-1.5 text-sm text-muted-foreground">{t("noPatients")}</p>
-          )}
-          {state.kind === "ok" &&
-            withoutPatient(state.data.items, excludeId).map((p, _i, rows) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => {
-                  onChange(p);
-                  setOpen(false);
-                }}
-                className="flex w-full items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-left text-sm hover:bg-accent"
-              >
-                <span className="min-w-0 truncate">
-                  {(p.displayName || [p.firstName, p.lastName].filter(Boolean).join(" "))}
-                  {mixesCenters(rows) && p.clinicName && (
-                    <span className="text-muted-foreground"> · {p.clinicName}</span>
-                  )}
-                  {p.deceased && <span className="ml-1.5 text-xs font-medium text-destructive">{tp("deceased")}</span>}
-                  {p.visitor && !mixesCenters(rows) && (
-                    <Badge variant="outline" className="ml-1.5">{tp("visitor.tag", { clinicName: p.clinicName || "—" })}</Badge>
-                  )}
-                </span>
-                {p.medicalRecordNumber && (
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {p.medicalRecordNumber}
-                  </span>
+        {state.kind === "loading" && (
+          <p className="px-2 py-1.5 text-sm text-muted-foreground">{t("searching")}</p>
+        )}
+        {state.kind === "ok" && withoutPatient(state.data.items, excludeId).length === 0 && (
+          <p className="px-2 py-1.5 text-sm text-muted-foreground">{t("noPatients")}</p>
+        )}
+        {state.kind === "ok" &&
+          withoutPatient(state.data.items, excludeId).map((p, _i, rows) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => {
+                onChange(p);
+                setOpen(false);
+              }}
+              className="flex w-full items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-left text-sm hover:bg-accent"
+            >
+              <span className="min-w-0 truncate">
+                {(p.displayName || [p.firstName, p.lastName].filter(Boolean).join(" "))}
+                {mixesCenters(rows) && p.clinicName && (
+                  <span className="text-muted-foreground"> · {p.clinicName}</span>
                 )}
-              </button>
-            ))}
+                {p.deceased && <span className="ml-1.5 text-xs font-medium text-destructive">{tp("deceased")}</span>}
+                {p.visitor && !mixesCenters(rows) && (
+                  <Badge variant="outline" className="ml-1.5">{tp("visitor.tag", { clinicName: p.clinicName || "—" })}</Badge>
+                )}
+              </span>
+              {p.medicalRecordNumber && (
+                <span className="font-mono text-xs text-muted-foreground">
+                  {p.medicalRecordNumber}
+                </span>
+              )}
+            </button>
+          ))}
       </PopoverContent>
     </Popover>
   );

@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { listCompuestos, type Producto } from "@/lib/api/inventario";
 import { useResource } from "@/hooks/use-resource";
 import { cn } from "@/lib/utils";
-import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 import { ComponentesEditor } from "@/components/inventario/componentes-editor";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 
@@ -43,7 +43,7 @@ export function RecetasAdmin() {
       <div className="grid gap-6 md:grid-cols-[280px_1fr]">
         {/* Lista de compuestos */}
         <div className="space-y-3">
-          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchCompuesto")} />
+          <SearchInput value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchCompuesto")} />
           <div className="overflow-hidden rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)]">
             {compRes.state.kind === "loading" && (
               <p className="px-3 py-6 text-center text-sm text-muted-foreground">{tc("loading")}</p>

@@ -8,7 +8,7 @@ import { Search01Icon, ArrowDown01Icon, Cancel01Icon } from "@hugeicons/core-fre
 import { listProductos, type Producto } from "@/lib/api/inventario";
 import { useResource } from "@/hooks/use-resource";
 import { cn } from "@/lib/utils";
-import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 
 // Picker de producto con búsqueda server-side (soloFisicos + q) y debounce.
 // Autocontenido: no depende de cmdk/popover. Resiliente vía listProductos (fallback
@@ -110,7 +110,7 @@ export function ProductoPicker({
         <div className="absolute z-50 mt-1 w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md">
           <div className="flex items-center gap-2 border-b px-3 py-2">
             <HugeiconsIcon icon={Search01Icon} className="size-4 opacity-60" />
-            <Input
+            <SearchInput
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}

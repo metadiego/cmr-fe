@@ -6,7 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Search01Icon } from "@hugeicons/core-free-icons";
 
 import { cn } from "@/lib/utils";
-import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 
 // Toolbar above a DataTable: a debounced search box on the left, followed by `filters` (selects
 // that narrow the list sit next to the search they refine), and actions (`children`) on the right.
@@ -60,7 +60,7 @@ export function ListToolbar({
             icon={Search01Icon}
             className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
           />
-          <Input
+          <SearchInput
             value={local}
             onChange={(e) => setLocal(e.target.value)}
             placeholder={searchPlaceholder ?? t("search")}

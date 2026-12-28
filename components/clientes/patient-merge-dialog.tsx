@@ -25,6 +25,7 @@ import { Field, FormDialog } from "@/components/kit/form-dialog";
 import { useSubmit } from "@/components/kit/use-submit";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/kit/search-input";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Checkbox } from "@/components/ui/checkbox";
 
@@ -246,7 +247,7 @@ function PatientMergeDialog({
                   {t("backToSuggestions")}
                 </Button>
               )}
-              <Input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} />
+              <SearchInput autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} />
               {term.length < 2 ? (
                 <p className="py-4 text-center text-sm text-muted-foreground">{t("searchHint")}</p>
               ) : searchRes.state.kind === "loading" ? (
