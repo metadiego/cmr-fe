@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { useFormatter, useTranslations } from "next-intl";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Link04Icon } from "@hugeicons/core-free-icons";
 
 import {
   commentIssueReport,
@@ -11,7 +13,7 @@ import {
   type IssueReportChanges,
   type IssueReportDetail as Report,
 } from "@/lib/api/issue-reports";
-import { lastActivity, newestFirst } from "@/lib/issue-reports/activity";
+import { initialsOf, lastActivity, newestFirst } from "@/lib/issue-reports/activity";
 import {
   isWebAddress,
   REPORT_SEVERITIES,
@@ -25,12 +27,15 @@ import {
 import { ShellCrumb } from "@/components/shell-crumb";
 import { useFillViewportHeight } from "@/hooks/use-fill-viewport-height";
 import { useResource } from "@/hooks/use-resource";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PageContainer, PageHeader } from "@/components/ui/page";
 import { Textarea } from "@/components/ui/textarea";
 import { Field } from "@/components/kit/field";
-import { ErrorState, LoadingPanel, Panel } from "@/components/kit/panel";
+import { EmptyState, ErrorState, LoadingPanel, Panel } from "@/components/kit/panel";
+import { StatusBadge } from "@/components/kit/status-badge";
 import { useSubmit } from "@/components/kit/use-submit";
 
 const NOBODY = "__nobody__"; // Radix Select takes no value=""
@@ -47,7 +52,19 @@ export function IssueReportDetail({ id }: { id: string }) {
   return (
     <PageContainer>
       <ShellCrumb label={title} parents={[{ label: tAdmin("tabs.reports"), href: "/admin/reports" }]} />
-      <PageHeader title={title} />
+      <PageHeader
+        title={
+          <span className="flex flex-wrap items-center gap-3">
+            {title}
+            {report && (
+              <span className="flex items-center gap-1.5 tracking-normal">
+                <StatusBadge kind="issueReport" value={report.status} />
+                <Badge variant="outline">{t(`types.${report.type}`)}</Badge>
+              </span>
+            )}
+          </span>
+        }
+      />
       {state.kind === "loading" && <LoadingPanel rows={6} />}
       {state.kind === "fail" && <ErrorState message={state.message} />}
       {report && (
@@ -96,7 +113,6 @@ function ReportBody({
     [t("center"), report.centerName ?? "—"],
     [t("reportedAt"), when(new Date(report.createdAt))],
     [t("lastUpdate"), when(lastActivity(report))],
-    [t("comments"), report.comments.length],
   ];
 
   return (
@@ -106,26 +122,35 @@ function ReportBody({
     <div
       ref={bodyRef}
       style={{ minHeight: fillHeight }}
-      className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_auto_1fr]"
+      className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:grid-rows-[auto_auto_1fr]"
     >
       <Panel title={t("description")}>
-        <div className="space-y-2 px-5 py-4">
-          <p className="text-sm break-words whitespace-pre-wrap">{report.description}</p>
+        <div className="px-5 py-5">
+          <p className="max-w-prose text-base leading-relaxed break-words whitespace-pre-wrap">{report.description}</p>
           {report.pageUrl && isWebAddress(report.pageUrl) && (
             <a
               href={report.pageUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="block text-sm break-all text-primary hover:underline"
+              className="mt-4 inline-flex max-w-full items-center gap-2 rounded-md border px-3 py-1.5 text-sm text-primary transition-colors hover:bg-muted/50"
             >
-              {report.pageUrl}
+              <HugeiconsIcon icon={Link04Icon} className="size-4 shrink-0" aria-hidden />
+              <span className="min-w-0 break-all">{report.pageUrl}</span>
             </a>
           )}
         </div>
       </Panel>
 
       <Panel className="lg:col-start-2 lg:row-span-3 lg:row-start-1">
-        <div className="grid gap-4 px-5 py-4 sm:max-lg:grid-cols-2">
+        <dl className="space-y-3 border-b px-5 py-5 text-sm">
+          {facts.map(([label, value]) => (
+            <div key={label} className="flex items-baseline justify-between gap-4">
+              <dt className="shrink-0 text-xs font-medium text-muted-foreground">{label}</dt>
+              <dd className="min-w-0 text-right break-words tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="grid gap-4 px-5 py-5 sm:max-lg:grid-cols-2">
           <Field label={t("status")} htmlFor="report-status">
             <Pick
               id="report-status"
@@ -165,45 +190,57 @@ function ReportBody({
             </Field>
           )}
         </div>
-        <dl className="grid gap-4 border-t px-5 py-4 text-sm sm:max-lg:grid-cols-2">
-          {facts.map(([label, value]) => (
-            <div key={label}>
-              <dt className="text-xs text-muted-foreground">{label}</dt>
-              <dd className="mt-0.5 break-words tabular-nums">{value}</dd>
-            </div>
-          ))}
-        </dl>
       </Panel>
 
-      <Panel title={t("newComment")} className="lg:col-start-1">
-        <div className="space-y-3 px-5 py-4">
-          <Textarea
-            className="min-h-24"
-            aria-label={t("writeComment")}
-            placeholder={t("writeComment")}
-            maxLength={REPORT_TEXT_MAX}
-            value={comment}
-            onChange={(e) => setComment(e.target.value)}
-          />
-          <div className="flex justify-end">
-            <Button size="sm" disabled={!comment.trim() || add.submitting} onClick={() => add.submit()}>
-              {t("addComment")}
-            </Button>
-          </div>
+      <Panel
+        title={t("newComment")}
+        className="transition-shadow focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/30 lg:col-start-1"
+      >
+        {/* The card is the field: the focus ring is on it, not on a box inside a box. */}
+        <Textarea
+          className="min-h-24 rounded-none border-0 bg-transparent px-5 py-4 focus-visible:ring-0 dark:bg-transparent"
+          aria-label={t("writeComment")}
+          placeholder={t("writeComment")}
+          maxLength={REPORT_TEXT_MAX}
+          value={comment}
+          onChange={(e) => setComment(e.target.value)}
+        />
+        <div className="flex justify-end px-5 pb-4">
+          <Button size="sm" disabled={!comment.trim() || add.submitting} onClick={() => add.submit()}>
+            {t("addComment")}
+          </Button>
         </div>
       </Panel>
 
-      <Panel title={t("comments")} className="lg:col-start-1">
+      <Panel
+        title={
+          <>
+            {t("comments")}
+            {report.comments.length > 0 && (
+              <span className="ml-2 font-normal text-muted-foreground tabular-nums">{report.comments.length}</span>
+            )}
+          </>
+        }
+        className="lg:col-start-1"
+      >
         {report.comments.length === 0 ? (
-          <p className="px-5 py-4 text-sm text-muted-foreground">{t("noComments")}</p>
+          <EmptyState>{t("noComments")}</EmptyState>
         ) : (
           <ul className="divide-y">
             {newestFirst(report.comments).map((c) => (
-              <li key={c.id} className="px-5 py-3">
-                <p className="text-xs text-muted-foreground tabular-nums">
-                  {c.authorName ?? "—"} · {when(new Date(c.createdAt))}
-                </p>
-                <p className="mt-1 text-sm break-words whitespace-pre-wrap">{c.body}</p>
+              <li key={c.id} className="flex gap-3 px-5 py-4">
+                <Avatar aria-hidden>
+                  <AvatarFallback className="bg-primary/10 text-xs font-medium text-primary">
+                    {initialsOf(c.authorName)}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="min-w-0 flex-1">
+                  <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
+                    <span className="font-medium">{c.authorName ?? "—"}</span>
+                    <span className="text-xs text-muted-foreground tabular-nums">{when(new Date(c.createdAt))}</span>
+                  </p>
+                  <p className="mt-1 max-w-prose text-sm leading-relaxed break-words whitespace-pre-wrap">{c.body}</p>
+                </div>
               </li>
             ))}
           </ul>

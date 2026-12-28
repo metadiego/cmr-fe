@@ -7,3 +7,10 @@ export function newestFirst<T extends { createdAt: string }>(comments: readonly 
 export function lastActivity(report: { updatedAt: string; comments: readonly { createdAt: string }[] }): Date {
   return new Date(Math.max(Date.parse(report.updatedAt), ...report.comments.map((c) => Date.parse(c.createdAt))));
 }
+
+/** One or two capitals for a commenter's avatar: first and last word of the name. */
+export function initialsOf(name: string | null): string {
+  const words = (name ?? "").trim().split(/\s+/).filter(Boolean);
+  const picked = words.length > 1 ? [words[0], words[words.length - 1]] : words;
+  return picked.map((w) => w[0].toUpperCase()).join("") || "—";
+}
