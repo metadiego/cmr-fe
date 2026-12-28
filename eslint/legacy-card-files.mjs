@@ -44,7 +44,6 @@ export const LEGACY_CARD_FILES = [
   "components/admin/rbac-grid.tsx",
   "components/agenda/cupos-config.tsx",
   "components/agenda/cupos-grid-skeleton.tsx",
-  "components/agenda/festivos-config.tsx",
   "components/agenda/tablero-dinamico-skeleton.tsx",
   "components/agenda/tablero-dinamico.tsx",
   "components/agenda/therapy-day-cards.tsx",

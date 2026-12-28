@@ -67,6 +67,8 @@ export const formats = {
     monthYear: { month: "long", year: "numeric", timeZone: "UTC" },
     // Narrow chart/bar labels, month only: "sept" / "Sep"
     monthShort: { month: "short", timeZone: "UTC" },
+    // Month-of-year pickers, no year attached: "noviembre" / "November"
+    monthLong: { month: "long", timeZone: "UTC" },
     // Day-view heading: "jueves, 4 de septiembre de 2026" / "Thursday, September 4, 2026"
     dayWeekdayLong: {
       weekday: "long",

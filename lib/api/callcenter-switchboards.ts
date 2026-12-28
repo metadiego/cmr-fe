@@ -80,6 +80,8 @@ export type Switchboard = {
   state: SwitchboardState | null;
   stateReportedAt: string | null;
   lines: SwitchboardLine[];
+  // cmr-be PR #988: which center's agenda holidays this switchboard syncs from; null = not linked yet.
+  holidayCenterId: string | null;
 };
 
 export function listSwitchboards(): Promise<Switchboard[]> {
@@ -184,12 +186,37 @@ export function createSwitchboard(payload: {
 
 export function updateSwitchboard(
   pbx: string,
-  payload: Partial<{ forwardDestination: string; ringGroups: SwitchboardRingGroupConfig[] }>,
+  payload: Partial<{
+    forwardDestination: string;
+    ringGroups: SwitchboardRingGroupConfig[];
+    holidayCenterId: string | null;
+  }>,
 ): Promise<Switchboard> {
   return apiFetch<Switchboard>(`/callcenter/switchboards/${encodeURIComponent(pbx)}`, {
     method: "PUT",
     body: JSON.stringify(payload),
   });
+}
+
+// cmr-be PR #988: one holiday from the agenda, as the sync endpoint plans/queues it.
+export type SwitchboardHolidaySyncItem = {
+  kind: "holiday_add" | "holiday_remove";
+  params: HolidayAddParams | HolidayRemoveParams;
+};
+
+export type SwitchboardHolidaySyncResult = {
+  planned: SwitchboardHolidaySyncItem[];
+  queued?: SwitchboardChange[];
+  skipped?: "no_holiday_center" | "no_state";
+};
+
+// `dryRun: true` only computes `planned` (what WOULD change); `dryRun: false` queues it for real and
+// returns `queued` instead. Same underlying diff either way — never two separate calculations.
+export function syncSwitchboardHolidays(pbx: string, dryRun: boolean): Promise<SwitchboardHolidaySyncResult> {
+  return apiFetch<SwitchboardHolidaySyncResult>(
+    `/callcenter/switchboards/${encodeURIComponent(pbx)}/holidays/sync`,
+    { method: "POST", body: JSON.stringify({ dryRun }) },
+  );
 }
 
 export function addSwitchboardLine(

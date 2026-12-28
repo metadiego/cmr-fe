@@ -15,17 +15,28 @@ import {
   type Switchboard,
   type SwitchboardLine,
 } from "@/lib/api/callcenter-switchboards";
+import { getMyCentros, type Centro } from "@/lib/api/centers";
 import { formatLineNumber } from "@/lib/comunicaciones/callcenter-dashboard";
 import { toastError } from "@/lib/api/errors";
 import { missingFields } from "@/lib/forms/missing";
 import { useConfirm } from "@/components/kit/confirm-host";
 import { useSubmit } from "@/components/kit/use-submit";
+import { useResource } from "@/hooks/use-resource";
 import { Panel, EmptyState, RecordTable, Th, Td } from "@/components/kit/panel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Field } from "@/components/kit/field";
 import { FormSheet } from "@/components/kit/form-sheet";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+const NO_HOLIDAY_CENTER = "__none__";
 
 // "Ajustes" tab (handoff §design): the switchboard/line catalogue CRUD, separate from the live PBX
 // state the main tab edits. `ringGroups` here is this switchboard's own whitelist of ring-group
@@ -178,9 +189,14 @@ function LinesTable({ pbx, lines, onChanged }: { pbx: string; lines: readonly Sw
 
 function SwitchboardFormSheet({ board, onClose, onSaved }: { board: Switchboard | null; onClose: () => void; onSaved: () => void }) {
   const t = useTranslations("callcenter.switchboard.settings");
+  const tSwitchboard = useTranslations("callcenter.switchboard");
   const [pbx, setPbx] = React.useState(board?.pbx ?? "");
   const [forwardDestination, setForwardDestination] = React.useState(board?.forwardDestination ?? "");
   const [ringGroups, setRingGroups] = React.useState((board?.ringGroups ?? []).map((g) => g.ringGroup).join(","));
+  const [holidayCenterId, setHolidayCenterId] = React.useState(board?.holidayCenterId ?? NO_HOLIDAY_CENTER);
+
+  const centrosRes = useResource<Centro[]>(() => getMyCentros());
+  const centros = centrosRes.state.kind === "ok" ? centrosRes.state.data : [];
 
   const missing = missingFields([
     [t("pbx"), !!pbx.trim() || !!board],
@@ -194,8 +210,13 @@ function SwitchboardFormSheet({ board, onClose, onSaved }: { board: Switchboard 
         .map((s) => s.trim())
         .filter(Boolean)
         .map((ringGroup) => ({ ringGroup }));
+      const holidayCenter = holidayCenterId === NO_HOLIDAY_CENTER ? null : holidayCenterId;
       if (board) {
-        await updateSwitchboard(board.pbx, { forwardDestination: forwardDestination.trim(), ringGroups: groups });
+        await updateSwitchboard(board.pbx, {
+          forwardDestination: forwardDestination.trim(),
+          ringGroups: groups,
+          holidayCenterId: holidayCenter,
+        });
       } else {
         await createSwitchboard({ pbx: pbx.trim(), forwardDestination: forwardDestination.trim(), ringGroups: groups });
       }
@@ -224,6 +245,19 @@ function SwitchboardFormSheet({ board, onClose, onSaved }: { board: Switchboard 
       <Field label="Ring groups" htmlFor="sw-cfg-groups" hint={t("ringGroupsHint")}>
         <Input id="sw-cfg-groups" value={ringGroups} onChange={(e) => setRingGroups(e.target.value)} />
       </Field>
+      {board && (
+        <Field label={tSwitchboard("holidayCenter")} htmlFor="sw-cfg-holiday-center" hint={tSwitchboard("holidaySyncDaily")}>
+          <Select value={holidayCenterId} onValueChange={setHolidayCenterId}>
+            <SelectTrigger id="sw-cfg-holiday-center"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value={NO_HOLIDAY_CENTER}>{tSwitchboard("holidaySyncNone")}</SelectItem>
+              {centros.map((c) => (
+                <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+      )}
     </FormSheet>
   );
 }

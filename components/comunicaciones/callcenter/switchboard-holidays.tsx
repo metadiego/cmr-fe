@@ -4,9 +4,14 @@ import * as React from "react";
 import { useTranslations, useFormatter } from "next-intl";
 import { toast } from "sonner";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Add01Icon, Calendar03Icon, Delete02Icon } from "@hugeicons/core-free-icons";
+import { Add01Icon, Calendar03Icon, Delete02Icon, RefreshIcon } from "@hugeicons/core-free-icons";
 
-import { postSwitchboardChange, type SwitchboardHoliday } from "@/lib/api/callcenter-switchboards";
+import {
+  postSwitchboardChange,
+  syncSwitchboardHolidays,
+  type SwitchboardHoliday,
+  type SwitchboardHolidaySyncItem,
+} from "@/lib/api/callcenter-switchboards";
 import { switchboardHolidayDateOrNull, switchboardHumanLabel, switchboardMonthDate } from "@/lib/comunicaciones/switchboard";
 import { toastError } from "@/lib/api/errors";
 import { useConfirm } from "@/components/kit/confirm-host";
@@ -24,10 +29,14 @@ const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 export function SwitchboardHolidays({
   pbx,
   holidays,
+  holidayCenterId,
+  hasState,
   onChanged,
 }: {
   pbx: string;
   holidays: readonly SwitchboardHoliday[];
+  holidayCenterId: string | null;
+  hasState: boolean;
   onChanged: () => void;
 }) {
   const t = useTranslations("callcenter.switchboard");
@@ -35,6 +44,7 @@ export function SwitchboardHolidays({
   const format = useFormatter();
   const confirm = useConfirm();
   const [busyIndex, setBusyIndex] = React.useState<number | null>(null);
+  const [syncing, setSyncing] = React.useState(false);
 
   async function remove(h: SwitchboardHoliday) {
     const ok = await confirm({ title: t("remove"), description: switchboardHumanLabel(h.name) });
@@ -51,6 +61,49 @@ export function SwitchboardHolidays({
     }
   }
 
+  function describePlanned(item: SwitchboardHolidaySyncItem): string {
+    if (item.kind === "holiday_add") {
+      const p = item.params as { name: string; month: number; day: number; year?: number };
+      const date = switchboardHolidayDateOrNull(p);
+      const dateLabel = date ? format.dateTime(date, p.year ? "dayMonthYear" : "dayMonth") : "—";
+      return `+ ${switchboardHumanLabel(p.name)} (${dateLabel})`;
+    }
+    const p = item.params as { index: number };
+    const existing = holidays.find((h) => h.index === p.index);
+    return `− ${existing ? switchboardHumanLabel(existing.name) : `#${p.index}`}`;
+  }
+
+  async function sync() {
+    setSyncing(true);
+    let dry;
+    try {
+      dry = await syncSwitchboardHolidays(pbx, true);
+    } catch (err) {
+      toastError(err, tRoot);
+      setSyncing(false);
+      return;
+    }
+    setSyncing(false);
+    if (dry.skipped === "no_holiday_center") { toast.error(t("holidaySyncNoCenter")); return; }
+    if (dry.skipped === "no_state") { toast.error(t("holidaySyncNoState")); return; }
+    if (dry.planned.length === 0) { toast.success(t("holidaySyncUpToDate")); return; }
+    const ok = await confirm({
+      title: t("holidaySyncConfirmTitle"),
+      description: dry.planned.map(describePlanned).join("\n"),
+    });
+    if (!ok) return;
+    setSyncing(true);
+    try {
+      await syncSwitchboardHolidays(pbx, false);
+      toast.success(t("holidaySync"));
+      onChanged();
+    } catch (err) {
+      toastError(err, tRoot);
+    } finally {
+      setSyncing(false);
+    }
+  }
+
   return (
     <Panel
       title={
@@ -58,6 +111,13 @@ export function SwitchboardHolidays({
           <HugeiconsIcon icon={Calendar03Icon} className="size-4 text-muted-foreground" />
           {t("holidaysTitle")}
         </span>
+      }
+      description={holidayCenterId ? t("holidaySyncDaily") : undefined}
+      actions={
+        <Button variant="outline" size="sm" disabled={syncing || !hasState} onClick={() => sync()}>
+          <HugeiconsIcon icon={RefreshIcon} className="size-4" />
+          {t("holidaySync")}
+        </Button>
       }
     >
       {holidays.length === 0 ? (

@@ -201,7 +201,13 @@ export default function SwitchboardPage() {
                   </div>
                 )}
                 <SwitchboardOfficeHours pbx={board.pbx} officeTimes={board.state?.officeTimes ?? []} onChanged={onChanged} />
-                <SwitchboardHolidays pbx={board.pbx} holidays={board.state?.holidays ?? []} onChanged={onChanged} />
+                <SwitchboardHolidays
+                  pbx={board.pbx}
+                  holidays={board.state?.holidays ?? []}
+                  holidayCenterId={board.holidayCenterId}
+                  hasState={!!board.state}
+                  onChanged={onChanged}
+                />
               </div>
               <SwitchboardHistoryPanel changes={changes} onChanged={onChanged} />
             </TabsContent>

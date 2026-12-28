@@ -1140,7 +1140,27 @@
       "recurring": "Annual",
       "add": "Add holiday",
       "added": "Holiday added",
-      "empty": "No holidays configured for this year."
+      "updated": "Holiday updated",
+      "empty": "No holidays configured for this year.",
+      "type": "Type",
+      "easterOffset": "Days from Easter",
+      "easterOffsetHint": "Negative is before Easter Sunday, positive is after.",
+      "goodFriday": "Good Friday (−2)",
+      "holyThursday": "Holy Thursday (−3)",
+      "month": "Month",
+      "weekday": "Weekday",
+      "which": "Which one",
+      "ordinal": {
+        "1": "1st",
+        "2": "2nd",
+        "3": "3rd",
+        "4": "4th",
+        "5": "5th",
+        "last": "Last"
+      },
+      "ruleBadgeEaster": "Easter {offset}",
+      "ruleBadgeNthWeekday": "{nth} {weekday} of {month}",
+      "noPreview": "Doesn't fall this year"
     },
     "new": "New appointment",
     "newService": "New service appointment",
@@ -8964,6 +8984,14 @@
       "undo_not_done": "Only an already-applied change can be undone",
       "already_undone": "That change was already undone",
       "not_taken": "The agent hasn't taken that change yet",
+      "holidayCenter": "Agenda holidays from",
+      "holidaySync": "Sync holidays with the agenda",
+      "holidaySyncUpToDate": "The switchboard is up to date",
+      "holidaySyncNoCenter": "Choose whose holidays it follows",
+      "holidaySyncNoState": "The switchboard has not reported yet",
+      "holidaySyncDaily": "Syncs on its own every day at 4:00 a.m.",
+      "holidaySyncConfirmTitle": "Sync holidays with the agenda",
+      "holidaySyncNone": "No center (manual)",
       "settings": {
         "newSwitchboard": "New switchboard",
         "editSwitchboard": "Edit switchboard",
@@ -9564,6 +9592,19 @@
   "availability": {
     "schedule": {
       "duplicate": "That person already has those same hours that day at this center."
+    },
+    "holidays": {
+      "type": {
+        "date": "Fixed date",
+        "once": "One day only",
+        "easter": "Relative to Easter",
+        "nth_weekday": "Weekday of the month"
+      },
+      "preview": "Next dates",
+      "rule_invalid": "Invalid holiday type",
+      "easter_offset_required": "Give the days from Easter",
+      "nth_weekday_invalid": "Fill in month, weekday and which one",
+      "date_required": "Give the date"
     }
   },
   "legacyPackages": {

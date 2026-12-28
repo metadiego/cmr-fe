@@ -1140,7 +1140,27 @@
       "recurring": "Anual",
       "add": "Añadir feriado",
       "added": "Feriado añadido",
-      "empty": "No hay feriados configurados para este año."
+      "updated": "Feriado actualizado",
+      "empty": "No hay feriados configurados para este año.",
+      "type": "Tipo",
+      "easterOffset": "Días desde Pascua",
+      "easterOffsetHint": "Negativo = antes del Domingo de Pascua, positivo = después.",
+      "goodFriday": "Viernes Santo (−2)",
+      "holyThursday": "Jueves Santo (−3)",
+      "month": "Mes",
+      "weekday": "Día de la semana",
+      "which": "Cuál",
+      "ordinal": {
+        "1": "1.º",
+        "2": "2.º",
+        "3": "3.º",
+        "4": "4.º",
+        "5": "5.º",
+        "last": "Último"
+      },
+      "ruleBadgeEaster": "Semana Santa {offset}",
+      "ruleBadgeNthWeekday": "{nth} {weekday} de {month}",
+      "noPreview": "No cae este año"
     },
     "new": "Nueva Cita",
     "newService": "Nueva cita de servicio",
@@ -8964,6 +8984,14 @@
       "undo_not_done": "Solo se puede deshacer un cambio ya aplicado",
       "already_undone": "Ese cambio ya fue deshecho",
       "not_taken": "El agente todavía no tomó ese cambio",
+      "holidayCenter": "Feriados de la agenda de",
+      "holidaySync": "Sincronizar feriados con la agenda",
+      "holidaySyncUpToDate": "La central ya está al día",
+      "holidaySyncNoCenter": "Elige de qué centro sigue los feriados",
+      "holidaySyncNoState": "La central todavía no reportó su estado",
+      "holidaySyncDaily": "Se sincroniza sola todos los días a las 4:00 a. m.",
+      "holidaySyncConfirmTitle": "Sincronizar feriados con la agenda",
+      "holidaySyncNone": "Sin centro (manual)",
       "settings": {
         "newSwitchboard": "Nueva central",
         "editSwitchboard": "Editar central",
@@ -9564,6 +9592,19 @@
   "availability": {
     "schedule": {
       "duplicate": "Esa persona ya tiene ese mismo horario ese día en este centro."
+    },
+    "holidays": {
+      "type": {
+        "date": "Fecha fija",
+        "once": "Un solo día",
+        "easter": "Relativo a Semana Santa",
+        "nth_weekday": "Día de la semana del mes"
+      },
+      "preview": "Próximas fechas",
+      "rule_invalid": "Tipo de feriado no válido",
+      "easter_offset_required": "Indica los días respecto a Pascua",
+      "nth_weekday_invalid": "Completa mes, día y ordinal",
+      "date_required": "Indica la fecha"
     }
   },
   "legacyPackages": {

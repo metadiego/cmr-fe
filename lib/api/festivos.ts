@@ -1,27 +1,45 @@
 import { apiFetch, oneCenterPath } from "./client";
 import type { Scope } from "./cupos";
 import { holidayDates, mergeHolidays } from "@/lib/agenda/booking/holidays";
+import type { HolidayRule } from "@/lib/agenda/holiday-rules";
 
 // Holidays. Per-center or global (scope). `bloqueaAgenda` decides whether the
 // day closes scheduling (true) or is just informational (false).
 // Contract: /api/v1/festivos (CRUD admin).
 
+// cmr-be PR #988, handoff-feriados-calculados.md: a holiday that moves every year (Good Friday,
+// Thanksgiving) now carries a RULE — `date` resolves straight off `date`/`recursAnnually` as before,
+// `easter`/`nth_weekday` are computed by the BE and arrive ALREADY resolved to the queried year in
+// `date`. Hand-typed ahead of a working `gen:api` run (same limitation noted on other handoffs built
+// this session — see the commit this change ships in).
 export interface Festivo {
   id: string;
-  date: string; // "YYYY-MM-DD" (recurrentes resueltos al año consultado)
+  date: string; // "YYYY-MM-DD" (recurrentes resueltos al año consultado; calculados, idem)
   name: string;
   recursAnnually: boolean;
   blocksSchedule: boolean;
   active: boolean;
   clinicId: string | null; // se dice igual (CAMPOS_IGUALES); null = global
+  rule?: HolidayRule | null; // ausente/null en datos viejos == "date"
+  easterOffsetDays?: number | null; // -70..70, solo rule="easter"
+  ruleMonth?: number | null; // 1-12, solo rule="nth_weekday"
+  ruleWeekday?: number | null; // 1=lunes..7=domingo, solo rule="nth_weekday"
+  ruleNth?: number | null; // 1-5, -1 = último, solo rule="nth_weekday"
 }
 
 export interface FestivoInput {
-  date: string;
+  // Con una regla calculada (easter/nth_weekday) NO se manda `date`: el BE guarda una fecha de
+  // ejemplo y pone `recursAnnually` él solo — por eso es opcional aquí, a diferencia de antes.
+  date?: string;
   name: string;
   recursAnnually?: boolean;
   blocksSchedule?: boolean; // default true (cierra la agenda)
   active?: boolean;
+  rule?: HolidayRule;
+  easterOffsetDays?: number;
+  ruleMonth?: number;
+  ruleWeekday?: number;
+  ruleNth?: number;
   // OJO (hueco BE): el DTO del BE nombra este campo `scope` en inglés, pero el middleware de v2 traduce
   // la clave entrante `scope`→`alcance` (candidato de alcance/ambito) y el DTO ya no lo reconoce. No hay
   // clave que sobreviva como `scope` desde el FE. Requiere fix BE (añadir `scope` a NUNCA_SE_TRADUCEN o
