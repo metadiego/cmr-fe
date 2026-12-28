@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   changedMissedWeights,
   estimatedSharePercent,
+  isValidMissedDoNotCallDays,
   isValidMissedStaleDays,
   isValidMissedStaleMaxPerPass,
   isValidMissedWeight,
@@ -32,6 +33,14 @@ test("isValidMissedStaleMaxPerPass: 1..500 integer", () => {
   assert.equal(isValidMissedStaleMaxPerPass(500), true);
   assert.equal(isValidMissedStaleMaxPerPass(0), false);
   assert.equal(isValidMissedStaleMaxPerPass(501), false);
+});
+
+test("isValidMissedDoNotCallDays: 0..3650 integer, 0 = forever is still valid", () => {
+  assert.equal(isValidMissedDoNotCallDays(0), true);
+  assert.equal(isValidMissedDoNotCallDays(3650), true);
+  assert.equal(isValidMissedDoNotCallDays(3651), false);
+  assert.equal(isValidMissedDoNotCallDays(2.5), false);
+  assert.equal(isValidMissedDoNotCallDays(-1), false);
 });
 
 test("estimatedSharePercent: her weight over the on-duty pool's total", () => {

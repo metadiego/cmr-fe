@@ -8,6 +8,9 @@ export const MISSED_STALE_DAYS_MIN = 0;
 export const MISSED_STALE_DAYS_MAX = 30;
 export const MISSED_STALE_PER_PASS_MIN = 1;
 export const MISSED_STALE_PER_PASS_MAX = 500;
+// cmr-be #979, handoff-perdidas-no-interesado.md §4: 0 = forever (the default).
+export const MISSED_DO_NOT_CALL_DAYS_MIN = 0;
+export const MISSED_DO_NOT_CALL_DAYS_MAX = 3650;
 
 export function isValidMissedWeight(w: number): boolean {
   return Number.isFinite(w) && w >= MISSED_WEIGHT_MIN && w <= MISSED_WEIGHT_MAX;
@@ -19,6 +22,10 @@ export function isValidMissedStaleDays(n: number): boolean {
 
 export function isValidMissedStaleMaxPerPass(n: number): boolean {
   return Number.isInteger(n) && n >= MISSED_STALE_PER_PASS_MIN && n <= MISSED_STALE_PER_PASS_MAX;
+}
+
+export function isValidMissedDoNotCallDays(n: number): boolean {
+  return Number.isInteger(n) && n >= MISSED_DO_NOT_CALL_DAYS_MIN && n <= MISSED_DO_NOT_CALL_DAYS_MAX;
 }
 
 /** Her weight over the weights of the operators on duty TODAY (handoff: "peso / suma de pesos de las

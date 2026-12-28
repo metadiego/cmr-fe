@@ -33,6 +33,9 @@ export const NAV_MANIFEST: NavRoute[] = [
   // Capturas de una operadora (cmr-be #892, handoff-callcenter-marypili-y-capturas.md §3): gated on
   // patients.read, not callcenter.read — an admin registers it from the menu editor when ready.
   { path: "/communications/callcenter/captures", labelKey: "nav.callcenterCaptures" },
+  // Control del desvío de la central (cmr-be #981, handoff-control-desvio-central.md): gated on
+  // callcenter.switchboard.manage (today only admin) — an admin registers it from the menu editor.
+  { path: "/communications/callcenter/switchboard", labelKey: "nav.callcenterSwitchboard" },
   // Facturación → Billing (route-reorg Phase 1)
   { path: "/billing/invoices", labelKey: "nav.facturacion" },
   { path: "/billing/invoices/new", labelKey: "nav.facturacion_general" },
@@ -89,7 +92,6 @@ export const NAV_MANIFEST: NavRoute[] = [
   { path: "/configuration/agenda-rules", labelKey: "nav.agendaRules" },
   { path: "/configuration/audit", labelKey: "nav.auditoria" },
   { path: "/admin", labelKey: "nav.admin" },
-  { path: "/configuration/preferences/appearance", labelKey: "nav.appearance" },
   { path: "/configuration/board-modules", labelKey: "nav.tableroModulos" },
   { path: "/configuration/cash-count-mode", labelKey: "nav.cashCountMode" },
   { path: "/configuration/inventory-backdate", labelKey: "nav.inventoryBackdate" },

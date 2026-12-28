@@ -4,13 +4,9 @@ import * as React from "react"
 import { useFormatter, useTranslations } from "next-intl"
 
 import { daySummaryExport, getDaySummary, rowRecord, type DaySummary, type DaySummaryRow } from "@/lib/api/day-summary"
-import { getMyPreferences, setMyReportColumns } from "@/lib/api/preferences"
-import { toastError } from "@/lib/api/errors"
 import {
   DAY_SUMMARY_COLUMNS,
-  DAY_SUMMARY_REPORT,
   groupDaySummary,
-  savedReportColumns,
   toggleDaySummaryColumn,
   visibleDaySummaryColumns,
   type DaySummaryColumn,
@@ -26,7 +22,7 @@ const NUMERIC: ReadonlySet<DaySummaryColumn> = new Set(["quantity", "sealedVials
 
 // The day's summary of ONE service (owner 18-nov-2026): opened from the «Servicios» menu of the patient
 // desk only when the service is complete (x/x). Letterhead + logo, the attended sessions, the totals
-// (vials applied above all), columns the user chooses (saved in their preferences) and the common
+// (vials applied above all), columns the user can show or hide while it is open and the common
 // Imprimir / CSV / Email bar — all via the shared components/patient-desk/report-table-dialog.tsx shell,
 // which the by-doctor summary (cmr-be #637) also builds on; CSV and Email go through the BE export engine
 // (POST /export), so each one is logged in /export/jobs. Handoff docs/specs/resumen-del-dia-por-servicio-handoff.md
@@ -51,19 +47,9 @@ export function DaySummaryDialog({
   const format = useFormatter()
 
   const res = useResource<DaySummary>(() => getDaySummary({ service: service.id, date, centerId }), [service.id, date, centerId])
-  const prefs = useResource(() => getMyPreferences(), [])
-  const [picked, setPicked] = React.useState<DaySummaryColumn[] | null>(null)
-  const cols = picked ?? visibleDaySummaryColumns(prefs.state.kind === "ok" ? savedReportColumns(prefs.state.data.layers.user, DAY_SUMMARY_REPORT) : undefined)
-
-  async function toggle(col: DaySummaryColumn) {
-    const next = toggleDaySummaryColumn(cols, col)
-    setPicked(next)
-    try {
-      await setMyReportColumns(DAY_SUMMARY_REPORT, next)
-    } catch (err) {
-      toastError(err, tRoot)
-    }
-  }
+  // The choice lives while the dialog is open; the next time it starts from the defaults.
+  const [cols, setCols] = React.useState<DaySummaryColumn[]>(() => visibleDaySummaryColumns(undefined))
+  const toggle = (col: DaySummaryColumn) => setCols((c) => toggleDaySummaryColumn(c, col))
 
   const data = res.state.kind === "ok" ? res.state.data : null
   const num = (v: number | null | undefined, d = 0) =>
@@ -154,7 +140,7 @@ export function DaySummaryDialog({
       columnLabel={(c) => t(`col.${c}`)}
       numericColumns={NUMERIC}
       visibleColumns={shownCols}
-      onToggleColumn={(c) => void toggle(c)}
+      onToggleColumn={toggle}
       columnsButtonLabel={t("columns")}
       columnsHint={t("columnsHint")}
       rows={data?.rows ?? []}

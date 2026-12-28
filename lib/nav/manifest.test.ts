@@ -125,6 +125,12 @@ test("patients sit in Services: front desk, patient center (patient desk), patie
   );
 });
 
+test("callcenter-switchboard resolves under communications, after callcenter", () => {
+  assert.equal(routeForClave("callcenter-switchboard", "/SENTINEL_BE_PATH"), "/communications/callcenter/switchboard");
+  assert.equal(groupForClave("callcenter-switchboard"), "communications");
+  assert.ok(orderForClave("callcenter-switchboard") > orderForClave("callcenter"));
+});
+
 test("unknown clave has no group and sorts last", () => {
   assert.equal(groupForClave("operaciones"), undefined);
   assert.equal(orderForClave("operaciones"), Number.MAX_SAFE_INTEGER);

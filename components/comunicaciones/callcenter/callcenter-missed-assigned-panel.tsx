@@ -114,6 +114,9 @@ export function CallcenterMissedAssignedPanel({
       const staff = (item.claim ?? item.contact)?.staffName ?? "—";
       return { text: t("missed.status.contactedBy", { staff }) };
     }
+    if (item.status === "not_interested") {
+      return { text: t("missed.status.not_interested") };
+    }
     return { text: t("recovery.pending") };
   }
 
@@ -201,6 +204,10 @@ export function CallcenterMissedAssignedPanel({
               {t("missed.status.autoWorkedBy", { staff: i.contact.staffName ?? "—" })}
             </Badge>
           );
+          return i.note ? <Tooltip content={i.note}>{badge}</Tooltip> : badge;
+        }
+        if (i.status === "not_interested") {
+          const badge = <Badge variant="destructive">{t("missed.status.not_interested")}</Badge>;
           return i.note ? <Tooltip content={i.note}>{badge}</Tooltip> : badge;
         }
         const { text, tooltip } = statusCell(i);

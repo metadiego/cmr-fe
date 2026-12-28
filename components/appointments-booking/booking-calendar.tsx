@@ -159,8 +159,8 @@ export function BookingCalendar({
   const closedLabel =
     closedKind === "sunday" ? t("day.closed") : closedKind === "holiday" ? t("day.holiday") : undefined;
 
-  // Only medical has a full day sheet; services' day is this panel.
-  const fullDayHref = date && medical ? `/scheduling/appointments/${date}` : undefined;
+  // Medical opens the booked list of that day; services' day is this panel.
+  const fullDayHref = date && medical ? `/scheduling/booked?date=${date}` : undefined;
 
   return (
     <Panel className="@container flex min-h-0 flex-col gap-3 p-4">

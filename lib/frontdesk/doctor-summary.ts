@@ -27,9 +27,6 @@ export const DOCTOR_SUMMARY_MONEY_COLUMNS: ReadonlySet<DoctorSummaryColumn> = ne
 /** Every column but the money ones, which only show up for someone who can read invoices. */
 export const DEFAULT_DOCTOR_SUMMARY_COLUMNS: readonly DoctorSummaryColumn[] = DOCTOR_SUMMARY_COLUMNS;
 
-/** The preference key in the user's layer of /me/preferences: `{ reportColumns: { [report]: string[] } }`. */
-export const DOCTOR_SUMMARY_REPORT = "frontdesk-doctor-summary";
-
 /** The columns a viewer may ever see: everyone's columns, minus the money ones without `factura.read`. */
 export function allowedDoctorSummaryColumns(canReadInvoices: boolean): DoctorSummaryColumn[] {
   return canReadInvoices ? [...DOCTOR_SUMMARY_COLUMNS] : DOCTOR_SUMMARY_COLUMNS.filter((c) => !DOCTOR_SUMMARY_MONEY_COLUMNS.has(c));

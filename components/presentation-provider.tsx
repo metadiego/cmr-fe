@@ -27,7 +27,7 @@ export function useHasCustomBackground(): boolean {
 }
 
 // Paints the effective theme (config por capas #51) by setting CSS custom
-// properties on <html>. The BE resolves precedence (override → user → center →
+// properties on <html>. The BE resolves precedence (user → center →
 // system); we only apply `effective`. If anything fails we keep the globals.css
 // defaults. next-themes still owns light/dark — but a brand color's derived
 // --accent tint DOES depend on which one is active (lib/theme/brand.ts), so this

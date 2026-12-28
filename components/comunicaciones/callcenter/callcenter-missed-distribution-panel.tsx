@@ -8,6 +8,7 @@ import { getMissedDistribution, putMissedDistribution, type MissedDistribution }
 import {
   changedMissedWeights,
   estimatedSharePercent,
+  isValidMissedDoNotCallDays,
   isValidMissedStaleDays,
   isValidMissedStaleMaxPerPass,
   isValidMissedWeight,
@@ -75,14 +76,25 @@ function DistributionForm({ distribution, onSaved }: { distribution: MissedDistr
   const [weights, setWeights] = React.useState<Map<string, number>>(() => new Map(distribution.operators.map((o) => [o.staffId, o.weight])));
   const [staleDays, setStaleDays] = React.useState(String(distribution.staleDays));
   const [staleMaxPerPass, setStaleMaxPerPass] = React.useState(String(distribution.staleMaxPerPass));
+  const [doNotCallDays, setDoNotCallDays] = React.useState(String(distribution.doNotCallDays));
 
   const staleDaysN = Number(staleDays);
   const staleMaxPerPassN = Number(staleMaxPerPass);
+  const doNotCallDaysN = Number(doNotCallDays);
   const invalidStaleDays = !isValidMissedStaleDays(staleDaysN);
   const invalidStaleMaxPerPass = !isValidMissedStaleMaxPerPass(staleMaxPerPassN);
+  const invalidDoNotCallDays = !isValidMissedDoNotCallDays(doNotCallDaysN);
   const invalidWeight = [...weights.values()].some((w) => !isValidMissedWeight(w));
-  const reason = invalidWeight ? t("weightInvalid") : invalidStaleDays ? t("staleDaysInvalid") : invalidStaleMaxPerPass ? t("staleMaxPerPassInvalid") : null;
-  const blocked = invalidWeight || invalidStaleDays || invalidStaleMaxPerPass;
+  const reason = invalidWeight
+    ? t("weightInvalid")
+    : invalidStaleDays
+      ? t("staleDaysInvalid")
+      : invalidStaleMaxPerPass
+        ? t("staleMaxPerPassInvalid")
+        : invalidDoNotCallDays
+          ? t("doNotCallDaysInvalid")
+          : null;
+  const blocked = invalidWeight || invalidStaleDays || invalidStaleMaxPerPass || invalidDoNotCallDays;
 
   const { submitting, submit } = useSubmit(
     async () => {
@@ -94,6 +106,7 @@ function DistributionForm({ distribution, onSaved }: { distribution: MissedDistr
         ...(changedWeights.length ? { weights: changedWeights } : {}),
         ...(staleDaysN !== distribution.staleDays ? { staleDays: staleDaysN } : {}),
         ...(staleMaxPerPassN !== distribution.staleMaxPerPass ? { staleMaxPerPass: staleMaxPerPassN } : {}),
+        ...(doNotCallDaysN !== distribution.doNotCallDays ? { doNotCallDays: doNotCallDaysN } : {}),
       });
     },
     { successMessage: t("saved"), onSuccess: onSaved },
@@ -154,7 +167,7 @@ function DistributionForm({ distribution, onSaved }: { distribution: MissedDistr
         })}
       </RecordTable>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-3">
         <label className="flex flex-col gap-1 text-sm">
           <span className="text-xs font-medium text-muted-foreground">{t("staleDays")}</span>
           <Input
@@ -176,6 +189,17 @@ function DistributionForm({ distribution, onSaved }: { distribution: MissedDistr
             value={staleMaxPerPass}
             aria-invalid={invalidStaleMaxPerPass}
             onChange={(e) => setStaleMaxPerPass(e.target.value)}
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="text-xs font-medium text-muted-foreground">{t("doNotCallDays")}</span>
+          <Input
+            type="number"
+            min={0}
+            max={3650}
+            value={doNotCallDays}
+            aria-invalid={invalidDoNotCallDays}
+            onChange={(e) => setDoNotCallDays(e.target.value)}
           />
         </label>
       </div>

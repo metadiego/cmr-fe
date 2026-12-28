@@ -22,6 +22,9 @@ export type MissedDistribution = {
   staleDays: number;
   staleMaxPerPass: number;
   defaultWeight: number;
+  // cmr-be #979, handoff-perdidas-no-interesado.md §4: how long a number stays off-limits after a
+  // "No interesado" close, in days (0 = forever, the default).
+  doNotCallDays: number;
   operators: MissedDistributionOperator[];
 };
 
@@ -36,6 +39,7 @@ export type MissedDistributionPatch = {
   weights?: MissedDistributionWeightPatch[];
   staleDays?: number;
   staleMaxPerPass?: number;
+  doNotCallDays?: number;
 };
 
 export function putMissedDistribution(

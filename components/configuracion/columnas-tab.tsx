@@ -14,14 +14,12 @@ import {
   actualizarColumna,
   colorColumna,
   setComposicionBulk,
-  personalizarColumna,
   type ColumnaCatalogo,
   type TableroDefinicion,
 } from "@/lib/api/tablero";
 import type { ColumnaEfectiva } from "@/lib/api/agenda-dia";
 import { toastError } from "@/lib/api/errors";
 import { useResource } from "@/hooks/use-resource";
-import { useCan } from "@/hooks/use-can";
 import { missingFields } from "@/lib/forms/missing";
 import { FormDialog, Field } from "@/components/kit/form-dialog";
 import { RequiredLegend } from "@/components/kit/required-mark";
@@ -132,8 +130,6 @@ function ColumnasEditor({
   const tc = useTranslations("common");
   const tRoot = useTranslations();
   const confirm = useConfirm();
-  const { can } = useCan();
-  const boardMode = can("tablero.config");
 
   const members = catalog.filter((c) => (c.scopes ?? []).includes(clave));
   const nonMembers = catalog.filter((c) => !(c.scopes ?? []).includes(clave));
@@ -182,16 +178,10 @@ function ColumnasEditor({
   async function saveOrder() {
     setBusy(true);
     try {
-      if (boardMode) {
-        await setComposicionBulk(
-          clave,
-          rows.map((r, i) => ({ columnId: r.columnaId, sortOrder: i, visible: r.visible, pinned: r.fijo, active: true })),
-        );
-      } else {
-        await Promise.all(
-          rows.map((r, i) => personalizarColumna({ boardSlug: clave, columnId: r.columnaId, visible: r.visible, sortOrder: i, pinned: r.fijo })),
-        );
-      }
+      await setComposicionBulk(
+        clave,
+        rows.map((r, i) => ({ columnId: r.columnaId, sortOrder: i, visible: r.visible, pinned: r.fijo, active: true })),
+      );
       toast.success(te("saved"));
       onChanged();
     } catch (err) {
@@ -299,7 +289,7 @@ function ColumnasEditor({
       <section className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm font-semibold">{t("colInBoard")}</h3>
-          <p className="text-xs text-muted-foreground">{boardMode ? te("boardMode") : te("personalMode")}</p>
+          <p className="text-xs text-muted-foreground">{te("boardMode")}</p>
         </div>
         <ul className="space-y-2">
           {blocks.length === 0 && (

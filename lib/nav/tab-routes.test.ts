@@ -7,6 +7,7 @@ import {
   BILLING_GENERAL_TABS,
   PATIENT_TABS,
   TAB_ROUTES,
+  isTab,
   legacyTab,
   matchTab,
   screenPathOf,
@@ -82,4 +83,9 @@ test("the shell sees every tab of a screen as the screen itself", () => {
   assert.equal(screenPathOf("/patients/legacy-availability/preparation"), "/patients/legacy-availability/preparation");
   assert.equal(screenPathOf("/inventory/stock"), "/inventory/stock");
   assert.equal(screenPathOf("/scheduling/appointments/services"), "/scheduling/appointments/services");
+});
+
+test("the Theme tab of /admin is gone: its path and its old link go to the default tab", () => {
+  assert.equal(isTab(ADMIN_TABS, "theme"), false);
+  assert.equal(legacyTab(ADMIN_TABS, "theme"), null);
 });

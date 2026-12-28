@@ -2,7 +2,7 @@
 import { deriveBrandVars } from "./brand";
 // The token vocabulary the FE owns. The BE stores theme config as a free JSONB
 // blob (config por capas #51) and resolves the EFFECTIVE config by precedence
-// (override → user → center → system); the FE just paints `effective` by mapping
+// (user → center → system; only system has a look); the FE just paints `effective` by mapping
 // these keys to the CSS variables defined in app/globals.css.
 //
 // Colors must be valid CSS colors (the design system uses OKLCH, e.g.
@@ -72,7 +72,7 @@ export interface ThemeConfig {
   tema?: string;
   /**
    * Free-standing behavior toggles that aren't CSS/visual tokens but still live in the same
-   * layered config blob (system → center → user → override) so they follow the same precedence,
+   * layered config blob (system → center → user) so they follow the same precedence,
    * API, and MCP door as everything else here — no new mechanism. First use: whether the
    * available-slot indicators in the therapy scheduler pulse (default true). Verified live
    * (2026-09-27): the BE's config JSONB is free-form and round-trips an unrecognized key with no

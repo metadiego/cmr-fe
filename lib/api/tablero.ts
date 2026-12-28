@@ -51,21 +51,6 @@ export function setComposicionBulk(tablero: string, columnas: ComposicionItem[])
   });
 }
 
-// POST /board/customize — per-user override (any user).
-export function personalizarColumna(payload: {
-  boardSlug: string;
-  columnId: string;
-  visible?: boolean;
-  sortOrder?: number;
-  pinned?: boolean;
-  render?: Record<string, unknown>; // override del usuario, ej. {color, background}
-}): Promise<unknown> {
-  return apiFetch(`/board/customize`, {
-    method: "POST",
-    body: JSON.stringify(payload),
-  });
-}
-
 // ── Generic board engine (registry-driven; any vertical) ────────────────────
 
 // A registered vertical (GET /boards). `entity` = event entity for SSE

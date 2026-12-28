@@ -5,15 +5,17 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Tick02Icon, Cancel01Icon, UserSwitchIcon, Calendar03Icon } from "@hugeicons/core-free-icons";
+import { Tick02Icon, Cancel01Icon, UserSwitchIcon, Calendar03Icon, UserBlock02Icon } from "@hugeicons/core-free-icons";
 
 import {
   postMissedAssignmentContacted,
   postMissedAssignmentDone,
+  postMissedAssignmentNotInterested,
   putMissedAssignment,
   type MissedAssignedByOperator,
   type MissedAssignedItem,
 } from "@/lib/api/callcenter-missed-assigned";
+import { canMarkNotInterested } from "@/lib/comunicaciones/callcenter-dashboard";
 import { apiErrorLabel } from "@/lib/api/errors";
 import { Button } from "@/components/ui/button";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -68,6 +70,7 @@ export function MissedAssignedRowActions({
           {canAssign && <ReassignButton item={item} operators={operators} onDone={onDone} />}
         </>
       )}
+      {canMarkNotInterested(item.status) && <NotInterestedButton item={item} onDone={onDone} />}
       <CallcenterMissedAssignedHistoryButton item={item} />
     </div>
   );
@@ -138,6 +141,54 @@ function DoneButton({ item, onDone }: { item: MissedAssignedItem; onDone: () => 
         </Field>
         <Button size="sm" className="w-full" disabled={busy} onClick={fire}>
           {t("missed.action.done")}
+        </Button>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+function NotInterestedButton({ item, onDone }: { item: MissedAssignedItem; onDone: () => void }) {
+  const t = useTranslations("callcenter");
+  const tRoot = useTranslations();
+  const [open, setOpen] = React.useState(false);
+  const [note, setNote] = React.useState("");
+  const [busy, setBusy] = React.useState(false);
+
+  async function fire() {
+    setBusy(true);
+    try {
+      await postMissedAssignmentNotInterested(item.assignmentId!, note.trim() || undefined);
+      toast.success(t("missed.action.notInterestedToast"));
+      setOpen(false);
+      onDone();
+    } catch (err) {
+      toast.error(apiErrorLabel(err, tRoot));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button variant="outline" size="sm" disabled={!item.assignmentId}>
+          <HugeiconsIcon icon={UserBlock02Icon} className="size-3.5" />
+          {t("missed.action.notInterested")}
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-72 space-y-3">
+        <p className="text-xs text-muted-foreground">{t("missed.action.notInterested_hint")}</p>
+        <Field label={t("missed.notInterestedNoteLabel")} htmlFor="missed-not-interested-note">
+          <Textarea
+            id="missed-not-interested-note"
+            value={note}
+            onChange={(e) => setNote(e.target.value.slice(0, 500))}
+            rows={3}
+            maxLength={500}
+          />
+        </Field>
+        <Button size="sm" className="w-full" disabled={busy} onClick={fire}>
+          {t("missed.action.notInterested")}
         </Button>
       </PopoverContent>
     </Popover>
