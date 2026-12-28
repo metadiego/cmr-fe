@@ -40,7 +40,7 @@ export const BILLING_CONSULTATION_TABS = {
 
 export const ADMIN_TABS = {
   pattern: "/admin",
-  tabs: ["staff", "roles", "permissions", "role-editor", "pending", "centers", "menu", "api-keys"],
+  tabs: ["staff", "roles", "permissions", "role-editor", "pending", "centers", "menu", "api-keys", "reports"],
   // "users" merged into "staff" (14-nov-2026): every login has a staff record.
   legacy: { personal: "staff", permisos: "permissions", editorRol: "role-editor", users: "staff" },
 } as const satisfies TabRoute;

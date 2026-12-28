@@ -94,6 +94,10 @@ const TONE: Record<string, Tone> = {
   difference: "warning",
   unmapped: "destructive",
   not_compared: "secondary",
+  // reports about CMR itself (cmr-be docs/specs/issue-reports.md); done is already green above
+  new: "warning",
+  in_progress: "info",
+  wont_do: "secondary",
   // switchboard change queue (cmr-be #981): `pending`/`failed` already have a tone above; `taken`
   // (the office agent picked it up but hasn't finished yet) is its own in-between state.
   taken: "info",
@@ -118,6 +122,7 @@ const LABEL_NS = {
   recipeStaff: "resources.setup.recipes.staff",
   countReport: "inventory.countReport.status",
   countReportLine: "inventory.countReport.lineStatus",
+  issueReport: "issueReports.statuses",
   switchboardChange: "callcenter.switchboard.changeStatus",
 } as const;
 

@@ -2206,7 +2206,8 @@
     "callcenterCaptures": "Operator captures",
     "callcenterSwitchboard": "Switchboard forwarding",
     "inventoryCountReports": "Count reports",
-    "inventoryCountReportsSettings": "Count report settings"
+    "inventoryCountReportsSettings": "Count report settings",
+    "reportIssue": "Report a problem"
   },
   "admin": {
     "title": "Administration",
@@ -2222,7 +2223,8 @@
       "menu": "Menu",
       "permisos": "Permissions",
       "editorRol": "Role editor (beta)",
-      "apiKeys": "API keys"
+      "apiKeys": "API keys",
+      "reports": "Reports"
     },
     "editorRol": {
       "title": "Unified role editor (beta)",
@@ -4920,7 +4922,8 @@
       "transferencia_recepcion": "Transfer to receive",
       "transferencia_enviada": "Transfer sent (pending receipt)",
       "transferencia_observacion": "Transfer under observation",
-      "transferencia_observacion_origen": "Transfer under observation (shortage held)"
+      "transferencia_observacion_origen": "Transfer under observation (shortage held)",
+      "issue_reports_new": "New report #{number}"
     }
   },
   "alertTypesConfig": {
@@ -4959,7 +4962,8 @@
       "transferencia_recepcion": "Transfer to receive",
       "transferencia_enviada": "Transfer sent",
       "transferencia_observacion": "Transfer under observation",
-      "transferencia_observacion_origen": "Transfer under observation (origin)"
+      "transferencia_observacion_origen": "Transfer under observation (origin)",
+      "issue_reports_new": "New system report"
     }
   },
   "fac": {
@@ -9949,5 +9953,73 @@
     "yes": "Yes",
     "no": "No",
     "empty": "(empty)"
+  },
+  "issueReports": {
+    "title": "Report a problem",
+    "subtitle": "Tell us what is wrong or what you need in the system. Your name and center are sent automatically.",
+    "type": "Type",
+    "types": {
+      "issue": "Issue",
+      "feature": "Feature",
+      "other": "Something else"
+    },
+    "severity": "How bad is it",
+    "severities": {
+      "blocking": "I can't work",
+      "slows": "It slows me down",
+      "minor": "Minor"
+    },
+    "describe": {
+      "issue": {
+        "label": "What issue are you having",
+        "placeholder": "What you were doing, what happened and what you expected."
+      },
+      "feature": {
+        "label": "What feature do you need",
+        "placeholder": "What it should do and how it would help you."
+      },
+      "other": {
+        "label": "What do you want to tell us",
+        "placeholder": "Write it with as much detail as you can."
+      }
+    },
+    "page": "Page link",
+    "pageHint": "This is the page you are on. Change it if it happens on another one.",
+    "pageInvalid": "The link must start with http:// or https://",
+    "send": "Send",
+    "sent": "Report #{number} sent",
+    "adminHelp": "Problems and requests about the system sent by staff from every center.",
+    "description": "Description",
+    "reportedBy": "Reported by",
+    "center": "Center",
+    "date": "Date",
+    "status": "Status",
+    "assignedTo": "Assigned to",
+    "statuses": {
+      "new": "New",
+      "in_progress": "In progress",
+      "done": "Done",
+      "wont_do": "Won't do"
+    },
+    "statusOpen": "Open",
+    "allStatuses": "All",
+    "allTypes": "All",
+    "anyone": "Anyone",
+    "nobody": "Nobody",
+    "empty": "No reports match these filters.",
+    "commentCount": "{n, plural, one {# comment} other {# comments}}",
+    "detailTitle": "Report #{number}",
+    "loadingReport": "Report",
+    "saved": "Change saved",
+    "comments": "Comments",
+    "noComments": "No comments yet.",
+    "writeComment": "Write a comment",
+    "addComment": "Comment",
+    "notFound": "That report no longer exists.",
+    "severityRequired": "An issue must say how bad it is.",
+    "notAssignable": "Only an administrator can be assigned.",
+    "reportedAt": "Reported on",
+    "lastUpdate": "Last update",
+    "newComment": "New comment"
   }
 }

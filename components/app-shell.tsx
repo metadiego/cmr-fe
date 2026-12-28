@@ -24,6 +24,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
+import { ReportIssueDialog } from "@/components/issue-reports/report-issue-dialog";
 import { CenterSelector } from "@/components/center-selector";
 import { SearchBar } from "@/components/search-bar";
 import { UserMenu } from "@/components/user-menu";
@@ -132,6 +133,7 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
   // the PARENT of AppSidebar.
   const [pinnedOpen, setPinnedOpen] = React.useState(true);
   const [peeking, setPeeking] = React.useState(false);
+  const [reporting, setReporting] = React.useState(false);
   // NOT `onOpenChange={setPinnedOpen}`: SidebarProvider's toggle always computes its next value as
   // `!open`, and `open` here is the OR'd `pinnedOpen || peeking` — mid-peek that's `!true`, so a
   // real pin attempt (header button, Ctrl+B, SidebarRail, or the collapsed-icon click path) would
@@ -150,7 +152,7 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
       {/* Aplica el idioma del usuario al arrancar (cookie ↔ /auth/me). No pinta nada. */}
       <LocaleSync />
       <SidebarProvider open={pinnedOpen || peeking} onOpenChange={togglePinned}>
-        <AppSidebar onHoverChange={setPeeking} />
+        <AppSidebar onHoverChange={setPeeking} onReportIssue={() => setReporting(true)} />
         <ShellBody sectionTitle={sectionTitle} sectionHref={sectionHref} crumb={crumb?.label} crumbParents={crumb?.parents} session={session} sinPerfil={sinPerfil} onCollapseRequest={collapseNow}>
           <ShellCrumbProvider onChange={setCrumb}>
             <PageTitleInShellContext.Provider value={titleInShell}>
@@ -159,6 +161,8 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
           </ShellCrumbProvider>
         </ShellBody>
       </SidebarProvider>
+      {/* Outside the sidebar: on a phone the sidebar is a sheet that closes, and would take the form with it. */}
+      <ReportIssueDialog open={reporting} onOpenChange={setReporting} />
     </TooltipProvider>
   );
 }

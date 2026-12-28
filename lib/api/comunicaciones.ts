@@ -81,6 +81,8 @@ export function alertaHref(a: Alerta): string | null {
   // cmr-be #813: a transfer between centers waiting for this center to accept it → the inbox.
   const lk = a.metadata?.labelKey;
   if (typeof lk === "string" && lk.startsWith("transfers.incoming.")) return "/patients/incoming-transfers";
+  // A report about CMR itself: only admins receive it.
+  if (a.sourceEntity === "issue_report") return a.sourceId ? `/admin/reports/${a.sourceId}` : "/admin/reports";
   return null;
 }
 
