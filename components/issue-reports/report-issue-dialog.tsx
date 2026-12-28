@@ -24,9 +24,6 @@ import { SegmentedControl } from "@/components/kit/segmented-control";
 import { useDialogForm } from "@/components/kit/use-dialog-form";
 import { useSubmit } from "@/components/kit/use-submit";
 
-// On a phone the options stack: side by side their labels would be cut off.
-const STACK_ON_PHONE = "max-sm:h-auto max-sm:flex-col max-sm:[&>button]:min-h-9";
-
 // «Report a problem»: opened from the bug button at the foot of the sidebar, on any screen. The page is
 // the one on screen when it opens; who reports it and the center are stamped by the backend, never typed.
 export function ReportIssueDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -53,7 +50,7 @@ export function ReportIssueDialog({ open, onOpenChange }: { open: boolean; onOpe
     <FormDialog
       open={open}
       onOpenChange={onOpenChange}
-      size="lg"
+      size="2xl"
       title={t("title")}
       description={t("subtitle")}
       onSubmit={submit}
@@ -63,53 +60,65 @@ export function ReportIssueDialog({ open, onOpenChange }: { open: boolean; onOpe
       blocked={badUrl}
       reason={badUrl ? t("pageInvalid") : null}
     >
-      <RequiredLegend />
+      <RequiredLegend className="block text-xs text-muted-foreground" />
       <Field label={t("type")} required>
         <SegmentedControl
           ariaLabel={t("type")}
-          className={STACK_ON_PHONE}
+          className="h-10 max-sm:h-auto max-sm:flex-col max-sm:[&>button]:min-h-10 sm:[&>button>span]:justify-center"
           options={REPORT_TYPES.map((v) => ({ value: v, label: t(`types.${v}`) }))}
           value={form.type}
           onChange={(type) => update({ type })}
         />
       </Field>
-      {issue && (
-        <Field label={t("severity")} required>
-          <SegmentedControl
-            ariaLabel={t("severity")}
-            className={STACK_ON_PHONE}
-            options={REPORT_SEVERITIES.map((v) => ({ value: v, label: t(`severities.${v}`) }))}
-            value={form.severity}
-            onChange={(severity) => update({ severity })}
+      {/* What happened gets the room; the short answers sit beside it. One column on phones. */}
+      <div className="grid gap-x-8 gap-y-5 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <Field label={t(`describe.${form.type}.label`)} htmlFor="report-description" required>
+          {/* The kit textarea grows with its text and ignores `rows`: the height is a minimum. */}
+          <Textarea
+            id="report-description"
+            className="min-h-40 md:min-h-72"
+            maxLength={REPORT_TEXT_MAX}
+            placeholder={t(`describe.${form.type}.placeholder`)}
+            value={form.description}
+            onChange={(e) => update({ description: e.target.value })}
           />
         </Field>
-      )}
-      <label htmlFor="report-urgent" className="flex items-center gap-3 rounded-md border px-3 py-2 text-sm">
-        <Switch id="report-urgent" checked={form.urgent} onCheckedChange={(urgent) => update({ urgent })} />
-        {t("urgent")}
-      </label>
-      <Field label={t(`describe.${form.type}.label`)} htmlFor="report-description" required>
-        <Textarea
-          id="report-description"
-          rows={5}
-          maxLength={REPORT_TEXT_MAX}
-          placeholder={t(`describe.${form.type}.placeholder`)}
-          value={form.description}
-          onChange={(e) => update({ description: e.target.value })}
-        />
-      </Field>
-      <Field label={t("page")} htmlFor="report-page" required={issue} hint={t("pageHint")} error={badUrl ? t("pageInvalid") : null}>
-        <Input
-          id="report-page"
-          type="url"
-          inputMode="url"
-          maxLength={REPORT_URL_MAX}
-          value={form.pageUrl}
-          aria-invalid={badUrl}
-          aria-describedby={badUrl ? "report-page-error" : "report-page-hint"}
-          onChange={(e) => update({ pageUrl: e.target.value })}
-        />
-      </Field>
+        <div className="space-y-5">
+          {issue && (
+            <Field label={t("severity")} required>
+              <SegmentedControl
+                ariaLabel={t("severity")}
+                className="h-auto flex-col [&>button]:min-h-10"
+                options={REPORT_SEVERITIES.map((v) => ({ value: v, label: t(`severities.${v}`) }))}
+                value={form.severity}
+                onChange={(severity) => update({ severity })}
+              />
+            </Field>
+          )}
+          <label htmlFor="report-urgent" className="flex min-h-11 items-center justify-between gap-3 rounded-md border px-3 text-sm">
+            {t("urgent")}
+            <Switch id="report-urgent" checked={form.urgent} onCheckedChange={(urgent) => update({ urgent })} />
+          </label>
+          <Field
+            label={t("page")}
+            htmlFor="report-page"
+            required={issue}
+            hint={t("pageHint")}
+            error={badUrl ? t("pageInvalid") : null}
+          >
+            <Input
+              id="report-page"
+              type="url"
+              inputMode="url"
+              maxLength={REPORT_URL_MAX}
+              value={form.pageUrl}
+              aria-invalid={badUrl}
+              aria-describedby={badUrl ? "report-page-error" : "report-page-hint"}
+              onChange={(e) => update({ pageUrl: e.target.value })}
+            />
+          </Field>
+        </div>
+      </div>
     </FormDialog>
   );
 }

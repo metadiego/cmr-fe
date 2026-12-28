@@ -9919,7 +9919,7 @@
     "empty": "(vacío)"
   },
   "issueReports": {
-    "title": "Reportar un problema o pedir un cambio",
+    "title": "Reportar un problema",
     "subtitle": "Cuéntanos qué pasa o qué necesitas en el sistema. Tu nombre y tu centro se envían solos.",
     "type": "Tipo",
     "types": {
