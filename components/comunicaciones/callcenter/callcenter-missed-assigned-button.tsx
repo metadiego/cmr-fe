@@ -14,6 +14,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CallcenterMissedAssignedPanel } from "./callcenter-missed-assigned-panel";
 import { CallcenterSupervisionPanel } from "./callcenter-supervision-panel";
+import { CallcenterDoNotCallPanel } from "./callcenter-do-not-call-panel";
 
 // Handoff "perdidas asignadas" (cmr-be #900): ONE shared button+bubble+panel, mounted in two headers
 // (/scheduling/booked next to «Exportar», /scheduling/appointments left of «Configuración») so the
@@ -81,6 +82,7 @@ export function CallcenterMissedAssignedButton({ allowBookFromRow = false }: { a
                 <TabsList className="justify-self-center">
                   <TabsTrigger value="supervision">{t("supervision.tabSupervision")}</TabsTrigger>
                   <TabsTrigger value="list">{t("supervision.tabList")}</TabsTrigger>
+                  <TabsTrigger value="doNotCall">{t("supervision.tabDoNotCall")}</TabsTrigger>
                 </TabsList>
                 <span aria-hidden className="justify-self-end" />
               </DialogHeader>
@@ -103,6 +105,9 @@ export function CallcenterMissedAssignedButton({ allowBookFromRow = false }: { a
                     onBook={() => setOpen(false)}
                   />
                 )}
+              </TabsContent>
+              <TabsContent value="doNotCall" className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-4">
+                {open && <CallcenterDoNotCallPanel />}
               </TabsContent>
             </Tabs>
           </DialogContent>

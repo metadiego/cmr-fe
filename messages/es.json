@@ -8871,6 +8871,7 @@
       "colAssignee": "Operadora",
       "unassigned": "Sin asignar",
       "doneNoteLabel": "Nota (opcional)",
+      "notInterestedNoteLabel": "¿Qué dijo la persona? (opcional)",
       "source": {
         "missed": "Perdida",
         "assistant_not_booked": "Marypili sin cita"
@@ -8882,7 +8883,8 @@
         "doneBy": "Cerrada · {staff}",
         "autoWorkedBy": "Marcado automático por llamada saliente · {staff}",
         "contacted": "Contactado",
-        "contactedBy": "Contactado · {staff}"
+        "contactedBy": "Contactado · {staff}",
+        "not_interested": "No interesado"
       },
       "action": {
         "contacted": "Contactado",
@@ -8892,7 +8894,10 @@
         "doneToast": "Cerrada",
         "reassign": "Reasignar",
         "reassignToast": "Reasignada",
-        "book": "Agendar"
+        "book": "Agendar",
+        "notInterested": "No interesado",
+        "notInterested_hint": "No volver a llamar a este número",
+        "notInterestedToast": "Marcado: no se volverá a llamar"
       },
       "assignee": {
         "all": "Todas"
@@ -8941,6 +8946,25 @@
         "backlog_hint": "El 14-dic se asignó de golpe el atraso de 30 días."
       }
     },
+    "doNotCall": {
+      "title": "No llamar",
+      "remove": "Quitar de la lista",
+      "already_removed": "Ese número ya no estaba en la lista",
+      "days": "Días sin volver a llamar (0 = siempre)",
+      "colNumber": "Número",
+      "colNote": "Nota",
+      "colMarkedBy": "Quién lo marcó",
+      "colMarkedAt": "Cuándo",
+      "colExpiresAt": "Vence",
+      "colActive": "Vigente",
+      "never": "Nunca",
+      "includeRemoved": "Ver también los quitados",
+      "removeConfirmTitle": "Quitar {number} de la lista",
+      "removeConfirmBody": "Volverá a repartirse si vuelve a llamar.",
+      "removed": "Quitado de la lista",
+      "empty": "No hay números en la lista de no llamar.",
+      "noPermission": "No tienes permiso para ver la lista de no llamar."
+    },
     "supervision": {
       "title": "Supervisión de perdidas asignadas",
       "summaryRangeSameDay": "El {from}",
@@ -8948,6 +8972,7 @@
       "summary": "{rangeLabel} se asignaron {assigned} números. Se devolvieron {calledBack} llamadas ({calledBackRate}) — {calledBackByAssignee} por la operadora asignada, {calledBackByOther} por otra y {calledBackByUnknown} sin identificar. Se contestaron {answered} ({answeredRate}). Se registraron {registered} pacientes nuevos y salieron {booked} citas ({bookedRate} de conversión); {attended} ya asistieron. Quedan {untouchedExpired} números sin tocar o vencidos.",
       "tabSupervision": "Supervisión",
       "tabList": "Lista",
+      "tabDoNotCall": "No llamar",
       "any": "Todas",
       "basisLabel": "Contar por",
       "basis": {
@@ -9236,6 +9261,8 @@
       "staleMaxPerPass": "Máximo de números por pase",
       "staleMaxPerPassInvalid": "Pon un número entero entre 1 y 500.",
       "weightInvalid": "El peso debe estar entre 0 y 100.",
+      "doNotCallDays": "Días sin volver a llamar a un \"No interesado\" (0 = siempre)",
+      "doNotCallDaysInvalid": "Pon un número entero entre 0 y 3650 (0 = siempre).",
       "save": "Guardar",
       "saved": "Reparto guardado.",
       "changeLog": "Historial de cambios"

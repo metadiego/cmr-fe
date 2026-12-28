@@ -11,7 +11,16 @@ import { apiFetch } from "./client";
 // call or shows a journey, only the line's label/pbx and who to call back), so this type models the
 // handoff literally rather than inheriting from `MissedRecoveryItem`.
 export type MissedAssignedSource = "missed" | "assistant_not_booked";
-export type MissedAssignedStatus = "pending" | "got_through" | "called_back" | "booked" | "done" | "contacted";
+// cmr-be #979, handoff-perdidas-no-interesado.md: "not_interested" is a do-not-call number that
+// resurfaced in the window — no operator assigned, never counted as pending, shown only under "Todas".
+export type MissedAssignedStatus =
+  | "pending"
+  | "got_through"
+  | "called_back"
+  | "booked"
+  | "done"
+  | "contacted"
+  | "not_interested";
 
 export type MissedAssignedContact = {
   at: string;
@@ -123,6 +132,53 @@ export function putMissedAssignment(assignmentId: string, staffId: string, centr
     { method: "PUT", body: JSON.stringify({ staffId }) },
     centroId,
   );
+}
+
+// cmr-be #979, handoff-perdidas-no-interesado.md §1: valid on a pending row AND on one already closed
+// by the operator's own outbound call (done/called_back/got_through) — Maritza's exact case. Closes
+// the row like "Trabajado" and puts the number on the do-not-call list.
+export type DoNotCallEntry = {
+  id: string;
+  number: string;
+  note: string | null;
+  markedAt: string;
+  markedBy: string | null;
+  markedByName: string | null;
+  assignmentId: string | null;
+  /** `null` = never (doNotCallDays was 0 when it was marked). */
+  expiresAt: string | null;
+  active: boolean;
+  removedAt: string | null;
+  removedBy: string | null;
+  removedByName: string | null;
+};
+
+export type PostMissedAssignmentNotInterestedResult = { assignment: unknown; doNotCall: DoNotCallEntry };
+
+export function postMissedAssignmentNotInterested(
+  assignmentId: string,
+  note?: string,
+  centroId?: string | null,
+): Promise<PostMissedAssignmentNotInterestedResult> {
+  return apiFetch<PostMissedAssignmentNotInterestedResult>(
+    `/callcenter/missed-assignments/${encodeURIComponent(assignmentId)}/not-interested`,
+    { method: "POST", body: JSON.stringify(note ? { note } : {}) },
+    centroId,
+  );
+}
+
+// cmr-be #979 §3: manager-only (`callcenter.missed.assign`) — an operator gets 403.
+export type DoNotCallList = { doNotCallDays: number; total: number; items: DoNotCallEntry[] };
+
+export function getDoNotCall(includeRemoved?: boolean, centroId?: string | null): Promise<DoNotCallList> {
+  const sp = new URLSearchParams();
+  if (includeRemoved) sp.set("includeRemoved", "true");
+  const qs = sp.toString();
+  return apiFetch<DoNotCallList>(`/callcenter/do-not-call${qs ? `?${qs}` : ""}`, {}, centroId);
+}
+
+export function postDoNotCallRemove(id: string, centroId?: string | null): Promise<void> {
+  return apiFetch<void>(`/callcenter/do-not-call/${encodeURIComponent(id)}/remove`, { method: "POST" }, centroId);
 }
 
 // cmr-be #902, handoff-callcenter-perdidas-bitacora.md: the event timeline behind each assigned

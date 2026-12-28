@@ -8871,6 +8871,7 @@
       "colAssignee": "Operator",
       "unassigned": "Unassigned",
       "doneNoteLabel": "Note (optional)",
+      "notInterestedNoteLabel": "What did they say? (optional)",
       "source": {
         "missed": "Missed",
         "assistant_not_booked": "Marypili, not booked"
@@ -8882,7 +8883,8 @@
         "doneBy": "Closed · {staff}",
         "autoWorkedBy": "Auto-marked by outgoing call · {staff}",
         "contacted": "Contacted",
-        "contactedBy": "Contacted · {staff}"
+        "contactedBy": "Contacted · {staff}",
+        "not_interested": "Not interested"
       },
       "action": {
         "contacted": "Contacted",
@@ -8892,7 +8894,10 @@
         "doneToast": "Closed",
         "reassign": "Reassign",
         "reassignToast": "Reassigned",
-        "book": "Book"
+        "book": "Book",
+        "notInterested": "Not interested",
+        "notInterested_hint": "Do not call this number again",
+        "notInterestedToast": "Marked: it will not be called again"
       },
       "assignee": {
         "all": "Everyone"
@@ -8941,6 +8946,25 @@
         "backlog_hint": "On 14-Dec the 30-day backlog was assigned at once."
       }
     },
+    "doNotCall": {
+      "title": "Do not call",
+      "remove": "Take off the list",
+      "already_removed": "That number was no longer on the list",
+      "days": "Days not to call again (0 = forever)",
+      "colNumber": "Number",
+      "colNote": "Note",
+      "colMarkedBy": "Marked by",
+      "colMarkedAt": "When",
+      "colExpiresAt": "Expires",
+      "colActive": "Active",
+      "never": "Never",
+      "includeRemoved": "Also show the removed ones",
+      "removeConfirmTitle": "Take {number} off the list",
+      "removeConfirmBody": "It will be assigned again if it calls back.",
+      "removed": "Taken off the list",
+      "empty": "No numbers on the do-not-call list.",
+      "noPermission": "You don't have permission to see the do-not-call list."
+    },
     "supervision": {
       "title": "Missed-assignment supervision",
       "summaryRangeSameDay": "On {from}",
@@ -8948,6 +8972,7 @@
       "summary": "{rangeLabel}, {assigned} numbers were assigned. {calledBack} calls were returned ({calledBackRate}) — {calledBackByAssignee} by the assigned operator, {calledBackByOther} by someone else, and {calledBackByUnknown} unidentified. {answered} were answered ({answeredRate}). {registered} new patients were registered and {booked} appointments resulted ({bookedRate} conversion); {attended} already attended. {untouchedExpired} numbers remain untouched or expired.",
       "tabSupervision": "Supervision",
       "tabList": "List",
+      "tabDoNotCall": "Do not call",
       "any": "All",
       "basisLabel": "Count by",
       "basis": {
@@ -9236,6 +9261,8 @@
       "staleMaxPerPass": "Max numbers per pass",
       "staleMaxPerPassInvalid": "Enter a whole number between 1 and 500.",
       "weightInvalid": "The weight must be between 0 and 100.",
+      "doNotCallDays": "Days not to call again a \"Not interested\" (0 = forever)",
+      "doNotCallDaysInvalid": "Enter a whole number between 0 and 3650 (0 = forever).",
       "save": "Save",
       "saved": "Split saved.",
       "changeLog": "Change log"

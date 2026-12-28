@@ -5,6 +5,7 @@ import { resolveRange,
   callbackNumberOf,
   callcenterTabParams,
   canCallBack,
+  canMarkNotInterested,
   channelLabelKey,
   channelLabelKeyMap,
   filterLiveCalls,
@@ -286,6 +287,16 @@ test("missedAssignedBadgeCount: an operator with her own pending items sees thos
 
 test("missedAssignedBadgeCount: a manager with no personal assignments (mine=0) sees the team total", () => {
   assert.equal(missedAssignedBadgeCount({ mine: 0, pending: 817 }), 817);
+});
+
+test("canMarkNotInterested: pending and the operator's own closed statuses, not contacted/booked/itself", () => {
+  assert.equal(canMarkNotInterested("pending"), true);
+  assert.equal(canMarkNotInterested("done"), true);
+  assert.equal(canMarkNotInterested("called_back"), true);
+  assert.equal(canMarkNotInterested("got_through"), true);
+  assert.equal(canMarkNotInterested("contacted"), false);
+  assert.equal(canMarkNotInterested("booked"), false);
+  assert.equal(canMarkNotInterested("not_interested"), false);
 });
 
 test("formatHoursMinutes: under an hour is just minutes", () => {

@@ -207,6 +207,15 @@ export function missedAssignedBadgeCount(summary: { mine: number; pending: numbe
   return summary.mine > 0 ? summary.mine : summary.pending;
 }
 
+// cmr-be #979, handoff-perdidas-no-interesado.md §1: "No interesado" fires on a pending row AND on
+// one the operator's own outbound call already closed (done/called_back/got_through) — not on
+// contacted/booked (already past that point) nor on not_interested itself (already marked).
+const NOT_INTERESTED_ELIGIBLE_STATUSES = new Set(["pending", "done", "called_back", "got_through"]);
+
+export function canMarkNotInterested(status: string): boolean {
+  return NOT_INTERESTED_ELIGIBLE_STATUSES.has(status);
+}
+
 // cmr-be #902, handoff-callcenter-perdidas-bitacora.md: the per-row event timeline plus the
 // manager-only funnel built on top of the assignment above.
 
