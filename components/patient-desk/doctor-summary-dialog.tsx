@@ -4,12 +4,8 @@ import * as React from "react"
 import { useFormatter, useTranslations } from "next-intl"
 
 import { doctorSummaryExport, getDoctorSummary, rowRecord, type DoctorSummary, type DoctorSummaryRow } from "@/lib/api/doctor-summary"
-import { getMyPreferences, setMyReportColumns } from "@/lib/api/preferences"
-import { toastError } from "@/lib/api/errors"
-import { savedReportColumns } from "@/lib/frontdesk/day-summary"
 import {
   DOCTOR_SUMMARY_COLUMNS,
-  DOCTOR_SUMMARY_REPORT,
   toggleDoctorSummaryColumn,
   visibleDoctorSummaryColumns,
   type DoctorSummaryColumn,
@@ -26,7 +22,7 @@ const NUMERIC: ReadonlySet<DoctorSummaryColumn> = new Set(["amount"])
 // The day's consultations by doctor (owner 18-nov-2026): opened from the doctor-carried button next
 // to "Médicos libres" on patient-desk → Consultas, either for every doctor or filtered to one. Same
 // shell as the by-service summary (components/patient-desk/report-table-dialog.tsx) — "reutilizarlo,
-// no copiarlo" — with its own columns, its own preference key, and breakdowns taken straight from the
+// no copiarlo" — with its own columns and breakdowns taken straight from the
 // BE's `totals.byDoctor`/`totals.byType` rather than recomputed locally. Handoff
 // docs/specs/resumen-por-medico-handoff-be.md (cmr-be #637).
 //
@@ -60,21 +56,12 @@ export function DoctorSummaryDialog({
   // every doctor, not just reveal nothing new — a doctor clicked from the popover only PRESETS that
   // column's filter, below, rather than narrowing what the BE sends).
   const res = useResource<DoctorSummary>(() => getDoctorSummary({ date, centerId }), [date, centerId])
-  const prefs = useResource(() => getMyPreferences(), [])
+  // The choice lives while the dialog is open; the next time it starts from the defaults.
   const [picked, setPicked] = React.useState<DoctorSummaryColumn[] | null>(null)
-  const cols =
-    picked ?? visibleDoctorSummaryColumns(prefs.state.kind === "ok" ? savedReportColumns(prefs.state.data.layers.user, DOCTOR_SUMMARY_REPORT) : undefined, canReadInvoices)
+  const cols = picked ?? visibleDoctorSummaryColumns(undefined, canReadInvoices)
   const allowedColumns = canReadInvoices ? DOCTOR_SUMMARY_COLUMNS : DOCTOR_SUMMARY_COLUMNS.filter((c) => c !== "amount" && c !== "paymentMethod")
 
-  async function toggle(col: DoctorSummaryColumn) {
-    const next = toggleDoctorSummaryColumn(cols, col)
-    setPicked(next)
-    try {
-      await setMyReportColumns(DOCTOR_SUMMARY_REPORT, next)
-    } catch (err) {
-      toastError(err, tRoot)
-    }
-  }
+  const toggle = (col: DoctorSummaryColumn) => setPicked(toggleDoctorSummaryColumn(cols, col))
 
   const data = res.state.kind === "ok" ? res.state.data : null
   const day = parseDayUTC(date)
@@ -138,7 +125,7 @@ export function DoctorSummaryDialog({
       columnLabel={(c) => t(`col.${c}`)}
       numericColumns={NUMERIC}
       visibleColumns={cols}
-      onToggleColumn={(c) => void toggle(c)}
+      onToggleColumn={toggle}
       columnsButtonLabel={tDay("columns")}
       columnsHint={tDay("columnsHint")}
       rows={data?.rows ?? []}

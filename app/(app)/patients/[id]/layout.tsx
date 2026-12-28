@@ -18,7 +18,6 @@ import {
   updatePaciente,
   type Paciente,
 } from "@/lib/api/pacientes";
-import { readCallOrigin, clearCallOrigin } from "@/lib/scheduling/call-origin";
 import { parseDayUTC } from "@/lib/format/fecha";
 import { useResource } from "@/hooks/use-resource";
 import { Button } from "@/components/ui/button";
@@ -69,15 +68,10 @@ import { formatPhone, phoneCaption } from "@/lib/patients/phone-list";
 // lib/nav/tab-routes.ts), and this is the layout of every tab route, so switching tabs keeps the record
 // mounted instead of fetching the patient again.
 export default function PatientRecordLayout({ children }: { children: React.ReactNode }) {
-  const t = useTranslations("patients");
   const router = useRouter();
   const params = useParams<{ id: string }>();
   const id = params.id;
   const [editOpen, setEditOpen] = React.useState(false);
-  // Set only when arriving here from the call-center bridge day view mid-call (see
-  // lib/scheduling/call-origin.ts) — single-use, so it does not linger past this visit.
-  const [callOrigin] = React.useState<string | null>(() => readCallOrigin());
-
   // The BE finds the record by id in every center the person can read. `?centro=` only comes from links
   // saved before that; it still narrows the lookup to that center.
   const centroPedido = useSearchParams().get("centro");
@@ -88,23 +82,7 @@ export default function PatientRecordLayout({ children }: { children: React.Reac
 
   return (
     <PageContainer>
-      {/* No generic "Back" link: the top bar's breadcrumb (Clientes) and the browser's Back cover it.
-          Returning to an ongoing call is a task, not navigation, so that one stays. */}
-      {callOrigin && (
-        <div className="mb-6">
-          <button
-            onClick={() => {
-              clearCallOrigin();
-              router.push(callOrigin);
-            }}
-            className="inline-flex items-center gap-1.5 rounded-md bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary/15"
-          >
-            <HugeiconsIcon icon={Call02Icon} className="size-4" />
-            {t("backToCall")}
-          </button>
-        </div>
-      )}
-
+      {/* No generic "Back" link: the top bar's breadcrumb (Clientes) and the browser's Back cover it. */}
       {state.kind === "loading" && <PatientRecordSkeleton />}
 
       {state.kind === "fail" && (

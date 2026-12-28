@@ -92,7 +92,6 @@ export const NAV_MANIFEST: NavRoute[] = [
   { path: "/configuration/agenda-rules", labelKey: "nav.agendaRules" },
   { path: "/configuration/audit", labelKey: "nav.auditoria" },
   { path: "/admin", labelKey: "nav.admin" },
-  { path: "/configuration/preferences/appearance", labelKey: "nav.appearance" },
   { path: "/configuration/board-modules", labelKey: "nav.tableroModulos" },
   { path: "/configuration/cash-count-mode", labelKey: "nav.cashCountMode" },
   { path: "/configuration/inventory-backdate", labelKey: "nav.inventoryBackdate" },

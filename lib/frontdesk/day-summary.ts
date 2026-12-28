@@ -21,9 +21,6 @@ export type DaySummaryColumn = (typeof DAY_SUMMARY_COLUMNS)[number];
 /** What a user sees until they choose: the eight columns of the handoff (content is opt-in). */
 export const DEFAULT_DAY_SUMMARY_COLUMNS: readonly DaySummaryColumn[] = DAY_SUMMARY_COLUMNS.filter((c) => c !== "content");
 
-/** The preference key in the user's layer of /me/preferences: `{ reportColumns: { [report]: string[] } }`. */
-export const DAY_SUMMARY_REPORT = "frontdesk-day-summary";
-
 /** The saved choice, cleaned: only known columns, always in table order; nothing valid → the defaults. */
 export function visibleDaySummaryColumns(saved: unknown): DaySummaryColumn[] {
   return visibleColumns(DAY_SUMMARY_COLUMNS, DEFAULT_DAY_SUMMARY_COLUMNS, saved);
@@ -37,25 +34,6 @@ export function toggleDaySummaryColumn(current: readonly DaySummaryColumn[], col
 /** The services menu shows «arrived/attended»: the summary opens only when every arrival is attended (x/x). */
 export function isServiceDayComplete(s: { arrived: number; attended: number }): boolean {
   return s.arrived > 0 && s.attended >= s.arrived;
-}
-
-/** The user's preference layer with this report's columns merged in (the PUT replaces the whole layer). */
-export function withReportColumns<T extends Record<string, unknown>>(
-  layer: T | null | undefined,
-  report: string,
-  cols: readonly string[]
-): T & { reportColumns: Record<string, string[]> } {
-  const base = { ...(layer ?? {}) } as T;
-  const prev = base.reportColumns;
-  const reportColumns = { ...(prev && typeof prev === "object" && !Array.isArray(prev) ? (prev as Record<string, string[]>) : {}), [report]: [...cols] };
-  return { ...base, reportColumns };
-}
-
-/** The saved columns of one report out of the user's layer (unknown shape until read). */
-export function savedReportColumns(layer: unknown, report: string): unknown {
-  if (!layer || typeof layer !== "object") return undefined;
-  const rc = (layer as { reportColumns?: unknown }).reportColumns;
-  return rc && typeof rc === "object" ? (rc as Record<string, unknown>)[report] : undefined;
 }
 
 /** The export endpoint answers the file in base64 (download channel). */

@@ -8,11 +8,9 @@ import {
   emailDomain,
   groupDaySummary,
   isServiceDayComplete,
-  savedReportColumns,
   toggleDaySummaryColumn,
   validEmailList,
   visibleDaySummaryColumns,
-  withReportColumns,
 } from "./day-summary.ts";
 
 test("visibleDaySummaryColumns keeps table order, drops unknowns, falls back to the defaults", () => {
@@ -32,15 +30,6 @@ test("isServiceDayComplete only when every arrival is attended (x/x)", () => {
   assert.equal(isServiceDayComplete({ arrived: 13, attended: 13 }), true);
   assert.equal(isServiceDayComplete({ arrived: 13, attended: 12 }), false);
   assert.equal(isServiceDayComplete({ arrived: 0, attended: 0 }), false);
-});
-
-test("withReportColumns merges into the user layer without losing the rest", () => {
-  const layer = { idioma: "es", reportColumns: { other: ["a"] } };
-  const next = withReportColumns(layer, "frontdesk-day-summary", ["record"]);
-  assert.deepEqual(next, { idioma: "es", reportColumns: { other: ["a"], "frontdesk-day-summary": ["record"] } });
-  assert.deepEqual(savedReportColumns(next, "frontdesk-day-summary"), ["record"]);
-  assert.equal(savedReportColumns(null, "x"), undefined);
-  assert.deepEqual(withReportColumns(null, "r", ["x"]), { reportColumns: { r: ["x"] } });
 });
 
 test("base64ToBytes and validEmailList", () => {
