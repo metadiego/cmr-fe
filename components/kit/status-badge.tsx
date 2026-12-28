@@ -94,6 +94,9 @@ const TONE: Record<string, Tone> = {
   difference: "warning",
   unmapped: "destructive",
   not_compared: "secondary",
+  // switchboard change queue (cmr-be #981): `pending`/`failed` already have a tone above; `taken`
+  // (the office agent picked it up but hasn't finished yet) is its own in-between state.
+  taken: "info",
 };
 const LABEL_NS = {
   medicalStatus: "lifecycle.label.medical",
@@ -115,6 +118,7 @@ const LABEL_NS = {
   recipeStaff: "resources.setup.recipes.staff",
   countReport: "inventory.countReport.status",
   countReportLine: "inventory.countReport.lineStatus",
+  switchboardChange: "callcenter.switchboard.changeStatus",
 } as const;
 
 export function StatusBadge({ kind, value }: { kind: keyof typeof LABEL_NS; value?: string | null }) {

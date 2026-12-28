@@ -1,0 +1,215 @@
+// "Desvío de la central" (cmr-be PR #981, handoff-control-desvio-central.md). Hand-typed ahead of
+// `gen:api` (this sandbox could not regenerate lib/api/schema.d.ts against a Node new enough to run
+// the englishify post-step — see the commit this file ships in). The switchboard itself is never
+// touched directly: every write queues a `pending` change for an on-prem agent to apply and report
+// back, normally within 10-20s.
+
+import { apiFetch } from "./client";
+
+export type SwitchboardLine = {
+  id: string;
+  pbx: string;
+  number: string;
+  inboundRoute: string;
+  active: boolean;
+};
+
+export type SwitchboardRingGroupConfig = {
+  ringGroup: string;
+  name?: string;
+  seconds?: number;
+  destinationType?: string;
+  destination?: string;
+};
+
+export type SwitchboardLineState = {
+  lineId: string;
+  number: string;
+  inboundRoute: string;
+  name: string;
+  ringGroup: string;
+  permission: string;
+  forward: { enabled: boolean; destination: string; timetype: string };
+  error?: string;
+};
+
+export type SwitchboardRingGroupState = {
+  ringGroup: string;
+  name: string;
+  seconds: number;
+  destinationType: string;
+  destination: string;
+  error?: string;
+};
+
+export type SwitchboardOfficeTime = {
+  index: number;
+  weekDays: string[];
+  start: string;
+  end: string;
+};
+
+export type SwitchboardHoliday = {
+  index: number;
+  name: string;
+  month: number;
+  day: number;
+  year?: number | null;
+};
+
+// What the PBX actually reports right now — not what was last requested.
+export type SwitchboardState = {
+  writesEnabled: boolean;
+  agentVersion: string | null;
+  readAt: string | null;
+  lines: SwitchboardLineState[];
+  ringGroups: SwitchboardRingGroupState[];
+  officeTimes: SwitchboardOfficeTime[];
+  holidays: SwitchboardHoliday[];
+};
+
+export type Switchboard = {
+  pbx: string;
+  forwardDestination: string;
+  ringGroups: SwitchboardRingGroupConfig[];
+  state: SwitchboardState;
+  stateReportedAt: string | null;
+  lines: SwitchboardLine[];
+};
+
+export function listSwitchboards(): Promise<Switchboard[]> {
+  return apiFetch<Switchboard[]>("/callcenter/switchboards");
+}
+
+export type SwitchboardChangeKind =
+  | "line_forward"
+  | "line_ring_group"
+  | "ring_group_seconds"
+  | "office_hours"
+  | "holiday_add"
+  | "holiday_remove";
+
+export type SwitchboardChangeStatus = "pending" | "taken" | "done" | "failed";
+
+export type SwitchboardChange = {
+  id: string;
+  kind: SwitchboardChangeKind;
+  params: Record<string, unknown>;
+  status: SwitchboardChangeStatus;
+  before: unknown;
+  after: unknown;
+  error: string | null;
+  requestedBy: string | null;
+  requestedByName: string | null;
+  undoOf: string | null;
+  createdAt: string;
+  takenAt: string | null;
+  finishedAt: string | null;
+};
+
+export function getSwitchboardChanges(pbx: string): Promise<SwitchboardChange[]> {
+  return apiFetch<SwitchboardChange[]>(`/callcenter/switchboards/${encodeURIComponent(pbx)}/changes`);
+}
+
+export type LineForwardParams = { lineId: string; enabled: boolean };
+export type LineRingGroupParams = { lineId: string; ringGroup: string };
+export type RingGroupSecondsParams = { ringGroup: string; seconds: number };
+export type OfficeHoursParams = { index: number; weekDays: string[]; start: string; end: string };
+export type HolidayAddParams = { name: string; month: number; day: number; year?: number };
+export type HolidayRemoveParams = { index: number };
+
+// Turning a forward OFF answers 428 ACTION_REQUIRES_CONFIRMATION — handled transparently by apiFetch
+// itself (lib/api/client.ts, confirm-action.ts) and the app-wide ConfirmActionHost; callers don't need
+// to do anything beyond calling this through the normal apiFetch path, which they already do.
+export function postSwitchboardChange(
+  pbx: string,
+  kind: "line_forward",
+  params: LineForwardParams,
+): Promise<SwitchboardChange>;
+export function postSwitchboardChange(
+  pbx: string,
+  kind: "line_ring_group",
+  params: LineRingGroupParams,
+): Promise<SwitchboardChange>;
+export function postSwitchboardChange(
+  pbx: string,
+  kind: "ring_group_seconds",
+  params: RingGroupSecondsParams,
+): Promise<SwitchboardChange>;
+export function postSwitchboardChange(
+  pbx: string,
+  kind: "office_hours",
+  params: OfficeHoursParams,
+): Promise<SwitchboardChange>;
+export function postSwitchboardChange(
+  pbx: string,
+  kind: "holiday_add",
+  params: HolidayAddParams,
+): Promise<SwitchboardChange>;
+export function postSwitchboardChange(
+  pbx: string,
+  kind: "holiday_remove",
+  params: HolidayRemoveParams,
+): Promise<SwitchboardChange>;
+export function postSwitchboardChange(
+  pbx: string,
+  kind: SwitchboardChangeKind,
+  params: Record<string, unknown>,
+): Promise<SwitchboardChange> {
+  return apiFetch<SwitchboardChange>(`/callcenter/switchboards/${encodeURIComponent(pbx)}/changes`, {
+    method: "POST",
+    body: JSON.stringify({ kind, params }),
+  });
+}
+
+export function undoSwitchboardChange(id: string): Promise<SwitchboardChange> {
+  return apiFetch<SwitchboardChange>(`/callcenter/switchboards/changes/${encodeURIComponent(id)}/undo`, {
+    method: "POST",
+  });
+}
+
+// Settings/CRUD ("Ajustes" tab) — a switchboard and its lines, not the PBX's live state.
+export function createSwitchboard(payload: {
+  pbx: string;
+  forwardDestination: string;
+  ringGroups: SwitchboardRingGroupConfig[];
+}): Promise<Switchboard> {
+  return apiFetch<Switchboard>("/callcenter/switchboards", { method: "POST", body: JSON.stringify(payload) });
+}
+
+export function updateSwitchboard(
+  pbx: string,
+  payload: Partial<{ forwardDestination: string; ringGroups: SwitchboardRingGroupConfig[] }>,
+): Promise<Switchboard> {
+  return apiFetch<Switchboard>(`/callcenter/switchboards/${encodeURIComponent(pbx)}`, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function addSwitchboardLine(
+  pbx: string,
+  payload: { number: string; inboundRoute: string },
+): Promise<SwitchboardLine> {
+  return apiFetch<SwitchboardLine>(`/callcenter/switchboards/${encodeURIComponent(pbx)}/lines`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateSwitchboardLine(
+  pbx: string,
+  id: string,
+  payload: Partial<{ number: string; inboundRoute: string; active: boolean }>,
+): Promise<SwitchboardLine> {
+  return apiFetch<SwitchboardLine>(`/callcenter/switchboards/${encodeURIComponent(pbx)}/lines/${encodeURIComponent(id)}`, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteSwitchboardLine(pbx: string, id: string): Promise<void> {
+  return apiFetch<void>(`/callcenter/switchboards/${encodeURIComponent(pbx)}/lines/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+  });
+}
