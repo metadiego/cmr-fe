@@ -9010,7 +9010,7 @@
       "colResult": "Resultado",
       "colSummary": "Resumen",
       "colCalledBack": "Devuelta",
-      "calledBackAfter": "{name} a los {minutes} min",
+      "calledBackAfter": "{name} a los {duration}",
       "seeMore": "Ver más",
       "whatCallerSaid": "Lo que dijo la persona",
       "freeNote": "Libres = operadoras que ese día ya habían empezado y aún no terminaban, y no estaban en llamada. La central no guarda cuánto sonó cada extensión.",

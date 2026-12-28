@@ -9010,7 +9010,7 @@
       "colResult": "Result",
       "colSummary": "Summary",
       "colCalledBack": "Called back",
-      "calledBackAfter": "{name}, {minutes} min later",
+      "calledBackAfter": "{name}, {duration} later",
       "seeMore": "See more",
       "whatCallerSaid": "What the caller said",
       "freeNote": "Free = operators who had already started and hadn't finished that day, and weren't on a call. The switchboard doesn't keep how long each extension rang.",

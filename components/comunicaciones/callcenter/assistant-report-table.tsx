@@ -9,7 +9,13 @@ import {
   ASSISTANT_REPORT_FILTER_ALL,
   assistantReportMatchesFilter,
 } from "@/lib/comunicaciones/assistant-daily-report";
-import { channelLabelKey, formatLineNumber, formatMinSec, lineLabel } from "@/lib/comunicaciones/callcenter-dashboard";
+import {
+  channelLabelKey,
+  formatHoursMinutes,
+  formatLineNumber,
+  formatMinSec,
+  lineLabel,
+} from "@/lib/comunicaciones/callcenter-dashboard";
 import { useCallcenterChannelLabels } from "@/hooks/use-callcenter-channel-labels";
 import { Panel, EmptyState, RecordTable, Th, Td } from "@/components/kit/panel";
 import { StatusBadge } from "@/components/kit/status-badge";
@@ -20,7 +26,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 // cmr-be PR #986, handoff-informe-diario-maripili.md: one row per call Marypili handled that day.
@@ -109,13 +114,20 @@ export function AssistantReportTable({ calls }: { calls: readonly AssistantRepor
               <Td className="tabular-nums whitespace-nowrap">{c.operatorsOnCall} / {c.operatorsFree}</Td>
               <Td className="text-right tabular-nums">{formatMinSec(c.talkSeconds)}</Td>
               <Td><StatusBadge kind="assistantReportResult" value={c.result} /></Td>
-              <Td className="max-w-56">
+              <Td className="w-56 max-w-56">
                 {c.summary || c.callerSaid ? (
                   <Popover>
+                    {/* A plain block button, not the kit Button: that one is `inline-flex shrink-0
+                        whitespace-nowrap`, so its content never actually truncates inside a table
+                        cell — it just grows past the cell and overlaps the next column (owner report,
+                        28-dic-2026). A block element with its own max-width truncates for real. */}
                     <PopoverTrigger asChild>
-                      <Button variant="link" size="sm" className="h-auto p-0 text-left font-normal">
-                        <span className="truncate">{c.summary || t("seeMore")}</span>
-                      </Button>
+                      <button
+                        type="button"
+                        className="block w-full max-w-56 truncate text-left text-sm text-primary hover:underline"
+                      >
+                        {c.summary || t("seeMore")}
+                      </button>
                     </PopoverTrigger>
                     <PopoverContent className="w-80 text-sm">
                       {c.summary && <p>{c.summary}</p>}
@@ -131,9 +143,12 @@ export function AssistantReportTable({ calls }: { calls: readonly AssistantRepor
                   <span className="text-muted-foreground">—</span>
                 )}
               </Td>
-              <Td className="whitespace-nowrap">
+              <Td>
                 {c.calledBack ? (
-                  t("calledBackAfter", { name: c.calledBack.staffName, minutes: c.calledBack.minutesAfter })
+                  t("calledBackAfter", {
+                    name: c.calledBack.staffName,
+                    duration: formatHoursMinutes(c.calledBack.minutesAfter),
+                  })
                 ) : (
                   <span className="text-muted-foreground">—</span>
                 )}
