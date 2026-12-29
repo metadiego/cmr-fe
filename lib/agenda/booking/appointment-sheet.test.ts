@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { buildAppointmentSheetHtml, dayLines, APPOINTMENT_SHEET_CSS, TWO_COLUMNS_FROM, type AppointmentSheetInput } from "./appointment-sheet.ts";
+import { buildAppointmentSheetHtml, dayLines, APPOINTMENT_SHEET_CSS, ROOMY_UP_TO, TWO_COLUMNS_FROM, type AppointmentSheetInput } from "./appointment-sheet.ts";
 
 const base: AppointmentSheetInput = {
   lang: "es",
@@ -138,4 +138,29 @@ test("appointment sheet: two columns are counted in printed lines, not days", ()
   // The same sessions as plain services: one line per day, 4 lines, one column.
   const plain = rows.map((x) => ({ ...x, doctor: null, service: `S ${x.time}` }));
   assert.match(buildAppointmentSheetHtml({ ...base, rows: plain }), /<ol>/);
+});
+
+test("appointment sheet: a heading opens each month, once; none without a month title", () => {
+  const r = base.rows[0];
+  const dec = { ...r, monthTitle: "diciembre de 2026" };
+  const rows = [
+    dec,
+    { ...dec, day: "11", dateLong: "d11" },
+    { ...r, day: "5", dateLong: "d5", month: "ene", monthTitle: "enero de 2027" },
+  ];
+  const html = buildAppointmentSheetHtml({ ...base, rows });
+  assert.deepEqual(html.match(/<li class="month">[^<]*/g), ['<li class="month">diciembre de 2026', '<li class="month">enero de 2027']);
+  assert.ok(html.indexOf("enero de 2027") < html.indexOf('<span class="dn">5</span>'));
+  assert.doesNotMatch(buildAppointmentSheetHtml(base), /class="month"/);
+  assert.match(APPOINTMENT_SHEET_CSS, /li\.month\{[^}]*break-after:avoid/);
+});
+
+test("appointment sheet: large type while the list is short, compact once it is long", () => {
+  const rows = (n: number) => Array.from({ length: n }, (_, i) => ({ ...base.rows[0], day: String(i + 1), dateLong: `day ${i + 1}` }));
+  assert.match(buildAppointmentSheetHtml({ ...base, rows: rows(ROOMY_UP_TO) }), /<body class="roomy">/);
+  assert.match(buildAppointmentSheetHtml({ ...base, rows: rows(ROOMY_UP_TO + 1) }), /<body>/);
+});
+
+test("appointment sheet: a second page keeps the paper's margin (the printer would cut the first line)", () => {
+  assert.match(APPOINTMENT_SHEET_CSS, /body\{[^}]*[^-]box-decoration-break:clone/);
 });

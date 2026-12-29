@@ -59,7 +59,7 @@ export function useAppointmentSheet(result: BookingResult): () => Promise<string
     return buildAppointmentSheetHtml({
       lang: locale,
       logoUrl: `${window.location.origin}${PRINT_LOGO}`,
-      center,
+      center: { ...center, phone: formatPhone(center.phone) ?? center.phone },
       heading: t("printHeading"),
       patientName: patient.name,
       record: patient.record ? t("recordTag", { n: patient.record }) : null,
@@ -67,9 +67,10 @@ export function useAppointmentSheet(result: BookingResult): () => Promise<string
       rows: items.map((i) => {
         const d = parseDayUTC(i.date);
         return {
-          weekday: d ? format.dateTime(d, "dayWeekdayOnly") : "",
+          weekday: d ? format.dateTime(d, "weekdayLong") : "",
           day: d ? String(d.getUTCDate()) : "",
           month: d ? format.dateTime(d, "monthShort") : "",
+          monthTitle: d ? format.dateTime(d, "monthYear") : null,
           dateLong: d ? format.dateTime(d, "dayWeekdayLong") : i.date,
           time: i.time ? formatTime12(format, i.time) : "",
           service: i.typeName,

@@ -42,3 +42,7 @@ Abre la hoja carta tal como sale de la impresora (el mismo documento, no una lis
 «Enviar por SMS» y «Cerrar»; desde la ventana de impresión del navegador se guarda como PDF. Vale también para
 «Imprimir citas» de Citas. Tras agendar o mover sigue la confirmación, ahora agrupada por día. La hoja conserva
 su regla del 5-dic-2026: los servicios de un día en una línea, a la primera hora.
+
+**Diseño de la hoja (dueño, 29-dic-2026).** Título grande, paciente debajo, un encabezado por mes y cada día con su
+número grande, el día de la semana y el mes. Hasta 12 líneas va en letra grande; más, compacta; más de 18, en dos
+columnas. Solo blanco y negro. El teléfono del centro sale con formato.
