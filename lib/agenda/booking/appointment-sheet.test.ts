@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { buildAppointmentSheetHtml, dayLines, APPOINTMENT_SHEET_CSS, ROOMY_UP_TO, TWO_COLUMNS_FROM, type AppointmentSheetInput } from "./appointment-sheet.ts";
+import { buildAppointmentSheetHtml, dayLines, APPOINTMENT_SHEET_CSS, sheetLayout, type AppointmentSheetInput } from "./appointment-sheet.ts";
 
 const base: AppointmentSheetInput = {
   lang: "es",
@@ -58,7 +58,7 @@ test("appointment sheet: several appointments on one day share one date tile and
   assert.equal(html.match(/<li class="day">/g)?.length, 2);
   assert.equal(html.match(/<div class="appt">/g)?.length, 2);
   assert.equal(html.match(/<span class="dn">9<\/span>/g)?.length, 1);
-  assert.match(html, /<div class="time">11:00<\/div><div class="what"><div class="service">CONSULTA NUEVA, TERAPIA PRP<\/div>/);
+  assert.match(html, /<div class="time">11:00<\/div><div class="what"><div class="service">CONSULTA NUEVA<\/div><div class="service">TERAPIA PRP<\/div>/);
   assert.doesNotMatch(html, /14:30/);
   assert.match(html, /<div class="time">9:30<\/div>/);
 });
@@ -98,16 +98,28 @@ test("appointment sheet: zero page margin hides the browser's date/URL header; r
   assert.match(APPOINTMENT_SHEET_CSS, /li\.day\{[^}]*break-inside:avoid/);
 });
 
-test("appointment sheet: a long list flows into two columns so it fits on fewer sheets", () => {
-  const day = (n: number) => ({ ...base.rows[0], day: String(n), dateLong: `day ${n}` });
-  const short = buildAppointmentSheetHtml({ ...base, rows: Array.from({ length: TWO_COLUMNS_FROM }, (_, i) => day(i + 1)) });
-  assert.match(short, /<ol>/);
-  const long = buildAppointmentSheetHtml({ ...base, rows: Array.from({ length: TWO_COLUMNS_FROM + 1 }, (_, i) => day(i + 1)) });
-  assert.match(long, /<ol class="cols">/);
+const daysOf = (n: number, services = 1) =>
+  Array.from({ length: n }, (_, d) =>
+    Array.from({ length: services }, (_, s) => ({ ...base.rows[0], day: String(d + 1), dateLong: `day ${d + 1}`, service: `S${s}` })),
+  ).flat();
+
+test("appointment sheet: large type, then compact, then two columns, as the list grows", () => {
+  assert.equal(sheetLayout(daysOf(12)), "roomy");
+  assert.equal(sheetLayout(daysOf(16)), "compact");
+  assert.equal(sheetLayout(daysOf(24)), "columns");
+  const html = (n: number) => buildAppointmentSheetHtml({ ...base, rows: daysOf(n) });
+  assert.match(html(12), /<body class="roomy">.*<ol>/);
+  assert.match(html(16), /<body>.*<ol>/);
+  assert.match(html(24), /<body>.*<ol class="cols">/);
   assert.match(APPOINTMENT_SHEET_CSS, /ol\.cols\{column-count:2/);
 });
 
-test("appointment sheet: a day's services share ONE line at its first time; a doctor's row keeps its own", () => {
+test("appointment sheet: the layout counts the therapies listed, not only the days", () => {
+  assert.equal(sheetLayout(daysOf(12, 3)), "compact");
+  assert.equal(sheetLayout(daysOf(16, 3)), "columns");
+});
+
+test("appointment sheet: a day's services, one under another, share its first time; a doctor's row keeps its own", () => {
   const r = base.rows[0];
   const rows = [
     { ...r, time: "8:00", service: "LÁSER" },
@@ -118,26 +130,14 @@ test("appointment sheet: a day's services share ONE line at its first time; a do
   ];
   const lines = dayLines(rows);
   assert.deepEqual(
-    lines.map((l) => [l.time, l.service, l.doctor ?? null]),
+    lines.map((l) => [l.time, l.services, l.doctor ?? null]),
     [
-      ["8:00", "LÁSER, PEMF, EMTT", null],
-      ["8:00", "CONSULTA", "Dra. López"],
+      ["8:00", ["LÁSER", "PEMF", "EMTT"], null],
+      ["8:00", ["CONSULTA"], "Dra. López"],
     ],
   );
   // The input rows are not mutated.
   assert.equal(rows[0].service, "LÁSER");
-});
-
-test("appointment sheet: two columns are counted in printed lines, not days", () => {
-  const r = base.rows[0];
-  // 4 days × 5 consults (each with its doctor, so each its own line) = 20 lines > TWO_COLUMNS_FROM.
-  const rows = [1, 2, 3, 4].flatMap((d) =>
-    ["7:00", "8:00", "9:00", "10:00", "11:00"].map((time) => ({ ...r, day: String(d), dateLong: `day ${d}`, time, doctor: "Dr. X" })),
-  );
-  assert.match(buildAppointmentSheetHtml({ ...base, rows }), /<ol class="cols">/);
-  // The same sessions as plain services: one line per day, 4 lines, one column.
-  const plain = rows.map((x) => ({ ...x, doctor: null, service: `S ${x.time}` }));
-  assert.match(buildAppointmentSheetHtml({ ...base, rows: plain }), /<ol>/);
 });
 
 test("appointment sheet: a heading opens each month, once; none without a month title", () => {
@@ -153,12 +153,6 @@ test("appointment sheet: a heading opens each month, once; none without a month 
   assert.ok(html.indexOf("enero de 2027") < html.indexOf('<span class="dn">5</span>'));
   assert.doesNotMatch(buildAppointmentSheetHtml(base), /class="month"/);
   assert.match(APPOINTMENT_SHEET_CSS, /li\.month\{[^}]*break-after:avoid/);
-});
-
-test("appointment sheet: large type while the list is short, compact once it is long", () => {
-  const rows = (n: number) => Array.from({ length: n }, (_, i) => ({ ...base.rows[0], day: String(i + 1), dateLong: `day ${i + 1}` }));
-  assert.match(buildAppointmentSheetHtml({ ...base, rows: rows(ROOMY_UP_TO) }), /<body class="roomy">/);
-  assert.match(buildAppointmentSheetHtml({ ...base, rows: rows(ROOMY_UP_TO + 1) }), /<body>/);
 });
 
 test("appointment sheet: a second page keeps the paper's margin (the printer would cut the first line)", () => {

@@ -41,11 +41,12 @@ atendida», en el menú de su fila.
 Abre la hoja carta tal como sale de la impresora (el mismo documento, no una lista aparte), con «Imprimir»,
 «Enviar por SMS» y «Cerrar»; desde la ventana de impresión del navegador se guarda como PDF. Vale también para
 «Imprimir citas» de Citas. Tras agendar o mover sigue la confirmación, ahora agrupada por día. La hoja conserva
-su regla del 5-dic-2026: los servicios de un día en una línea, a la primera hora.
+su regla del 5-dic-2026: los servicios de un día van bajo una sola hora, la primera; desde el 29-dic-2026, cada uno
+en su renglón (antes separados por comas).
 
 **Diseño de la hoja (dueño, 29-dic-2026).** Título grande, paciente debajo, un encabezado por mes y cada día con su
-número grande, el día de la semana y el mes. Hasta 12 líneas va en letra grande; más, compacta; más de 18, en dos
-columnas. Solo blanco y negro. El teléfono del centro sale con formato.
+número grande, el día de la semana y el mes. Va en letra grande mientras quepa en una página; si no, compacta; y si
+tampoco, en dos columnas. Solo blanco y negro. El teléfono del centro sale con formato.
 
 ## Las fechas por agendar: una tarjeta por día (dueño, 29-dic-2026)
 

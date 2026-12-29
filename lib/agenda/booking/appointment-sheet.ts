@@ -70,6 +70,7 @@ li.day{display:flex;align-items:center;gap:12px;padding:4px 0;border-bottom:1px 
 .time{width:19mm;flex:none;font-size:12px;font-weight:700;white-space:nowrap}
 .what{flex:1;min-width:0}
 .service{font-size:11px;font-weight:500;text-transform:uppercase}
+.service+.service{margin-top:1px}
 .doctor,.moved{font-size:10px;color:#444}
 .call-us{margin-top:14px;padding:8px 12px;border:1px solid #000;border-radius:6px;font-size:12px;font-weight:600;break-inside:avoid}
 .hint{margin-top:14px;padding:7px 12px;border:1px solid #bbb;border-radius:6px;font-size:10.5px;color:#222;break-inside:avoid}
@@ -80,7 +81,8 @@ li.day{display:flex;align-items:center;gap:12px;padding:4px 0;border-bottom:1px 
 .cols .tile .wd,.cols .tile .mo{font-size:9px}
 .cols .appt{gap:6px}
 .cols .time{width:16mm;font-size:10.5px}
-.cols .service{font-size:9.5px;line-height:1.25}
+.cols .service{font-size:9.5px;line-height:1.2}
+.cols .service+.service{margin-top:0}
 footer{margin-top:10px;font-size:9px;color:#555}
 .roomy .heading{font-size:26px}
 .roomy .patient{margin:20px 0 8px;gap:4px 12px}
@@ -99,33 +101,41 @@ footer{margin-top:10px;font-size:9px;color:#555}
 .roomy .hint+.call-us{margin-top:10px}
 `;
 
+/** One time of a day with what happens at it. */
+export interface SheetLine {
+  time: string;
+  services: string[];
+  doctor?: string | null;
+  movedFrom?: string | null;
+}
+
 const div = (cls: string, text: string | null | undefined) => (text ? `<div class="${cls}">${escapeHtml(text)}</div>` : "");
 
-function apptHtml(r: AppointmentSheetRow): string {
-  const what = `<div class="what">${div("service", r.service)}${div("doctor", r.doctor)}${div("moved", r.movedFrom)}</div>`;
+function apptHtml(r: SheetLine): string {
+  const what = `<div class="what">${r.services.map((s) => div("service", s)).join("")}${div("doctor", r.doctor)}${div("moved", r.movedFrom)}</div>`;
   return `<div class="appt"><div class="time">${escapeHtml(r.time)}</div>${what}</div>`;
 }
 
 /**
- * The lines a day prints. All of a day's services go on ONE line at the day's first time (owner,
- * 05-dic-2026): once the patient is in, staff rotate them through every area, so a second time on the
+ * What a day prints. All of its services go under ONE time, the day's first, each on a line of its own
+ * (owner, 05-dic-2026 and 29-dic-2026): once the patient is in, staff rotate them through every area, so a second time on the
  * same day would only make them wait for nothing. A service already listed that day is not repeated.
- * A row with a doctor (a consult) or a moved-from note keeps its own line and time, so that detail stays
+ * A row with a doctor (a consult) or a moved-from note keeps its own time, so that detail stays
  * next to what it belongs to. The rows arrive sorted by time, so the first service is the earliest.
  */
-export function dayLines(rows: AppointmentSheetRow[]): AppointmentSheetRow[] {
-  const lines: AppointmentSheetRow[] = [];
-  let services: AppointmentSheetRow | undefined;
+export function dayLines(rows: AppointmentSheetRow[]): SheetLine[] {
+  const lines: SheetLine[] = [];
+  let shared: SheetLine | undefined;
   const listed = new Set<string>();
   for (const r of rows) {
     if (r.doctor || r.movedFrom) {
-      lines.push({ ...r });
+      lines.push({ time: r.time, services: [r.service], doctor: r.doctor, movedFrom: r.movedFrom });
       continue;
     }
     if (listed.has(r.service)) continue;
     listed.add(r.service);
-    if (services) services.service = `${services.service}, ${r.service}`;
-    else lines.push((services = { ...r }));
+    if (shared) shared.services.push(r.service);
+    else lines.push((shared = { time: r.time, services: [r.service] }));
   }
   return lines;
 }
@@ -148,11 +158,23 @@ function byDay(rows: AppointmentSheetRow[]): AppointmentSheetRow[][] {
   return days;
 }
 
-/** More printed lines than this (after joining same-time services) and the list goes in two columns. */
-export const TWO_COLUMNS_FROM = 18;
+/** The largest list, in lines of text, that fits one page in large type and in one compact column. */
+const ROOMY_UP_TO = 33;
+const ONE_COLUMN_UP_TO = 50;
 
-/** Up to this many printed lines the sheet uses large type (patients read it at home); more go compact. */
-export const ROOMY_UP_TO = 12;
+/**
+ * Large type while it fits (patients read the sheet at home), then compact, then two columns so a long
+ * treatment takes as few pages as possible. Measured in lines of text: a day is its therapies and notes
+ * plus its spacing (the date block alone is over a line and a half tall), a month heading is two.
+ */
+export function sheetLayout(rows: AppointmentSheetRow[]): "roomy" | "compact" | "columns" {
+  const months = new Set(rows.flatMap((r) => r.monthTitle ?? [])).size;
+  const height = byDay(rows).reduce((sum, d) => {
+    const text = dayLines(d).reduce((n, l) => n + l.services.length + (l.doctor ? 1 : 0) + (l.movedFrom ? 1 : 0), 0);
+    return sum + Math.max(1.6, text) + 1;
+  }, months * 2);
+  return height <= ROOMY_UP_TO ? "roomy" : height <= ONE_COLUMN_UP_TO ? "compact" : "columns";
+}
 
 /** The days in order, a heading before the first one of each month. */
 function listHtml(days: AppointmentSheetRow[][]): string {
@@ -172,10 +194,8 @@ export function buildAppointmentSheetHtml(p: AppointmentSheetInput): string {
   const header = `<header><img class="logo" src="${escapeHtml(p.logoUrl)}" alt=""><div class="center">${div("center-name", p.center.name)}${div("center-line", p.center.address)}${div("center-line", p.center.phone)}</div></header>`;
   const patient = `<section class="patient">${div("heading", p.heading)}${div("patient-name", p.patientName)}${div("record", p.record)}</section>`;
   const days = byDay(p.rows);
-  // A long list flows into two columns, so a long treatment fits on one sheet. Counted in printed
-  // lines, not days: eleven days of five sessions each is a long list.
-  const lines = days.reduce((n, d) => n + dayLines(d).length, 0);
-  const list = `<ol${lines > TWO_COLUMNS_FROM ? ' class="cols"' : ""}>${listHtml(days)}</ol>`;
+  const layout = sheetLayout(p.rows);
+  const list = `<ol${layout === "columns" ? ' class="cols"' : ""}>${listHtml(days)}</ol>`;
   const body = `${header}${patient}${list}${div("hint", p.selfCheckInHint)}${div("call-us", p.callUs)}<footer>${escapeHtml(p.printedOn)}</footer>`;
-  return `<!doctype html><html lang="${escapeHtml(p.lang)}"><head><meta charset="utf-8"><title>${escapeHtml(p.center.name)}</title><style>${APPOINTMENT_SHEET_CSS}</style></head><body${lines <= ROOMY_UP_TO ? ' class="roomy"' : ""}>${body}</body></html>`;
+  return `<!doctype html><html lang="${escapeHtml(p.lang)}"><head><meta charset="utf-8"><title>${escapeHtml(p.center.name)}</title><style>${APPOINTMENT_SHEET_CSS}</style></head><body${layout === "roomy" ? ' class="roomy"' : ""}>${body}</body></html>`;
 }
