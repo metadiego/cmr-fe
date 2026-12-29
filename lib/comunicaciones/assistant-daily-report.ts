@@ -1,12 +1,15 @@
 // Pure helpers for "Marypili — informe diario" (cmr-be PR #986, handoff-informe-diario-maripili.md):
-// the day's calls answered by the assistant, with their reason/result/callback. Nothing here talks to
-// the network (tested in lib/, per repo rule 5).
+// the day's calls answered by the assistant, with their reason/result/callback. Extended by
+// handoff-informe-marypili-evaluacion.md ("feat(callcenter): evaluate each Marypili call") with the
+// per-call/per-day evaluation helpers below. Nothing here talks to the network (tested in lib/, per
+// repo rule 5).
 
-import type { AssistantReportCall } from "@/lib/api/callcenter-assistant-report";
+import type { AssistantReportCall, AssistantReportDayTopic } from "@/lib/api/callcenter-assistant-report";
 
-/** `noAnswerShare` arrives as a 0..1 fraction (or null with too little data) — display wants a whole
- *  percent, still null when there isn't one (never a misleading 0%). */
-export function assistantReportNoAnswerPercent(share: number | null): number | null {
+/** A 0..1 fraction (or null with too little data) — display wants a whole percent, still null when
+ *  there isn't one (never a misleading 0%). Shared by `totals.noAnswerShare` and
+ *  `evaluation.quality.handledWellShare`, same shape either way. */
+export function assistantReportFractionPercent(share: number | null): number | null {
   return share == null ? null : Math.round(share * 100);
 }
 
@@ -78,6 +81,44 @@ export function assistantReportCsvRows(
     c.summary ?? "",
     c.calledBack?.staffName ?? "",
     c.calledBack?.minutesAfter ?? "",
+    c.evaluation?.handling ?? "",
+    c.evaluation?.outcome ?? "",
   ]);
   return [header, ...rows];
+}
+
+/** "Temas preguntados" shows at most the top 15, busiest first (ties keep their original order). */
+export function assistantReportTopTopics(
+  topics: readonly AssistantReportDayTopic[],
+  limit = 15,
+): readonly AssistantReportDayTopic[] {
+  return [...topics].sort((a, b) => b.count - a.count).slice(0, limit);
+}
+
+/** A call the table's "solo fuera de catálogo" quick filter should keep: at least one topic the
+ *  clinic doesn't offer. Evaluation pending (`null`) never matches — nothing to filter on yet. */
+export function assistantReportIsOutOfScope(call: Pick<AssistantReportCall, "evaluation">): boolean {
+  return call.evaluation?.topics.some((t) => t.offered === "no") ?? false;
+}
+
+/** The "solo mal/parcial" quick filter: Marypili didn't fully handle the call. */
+export function assistantReportIsPoorlyHandled(call: Pick<AssistantReportCall, "evaluation">): boolean {
+  return call.evaluation != null && call.evaluation.handling !== "yes";
+}
+
+/** `evaluationGuidelines`: free text the model reads as policy, ≤4000 chars (empty is valid — optional). */
+export function isValidEvaluationGuidelines(text: string): boolean {
+  return text.length <= 4000;
+}
+
+const CATALOG_PRODUCT_TYPE_VALUES = new Set(["servicio", "compuesto", "unico", "base"]);
+
+/** `catalogProductTypes`: at least one of the fixed BE enum values, no duplicates/unknowns. */
+export function isValidCatalogProductTypes(types: readonly string[]): boolean {
+  return types.length > 0 && types.every((t) => CATALOG_PRODUCT_TYPE_VALUES.has(t)) && new Set(types).size === types.length;
+}
+
+/** «Evaluar pendientes» / «Re-evaluar el día»: keep calling spanish-summaries while this is true. */
+export function assistantEvaluationHasMoreToRun(remaining: number): boolean {
+  return remaining > 0;
 }

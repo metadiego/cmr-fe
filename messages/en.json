@@ -9061,7 +9061,80 @@
         "quick_hangup": "Quick hang-up",
         "info": "Information"
       },
-      "invalid_day": "Invalid day"
+      "invalid_day": "Invalid day",
+      "evaluation": {
+        "sectionTitle": "Call evaluation",
+        "colEvaluation": "Evaluation",
+        "pending": "Not evaluated",
+        "filterOutOfScope": "Out of catalogue only",
+        "filterPoorlyHandled": "Poor/partial only",
+        "didWell": "What went well",
+        "missed": "What was missed",
+        "wrongInfo": "Wrong information",
+        "noneYet": "No evaluation yet for this day.",
+        "evaluateButton": "Evaluate pending",
+        "reevaluateButton": "Re-evaluate the day",
+        "reevaluateConfirmTitle": "Re-evaluate the whole day?",
+        "reevaluateConfirmDescription": "Re-evaluates every call that day against the current guidelines and catalogue. Can take several minutes.",
+        "progressStarting": "Starting…",
+        "progressRunning": "Evaluated {evaluated}, {remaining} left…",
+        "progressDone": "Done: {evaluated} evaluated, {noConversation} with no conversation.",
+        "kpiHandledWell": "Handled well",
+        "kpiHandledWellBreakdown": "{yes} well · {partly} partly · {no} poorly",
+        "kpiOutOfScope": "Out of what we offer",
+        "kpiWrongInfo": "Wrong information",
+        "kpiEvaluated": "Evaluated",
+        "topicsTitle": "Topics asked about",
+        "topicsEmpty": "No topics logged that day.",
+        "outcomesTitle": "Outcomes",
+        "outOfScopeTitle": "Out of catalogue",
+        "outOfScopeEmpty": "No call asked for anything out of catalogue.",
+        "outOfScopeTopic": "Topic",
+        "outOfScopeCount": "Times",
+        "outOfScopeExamples": "Examples",
+        "qualityMissesTitle": "Repeated shortcomings",
+        "qualityMissesEmpty": "No repeated shortcomings that day.",
+        "outcome": {
+          "booked": "Booked",
+          "rescheduled": "Rescheduled",
+          "confirmed": "Confirmed",
+          "cancelled": "Cancelled",
+          "info_only": "Information only",
+          "transferred": "Passed to an agent",
+          "hung_up": "Hung up",
+          "unresolved": "Unresolved"
+        },
+        "handling": {
+          "yes": "Well",
+          "partly": "Partly",
+          "no": "Poorly"
+        },
+        "kind": {
+          "therapy": "Therapy",
+          "condition": "Condition",
+          "price": "Price",
+          "location": "Location",
+          "schedule": "Schedule",
+          "insurance": "Insurance",
+          "appointment": "Appointment",
+          "other": "Other"
+        },
+        "offered": {
+          "yes": "We offer it",
+          "no": "We don't offer it",
+          "unknown": "Unknown"
+        },
+        "miss": {
+          "no_consult_offered": "Didn't offer an evaluation consult",
+          "no_transfer_offered": "Didn't offer to transfer to an agent",
+          "no_booking_attempt": "Didn't attempt to book",
+          "no_follow_up": "Didn't offer follow-up",
+          "misunderstood_caller": "Misunderstood the caller",
+          "wrong_information": "Gave wrong information",
+          "invented_information": "Invented information",
+          "other": "Other shortcoming"
+        }
+      }
     },
     "supervision": {
       "title": "Missed-assignment supervision",
@@ -9284,6 +9357,11 @@
       "call_other_day": "That call is not from the day the appointment was created.",
       "choice_direction": "That call is not in the chosen direction (received or made).",
       "no_current_call": "You are on no call right now. Choose another option."
+    },
+    "spanishSummaries": {
+      "not_configured": "Call evaluation isn't configured.",
+      "invalid_limit": "Invalid limit.",
+      "invalid_reevaluate_before": "Invalid re-evaluation date."
     }
   },
   "callcenterConfig": {
@@ -9352,7 +9430,21 @@
       "quickHangupSecondsHint": "Between 1 and 120 seconds.",
       "quickHangupSecondsInvalid": "Enter a whole number between 1 and 120.",
       "recipientsInvalid": "Enter up to 20 valid emails.",
-      "saved": "Daily report updated"
+      "saved": "Daily report updated",
+      "evaluationSectionTitle": "Marypili's evaluation",
+      "evaluationEnabled": "Evaluate every call",
+      "evaluationGuidelines": "Guidelines for evaluating Marypili",
+      "evaluationGuidelinesHint": "What we treat and what we don't, insurance-plan policy, what she should offer for something we don't treat. Up to 4000 characters.",
+      "evaluationGuidelinesInvalid": "4000 characters max.",
+      "catalogProductTypes": "What counts as what we offer",
+      "catalogProductTypesHint": "Besides services, which product types count as catalogue.",
+      "catalogProductTypesInvalid": "Pick at least one type, no repeats.",
+      "catalogProductType": {
+        "servicio": "Service",
+        "compuesto": "Compound",
+        "unico": "One-off",
+        "base": "Base"
+      }
     },
     "distribution": {
       "title": "Missed-call split",

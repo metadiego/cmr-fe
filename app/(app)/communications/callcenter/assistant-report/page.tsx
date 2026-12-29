@@ -7,7 +7,7 @@ import { getAssistantDailyReport } from "@/lib/api/callcenter-assistant-report";
 import {
   assistantReportCsvRows,
   assistantReportHasScheduleUnknown,
-  assistantReportNoAnswerPercent,
+  assistantReportFractionPercent,
 } from "@/lib/comunicaciones/assistant-daily-report";
 import { todayPR } from "@/lib/format/fecha";
 import { apiErrorLabel } from "@/lib/api/errors";
@@ -20,6 +20,7 @@ import { ShellCrumb } from "@/components/shell-crumb";
 import { ReportActions } from "@/components/reports/report-actions";
 import { cn } from "@/lib/utils";
 import { AssistantReportTable } from "@/components/comunicaciones/callcenter/assistant-report-table";
+import { AssistantReportEvaluation } from "@/components/comunicaciones/callcenter/assistant-report-evaluation";
 
 // "Marypili — informe diario" (cmr-be PR #986, handoff-informe-diario-maripili.md): the day's calls
 // Marypili answered, with a highlighted headline stat (`noAnswerShare`) the handoff itself calls out
@@ -39,12 +40,13 @@ export default function AssistantDailyReportPage() {
   // and all further prev/next picks — same "derive, don't sync" pattern as the switchboard screen's
   // pbx selection.
   const [dayOverride, setDayOverride] = React.useState<string | null>(null);
-  const { state } = useResource(() => getAssistantDailyReport(dayOverride ?? todayPR()), [dayOverride]);
+  const { state, refresh } = useResource(() => getAssistantDailyReport(dayOverride ?? todayPR()), [dayOverride]);
   const data = state.kind === "ok" ? state.data : null;
   const effectiveDay = dayOverride ?? data?.day ?? todayPR();
+  const [highlightCallId, setHighlightCallId] = React.useState<string | null>(null);
 
   const reportRef = React.useRef<HTMLDivElement>(null);
-  const noAnswerPercent = data ? assistantReportNoAnswerPercent(data.totals.noAnswerShare) : null;
+  const noAnswerPercent = data ? assistantReportFractionPercent(data.totals.noAnswerShare) : null;
   const scheduleUnknown = data ? assistantReportHasScheduleUnknown(data.calls) : false;
   const headlineTone =
     noAnswerPercent == null ? "text-muted-foreground" : noAnswerPercent >= 25 ? "text-destructive" : "text-primary";
@@ -107,7 +109,14 @@ export default function AssistantDailyReportPage() {
             </StatGrid>
           </div>
 
-          <AssistantReportTable calls={data.calls} />
+          <AssistantReportEvaluation
+            evaluation={data.evaluation}
+            day={effectiveDay}
+            onReload={refresh}
+            onHighlightCall={setHighlightCallId}
+          />
+
+          <AssistantReportTable calls={data.calls} highlightCallId={highlightCallId} />
         </div>
       )}
     </PageContainer>

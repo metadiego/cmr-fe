@@ -9061,7 +9061,80 @@
         "quick_hangup": "Colgó rápido",
         "info": "Información"
       },
-      "invalid_day": "Día inválido"
+      "invalid_day": "Día inválido",
+      "evaluation": {
+        "sectionTitle": "Evaluación de las llamadas",
+        "colEvaluation": "Evaluación",
+        "pending": "Sin evaluar",
+        "filterOutOfScope": "Solo fuera de catálogo",
+        "filterPoorlyHandled": "Solo mal/parcial",
+        "didWell": "Lo que hizo bien",
+        "missed": "Lo que faltó",
+        "wrongInfo": "Información errónea",
+        "noneYet": "Todavía no hay evaluación para este día.",
+        "evaluateButton": "Evaluar pendientes",
+        "reevaluateButton": "Re-evaluar el día",
+        "reevaluateConfirmTitle": "¿Re-evaluar todo el día?",
+        "reevaluateConfirmDescription": "Vuelve a evaluar cada llamada del día con las pautas y el catálogo actuales. Puede tardar varios minutos.",
+        "progressStarting": "Empezando…",
+        "progressRunning": "Evaluadas {evaluated}, faltan {remaining}…",
+        "progressDone": "Listo: {evaluated} evaluadas, {noConversation} sin conversación.",
+        "kpiHandledWell": "Manejadas bien",
+        "kpiHandledWellBreakdown": "{yes} bien · {partly} parcial · {no} mal",
+        "kpiOutOfScope": "Fuera de lo que ofrecemos",
+        "kpiWrongInfo": "Información errónea",
+        "kpiEvaluated": "Evaluadas",
+        "topicsTitle": "Temas preguntados",
+        "topicsEmpty": "Sin temas registrados ese día.",
+        "outcomesTitle": "Resultados",
+        "outOfScopeTitle": "Fuera de catálogo",
+        "outOfScopeEmpty": "Ninguna llamada pidió algo fuera de catálogo.",
+        "outOfScopeTopic": "Tema",
+        "outOfScopeCount": "Veces",
+        "outOfScopeExamples": "Ejemplos",
+        "qualityMissesTitle": "Faltas que se repiten",
+        "qualityMissesEmpty": "Sin faltas repetidas ese día.",
+        "outcome": {
+          "booked": "Agendó",
+          "rescheduled": "Reprogramó",
+          "confirmed": "Confirmó",
+          "cancelled": "Canceló",
+          "info_only": "Solo información",
+          "transferred": "Pasada a una agente",
+          "hung_up": "Colgó",
+          "unresolved": "Sin resolver"
+        },
+        "handling": {
+          "yes": "Bien",
+          "partly": "Parcialmente",
+          "no": "Mal"
+        },
+        "kind": {
+          "therapy": "Terapia",
+          "condition": "Condición",
+          "price": "Precio",
+          "location": "Ubicación",
+          "schedule": "Horario",
+          "insurance": "Plan médico",
+          "appointment": "Cita",
+          "other": "Otro"
+        },
+        "offered": {
+          "yes": "Lo ofrecemos",
+          "no": "No lo ofrecemos",
+          "unknown": "No se sabe"
+        },
+        "miss": {
+          "no_consult_offered": "No ofreció consulta de evaluación",
+          "no_transfer_offered": "No ofreció pasar a una agente",
+          "no_booking_attempt": "No intentó agendar",
+          "no_follow_up": "No ofreció seguimiento",
+          "misunderstood_caller": "No entendió a quien llamó",
+          "wrong_information": "Dio información errónea",
+          "invented_information": "Inventó información",
+          "other": "Otra falta"
+        }
+      }
     },
     "supervision": {
       "title": "Supervisión de perdidas asignadas",
@@ -9284,6 +9357,11 @@
       "call_other_day": "Esa llamada no es del día en que se creó la cita.",
       "choice_direction": "Esa llamada no es de la dirección elegida (recibida o hecha).",
       "no_current_call": "No estás en ninguna llamada ahora. Elige otra opción."
+    },
+    "spanishSummaries": {
+      "not_configured": "La evaluación de llamadas no está configurada.",
+      "invalid_limit": "Límite inválido.",
+      "invalid_reevaluate_before": "Fecha de re-evaluación inválida."
     }
   },
   "callcenterConfig": {
@@ -9352,7 +9430,21 @@
       "quickHangupSecondsHint": "Entre 1 y 120 segundos.",
       "quickHangupSecondsInvalid": "Pon un número entero entre 1 y 120.",
       "recipientsInvalid": "Pon hasta 20 correos válidos.",
-      "saved": "Informe diario actualizado"
+      "saved": "Informe diario actualizado",
+      "evaluationSectionTitle": "Evaluación de Marypili",
+      "evaluationEnabled": "Evaluar cada llamada",
+      "evaluationGuidelines": "Pautas para evaluar a Marypili",
+      "evaluationGuidelinesHint": "Qué tratamos y qué no, política de planes médicos, qué debe ofrecer ante algo que no tratamos. Hasta 4000 caracteres.",
+      "evaluationGuidelinesInvalid": "Máximo 4000 caracteres.",
+      "catalogProductTypes": "Qué cuenta como lo que ofrecemos",
+      "catalogProductTypesHint": "Además de los servicios, qué tipos de producto cuentan como catálogo.",
+      "catalogProductTypesInvalid": "Elige al menos un tipo, sin repetir.",
+      "catalogProductType": {
+        "servicio": "Servicio",
+        "compuesto": "Compuesto",
+        "unico": "Único",
+        "base": "Base"
+      }
     },
     "distribution": {
       "title": "Reparto de perdidas",

@@ -3,24 +3,30 @@ import assert from "node:assert/strict";
 
 import {
   ASSISTANT_REPORT_FILTER_ALL,
+  assistantEvaluationHasMoreToRun,
   assistantReportCsvRows,
   assistantReportHasScheduleUnknown,
+  assistantReportIsOutOfScope,
+  assistantReportIsPoorlyHandled,
   assistantReportMatchesFilter,
-  assistantReportNoAnswerPercent,
+  assistantReportFractionPercent,
+  assistantReportTopTopics,
   isValidAssistantReportRecipients,
+  isValidCatalogProductTypes,
+  isValidEvaluationGuidelines,
   isValidQuickHangupSeconds,
 } from "./assistant-daily-report.ts";
-import type { AssistantReportCall } from "@/lib/api/callcenter-assistant-report";
+import type { AssistantReportCall, AssistantReportDayTopic } from "@/lib/api/callcenter-assistant-report";
 
-test("assistantReportNoAnswerPercent: null stays null (not 0%)", () => {
-  assert.equal(assistantReportNoAnswerPercent(null), null);
+test("assistantReportFractionPercent: null stays null (not 0%)", () => {
+  assert.equal(assistantReportFractionPercent(null), null);
 });
 
-test("assistantReportNoAnswerPercent: a 0..1 fraction becomes a rounded whole percent", () => {
-  assert.equal(assistantReportNoAnswerPercent(0.5), 50);
-  assert.equal(assistantReportNoAnswerPercent(0.333), 33);
-  assert.equal(assistantReportNoAnswerPercent(0), 0);
-  assert.equal(assistantReportNoAnswerPercent(1), 100);
+test("assistantReportFractionPercent: a 0..1 fraction becomes a rounded whole percent", () => {
+  assert.equal(assistantReportFractionPercent(0.5), 50);
+  assert.equal(assistantReportFractionPercent(0.333), 33);
+  assert.equal(assistantReportFractionPercent(0), 0);
+  assert.equal(assistantReportFractionPercent(1), 100);
 });
 
 test("assistantReportHasScheduleUnknown: true only when a call has that reason", () => {
@@ -91,6 +97,7 @@ function call(partial: Partial<AssistantReportCall>): AssistantReportCall {
     summary: null,
     callerSaid: null,
     calledBack: null,
+    evaluation: null,
     ...partial,
   };
 }
@@ -109,4 +116,63 @@ test("assistantReportCsvRows: calledBack fills its two trailing columns", () => 
   ]);
   assert.equal(rows[1][12], "Maritza");
   assert.equal(rows[1][13], 7);
+});
+
+test("assistantReportCsvRows: evaluation columns blank when not evaluated yet", () => {
+  const rows = assistantReportCsvRows([call({})]);
+  assert.equal(rows[1][14], "");
+  assert.equal(rows[1][15], "");
+});
+
+function topic(partial: Partial<AssistantReportDayTopic>): AssistantReportDayTopic {
+  return { topic: "x", kind: "other", offered: "unknown", count: 0, ...partial };
+}
+
+test("assistantReportTopTopics: busiest first, capped at the limit", () => {
+  const topics = [topic({ topic: "a", count: 3 }), topic({ topic: "b", count: 9 }), topic({ topic: "c", count: 5 })];
+  assert.deepEqual(
+    assistantReportTopTopics(topics, 2).map((t) => t.topic),
+    ["b", "c"],
+  );
+});
+
+test("assistantReportIsOutOfScope: true only when a topic isn't offered", () => {
+  assert.equal(assistantReportIsOutOfScope({ evaluation: null }), false);
+  assert.equal(
+    assistantReportIsOutOfScope({
+      evaluation: { topics: [{ topic: "x", kind: "other", kindLabelKey: "", offered: "yes", offeredLabelKey: "", catalogItem: null }] } as never,
+    }),
+    false,
+  );
+  assert.equal(
+    assistantReportIsOutOfScope({
+      evaluation: { topics: [{ topic: "x", kind: "other", kindLabelKey: "", offered: "no", offeredLabelKey: "", catalogItem: null }] } as never,
+    }),
+    true,
+  );
+});
+
+test("assistantReportIsPoorlyHandled: pending evaluation never matches", () => {
+  assert.equal(assistantReportIsPoorlyHandled({ evaluation: null }), false);
+  assert.equal(assistantReportIsPoorlyHandled({ evaluation: { handling: "yes" } as never }), false);
+  assert.equal(assistantReportIsPoorlyHandled({ evaluation: { handling: "partly" } as never }), true);
+  assert.equal(assistantReportIsPoorlyHandled({ evaluation: { handling: "no" } as never }), true);
+});
+
+test("isValidEvaluationGuidelines: empty is valid, over 4000 chars is not", () => {
+  assert.equal(isValidEvaluationGuidelines(""), true);
+  assert.equal(isValidEvaluationGuidelines("a".repeat(4000)), true);
+  assert.equal(isValidEvaluationGuidelines("a".repeat(4001)), false);
+});
+
+test("isValidCatalogProductTypes: at least one known type, no duplicates", () => {
+  assert.equal(isValidCatalogProductTypes([]), false);
+  assert.equal(isValidCatalogProductTypes(["servicio", "compuesto"]), true);
+  assert.equal(isValidCatalogProductTypes(["servicio", "servicio"]), false);
+  assert.equal(isValidCatalogProductTypes(["otro"]), false);
+});
+
+test("assistantEvaluationHasMoreToRun: keep looping while remaining > 0", () => {
+  assert.equal(assistantEvaluationHasMoreToRun(0), false);
+  assert.equal(assistantEvaluationHasMoreToRun(3), true);
 });

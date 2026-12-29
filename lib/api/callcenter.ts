@@ -223,8 +223,18 @@ export type CallcenterSettings = {
     recipients: string[];
     sendAt: string; // 'HH:MM'
     quickHangupSeconds: number;
+    /** Call evaluation (cmr-be "evaluate each Marypili call", extends #986/#989) — on by default. */
+    evaluationEnabled: boolean;
+    /** "Pautas para evaluar a Marypili": what we treat vs. don't, insurance-plan policy, etc. ≤4000 chars. */
+    evaluationGuidelines: string;
+    /** Which product types count as "what we offer" besides services — fixed BE enum, default servicio+compuesto. */
+    catalogProductTypes: CatalogProductType[];
   };
 };
+
+/** Fixed BE enum (handoff-informe-marypili-evaluacion.md) — no FE catalogue for this exists elsewhere. */
+export type CatalogProductType = "servicio" | "compuesto" | "unico" | "base";
+export const CATALOG_PRODUCT_TYPES: readonly CatalogProductType[] = ["servicio", "compuesto", "unico", "base"];
 
 export type CallcenterSettingsPayload = Partial<
   Pick<

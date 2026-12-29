@@ -111,6 +111,16 @@ const TONE: Record<string, Tone> = {
   schedule_unknown: "warning",
   quick_hangup: "warning",
   info: "secondary",
+  // Marypili call evaluation (handoff-informe-marypili-evaluacion.md): shared by both `handling`
+  // (how well Marypili handled the call) and `offered` (whether a topic is in the catalogue) — same
+  // yes/partly-or-unknown/no meaning either way.
+  yes: "success",
+  partly: "warning",
+  no: "destructive",
+  unknown: "secondary",
+  info_only: "secondary",
+  hung_up: "secondary",
+  unresolved: "warning",
 };
 const LABEL_NS = {
   medicalStatus: "lifecycle.label.medical",
@@ -136,6 +146,9 @@ const LABEL_NS = {
   switchboardChange: "callcenter.switchboard.changeStatus",
   assistantReportReason: "callcenter.assistantReport.reason",
   assistantReportResult: "callcenter.assistantReport.result",
+  assistantReportOutcome: "callcenter.assistantReport.evaluation.outcome",
+  assistantReportHandling: "callcenter.assistantReport.evaluation.handling",
+  assistantReportOffered: "callcenter.assistantReport.evaluation.offered",
 } as const;
 
 export function StatusBadge({ kind, value }: { kind: keyof typeof LABEL_NS; value?: string | null }) {
