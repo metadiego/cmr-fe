@@ -6,6 +6,9 @@
 
 export const AUTO_ACCEPT_FAILED = "TRANSFER_AUTO_ACCEPT_FAILED"
 
+/** The move was made, but the call-center owner could not be copied to the destination chart. */
+export const OWNER_NOT_SET = "PATIENT_MOVE_OWNER_NOT_SET"
+
 export type TransferOutcome = "applied" | "pending" | "autoAcceptFailed"
 
 type Warning = { code?: string | null; reason?: unknown }
@@ -17,6 +20,11 @@ export function transferOutcome(
 ): TransferOutcome {
   if (warnings?.some((w) => w?.code === AUTO_ACCEPT_FAILED)) return "autoAcceptFailed"
   return statuses.some((s) => s === "pendiente") ? "pending" : "applied"
+}
+
+/** The move stands but the patient's call-center owner did not follow them: said next to the success. */
+export function ownerNotCopied(warnings: Warning[] | null | undefined): boolean {
+  return !!warnings?.some((w) => w?.code === OWNER_NOT_SET)
 }
 
 /** The cause the BE gives with TRANSFER_AUTO_ACCEPT_FAILED (`reason`), shown under the notice; null if none. */

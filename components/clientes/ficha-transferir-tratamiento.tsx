@@ -32,7 +32,7 @@ import {
 } from "@/lib/facturacion/transfer-many-missing";
 import { ApiError } from "@/lib/api/types";
 import { apiErrorLabel, toastError } from "@/lib/api/errors";
-import { autoAcceptFailedReason, transferOutcome } from "@/lib/transfers/transfer-outcome";
+import { autoAcceptFailedReason, ownerNotCopied, transferOutcome } from "@/lib/transfers/transfer-outcome";
 import { callIfPermitted } from "@/lib/rbac/call-if-permitted";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
@@ -256,6 +256,7 @@ export function FichaTransferirTratamiento({
             ? { label: tRoot("patients.centerTransfer.openChart"), onClick: () => window.location.assign(`/patients/${out.chart.id}`) }
             : undefined,
         });
+        if (ownerNotCopied(out.warnings)) toast.warning(tRoot("patients.centerTransfer.ownerNotSet"));
         resetDraft();
         pendRes.refresh();
         historyRes.refresh();

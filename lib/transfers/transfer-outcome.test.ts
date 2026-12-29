@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 
-import { autoAcceptFailedReason, transferOutcome } from "./transfer-outcome.ts"
+import { autoAcceptFailedReason, ownerNotCopied, transferOutcome } from "./transfer-outcome.ts"
 
 test("aplicada is applied; pendiente is pending", () => {
   assert.equal(transferOutcome(["aplicada"], []), "applied")
@@ -33,4 +33,13 @@ test("autoAcceptFailedReason: the cause of the failed auto-accept, or null", () 
   assert.equal(autoAcceptFailedReason([{ code: "TRANSFER_AUTO_ACCEPT_FAILED" }]), null)
   assert.equal(autoAcceptFailedReason([{ code: "OTHER", reason: "x" }]), null)
   assert.equal(autoAcceptFailedReason(undefined), null)
+})
+
+test("ownerNotCopied: the move is applied and the notice is told apart from the auto-accept one", () => {
+  const warnings = [{ code: "PATIENT_MOVE_OWNER_NOT_SET" }]
+  assert.equal(ownerNotCopied(warnings), true)
+  assert.equal(transferOutcome(["aplicada"], warnings), "applied")
+  assert.equal(ownerNotCopied([{ code: "TRANSFER_AUTO_ACCEPT_FAILED" }]), false)
+  assert.equal(ownerNotCopied([]), false)
+  assert.equal(ownerNotCopied(undefined), false)
 })
