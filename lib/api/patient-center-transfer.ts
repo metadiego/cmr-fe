@@ -67,7 +67,7 @@ export type CenterTransferSimulation = {
  *  then) and only takes effect when the destination accepts it. Shape from the BE code, not captured live. */
 export type CenterTransferResult = {
   status?: CenterMoveStatus
-  /** meta.advertencias of the answer (cmr-be #882: TRANSFER_AUTO_ACCEPT_FAILED). */
+  /** meta.advertencias of the answer (TRANSFER_AUTO_ACCEPT_FAILED, PATIENT_MOVE_OWNER_NOT_SET). */
   warnings?: ApiWarning[]
   moveId?: string
   chart: {
@@ -151,12 +151,12 @@ export async function listCenterTransfers(
 }
 
 /** The destination accepts a pending move (invoice.transfer.accept in the DESTINATION center). */
-export function acceptCenterTransfer(
+export async function acceptCenterTransfer(
   moveId: string,
   tenant?: string,
   decision?: SamePersonDecision
 ): Promise<CenterTransferResult> {
-  return apiFetch<CenterTransferResult>(
+  const env = await apiFetchEnvelope<CenterTransferResult>(
     `/patients/center-transfers/${encodeURIComponent(moveId)}/accept`,
     {
       method: "POST",
@@ -164,6 +164,7 @@ export function acceptCenterTransfer(
     },
     tenant
   )
+  return { ...env.data, warnings: env.meta?.advertencias ?? [] }
 }
 
 /** The destination rejects (`reject`) or the source cancels (`cancel`) a pending move; the reason is required. */

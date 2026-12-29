@@ -10,7 +10,7 @@ import type { DuplicateMatch } from "@/lib/api/patient-duplicates";
 import { simulateCenterTransfer, transferToCenter } from "@/lib/api/patient-center-transfer";
 import { toastError } from "@/lib/api/errors";
 import { elsewhereLine } from "@/lib/patients/duplicate-guard";
-import { transferOutcome } from "@/lib/transfers/transfer-outcome";
+import { ownerNotCopied, transferOutcome } from "@/lib/transfers/transfer-outcome";
 import { chartAlreadyThere, decisionFor, possibleCharts, withSamePersonQuestion } from "@/lib/patients/same-person-question";
 import { useSamePersonQuestion } from "@/components/transfers/same-person-dialog";
 import { useConfirm } from "@/components/kit/confirm-host";
@@ -63,6 +63,7 @@ export function OtherCenterMatches({
         return;
       }
       toast.success(t("brought", { record: res.chart.record ?? res.chart.medicalRecordNumber ?? "" }));
+      if (ownerNotCopied(res.warnings)) toast.warning(tRoot("patients.centerTransfer.ownerNotSet"));
       await onBrought(res.chart.id);
     } catch (e) {
       // Already here with nothing to move: that chart is the patient the form was looking for.

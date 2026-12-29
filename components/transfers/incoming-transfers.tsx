@@ -22,6 +22,7 @@ import {
   oldestFirst,
   recordOf,
 } from "@/lib/transfers/incoming"
+import { ownerNotCopied } from "@/lib/transfers/transfer-outcome"
 import { withSamePersonQuestion } from "@/lib/patients/same-person-question"
 import { clinicFilterChoice, topBarSelection } from "@/lib/clinic-read-scope"
 import { getActiveCentro, isClinicViewAll } from "@/lib/tenant"
@@ -219,15 +220,15 @@ export function IncomingTransfers() {
     if (!ok) return
     setBusyId(row.id)
     try {
-      const answered = await withSamePersonQuestion(
-        async (d) => {
-          await respondIncoming(row, "accept", undefined, d)
-          return true
-        },
+      const warnings = await withSamePersonQuestion(
+        (d) => respondIncoming(row, "accept", undefined, d),
         ask
       )
-      if (!answered) return
+      // null = the question was closed: nothing was accepted.
+      if (!warnings) return
       toast.success(t("accepted"))
+      if (ownerNotCopied(warnings))
+        toast.warning(tRoot("patients.centerTransfer.ownerNotSet"))
     } catch (err) {
       toastError(err, tRoot)
     } finally {

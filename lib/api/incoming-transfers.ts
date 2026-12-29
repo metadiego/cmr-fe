@@ -5,6 +5,7 @@ import {
   type SamePersonDecision,
 } from "./patient-center-transfer"
 import { rechazarTransferencia } from "./transferencias"
+import type { ApiWarning } from "./types"
 
 // «Transferencias por aceptar» (cmr-be #813, handoff docs/specs/transferencias-entre-centros-con-aceptacion.md):
 // every cross-center patient move or package transfer waits here until someone holding
@@ -87,24 +88,23 @@ export function respondTreatmentTransfer(
 }
 
 /** Answer an inbox row through the endpoint its kind belongs to, in the DESTINATION center. A stock
- *  transfer is RECEIVED on its own screen (per-line quantities); here it can only be rejected. */
-export function respondIncoming(
+ *  transfer is RECEIVED on its own screen (per-line quantities); here it can only be rejected.
+ *  Resolves to the notices of an accepted patient move (the owner was not copied); [] for the rest. */
+export async function respondIncoming(
   row: Pick<IncomingTransfer, "kind" | "id" | "destination">,
   action: "accept" | "reject",
   reason?: string,
   decision?: SamePersonDecision
-): Promise<unknown> {
+): Promise<ApiWarning[]> {
   const tenant = row.destination.clinicId
   if (row.kind === "inventory") {
     if (action === "accept")
-      return Promise.reject(
-        new Error("A stock transfer is received on its own screen")
-      )
-    return rechazarTransferencia(row.id, { reason: reason ?? "" }, tenant)
-  }
-  if (row.kind === "patient_move")
-    return action === "accept"
-      ? acceptCenterTransfer(row.id, tenant, decision)
-      : closeCenterTransfer(row.id, "reject", reason ?? "", tenant)
-  return respondTreatmentTransfer(row.id, action, reason, tenant)
+      throw new Error("A stock transfer is received on its own screen")
+    await rechazarTransferencia(row.id, { reason: reason ?? "" }, tenant)
+  } else if (row.kind === "patient_move") {
+    if (action === "accept")
+      return (await acceptCenterTransfer(row.id, tenant, decision)).warnings ?? []
+    await closeCenterTransfer(row.id, "reject", reason ?? "", tenant)
+  } else await respondTreatmentTransfer(row.id, action, reason, tenant)
+  return []
 }
