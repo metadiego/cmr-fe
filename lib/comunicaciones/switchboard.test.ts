@@ -3,11 +3,13 @@ import assert from "node:assert/strict";
 
 import {
   isSwitchboardStateStale,
+  isThreeCxSwitchboard,
   switchboardAgentDot,
   switchboardChangeInFlight,
   switchboardChangeScalar,
   switchboardChangeTargetsLine,
   switchboardChangeTargetsRingGroup,
+  switchboardForwardDestinationDetail,
   switchboardHolidayDateOrNull,
   switchboardHumanLabel,
   switchboardLineLabelKey,
@@ -17,6 +19,7 @@ import {
   switchboardMonthDate,
   switchboardPendingChange,
   switchboardRingGroupSeconds,
+  switchboardRingSecondsDetail,
   switchboardUndoableChanges,
   switchboardWeekdayDate,
 } from "./switchboard.ts";
@@ -215,4 +218,45 @@ test("switchboardChangeScalar: an object, array, null or undefined is never rend
   assert.equal(switchboardChangeScalar([1, 2]), null);
   assert.equal(switchboardChangeScalar(null), null);
   assert.equal(switchboardChangeScalar(undefined), null);
+});
+
+// cmr-be PR #1005 (handoff-switchboard-3cx.md): the 3CX driver applies a change synchronously, never
+// `pending`.
+test("isThreeCxSwitchboard: driver threecx is true, agent is false", () => {
+  assert.equal(isThreeCxSwitchboard({ driver: "threecx" }), true);
+  assert.equal(isThreeCxSwitchboard({ driver: "agent" }), false);
+});
+
+test("switchboardRingSecondsDetail: pulls ringSeconds out of a line_ring_seconds before/after", () => {
+  const change = { kind: "line_ring_seconds" as const, before: { ringSeconds: 10 }, after: { ringSeconds: 20 } };
+  assert.deepEqual(switchboardRingSecondsDetail(change), { before: 10, after: 20 });
+});
+
+test("switchboardRingSecondsDetail: null for any other kind", () => {
+  const change = { kind: "line_forward" as const, before: { ringSeconds: 10 }, after: { ringSeconds: 20 } };
+  assert.equal(switchboardRingSecondsDetail(change), null);
+});
+
+test("switchboardRingSecondsDetail: null when either side is missing the number", () => {
+  const change = { kind: "line_ring_seconds" as const, before: {}, after: { ringSeconds: 20 } };
+  assert.equal(switchboardRingSecondsDetail(change), null);
+});
+
+test("switchboardForwardDestinationDetail: pulls forward.destination out of a 3CX line_forward before/after", () => {
+  const change = {
+    kind: "line_forward" as const,
+    before: { forward: { destination: "queue" } },
+    after: { forward: { destination: "marypili" } },
+  };
+  assert.deepEqual(switchboardForwardDestinationDetail(change), { before: "queue", after: "marypili" });
+});
+
+test("switchboardForwardDestinationDetail: null for any other kind", () => {
+  const change = { kind: "line_ring_seconds" as const, before: { forward: { destination: "queue" } }, after: {} };
+  assert.equal(switchboardForwardDestinationDetail(change), null);
+});
+
+test("switchboardForwardDestinationDetail: null for an agent central's scalar before/after (no nested forward)", () => {
+  const change = { kind: "line_forward" as const, before: true, after: false };
+  assert.equal(switchboardForwardDestinationDetail(change), null);
 });

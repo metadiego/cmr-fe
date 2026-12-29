@@ -10,6 +10,8 @@ export type SwitchboardLine = {
   id: string;
   pbx: string;
   number: string;
+  // A UCM route id; on a 3CX central this is the QUEUE id instead (cmr-be PR #1005, e.g. "48") — same
+  // field, different meaning, never a different name (the BE's own choice, not this app's).
   inboundRoute: string;
   active: boolean;
 };
@@ -72,26 +74,75 @@ export type SwitchboardState = {
   holidays: SwitchboardHoliday[];
 };
 
-export type Switchboard = {
+// cmr-be PR #1005 (handoff-switchboard-3cx.md): `agent` = the on-prem UCM, an office agent applies
+// every change and reports back 10-20s later. `threecx` = the cloud 3CX, the API applies the change
+// and reports the result in the SAME response — no `pending`/`taken` wait, ever. Its `state` shape is
+// its own (lines carry a queue, not a ring group), never `SwitchboardState` above.
+export type SwitchboardDriver = "agent" | "threecx";
+
+export type SwitchboardThreeCxForward = { enabled: boolean; to: string; destination: string; number: string };
+
+export type SwitchboardThreeCxLineState = {
+  lineId: string;
+  number: string;
+  queueId: string;
+  queueNumber: string;
+  name: string;
+  forward: SwitchboardThreeCxForward;
+  ringSeconds: number;
+  maxWaitSeconds: number;
+  pollingStrategy: string;
+};
+
+export type SwitchboardThreeCxState = {
+  readAt: string | null;
+  lines: SwitchboardThreeCxLineState[];
+};
+
+type SwitchboardCommon = {
   pbx: string;
   forwardDestination: string;
+  // Where the queue goes with the forward switched off; only a 3CX central has one (cmr-be PR #1005).
+  forwardOffDestination: string | null;
   ringGroups: SwitchboardRingGroupConfig[];
-  // null when the central hasn't reported at all yet (28-dic-2026 crash fix) — never assume it's there.
-  state: SwitchboardState | null;
   stateReportedAt: string | null;
   lines: SwitchboardLine[];
   // cmr-be PR #988: which center's agenda holidays this switchboard syncs from; null = not linked yet.
   holidayCenterId: string | null;
 };
 
+export type AgentSwitchboard = SwitchboardCommon & {
+  driver: "agent";
+  // null when the central hasn't reported at all yet (28-dic-2026 crash fix) — never assume it's there.
+  state: SwitchboardState | null;
+};
+
+export type ThreeCxSwitchboard = SwitchboardCommon & {
+  driver: "threecx";
+  state: SwitchboardThreeCxState | null;
+};
+
+// Discriminated on `driver` on purpose: a UCM board's `state` has ring groups/office hours/holidays,
+// a 3CX board's doesn't and never will — narrowing on `driver` is what forces every screen to branch
+// instead of accidentally reading an agent-only field off a 3CX board (or vice-versa).
+export type Switchboard = AgentSwitchboard | ThreeCxSwitchboard;
+
 export function listSwitchboards(): Promise<Switchboard[]> {
   return apiFetch<Switchboard[]>("/callcenter/switchboards");
+}
+
+// 3CX only: re-reads the cloud PBX right now instead of waiting for the backend's own poll, and
+// returns the switchboard with that fresh `state`. A 503 `callcenter.switchboard.threecx_not_configured`
+// means the server has no 3CX credentials at all — not a transient failure, shown as a fixed notice.
+export function refreshSwitchboardState(pbx: string): Promise<Switchboard> {
+  return apiFetch<Switchboard>(`/callcenter/switchboards/${encodeURIComponent(pbx)}/state/refresh`, { method: "POST" });
 }
 
 export type SwitchboardChangeKind =
   | "line_forward"
   | "line_ring_group"
   | "ring_group_seconds"
+  | "line_ring_seconds"
   | "office_hours"
   | "holiday_add"
   | "holiday_remove";
@@ -121,6 +172,8 @@ export function getSwitchboardChanges(pbx: string): Promise<SwitchboardChange[]>
 export type LineForwardParams = { lineId: string; enabled: boolean };
 export type LineRingGroupParams = { lineId: string; ringGroup: string };
 export type RingGroupSecondsParams = { ringGroup: string; seconds: number };
+// 3CX only (cmr-be PR #1005): the line's own ring time before the queue forwards, no ring group involved.
+export type LineRingSecondsParams = { lineId: string; seconds: number };
 export type OfficeHoursParams = { index: number; weekDays: string[]; start: string; end: string };
 export type HolidayAddParams = { name: string; month: number; day: number; year?: number };
 export type HolidayRemoveParams = { index: number };
@@ -142,6 +195,11 @@ export function postSwitchboardChange(
   pbx: string,
   kind: "ring_group_seconds",
   params: RingGroupSecondsParams,
+): Promise<SwitchboardChange>;
+export function postSwitchboardChange(
+  pbx: string,
+  kind: "line_ring_seconds",
+  params: LineRingSecondsParams,
 ): Promise<SwitchboardChange>;
 export function postSwitchboardChange(
   pbx: string,
@@ -180,6 +238,10 @@ export function createSwitchboard(payload: {
   pbx: string;
   forwardDestination: string;
   ringGroups: SwitchboardRingGroupConfig[];
+  // Only settable at creation (cmr-be PR #1005): the BE rejects a later change, so this app never
+  // offers one once the board exists — see `SwitchboardFormSheet`.
+  driver?: SwitchboardDriver;
+  forwardOffDestination?: string;
 }): Promise<Switchboard> {
   return apiFetch<Switchboard>("/callcenter/switchboards", { method: "POST", body: JSON.stringify(payload) });
 }
@@ -188,6 +250,7 @@ export function updateSwitchboard(
   pbx: string,
   payload: Partial<{
     forwardDestination: string;
+    forwardOffDestination: string;
     ringGroups: SwitchboardRingGroupConfig[];
     holidayCenterId: string | null;
   }>,

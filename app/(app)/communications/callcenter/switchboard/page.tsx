@@ -9,9 +9,11 @@ import { Alert02Icon, AntennaIcon, InformationCircleIcon } from "@hugeicons/core
 import {
   getSwitchboardChanges,
   listSwitchboards,
+  refreshSwitchboardState,
   type Switchboard,
   type SwitchboardChange,
 } from "@/lib/api/callcenter-switchboards";
+import { ApiError } from "@/lib/api/types";
 import { listCallcenterChannels } from "@/lib/api/callcenter";
 import {
   isSwitchboardStateStale,
@@ -20,7 +22,7 @@ import {
   switchboardMinutesSince,
   type SwitchboardAgentDot,
 } from "@/lib/comunicaciones/switchboard";
-import { apiErrorLabel } from "@/lib/api/errors";
+import { apiErrorLabel, toastError } from "@/lib/api/errors";
 import { useResource } from "@/hooks/use-resource";
 import { useCan } from "@/hooks/use-can";
 import { PageContainer, PageHeader } from "@/components/ui/page";
@@ -29,14 +31,17 @@ import { SegmentedControl } from "@/components/kit/segmented-control";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { ShellCrumb } from "@/components/shell-crumb";
 import { SwitchboardLineCard } from "@/components/comunicaciones/callcenter/switchboard-line-card";
+import { SwitchboardThreeCxLineCard } from "@/components/comunicaciones/callcenter/switchboard-threecx-line-card";
 import { SwitchboardOfficeHours } from "@/components/comunicaciones/callcenter/switchboard-office-hours";
 import { SwitchboardHolidays } from "@/components/comunicaciones/callcenter/switchboard-holidays";
 import { SwitchboardHistoryPanel } from "@/components/comunicaciones/callcenter/switchboard-history-panel";
 import { SwitchboardSettingsTab } from "@/components/comunicaciones/callcenter/switchboard-settings-tab";
 
 const POLL_MS = 4000;
+const THREECX_NOT_CONFIGURED = "callcenter.switchboard.threecx_not_configured";
 
 const AGENT_TONE: Record<SwitchboardAgentDot, "success" | "warning" | "destructive"> = {
   green: "success",
@@ -83,10 +88,34 @@ export default function SwitchboardPage() {
       .catch(() => {});
   }, [pbx, t]);
 
+  // The pbx this notice belongs to, or null — comparing against the current `pbx` below means
+  // switching boards clears it for free, with no reset-on-pbx-change effect needed.
+  const [threeCxNotConfiguredFor, setThreeCxNotConfiguredFor] = React.useState<string | null>(null);
+  const [refreshingState, setRefreshingState] = React.useState(false);
+
   React.useEffect(() => {
     shownFailed.current = new Set();
     reloadChanges();
   }, [pbx, reloadChanges]);
+
+  // 3CX only: re-reads the cloud PBX now instead of waiting for the backend's own poll (cmr-be PR
+  // #1005). Not a `postSwitchboardChange` — there's no `changes` entry for a state refresh, so
+  // `reloadBoards()` directly rather than `onChanged()`/`reloadChanges()`.
+  async function refreshThreeCxState() {
+    if (!pbx) return;
+    setRefreshingState(true);
+    try {
+      await refreshSwitchboardState(pbx);
+      setThreeCxNotConfiguredFor(null);
+      toast.success(t("refreshStateSuccess"));
+      reloadBoards();
+    } catch (err) {
+      if (err instanceof ApiError && err.labelKey === THREECX_NOT_CONFIGURED) setThreeCxNotConfiguredFor(pbx);
+      else toastError(err, tRoot);
+    } finally {
+      setRefreshingState(false);
+    }
+  }
 
   const anyInFlight = changes.some(switchboardChangeInFlight);
   const prevInFlight = React.useRef(anyInFlight);
@@ -167,10 +196,16 @@ export default function SwitchboardPage() {
                 <AlertDescription>{t("stateMissingBanner")}</AlertDescription>
               </Alert>
             )}
-            {board.state && !board.state.writesEnabled && (
+            {board.driver === "agent" && board.state && !board.state.writesEnabled && (
               <Alert variant="info">
                 <HugeiconsIcon icon={InformationCircleIcon} />
                 <AlertDescription>{t("writesDisabledBanner")}</AlertDescription>
+              </Alert>
+            )}
+            {board.driver === "threecx" && threeCxNotConfiguredFor === pbx && (
+              <Alert variant="warning">
+                <HugeiconsIcon icon={Alert02Icon} />
+                <AlertDescription>{t("threecx_not_configured")}</AlertDescription>
               </Alert>
             )}
           </div>
@@ -182,32 +217,64 @@ export default function SwitchboardPage() {
             </TabsList>
             <TabsContent value="main" className="grid gap-6 lg:grid-cols-[2fr_1fr]">
               <div className="space-y-6">
-                {board.lines.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">{t("linesEmpty")}</p>
+                {board.driver === "threecx" ? (
+                  <>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                        {board.state?.readAt
+                          ? t("readAgo", { minutes: Math.round(switchboardMinutesSince(board.state.readAt, new Date())) })
+                          : t("neverReported")}
+                      </span>
+                      <Button variant="outline" size="sm" disabled={refreshingState} onClick={refreshThreeCxState}>
+                        {t("refreshState")}
+                      </Button>
+                    </div>
+                    {(board.state?.lines.length ?? 0) === 0 ? (
+                      <p className="text-sm text-muted-foreground">{t("linesEmpty")}</p>
+                    ) : (
+                      <div className="grid gap-4 md:grid-cols-2">
+                        {(board.state?.lines ?? []).map((line) => (
+                          <SwitchboardThreeCxLineCard
+                            key={line.lineId}
+                            switchboard={board}
+                            line={line}
+                            channels={channels}
+                            onChanged={onChanged}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </>
                 ) : (
-                  <div className="grid gap-4 md:grid-cols-2">
-                    {board.lines
-                      .filter((l) => l.active)
-                      .map((line) => (
-                        <SwitchboardLineCard
-                          key={line.id}
-                          switchboard={board}
-                          line={line}
-                          channels={channels}
-                          pendingChanges={changes.filter(switchboardChangeInFlight)}
-                          onChanged={onChanged}
-                        />
-                      ))}
-                  </div>
+                  <>
+                    {board.lines.length === 0 ? (
+                      <p className="text-sm text-muted-foreground">{t("linesEmpty")}</p>
+                    ) : (
+                      <div className="grid gap-4 md:grid-cols-2">
+                        {board.lines
+                          .filter((l) => l.active)
+                          .map((line) => (
+                            <SwitchboardLineCard
+                              key={line.id}
+                              switchboard={board}
+                              line={line}
+                              channels={channels}
+                              pendingChanges={changes.filter(switchboardChangeInFlight)}
+                              onChanged={onChanged}
+                            />
+                          ))}
+                      </div>
+                    )}
+                    <SwitchboardOfficeHours pbx={board.pbx} officeTimes={board.state?.officeTimes ?? []} onChanged={onChanged} />
+                    <SwitchboardHolidays
+                      pbx={board.pbx}
+                      holidays={board.state?.holidays ?? []}
+                      holidayCenterId={board.holidayCenterId}
+                      hasState={!!board.state}
+                      onChanged={onChanged}
+                    />
+                  </>
                 )}
-                <SwitchboardOfficeHours pbx={board.pbx} officeTimes={board.state?.officeTimes ?? []} onChanged={onChanged} />
-                <SwitchboardHolidays
-                  pbx={board.pbx}
-                  holidays={board.state?.holidays ?? []}
-                  holidayCenterId={board.holidayCenterId}
-                  hasState={!!board.state}
-                  onChanged={onChanged}
-                />
               </div>
               <SwitchboardHistoryPanel changes={changes} onChanged={onChanged} />
             </TabsContent>

@@ -13,6 +13,7 @@ import {
   updateSwitchboard,
   updateSwitchboardLine,
   type Switchboard,
+  type SwitchboardDriver,
   type SwitchboardLine,
 } from "@/lib/api/callcenter-switchboards";
 import { getMyCentros, type Centro } from "@/lib/api/centers";
@@ -45,7 +46,7 @@ const NO_HOLIDAY_CENTER = "__none__";
 export function SwitchboardSettingsTab({ boards, onChanged }: { boards: readonly Switchboard[]; onChanged: () => void }) {
   const t = useTranslations("callcenter.switchboard.settings");
   const [editingBoard, setEditingBoard] = React.useState<Switchboard | "new" | null>(null);
-  const [newLineFor, setNewLineFor] = React.useState<string | null>(null);
+  const [newLineFor, setNewLineFor] = React.useState<Switchboard | null>(null);
 
   return (
     <div className="space-y-6">
@@ -66,20 +67,22 @@ export function SwitchboardSettingsTab({ boards, onChanged }: { boards: readonly
               <div key={b.pbx} className="space-y-2">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-sm font-medium">{b.pbx}</p>
+                    <p className="text-sm font-medium">
+                      {b.pbx} <span className="font-normal text-muted-foreground">({t(b.driver === "threecx" ? "driverThreeCx" : "driverAgent")})</span>
+                    </p>
                     <p className="text-xs text-muted-foreground">{b.forwardDestination}</p>
                   </div>
                   <div className="flex gap-2">
                     <Button variant="outline" size="sm" onClick={() => setEditingBoard(b)}>
                       {t("editSwitchboard")}
                     </Button>
-                    <Button variant="outline" size="sm" onClick={() => setNewLineFor(b.pbx)}>
+                    <Button variant="outline" size="sm" onClick={() => setNewLineFor(b)}>
                       <HugeiconsIcon icon={Add01Icon} className="size-4" />
                       {t("newLine")}
                     </Button>
                   </div>
                 </div>
-                <LinesTable pbx={b.pbx} lines={b.lines} onChanged={onChanged} />
+                <LinesTable pbx={b.pbx} driver={b.driver} lines={b.lines} onChanged={onChanged} />
               </div>
             ))}
           </div>
@@ -98,7 +101,8 @@ export function SwitchboardSettingsTab({ boards, onChanged }: { boards: readonly
       )}
       {newLineFor && (
         <LineFormSheet
-          pbx={newLineFor}
+          pbx={newLineFor.pbx}
+          driver={newLineFor.driver}
           line={null}
           onClose={() => setNewLineFor(null)}
           onSaved={() => {
@@ -111,7 +115,17 @@ export function SwitchboardSettingsTab({ boards, onChanged }: { boards: readonly
   );
 }
 
-function LinesTable({ pbx, lines, onChanged }: { pbx: string; lines: readonly SwitchboardLine[]; onChanged: () => void }) {
+function LinesTable({
+  pbx,
+  driver,
+  lines,
+  onChanged,
+}: {
+  pbx: string;
+  driver: SwitchboardDriver;
+  lines: readonly SwitchboardLine[];
+  onChanged: () => void;
+}) {
   const t = useTranslations("callcenter.switchboard.settings");
   const tRoot = useTranslations();
   const confirm = useConfirm();
@@ -156,7 +170,7 @@ function LinesTable({ pbx, lines, onChanged }: { pbx: string; lines: readonly Sw
         head={
           <>
             <Th>{t("lineNumber")}</Th>
-            <Th>{t("lineInboundRoute")}</Th>
+            <Th>{driver === "threecx" ? t("lineQueueId") : t("lineInboundRoute")}</Th>
             <Th>{t("lineActive")}</Th>
             <Th right>{""}</Th>
           </>
@@ -181,7 +195,16 @@ function LinesTable({ pbx, lines, onChanged }: { pbx: string; lines: readonly Sw
         ))}
       </RecordTable>
       {editingLine && (
-        <LineFormSheet pbx={pbx} line={editingLine} onClose={() => setEditingLine(null)} onSaved={() => { setEditingLine(null); onChanged(); }} />
+        <LineFormSheet
+          pbx={pbx}
+          driver={driver}
+          line={editingLine}
+          onClose={() => setEditingLine(null)}
+          onSaved={() => {
+            setEditingLine(null);
+            onChanged();
+          }}
+        />
       )}
     </>
   );
@@ -191,7 +214,9 @@ function SwitchboardFormSheet({ board, onClose, onSaved }: { board: Switchboard 
   const t = useTranslations("callcenter.switchboard.settings");
   const tSwitchboard = useTranslations("callcenter.switchboard");
   const [pbx, setPbx] = React.useState(board?.pbx ?? "");
+  const [driver, setDriver] = React.useState<SwitchboardDriver>(board?.driver ?? "agent");
   const [forwardDestination, setForwardDestination] = React.useState(board?.forwardDestination ?? "");
+  const [forwardOffDestination, setForwardOffDestination] = React.useState(board?.forwardOffDestination ?? "");
   const [ringGroups, setRingGroups] = React.useState((board?.ringGroups ?? []).map((g) => g.ringGroup).join(","));
   const [holidayCenterId, setHolidayCenterId] = React.useState(board?.holidayCenterId ?? NO_HOLIDAY_CENTER);
 
@@ -214,11 +239,18 @@ function SwitchboardFormSheet({ board, onClose, onSaved }: { board: Switchboard 
       if (board) {
         await updateSwitchboard(board.pbx, {
           forwardDestination: forwardDestination.trim(),
+          forwardOffDestination: forwardOffDestination.trim(),
           ringGroups: groups,
           holidayCenterId: holidayCenter,
         });
       } else {
-        await createSwitchboard({ pbx: pbx.trim(), forwardDestination: forwardDestination.trim(), ringGroups: groups });
+        await createSwitchboard({
+          pbx: pbx.trim(),
+          driver,
+          forwardDestination: forwardDestination.trim(),
+          forwardOffDestination: forwardOffDestination.trim(),
+          ringGroups: groups,
+        });
       }
     },
     { successMessage: board ? t("switchboardUpdated") : t("switchboardCreated"), onSuccess: onSaved },
@@ -239,13 +271,33 @@ function SwitchboardFormSheet({ board, onClose, onSaved }: { board: Switchboard 
           <Input id="sw-cfg-pbx" value={pbx} onChange={(e) => setPbx(e.target.value)} />
         </Field>
       )}
+      {/* `driver` is create-only (cmr-be PR #1005): the BE rejects a later change, so once a board
+          exists this app never offers a control for it — shown as plain text instead. */}
+      {!board ? (
+        <Field label={t("driver")} htmlFor="sw-cfg-driver" required>
+          <Select value={driver} onValueChange={(v) => setDriver(v as SwitchboardDriver)}>
+            <SelectTrigger id="sw-cfg-driver" className="w-full"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="agent">{t("driverAgent")}</SelectItem>
+              <SelectItem value="threecx">{t("driverThreeCx")}</SelectItem>
+            </SelectContent>
+          </Select>
+        </Field>
+      ) : (
+        <Field label={t("driver")}>
+          <p className="text-sm text-muted-foreground">{board.driver === "threecx" ? t("driverThreeCx") : t("driverAgent")}</p>
+        </Field>
+      )}
       <Field label={t("forwardDestination")} htmlFor="sw-cfg-dest" required>
         <Input id="sw-cfg-dest" value={forwardDestination} onChange={(e) => setForwardDestination(e.target.value)} />
+      </Field>
+      <Field label={t("forwardOffDestination")} htmlFor="sw-cfg-off-dest" hint={t("forwardOffDestinationHint")}>
+        <Input id="sw-cfg-off-dest" value={forwardOffDestination} onChange={(e) => setForwardOffDestination(e.target.value)} />
       </Field>
       <Field label="Ring groups" htmlFor="sw-cfg-groups" hint={t("ringGroupsHint")}>
         <Input id="sw-cfg-groups" value={ringGroups} onChange={(e) => setRingGroups(e.target.value)} />
       </Field>
-      {board && (
+      {board && board.driver === "agent" && (
         <Field label={tSwitchboard("holidayCenter")} htmlFor="sw-cfg-holiday-center" hint={tSwitchboard("holidaySyncDaily")}>
           <Select value={holidayCenterId} onValueChange={setHolidayCenterId}>
             <SelectTrigger id="sw-cfg-holiday-center"><SelectValue /></SelectTrigger>
@@ -264,11 +316,13 @@ function SwitchboardFormSheet({ board, onClose, onSaved }: { board: Switchboard 
 
 function LineFormSheet({
   pbx,
+  driver,
   line,
   onClose,
   onSaved,
 }: {
   pbx: string;
+  driver: SwitchboardDriver;
   line: SwitchboardLine | null;
   onClose: () => void;
   onSaved: () => void;
@@ -276,10 +330,12 @@ function LineFormSheet({
   const t = useTranslations("callcenter.switchboard.settings");
   const [number, setNumber] = React.useState(line?.number ?? "");
   const [inboundRoute, setInboundRoute] = React.useState(line?.inboundRoute ?? "");
+  // On a 3CX central `inboundRoute` is the queue id (cmr-be PR #1005) — same field, different label.
+  const routeLabel = driver === "threecx" ? t("lineQueueId") : t("lineInboundRoute");
 
   const missing = missingFields([
     [t("lineNumber"), !!number.trim()],
-    [t("lineInboundRoute"), !!inboundRoute.trim()],
+    [routeLabel, !!inboundRoute.trim()],
   ]);
 
   const { submitting, submit } = useSubmit(
@@ -307,7 +363,7 @@ function LineFormSheet({
       <Field label={t("lineNumber")} htmlFor="sw-line-number" required>
         <Input id="sw-line-number" value={number} onChange={(e) => setNumber(e.target.value)} />
       </Field>
-      <Field label={t("lineInboundRoute")} htmlFor="sw-line-route" required>
+      <Field label={routeLabel} htmlFor="sw-line-route" required>
         <Input id="sw-line-route" value={inboundRoute} onChange={(e) => setInboundRoute(e.target.value)} />
       </Field>
     </FormSheet>

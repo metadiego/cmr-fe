@@ -4,6 +4,7 @@
 // in flight, and never talk to the network themselves (tested in lib/, per repo rule 5).
 
 import type {
+  Switchboard,
   SwitchboardChange,
   SwitchboardChangeKind,
   SwitchboardLineState,
@@ -156,4 +157,41 @@ export function switchboardChangeScalar(v: unknown): string | null {
   if (typeof v === "string") return v;
   if (typeof v === "number" || typeof v === "boolean") return String(v);
   return null;
+}
+
+/** Whether this is a cloud 3CX central (cmr-be PR #1005): the API applies a change and reports the
+ *  result in the SAME response, never a `pending` wait for an on-prem agent. */
+export function isThreeCxSwitchboard(board: Pick<Switchboard, "driver">): boolean {
+  return board.driver === "threecx";
+}
+
+function asRecord(v: unknown): Record<string, unknown> | null {
+  return v && typeof v === "object" ? (v as Record<string, unknown>) : null;
+}
+
+/** `line_ring_seconds`'s before/after (3CX only) carries the line's own report, not a scalar — pulls
+ *  out just `ringSeconds` for the history line "Segundos: {before} → {after}". Null when the kind
+ *  doesn't match or either side is missing the number (never half a comparison). */
+export function switchboardRingSecondsDetail(
+  change: Pick<SwitchboardChange, "kind" | "before" | "after">,
+): { before: number; after: number } | null {
+  if (change.kind !== "line_ring_seconds") return null;
+  const before = asRecord(change.before)?.ringSeconds;
+  const after = asRecord(change.after)?.ringSeconds;
+  if (typeof before !== "number" || typeof after !== "number") return null;
+  return { before, after };
+}
+
+/** `line_forward`'s before/after on a 3CX carries the full line report, not a scalar — pulls out just
+ *  `forward.destination` for the history line "Destino: {before} → {after}". Null for an `agent`
+ *  central's `line_forward` (its before/after is a plain scalar, handled by `switchboardChangeScalar`
+ *  already) or when either side is missing the nested destination. */
+export function switchboardForwardDestinationDetail(
+  change: Pick<SwitchboardChange, "kind" | "before" | "after">,
+): { before: string; after: string } | null {
+  if (change.kind !== "line_forward") return null;
+  const before = asRecord(asRecord(change.before)?.forward)?.destination;
+  const after = asRecord(asRecord(change.after)?.forward)?.destination;
+  if (typeof before !== "string" || typeof after !== "string") return null;
+  return { before, after };
 }
