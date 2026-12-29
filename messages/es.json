@@ -7961,6 +7961,7 @@
       "noneSoon": "Sin horas libres en los próximos {days} días hábiles (sin domingos ni feriados)",
       "noneBookable": "Sin horas para citar en los próximos {days} días hábiles: ¿está configurado?",
       "nextFailed": "No se pudo buscar la próxima hora libre",
+      "allBooked": "Todas agendadas",
       "notSetUp": "Sin configurar para agendar"
     },
     "patient": {
@@ -8337,6 +8338,7 @@
     "dragHint": "Arrastra para cambiarlo",
     "resetOrder": "Volver al automático",
     "addTherapy": "Añadir terapia",
+    "allBooked": "Todas agendadas",
     "add": "Añadir",
     "visitEmpty": "Añade arriba las terapias de la visita.",
     "removeFromVisit": "Quitar {therapy} de la visita",

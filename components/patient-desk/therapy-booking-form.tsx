@@ -10,7 +10,6 @@ import { useSubmit } from "@/components/kit/use-submit";
 import { SeriesRows, useDayLabel } from "@/components/appointments-booking/series-rows";
 import { SeriesFrequency, type SeriesMode } from "@/components/appointments-booking/series-frequency";
 import { useBookingResult } from "@/components/appointments-booking/booking-result-provider";
-import { type PickableTherapy } from "@/components/patient-desk/therapy-picker-list";
 import { StepLabel, TherapyVisitPanel } from "@/components/patient-desk/therapy-visit-panel";
 import { TrainDayDetail, useWhyText } from "@/components/patient-desk/train-day-detail";
 import { PatientBookedList } from "@/components/patient-desk/patient-booked-list";
@@ -59,7 +58,7 @@ import { getCentrosDondePuedo, getMyCentros, type Centro } from "@/lib/api/cente
 import { getTiposCita, type TipoCita } from "@/lib/api/citas";
 import { ApiError, type ApiWarning } from "@/lib/api/types";
 import { warningText } from "@/lib/frontdesk/avisos";
-import { bookableBalanceParts } from "@/lib/agenda/service-balance";
+import { pickableTherapies } from "@/lib/agenda/booking/pickable-therapies";
 import { patientName } from "@/lib/pacientes/display-name";
 import { getPaciente, type Paciente } from "@/lib/api/pacientes";
 import { CONFIRM_PERMISSION, confirmToggleShown, createConfirmed } from "@/lib/lifecycle/confirm-on-create";
@@ -338,22 +337,11 @@ export function TherapyBookingForm({
     },
   });
 
-  // ---- The list: only therapies with sessions left (the Citas rule), catalogue order.
-  const pickable: PickableTherapy[] = [];
-  if (balanceState === "ok" && rules.bookable) {
-    const legs = new Map((firstTrain?.legs ?? []).map((l) => [l.serviceId, l]));
-    for (const s of [...servById.values()].sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name))) {
-      const row = rules.bookable.get(s.id);
-      const left = row?.bookable ?? 0;
-      if (left <= 0) continue;
-      const perArea = perAreaIds.has(s.id);
-      const leg = legs.get(s.id);
-      // The BE gives a duration only for a planned leg; per-area therapies show it per area.
-      const minutes = !leg ? null : perArea && leg.areas > 0 ? Math.round(leg.minutes / leg.areas) : leg.minutes;
-      const balance = row ? bookableBalanceParts(row.bought, row.booked, row.bookable) : null;
-      pickable.push({ id: s.id, name: s.name, bookable: left, balance, perArea, minutes });
-    }
-  }
+  // ---- The list: the therapies with sessions pending; the fully booked ones close it, disabled.
+  const pickable =
+    balanceState === "ok" && rules.bookable
+      ? pickableTherapies(servById.values(), rules.bookable, perAreaIds, firstTrain?.legs ?? [])
+      : [];
   const toggle = (id: string) => {
     const adding = !selected.includes(id);
     setSelected((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));

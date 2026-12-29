@@ -5,7 +5,8 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { TherapyAddList, TrainVisitList, type PickableTherapy } from "@/components/patient-desk/therapy-picker-list";
+import { TherapyAddList, TrainVisitList } from "@/components/patient-desk/therapy-picker-list";
+import type { PickableTherapy } from "@/lib/agenda/booking/pickable-therapies";
 
 // The left panel of the patient desk's therapy form, «1 · La visita»: what blocks listing the therapies
 // (no patient, a failed catalogue or balance, loading), else the therapies that can be added on top
@@ -89,7 +90,7 @@ export function TherapyVisitPanel({
       )}
       {selected.length === 0 ? (
         <p className="rounded-xl border border-dashed bg-card px-3 py-4 text-center text-sm text-muted-foreground">
-          {t("visitEmpty")}
+          {pickable.some((p) => !p.allBooked) ? t("visitEmpty") : t("noneBookable")}
         </p>
       ) : (
         <div className="space-y-1.5">

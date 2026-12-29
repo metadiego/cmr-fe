@@ -8,30 +8,17 @@ import { ArrowDown01Icon, ArrowUp01Icon, Cancel01Icon, DragDropVerticalIcon } fr
 import { Button } from "@/components/ui/button";
 import { Stepper } from "@/components/appointments-booking/series-frequency";
 import { moveItem } from "@/lib/agenda/booking/train-why";
-import { leftCount, serviceBalanceLabel, type ServiceBalanceParts } from "@/lib/agenda/service-balance";
+import type { PickableTherapy } from "@/lib/agenda/booking/pickable-therapies";
+import { leftCount, serviceBalanceLabel } from "@/lib/agenda/service-balance";
 import { cn } from "@/lib/utils";
-
-export interface PickableTherapy {
-  id: string;
-  name: string;
-  /** Sessions left to book (only therapies with some are listed) — the bare count, used only when
-   * `balance` is null (the source hasn't sent purchased/used/booked yet). */
-  bookable: number;
-  /** compradas/usadas/agendadas/por-agendar, for the ONE shared label (lib/agenda/service-balance.ts)
-   * — never a bare "quedan N" once the caller can compute these (owner, 30-nov-2026). */
-  balance: ServiceBalanceParts | null;
-  /** Charged per area (the laser): a therapy in the visit shows the areas stepper. */
-  perArea: boolean;
-  /** Per visit, or per area when `perArea`; null = not known yet (the BE plans it once in the visit). */
-  minutes: number | null;
-}
 
 const MAX_AREAS = 6;
 
 // The left side of the patient desk's therapy form. «La visita»: the therapies in the visit, numbered in
 // the order they are done, reordered by dragging (or with the arrow keys on the handle, or the ↑↓ shown
 // on phones), each with its areas stepper when charged per area and a ✕ to take it out; the patient's
-// time at the clinic closes the list. «Añadir terapia»: the others the patient has sessions left for.
+// time at the clinic closes the list. «Añadir terapia»: the others the patient has sessions left for;
+// one with every session already booked is listed too, disabled, and says so.
 
 // The sessions first («Quedan 2 de 2», then what is already booked), how long it takes under them. One
 // green run of four numbers was confusing (owner, 24-dic-2026); the full count (bought, used, left,
@@ -217,14 +204,21 @@ export function TherapyAddList({
   return (
     <ul className="divide-y overflow-hidden rounded-xl border bg-card" aria-label={t("addTherapy")}>
       {services.map((s) => (
-        <li key={s.id} className="flex items-center justify-between gap-3 px-3 py-2">
+        <li
+          key={s.id}
+          className={cn("flex items-center justify-between gap-3 px-3 py-2", s.allBooked && "bg-muted/40")}
+        >
           <span className="flex min-w-0 flex-col gap-0.5">
-            <span className="truncate text-sm">{s.name}</span>
+            <span className={cn("text-sm", s.allBooked && "text-muted-foreground")}>{s.name}</span>
             <Meta s={s} />
           </span>
-          <Button type="button" size="xs" variant="outline" disabled={disabled} onClick={() => onAdd(s.id)}>
-            + {t("add")}
-          </Button>
+          {s.allBooked ? (
+            <span className="shrink-0 text-xs font-medium text-muted-foreground">{t("allBooked")}</span>
+          ) : (
+            <Button type="button" size="xs" variant="outline" disabled={disabled} onClick={() => onAdd(s.id)}>
+              + {t("add")}
+            </Button>
+          )}
         </li>
       ))}
     </ul>
