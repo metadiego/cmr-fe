@@ -3,11 +3,13 @@ import assert from "node:assert/strict";
 
 import {
   isSwitchboardStateStale,
+  isThreeCxSwitchboard,
   switchboardAgentDot,
   switchboardChangeInFlight,
   switchboardChangeScalar,
   switchboardChangeTargetsLine,
   switchboardChangeTargetsRingGroup,
+  switchboardForwardDestinationDetail,
   switchboardHolidayDateOrNull,
   switchboardHumanLabel,
   switchboardLineLabelKey,
@@ -15,8 +17,10 @@ import {
   switchboardMinutesSince,
   switchboardHolidayDate,
   switchboardMonthDate,
+  switchboardPatchSentUnverified,
   switchboardPendingChange,
   switchboardRingGroupSeconds,
+  switchboardRingSecondsDetail,
   switchboardUndoableChanges,
   switchboardWeekdayDate,
 } from "./switchboard.ts";
@@ -99,14 +103,33 @@ test("switchboardPendingChange: null when nothing matching is in flight", () => 
 
 test("switchboardUndoableChanges: a done change not yet undone is undoable", () => {
   const changes = [
-    { id: "c1", status: "done" as const, undoOf: null },
-    { id: "c2", status: "pending" as const, undoOf: null },
-    { id: "c3", status: "done" as const, undoOf: "c1" },
+    { id: "c1", status: "done" as const, undoOf: null, after: null },
+    { id: "c2", status: "pending" as const, undoOf: null, after: null },
+    { id: "c3", status: "done" as const, undoOf: "c1", after: null },
   ];
   const undoable = switchboardUndoableChanges(changes);
   assert.equal(undoable.has("c1"), false);
   assert.equal(undoable.has("c2"), false);
   assert.equal(undoable.has("c3"), true);
+});
+
+test("switchboardUndoableChanges: a failed 3CX change with patchSent is undoable too (cmr-be #1005)", () => {
+  const changes = [
+    { id: "c1", status: "failed" as const, undoOf: null, after: { patchSent: true } },
+    { id: "c2", status: "failed" as const, undoOf: null, after: { patchSent: false } },
+    { id: "c3", status: "failed" as const, undoOf: null, after: null },
+  ];
+  const undoable = switchboardUndoableChanges(changes);
+  assert.equal(undoable.has("c1"), true);
+  assert.equal(undoable.has("c2"), false);
+  assert.equal(undoable.has("c3"), false);
+});
+
+test("switchboardPatchSentUnverified: only a failed change whose after.patchSent is true", () => {
+  assert.equal(switchboardPatchSentUnverified({ status: "failed", after: { patchSent: true } }), true);
+  assert.equal(switchboardPatchSentUnverified({ status: "failed", after: { patchSent: false } }), false);
+  assert.equal(switchboardPatchSentUnverified({ status: "failed", after: null }), false);
+  assert.equal(switchboardPatchSentUnverified({ status: "done", after: { patchSent: true } }), false);
 });
 
 test("switchboardWeekdayDate: mon lands on 2024-01-01 (a Monday), sun on 2024-01-07", () => {
@@ -215,4 +238,45 @@ test("switchboardChangeScalar: an object, array, null or undefined is never rend
   assert.equal(switchboardChangeScalar([1, 2]), null);
   assert.equal(switchboardChangeScalar(null), null);
   assert.equal(switchboardChangeScalar(undefined), null);
+});
+
+// cmr-be PR #1005 (handoff-switchboard-3cx.md): the 3CX driver applies a change synchronously, never
+// `pending`.
+test("isThreeCxSwitchboard: driver threecx is true, agent is false", () => {
+  assert.equal(isThreeCxSwitchboard({ driver: "threecx" }), true);
+  assert.equal(isThreeCxSwitchboard({ driver: "agent" }), false);
+});
+
+test("switchboardRingSecondsDetail: pulls ringSeconds out of a line_ring_seconds before/after", () => {
+  const change = { kind: "line_ring_seconds" as const, before: { ringSeconds: 10 }, after: { ringSeconds: 20 } };
+  assert.deepEqual(switchboardRingSecondsDetail(change), { before: 10, after: 20 });
+});
+
+test("switchboardRingSecondsDetail: null for any other kind", () => {
+  const change = { kind: "line_forward" as const, before: { ringSeconds: 10 }, after: { ringSeconds: 20 } };
+  assert.equal(switchboardRingSecondsDetail(change), null);
+});
+
+test("switchboardRingSecondsDetail: null when either side is missing the number", () => {
+  const change = { kind: "line_ring_seconds" as const, before: {}, after: { ringSeconds: 20 } };
+  assert.equal(switchboardRingSecondsDetail(change), null);
+});
+
+test("switchboardForwardDestinationDetail: pulls forward.destination out of a 3CX line_forward before/after", () => {
+  const change = {
+    kind: "line_forward" as const,
+    before: { forward: { destination: "queue" } },
+    after: { forward: { destination: "marypili" } },
+  };
+  assert.deepEqual(switchboardForwardDestinationDetail(change), { before: "queue", after: "marypili" });
+});
+
+test("switchboardForwardDestinationDetail: null for any other kind", () => {
+  const change = { kind: "line_ring_seconds" as const, before: { forward: { destination: "queue" } }, after: {} };
+  assert.equal(switchboardForwardDestinationDetail(change), null);
+});
+
+test("switchboardForwardDestinationDetail: null for an agent central's scalar before/after (no nested forward)", () => {
+  const change = { kind: "line_forward" as const, before: true, after: false };
+  assert.equal(switchboardForwardDestinationDetail(change), null);
 });

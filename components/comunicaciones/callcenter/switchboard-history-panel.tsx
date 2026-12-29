@@ -7,7 +7,13 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Clock01Icon, Undo02Icon } from "@hugeicons/core-free-icons";
 
 import { undoSwitchboardChange, type SwitchboardChange } from "@/lib/api/callcenter-switchboards";
-import { switchboardChangeScalar, switchboardUndoableChanges } from "@/lib/comunicaciones/switchboard";
+import {
+  switchboardChangeScalar,
+  switchboardForwardDestinationDetail,
+  switchboardPatchSentUnverified,
+  switchboardRingSecondsDetail,
+  switchboardUndoableChanges,
+} from "@/lib/comunicaciones/switchboard";
 import { toastError } from "@/lib/api/errors";
 import { Panel, EmptyState } from "@/components/kit/panel";
 import { StatusBadge } from "@/components/kit/status-badge";
@@ -52,6 +58,8 @@ export function SwitchboardHistoryPanel({ changes, onChanged }: { changes: reado
           {changes.map((c) => {
             const before = switchboardChangeScalar(c.before);
             const after = switchboardChangeScalar(c.after);
+            const ringSeconds = switchboardRingSecondsDetail(c);
+            const forwardDest = switchboardForwardDestinationDetail(c);
             return (
               <li key={c.id} className="space-y-1.5 rounded-lg border bg-card p-3 text-sm shadow-xs">
                 <div className="flex items-center justify-between gap-2">
@@ -61,14 +69,29 @@ export function SwitchboardHistoryPanel({ changes, onChanged }: { changes: reado
                 <p className="text-xs tabular-nums text-muted-foreground">
                   {c.requestedByName ?? "—"} · {format.dateTime(new Date(c.createdAt), "dateAndTime")}
                 </p>
-                {(before !== null || after !== null) && (
+                {ringSeconds ? (
                   <p className="text-xs tabular-nums text-muted-foreground">
-                    {t("before")}: <span className="text-foreground">{before ?? "—"}</span>
-                    <span className="mx-1">→</span>
-                    {t("after")}: <span className="text-foreground">{after ?? "—"}</span>
+                    {t("historySeconds", { before: ringSeconds.before, after: ringSeconds.after })}
                   </p>
+                ) : forwardDest ? (
+                  <p className="text-xs tabular-nums text-muted-foreground">
+                    {t("historyDestination", { before: forwardDest.before, after: forwardDest.after })}
+                  </p>
+                ) : (
+                  (before !== null || after !== null) && (
+                    <p className="text-xs tabular-nums text-muted-foreground">
+                      {t("before")}: <span className="text-foreground">{before ?? "—"}</span>
+                      <span className="mx-1">→</span>
+                      {t("after")}: <span className="text-foreground">{after ?? "—"}</span>
+                    </p>
+                  )
                 )}
-                {c.error && <p className="text-xs text-destructive">{c.error}</p>}
+                {c.error &&
+                  (switchboardPatchSentUnverified(c) ? (
+                    <p className="text-xs text-warning-foreground">{t("historyPatchSentUnverified")}</p>
+                  ) : (
+                    <p className="text-xs text-destructive">{c.error}</p>
+                  ))}
                 {undoable.has(c.id) && (
                   <Button variant="outline" size="sm" disabled={undoing === c.id} onClick={() => undo(c.id)}>
                     <HugeiconsIcon icon={Undo02Icon} className="size-3.5" />

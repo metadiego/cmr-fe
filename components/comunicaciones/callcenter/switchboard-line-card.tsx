@@ -7,7 +7,7 @@ import { ArrowTurnForwardIcon, Call02Icon, Loading03Icon } from "@hugeicons/core
 
 import {
   postSwitchboardChange,
-  type Switchboard,
+  type AgentSwitchboard,
   type SwitchboardChange,
   type SwitchboardLine,
   type SwitchboardRingGroupState,
@@ -43,7 +43,7 @@ export function SwitchboardLineCard({
   pendingChanges,
   onChanged,
 }: {
-  switchboard: Switchboard;
+  switchboard: AgentSwitchboard;
   line: SwitchboardLine;
   channels: readonly CallcenterChannel[];
   pendingChanges: readonly SwitchboardChange[];
