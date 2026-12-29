@@ -12,6 +12,7 @@ import { putBookingSource } from "@/lib/api/booking-sources";
 import {
   callRowValue,
   isJustEndedCall,
+  numberPendingShown,
   otherTodayOpen,
   pickBody,
   pickFromValue,
@@ -41,7 +42,7 @@ function CurrentText({ call }: { call: CurrentCall }) {
   const t = useTranslations("callcenter.bookingSource");
   const format = useFormatter();
   const parts = [
-    formatPhone(call.number) ?? t("hiddenNumber"),
+    formatPhone(call.number) ?? (numberPendingShown(call) ? t("numberPending") : t("hiddenNumber")),
     ...(call.startedAt ? [format.dateTime(new Date(call.startedAt), "time")] : []),
     call.direction === "entrante" ? t("inbound") : t("outbound"),
   ];
@@ -152,10 +153,15 @@ export function BookingSourceDialog({
         className="space-y-2"
       >
         {shown.current && calls.current && (
-          <Choice value="current">
-            <span className="font-medium">{t(isJustEndedCall(calls.current) ? "justEnded" : "current")}</span>
-            <CurrentText call={calls.current} />
-          </Choice>
+          <div className="space-y-1">
+            <Choice value="current">
+              <span className="font-medium">{t(isJustEndedCall(calls.current) ? "justEnded" : "current")}</span>
+              <CurrentText call={calls.current} />
+            </Choice>
+            {numberPendingShown(calls.current) && (
+              <p className="px-4 text-xs text-muted-foreground">{t("numberPendingHint")}</p>
+            )}
+          </div>
         )}
         {shown.lastReceived && calls.lastReceived && (
           <Choice value="last_received">

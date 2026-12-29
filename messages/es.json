@@ -9359,6 +9359,8 @@
       "inbound": "Entrante",
       "outbound": "Saliente",
       "hiddenNumber": "Número oculto",
+      "numberPending": "Número pendiente",
+      "numberPendingHint": "El número aparece al terminar de registrarse la llamada; puedes elegirla igual.",
       "patientNumber": "del paciente",
       "missingChoice": "la llamada",
       "missingCall": "cuál llamada de hoy",

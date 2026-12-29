@@ -28,6 +28,11 @@ export type CurrentCall = {
    *  has not arrived yet (BE §4.1.1, up to `bookingWindowMinutes`) — the modal then calls it «the
    *  call I just ended» instead of «in progress», though it is picked the same way. */
   endedAt: string | null;
+  /** True for an outbound call whose dialed number the switchboard hasn't reported yet (BE PR #999,
+   *  cmr-be/docs/specs/callcenter-saliente-en-vivo.md): `number` is null and `direction` is
+   *  `"saliente"`, but unlike a withheld inbound number this one arrives ~90s later with the call
+   *  record — the modal reads «número pendiente» instead of «número oculto», not a dead end. */
+  numberPending?: boolean;
 };
 
 export type MyCallsToday = {
@@ -69,6 +74,12 @@ export function bookingSourceTargets(result: BookingResult): string[] {
  *  ended» instead of «in progress», everything else about the pick stays the same. */
 export function isJustEndedCall(call: CurrentCall): boolean {
   return call.endedAt !== null;
+}
+
+/** Whether to read the missing number as «número pendiente» (BE PR #999) rather than «número oculto»:
+ *  only for an outbound call still waiting on its call record, never for a withheld inbound number. */
+export function numberPendingShown(call: Pick<CurrentCall, "number" | "numberPending">): boolean {
+  return call.number === null && !!call.numberPending;
 }
 
 /**

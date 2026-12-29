@@ -9359,6 +9359,8 @@
       "inbound": "Inbound",
       "outbound": "Outbound",
       "hiddenNumber": "Hidden number",
+      "numberPending": "Number pending",
+      "numberPendingHint": "The number shows once the call record arrives; you can pick it anyway.",
       "patientNumber": "patient’s",
       "missingChoice": "the call",
       "missingCall": "which call from today",

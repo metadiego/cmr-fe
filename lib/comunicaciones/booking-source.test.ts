@@ -6,6 +6,7 @@ import {
   bookingSourceTargets,
   callRowValue,
   isJustEndedCall,
+  numberPendingShown,
   otherTodayOpen,
   pickBody,
   pickFromValue,
@@ -89,6 +90,20 @@ test("isJustEndedCall: a live call (endedAt null) is not just-ended", () => {
 
 test("isJustEndedCall: a call with an endedAt timestamp is just-ended", () => {
   assert.equal(isJustEndedCall({ ...live, endedAt: "2026-12-28T15:05:00Z" }), true);
+});
+
+test("numberPendingShown: an outbound call with no number yet and numberPending reads as pending (cmr-be #999)", () => {
+  const outbound: CurrentCall = { ...live, number: null, direction: "saliente", numberPending: true };
+  assert.equal(numberPendingShown(outbound), true);
+});
+
+test("numberPendingShown: a withheld inbound number is NOT read as pending, even with the flag unset", () => {
+  const inbound: CurrentCall = { ...live, number: null, direction: "entrante" };
+  assert.equal(numberPendingShown(inbound), false);
+});
+
+test("numberPendingShown: a known number is never read as pending, flag or not", () => {
+  assert.equal(numberPendingShown({ ...live, numberPending: true }), false);
 });
 
 test("bookingSourceTargets: without a patient id there is nothing to ask", () => {
