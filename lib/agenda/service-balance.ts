@@ -18,20 +18,22 @@ type Translate = (key: string, values?: Record<string, number>) => string
 
 export type ServiceBalanceParts = { purchased: number; used: number; booked: number; toBook: number }
 
-// bookable-services sends purchased/used beside bought/booked/bookable. Its `bought` is what is still
-// PENDING, not the purchase: taking it for the purchase read «Quedan 7 de 7» with 12 bought (front desk
-// report, 29-dec-2026). Without purchased/used (a BE older than that date) the parts are derived from
-// the other three. Every booking screen shares this, so they show the same label (owner, 30-nov-2026).
+// The parts of a bookable-services row. `bought` is the old name of `pending` (what is LEFT): taking it
+// for the purchase read «Quedan 7 de 7» with 12 purchased (front desk report, 29-dec-2026). It is read
+// only when the BE is older than that date and sends no purchased/used/pending. Every booking screen
+// shares this, so they show the same label (owner, 30-nov-2026).
 export function bookableBalanceParts(b: {
-  bought: number
   booked: number
   bookable: number
   purchased?: number
   used?: number
+  pending?: number
+  bought?: number
 }): ServiceBalanceParts {
+  const pending = b.pending ?? b.bought ?? b.booked + b.bookable
   return {
-    purchased: b.purchased ?? b.bought,
-    used: b.used ?? Math.max(0, b.bought - b.booked - b.bookable),
+    purchased: b.purchased ?? pending,
+    used: b.used ?? Math.max(0, pending - b.booked - b.bookable),
     booked: b.booked,
     toBook: b.bookable,
   }

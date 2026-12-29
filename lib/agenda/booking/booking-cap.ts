@@ -1,7 +1,7 @@
 import { MAX_SESSIONS } from "./series-booking.ts";
 
 // The patient's bookable balance as a limit on the service booking form (spec
-// 2026-11-23-appointments-booking-upgrades §4): bookable = bought − attended − already booked, from
+// 2026-11-23-appointments-booking-upgrades §4): bookable = purchased − used − already booked, from
 // packages of any center. The form never books more rows than that, and with nothing left it does not
 // book at all (billing message). Rows of one form share the service's one balance: never summed.
 

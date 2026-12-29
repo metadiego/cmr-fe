@@ -65,13 +65,18 @@ test("bookableBalanceParts: used never negative even if the source numbers are i
 })
 
 test("bookableBalanceParts: purchased and used from the BE win (7 left of 12, not of 7)", () => {
-  const parts = bookableBalanceParts({ purchased: 12, used: 5, bought: 7, booked: 6, bookable: 1 })
+  const parts = bookableBalanceParts({ purchased: 12, used: 5, pending: 7, booked: 6, bookable: 1 })
   assert.deepEqual(parts, { purchased: 12, used: 5, booked: 6, toBook: 1 })
   assert.equal(leftCount(parts), 7)
 })
 
+test("bookableBalanceParts: the same with or without the deprecated bought", () => {
+  const row = { purchased: 12, used: 5, pending: 7, booked: 6, bookable: 1 }
+  assert.deepEqual(bookableBalanceParts({ ...row, bought: 7 }), bookableBalanceParts(row))
+})
+
 test("bookableBalanceParts: more booked than pending still leaves what is pending", () => {
-  assert.equal(leftCount(bookableBalanceParts({ purchased: 12, used: 10, bought: 2, booked: 3, bookable: 0 })), 2)
+  assert.equal(leftCount(bookableBalanceParts({ purchased: 12, used: 10, pending: 2, booked: 3, bookable: 0 })), 2)
 })
 
 const t = (key: string, values?: Record<string, number>) =>

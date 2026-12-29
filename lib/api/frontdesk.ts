@@ -160,8 +160,10 @@ export interface BookableService {
   /** Sessions bought, and used up, in the packages with some pending; absent from a BE before 29-dec-2026. */
   purchased?: number;
   used?: number;
-  /** What is still pending (purchased − used), not what was purchased. */
-  bought: number;
+  /** What is left: purchased − used. */
+  pending?: number;
+  /** @deprecated The old name of `pending`; the BE drops it once no screen reads it. */
+  bought?: number;
   booked: number;
   bookable: number;
   /** `centerName` is null when the BE cannot name the package's center. */

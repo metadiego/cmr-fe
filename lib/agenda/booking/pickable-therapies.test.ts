@@ -11,8 +11,8 @@ const services = [
   { id: "pemf", name: "PEMF", sortOrder: 4 },
 ];
 const row = (serviceId: string, purchased: number, used: number, booked: number): BookableService => {
-  const bought = purchased - used;
-  return { serviceId, purchased, used, bought, booked, bookable: Math.max(0, bought - booked), sources: [] };
+  const pending = purchased - used;
+  return { serviceId, purchased, used, pending, booked, bookable: Math.max(0, pending - booked), sources: [] };
 };
 // Front desk report, 29-dec-2026: only hyperbaric was listed, as "7 of 7".
 const balance = new Map([row("laser", 12, 6, 6), row("hbo", 12, 5, 6), row("iv", 12, 7, 5)].map((r) => [r.serviceId, r]));
