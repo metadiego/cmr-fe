@@ -4,7 +4,7 @@ import * as React from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Cancel01Icon, PencilEdit01Icon, PrinterIcon } from "@hugeicons/core-free-icons";
+import { CalendarCheckIn01Icon, Cancel01Icon, PencilEdit01Icon, PrinterIcon } from "@hugeicons/core-free-icons";
 
 import { CancelAppointmentDialog } from "@/components/appointments-booking/cancel-appointment-dialog";
 import { useDayLabel } from "@/components/appointments-booking/series-rows";
@@ -123,14 +123,19 @@ export function PatientBookedList({
   if (data.upcoming.length === 0 && data.failed.length === 0 && !editing && !cancelling) return null;
 
   return (
-    <section className="flex flex-col gap-2" aria-label={t("bookedTitle")}>
+    <section className="flex flex-col gap-3 rounded-xl bg-muted/40 p-4 dark:bg-muted/20" aria-label={t("bookedTitle")}>
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-xs font-medium text-muted-foreground">
+        <h3 className="flex items-center gap-2 text-sm font-semibold">
+          <HugeiconsIcon icon={CalendarCheckIn01Icon} className="size-[18px] text-success-foreground" />
           {t("bookedTitle")}
-          {data.upcoming.length > 0 && <span className="tabular-nums"> · {data.upcoming.length}</span>}
+          {data.upcoming.length > 0 && (
+            <span className="rounded-full bg-success px-2 py-0.5 text-xs font-medium text-success-foreground tabular-nums">
+              {data.upcoming.length}
+            </span>
+          )}
         </h3>
         {data.upcoming.length > 0 && (
-          <Button type="button" size="xs" variant="ghost" onClick={printUpcoming}>
+          <Button type="button" size="xs" variant="outline" onClick={printUpcoming}>
             <HugeiconsIcon icon={PrinterIcon} className="size-3.5" />
             {t("printAppointments")}
           </Button>

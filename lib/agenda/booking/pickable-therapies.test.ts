@@ -45,3 +45,12 @@ test("pickableTherapies: minutes only for a planned leg, per area when charged p
   assert.deepEqual([by.get("hbo")?.perArea, by.get("hbo")?.minutes], [false, 60]);
   assert.equal(by.get("iv")?.minutes, null);
 });
+
+test("pickableTherapies: the areas the visit was planned with, only when charged per area", () => {
+  const legs = [
+    { serviceId: "laser", areas: 3, minutes: 45 },
+    { serviceId: "hbo", areas: 1, minutes: 60 },
+  ];
+  const by = new Map(pickableTherapies(services, balance, new Set(["laser", "iv"]), legs).map((x) => [x.id, x.plannedAreas]));
+  assert.deepEqual([by.get("laser"), by.get("hbo"), by.get("iv")], [3, null, null]);
+});

@@ -19,6 +19,8 @@ export interface PickableTherapy {
   balance: ServiceBalanceParts | null;
   /** Charged per area (the laser): a therapy in the visit shows the areas stepper. */
   perArea: boolean;
+  /** The body areas the visit is planned with; null when not charged per area or not planned yet. */
+  plannedAreas: number | null;
   /** Per visit, or per area when `perArea`; null = not known yet (the BE plans it once in the visit). */
   minutes: number | null;
 }
@@ -46,6 +48,7 @@ export function pickableTherapies(
       allBooked: isAllBooked(row),
       balance: bookableBalanceParts(row),
       perArea,
+      plannedAreas: perArea && leg && leg.areas > 0 ? leg.areas : null,
       minutes,
     });
   }

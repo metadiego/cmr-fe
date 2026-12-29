@@ -53,3 +53,10 @@ tampoco, en dos columnas. Solo blanco y negro. El teléfono del centro sale con 
 Cada fecha es su tarjeta: arriba el día, la hora y su estado; debajo una fila por terapia con su horario en una
 línea, el nombre, sus notas en renglón propio y los minutos. Nada se corta con puntos suspensivos. Con una sola
 fecha no se repite «Todas libres» (la tarjeta ya dice «libre») ni sale el número.
+
+## Lo agendado y lo nuevo, separados; las áreas, con nombre (dueño, 29-dic-2026)
+
+«Ya agendadas» es un bloque propio con fondo, icono y cuántas hay; debajo empieza el paso 2, «Agendar nuevas citas».
+En la visita, el número de una terapia por área lleva su rótulo, «Áreas del cuerpo», y los minutos dicen el total
+(«10 min por área · 20 min en total»): junto a «Quedan 6 de 12» se leía como sesiones. Sin tocarlo muestra las áreas
+con las que el BE planeó la visita.

@@ -121,10 +121,10 @@ export function TherapyVisitPanel({
   );
 }
 
-/** «1 · La visita» / «2 · Las fechas»: what each side of the form is for. */
+/** «1 · La visita» / «2 · Agendar nuevas citas»: what each side of the form is for. */
 export function StepLabel({ n, children }: { n: number; children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+    <p className="flex items-center gap-2 text-sm font-semibold">
       <span className="grid size-[18px] place-items-center rounded-full bg-foreground text-[10px] tracking-normal text-background">
         {n}
       </span>
