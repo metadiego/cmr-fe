@@ -7,6 +7,8 @@ import {
   isValidLagAlertMinutes,
   isValidMinCallsForRate,
   isValidBookingWindowMinutes,
+  isValidQuickHangupSeconds,
+  isValidRepeatHangupMin,
   alertCenterChoice,
   alertCenterFromChoice,
   NO_ALERT_CENTER,
@@ -94,4 +96,31 @@ test("isValidBookingWindowMinutes: outside the range, or not a whole minute, is 
   assert.equal(isValidBookingWindowMinutes(121), false);
   assert.equal(isValidBookingWindowMinutes(2.5), false);
   assert.equal(isValidBookingWindowMinutes(NaN), false);
+});
+
+// cmr-be PR #995: `quickHangupSeconds` 0..60 whole seconds, default 5.
+test("isValidQuickHangupSeconds: within 0-60 whole seconds", () => {
+  assert.equal(isValidQuickHangupSeconds(0), true);
+  assert.equal(isValidQuickHangupSeconds(5), true);
+  assert.equal(isValidQuickHangupSeconds(60), true);
+});
+
+test("isValidQuickHangupSeconds: outside the range, or not a whole second, is invalid", () => {
+  assert.equal(isValidQuickHangupSeconds(-1), false);
+  assert.equal(isValidQuickHangupSeconds(61), false);
+  assert.equal(isValidQuickHangupSeconds(5.5), false);
+  assert.equal(isValidQuickHangupSeconds(NaN), false);
+});
+
+// cmr-be PR #995: `repeatHangupMin` 2..20 whole repeats, default 2.
+test("isValidRepeatHangupMin: within 2-20 whole repeats", () => {
+  assert.equal(isValidRepeatHangupMin(2), true);
+  assert.equal(isValidRepeatHangupMin(20), true);
+});
+
+test("isValidRepeatHangupMin: outside the range, or not a whole repeat, is invalid", () => {
+  assert.equal(isValidRepeatHangupMin(1), false);
+  assert.equal(isValidRepeatHangupMin(21), false);
+  assert.equal(isValidRepeatHangupMin(2.5), false);
+  assert.equal(isValidRepeatHangupMin(NaN), false);
 });

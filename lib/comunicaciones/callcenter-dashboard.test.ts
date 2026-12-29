@@ -16,12 +16,14 @@ import { resolveRange,
   formatRatePercent,
   funnelRangeIncludesBacklogDay,
   funnelStepPercent,
+  hangupBadgeVariant,
   isLiveRowStale,
   lineLabel,
   missedAssignedBadgeCount,
   pbxParam,
   quickRange,
   rangeDays,
+  sortHangupFirst,
   supervisionSummaryValues,
   undoneEventIds,
 } from "./callcenter-dashboard.ts";
@@ -352,6 +354,26 @@ test("funnelRangeIncludesBacklogDay: a range spanning 14-dic is flagged", () => 
 test("funnelRangeIncludesBacklogDay: a range before or after 14-dic is not flagged", () => {
   assert.equal(funnelRangeIncludesBacklogDay("2026-12-10", "2026-12-13"), false);
   assert.equal(funnelRangeIncludesBacklogDay("2026-12-15", "2026-12-20"), false);
+});
+
+test("hangupBadgeVariant: repeat is destructive, a single quick hangup is outline, anything else is no badge", () => {
+  assert.equal(hangupBadgeVariant("repeat_quick_hangup"), "destructive");
+  assert.equal(hangupBadgeVariant("quick_hangup"), "outline");
+  assert.equal(hangupBadgeVariant(null), null);
+  assert.equal(hangupBadgeVariant(undefined), null);
+});
+
+test("sortHangupFirst: repeat-hangup rows move to the top, order otherwise unchanged", () => {
+  const items = [
+    { id: "a", hangupPattern: null },
+    { id: "b", hangupPattern: "repeat_quick_hangup" as const },
+    { id: "c", hangupPattern: "quick_hangup" as const },
+    { id: "d", hangupPattern: "repeat_quick_hangup" as const },
+  ];
+  assert.deepEqual(
+    sortHangupFirst(items).map((i) => i.id),
+    ["b", "d", "a", "c"],
+  );
 });
 
 test("resolveRange: presets resolve against now, custom keeps the typed days", () => {

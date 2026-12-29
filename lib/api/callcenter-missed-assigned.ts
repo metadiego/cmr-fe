@@ -4,6 +4,7 @@
 // ahead-of-`gen:api` status as the rest of lib/api/callcenter.ts.
 
 import { apiFetch } from "./client";
+import type { HangupPattern } from "@/lib/comunicaciones/callcenter-dashboard";
 
 // cmr-be #900, handoff-callcenter-perdidas-asignadas.md: a superset of "Por recuperar" (#898) — every
 // missed/not-booked number is ASSIGNED to one operator, so two people never work the same lead. The
@@ -65,6 +66,9 @@ export type MissedAssignedItem = {
    *  any kind (including a manual close or a booking). */
   claim: MissedAssignedClaim | null;
   note: string | null;
+  /** "Colgó enseguida" (cmr-be PR #995) — how many of this number's attempts were quick hang-ups. */
+  quickHangups: number;
+  hangupPattern: HangupPattern | null;
 };
 
 export type MissedAssignedByOperator = {

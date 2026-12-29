@@ -21,6 +21,8 @@ import {
   isValidLagAlertMinutes,
   isValidMinCallsForRate,
   isValidBookingWindowMinutes,
+  isValidQuickHangupSeconds,
+  isValidRepeatHangupMin,
   alertCenterChoice,
   alertCenterFromChoice,
   NO_ALERT_CENTER,
@@ -34,6 +36,7 @@ import { useResource } from "@/hooks/use-resource"
 import { ConfigGuard } from "@/components/configuracion/config-guard"
 import { CallcenterMissedDistributionPanel } from "@/components/comunicaciones/callcenter/callcenter-missed-distribution-panel"
 import { AssistantReportSettingsPanel } from "@/components/comunicaciones/callcenter/assistant-report-settings"
+import { CallcenterHangupSettingsFields } from "@/components/comunicaciones/callcenter/callcenter-hangup-settings-fields"
 import { AppointmentTypesPanel } from "@/components/configuracion/appointment-types-panel"
 import {
   Panel,
@@ -348,6 +351,12 @@ function SettingsForm({
   const [bookingWindowMinutes, setBookingWindowMinutes] = React.useState(
     String(settings.bookingWindowMinutes)
   )
+  const [quickHangupSeconds, setQuickHangupSeconds] = React.useState(
+    String(settings.quickHangupSeconds)
+  )
+  const [repeatHangupMin, setRepeatHangupMin] = React.useState(
+    String(settings.repeatHangupMin)
+  )
 
   function toggleDay(d: number) {
     setDays((ds) =>
@@ -360,6 +369,8 @@ function SettingsForm({
   const lagN = Number(lagAlertMinutes)
   const minCallsN = Number(minCallsForRate)
   const bookingWindowN = Number(bookingWindowMinutes)
+  const quickHangupSecondsN = Number(quickHangupSeconds)
+  const repeatHangupMinN = Number(repeatHangupMin)
   const missing = missingFields([
     [t("hours"), days.length > 0],
     [t("timeZone"), !!timeZone.trim()],
@@ -368,6 +379,8 @@ function SettingsForm({
   const invalidLag = !isValidLagAlertMinutes(lagN)
   const invalidMinCalls = !isValidMinCallsForRate(minCallsN)
   const invalidBookingWindow = !isValidBookingWindowMinutes(bookingWindowN)
+  const invalidQuickHangupSeconds = !isValidQuickHangupSeconds(quickHangupSecondsN)
+  const invalidRepeatHangupMin = !isValidRepeatHangupMin(repeatHangupMinN)
   const reason = invalidRange
     ? t("rangeInvalid")
     : invalidLag
@@ -376,9 +389,18 @@ function SettingsForm({
         ? t("minCallsForRateInvalid")
         : invalidBookingWindow
           ? t("bookingWindowMinutesInvalid")
-          : null
+          : invalidQuickHangupSeconds
+            ? t("quickHangupSecondsInvalid")
+            : invalidRepeatHangupMin
+              ? t("repeatHangupMinInvalid")
+              : null
   const blocked =
-    invalidRange || invalidLag || invalidMinCalls || invalidBookingWindow
+    invalidRange ||
+    invalidLag ||
+    invalidMinCalls ||
+    invalidBookingWindow ||
+    invalidQuickHangupSeconds ||
+    invalidRepeatHangupMin
 
   // A saved alert center the person cannot see (not one of theirs) stays selectable as itself, so
   // saving the other fields never changes who gets the alert behind their back.
@@ -399,6 +421,8 @@ function SettingsForm({
         timeZone: timeZone.trim(),
         alertCenterId: alertCenterFromChoice(alertChoice),
         bookingWindowMinutes: bookingWindowN,
+        quickHangupSeconds: quickHangupSecondsN,
+        repeatHangupMin: repeatHangupMinN,
       })
     },
     { successMessage: t("settingsSaved"), onSuccess: onSaved }
@@ -519,6 +543,15 @@ function SettingsForm({
           onChange={(e) => setBookingWindowMinutes(e.target.value)}
         />
       </Field>
+
+      <CallcenterHangupSettingsFields
+        quickHangupSeconds={quickHangupSeconds}
+        onQuickHangupSeconds={setQuickHangupSeconds}
+        invalidQuickHangupSeconds={invalidQuickHangupSeconds}
+        repeatHangupMin={repeatHangupMin}
+        onRepeatHangupMin={setRepeatHangupMin}
+        invalidRepeatHangupMin={invalidRepeatHangupMin}
+      />
 
       <Field
         label={t("timeZone")}

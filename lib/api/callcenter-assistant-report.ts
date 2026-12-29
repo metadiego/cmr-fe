@@ -10,6 +10,8 @@
 // JSON examples, same as the rest of this file.
 
 import { apiFetch } from "./client";
+import type { MissedRecoveryStatus } from "./callcenter";
+import type { HangupPattern } from "@/lib/comunicaciones/callcenter-dashboard";
 
 export type AssistantReportCalledBack = {
   extension: string;
@@ -75,6 +77,8 @@ export type AssistantReportCall = {
   calledBack: AssistantReportCalledBack | null;
   /** null = not evaluated yet (cmr-be "evaluate each Marypili call"). */
   evaluation: AssistantCallEvaluation | null;
+  /** "Llama y cuelga" (cmr-be PR #995) — this caller's number has the repeat quick-hangup pattern. */
+  repeatCaller: boolean;
 };
 
 export type AssistantReportTotals = {
@@ -95,6 +99,29 @@ export type AssistantReportTotals = {
   };
   /** 0..1, null when there isn't enough data to show a rate. */
   noAnswerShare: number | null;
+  /** "Llama y cuelga" (cmr-be PR #995) — how many distinct callers hit the repeat pattern that day. */
+  repeatHangupCallers: number;
+};
+
+/** One "Llamaron y colgaron enseguida" caller for the day (cmr-be PR #995). */
+export type AssistantReportHangupCaller = {
+  number: string;
+  attempts: number;
+  quickHangups: number;
+  hangupPattern: HangupPattern | null;
+  labelKey: string | null;
+  patientName: string | null;
+  patientRecord: string | null;
+  lastAt: string;
+  status: MissedRecoveryStatus;
+};
+
+/** cmr-be PR #995 — `callers` arrives with `repeat_quick_hangup` rows already first. */
+export type AssistantReportHangups = {
+  attempts: number;
+  numbers: number;
+  repeatNumbers: number;
+  callers: AssistantReportHangupCaller[];
 };
 
 /** One topic the day's callers asked about in aggregate, for the "Temas preguntados" bars. */
@@ -156,6 +183,8 @@ export type AssistantDailyReport = {
   totals: AssistantReportTotals;
   calls: AssistantReportCall[];
   evaluation: AssistantReportDayEvaluation | null;
+  /** "Llamaron y colgaron enseguida" (cmr-be PR #995) — always present, even with zero callers. */
+  hangups: AssistantReportHangups;
 };
 
 export function getAssistantDailyReport(day?: string, centerIds?: readonly string[]): Promise<AssistantDailyReport> {

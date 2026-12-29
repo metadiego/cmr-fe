@@ -10,6 +10,7 @@
 import { apiFetch, apiFetchPaged } from "./client";
 import type { Paginated } from "./types";
 import { callFromApi } from "@/lib/comunicaciones/call-row";
+import type { HangupPattern } from "@/lib/comunicaciones/callcenter-dashboard";
 
 export type CallDirection = "entrante" | "saliente" | "interna" | "facebook" | "marypili";
 export type CallStatus = "desconocido" | "perdida" | "fallida" | "contestada" | "ocupada";
@@ -217,6 +218,12 @@ export type CallcenterSettings = {
   alertCenterId: string | null;
   /** Minutes after a call within which the caller's new appointment counts as booked by it, 1..120, default 10. */
   bookingWindowMinutes: number;
+  /** "Colgó enseguida" (cmr-be PR #995) — a call shorter than this is a quick hang-up, 0..60, default 5.
+   *  Distinct from `assistantDailyReport.quickHangupSeconds`, which only feeds the report email. */
+  quickHangupSeconds: number;
+  /** "Llama y cuelga" (cmr-be PR #995) — this many quick hang-ups in a row from the same number flags
+   *  the repeat pattern, 2..20, default 2. */
+  repeatHangupMin: number;
   /** Marypili's daily call-report email (cmr-be #986) — off by default. */
   assistantDailyReport: {
     enabled: boolean;
@@ -245,6 +252,8 @@ export type CallcenterSettingsPayload = Partial<
     | "minCallsForRate"
     | "alertCenterId"
     | "bookingWindowMinutes"
+    | "quickHangupSeconds"
+    | "repeatHangupMin"
     | "assistantDailyReport"
   >
 >;
@@ -348,6 +357,9 @@ export type MissedRecoveryItem = {
   status: MissedRecoveryStatus;
   contact: MissedRecoveryContact | null;
   lastAttempt: MissedRecoveryAttempt | null;
+  /** "Colgó enseguida" (cmr-be PR #995) — how many of this number's attempts were quick hang-ups. */
+  quickHangups: number;
+  hangupPattern: HangupPattern | null;
 };
 
 export type MissedRecoveryReport = {
@@ -357,6 +369,9 @@ export type MissedRecoveryReport = {
   pending: number;
   resolved: number;
   withoutNumber: number;
+  /** cmr-be PR #995 — counts for the two summary chips, same `items` list underneath. */
+  quickHangupNumbers: number;
+  repeatHangupNumbers: number;
   items: MissedRecoveryItem[];
 };
 

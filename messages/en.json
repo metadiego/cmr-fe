@@ -8781,6 +8781,12 @@
       "transfer": "Transfer"
     },
     "sectionRecovery": "To recover",
+    "hangup": {
+      "quick_hangup": "Hung up right away",
+      "repeat_quick_hangup": "Calls and hangs up",
+      "repeat_quick_hangup_count": "Calls and hangs up ({count})",
+      "sortFirst": "Hangs up first"
+    },
     "recovery": {
       "title": "To recover",
       "pending": "Pending",
@@ -8798,7 +8804,9 @@
       "attemptedBy": "{staff} tried at {time}",
       "gotThroughBy": "Called back on their own · {staff} answered {time}",
       "calledBackBy": "Returned by {staff} {time}",
-      "callbackConfirmBody": "You're about to call {number}."
+      "callbackConfirmBody": "You're about to call {number}.",
+      "quickHangups": "Hung up right away",
+      "repeatHangups": "Calls and hangs up"
     },
     "missed": {
       "button": "Assigned missed calls",
@@ -8883,7 +8891,9 @@
         "booked": "Booked",
         "first_call": "To the first call",
         "backlog_hint": "On 14-Dec the 30-day backlog was assigned at once."
-      }
+      },
+      "quickHangups": "Hung up right away",
+      "repeatHangups": "Calls and hangs up"
     },
     "doNotCall": {
       "title": "Do not call",
@@ -9023,6 +9033,7 @@
       "kpiBooked": "Booked",
       "kpiTransferred": "Transferred",
       "kpiQuickHangups": "Quick hang-ups",
+      "kpiRepeatHangupCallers": "Calls and hangs up",
       "kpiCalledBack": "Called back",
       "kpiNoAnswerShare": "% unanswered during office hours",
       "timeZoneNote": "{timeZone} time",
@@ -9039,6 +9050,9 @@
       "colResult": "Result",
       "colSummary": "Summary",
       "colCalledBack": "Called back",
+      "colAttempts": "Attempts",
+      "hangupsTitle": "Called and hung up right away",
+      "hangupsEmpty": "No one hung up right away that day.",
       "calledBackAfter": "{name}, {duration} later",
       "seeMore": "See more",
       "whatCallerSaid": "What the caller said",
@@ -9415,6 +9429,12 @@
     "bookingWindowMinutes": "Appointment booked by the call if created within (min)",
     "bookingWindowMinutesHint": "Between 1 and 120 minutes after the call.",
     "bookingWindowMinutesInvalid": "Enter a whole number between 1 and 120.",
+    "quickHangupSeconds": "Max seconds for \"hung up right away\"",
+    "quickHangupSecondsHint": "Between 0 and 60 seconds.",
+    "quickHangupSecondsInvalid": "Enter a whole number between 0 and 60.",
+    "repeatHangupMin": "Times for \"calls and hangs up\"",
+    "repeatHangupMinHint": "Between 2 and 20 times.",
+    "repeatHangupMinInvalid": "Enter a whole number between 2 and 20.",
     "pbxOptional": "Central (optional)",
     "pbxHint": "ucm-bayamon, 3cx, or vapi-marypili.",
     "defaultForPbx": "Default line for this central",

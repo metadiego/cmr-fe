@@ -10,7 +10,14 @@ import {
   type MissedAssignedItem,
   type MissedAssignedSummary,
 } from "@/lib/api/callcenter-missed-assigned";
-import { formatCallTimestamp, formatLineNumber, lineLabel, quickRange, resolveRange } from "@/lib/comunicaciones/callcenter-dashboard";
+import {
+  formatCallTimestamp,
+  formatLineNumber,
+  lineLabel,
+  quickRange,
+  resolveRange,
+  sortHangupFirst,
+} from "@/lib/comunicaciones/callcenter-dashboard";
 import { useResource } from "@/hooks/use-resource";
 import { DataTable, type Column } from "@/components/kit/data-table";
 import { Badge } from "@/components/ui/badge";
@@ -18,6 +25,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tooltip } from "@/components/ui/tooltip";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MissedAssignedRowActions } from "./callcenter-missed-assigned-actions";
+import { HangupBadge } from "./hangup-badge";
 import { CallcenterMissedAssignedFunnel } from "./callcenter-missed-assigned-funnel";
 import { CallcenterConsultationBookings } from "./callcenter-consultation-bookings";
 import { CallcenterRangePicker, type CallcenterRangeKind } from "./callcenter-range-picker";
@@ -58,6 +66,7 @@ export function CallcenterMissedAssignedPanel({
   const tRoot = useTranslations();
   const locale = useLocale() === "en" ? "en" : "es";
   const [onlyPending, setOnlyPending] = React.useState(true);
+  const [hangupFirst, setHangupFirst] = React.useState(false);
   const [assignee, setAssignee] = React.useState<string>(canAssign ? ALL_ASSIGNEE : "me");
 
   const [rangeKind, setRangeKind] = React.useState<CallcenterRangeKind>("today");
@@ -80,7 +89,10 @@ export function CallcenterMissedAssignedPanel({
     () => getMissedAssigned({ status: onlyPending ? "pending" : "all", assignee: effectiveAssignee, from, to }, null),
     [key],
   );
-  const rowsState = state.kind === "ok" ? ({ kind: "ok" as const, data: state.data.items }) : state;
+  const rowsState =
+    state.kind === "ok"
+      ? { kind: "ok" as const, data: hangupFirst ? sortHangupFirst(state.data.items) : state.data.items }
+      : state;
 
   function onRowDone() {
     refresh();
@@ -121,7 +133,16 @@ export function CallcenterMissedAssignedPanel({
   }
 
   const columns: Column<MissedAssignedItem>[] = [
-    { key: "number", header: t("recovery.colNumber"), cell: (i) => formatLineNumber(i.number) },
+    {
+      key: "number",
+      header: t("recovery.colNumber"),
+      cell: (i) => (
+        <>
+          <span className="block">{formatLineNumber(i.number)}</span>
+          {i.hangupPattern && <HangupBadge pattern={i.hangupPattern} count={i.quickHangups} />}
+        </>
+      ),
+    },
     {
       key: "lastAt",
       header: t("recovery.colLastAttempt"),
@@ -268,10 +289,16 @@ export function CallcenterMissedAssignedPanel({
       )}
 
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <label className="flex items-center gap-2 text-sm">
-          <Switch checked={!onlyPending} onCheckedChange={(v) => setOnlyPending(!v)} aria-label={t("recovery.onlyPending")} />
-          {onlyPending ? t("recovery.onlyPending") : t("recovery.all")}
-        </label>
+        <div className="flex flex-wrap items-center gap-4">
+          <label className="flex items-center gap-2 text-sm">
+            <Switch checked={!onlyPending} onCheckedChange={(v) => setOnlyPending(!v)} aria-label={t("recovery.onlyPending")} />
+            {onlyPending ? t("recovery.onlyPending") : t("recovery.all")}
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <Switch checked={hangupFirst} onCheckedChange={setHangupFirst} aria-label={t("hangup.sortFirst")} />
+            {t("hangup.sortFirst")}
+          </label>
+        </div>
         {canAssign && (
           <Select value={assignee} onValueChange={setAssignee}>
             <SelectTrigger className="w-56" aria-label={t("missed.colAssignee")}><SelectValue /></SelectTrigger>

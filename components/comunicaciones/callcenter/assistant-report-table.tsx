@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { HangupBadge } from "./hangup-badge";
 
 // cmr-be PR #986, handoff-informe-diario-maripili.md: one row per call Marypili handled that day.
 // Extended by handoff-informe-marypili-evaluacion.md with the "Evaluación" column and its two quick
@@ -176,6 +177,7 @@ export function AssistantReportTable({
                     ) : c.patientName ? (
                       <div className="text-xs text-muted-foreground">{c.patientName}</div>
                     ) : null}
+                    {c.repeatCaller && <HangupBadge pattern="repeat_quick_hangup" />}
                   </Td>
                   <Td className="whitespace-nowrap">{lineLabel({ line: c.line, labelKey: channelLabelKey(c.channel, channelLabels) }, t.has, t)}</Td>
                   <Td><StatusBadge kind="assistantReportReason" value={c.reason} /></Td>

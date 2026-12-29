@@ -298,6 +298,32 @@ export function supervisionSummaryValues(total: SupervisionSummaryTotal): Record
   };
 }
 
+// "Colgó enseguida" / "Llama y cuelga" (cmr-be PR #995, handoff-colgaron-enseguida.md): shared by the
+// two missed-call lists AND the Marypili daily report, so all three render the exact same badge.
+
+export type HangupPattern = "quick_hangup" | "repeat_quick_hangup";
+
+/** `repeat_quick_hangup` is the pattern worth flagging red (someone keeps calling and hanging up); a
+ *  single quick hangup is informational only. `null`/`undefined` → no badge (caller renders nothing). */
+export function hangupBadgeVariant(pattern: HangupPattern | null | undefined): "destructive" | "outline" | null {
+  if (pattern === "repeat_quick_hangup") return "destructive";
+  if (pattern === "quick_hangup") return "outline";
+  return null;
+}
+
+/** Puts `repeat_quick_hangup` rows first (stable otherwise) — the "see these first" sort the handoff
+ *  asks for in both missed-call lists. */
+export function sortHangupFirst<T extends { hangupPattern?: HangupPattern | null }>(items: readonly T[]): T[] {
+  return items
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => {
+      const aFirst = a.item.hangupPattern === "repeat_quick_hangup" ? 0 : 1;
+      const bFirst = b.item.hangupPattern === "repeat_quick_hangup" ? 0 : 1;
+      return aFirst !== bFirst ? aFirst - bFirst : a.index - b.index;
+    })
+    .map(({ item }) => item);
+}
+
 const FUNNEL_BACKLOG_DAY = "2026-12-14";
 
 /** The funnel's fixed backlog notice (handoff: "El 14-dic se asignó de golpe el atraso de 30 días"):

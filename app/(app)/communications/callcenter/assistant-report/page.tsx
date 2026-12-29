@@ -21,6 +21,7 @@ import { ReportActions } from "@/components/reports/report-actions";
 import { cn } from "@/lib/utils";
 import { AssistantReportTable } from "@/components/comunicaciones/callcenter/assistant-report-table";
 import { AssistantReportEvaluation } from "@/components/comunicaciones/callcenter/assistant-report-evaluation";
+import { AssistantReportHangupsBlock } from "@/components/comunicaciones/callcenter/assistant-report-hangups";
 
 // "Marypili — informe diario" (cmr-be PR #986, handoff-informe-diario-maripili.md): the day's calls
 // Marypili answered, with a highlighted headline stat (`noAnswerShare`) the handoff itself calls out
@@ -105,9 +106,16 @@ export default function AssistantDailyReportPage() {
               <Stat label={t("kpiBooked")} value={data.totals.booked} tone="primary" />
               <Stat label={t("kpiTransferred")} value={data.totals.transferred} />
               <Stat label={t("kpiQuickHangups")} value={data.totals.quickHangups} tone={data.totals.quickHangups > 0 ? "danger" : undefined} />
+              <Stat
+                label={t("kpiRepeatHangupCallers")}
+                value={data.totals.repeatHangupCallers}
+                tone={data.totals.repeatHangupCallers > 0 ? "danger" : undefined}
+              />
               <Stat label={t("kpiCalledBack")} value={data.totals.calledBack} />
             </StatGrid>
           </div>
+
+          <AssistantReportHangupsBlock hangups={data.hangups} />
 
           <AssistantReportEvaluation
             evaluation={data.evaluation}

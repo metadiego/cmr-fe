@@ -44,6 +44,16 @@ export function isValidBookingWindowMinutes(n: number): boolean {
   return Number.isInteger(n) && n >= 1 && n <= 120;
 }
 
+// cmr-be PR #995 (handoff-colgaron-enseguida.md): "Colgó enseguida", 0..60 seconds, default 5.
+export function isValidQuickHangupSeconds(n: number): boolean {
+  return Number.isInteger(n) && n >= 0 && n <= 60;
+}
+
+// cmr-be PR #995: "Llama y cuelga", 2..20 repeats in a row, default 2.
+export function isValidRepeatHangupMin(n: number): boolean {
+  return Number.isInteger(n) && n >= 2 && n <= 20;
+}
+
 /**
  * «Who gets the "phone system silent" alert»: one center's staff, or nobody (`alertCenterId: null`).
  * A select cannot hold null or "", so «nobody» is this sentinel on screen and null on the wire.

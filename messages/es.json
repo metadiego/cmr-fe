@@ -8781,6 +8781,12 @@
       "transfer": "Transferencia"
     },
     "sectionRecovery": "Por recuperar",
+    "hangup": {
+      "quick_hangup": "Colgó enseguida",
+      "repeat_quick_hangup": "Llama y cuelga",
+      "repeat_quick_hangup_count": "Llama y cuelga ({count})",
+      "sortFirst": "Llama y cuelga primero"
+    },
     "recovery": {
       "title": "Por recuperar",
       "pending": "Pendiente",
@@ -8798,7 +8804,9 @@
       "attemptedBy": "Intentó {staff} a las {time}",
       "gotThroughBy": "Volvió a llamar · lo atendió {staff} {time}",
       "calledBackBy": "Devuelta por {staff} {time}",
-      "callbackConfirmBody": "Vas a llamar a {number}."
+      "callbackConfirmBody": "Vas a llamar a {number}.",
+      "quickHangups": "Colgaron enseguida",
+      "repeatHangups": "Llaman y cuelgan"
     },
     "missed": {
       "button": "Perdidas asignadas",
@@ -8883,7 +8891,9 @@
         "booked": "Con cita",
         "first_call": "Hasta la 1.ª llamada",
         "backlog_hint": "El 14-dic se asignó de golpe el atraso de 30 días."
-      }
+      },
+      "quickHangups": "Colgaron enseguida",
+      "repeatHangups": "Llaman y cuelgan"
     },
     "doNotCall": {
       "title": "No llamar",
@@ -9023,6 +9033,7 @@
       "kpiBooked": "Agendadas",
       "kpiTransferred": "Transferidas",
       "kpiQuickHangups": "Colgaron rápido",
+      "kpiRepeatHangupCallers": "Llaman y cuelgan",
       "kpiCalledBack": "Devueltas",
       "kpiNoAnswerShare": "% sin contestar en horario",
       "timeZoneNote": "Horario de {timeZone}",
@@ -9039,6 +9050,9 @@
       "colResult": "Resultado",
       "colSummary": "Resumen",
       "colCalledBack": "Devuelta",
+      "colAttempts": "Intentos",
+      "hangupsTitle": "Llamaron y colgaron enseguida",
+      "hangupsEmpty": "Nadie colgó enseguida ese día.",
       "calledBackAfter": "{name} a los {duration}",
       "seeMore": "Ver más",
       "whatCallerSaid": "Lo que dijo la persona",
@@ -9415,6 +9429,12 @@
     "bookingWindowMinutes": "Cita agendada por la llamada si se crea dentro de (min)",
     "bookingWindowMinutesHint": "Entre 1 y 120 minutos después de la llamada.",
     "bookingWindowMinutesInvalid": "Pon un número entero entre 1 y 120.",
+    "quickHangupSeconds": "Segundos máximos para \"colgó enseguida\"",
+    "quickHangupSecondsHint": "Entre 0 y 60 segundos.",
+    "quickHangupSecondsInvalid": "Pon un número entero entre 0 y 60.",
+    "repeatHangupMin": "Veces para \"llama y cuelga\"",
+    "repeatHangupMinHint": "Entre 2 y 20 veces.",
+    "repeatHangupMinInvalid": "Pon un número entero entre 2 y 20.",
     "pbxOptional": "Central (opcional)",
     "pbxHint": "ucm-bayamon, 3cx o vapi-marypili.",
     "defaultForPbx": "Línea por omisión de esta central",

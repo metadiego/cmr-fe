@@ -4,7 +4,7 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { getMissedRecovery, type MissedRecoveryItem } from "@/lib/api/callcenter";
-import { lineLabel, formatLineNumber, quickRange } from "@/lib/comunicaciones/callcenter-dashboard";
+import { lineLabel, formatLineNumber, quickRange, sortHangupFirst } from "@/lib/comunicaciones/callcenter-dashboard";
 import { useResource } from "@/hooks/use-resource";
 import { StatGrid, Stat } from "@/components/kit/panel";
 import { DataTable, type Column } from "@/components/kit/data-table";
@@ -12,6 +12,7 @@ import { DayStepper } from "@/components/kit/day-stepper";
 import { Switch } from "@/components/ui/switch";
 import { Tooltip } from "@/components/ui/tooltip";
 import { CallcenterRecoveryCallbackButton } from "./callcenter-recovery-callback-button";
+import { HangupBadge } from "./hangup-badge";
 
 function fmtTime(iso: string): string {
   return new Date(iso).toLocaleTimeString("es-PR", { hour: "2-digit", minute: "2-digit" });
@@ -34,13 +35,17 @@ export function CallcenterRecoveryPanel({ refreshKey }: { refreshKey: number }) 
   const today = React.useMemo(() => quickRange("today", new Date()).from, []);
   const [day, setDay] = React.useState(yesterday);
   const [onlyPending, setOnlyPending] = React.useState(true);
+  const [hangupFirst, setHangupFirst] = React.useState(false);
 
   const key = `${day}|${onlyPending}|${refreshKey}`;
   const { state, refresh } = useResource(
     () => getMissedRecovery(day, day, onlyPending ? "pending" : "all", null),
     [key],
   );
-  const rowsState = state.kind === "ok" ? ({ kind: "ok" as const, data: state.data.items }) : state;
+  const rowsState =
+    state.kind === "ok"
+      ? { kind: "ok" as const, data: hangupFirst ? sortHangupFirst(state.data.items) : state.data.items }
+      : state;
   const report = state.kind === "ok" ? state.data : null;
 
   function statusText(item: MissedRecoveryItem): string {
@@ -57,7 +62,16 @@ export function CallcenterRecoveryPanel({ refreshKey }: { refreshKey: number }) 
   }
 
   const columns: Column<MissedRecoveryItem>[] = [
-    { key: "number", header: t("recovery.colNumber"), cell: (i) => formatLineNumber(i.number) },
+    {
+      key: "number",
+      header: t("recovery.colNumber"),
+      cell: (i) => (
+        <>
+          <span className="block">{formatLineNumber(i.number)}</span>
+          {i.hangupPattern && <HangupBadge pattern={i.hangupPattern} count={i.quickHangups} />}
+        </>
+      ),
+    },
     {
       key: "lastAt",
       header: t("recovery.colLastAttempt"),
@@ -108,17 +122,27 @@ export function CallcenterRecoveryPanel({ refreshKey }: { refreshKey: number }) 
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <DayStepper date={day} today={today} onDate={setDay} />
-        <label className="flex items-center gap-2 text-sm">
-          <Switch checked={!onlyPending} onCheckedChange={(v) => setOnlyPending(!v)} aria-label={t("recovery.onlyPending")} />
-          {onlyPending ? t("recovery.onlyPending") : t("recovery.all")}
-        </label>
+        <div className="flex flex-wrap items-center gap-4">
+          <label className="flex items-center gap-2 text-sm">
+            <Switch checked={!onlyPending} onCheckedChange={(v) => setOnlyPending(!v)} aria-label={t("recovery.onlyPending")} />
+            {onlyPending ? t("recovery.onlyPending") : t("recovery.all")}
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <Switch checked={hangupFirst} onCheckedChange={setHangupFirst} aria-label={t("hangup.sortFirst")} />
+            {t("hangup.sortFirst")}
+          </label>
+        </div>
       </div>
 
       {report && (
-        <StatGrid variant="cards" cols={3}>
+        <StatGrid variant="cards" cols={5}>
           <Stat label={t("recovery.pending")} value={report.pending} tone={report.pending > 0 ? "danger" : undefined} />
           <Stat label={t("recovery.resolved")} value={report.resolved} tone="primary" />
           {report.withoutNumber > 0 && <Stat label={t("recovery.withoutNumber")} value={report.withoutNumber} />}
+          {report.quickHangupNumbers > 0 && <Stat label={t("recovery.quickHangups")} value={report.quickHangupNumbers} />}
+          {report.repeatHangupNumbers > 0 && (
+            <Stat label={t("recovery.repeatHangups")} value={report.repeatHangupNumbers} tone="danger" />
+          )}
         </StatGrid>
       )}
 
