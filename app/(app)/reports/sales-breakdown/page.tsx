@@ -6,6 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Download04Icon } from "@hugeicons/core-free-icons";
 
 import { getSalesBreakdown, type SalesBreakdown, type SalesBreakdownDimension } from "@/lib/api/statistics-analytics";
+import { cutConflicts } from "@/lib/reports/sales-cuts";
 import { dimensionLabel, formatDimensionValue } from "@/lib/reports/analytics-format";
 import { useResource } from "@/hooks/use-resource";
 import { useReportClinics } from "@/hooks/use-report-clinics";
@@ -27,10 +28,9 @@ function isoDay(d: Date) {
 const money = (v: number) => `$${new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(v ?? 0))}`;
 const nint = (v: number) => new Intl.NumberFormat("en-US").format(Number(v ?? 0));
 
-// Las que se pueden combinar entre sí (el corte principal de "cuánto se facturó"). Hora y Forma de
-// pago son lo COBRADO (pagos), no se combinan con Producto (el BE da 400 si se intenta).
+// Which ones cannot go together: cutConflicts (lib/reports/sales-cuts.ts).
 const DIMENSIONS: SalesBreakdownDimension[] = [
-  "clinic", "day", "month", "weekday", "hour", "doctor", "seller", "product", "patient", "source", "paymentMethod", "division",
+  "clinic", "day", "month", "weekday", "hour", "doctor", "seller", "product", "patient", "source", "paymentMethod", "division", "billingGroup",
 ];
 const TODAS = "__todas__";
 
@@ -57,7 +57,7 @@ export default function VentasAnaliticaPage() {
   function toggleDim(d: SalesBreakdownDimension) {
     setBy((prev) => {
       if (prev.includes(d)) return prev.filter((x) => x !== d);
-      if (prev.length >= 3) return prev;
+      if (prev.length >= 3 || cutConflicts(prev, d)) return prev;
       return [...prev, d];
     });
   }
@@ -72,7 +72,7 @@ export default function VentasAnaliticaPage() {
   );
   const data = state.kind === "ok" ? state.data : null;
   const rows = React.useMemo(() => data?.rows ?? [], [data]);
-  const showQuantity = by.includes("product");
+  const showQuantity = query.by.includes("product");
   const maxNet = React.useMemo(() => rows.reduce((m, r) => Math.max(m, Math.abs(r.net)), 0), [rows]);
 
   function exportarCsv() {
@@ -109,7 +109,7 @@ export default function VentasAnaliticaPage() {
         }
       />
 
-      <div className="flex flex-wrap items-end gap-3 rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)] p-4">
+      <div className="flex flex-wrap items-end gap-3 rounded-xl border bg-card shadow-xs p-4">
         <label className="flex flex-col gap-1.5">
           <span className="text-xs font-medium text-muted-foreground">{t("from")}</span>
           <DatePicker value={desde} onChange={setDesde} className="h-9 w-[160px]" />
@@ -135,15 +135,17 @@ export default function VentasAnaliticaPage() {
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)] p-4">
+      <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card shadow-xs p-4">
         <span className="text-xs font-medium text-muted-foreground">{t("cutBy")}</span>
         {DIMENSIONS.map((d) => (
           <button
             key={d}
             type="button"
             onClick={() => toggleDim(d)}
+            disabled={cutConflicts(by, d)}
+            title={cutConflicts(by, d) ? t("cutConflict") : undefined}
             className={cn(
-              "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+              "rounded-full border px-3 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40",
               by.includes(d) ? "border-primary bg-primary text-primary-foreground" : "border-foreground/15 text-muted-foreground hover:bg-muted",
             )}
           >
@@ -163,10 +165,10 @@ export default function VentasAnaliticaPage() {
           {data.truncated > 0 && (
             <p className="text-xs text-warning-foreground">{t("truncated", { n: data.truncated })}</p>
           )}
-          <div className="overflow-x-auto rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)]">
+          <div className="overflow-x-auto rounded-xl border bg-card shadow-xs">
             <table className="w-full text-sm">
-              <thead className="bg-muted/60">
-                <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
+              <thead>
+                <tr className="border-b text-left text-[13px] text-foreground">
                   {query.by.map((d) => <th key={d} className="px-3 py-2 font-semibold">{dimensionLabel(d, td)}</th>)}
                   <th className="px-3 py-2 text-right font-semibold">{t("col.invoices")}</th>
                   <th className="px-3 py-2 text-right font-semibold">{t("col.patients")}</th>

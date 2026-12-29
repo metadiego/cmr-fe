@@ -1,5 +1,7 @@
 import { apiFetch, oneCenterPath, tenantOf } from "./client";
 import type { CenterChoice } from "@/lib/clinic-read-scope";
+import { sellerRows, type SellerRow } from "@/lib/reports/sales-cuts";
+import { getSalesBreakdown } from "./statistics-analytics";
 
 // Every report here reads the clinics in `choice` (null = every clinic where the person holds the
 // report's permission; undefined = the active one) and the BE answers ONE figure summing them.
@@ -96,16 +98,12 @@ export async function getReportePorGrupo(
 // Ventas por USUARIO (quién vende). Ordenado de mayor a menor. `name: null` = factura sin usuario
 // responsable (importada/vieja) → se muestra como "Sin usuario", no se esconde. Totales redondeados por
 // el BE (no recalcular). Permiso estadisticas.read. Handoff HANDOFF-usuario-de-la-factura-y-ventas-por-usuario.
-export interface ReporteUsuarioFila {
-  userId: string | null;
-  name: string | null;
-  total: number;
-}
+export type ReporteUsuarioFila = SellerRow;
 export async function getReportePorUsuario(
   params: { from: string; to: string; context?: DivisionReporte },
   choice?: CenterChoice,
 ): Promise<ReporteUsuarioFila[]> {
-  const sp = new URLSearchParams({ from: params.from, to: params.to });
-  if (params.context) sp.set("context", params.context);
-  return apiFetch<ReporteUsuarioFila[]>(await oneCenterPath(`/billing/reports/user-by?${sp.toString()}`, choice), {}, tenantOf(choice));
+  const { from, to, context } = params;
+  // 2000 = the BE's maximum: every seller, never a cut list.
+  return sellerRows(await getSalesBreakdown({ from, to, by: ["seller"], contexto: context, limit: 2000 }, choice));
 }

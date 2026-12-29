@@ -1,5 +1,7 @@
 import type { useFormatter, useTranslations } from "next-intl";
 
+import { titleCaseSlug } from "../format/text.ts";
+
 type RootT = ReturnType<typeof useTranslations>;
 
 // Pinta el VALOR de una dimensión de un corte de analítica (BE cmr-be#546/#550): `labels[d] ?? group[d]`
@@ -21,6 +23,15 @@ export function formatDimensionValue(
   if (dim === "kind") {
     const key = `reports.analytics.kind.${raw}`;
     return t.has(key) ? t(key) : raw;
+  }
+  if (dim === "status") {
+    const key = `reports.analytics.status.${raw}`;
+    return t.has(key) ? t(key) : raw;
+  }
+  // The label is the group's key: translated like the sales-by-group report.
+  if (dim === "billingGroup" && label) {
+    const key = `fac.grupo.${label}`;
+    return t.has(key) ? t(key) : titleCaseSlug(label);
   }
   if (dim === "month") {
     const [y, m] = raw.split("-").map(Number);

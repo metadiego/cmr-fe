@@ -20,7 +20,7 @@ function isoDay(d: Date) {
 const nint = (v: number) => new Intl.NumberFormat("en-US").format(Number(v ?? 0));
 
 const DIMENSIONS: AttendanceDimension[] = [
-  "clinic", "day", "month", "weekday", "hour", "kind", "service", "doctor", "technician", "visitType", "channel", "status", "patient",
+  "clinic", "day", "month", "weekday", "hour", "kind", "serviceKey", "doctor", "technician", "visitType", "channel", "status", "patient",
 ];
 
 // Asistencia: citas y terapias por 1 a 3 cortes (BE cmr-be#546, spec analytics-screens.md). Mismo
@@ -65,13 +65,13 @@ export default function AsistenciaAnaliticaPage() {
     if (!data) return;
     const head = [
       ...query.by.map((d) => dimensionLabel(d, td)),
-      t("col.events"), t("col.attended"), t("col.noShows"), t("col.cancelled"), t("col.scheduled"), t("col.unrecorded"), t("col.patients"), t("col.attendedPatients"),
+      t("col.events"), t("col.arrived"), t("col.finished"), t("col.noShows"), t("col.cancelled"), t("col.scheduled"), t("col.unrecorded"), t("col.patients"), t("col.arrivedPatients"),
     ];
     const lines = [head.join(",")];
     for (const r of rows) {
       lines.push([
         ...query.by.map((d) => csv(formatDimensionValue(d, r.group[d] ?? null, r.labels[d], format, td))),
-        r.events, r.attended, r.noShows, r.cancelled, r.scheduled, r.unrecorded, r.patients, r.attendedPatients,
+        r.events, r.arrived, r.finished, r.noShows, r.cancelled, r.scheduled, r.unrecorded, r.patients, r.arrivedPatients,
       ].join(","));
     }
     const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
@@ -95,7 +95,7 @@ export default function AsistenciaAnaliticaPage() {
         }
       />
 
-      <div className="flex flex-wrap items-end gap-3 rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)] p-4">
+      <div className="flex flex-wrap items-end gap-3 rounded-xl border bg-card shadow-xs p-4">
         <label className="flex flex-col gap-1.5">
           <span className="text-xs font-medium text-muted-foreground">{t("from")}</span>
           <DatePicker value={desde} onChange={setDesde} className="h-9 w-[160px]" />
@@ -110,7 +110,7 @@ export default function AsistenciaAnaliticaPage() {
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)] p-4">
+      <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card shadow-xs p-4">
         <span className="text-xs font-medium text-muted-foreground">{t("cutBy")}</span>
         {DIMENSIONS.map((d) => (
           <button
@@ -138,24 +138,25 @@ export default function AsistenciaAnaliticaPage() {
           {data.truncated > 0 && (
             <p className="text-xs text-warning-foreground">{t("truncated", { n: data.truncated })}</p>
           )}
-          <div className="overflow-x-auto rounded-md bg-card ring-1 ring-foreground/10 shadow-sm shadow-[rgba(16,32,64,0.06)]">
+          <div className="overflow-x-auto rounded-xl border bg-card shadow-xs">
             <table className="w-full text-sm">
-              <thead className="bg-muted/60">
-                <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
+              <thead>
+                <tr className="border-b text-left text-[13px] text-foreground">
                   {query.by.map((d) => <th key={d} className="px-3 py-2 font-semibold">{dimensionLabel(d, td)}</th>)}
                   <th className="px-3 py-2 text-right font-semibold">{t("col.events")}</th>
-                  <th className="px-3 py-2 text-right font-semibold text-foreground">{t("col.attended")}</th>
+                  <th className="px-3 py-2 text-right font-semibold">{t("col.arrived")}</th>
+                  <th className="px-3 py-2 text-right font-semibold" title={t("finishedHint")}>{t("col.finished")}</th>
                   <th className="px-3 py-2 text-right font-semibold">{t("col.noShows")}</th>
                   <th className="px-3 py-2 text-right font-semibold">{t("col.cancelled")}</th>
                   <th className="px-3 py-2 text-right font-semibold">{t("col.scheduled")}</th>
                   <th className="px-3 py-2 text-right font-semibold">{t("col.unrecorded")}</th>
                   <th className="px-3 py-2 text-right font-semibold">{t("col.patients")}</th>
-                  <th className="px-3 py-2 text-right font-semibold">{t("col.attendedPatients")}</th>
+                  <th className="px-3 py-2 text-right font-semibold">{t("col.arrivedPatients")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
                 {rows.length === 0 && (
-                  <tr><td colSpan={query.by.length + 7} className="px-3 py-10 text-center text-muted-foreground">{t("empty")}</td></tr>
+                  <tr><td colSpan={query.by.length + 9} className="px-3 py-10 text-center text-muted-foreground">{t("empty")}</td></tr>
                 )}
                 {rows.map((r, i) => (
                   <tr key={i} className="hover:bg-muted/30">
@@ -163,13 +164,14 @@ export default function AsistenciaAnaliticaPage() {
                       <td key={d} className="px-3 py-2 font-medium">{formatDimensionValue(d, r.group[d] ?? null, r.labels[d], format, td)}</td>
                     ))}
                     <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">{nint(r.events)}</td>
-                    <td className="px-3 py-2 text-right text-base font-bold tabular-nums">{nint(r.attended)}</td>
+                    <td className="px-3 py-2 text-right text-base font-bold tabular-nums">{nint(r.arrived)}</td>
+                    <td className="px-3 py-2 text-right text-base font-bold tabular-nums">{nint(r.finished)}</td>
                     <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">{nint(r.noShows)}</td>
                     <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">{nint(r.cancelled)}</td>
                     <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">{nint(r.scheduled)}</td>
                     <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">{nint(r.unrecorded)}</td>
                     <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">{nint(r.patients)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">{nint(r.attendedPatients)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">{nint(r.arrivedPatients)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -178,13 +180,14 @@ export default function AsistenciaAnaliticaPage() {
                   <tr className="border-t-2 bg-muted/40 font-semibold">
                     <td className="px-3 py-2" colSpan={query.by.length}>{clinics.withScope(t("totals"))}</td>
                     <td className="px-3 py-2 text-right tabular-nums">{nint(data.total.events)}</td>
-                    <td className="px-3 py-2 text-right text-base tabular-nums">{nint(data.total.attended)}</td>
+                    <td className="px-3 py-2 text-right text-base tabular-nums">{nint(data.total.arrived)}</td>
+                    <td className="px-3 py-2 text-right text-base tabular-nums">{nint(data.total.finished)}</td>
                     <td className="px-3 py-2 text-right tabular-nums">{nint(data.total.noShows)}</td>
                     <td className="px-3 py-2 text-right tabular-nums">{nint(data.total.cancelled)}</td>
                     <td className="px-3 py-2 text-right tabular-nums">{nint(data.total.scheduled)}</td>
                     <td className="px-3 py-2 text-right tabular-nums">{nint(data.total.unrecorded)}</td>
                     <td className="px-3 py-2 text-right tabular-nums">{nint(data.total.patients)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums">{nint(data.total.attendedPatients)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums">{nint(data.total.arrivedPatients)}</td>
                   </tr>
                 </tfoot>
               )}
