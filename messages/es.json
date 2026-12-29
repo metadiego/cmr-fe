@@ -57,7 +57,7 @@
     },
     "salesBreakdown": {
       "title": "Ventas",
-      "help": "Factura por 1 a 3 cortes a la vez. Bruto/Devoluciones/Neto es lo FACTURADO; Hora y Forma de pago es lo COBRADO (pagos) y no se combinan con Producto.",
+      "help": "Factura por 1 a 3 cortes a la vez. Bruto/Devoluciones/Neto es lo FACTURADO; Hora y Forma de pago es lo COBRADO (pagos) y no se combinan con Producto. Grupo de facturación no se combina con Producto, Hora ni Forma de pago.",
       "cutBy": "Cortar por",
       "from": "Desde",
       "to": "Hasta",

@@ -57,7 +57,7 @@
     },
     "salesBreakdown": {
       "title": "Sales",
-      "help": "Invoiced by 1 to 3 cuts at once. Gross/Refunds/Net is what was INVOICED; Hour and Payment method is what was COLLECTED (payments) and does not combine with Product.",
+      "help": "Invoiced by 1 to 3 cuts at once. Gross/Refunds/Net is what was INVOICED; Hour and Payment method is what was COLLECTED (payments) and does not combine with Product. Billing group does not combine with Product, Hour or Payment method.",
       "cutBy": "Cut by",
       "from": "From",
       "to": "To",
