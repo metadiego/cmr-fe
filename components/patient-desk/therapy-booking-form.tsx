@@ -10,7 +10,6 @@ import { useSubmit } from "@/components/kit/use-submit";
 import { SeriesRows, useDayLabel } from "@/components/appointments-booking/series-rows";
 import { SeriesFrequency, type SeriesMode } from "@/components/appointments-booking/series-frequency";
 import { useBookingResult } from "@/components/appointments-booking/booking-result-provider";
-import { type PickableTherapy } from "@/components/patient-desk/therapy-picker-list";
 import { StepLabel, TherapyVisitPanel } from "@/components/patient-desk/therapy-visit-panel";
 import { TrainDayDetail, useWhyText } from "@/components/patient-desk/train-day-detail";
 import { PatientBookedList } from "@/components/patient-desk/patient-booked-list";
@@ -59,7 +58,7 @@ import { getCentrosDondePuedo, getMyCentros, type Centro } from "@/lib/api/cente
 import { getTiposCita, type TipoCita } from "@/lib/api/citas";
 import { ApiError, type ApiWarning } from "@/lib/api/types";
 import { warningText } from "@/lib/frontdesk/avisos";
-import { bookableBalanceParts } from "@/lib/agenda/service-balance";
+import { pickableTherapies } from "@/lib/agenda/booking/pickable-therapies";
 import { patientName } from "@/lib/pacientes/display-name";
 import { getPaciente, type Paciente } from "@/lib/api/pacientes";
 import { CONFIRM_PERMISSION, confirmToggleShown, createConfirmed } from "@/lib/lifecycle/confirm-on-create";
@@ -80,6 +79,7 @@ export function TherapyBookingForm({
   defaultServiceId,
   onClose,
   onBooked,
+  onCancelled,
 }: {
   /** The desk's patient; absent (the header's «Agendar servicio») = picked here, as in Citas. */
   patient?: { id: string; name: string; record?: string | null; phone?: string | null };
@@ -89,6 +89,8 @@ export function TherapyBookingForm({
   defaultServiceId?: string;
   onClose: () => void;
   onBooked: () => void;
+  /** One of «Ya agendadas» was cancelled; the form stays open. */
+  onCancelled?: () => void;
 }) {
   const t = useTranslations("therapyBooking");
   const tSeries = useTranslations("appointmentsBooking.series");
@@ -338,22 +340,11 @@ export function TherapyBookingForm({
     },
   });
 
-  // ---- The list: only therapies with sessions left (the Citas rule), catalogue order.
-  const pickable: PickableTherapy[] = [];
-  if (balanceState === "ok" && rules.bookable) {
-    const legs = new Map((firstTrain?.legs ?? []).map((l) => [l.serviceId, l]));
-    for (const s of [...servById.values()].sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name))) {
-      const row = rules.bookable.get(s.id);
-      const left = row?.bookable ?? 0;
-      if (left <= 0) continue;
-      const perArea = perAreaIds.has(s.id);
-      const leg = legs.get(s.id);
-      // The BE gives a duration only for a planned leg; per-area therapies show it per area.
-      const minutes = !leg ? null : perArea && leg.areas > 0 ? Math.round(leg.minutes / leg.areas) : leg.minutes;
-      const balance = row ? bookableBalanceParts(row.bought, row.booked, row.bookable) : null;
-      pickable.push({ id: s.id, name: s.name, bookable: left, balance, perArea, minutes });
-    }
-  }
+  // ---- The list: the therapies with sessions pending; the fully booked ones close it, disabled.
+  const pickable =
+    balanceState === "ok" && rules.bookable
+      ? pickableTherapies(servById.values(), rules.bookable, perAreaIds, firstTrain?.legs ?? [])
+      : [];
   const toggle = (id: string) => {
     const adding = !selected.includes(id);
     setSelected((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
@@ -460,9 +451,8 @@ export function TherapyBookingForm({
             }}
           />
         </div>
-        {/* lg:pt-4 matches the left panel's padding, so both step labels sit on one line. */}
-        <div className="min-w-0 space-y-4 lg:pt-4">
-          <StepLabel n={2}>{t("stepDates")}</StepLabel>
+        {/* What is already booked, then the new appointments: two blocks, never read as one list. */}
+        <div className="min-w-0 space-y-6">
           {patient && (
             <PatientBookedList
               data={booked}
@@ -472,126 +462,132 @@ export function TherapyBookingForm({
               patient={{ id: patient.id, name: patient.name, record: patient.record ?? null, phone: patient.phone ?? null }}
               centerInfo={centerInfo && resultCenter(centerInfo)}
               centers={centersRes.state.kind === "ok" ? centersRes.state.data : undefined}
+              onCancelled={() => {
+                rules.reloadBookable();
+                onCancelled?.();
+              }}
             />
           )}
-          <SeriesFrequency
-            mode={mode}
-            onMode={(m) => {
-              setModeChoice(m);
-              setEdits(null);
-            }}
-            days={days}
-            startDay={startDay}
-            lockStartDay={false}
-            onDays={(next) => {
-              setDays(next);
-              setEdits(null);
-            }}
-            total={edited ? items.length : total}
-            maxTotal={maxRows}
-            limitedBy20={!!balance && selected.some((id) => (balance.get(id)?.bookable ?? 0) > maxRows)}
-            onTotal={(n) => {
-              setTotalChoice(n);
-              setEdits(null);
-            }}
-            disabled={busy}
-            weeklyDisabled={selected.length === 0}
-          />
+          {/* Alone, its padding matches the left panel's, so both step labels sit on one line. */}
+          <div className="space-y-4 lg:first:pt-4">
+            <StepLabel n={2}>{t("stepDates")}</StepLabel>
+            <SeriesFrequency
+              mode={mode}
+              onMode={(m) => {
+                setModeChoice(m);
+                setEdits(null);
+              }}
+              days={days}
+              startDay={startDay}
+              lockStartDay={false}
+              onDays={(next) => {
+                setDays(next);
+                setEdits(null);
+              }}
+              total={edited ? items.length : total}
+              maxTotal={maxRows}
+              limitedBy20={!!balance && selected.some((id) => (balance.get(id)?.bookable ?? 0) > maxRows)}
+              onTotal={(n) => {
+                setTotalChoice(n);
+                setEdits(null);
+              }}
+              disabled={busy}
+              weeklyDisabled={selected.length === 0}
+            />
 
-          {selected.length > 0 && !noDays && (
-            <div className="flex flex-col gap-2 text-sm">
-              {weekly && edited && <p className="text-xs text-muted-foreground">{tSeries("resetsEdits")}</p>}
-              {span && (
-                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                  {!single && (
+            {selected.length > 0 && !noDays && (
+              <div className="flex flex-col gap-3 text-sm">
+                {weekly && edited && <p className="text-xs text-muted-foreground">{tSeries("resetsEdits")}</p>}
+                {span && !single && (
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                     <p className="text-sm font-medium tabular-nums">
                       {tSeries("span", { n: rows.length, from: dayLabel(span.first), to: dayLabel(span.last) })}
                     </p>
-                  )}
-                  {rowsLoaded && !rowsFailed && (
-                    <p className="text-xs font-medium">
-                      {health.full === 0 && health.blocked === 0 ? (
-                        <span className="text-success-foreground">✓ {tSeries("allFree")}</span>
-                      ) : (
-                        <>
-                          {health.blocked > 0 && <span className="text-destructive">{tSeries("healthBlocked", { n: health.blocked })}</span>}
-                          {health.blocked > 0 && health.full > 0 && <span className="text-muted-foreground"> · </span>}
-                          {health.full > 0 && <span className="text-warning-foreground">{tSeries("healthFull", { n: health.full })}</span>}
-                        </>
-                      )}
-                    </p>
-                  )}
-                </div>
-              )}
-              <SeriesRows
-                rows={rows}
-                days={avail.days}
-                checking={!avail.ready}
-                disabled={busy}
-                canDrop={rows.length > 1}
-                onTime={(index, v) => editItems((list) => setRowTime(list, index, v, seriesTime))}
-                onDate={(index, d) =>
-                  editItems((list) => replaceDate(list, index, d), moveOff(off, items[index]?.date ?? d, d))
-                }
-                onSuggestion={() => {}}
-                onDrop={(index) => editItems((list) => dropRow(list, index), moveOff(off, items[index]?.date ?? "", null))}
-                timeOptions={trainTimeOptions}
-                optionHint={(date, time) => {
-                  const why = slotWhy(avail.trains[date], time);
-                  return why ? whyText(why, avail.trains[date]) : null;
-                }}
-                statusLabel={(r) => {
-              if (r.status !== "blocked" || r.reason !== "duplicate") return null;
-              const n = new Set(sameDaySessions(avail.sessions, r.date, therapiesOn(r.date)).map((x) => x.serviceId)).size;
-              return n ? t("alreadyBooked", { n }) : null;
-            }}
-            rowDetail={(r) => (
-                  <TrainDayDetail
-                    row={r}
-                    train={avail.trains[r.date]}
-                    sessions={avail.sessions}
-                    serviceIds={therapiesOn(r.date)}
-                    removed={selected.filter((id) => !handOn(r.date).includes(id))}
-                    runOut={exhausted[r.date] ?? []}
-                    serviceName={serviceName}
-                    disabled={busy}
-                    why={slotWhy(avail.trains[r.date], r.time)}
-                    freeAlt={nearestFree(loadedDays[r.date], r.time)}
-                    left={leftAfter[r.date]}
-                    others={otherOnDay(booked.upcoming, r.date, therapiesOn(r.date)).map((a) => ({
-                      time: a.time,
-                      name: appointmentName(a),
-                    }))}
-                    onUseTime={(time) => editItems((list) => setRowTime(list, r.index, time, seriesTime))}
-                    onRemove={(id) => editDayTherapies(r.date, removeOff(off, r.date, id, selected))}
-                    onRestore={(id) => editDayTherapies(r.date, restoreOff(off, r.date, id))}
-                  />
+                    {rowsLoaded && !rowsFailed && (
+                      <p className="text-xs font-medium">
+                        {health.full === 0 && health.blocked === 0 ? (
+                          <span className="text-success-foreground">✓ {tSeries("allFree")}</span>
+                        ) : (
+                          <>
+                            {health.blocked > 0 && <span className="text-destructive">{tSeries("healthBlocked", { n: health.blocked })}</span>}
+                            {health.blocked > 0 && health.full > 0 && <span className="text-muted-foreground"> · </span>}
+                            {health.full > 0 && <span className="text-warning-foreground">{tSeries("healthFull", { n: health.full })}</span>}
+                          </>
+                        )}
+                      </p>
+                    )}
+                  </div>
                 )}
-              />
-              {!weekly && (
-                <div className="flex items-center gap-2">
-                  <Button
-                    type="button"
-                    size="xs"
-                    variant="outline"
-                    disabled={busy || !addDate || items.length >= maxRows}
-                    onClick={() => addDate && editItems((list) => addItem(list, addDate))}
-                  >
-                    {tSeries("addDate")}
-                  </Button>
-                </div>
-              )}
-              {rowsFailed && (
-                <div className="flex items-center gap-2 text-destructive">
-                  <span>{tSeries("checkFailed")}</span>
-                  <Button type="button" size="xs" variant="outline" onClick={avail.retry}>
-                    {tRoot("appointmentsBooking.retry")}
-                  </Button>
-                </div>
-              )}
-              {rowsLoaded && health.full > 0 && <p className="text-warning-foreground">{tSeries("fullWarning")}</p>}
-            </div>
-          )}
+                <SeriesRows
+                  rows={rows}
+                  days={avail.days}
+                  checking={!avail.ready}
+                  disabled={busy}
+                  canDrop={rows.length > 1}
+                  onTime={(index, v) => editItems((list) => setRowTime(list, index, v, seriesTime))}
+                  onDate={(index, d) =>
+                    editItems((list) => replaceDate(list, index, d), moveOff(off, items[index]?.date ?? d, d))
+                  }
+                  onSuggestion={() => {}}
+                  onDrop={(index) => editItems((list) => dropRow(list, index), moveOff(off, items[index]?.date ?? "", null))}
+                  timeOptions={trainTimeOptions}
+                  optionHint={(date, time) => {
+                    const why = slotWhy(avail.trains[date], time);
+                    return why ? whyText(why, avail.trains[date]) : null;
+                  }}
+                  statusLabel={(r) => {
+                if (r.status !== "blocked" || r.reason !== "duplicate") return null;
+                const n = new Set(sameDaySessions(avail.sessions, r.date, therapiesOn(r.date)).map((x) => x.serviceId)).size;
+                return n ? t("alreadyBooked", { n }) : null;
+              }}
+              rowDetail={(r) => (
+                    <TrainDayDetail
+                      row={r}
+                      train={avail.trains[r.date]}
+                      sessions={avail.sessions}
+                      serviceIds={therapiesOn(r.date)}
+                      removed={selected.filter((id) => !handOn(r.date).includes(id))}
+                      runOut={exhausted[r.date] ?? []}
+                      serviceName={serviceName}
+                      disabled={busy}
+                      why={slotWhy(avail.trains[r.date], r.time)}
+                      freeAlt={nearestFree(loadedDays[r.date], r.time)}
+                      left={leftAfter[r.date]}
+                      others={otherOnDay(booked.upcoming, r.date, therapiesOn(r.date)).map((a) => ({
+                        time: a.time,
+                        name: appointmentName(a),
+                      }))}
+                      onUseTime={(time) => editItems((list) => setRowTime(list, r.index, time, seriesTime))}
+                      onRemove={(id) => editDayTherapies(r.date, removeOff(off, r.date, id, selected))}
+                      onRestore={(id) => editDayTherapies(r.date, restoreOff(off, r.date, id))}
+                    />
+                  )}
+                />
+                {!weekly && (
+                  <div className="flex items-center gap-2">
+                    <Button
+                      type="button"
+                      size="xs"
+                      variant="outline"
+                      disabled={busy || !addDate || items.length >= maxRows}
+                      onClick={() => addDate && editItems((list) => addItem(list, addDate))}
+                    >
+                      {tSeries("addDate")}
+                    </Button>
+                  </div>
+                )}
+                {rowsFailed && (
+                  <div className="flex items-center gap-2 text-destructive">
+                    <span>{tSeries("checkFailed")}</span>
+                    <Button type="button" size="xs" variant="outline" onClick={avail.retry}>
+                      {tRoot("appointmentsBooking.retry")}
+                    </Button>
+                  </div>
+                )}
+                {rowsLoaded && health.full > 0 && <p className="text-warning-foreground">{tSeries("fullWarning")}</p>}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </FormDialog>

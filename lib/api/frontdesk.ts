@@ -152,11 +152,18 @@ export function getServiciosConSaldo(patientId: string, centroId?: string): Prom
   return apiFetch<ServicioConSaldo[]>(`/frontdesk/patients/${patientId}/availability`, {}, centroId);
 }
 
-// Services a patient can still book at the booking center (GET /frontdesk/patients/:id/bookable-services).
+// Services a patient has sessions pending of at the booking center; `bookable` 0 = all of them already
+// booked (GET /frontdesk/patients/:id/bookable-services).
 // Rows may share one package pool: never sum `bookable` across rows. `sources` splits it by package center.
 export interface BookableService {
   serviceId: string;
-  bought: number;
+  /** Sessions bought, and used up, in the packages with some pending; absent from a BE before 29-dec-2026. */
+  purchased?: number;
+  used?: number;
+  /** What is left: purchased − used. */
+  pending?: number;
+  /** @deprecated The old name of `pending`; the BE drops it once no screen reads it. */
+  bought?: number;
   booked: number;
   bookable: number;
   /** `centerName` is null when the BE cannot name the package's center. */

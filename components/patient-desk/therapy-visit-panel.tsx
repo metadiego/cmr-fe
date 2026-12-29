@@ -5,7 +5,8 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { TherapyAddList, TrainVisitList, type PickableTherapy } from "@/components/patient-desk/therapy-picker-list";
+import { TherapyAddList, TrainVisitList } from "@/components/patient-desk/therapy-picker-list";
+import type { PickableTherapy } from "@/lib/agenda/booking/pickable-therapies";
 
 // The left panel of the patient desk's therapy form, «1 · La visita»: what blocks listing the therapies
 // (no patient, a failed catalogue or balance, loading), else the therapies that can be added on top
@@ -89,7 +90,7 @@ export function TherapyVisitPanel({
       )}
       {selected.length === 0 ? (
         <p className="rounded-xl border border-dashed bg-card px-3 py-4 text-center text-sm text-muted-foreground">
-          {t("visitEmpty")}
+          {pickable.some((p) => !p.allBooked) ? t("visitEmpty") : t("noneBookable")}
         </p>
       ) : (
         <div className="space-y-1.5">
@@ -120,10 +121,10 @@ export function TherapyVisitPanel({
   );
 }
 
-/** «1 · La visita» / «2 · Las fechas»: what each side of the form is for. */
+/** «1 · La visita» / «2 · Agendar nuevas citas»: what each side of the form is for. */
 export function StepLabel({ n, children }: { n: number; children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+    <p className="flex items-center gap-2 text-sm font-semibold">
       <span className="grid size-[18px] place-items-center rounded-full bg-foreground text-[10px] tracking-normal text-background">
         {n}
       </span>

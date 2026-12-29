@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 // The dates of a weekly series: each row's day, its time (a select over that day's times), its status
 // chip and, when it is full or blocked, the planner's "Use … instead". A row's date can be changed
 // (past days are greyed in the calendar; a Sunday or another row's date is refused with the reason),
-// and a row can be dropped.
+// and a row can be dropped. With a `rowDetail` each date is its own card: the day on top, its detail below.
 
 export function useDayLabel(): (date: string) => string {
   const format = useFormatter();
@@ -71,6 +71,7 @@ export function SeriesRows({
   const dayLabel = useDayLabel();
   const [refused, setRefused] = React.useState<{ index: number; reason: DateRejection } | null>(null);
   const today = todayPR();
+  const cards = !!rowDetail;
 
   const pickDate = (index: number, date: string) => {
     if (!date) return;
@@ -80,7 +81,7 @@ export function SeriesRows({
   };
 
   return (
-    <ol className="divide-y rounded-xl border bg-card" aria-label={t("dates")}>
+    <ol className={cards ? "flex flex-col gap-4" : "divide-y rounded-xl border bg-card"} aria-label={t("dates")}>
       {rows.map((r, i) => {
         const day = days[r.date];
         const loading = checking || day === undefined;
@@ -115,11 +116,17 @@ export function SeriesRows({
         return (
           <li
             key={`${r.index}|${r.date}`}
-            className={cn("flex flex-col gap-1 px-3 py-1.5 text-sm", (blocked || failed) && "bg-destructive/5")}
+            className={cn(
+              "flex flex-col text-sm",
+              cards ? "overflow-hidden rounded-xl border bg-card" : "gap-1 px-3 py-1.5",
+              (blocked || failed) && (cards ? "border-destructive/40" : "bg-destructive/5"),
+            )}
           >
             {/* One line per date: number, day (opens the calendar), time, status, drop. */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="w-5 shrink-0 text-xs font-medium text-muted-foreground tabular-nums">{i + 1}</span>
+            <div className={cn("flex flex-wrap items-center gap-2", cards && "bg-muted/50 px-4 py-3")}>
+              {(!cards || rows.length > 1) && (
+                <span className="w-5 shrink-0 text-xs font-medium text-muted-foreground tabular-nums">{i + 1}</span>
+              )}
               <DatePicker
                 variant="button"
                 displayFormat="dayWeekdayShort"
@@ -129,7 +136,7 @@ export function SeriesRows({
                 disabled={disabled}
                 aria-label={t("changeDate", { date: dayLabel(r.date) })}
                 title={t("changeDate", { date: dayLabel(r.date) })}
-                className="h-8 w-36 px-2 font-medium"
+                className={cn("h-8 px-2 font-medium", cards ? "w-34" : "w-36")}
               />
               {/* Each hour with its free places, like the day panel, so another hour is chosen knowing what is
                   open that day. A given hint is also said for an hour that cannot be booked: it is why. */}
@@ -142,44 +149,46 @@ export function SeriesRows({
                 hint={(o) =>
                   optionHint ? optionHint(r.date, o.time) : o.disabled ? null : o.full ? t("fullShort") : tDay("left", { n: o.free })
                 }
-                className="w-40"
+                className={cards ? "w-32" : "w-40"}
               />
-              <span
-                className={cn(
-                  "ml-auto inline-flex items-center gap-1.5 text-xs font-medium",
-                  chip.dot || loading ? "" : "rounded-full px-2 py-0.5",
-                  chip.tone,
-                )}
-              >
-                {chip.dot && <span aria-hidden className="size-1.5 rounded-full bg-current" />}
-                {chip.label}
-              </span>
-              {canDrop && (
-                <Button
-                  type="button"
-                  size="icon-sm"
-                  variant="ghost"
-                  className="text-muted-foreground"
-                  aria-label={t("remove")}
-                  title={t("remove")}
-                  disabled={disabled}
-                  onClick={() => {
-                    setRefused(null);
-                    onDrop(r.index);
-                  }}
+              <div className="ml-auto flex items-center gap-2">
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1.5 text-xs font-medium",
+                    chip.dot || loading ? "" : "rounded-full px-2 py-0.5",
+                    chip.tone,
+                  )}
                 >
-                  <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
-                </Button>
-              )}
+                  {chip.dot && <span aria-hidden className="size-1.5 rounded-full bg-current" />}
+                  {chip.label}
+                </span>
+                {canDrop && (
+                  <Button
+                    type="button"
+                    size="icon-sm"
+                    variant="ghost"
+                    className="text-muted-foreground"
+                    aria-label={t("remove")}
+                    title={t("remove")}
+                    disabled={disabled}
+                    onClick={() => {
+                      setRefused(null);
+                      onDrop(r.index);
+                    }}
+                  >
+                    <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
+                  </Button>
+                )}
+              </div>
             </div>
             {rowDetail && !loading && !failed && rowDetail(r)}
             {refused?.index === r.index && (
-              <p role="alert" className="pl-7 text-xs text-destructive">
+              <p role="alert" className={cn("text-xs text-destructive", cards ? "px-4 pb-3" : "pl-7")}>
                 {t(refused.reason === "past" ? "datePast" : refused.reason === "sunday" ? "dateSunday" : "dateTaken")}
               </p>
             )}
             {s && (
-              <div className="pl-7">
+              <div className={cards ? "px-4 pb-3" : "pl-7"}>
                 <Button type="button" size="xs" variant="outline" disabled={disabled} onClick={() => onSuggestion(r.index, s)}>
                   {s.date === r.date
                     ? t("useTimeInstead", { time: formatTime12(format, s.time) })

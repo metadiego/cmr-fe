@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 
-import { canMoveBooked, checkMove } from "./booked-move.ts"
+import { canCancelBooked, canMoveBooked, checkMove } from "./booked-move.ts"
 import type { PatientAppointment } from "./patient-appointments.ts"
 
 const row = (p: Partial<PatientAppointment>): PatientAppointment => ({
@@ -145,4 +145,26 @@ test("the move: a new day or hour, never the past, a Sunday or the same slot", (
     ok: false,
     reason: "noDate",
   })
+})
+
+test("a session is cancelled with frontdesk.create AND .update in ITS center", () => {
+  const both = { "frontdesk.create": ["bay"], "frontdesk.update": ["bay"] }
+  const can = (a: PatientAppointment, held: Parameters<typeof canCancelBooked>[1]) =>
+    canCancelBooked(a, held, undefined, "2026-12-01", "10:00")
+  assert.equal(can(row({}), both), true)
+  assert.equal(can(row({}), { "frontdesk.update": ["bay"] }), false)
+  assert.equal(can(row({ centerId: "cag" }), both), false)
+  assert.equal(can(row({}), {}), false)
+})
+
+test("a consultation is cancelled with appointments.create AND .update", () => {
+  const held = { "appointments.create": ["bay"], "appointments.update": ["bay"] }
+  assert.equal(canCancelBooked(row({ kind: "medical" }), held, undefined, "2026-12-01", "10:00"), true)
+  assert.equal(canCancelBooked(row({}), held, undefined, "2026-12-01", "10:00"), false)
+})
+
+test("never cancelled from here: a past day, or a patient who already arrived", () => {
+  const held = { "frontdesk.create": ["bay"], "frontdesk.update": ["bay"] }
+  assert.equal(canCancelBooked(row({ date: "2026-11-30" }), held, undefined, "2026-12-01", "10:00"), false)
+  assert.equal(canCancelBooked(row({ showedUp: true }), held, undefined, "2026-12-03", "08:00"), false)
 })

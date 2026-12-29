@@ -18,12 +18,25 @@ type Translate = (key: string, values?: Record<string, number>) => string
 
 export type ServiceBalanceParts = { purchased: number; used: number; booked: number; toBook: number }
 
-// bookable-services (patient-desk's visit scheduler) sends bought/booked/bookable, not used — but
-// `used` is recoverable: bought = used + booked (live, upcoming) + bookable (still free to book).
-// Lets that screen share the SAME label as availability's purchased/used/pending, instead of its
-// own bare "quedan N" (owner, 30-nov-2026: a Bayamón ESWT chip read as discounted on reschedule).
-export function bookableBalanceParts(bought: number, booked: number, bookable: number): ServiceBalanceParts {
-  return { purchased: bought, used: Math.max(0, bought - booked - bookable), booked, toBook: bookable }
+// The parts of a bookable-services row. `bought` is the old name of `pending` (what is LEFT): taking it
+// for the purchase read «Quedan 7 de 7» with 12 purchased (front desk report, 29-dec-2026). It is read
+// only when the BE is older than that date and sends no purchased/used/pending. Every booking screen
+// shares this, so they show the same label (owner, 30-nov-2026).
+export function bookableBalanceParts(b: {
+  booked: number
+  bookable: number
+  purchased?: number
+  used?: number
+  pending?: number
+  bought?: number
+}): ServiceBalanceParts {
+  const pending = b.pending ?? b.bought ?? b.booked + b.bookable
+  return {
+    purchased: b.purchased ?? pending,
+    used: b.used ?? Math.max(0, pending - b.booked - b.bookable),
+    booked: b.booked,
+    toBook: b.bookable,
+  }
 }
 
 /** What is LEFT of what was bought: purchased − used (attended only). Bookings never subtract here

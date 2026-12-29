@@ -6,7 +6,7 @@ import type { PatientAppointment } from "./patient-appointments.ts";
 
 /**
  * Per date, per therapy on it: the sessions left AFTER that visit, counting the visits in date order.
- * `bookable` is what the BE says can still be booked (bought − already booked), so a balance of 5 with
+ * `bookable` is what the BE says can still be booked (pending − already booked), so a balance of 5 with
  * this therapy on two dates reads 4 on the first and 3 on the second. Never below 0 (over-cap is a
  * separate, blocking reason in the form). Without a balance nothing is returned.
  */
