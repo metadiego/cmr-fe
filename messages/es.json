@@ -8624,6 +8624,10 @@
     "kpiTotal": "Total",
     "kpiAnswered": "Atendidas",
     "kpiMissed": "Perdidas",
+    "kpiMissedHint": "{count} recuperadas",
+    "kpiMissedTooltip": "Llamadas que nadie tomó y que siguen sin resolver. No cuentan las que después volvieron a llamar y las atendieron, ni a las que les devolvimos la llamada.",
+    "kpiResolvedRate": "Resuelta",
+    "kpiResolvedRateTooltip": "Contestadas más las perdidas ya recuperadas, sobre el total.",
     "kpiAvgTalk": "Duración media",
     "cardBreakdown": "{answered} atendidas ({rate}%) · {missed} perdidas",
     "direction": {
@@ -8653,6 +8657,7 @@
     "colTotal": "Total",
     "colAnswered": "Atendidas",
     "colMissed": "Perdidas",
+    "colRecovered": "+{count} rec.",
     "colRate": "%",
     "colAvgTalk": "Duración media",
     "unassigned": "Sin asignar",

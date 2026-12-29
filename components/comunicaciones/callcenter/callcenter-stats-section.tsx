@@ -44,9 +44,25 @@ export function CallcenterStatsSection({ stats }: { stats: CallsPageStats }) {
               {inbound.answered} (<AnswerRate rate={inbound.answerRate} minCallsForRate={minCallsForRate} />)
             </>
           }
+          hint={
+            <Tooltip content={t("kpiResolvedRateTooltip")}>
+              <span>
+                {t("kpiResolvedRate")}: <AnswerRate rate={inbound.resolvedRate} minCallsForRate={minCallsForRate} />
+              </span>
+            </Tooltip>
+          }
           tone="primary"
         />
-        <Stat label={t("kpiMissed")} value={inbound.missed} tone={inbound.missed > 0 ? "danger" : undefined} />
+        <Stat
+          label={t("kpiMissed")}
+          value={
+            <Tooltip content={t("kpiMissedTooltip")}>
+              <span>{inbound.unresolved}</span>
+            </Tooltip>
+          }
+          hint={inbound.recovered > 0 ? t("kpiMissedHint", { count: inbound.recovered }) : undefined}
+          tone={inbound.unresolved > 0 ? "danger" : undefined}
+        />
         <Stat label={t("kpiAvgTalk")} value={formatMinSec(inbound.avgTalkSeconds)} />
       </StatGrid>
 
@@ -102,7 +118,12 @@ export function CallcenterStatsSection({ stats }: { stats: CallsPageStats }) {
                 <Td>{o.staffName ?? <span className="text-muted-foreground">{t("unknownPerson")}</span>}</Td>
                 <Td className="text-right tabular-nums">{o.total}</Td>
                 <Td className="text-right tabular-nums">{o.answered}</Td>
-                <Td className="text-right tabular-nums">{o.missed}</Td>
+                <Td className="text-right tabular-nums">
+                  {o.unresolved}
+                  {o.recovered > 0 && (
+                    <span className="ml-1 text-muted-foreground">{t("colRecovered", { count: o.recovered })}</span>
+                  )}
+                </Td>
                 <Td className="text-right tabular-nums">
                   <AnswerRate rate={o.answerRate} minCallsForRate={minCallsForRate} />
                 </Td>

@@ -4,23 +4,31 @@ import assert from "node:assert/strict";
 import type { CallMeasures, CallsPageReports, CallsReport } from "../api/calls-report.ts";
 import { callsPageStats } from "./calls-page-stats.ts";
 
-type Row = [group: Record<string, string | null>, calls: number, answered: number, avgTalkSeconds?: number, name?: string];
+type Row = [
+  group: Record<string, string | null>,
+  calls: number,
+  answered: number,
+  avgTalkSeconds?: number,
+  name?: string,
+  recovered?: number,
+];
 
 const report = (rows: Row[], extra: Partial<CallsReport<CallMeasures>> = {}): CallsReport<CallMeasures> => ({
   from: "2026-12-14",
   to: "2026-12-20",
   by: [],
   minCallsForRate: 10,
-  rows: rows.map(([group, calls, answered, avgTalkSeconds = 0, name]) => ({
+  rows: rows.map(([group, calls, answered, avgTalkSeconds = 0, name, recovered = 0]) => ({
     group,
     labels: { operator: name ?? null },
     calls,
     answered,
     missed: calls - answered,
     avgTalkSeconds,
+    recovered,
   })),
   // Deliberately wrong: the page never reads it, it mixes the three directions.
-  total: { calls: 999, answered: 999, missed: 999, avgTalkSeconds: 999 },
+  total: { calls: 999, answered: 999, missed: 999, avgTalkSeconds: 999, recovered: 999 },
   truncated: 0,
   ...extra,
 });
@@ -54,7 +62,16 @@ const lines = [{ number: LINE, labelKey: "callcenter.channel.general" }];
 
 test("callsPageStats: customer calls are the inbound ones; outbound and internal stay apart", () => {
   const s = callsPageStats(reports(), lines, true);
-  assert.deepEqual(s.inbound, { total: 16, answered: 11, missed: 5, answerRate: 68.8, avgTalkSeconds: 75 });
+  assert.deepEqual(s.inbound, {
+    total: 16,
+    answered: 11,
+    missed: 5,
+    answerRate: 68.8,
+    avgTalkSeconds: 75,
+    recovered: 0,
+    unresolved: 5,
+    resolvedRate: 68.8,
+  });
   assert.equal(s.outbound.total, 4);
   assert.equal(s.internal.total, 7);
 });
@@ -92,7 +109,18 @@ test("callsPageStats: the assistant's outcomes count every direction and skip ca
 
 test("callsPageStats: a person's directions add up, the talk time weighed by answered calls", () => {
   const ana = callsPageStats(reports(), lines, true).people.find((p) => p.staffId === "ana");
-  assert.deepEqual(ana, { staffId: "ana", staffName: "Ana", total: 10, answered: 8, missed: 2, answerRate: 80, avgTalkSeconds: 70 });
+  assert.deepEqual(ana, {
+    staffId: "ana",
+    staffName: "Ana",
+    total: 10,
+    answered: 8,
+    missed: 2,
+    answerRate: 80,
+    avgTalkSeconds: 70,
+    recovered: 0,
+    unresolved: 2,
+    resolvedRate: 80,
+  });
 });
 
 test("callsPageStats: people by calls only for who may rank them, else by name; no known person last", () => {
@@ -118,6 +146,27 @@ test("callsPageStats: without the right to rank, nobody is singled out as the mo
 test("callsPageStats: nothing missed has no peak hour and no person", () => {
   const s = callsPageStats(reports({ hours: report([]), people: report([]), lines: report([]) }), lines, true);
   assert.deepEqual(s.missed, { total: 0, peakHour: null, topPerson: null, people: [] });
+});
+
+test("callsPageStats: recovered missed calls are summed, never averaged (cmr-be #998)", () => {
+  const withRecovered = reports({
+    lines: report([
+      [{ direction: "in", line: LINE, handledBy: "human" }, 10, 6, 60, undefined, 2],
+      [{ direction: "in", line: LINE, handledBy: "nobody" }, 6, 0, 0, undefined, 1],
+    ]),
+  });
+  const s = callsPageStats(withRecovered, lines, true);
+  assert.equal(s.inbound.total, 16);
+  assert.equal(s.inbound.missed, 10);
+  assert.equal(s.inbound.recovered, 3);
+  assert.equal(s.inbound.unresolved, 7);
+  // (6 answered + 3 recovered) / 16 = 56.3%
+  assert.equal(s.inbound.resolvedRate, 56.3);
+});
+
+test("callsPageStats: resolvedRate needs the minimum of calls too, same rule as answerRate", () => {
+  const few = reports({ lines: report([[{ direction: "in", line: LINE, handledBy: "nobody" }, 2, 0, 0, undefined, 1]]) });
+  assert.equal(callsPageStats(few, lines, true).inbound.resolvedRate, null);
 });
 
 test("callsPageStats: rows the backend left out are said", () => {

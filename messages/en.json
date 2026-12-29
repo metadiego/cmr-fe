@@ -8624,6 +8624,10 @@
     "kpiTotal": "Total",
     "kpiAnswered": "Answered",
     "kpiMissed": "Missed",
+    "kpiMissedHint": "{count} recovered",
+    "kpiMissedTooltip": "Calls nobody took that are still unresolved. Does not count calls the customer later made again and were answered, nor ones we called back.",
+    "kpiResolvedRate": "Resolved",
+    "kpiResolvedRateTooltip": "Answered plus missed calls already recovered, over the total.",
     "kpiAvgTalk": "Avg. duration",
     "cardBreakdown": "{answered} answered ({rate}%) · {missed} missed",
     "direction": {
@@ -8653,6 +8657,7 @@
     "colTotal": "Total",
     "colAnswered": "Answered",
     "colMissed": "Missed",
+    "colRecovered": "+{count} rec.",
     "colRate": "%",
     "colAvgTalk": "Avg. duration",
     "unassigned": "Unassigned",

@@ -31,6 +31,11 @@ export type CallMeasures = {
   answered: number;
   missed: number;
   avgTalkSeconds: number;
+  /** Of `missed`, the ones since resolved: the customer called back and was answered, we called them
+   *  back and they answered, or a callback was requested and it did not fail (cmr-be PR #998). The BE
+   *  also sends `unresolved`/`resolvedRate` per row, but this app recomputes both the same way it
+   *  already recomputes `missed`/`answerRate` from summed rows — never by averaging a rate. */
+  recovered: number;
 };
 
 /** The measures of `unit=bookings` this app reads. `arrived` = the patient came; `attended` = was seen. */

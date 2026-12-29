@@ -11,6 +11,13 @@ export type CallCount = {
   /** Percent with one decimal; null under `minCallsForRate` calls: shown as «—», never 0% or 100%. */
   answerRate: number | null;
   avgTalkSeconds: number;
+  /** Of `missed`, since resolved (cmr-be PR #998): the customer called back and was answered, we called
+   *  them back and they answered, or a requested callback did not fail. */
+  recovered: number;
+  /** `missed - recovered` — the calls still genuinely unresolved. */
+  unresolved: number;
+  /** `(answered + recovered) / total` in %, null under `minCallsForRate`, same rule as `answerRate`. */
+  resolvedRate: number | null;
 };
 export type CallLineCount = CallCount & { line: string; labelKey: string | null; handledBy: Record<CallHandledBy, number> };
 /** `staffId` null = the calls of no known person, all in one row. */
@@ -61,18 +68,25 @@ function groupBy(rows: readonly Row[], cut: string): Map<string | null, Row[]> {
 function addUp(rows: readonly Row[], minCallsForRate: number): CallCount {
   let total = 0;
   let answered = 0;
+  let recovered = 0;
   let talk = 0;
   for (const r of rows) {
     total += r.calls;
     answered += r.answered;
+    recovered += r.recovered;
     talk += r.avgTalkSeconds * r.answered;
   }
+  const missed = total - answered;
+  const enoughCalls = total > 0 && total >= minCallsForRate;
   return {
     total,
     answered,
-    missed: total - answered,
-    answerRate: total > 0 && total >= minCallsForRate ? Math.round((answered / total) * 1000) / 10 : null,
+    missed,
+    answerRate: enoughCalls ? Math.round((answered / total) * 1000) / 10 : null,
     avgTalkSeconds: answered ? Math.round(talk / answered) : 0,
+    recovered,
+    unresolved: missed - recovered,
+    resolvedRate: enoughCalls ? Math.round(((answered + recovered) / total) * 1000) / 10 : null,
   };
 }
 
