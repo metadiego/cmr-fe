@@ -2,13 +2,14 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 import type { Availability } from "../../api/resources.ts";
-import { freeIn, fromServiceAvailability, sessionCount } from "./availability.ts";
+import { freeIn, fromServiceAvailability, sessionsThatFit, type BookingSlot } from "./availability.ts";
 import { firstStart, startHours } from "./start-hours.ts";
 import { weekCell } from "./week.ts";
 
 const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 const starts = (from: number, to: number, step: number) =>
   Array.from({ length: Math.ceil((to - from) / step) }, (_, i) => ({ time: hhmm(from + i * step) }));
+const at = (time: string, free: number): BookingSlot => ({ time, free, capacity: Math.max(free, 1), state: free ? "open" : "full", reasonKey: null });
 /** A 07:00–17:00 day of a service, every start free. */
 const service = (minutes: number, step: number, free = 1): Availability => ({
   configured: true,
@@ -48,8 +49,29 @@ test("whole-hour starts: every free spot of the hour is a session, however long"
 });
 
 test("the last start left free counts as one session, never as full", () => {
-  assert.equal(sessionCount({ sessionMinutes: 60, stepMinutes: 5 }, 1), 1);
-  assert.equal(sessionCount({ sessionMinutes: 60, stepMinutes: 5 }, 0), 0);
+  assert.equal(sessionsThatFit({ sessionMinutes: 60, stepMinutes: 5 }, [at("07:55", 1)]), 1);
+  assert.equal(sessionsThatFit({ sessionMinutes: 60, stepMinutes: 5 }, [at("07:55", 0)]), 0);
+});
+
+test("one session booked at the hour leaves the other three (15 min, one room: 8:15 to 8:45 free)", () => {
+  const taken = ["08:00", "08:05", "08:10", "08:50", "08:55"];
+  const day = service(15, 5);
+  const d = fromServiceAvailability("2026-12-30", {
+    ...day,
+    slots: day.slots.map((s) => (taken.includes(s.time) ? { ...s, fits: false, freeStations: 0, reasonKey: "therapies.full" } : s)),
+  })!;
+  const cell = weekCell(d, "08", "any")!;
+  assert.deepEqual([cell.free, cell.booked, cell.time], [3, 1, "08:15"]);
+});
+
+test("free starts apart from each other are a session each; more rooms at a later start add theirs", () => {
+  const day = { sessionMinutes: 30, stepMinutes: 5 };
+  assert.equal(sessionsThatFit(day, [at("08:00", 1), at("08:30", 1)]), 2);
+  assert.equal(sessionsThatFit(day, [at("08:00", 1), at("08:05", 3)]), 3);
+});
+
+test("medical bands (no session length) are the plain sum", () => {
+  assert.equal(sessionsThatFit({}, [at("08:00", 3), at("09:00", 4)]), 7);
 });
 
 test("closing is the one the BE says: with whole-hour starts the 16:00 hour is still bookable", () => {

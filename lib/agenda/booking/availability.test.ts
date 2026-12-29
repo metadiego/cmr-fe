@@ -12,7 +12,6 @@ import {
   inWindow,
   nextFree,
   normalizeTime,
-  sessionCount,
   type DaySlots,
 } from "./availability.ts";
 import type { SlotLibre } from "../../api/citas.ts";
@@ -205,10 +204,7 @@ test("freeIn for services counts sessions, not free stations per start", () => {
   // 30-minute sessions: every start is its own session.
   assert.equal(freeIn(fromServiceAvailability("2026-11-10", serviceDay(30, 5))!, "any"), 105);
   // Shorter than a slot still takes the slot (max(minutes, 30)).
-  assert.equal(sessionCount({ sessionMinutes: 15 }, 7), 7);
-  assert.equal(sessionCount({ sessionMinutes: 90 }, 7), 2);
-  // Medical: unchanged.
-  assert.equal(sessionCount({}, 7), 7);
+  assert.equal(freeIn(fromServiceAvailability("2026-11-10", serviceDay(15, 5))!, "any"), 105);
 });
 
 test("dropPastTimes: a medical band stays until start + 60", () => {

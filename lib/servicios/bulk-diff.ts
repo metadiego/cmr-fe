@@ -19,6 +19,8 @@ export type BulkFormValues = {
   requiereEnfermera: boolean;
   badge: boolean;
   oneVialPerPatient: boolean;
+  startStep: string;
+  incluyeServicio: string;
 };
 
 // El PAYLOAD que sale al BE va en INGLÉS (API v2): el estado del formulario
@@ -36,7 +38,22 @@ export type BulkDirtyPayload = {
   requiresNurse?: boolean;
   badge?: boolean;
   oneVialPerPatient?: boolean;
+  startStepMinutes?: number | null;
+  includesServiceSlug?: string | null;
 };
+
+/** Minutes between start times as typed; empty or not a number = null (every 5 minutes). */
+export function startStepOf(typed: string): number | null {
+  return Number(typed) > 0 ? Number(typed) : null;
+}
+
+/**
+ * The color to save. The picker cannot show "no color", so a service without one opens with a default:
+ * that default is saved only if the user picked another (undefined = leave it as it is).
+ */
+export function colorToSave(stored: string | null | undefined, initial: string, typed: string): string | undefined {
+  return !stored && typed === initial ? undefined : typed;
+}
 
 export function payloadBulkDirty(
   inicial: BulkFormValues,
@@ -66,6 +83,12 @@ export function payloadBulkDirty(
   if (actual.badge !== inicial.badge) out.badge = actual.badge;
   if (actual.oneVialPerPatient !== inicial.oneVialPerPatient) {
     out.oneVialPerPatient = actual.oneVialPerPatient;
+  }
+  if (startStepOf(actual.startStep) !== startStepOf(inicial.startStep)) {
+    out.startStepMinutes = startStepOf(actual.startStep);
+  }
+  if (actual.incluyeServicio !== inicial.incluyeServicio) {
+    out.includesServiceSlug = actual.incluyeServicio || null;
   }
   return out;
 }

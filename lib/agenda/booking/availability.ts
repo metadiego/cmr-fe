@@ -23,7 +23,7 @@ export interface DaySlots {
   /**
    * Services only: the session length (Availability.minutes). The BE counts free stations per START
    * slot, so summing them over slots counts one station once per start it could take;
-   * day/window/week numbers turn that sum into sessions (see sessionCount). Absent for medical.
+   * day/window/week numbers turn that sum into sessions (see sessionsThatFit). Absent for medical.
    */
   sessionMinutes?: number;
   /** Services only: minutes between the day's starts (30 when the BE does not say). */
@@ -49,14 +49,32 @@ function toMinutes(t: string): number {
 }
 
 /**
- * Free stations summed over start slots → how many sessions fit: floor(Σfree × step / max(minutes,
- * step)), and one at least while something is free (the last start left of an hour is a session).
- * Medical days (no sessionMinutes) come back unchanged.
+ * How many sessions fit in these starts. The BE's free count is per START, and one session uses up the
+ * starts it runs over: so each start in order takes what is free there and is not in use by a session
+ * placed before it. 7:15 to 7:45 every 5 minutes with 15-minute sessions = 3 (7:15, 7:30, 7:45).
+ * Medical days (no sessionMinutes): the plain sum. `starts` come in time order, as DaySlots has them.
  */
-export function sessionCount(day: Pick<DaySlots, "sessionMinutes" | "stepMinutes">, freeSum: number): number {
-  if (day.sessionMinutes == null || freeSum <= 0) return freeSum;
-  const step = day.stepMinutes ?? SERVICE_SLOT_MINUTES;
-  return Math.max(1, Math.floor((freeSum * step) / Math.max(day.sessionMinutes, step)));
+export function sessionsThatFit(
+  day: Pick<DaySlots, "sessionMinutes" | "stepMinutes">,
+  starts: readonly BookingSlot[],
+  count: "free" | "capacity" = "free",
+): number {
+  const holds = Math.max(day.sessionMinutes ?? 0, day.stepMinutes ?? SERVICE_SLOT_MINUTES);
+  let running: { until: number; n: number }[] = [];
+  let total = 0;
+  for (const s of starts) {
+    const room = Math.max(s[count], 0);
+    if (day.sessionMinutes == null) {
+      total += room;
+      continue;
+    }
+    const at = toMinutes(s.time);
+    running = running.filter((r) => r.until > at);
+    const n = Math.max(room - running.reduce((sum, r) => sum + r.n, 0), 0);
+    if (n > 0) running.push({ until: at + holds, n });
+    total += n;
+  }
+  return total;
 }
 
 export function normalizeTime(t: string): string {
@@ -124,9 +142,9 @@ export function inWindow(time: string, w: TimeWindow): boolean {
   return w === "morning" ? morning : !morning;
 }
 
-/** Free spots in the window: medical = Σ free per band; services = sessions that fit (sessionCount). */
+/** Free spots in the window: medical = Σ free per band; services = sessions that fit (sessionsThatFit). */
 export function freeIn(day: DaySlots, w: TimeWindow): number {
-  return sessionCount(day, day.slots.reduce((n, s) => (inWindow(s.time, w) ? n + Math.max(s.free, 0) : n), 0));
+  return sessionsThatFit(day, day.slots.filter((s) => inWindow(s.time, w)));
 }
 
 export function bookedIn(day: DaySlots): { booked: number; capacity: number } {

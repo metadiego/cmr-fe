@@ -1,5 +1,5 @@
 import { addDays, weekdayOf } from "../recurring-plan.ts";
-import { inWindow, sessionCount, type DaySlots, type TimeWindow } from "./availability.ts";
+import { inWindow, sessionsThatFit, type DaySlots, type TimeWindow } from "./availability.ts";
 
 // Week grid of the booking calendar: Monday–Saturday columns (the clinic is closed on Sunday) × hour
 // rows. Pure UTC day arithmetic, like month.ts.
@@ -57,16 +57,9 @@ export function weekCell(day: DaySlots, hour: string, w: TimeWindow): WeekCell |
     (s) => s.state !== "unavailable" && hourOf(s.time) === hour && inWindow(s.time, w),
   );
   if (slots.length === 0) return null;
-  let free = 0;
-  let capacity = 0;
-  for (const s of slots) {
-    free += Math.max(s.free, 0);
-    capacity += s.capacity;
-  }
   const open = slots.find((s) => s.free > 0);
-  // Services: free stations per start → sessions that fit (availability.ts sessionCount).
-  free = sessionCount(day, free);
-  capacity = sessionCount(day, capacity);
+  const free = sessionsThatFit(day, slots);
+  const capacity = sessionsThatFit(day, slots, "capacity");
   return { free, booked: Math.max(capacity - free, 0), capacity, time: (open ?? slots[0]).time };
 }
 
