@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Calendar03Icon } from "@hugeicons/core-free-icons";
 
-import { formatTime12 } from "@/lib/format/time12";
 import { useDayAvailability } from "@/hooks/use-booking-availability";
 import { dropPastTimes } from "@/lib/agenda/booking/availability";
 import { checkMove } from "@/lib/agenda/booking/booked-move";
@@ -17,11 +16,11 @@ import { reagendarSesion } from "@/lib/api/frontdesk";
 import { toastError } from "@/lib/api/errors";
 import { mostrarAvisos } from "@/lib/frontdesk/avisos";
 import { nowTimePR } from "@/lib/format/fecha";
+import { StartTimeSelect } from "@/components/appointments-booking/start-time-select";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 // One click on a «Ya agendadas» row's date (owner 1-dec-2026, spec
 // docs/specs/cambiar-fecha-desde-ya-agendadas.md): the booking rows' own day picker and hour select, with
@@ -124,23 +123,14 @@ export function BookedRowMover({
             aria-label={t("date")}
             className="h-8 w-36"
           />
-          <Select value={time} onValueChange={setTime} disabled={options.length === 0}>
-            <SelectTrigger size="sm" aria-label={tSeries("time")} className="w-36 tabular-nums">
-              <SelectValue placeholder={tSeries("time")} />
-            </SelectTrigger>
-            <SelectContent>
-              {options.map((o) => (
-                <SelectItem key={o.time} value={o.time} disabled={o.disabled}>
-                  <span className="tabular-nums">{formatTime12(format, o.time)}</span>
-                  {!o.disabled && (
-                    <span className={o.full ? "text-xs text-warning-foreground" : "text-xs text-muted-foreground"}>
-                      {o.full ? tSeries("fullShort") : tDay("left", { n: o.free })}
-                    </span>
-                  )}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <StartTimeSelect
+            options={options}
+            value={time}
+            onChange={setTime}
+            disabled={options.length === 0}
+            hint={(o) => (o.disabled ? null : o.full ? tSeries("fullShort") : tDay("left", { n: o.free }))}
+            className="w-40"
+          />
         </div>
         {!check.ok && check.reason !== "unchanged" && check.reason !== "noDate" && (
           <p className="text-xs text-destructive">{t(`rejected.${check.reason}`)}</p>

@@ -117,7 +117,7 @@ export function RecipeSheet({
       }
     >
       <div className="grid grid-cols-[8rem_minmax(0,1fr)] gap-3">
-        <Field label={t("fMinutes")} htmlFor="recipe-minutes" required>
+        <Field label={t("fMinutes")} htmlFor="recipe-minutes" required hint={t("fMinutesHint")}>
           <Input id="recipe-minutes" value={form.minutes} onChange={(e) => setForm({ minutes: e.target.value })} inputMode="numeric" className="tabular-nums" />
         </Field>
         <Field label={t("fPer")} htmlFor="recipe-per">

@@ -429,6 +429,7 @@
         "sheetTitle": "Recipe of {therapy}",
         "sheetHint": "The whole recipe is saved, needs included.",
         "fMinutes": "Minutes",
+        "fMinutesHint": "The session holds the spot and the staff for this long, 15 minutes at least.",
         "fPer": "Per",
         "per": {
           "session": "Session (fixed)",
@@ -524,6 +525,7 @@
     "windowBookerCapReachedHours": "The {from}–{to} window already has {booked} bookings, the most the call center can book. Ask reception or a manager to book it."
   },
   "therapyPlanner": {
+    "startsThatFit": "{n, plural, one {# start fits} other {# starts fit}}",
     "title": "Plan the day",
     "date": "Date",
     "areas": "Areas",
@@ -4561,8 +4563,8 @@
       "primaryPackageRuleHint": "Which package numbers the visit when the service uses more than one at once (e.g. laser: MLS + HILT together).",
       "activo": "Active",
       "startStep": "Minutes between start times",
-      "startStepHint": "60 = on the hour only, like the call-center sheet. Empty = any slot of the day. It does not change the duration.",
-      "startStepAny": "Any time",
+      "startStepHint": "60 = on the hour only, like the call-center sheet. 5 or empty = every 5 minutes. It does not change the duration.",
+      "startStepAny": "Every 5 minutes",
       "sessionUnit": "What a session is",
       "sessionUnitHint": "Vial: each visit's dose decides. Opening a vial spends a session; using the patient's remnant spends none.",
       "includesService": "Includes the service",
@@ -8030,6 +8032,7 @@
       "currentBadge": "Current"
     },
     "series": {
+      "hour": "Hour",
       "patient": "Patient",
       "pickPatient": "Choose the patient first.",
       "notes": "Notes",

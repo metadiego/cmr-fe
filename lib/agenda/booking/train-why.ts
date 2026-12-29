@@ -16,10 +16,11 @@ function hhmm(total: number): string {
 }
 
 /**
- * The day's closing: the end of its last arrival slot, the way the BE derives it (`closingOf`: the end
- * of the last half hour of the day), so no closing time is written here. Null with no slots.
+ * The day's closing, as the BE says it (be#997); before that, the end of its last arrival slot. Null with
+ * no slots.
  */
 export function closingOf(train: PatientTrain | null | undefined): string | null {
+  if (train?.closesAt) return normalizeTime(train.closesAt);
   const times = (train?.slots ?? []).map((s) => minutesOf(s.time)).sort((a, b) => a - b);
   if (times.length === 0) return null;
   // The slot length is the smallest gap between hours (a past hour may be missing from the plan).

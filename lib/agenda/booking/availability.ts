@@ -21,11 +21,13 @@ export interface DaySlots {
   date: string;
   slots: BookingSlot[];
   /**
-   * Services only: the session length (Availability.minutes). The BE counts free stations per
-   * half-hour START slot, so summing them over slots counts one station once per start it could take;
+   * Services only: the session length (Availability.minutes). The BE counts free stations per START
+   * slot, so summing them over slots counts one station once per start it could take;
    * day/window/week numbers turn that sum into sessions (see sessionCount). Absent for medical.
    */
   sessionMinutes?: number;
+  /** Services only: minutes between the day's starts (30 when the BE does not say). */
+  stepMinutes?: number;
   /** Services on the new engine only: what it cannot check for this service (shown as a soft notice). */
   engineWarnings?: EngineWarning[];
   /** Medical only: a band is bookable until start + bandMinutes (hourly bands), not just until start. */
@@ -34,8 +36,10 @@ export interface DaySlots {
   droppedPast?: number;
 }
 
-/** Service slots are half-hour starts (BE LAS_HORAS_DEL_DIA: 07:00..17:00 every 30 min). */
+/** Minutes between starts when the BE does not say (before be#997). */
 export const SERVICE_SLOT_MINUTES = 30;
+/** The BE's own unit: a service with no start step starts every 5 minutes. */
+export const FINEST_STEP_MINUTES = 5;
 /** Medical bands are whole hours (available-slots). */
 export const MEDICAL_BAND_MINUTES = 60;
 
@@ -45,14 +49,14 @@ function toMinutes(t: string): number {
 }
 
 /**
- * Free stations summed over half-hour start slots → how many sessions actually fit (interim FE rule
- * until the BE occupies every slot a session spans): floor(Σfree × 30 / max(minutes, 30)). Medical
- * days (no sessionMinutes) come back unchanged.
+ * Free stations summed over start slots → how many sessions fit: floor(Σfree × step / max(minutes,
+ * step)), and one at least while something is free (the last start left of an hour is a session).
+ * Medical days (no sessionMinutes) come back unchanged.
  */
-export function sessionCount(day: Pick<DaySlots, "sessionMinutes">, freeSum: number): number {
-  if (day.sessionMinutes == null) return freeSum;
-  const span = Math.max(day.sessionMinutes, SERVICE_SLOT_MINUTES);
-  return Math.floor((freeSum * SERVICE_SLOT_MINUTES) / span);
+export function sessionCount(day: Pick<DaySlots, "sessionMinutes" | "stepMinutes">, freeSum: number): number {
+  if (day.sessionMinutes == null || freeSum <= 0) return freeSum;
+  const step = day.stepMinutes ?? SERVICE_SLOT_MINUTES;
+  return Math.max(1, Math.floor((freeSum * step) / Math.max(day.sessionMinutes, step)));
 }
 
 export function normalizeTime(t: string): string {
@@ -83,7 +87,12 @@ export function fromMedicalBands(date: string, bands: SlotLibre[]): DaySlots {
 export function fromServiceAvailability(date: string, a: Availability): DaySlots | null {
   if (!a.configured) return null;
   const times = a.slots.map((s) => toMinutes(s.time));
-  const closing = times.length ? Math.max(...times) + SERVICE_SLOT_MINUTES : null;
+  const step = a.startStepMinutes === undefined ? SERVICE_SLOT_MINUTES : (a.startStepMinutes ?? FINEST_STEP_MINUTES);
+  const closing = a.closesAt
+    ? toMinutes(a.closesAt)
+    : times.length
+      ? Math.max(...times) + Math.min(step, SERVICE_SLOT_MINUTES)
+      : null;
   const minutes = a.minutes ?? 0;
   const slots: BookingSlot[] = a.slots.map((s) => {
     const time = normalizeTime(s.time);
@@ -104,7 +113,7 @@ export function fromServiceAvailability(date: string, a: Availability): DaySlots
     }
     return { time, capacity: 0, free: 0, state: "unavailable", reasonKey };
   });
-  const out: DaySlots = { date, slots: slots.sort(byTime), sessionMinutes: minutes };
+  const out: DaySlots = { date, slots: slots.sort(byTime), sessionMinutes: minutes, stepMinutes: step };
   if (a.engineWarnings?.length) out.engineWarnings = a.engineWarnings;
   return out;
 }

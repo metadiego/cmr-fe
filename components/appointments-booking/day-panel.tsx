@@ -9,9 +9,10 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Tooltip } from "@/components/ui/tooltip";
-import { inWindow, type BookingSlot, type TimeWindow } from "@/lib/agenda/booking/availability";
+import { inWindow, sessionCount, type BookingSlot, type DaySlots, type TimeWindow } from "@/lib/agenda/booking/availability";
 import type { DayResult } from "@/hooks/use-booking-availability";
 import { MoveAppointmentDialog } from "@/components/appointments-booking/move-appointment-dialog";
+import { startHours } from "@/lib/agenda/booking/start-hours";
 import { formatTime12 } from "@/lib/format/time12";
 import { FROM_CLASS } from "@/components/appointments-booking/availability-month";
 import { parseDayUTC } from "@/lib/format/fecha";
@@ -150,10 +151,10 @@ export function DayPanel({
       ) : (
         <>
           {morning.length > 0 && (
-            <TimeGroup title={t("morning")} slots={morning} picked={picked} onPick={onPickTime} large={large} fromTime={fromTime} />
+            <TimeGroup title={t("morning")} day={day} slots={morning} picked={picked} onPick={onPickTime} large={large} fromTime={fromTime} />
           )}
           {afternoon.length > 0 && (
-            <TimeGroup title={t("afternoon")} slots={afternoon} picked={picked} onPick={onPickTime} large={large} fromTime={fromTime} />
+            <TimeGroup title={t("afternoon")} day={day} slots={afternoon} picked={picked} onPick={onPickTime} large={large} fromTime={fromTime} />
           )}
         </>
       )}
@@ -174,6 +175,7 @@ const SLOT_TIME = "whitespace-nowrap font-medium tabular-nums";
 
 function TimeGroup({
   title,
+  day,
   slots,
   picked,
   onPick,
@@ -181,6 +183,8 @@ function TimeGroup({
   fromTime,
 }: {
   title: string;
+  /** Its session length and start step turn an hour's free starts into sessions. */
+  day: Pick<DaySlots, "sessionMinutes" | "stepMinutes">;
   slots: BookingSlot[];
   picked: string | null;
   onPick: (time: string) => void;
@@ -192,25 +196,57 @@ function TimeGroup({
   const tm = useTranslations("appointmentsBooking.move");
   const tRoot = useTranslations();
   const format = useFormatter();
+  // Starts every few minutes: the hours first, and the starts of the one that is open.
+  const hours = startHours(slots);
+  const isFrom = (s: BookingSlot) => !!fromTime && formatTime12(format, s.time) === fromTime;
+  const [opened, setOpened] = React.useState<string | null>(null);
+  const holding = (test: (s: BookingSlot) => boolean) => hours?.find((h) => h.starts.some(test))?.hour;
+  const openHour = opened ?? holding((s) => s.time === picked) ?? holding(isFrom) ?? null;
+  const openStarts = hours?.find((h) => h.hour === openHour)?.starts;
+
+  const gridClass = cn(
+    "grid",
+    large
+      ? "grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-2 @min-[640px]:grid-cols-6 @min-[960px]:grid-cols-8"
+      : "grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-1.5",
+  );
+  const timeClass = cn("flex w-full flex-col items-center rounded-md px-1", large ? "py-3 text-base" : "py-1.5 text-sm");
+  const openClass = "border border-success-foreground/20 bg-success text-success-foreground hover:bg-success/70";
+  const fullClass = "border border-dashed bg-muted/40 text-muted-foreground hover:bg-muted";
+
+  const hourBox = (hour: string, starts: BookingSlot[]) => {
+    const label = formatTime12(format, `${hour}:00`);
+    const free = sessionCount(day, starts.reduce((n, s) => n + Math.max(s.free, 0), 0));
+    const bookable = starts.some((s) => s.state !== "unavailable");
+    const isOpen = hour === openHour;
+    return (
+      <button
+        key={hour}
+        type="button"
+        aria-expanded={isOpen}
+        onClick={() => setOpened(isOpen ? "" : hour)}
+        className={cn(
+          timeClass,
+          free > 0 ? openClass : bookable ? fullClass : "border border-dashed text-muted-foreground/60",
+          isOpen && "ring-2 ring-primary ring-offset-1",
+        )}
+      >
+        <span className={SLOT_TIME}>{label}</span>
+        <span className={SLOT_LABEL}>
+          {starts.some(isFrom) ? tm("currentBadge") : free > 0 ? t("left", { n: free }) : t(bookable ? "full" : "unavailable")}
+        </span>
+      </button>
+    );
+  };
 
   return (
     <section className="flex flex-col gap-1.5">
       <h4 className="text-xs font-medium text-muted-foreground">{title}</h4>
-      <div
-        className={cn(
-          "grid",
-          large
-            ? "grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-2 @min-[640px]:grid-cols-6 @min-[960px]:grid-cols-8"
-            : "grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-1.5",
-        )}
-      >
-        {slots.map((s) => {
+      {hours && <div className={gridClass}>{hours.map((h) => hourBox(h.hour, h.starts))}</div>}
+      <div className={cn(gridClass, hours && openStarts && "rounded-lg border p-2")}>
+        {(hours ? (openStarts ?? []) : slots).map((s) => {
           const isPicked = s.time === picked;
           const pickedRing = isPicked && "ring-2 ring-primary ring-offset-1";
-          const timeClass = cn(
-            "flex w-full flex-col items-center rounded-md px-1",
-            large ? "py-3 text-base" : "py-1.5 text-sm",
-          );
           if (fromTime && formatTime12(format, s.time) === fromTime) {
             return (
               <span
@@ -252,7 +288,7 @@ function TimeGroup({
               >
                 <button
                   type="button"
-                  className={cn(timeClass, "border border-dashed bg-muted/40 text-muted-foreground hover:bg-muted", pickedRing)}
+                  className={cn(timeClass, fullClass, pickedRing)}
                   aria-pressed={isPicked}
                   onClick={() => onPick(s.time)}
                 >
@@ -266,11 +302,7 @@ function TimeGroup({
             <button
               key={s.time}
               type="button"
-              className={cn(
-                timeClass,
-                "border border-success-foreground/20 bg-success text-success-foreground hover:bg-success/70",
-                pickedRing,
-              )}
+              className={cn(timeClass, openClass, pickedRing)}
               aria-pressed={isPicked}
               onClick={() => onPick(s.time)}
             >

@@ -429,6 +429,7 @@
         "sheetTitle": "Receta de {therapy}",
         "sheetHint": "Se guarda la receta entera, con sus necesidades.",
         "fMinutes": "Minutos",
+        "fMinutesHint": "La sesión ocupa el puesto y al personal ese tiempo, 15 minutos como mínimo.",
         "fPer": "Por",
         "per": {
           "session": "Sesión (fijo)",
@@ -524,6 +525,7 @@
     "windowBookerCapReachedHours": "La franja de {from} a {to} ya tiene {booked} citas, el máximo que puede agendar el call center. Pídele a recepción o a la gerencia que la agende."
   },
   "therapyPlanner": {
+    "startsThatFit": "{n, plural, one {# inicio libre} other {# inicios libres}}",
     "title": "Programar el día",
     "date": "Fecha",
     "areas": "Áreas",
@@ -4561,8 +4563,8 @@
       "primaryPackageRuleHint": "Cuál paquete numera la visita cuando el servicio usa más de uno a la vez (p. ej. láser: MLS + HILT juntos).",
       "activo": "Activo",
       "startStep": "Minutos entre horas de inicio",
-      "startStepHint": "60 = solo en punto, como la hoja del call center. Vacío = cualquier hora del día. No cambia la duración.",
-      "startStepAny": "Cualquier hora",
+      "startStepHint": "60 = solo en punto, como la hoja del call center. 5 o vacío = cada 5 minutos. No cambia la duración.",
+      "startStepAny": "Cada 5 minutos",
       "sessionUnit": "Qué es una sesión",
       "sessionUnitHint": "Vial: la dosis de cada visita decide. Abrir un vial gasta una sesión; usar el resto del vial del paciente no gasta ninguna.",
       "includesService": "Incluye el servicio",
@@ -8030,6 +8032,7 @@
       "currentBadge": "Actual"
     },
     "series": {
+      "hour": "Hora",
       "patient": "Paciente",
       "pickPatient": "Elige primero al paciente.",
       "notes": "Notas",
