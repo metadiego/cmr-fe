@@ -17,6 +17,7 @@ import {
   switchboardMinutesSince,
   switchboardHolidayDate,
   switchboardMonthDate,
+  switchboardPatchSentUnverified,
   switchboardPendingChange,
   switchboardRingGroupSeconds,
   switchboardRingSecondsDetail,
@@ -102,14 +103,33 @@ test("switchboardPendingChange: null when nothing matching is in flight", () => 
 
 test("switchboardUndoableChanges: a done change not yet undone is undoable", () => {
   const changes = [
-    { id: "c1", status: "done" as const, undoOf: null },
-    { id: "c2", status: "pending" as const, undoOf: null },
-    { id: "c3", status: "done" as const, undoOf: "c1" },
+    { id: "c1", status: "done" as const, undoOf: null, after: null },
+    { id: "c2", status: "pending" as const, undoOf: null, after: null },
+    { id: "c3", status: "done" as const, undoOf: "c1", after: null },
   ];
   const undoable = switchboardUndoableChanges(changes);
   assert.equal(undoable.has("c1"), false);
   assert.equal(undoable.has("c2"), false);
   assert.equal(undoable.has("c3"), true);
+});
+
+test("switchboardUndoableChanges: a failed 3CX change with patchSent is undoable too (cmr-be #1005)", () => {
+  const changes = [
+    { id: "c1", status: "failed" as const, undoOf: null, after: { patchSent: true } },
+    { id: "c2", status: "failed" as const, undoOf: null, after: { patchSent: false } },
+    { id: "c3", status: "failed" as const, undoOf: null, after: null },
+  ];
+  const undoable = switchboardUndoableChanges(changes);
+  assert.equal(undoable.has("c1"), true);
+  assert.equal(undoable.has("c2"), false);
+  assert.equal(undoable.has("c3"), false);
+});
+
+test("switchboardPatchSentUnverified: only a failed change whose after.patchSent is true", () => {
+  assert.equal(switchboardPatchSentUnverified({ status: "failed", after: { patchSent: true } }), true);
+  assert.equal(switchboardPatchSentUnverified({ status: "failed", after: { patchSent: false } }), false);
+  assert.equal(switchboardPatchSentUnverified({ status: "failed", after: null }), false);
+  assert.equal(switchboardPatchSentUnverified({ status: "done", after: { patchSent: true } }), false);
 });
 
 test("switchboardWeekdayDate: mon lands on 2024-01-01 (a Monday), sun on 2024-01-07", () => {

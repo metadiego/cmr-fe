@@ -10,6 +10,7 @@ import { undoSwitchboardChange, type SwitchboardChange } from "@/lib/api/callcen
 import {
   switchboardChangeScalar,
   switchboardForwardDestinationDetail,
+  switchboardPatchSentUnverified,
   switchboardRingSecondsDetail,
   switchboardUndoableChanges,
 } from "@/lib/comunicaciones/switchboard";
@@ -85,7 +86,12 @@ export function SwitchboardHistoryPanel({ changes, onChanged }: { changes: reado
                     </p>
                   )
                 )}
-                {c.error && <p className="text-xs text-destructive">{c.error}</p>}
+                {c.error &&
+                  (switchboardPatchSentUnverified(c) ? (
+                    <p className="text-xs text-warning-foreground">{t("historyPatchSentUnverified")}</p>
+                  ) : (
+                    <p className="text-xs text-destructive">{c.error}</p>
+                  ))}
                 {undoable.has(c.id) && (
                   <Button variant="outline" size="sm" disabled={undoing === c.id} onClick={() => undo(c.id)}>
                     <HugeiconsIcon icon={Undo02Icon} className="size-3.5" />

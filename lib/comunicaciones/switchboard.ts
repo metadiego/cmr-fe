@@ -100,15 +100,26 @@ export function switchboardPendingChange<T extends Pick<SwitchboardChange, "kind
   return changes.find((c) => switchboardChangeInFlight(c) && predicate(c)) ?? null;
 }
 
-/** A `done` change that hasn't itself been undone yet — the only ones "Deshacer" applies to.
- *  `undoOf` on another entry marks which `done` id it already reversed. */
+/** A `done` change, OR a 3CX `failed` one whose `after.patchSent === true` (cmr-be PR #1005, update
+ *  29-dic): the API sent the PATCH but couldn't re-read the result, so it may well be applied — "Deshacer"
+ *  stays offered rather than stranding the central in an unknown state. Either way, not itself undone yet
+ *  — `undoOf` on another entry marks which id it already reversed. */
 export function switchboardUndoableChanges(
-  changes: readonly Pick<SwitchboardChange, "id" | "status" | "undoOf">[],
+  changes: readonly Pick<SwitchboardChange, "id" | "status" | "undoOf" | "after">[],
 ): Set<string> {
   const undone = new Set(changes.map((c) => c.undoOf).filter((x): x is string => !!x));
   const out = new Set<string>();
-  for (const c of changes) if (c.status === "done" && !undone.has(c.id)) out.add(c.id);
+  for (const c of changes) {
+    if (undone.has(c.id)) continue;
+    if (c.status === "done" || switchboardPatchSentUnverified(c)) out.add(c.id);
+  }
   return out;
+}
+
+/** Whether a `failed` change still reached the 3CX (`after.patchSent === true`): it may be applied
+ *  even though the API couldn't verify it — shown as "Aplicado sin verificar", not a plain failure. */
+export function switchboardPatchSentUnverified(change: Pick<SwitchboardChange, "status" | "after">): boolean {
+  return change.status === "failed" && asRecord(change.after)?.patchSent === true;
 }
 
 export type SwitchboardWeekDay = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";

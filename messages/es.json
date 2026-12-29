@@ -8974,6 +8974,7 @@
       "historyEmpty": "Sin cambios todavía.",
       "historyUndo": "Deshacer",
       "historyUndone": "Deshecho",
+      "historyPatchSentUnverified": "Aplicado sin verificar",
       "before": "Antes",
       "after": "Después",
       "changeStatus": {
