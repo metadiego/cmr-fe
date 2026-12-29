@@ -60,9 +60,16 @@ export function CallcenterLineCard({ line, minCallsForRate, internal }: { line: 
       <p className="truncate text-xs font-semibold tracking-wide text-muted-foreground uppercase">{label}</p>
       <p className="text-xl font-semibold tabular-nums">{line.total}</p>
       <p className="text-xs text-muted-foreground">
-        {isSparseCard(line)
-          ? t("answerRateSparseTooltip", { min: minCallsForRate })
-          : t("cardBreakdown", { answered: line.answered, missed: line.missed, rate: line.answerRate ?? 0 })}
+        {isSparseCard(line) ? (
+          t("answerRateSparseTooltip", { min: minCallsForRate })
+        ) : (
+          <Tooltip content={t("kpiMissedTooltip")}>
+            <span>
+              {t("cardBreakdown", { answered: line.answered, missed: line.unresolved, rate: line.answerRate ?? 0 })}
+              {line.recovered > 0 && <span className="ml-1">{t("colRecovered", { count: line.recovered })}</span>}
+            </span>
+          </Tooltip>
+        )}
       </p>
       {!internal && <HandledByBar handledBy={line.handledBy} total={line.total} />}
       {line.avgTalkSeconds > 0 && <p className="text-[11px] text-muted-foreground">{t("kpiAvgTalk")}: {formatMinSec(line.avgTalkSeconds)}</p>}
