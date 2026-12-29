@@ -37,6 +37,7 @@ import { ConfigGuard } from "@/components/configuracion/config-guard"
 import { CallcenterMissedDistributionPanel } from "@/components/comunicaciones/callcenter/callcenter-missed-distribution-panel"
 import { AssistantReportSettingsPanel } from "@/components/comunicaciones/callcenter/assistant-report-settings"
 import { CallcenterHangupSettingsFields } from "@/components/comunicaciones/callcenter/callcenter-hangup-settings-fields"
+import { CallcenterQueueExtensionsFields } from "@/components/comunicaciones/callcenter/callcenter-queue-extensions-fields"
 import { AppointmentTypesPanel } from "@/components/configuracion/appointment-types-panel"
 import {
   Panel,
@@ -357,6 +358,7 @@ function SettingsForm({
   const [repeatHangupMin, setRepeatHangupMin] = React.useState(
     String(settings.repeatHangupMin)
   )
+  const [queueExtensions, setQueueExtensions] = React.useState(settings.queueExtensions)
 
   function toggleDay(d: number) {
     setDays((ds) =>
@@ -423,6 +425,7 @@ function SettingsForm({
         bookingWindowMinutes: bookingWindowN,
         quickHangupSeconds: quickHangupSecondsN,
         repeatHangupMin: repeatHangupMinN,
+        queueExtensions,
       })
     },
     { successMessage: t("settingsSaved"), onSuccess: onSaved }
@@ -552,6 +555,8 @@ function SettingsForm({
         onRepeatHangupMin={setRepeatHangupMin}
         invalidRepeatHangupMin={invalidRepeatHangupMin}
       />
+
+      <CallcenterQueueExtensionsFields value={queueExtensions} onChange={setQueueExtensions} />
 
       <Field
         label={t("timeZone")}

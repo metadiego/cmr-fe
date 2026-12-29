@@ -224,6 +224,9 @@ export type CallcenterSettings = {
   /** "Llama y cuelga" (cmr-be PR #995) — this many quick hang-ups in a row from the same number flags
    *  the repeat pattern, 2..20, default 2. */
   repeatHangupMin: number;
+  /** Which extensions are queues, not people (cmr-be PR #996) — a call that only reached one of these
+   *  counts as missed. Keyed by pbx, e.g. `{ "3cx": ["815"] }`; PATCH replaces the whole map. */
+  queueExtensions: Record<string, string[]>;
   /** Marypili's daily call-report email (cmr-be #986) — off by default. */
   assistantDailyReport: {
     enabled: boolean;
@@ -254,6 +257,7 @@ export type CallcenterSettingsPayload = Partial<
     | "bookingWindowMinutes"
     | "quickHangupSeconds"
     | "repeatHangupMin"
+    | "queueExtensions"
     | "assistantDailyReport"
   >
 >;
