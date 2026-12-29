@@ -8125,6 +8125,7 @@
       "close": "Close",
       "skippedTitle": "Skipped dates",
       "printHeading": "Your upcoming appointments",
+      "previewTitle": "Print preview",
       "printCallUs": "If you cannot attend, call {phone}.",
       "printPrintedOn": "Printed {date}",
       "record": "Record {n}",

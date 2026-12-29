@@ -8125,6 +8125,7 @@
       "close": "Cerrar",
       "skippedTitle": "Fechas omitidas",
       "printHeading": "Sus próximas citas",
+      "previewTitle": "Vista previa de impresión",
       "printCallUs": "Si no puede asistir, llame al {phone}.",
       "printPrintedOn": "Impreso el {date}",
       "record": "Récord {n}",

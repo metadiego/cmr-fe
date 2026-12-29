@@ -2,15 +2,19 @@
 
 import * as React from "react";
 import { useFormatter, useTranslations } from "next-intl";
+import { toast } from "sonner";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { PencilEdit01Icon, PrinterIcon } from "@hugeicons/core-free-icons";
+import { Cancel01Icon, PencilEdit01Icon, PrinterIcon } from "@hugeicons/core-free-icons";
 
+import { CancelAppointmentDialog } from "@/components/appointments-booking/cancel-appointment-dialog";
 import { useDayLabel } from "@/components/appointments-booking/series-rows";
 import { useBookingResult } from "@/components/appointments-booking/booking-result-provider";
 import type { PatientAppointments } from "@/hooks/use-patient-appointments";
 import { groupByDate, type PatientAppointment } from "@/lib/agenda/booking/patient-appointments";
 import { labelText } from "@/lib/lifecycle/stage-labels";
-import { canMoveBooked, MOVE_PERMISSIONS, type HeldCenters } from "@/lib/agenda/booking/booked-move";
+import { cancelDayRow } from "@/lib/api/appointments-day";
+import { apiErrorLabel } from "@/lib/api/errors";
+import { BOOKED_ROW_PERMISSIONS, canCancelBooked, canMoveBooked, type HeldCenters } from "@/lib/agenda/booking/booked-move";
 import { centersWhere } from "@/hooks/use-can-in-center";
 import { useResource } from "@/hooks/use-resource";
 import { nowTimePR, todayPR } from "@/lib/format/fecha";
@@ -29,7 +33,8 @@ const EDIT_BOOKING_PERMISSION = "frontdesk.sessions.edit_booking";
 // top of one already booked. Grouped by day (owner, 29-dic-2026): the date once, its appointments under it
 // by hour. A day the form is booking is highlighted. A row that can still be
 // moved (not started, not past, permission in ITS center) carries its hour as a one-click mover
-// (owner 1-dec-2026, docs/specs/cambiar-fecha-desde-ya-agendadas.md).
+// (owner 1-dec-2026, docs/specs/cambiar-fecha-desde-ya-agendadas.md), and one whose patient has not arrived
+// an ✕ that cancels that appointment alone, with its reason (owner, 29-dic-2026).
 
 export function PatientBookedList({
   data,
@@ -39,6 +44,7 @@ export function PatientBookedList({
   patient,
   centerInfo,
   centers,
+  onCancelled,
 }: {
   data: Pick<PatientAppointments, "upcoming" | "loading" | "failed" | "reload">;
   nameOf: (a: PatientAppointment) => string;
@@ -52,9 +58,12 @@ export function PatientBookedList({
   centerInfo?: BookingResult["center"];
   /** Every center the screen knows: a reprint's letterhead is the center its appointments belong to. */
   centers?: ReadonlyArray<NonNullable<Parameters<typeof resultCenter>[0]>>;
+  /** An appointment was cancelled: its session is free again and the desk behind has one row less. */
+  onCancelled: () => void;
 }) {
   const t = useTranslations("therapyBooking");
   const tPatient = useTranslations("appointmentsBooking.patient");
+  const tToasts = useTranslations("appointmentsBooking.toasts");
   const tRoot = useTranslations();
   const dayLabel = useDayLabel();
   const format = useFormatter();
@@ -75,7 +84,7 @@ export function PatientBookedList({
         })),
       }),
     );
-  const permissions = [...MOVE_PERMISSIONS, EDIT_BOOKING_PERMISSION] as const;
+  const permissions = [...BOOKED_ROW_PERMISSIONS, EDIT_BOOKING_PERMISSION] as const;
   const held = useResource<HeldCenters>(
     () =>
       Promise.all(permissions.map((p) => centersWhere(p))).then((lists) =>
@@ -96,9 +105,22 @@ export function PatientBookedList({
     return !!centerId && !!heldCenters[EDIT_BOOKING_PERMISSION]?.includes(centerId);
   };
   const [editing, setEditing] = React.useState<{ sessionId: string; centerId?: string | null } | null>(null);
+  const [cancelling, setCancelling] = React.useState<PatientAppointment | null>(null);
+  const cancel = async (a: PatientAppointment, reason: string) => {
+    try {
+      await cancelDayRow({ id: a.id, kind: a.kind, centerId: (a.centerId ?? center)! }, reason);
+    } catch (err) {
+      toast.error(tToasts("cancelFailed", { message: apiErrorLabel(err) })); // stays open: the reason is kept
+      return;
+    }
+    toast.success(tToasts("cancelled"));
+    setCancelling(null);
+    data.reload();
+    onCancelled();
+  };
 
   // Nothing booked: nothing to show (owner, 24-dic-2026). A list that failed to load still says so.
-  if (data.upcoming.length === 0 && data.failed.length === 0 && !editing) return null;
+  if (data.upcoming.length === 0 && data.failed.length === 0 && !editing && !cancelling) return null;
 
   return (
     <section className="flex flex-col gap-2" aria-label={t("bookedTitle")}>
@@ -172,6 +194,17 @@ export function PatientBookedList({
                             </button>
                           )}
                           <BookedRowInfo appointment={a} center={center} />
+                          {canCancelBooked(a, heldCenters, center, todayIso, nowTime) && (
+                            <button
+                              type="button"
+                              title={tPatient("cancelTitle")}
+                              aria-label={`${tPatient("cancelTitle")}: ${nameOf(a)}, ${dayLabel(day.date)}, ${hourOf(a)}`}
+                              onClick={() => setCancelling(a)}
+                              className="inline-flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                            >
+                              <HugeiconsIcon icon={Cancel01Icon} className="size-4" />
+                            </button>
+                          )}
                         </span>
                       </li>
                     );
@@ -181,6 +214,15 @@ export function PatientBookedList({
             );
           })}
         </ul>
+      )}
+      {cancelling && (
+        <CancelAppointmentDialog
+          open
+          appointmentId={cancelling.id}
+          description={`${nameOf(cancelling)} · ${dayLabel(cancelling.date)} · ${hourOf(cancelling)}`}
+          onKeep={() => setCancelling(null)}
+          onCancel={(reason) => cancel(cancelling, reason)}
+        />
       )}
       <EditBookingDialog
         sessionId={editing?.sessionId ?? null}

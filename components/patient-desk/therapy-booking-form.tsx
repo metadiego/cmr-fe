@@ -79,6 +79,7 @@ export function TherapyBookingForm({
   defaultServiceId,
   onClose,
   onBooked,
+  onCancelled,
 }: {
   /** The desk's patient; absent (the header's «Agendar servicio») = picked here, as in Citas. */
   patient?: { id: string; name: string; record?: string | null; phone?: string | null };
@@ -88,6 +89,8 @@ export function TherapyBookingForm({
   defaultServiceId?: string;
   onClose: () => void;
   onBooked: () => void;
+  /** One of «Ya agendadas» was cancelled; the form stays open. */
+  onCancelled?: () => void;
 }) {
   const t = useTranslations("therapyBooking");
   const tSeries = useTranslations("appointmentsBooking.series");
@@ -460,6 +463,10 @@ export function TherapyBookingForm({
               patient={{ id: patient.id, name: patient.name, record: patient.record ?? null, phone: patient.phone ?? null }}
               centerInfo={centerInfo && resultCenter(centerInfo)}
               centers={centersRes.state.kind === "ok" ? centersRes.state.data : undefined}
+              onCancelled={() => {
+                rules.reloadBookable();
+                onCancelled?.();
+              }}
             />
           )}
           <SeriesFrequency

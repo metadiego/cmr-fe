@@ -29,4 +29,16 @@ el `bought` del BE es lo pendiente, y se mostraba como lo comprado.
 
 La fecha sale una vez, como cabecera del día (fija al hacer scroll), y debajo sus citas por hora: hora (con el
 cambio de fecha y hora de un clic), nombre, estado y acciones. Si el formulario está agendando ese día, la
-cabecera se marca con «misma fecha» y cada fila conserva su estado. La hoja impresa no cambia.
+cabecera se marca con «misma fecha» y cada fila conserva su estado.
+
+**Cancelar desde la lista.** Cada cita cuyo paciente no ha llegado lleva una ✕ que cancela solo esa cita: pide el
+motivo (obligatorio en el BE) y confirma. Mismos permisos que en Citas, comprobados en el centro de la cita. La
+sesión vuelve a quedar por agendar y el mostrador se refresca. Con el paciente ya presente no sale: eso es «no
+atendida», en el menú de su fila.
+
+## «Imprimir citas»: vista previa de la hoja (dueño, 29-dic-2026)
+
+Abre la hoja carta tal como sale de la impresora (el mismo documento, no una lista aparte), con «Imprimir»,
+«Enviar por SMS» y «Cerrar»; desde la ventana de impresión del navegador se guarda como PDF. Vale también para
+«Imprimir citas» de Citas. Tras agendar o mover sigue la confirmación, ahora agrupada por día. La hoja conserva
+su regla del 5-dic-2026: los servicios de un día en una línea, a la primera hora.

@@ -4,36 +4,51 @@
 
 import { permissionAliases } from "../../rbac/permission-aliases.ts"
 import { normalizeTime } from "./availability.ts"
-import { railActions, type PatientAppointment } from "./patient-appointments.ts"
+import { railActions, type PatientAppointment, type RailActions } from "./patient-appointments.ts"
 import { rejectDate, type DateRejection } from "./series-edit.ts"
 
-/** The permissions railActions asks about for a move, by their English name (what the BE answers to). */
-export const MOVE_PERMISSIONS = [
+/** The permissions railActions asks about for a move or a cancel, by their English name (what the BE
+ * answers to). */
+export const BOOKED_ROW_PERMISSIONS = [
   "appointments.update",
   "appointments.create",
   "frontdesk.update",
+  "frontdesk.create",
 ] as const
 
 /** Centers per permission (`/me/centros-donde-puedo`); null = not known (loading or failed). */
 export type HeldCenters = Partial<Record<string, readonly string[] | null>>
 
-/** Whether this row can be moved here: started / past rows never; the rest by permission in its center. */
-export function canMoveBooked(
+/** What the rail's rule offers for this row, with each permission checked in the row's own center. */
+function bookedActions(
   a: PatientAppointment,
   held: HeldCenters,
   fallbackCenter: string | undefined,
   todayIso: string,
   nowTime: string
-): boolean {
+): RailActions | null {
   const center = a.centerId ?? fallbackCenter
-  if (!center || a.date < todayIso) return false
+  if (!center || a.date < todayIso) return null
   const can = (perm: string) => {
     const names = permissionAliases(perm)
     return Object.entries(held).some(
       ([k, ids]) => names.includes(k) && !!ids?.includes(center)
     )
   }
-  return railActions(a, { past: false, can, todayIso, nowTime }).move
+  return railActions(a, { past: false, can, todayIso, nowTime })
+}
+
+/** Whether this row can be moved here: started / past rows never; the rest by permission in its center. */
+export function canMoveBooked(...args: Parameters<typeof bookedActions>): boolean {
+  return bookedActions(...args)?.move ?? false
+}
+
+/**
+ * Whether this row can be cancelled here. Never once the patient arrived: the BE then records «not
+ * served» instead of a cancel, and that is the desk's own row menu, which says so.
+ */
+export function canCancelBooked(...args: Parameters<typeof bookedActions>): boolean {
+  return !args[0].showedUp && (bookedActions(...args)?.cancel ?? false)
 }
 
 export type MoveCheck =
