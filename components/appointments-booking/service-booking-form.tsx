@@ -162,7 +162,7 @@ export function ServiceBookingForm({
   const bookableLeft = bookableState === "ok" && bookableMap ? (balance?.bookable ?? 0) : undefined;
   const cap = capFor(bookableLeft);
   // What is LEFT to show (bought − used), never minus bookings (owner 1-dec-2026); the cap above stays bookable.
-  const left = balance ? leftCount(bookableBalanceParts(balance.bought, balance.booked, balance.bookable)) : 0;
+  const left = balance ? leftCount(bookableBalanceParts(balance)) : 0;
   const total = Math.max(1, Math.min(cap.max, totalChoice ?? cap.defaultTotal));
   const boughtElsewhere = balance && center ? otherCenters(balance.sources, center) : [];
 

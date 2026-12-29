@@ -86,6 +86,18 @@ export function splitUpcomingPast(
   return { upcoming, past };
 }
 
+/** Rows already in date order, one group per calendar day (`YYYY-MM-DD`); the order inside a day is kept. */
+export function groupByDate<T extends { date: string }>(items: readonly T[]): { date: string; items: T[] }[] {
+  const days: { date: string; items: T[] }[] = [];
+  for (const item of items) {
+    const date = item.date.slice(0, 10);
+    const last = days.at(-1);
+    if (last?.date === date) last.items.push(item);
+    else days.push({ date, items: [item] });
+  }
+  return days;
+}
+
 /** Today's appointment whose start time already passed (it is not offered Move or any change). */
 export function startedToday(a: Pick<PatientAppointment, "date" | "time">, todayIso: string, nowTime: string): boolean {
   if (a.date !== todayIso || !a.time) return false;

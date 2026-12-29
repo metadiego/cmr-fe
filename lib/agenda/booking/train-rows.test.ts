@@ -34,7 +34,7 @@ function train(slots: TrainSlot[], legs: string[] = []): PatientTrain {
 }
 function bookable(entries: Record<string, number>): Map<string, BookableService> {
   return new Map(
-    Object.entries(entries).map(([serviceId, n]) => [serviceId, { serviceId, bought: n, booked: 0, bookable: n, sources: [] }]),
+    Object.entries(entries).map(([serviceId, n]) => [serviceId, { serviceId, pending: n, booked: 0, bookable: n, sources: [] }]),
   );
 }
 

@@ -51,9 +51,14 @@ export function visitTypeId<T extends { id: string; slug?: string | null }>(type
   return types.find((x) => x.slug === slug)?.id ?? "";
 }
 
+/** Has sessions pending and every one is already booked: listed so nobody takes it for a lost purchase. */
+export function isAllBooked(row: { bookable: number } | undefined): boolean {
+  return !!row && row.bookable <= 0;
+}
+
 /**
- * The services a patient can still book: only those with bookable sessions left (bought − attended −
- * already booked), most bookable first. `undefined` while the balance is unknown (loading or failed):
+ * The services a patient has sessions pending of (those in the balance), most bookable first; the fully
+ * booked ones close the list (isAllBooked: shown, not pickable). `undefined` while the balance is unknown (loading or failed):
  * there is no fallback to every service once a patient is chosen.
  */
 export function bookableServicesList<T extends { id: string }>(
@@ -62,7 +67,7 @@ export function bookableServicesList<T extends { id: string }>(
 ): T[] | undefined {
   if (!bookable) return undefined;
   const left = (x: T) => bookable.get(x.id)?.bookable ?? 0;
-  return services.filter((x) => left(x) > 0).sort((a, b) => left(b) - left(a));
+  return services.filter((x) => bookable.has(x.id)).sort((a, b) => left(b) - left(a));
 }
 
 /**

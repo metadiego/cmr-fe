@@ -569,6 +569,7 @@ export function PatientDesk() {
           center={gate.centro}
           defaultDate={date}
           defaultServiceId={schedule.servicioId}
+          onCancelled={data.refresh}
           onClose={() => setSchedule({ open: false })}
           onBooked={() => {
             data.refresh()

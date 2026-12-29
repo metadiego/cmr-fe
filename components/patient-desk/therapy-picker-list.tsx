@@ -8,35 +8,23 @@ import { ArrowDown01Icon, ArrowUp01Icon, Cancel01Icon, DragDropVerticalIcon } fr
 import { Button } from "@/components/ui/button";
 import { Stepper } from "@/components/appointments-booking/series-frequency";
 import { moveItem } from "@/lib/agenda/booking/train-why";
-import { leftCount, serviceBalanceLabel, type ServiceBalanceParts } from "@/lib/agenda/service-balance";
+import type { PickableTherapy } from "@/lib/agenda/booking/pickable-therapies";
+import { leftCount, serviceBalanceLabel } from "@/lib/agenda/service-balance";
 import { cn } from "@/lib/utils";
-
-export interface PickableTherapy {
-  id: string;
-  name: string;
-  /** Sessions left to book (only therapies with some are listed) — the bare count, used only when
-   * `balance` is null (the source hasn't sent purchased/used/booked yet). */
-  bookable: number;
-  /** compradas/usadas/agendadas/por-agendar, for the ONE shared label (lib/agenda/service-balance.ts)
-   * — never a bare "quedan N" once the caller can compute these (owner, 30-nov-2026). */
-  balance: ServiceBalanceParts | null;
-  /** Charged per area (the laser): a therapy in the visit shows the areas stepper. */
-  perArea: boolean;
-  /** Per visit, or per area when `perArea`; null = not known yet (the BE plans it once in the visit). */
-  minutes: number | null;
-}
 
 const MAX_AREAS = 6;
 
 // The left side of the patient desk's therapy form. «La visita»: the therapies in the visit, numbered in
 // the order they are done, reordered by dragging (or with the arrow keys on the handle, or the ↑↓ shown
-// on phones), each with its areas stepper when charged per area and a ✕ to take it out; the patient's
-// time at the clinic closes the list. «Añadir terapia»: the others the patient has sessions left for.
+// on phones), each with its body areas when charged per area (a labelled line of its own: beside the
+// sessions left, a bare number read as sessions; owner, 29-dic-2026) and a ✕ to take it out; the patient's
+// time at the clinic closes the list. «Añadir terapia»: the others the patient has sessions left for;
+// one with every session already booked is listed too, disabled, and says so.
 
 // The sessions first («Quedan 2 de 2», then what is already booked), how long it takes under them. One
 // green run of four numbers was confusing (owner, 24-dic-2026); the full count (bought, used, left,
 // booked) stays as the tooltip, from the shared label.
-function Meta({ s }: { s: PickableTherapy }) {
+function Meta({ s, areas = 1 }: { s: PickableTherapy; areas?: number }) {
   const t = useTranslations("therapyBooking");
   return (
     <span
@@ -49,7 +37,12 @@ function Meta({ s }: { s: PickableTherapy }) {
         </span>
         {!!s.balance?.booked && <span className="whitespace-nowrap">{t("balanceBooked", { n: s.balance.booked })}</span>}
       </span>
-      {s.minutes != null && <span>{s.perArea ? t("minutesPerArea", { n: s.minutes }) : t("minutes", { n: s.minutes })}</span>}
+      {s.minutes != null && (
+        <span>
+          {s.perArea ? t("minutesPerArea", { n: s.minutes }) : t("minutes", { n: s.minutes })}
+          {s.perArea && areas > 1 && ` · ${t("minutesTotal", { n: s.minutes * areas })}`}
+        </span>
+      )}
     </span>
   );
 }
@@ -77,6 +70,8 @@ export function TrainVisitList({
   const [dragging, setDragging] = React.useState<number | null>(null);
   const [over, setOver] = React.useState<number | null>(null);
   const ids = visit.map((s) => s.id);
+  // Untouched, it says what the BE planned, not a 1 nobody chose.
+  const areasOf = (s: PickableTherapy) => areas[s.id] ?? s.plannedAreas ?? 1;
   const move = (from: number, to: number) => {
     if (to < 0 || to >= ids.length || from === to) return;
     onReorder(moveItem(ids, from, to));
@@ -142,21 +137,24 @@ export function TrainVisitList({
             >
               {i + 1}
             </span>
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="truncate text-sm font-medium">{s.name}</span>
-              <Meta s={s} />
-            </span>
-            {s.perArea && (
-              <Stepper
-                compact
-                label={`${t("areas")} · ${s.name}`}
-                value={areas[s.id] ?? 1}
-                min={1}
-                max={MAX_AREAS}
-                disabled={disabled}
-                onChange={(n) => onAreas(s.id, n)}
-              />
-            )}
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="text-sm font-medium">{s.name}</span>
+              <Meta s={s} areas={areasOf(s)} />
+              {s.perArea && (
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="text-xs font-medium">{t("bodyAreas")}</span>
+                  <Stepper
+                    compact
+                    label={`${t("bodyAreas")} · ${s.name}`}
+                    value={areasOf(s)}
+                    min={1}
+                    max={MAX_AREAS}
+                    disabled={disabled}
+                    onChange={(n) => onAreas(s.id, n)}
+                  />
+                </div>
+              )}
+            </div>
             {visit.length > 1 && (
               <span className="flex flex-col sm:hidden">
                 <Button
@@ -217,14 +215,21 @@ export function TherapyAddList({
   return (
     <ul className="divide-y overflow-hidden rounded-xl border bg-card" aria-label={t("addTherapy")}>
       {services.map((s) => (
-        <li key={s.id} className="flex items-center justify-between gap-3 px-3 py-2">
+        <li
+          key={s.id}
+          className={cn("flex items-center justify-between gap-3 px-3 py-2", s.allBooked && "bg-muted/40")}
+        >
           <span className="flex min-w-0 flex-col gap-0.5">
-            <span className="truncate text-sm">{s.name}</span>
+            <span className={cn("text-sm", s.allBooked && "text-muted-foreground")}>{s.name}</span>
             <Meta s={s} />
           </span>
-          <Button type="button" size="xs" variant="outline" disabled={disabled} onClick={() => onAdd(s.id)}>
-            + {t("add")}
-          </Button>
+          {s.allBooked ? (
+            <span className="shrink-0 text-xs font-medium text-muted-foreground">{t("allBooked")}</span>
+          ) : (
+            <Button type="button" size="xs" variant="outline" disabled={disabled} onClick={() => onAdd(s.id)}>
+              + {t("add")}
+            </Button>
+          )}
         </li>
       ))}
     </ul>

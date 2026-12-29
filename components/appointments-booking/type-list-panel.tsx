@@ -12,6 +12,7 @@ import { TypeListRow } from "@/components/appointments-booking/type-list-row";
 import {
   bookableServicesList,
   filterMedicalTypes,
+  isAllBooked,
   NEXT_OPENING_DAYS,
   patientServicesView,
   typeListGroups,
@@ -19,6 +20,7 @@ import {
 } from "@/lib/agenda/booking/type-list";
 import type { BookingKind } from "@/lib/agenda/booking/url-state";
 import { otherCenters } from "@/lib/agenda/booking/booking-cap";
+import type { BookableService } from "@/lib/api/frontdesk";
 import { getBookingHolidays } from "@/lib/api/festivos";
 import { inDaysPR, todayPR } from "@/lib/format/fecha";
 import { ErrorState, Panel } from "@/components/kit/panel";
@@ -27,14 +29,13 @@ import { bookableBalanceParts, leftCount } from "@/lib/agenda/service-balance";
 import { Skeleton } from "@/components/ui/skeleton";
 
 // What is LEFT (bought − used), never minus what is booked (owner 1-dec-2026, Bayamón 85851).
-const leftOf = (b: { bought: number; booked: number; bookable: number } | undefined) =>
-  b ? leftCount(bookableBalanceParts(b.bought, b.booked, b.bookable)) : 0;
+const leftOf = (b: BookableService | undefined) => (b ? leftCount(bookableBalanceParts(b)) : 0);
 
 // "What are we booking?": a searchable list (accent- and case-insensitive) of the medical appointment
 // types and the center's services, each row with its next free time. With a patient chosen, the booking
 // rules apply (spec 2026-11-23-appointments-booking-upgrades §4): the medical types follow whether they
-// were attended before (first visit vs follow-up), and the only services listed are those they can
-// still book (bookable sessions > 0, packages from any center), in one "<name>'s services" group. Never
+// were attended before (first visit vs follow-up), and the only services listed are those they have
+// sessions pending of (packages from any center; fully booked ones last and disabled), in one "<name>'s services" group. Never
 // a fallback to every service: while that balance loads the group shows skeleton rows, on failure an
 // error with retry. Keyboard: ↓ from the search goes into the list, ↑/↓ move through rows, Enter picks
 // (in the search: the first row).
@@ -125,6 +126,9 @@ export function TypeListPanel({
     return sources ? otherCenters(sources, center) : undefined;
   };
 
+  const allBooked = (x: { kind: BookingKind; id: string }) =>
+    patientMode && x.kind === "service" && isAllBooked(bookable?.get(x.id));
+
   const rows = () => [...(listRef.current?.querySelectorAll<HTMLButtonElement>("[data-type-row]") ?? [])];
   const onListKey = (e: React.KeyboardEvent) => {
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
@@ -139,7 +143,7 @@ export function TypeListPanel({
       e.preventDefault();
       rows()[0]?.focus();
     } else if (e.key === "Enter") {
-      const first = groups.find((g) => g.items.length > 0)?.items[0];
+      const first = groups.flatMap((g) => g.items).find((x) => !allBooked(x));
       if (first) {
         e.preventDefault();
         onPick(first.kind, first.id);
@@ -218,6 +222,7 @@ export function TypeListPanel({
                           holidays={holidays}
                           sessionsLeft={patientMode && x.kind === "service" ? leftOf(bookable?.get(x.id)) : 0}
                           sessionsBooked={patientMode && x.kind === "service" ? (bookable?.get(x.id)?.booked ?? 0) : 0}
+                          allBooked={allBooked(x)}
                           otherCenters={patientMode && x.kind === "service" ? otherCentersOf(x.id) : undefined}
                           onPick={onPick}
                         />

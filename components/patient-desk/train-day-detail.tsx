@@ -15,10 +15,9 @@ import type { ExistingSession } from "@/hooks/use-train-series-availability";
 import { cn } from "@/lib/utils";
 
 // The timetable under one date of the patient desk's therapy form: one line per therapy with the start
-// and end the BE planned and its minutes (the row above shows when the patient leaves), in a quiet inset
-// box. A therapy the patient already has that day is marked on its own line, red, with the time and
+// and end the BE planned and its minutes, its notes under the name (the body of the date's card). A therapy the patient already has that day is marked on its own line, red, with the time and
 // status of what is booked, so it can be taken off right there. Each therapy can be taken off that date
-// (never the last one; the ✕ shows on hover from sm up) and put back from the chips below.
+// (never the last one) and put back from the chips below.
 
 // The stage labels a booked session names (`therapyBooking.sessionStatus.*`); cancelled ones never show.
 const STATUS_KEYS = ["upcoming", "waiting", "in_therapy", "done"] as const;
@@ -107,54 +106,57 @@ export function TrainDayDetail({
   const stuck = why && why.kind !== "free" ? why : null;
 
   return (
-    <div className="ml-7 flex flex-col gap-1.5">
-      <ol
-        className="rounded-lg bg-muted/40 px-3 py-1 text-xs tabular-nums dark:bg-muted/25"
-        aria-label={t("daySchedule")}
-      >
+    <div className="@container flex flex-col gap-3 pb-3">
+      <ol className="divide-y border-t px-4 tabular-nums" aria-label={t("daySchedule")}>
         {lines.map((leg) => {
           const had = booked.get(leg.serviceId);
           const label = had?.label;
           const status = label && (STATUS_KEYS as readonly string[]).includes(label) ? tStatus(label as (typeof STATUS_KEYS)[number]) : null;
+          const after = left?.[leg.serviceId];
           return (
-            <li key={leg.serviceId} className="group grid min-h-7 grid-cols-[5.75rem_minmax(0,1fr)_auto_1.5rem] items-center gap-x-3">
-              <span className={cn("font-medium", !leg.start && "text-muted-foreground")}>
+            <li
+              key={leg.serviceId}
+              className="grid grid-cols-[minmax(0,1fr)_auto_1.5rem] items-baseline gap-x-4 gap-y-0.5 py-3 @md:grid-cols-[10.5rem_minmax(0,1fr)_auto_1.5rem]"
+            >
+              <span className={cn("col-span-full font-medium whitespace-nowrap @md:col-span-1", !leg.start && "text-muted-foreground")}>
                 {leg.start && leg.end ? `${formatTime12(format, leg.start)} – ${formatTime12(format, leg.end)}` : "—"}
               </span>
-              <span className="flex min-w-0 flex-col py-1 leading-tight">
-                <span
+              {/* The name, then its notes on a line of their own: they wrap, nothing is cut. */}
+              <div className="min-w-0 space-y-0.5">
+                <p
                   className={cn(
-                    "truncate",
-                    stuck?.serviceId === leg.serviceId && "font-medium text-warning-foreground",
-                    had && "font-medium text-destructive",
+                    "font-medium",
+                    stuck?.serviceId === leg.serviceId && "text-warning-foreground",
+                    had && "text-destructive",
                   )}
                 >
                   {serviceName(leg.serviceId)}
-                  {(leg.parallel || leg.together) && <span className="font-normal text-muted-foreground"> · {t("alongside")}</span>}
-                  {left?.[leg.serviceId] !== undefined && (
-                    <span className={cn("font-normal", left[leg.serviceId] > 0 ? "text-success-foreground" : "text-warning-foreground")}>
-                      {" · "}
-                      {left[leg.serviceId] > 0 ? t("leftAfterVisit", { n: left[leg.serviceId] }) : t("lastOne")}
-                    </span>
-                  )}
-                </span>
+                </p>
+                {(leg.parallel || leg.together || after !== undefined) && (
+                  <p className="text-xs text-muted-foreground">
+                    {(leg.parallel || leg.together) && t("alongside")}
+                    {(leg.parallel || leg.together) && after !== undefined && " · "}
+                    {after !== undefined && (
+                      <span className={after > 0 ? "text-success-foreground" : "text-warning-foreground"}>
+                        {after > 0 ? t("leftAfterVisit", { n: after }) : t("lastOne")}
+                      </span>
+                    )}
+                  </p>
+                )}
                 {had && (
-                  <span className="truncate text-[11px] text-destructive/80">
+                  <p className="text-xs text-destructive/80">
                     {had.time ? t("bookedAt", { time: formatTime12(format, had.time) }) : t("alreadyBooked", { n: 1 })}
                     {status && ` · ${status}`}
-                  </span>
+                  </p>
                 )}
-              </span>
-              <span className="text-muted-foreground">{leg.minutes !== null ? t("minutes", { n: leg.minutes }) : ""}</span>
+              </div>
+              <span className="text-right text-muted-foreground">{leg.minutes !== null ? t("minutes", { n: leg.minutes }) : ""}</span>
               {canRemove ? (
                 <Button
                   type="button"
                   size="icon-xs"
                   variant="ghost"
-                  className={cn(
-                    "text-muted-foreground transition-opacity focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100",
-                    had && "text-destructive sm:opacity-100",
-                  )}
+                  className={cn("self-center text-muted-foreground hover:text-destructive", had && "text-destructive")}
                   disabled={disabled}
                   aria-label={t("removeFromDay", { therapy: serviceName(leg.serviceId) })}
                   title={t("removeFromDay", { therapy: serviceName(leg.serviceId) })}
@@ -170,14 +172,14 @@ export function TrainDayDetail({
         })}
       </ol>
       {others.length > 0 && (
-        <p className="rounded-lg bg-info/60 px-3 py-1.5 text-xs text-info-foreground tabular-nums">
+        <p className="mx-4 rounded-lg bg-info/60 px-3 py-1.5 text-xs text-info-foreground tabular-nums">
           {t("sameDayOthers", {
             list: others.map((o) => (o.time ? `${formatTime12(format, o.time)} ${o.name}` : o.name)).join(" · "),
           })}
         </p>
       )}
       {stuck && row.reason !== "duplicate" && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-warning/40 px-3 py-2 text-xs text-warning-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-2 mx-4 rounded-lg bg-warning/40 px-3 py-2 text-xs text-warning-foreground">
           <span>
             {t(stuck.kind === "overbook" ? "whyOverbook" : "whyBlocked", {
               time: formatTime12(format, row.time),
@@ -192,10 +194,10 @@ export function TrainDayDetail({
         </div>
       )}
       {runOut.length > 0 && (
-        <p className="text-xs text-muted-foreground">{t("runOutBefore", { list: runOut.map(serviceName).join(", ") })}</p>
+        <p className="px-4 text-xs text-muted-foreground">{t("runOutBefore", { list: runOut.map(serviceName).join(", ") })}</p>
       )}
       {removed.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-1.5 px-4 text-xs text-muted-foreground">
           <span>{t("notThisDay")}</span>
           {removed.map((id) => (
             <Button

@@ -22,6 +22,7 @@ export function TypeListRow({
   holidays,
   sessionsLeft,
   sessionsBooked = 0,
+  allBooked = false,
   otherCenters,
   onPick,
 }: {
@@ -31,6 +32,8 @@ export function TypeListRow({
   sessionsLeft: number;
   /** Already booked of what is left: information beside it, never subtracted. */
   sessionsBooked?: number;
+  /** Every pending session is already booked: the row says so and cannot be picked. */
+  allBooked?: boolean;
   /** A patient's sessions bought in another center than the booking one: those centers' names. */
   otherCenters?: string[];
   onPick: (kind: BookingKind, typeId: string) => void;
@@ -51,7 +54,7 @@ export function TypeListRow({
     return () => io.disconnect();
   }, [seen]);
 
-  const next = useNextOpening({ center, kind: type.kind, typeId: type.id, holidays, enabled: seen });
+  const next = useNextOpening({ center, kind: type.kind, typeId: type.id, holidays, enabled: seen && !allBooked });
   const notConfigured = next.state === "notConfigured";
 
   const meta: string[] = [];
@@ -90,11 +93,14 @@ export function TypeListRow({
       <button
         ref={ref}
         type="button"
-        data-type-row
+        data-type-row={allBooked ? undefined : ""}
+        disabled={allBooked}
         onClick={() => onPick(type.kind, type.id)}
         className={cn(
-          "grid w-full grid-cols-[4px_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border bg-card px-3 py-2 text-left",
-          "hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+          "grid w-full grid-cols-[4px_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border px-3 py-2 text-left",
+          allBooked
+            ? "bg-muted/40 text-muted-foreground"
+            : "bg-card hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
           notConfigured && "opacity-60",
         )}
       >
@@ -120,8 +126,14 @@ export function TypeListRow({
           </span>
         </span>
         <span className="flex flex-col items-end text-right text-xs">
-          <span className="text-muted-foreground">{t("nextFree")}</span>
-          {nextLabel}
+          {allBooked ? (
+            <span className="font-medium text-muted-foreground">{t("allBooked")}</span>
+          ) : (
+            <>
+              <span className="text-muted-foreground">{t("nextFree")}</span>
+              {nextLabel}
+            </>
+          )}
         </span>
       </button>
     </li>

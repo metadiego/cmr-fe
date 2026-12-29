@@ -10,6 +10,7 @@ import {
   hasBookableTime,
   firstOpening,
   foldText,
+  isAllBooked,
   isEmptyDay,
   matchesQuery,
   patientServicesView,
@@ -78,11 +79,17 @@ test("filterMedicalTypes: unknown visit kind (loading or failed) keeps every typ
   assert.deepEqual(filterMedicalTypes(kinds, undefined).map((x) => x.id), ["n", "s", "o"]);
 });
 
-test("bookableServicesList: only bookable > 0, most bookable first; undefined while unknown", () => {
+test("bookableServicesList: most bookable first, fully booked last, none without a purchase; undefined while unknown", () => {
   const list = bookableServicesList(services, new Map([["s1", { bookable: 2 }], ["s2", { bookable: 0 }], ["s3", { bookable: 5 }]]));
-  assert.deepEqual(list?.map((x) => x.id), ["s3", "s1"]);
+  assert.deepEqual(list?.map((x) => x.id), ["s3", "s1", "s2"]);
   assert.equal(bookableServicesList(services, undefined), undefined);
   assert.deepEqual(bookableServicesList(services, new Map()), []);
+});
+
+test("isAllBooked: listed with nothing left to book; never while the balance is unknown or absent", () => {
+  assert.equal(isAllBooked({ bookable: 0 }), true);
+  assert.equal(isAllBooked({ bookable: 1 }), false);
+  assert.equal(isAllBooked(undefined), false);
 });
 
 test("typeListGroups patient mode: Medical + the patient's services, no packages/services groups", () => {

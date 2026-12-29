@@ -5,6 +5,7 @@ import * as React from "react";
 import type { BookingResult } from "@/lib/agenda/booking/booking-result";
 import { getMyCallsToday } from "@/lib/api/booking-sources";
 import { bookingSourceTargets, noCallsToday, type MyCallsToday } from "@/lib/comunicaciones/booking-source";
+import { AppointmentPrintDialog } from "./appointment-print-dialog";
 import { BookingResultDialog } from "./booking-result-dialog";
 import { BookingSourceDialog } from "./booking-source-dialog";
 
@@ -94,7 +95,12 @@ export function BookingResultProvider({ children }: { children: React.ReactNode 
           onClose={closeQuestion}
         />
       )}
-      {result && <BookingResultDialog result={result} onClose={() => setResult(null)} />}
+      {result &&
+        (result.mode === "upcoming" ? (
+          <AppointmentPrintDialog result={result} onClose={() => setResult(null)} />
+        ) : (
+          <BookingResultDialog result={result} onClose={() => setResult(null)} />
+        ))}
     </BookingResultContext.Provider>
   );
 }
