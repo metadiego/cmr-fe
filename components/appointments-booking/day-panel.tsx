@@ -9,7 +9,7 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Tooltip } from "@/components/ui/tooltip";
-import { inWindow, sessionCount, type BookingSlot, type DaySlots, type TimeWindow } from "@/lib/agenda/booking/availability";
+import { inWindow, sessionsThatFit, type BookingSlot, type DaySlots, type TimeWindow } from "@/lib/agenda/booking/availability";
 import type { DayResult } from "@/hooks/use-booking-availability";
 import { MoveAppointmentDialog } from "@/components/appointments-booking/move-appointment-dialog";
 import { startHours } from "@/lib/agenda/booking/start-hours";
@@ -216,7 +216,7 @@ function TimeGroup({
 
   const hourBox = (hour: string, starts: BookingSlot[]) => {
     const label = formatTime12(format, `${hour}:00`);
-    const free = sessionCount(day, starts.reduce((n, s) => n + Math.max(s.free, 0), 0));
+    const free = sessionsThatFit(day, starts);
     const bookable = starts.some((s) => s.state !== "unavailable");
     const isOpen = hour === openHour;
     return (

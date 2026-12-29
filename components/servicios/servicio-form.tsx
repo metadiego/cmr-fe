@@ -14,7 +14,7 @@ import {
 } from "@/lib/api/servicios";
 import type { Centro } from "@/lib/api/centers";
 import { apiErrorLabel } from "@/lib/api/errors";
-import { payloadBulkDirty } from "@/lib/servicios/bulk-diff";
+import { colorToSave, payloadBulkDirty, startStepOf } from "@/lib/servicios/bulk-diff";
 import { ColorField, Toggle, GrupoSelect, StartStepField, PrimaryPackageRuleSelect, SessionUnitSelect, IncludesServiceSelect } from "@/components/servicios/servicio-form-fields";
 import { FormSheet } from "@/components/kit/form-sheet";
 import { Field } from "@/components/kit/field";
@@ -150,7 +150,7 @@ export function ServicioForm({
   function payloadComun() {
     return {
       name: form.nombre.trim(),
-      color: form.color,
+      color: servicio ? colorToSave(servicio.color, inicial.color, form.color) : form.color,
       sortOrder: form.orden.trim() ? Number(form.orden) : undefined,
       billingGroupId: form.grupoFacturacionId || undefined,
       productId: form.productoId || undefined,
@@ -161,7 +161,7 @@ export function ServicioForm({
       primaryPackageRule: form.primaryPackageRule,
       sessionUnit: form.sessionUnit,
       oneVialPerPatient: form.oneVialPerPatient,
-      startStepMinutes: Number(form.startStep) > 0 ? Number(form.startStep) : null,
+      startStepMinutes: startStepOf(form.startStep),
       includesServiceSlug: form.incluyeServicio || null,
     };
   }
