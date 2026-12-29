@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import {
+import { groupByDate,
   fromCita,
   fromSesion,
   railActions,
@@ -265,4 +265,18 @@ test("the status label comes from the stage: not served is told apart, a called 
   assert.equal(fromSesion(sesion({ status: "cancelada", presentAt: "2026-11-10T13:00:00Z" })).stageLabel, "not_served");
   assert.equal(fromSesion(sesion({ status: "pendiente" })).stageLabel, "upcoming");
   assert.equal(fromSesion(sesion({ status: "rara" })).stageLabel, null);
+});
+
+test("groupByDate: one group per day, in order, each keeping its rows' order", () => {
+  const at = (id: string, date: string) => ({ id, date });
+  const days = groupByDate([at("a", "2027-01-02"), at("b", "2027-01-02T00:00:00"), at("c", "2027-01-05"), at("d", "2027-01-09")]);
+  assert.deepEqual(
+    days.map((d) => [d.date, d.items.map((i) => i.id)]),
+    [
+      ["2027-01-02", ["a", "b"]],
+      ["2027-01-05", ["c"]],
+      ["2027-01-09", ["d"]],
+    ],
+  );
+  assert.deepEqual(groupByDate([]), []);
 });

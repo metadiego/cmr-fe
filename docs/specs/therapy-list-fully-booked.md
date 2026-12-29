@@ -24,3 +24,9 @@ el `bought` del BE es lo pendiente, y se mostraba como lo comprado.
 2. `lib/agenda/booking/pickable-therapies.ts` (nuevo, con pruebas): la lista de «Programar terapias».
 3. `lib/agenda/booking/type-list.ts`: `isAllBooked`, y `bookableServicesList` conserva las agendadas.
 4. `therapy-picker-list.tsx`, `therapy-visit-panel.tsx`, `type-list-row.tsx`, `type-list-panel.tsx` y textos.
+
+## «Ya agendadas» por día (dueño, 29-dic-2026)
+
+La fecha sale una vez, como cabecera del día (fija al hacer scroll), y debajo sus citas por hora: hora (con el
+cambio de fecha y hora de un clic), nombre, estado y acciones. Si el formulario está agendando ese día, la
+cabecera se marca con «misma fecha» y cada fila conserva su estado. La hoja impresa no cambia.

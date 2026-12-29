@@ -8363,6 +8363,7 @@
     "lastOne": "the last one",
     "leftAfterVisit": "after this visit, {n} will remain",
     "bookedTitle": "Already booked",
+    "noTime": "No time",
     "sameDateAsVisit": "same date",
     "sameDayOthers": "Already that day: {list}",
     "bornConfirmed": "Book as confirmed",
