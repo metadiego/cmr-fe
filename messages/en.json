@@ -8362,7 +8362,7 @@
     "notThisDay": "Not on this day:",
     "runOutBefore": "No sessions left for this day: {list}",
     "lastOne": "the last one",
-    "leftAfterVisit": "after this visit, {n} will remain",
+    "leftAfterVisit": "{n} left after this visit",
     "bookedTitle": "Already booked",
     "noTime": "No time",
     "sameDateAsVisit": "same date",

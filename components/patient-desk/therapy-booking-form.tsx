@@ -494,15 +494,13 @@ export function TherapyBookingForm({
           />
 
           {selected.length > 0 && !noDays && (
-            <div className="flex flex-col gap-2 text-sm">
+            <div className="flex flex-col gap-3 text-sm">
               {weekly && edited && <p className="text-xs text-muted-foreground">{tSeries("resetsEdits")}</p>}
-              {span && (
+              {span && !single && (
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                  {!single && (
-                    <p className="text-sm font-medium tabular-nums">
-                      {tSeries("span", { n: rows.length, from: dayLabel(span.first), to: dayLabel(span.last) })}
-                    </p>
-                  )}
+                  <p className="text-sm font-medium tabular-nums">
+                    {tSeries("span", { n: rows.length, from: dayLabel(span.first), to: dayLabel(span.last) })}
+                  </p>
                   {rowsLoaded && !rowsFailed && (
                     <p className="text-xs font-medium">
                       {health.full === 0 && health.blocked === 0 ? (

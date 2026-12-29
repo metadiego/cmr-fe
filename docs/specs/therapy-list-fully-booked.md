@@ -46,3 +46,9 @@ su regla del 5-dic-2026: los servicios de un día en una línea, a la primera ho
 **Diseño de la hoja (dueño, 29-dic-2026).** Título grande, paciente debajo, un encabezado por mes y cada día con su
 número grande, el día de la semana y el mes. Hasta 12 líneas va en letra grande; más, compacta; más de 18, en dos
 columnas. Solo blanco y negro. El teléfono del centro sale con formato.
+
+## Las fechas por agendar: una tarjeta por día (dueño, 29-dic-2026)
+
+Cada fecha es su tarjeta: arriba el día, la hora y su estado; debajo una fila por terapia con su horario en una
+línea, el nombre, sus notas en renglón propio y los minutos. Nada se corta con puntos suspensivos. Con una sola
+fecha no se repite «Todas libres» (la tarjeta ya dice «libre») ni sale el número.

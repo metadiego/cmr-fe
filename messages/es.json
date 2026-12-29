@@ -8362,7 +8362,7 @@
     "notThisDay": "Sin estas este día:",
     "runOutBefore": "Sin sesiones para este día: {list}",
     "lastOne": "la última",
-    "leftAfterVisit": "después de esta visita quedarán {n}",
+    "leftAfterVisit": "quedarán {n} tras esta visita",
     "bookedTitle": "Ya agendadas",
     "noTime": "Sin hora",
     "sameDateAsVisit": "misma fecha",
