@@ -54,3 +54,19 @@ test("dimensionLabel: a known dimension resolves its column header", () => {
 test("dimensionLabel: an unmapped dimension falls back to the raw key, never throws", () => {
   assert.equal(dimensionLabel("nonsense", fakeT), "nonsense");
 });
+test("formatDimensionValue: the attendance status is translated, never the raw enum", () => {
+  const t = Object.assign((k: string) => (k === "reports.analytics.status.attended" ? "Llegó" : k), {
+    has: (k: string) => k === "reports.analytics.status.attended",
+  }) as unknown as Parameters<typeof formatDimensionValue>[4];
+  assert.equal(formatDimensionValue("status", "attended", null, fakeFormat, t), "Llegó");
+});
+test("formatDimensionValue: a billing group shows its translation, or its key made readable", () => {
+  const t = Object.assign((k: string) => (k === "fac.grupo.laser" ? "Láser" : k), {
+    has: (k: string) => k === "fac.grupo.laser",
+  }) as unknown as Parameters<typeof formatDimensionValue>[4];
+  assert.equal(formatDimensionValue("billingGroup", "id-1", "laser", fakeFormat, t), "Láser");
+  assert.equal(formatDimensionValue("billingGroup", "id-2", "suero-vitaminas", fakeFormat, t), "Suero Vitaminas");
+});
+test("formatDimensionValue: weekday arrives as its ISO number with the name in the label", () => {
+  assert.equal(formatDimensionValue("weekday", "1", "Monday", fakeFormat, fakeT), "Lunes");
+});

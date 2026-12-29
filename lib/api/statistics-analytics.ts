@@ -9,7 +9,7 @@ import type { CenterChoice } from "@/lib/clinic-read-scope";
 
 export type SalesBreakdownDimension =
   | "clinic" | "day" | "month" | "weekday" | "hour" | "doctor" | "seller" | "product"
-  | "patient" | "source" | "paymentMethod" | "division";
+  | "patient" | "source" | "paymentMethod" | "division" | "billingGroup";
 
 export type BreakdownTotals = {
   invoices: number;
@@ -56,17 +56,20 @@ export async function getSalesBreakdown(
 }
 
 export type AttendanceDimension =
-  | "clinic" | "day" | "month" | "weekday" | "hour" | "kind" | "service" | "doctor"
+  | "clinic" | "day" | "month" | "weekday" | "hour" | "kind" | "serviceKey" | "doctor"
   | "technician" | "visitType" | "channel" | "status" | "patient";
 export type AttendanceTotals = {
   events: number;
-  attended: number;
+  /** The patient came. */
+  arrived: number;
+  /** That one visit was marked «Asistido». */
+  finished: number;
   noShows: number;
   cancelled: number;
   scheduled: number;
   unrecorded: number;
   patients: number;
-  attendedPatients: number;
+  arrivedPatients: number;
 };
 export type AttendanceRow = AttendanceTotals & {
   group: Record<string, string | null>;

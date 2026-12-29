@@ -1863,7 +1863,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. De todos los centros donde se tiene estadisticas.read (centerIds acota).
+         * Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. Un servicio hoy inactivo sale si tiene trabajo hecho en el periodo. De todos los centros donde se tiene estadisticas.read (centerIds acota).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/estadisticas/servicios`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -1884,7 +1884,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. De todos los centros donde se tiene estadisticas.read (centerIds acota).
+         * Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. Un servicio hoy inactivo sale si tiene trabajo hecho en el periodo. De todos los centros donde se tiene estadisticas.read (centerIds acota).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/estadisticas/services`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -1905,7 +1905,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. De todos los centros donde se tiene estadisticas.read (centerIds acota).
+         * Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. Un servicio hoy inactivo sale si tiene trabajo hecho en el periodo. De todos los centros donde se tiene estadisticas.read (centerIds acota).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/statistics/servicios`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -1926,7 +1926,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. De todos los centros donde se tiene estadisticas.read (centerIds acota).
+         * Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. Un servicio hoy inactivo sale si tiene trabajo hecho en el periodo. De todos los centros donde se tiene estadisticas.read (centerIds acota).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/statistics/services`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -1946,7 +1946,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. De todos los centros donde se tiene estadisticas.read (centerIds acota). */
+        /** Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. Un servicio hoy inactivo sale si tiene trabajo hecho en el periodo. De todos los centros donde se tiene estadisticas.read (centerIds acota). */
         get: operations["EstadisticasController_porServicio[4]_v2"];
         put?: never;
         post?: never;
@@ -1963,7 +1963,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. De todos los centros donde se tiene estadisticas.read (centerIds acota). */
+        /** Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. Un servicio hoy inactivo sale si tiene trabajo hecho en el periodo. De todos los centros donde se tiene estadisticas.read (centerIds acota). */
         get: operations["EstadisticasController_porServicio[5]_v2"];
         put?: never;
         post?: never;
@@ -1980,7 +1980,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. De todos los centros donde se tiene estadisticas.read (centerIds acota). */
+        /** Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. Un servicio hoy inactivo sale si tiene trabajo hecho en el periodo. De todos los centros donde se tiene estadisticas.read (centerIds acota). */
         get: operations["EstadisticasController_porServicio[6]_v2"];
         put?: never;
         post?: never;
@@ -1997,7 +1997,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. De todos los centros donde se tiene estadisticas.read (centerIds acota). */
+        /** Cuánto trabajó cada persona por servicio en un periodo: general (Personal × Servicio) + detalle por servicio y rol. Por fila: visitas (participaciones), pacientes distintos, terapias aplicadas (`therapies`: áreas del láser, viales/dosis donde el servicio declara `statisticsUnitKey`, si no 1 por visita) y sus porcentajes; `vitals` = signos vitales tomados por enfermera en las citas. Un servicio hoy inactivo sale si tiene trabajo hecho en el periodo. De todos los centros donde se tiene estadisticas.read (centerIds acota). */
         get: operations["EstadisticasController_porServicio[7]_v2"];
         put?: never;
         post?: never;
@@ -2015,7 +2015,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico o producto
+         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico, producto o grupo de facturación
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/estadisticas/ventas-desglose`, que devuelve lo mismo con los nombres en inglés.
          *
@@ -2038,7 +2038,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico o producto
+         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico, producto o grupo de facturación
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/estadisticas/sales-breakdown`, que devuelve lo mismo con los nombres en inglés.
          *
@@ -2061,7 +2061,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico o producto
+         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico, producto o grupo de facturación
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/statistics/ventas-desglose`, que devuelve lo mismo con los nombres en inglés.
          *
@@ -2084,7 +2084,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico o producto
+         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico, producto o grupo de facturación
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/statistics/sales-breakdown`, que devuelve lo mismo con los nombres en inglés.
          *
@@ -2107,7 +2107,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico o producto
+         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico, producto o grupo de facturación
          * @description Por fila: facturas, pacientes distintos, bruto, devoluciones y neto (y unidades en `product`), más una fila total. Mismas reglas que los reportes de facturación: una devolución cuenta en SU fecha y SU centro. `hour` = cuándo se COBRÓ (pagos), hora de Puerto Rico. De todos los centros donde se tiene estadisticas.read (centerIds acota). Ver docs/specs/reporting-breakdowns.md.
          */
         get: operations["EstadisticasController_salesBreakdown[4]_v2"];
@@ -2127,7 +2127,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico o producto
+         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico, producto o grupo de facturación
          * @description Por fila: facturas, pacientes distintos, bruto, devoluciones y neto (y unidades en `product`), más una fila total. Mismas reglas que los reportes de facturación: una devolución cuenta en SU fecha y SU centro. `hour` = cuándo se COBRÓ (pagos), hora de Puerto Rico. De todos los centros donde se tiene estadisticas.read (centerIds acota). Ver docs/specs/reporting-breakdowns.md.
          */
         get: operations["EstadisticasController_salesBreakdown[5]_v2"];
@@ -2147,7 +2147,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico o producto
+         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico, producto o grupo de facturación
          * @description Por fila: facturas, pacientes distintos, bruto, devoluciones y neto (y unidades en `product`), más una fila total. Mismas reglas que los reportes de facturación: una devolución cuenta en SU fecha y SU centro. `hour` = cuándo se COBRÓ (pagos), hora de Puerto Rico. De todos los centros donde se tiene estadisticas.read (centerIds acota). Ver docs/specs/reporting-breakdowns.md.
          */
         get: operations["EstadisticasController_salesBreakdown[6]_v2"];
@@ -2167,7 +2167,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico o producto
+         * Ventas de un periodo desglosadas por centro, día, mes, hora, médico, producto o grupo de facturación
          * @description Por fila: facturas, pacientes distintos, bruto, devoluciones y neto (y unidades en `product`), más una fila total. Mismas reglas que los reportes de facturación: una devolución cuenta en SU fecha y SU centro. `hour` = cuándo se COBRÓ (pagos), hora de Puerto Rico. De todos los centros donde se tiene estadisticas.read (centerIds acota). Ver docs/specs/reporting-breakdowns.md.
          */
         get: operations["EstadisticasController_salesBreakdown[7]_v2"];
@@ -2359,11 +2359,11 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Visitas (citas y terapias) cortadas por 1 a 3 dimensiones
+         * Visits (appointments and therapies) cut by 1 to 3 dimensions
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/estadisticas/asistencia`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Por fila: eventos, atendidos, no-shows, cancelados, agendados (por venir), sin registrar (pendientes de días pasados), pacientes distintos y pacientes atendidos. Un rango futuro responde «quién vendrá».
+         *     Per row: events; `arrived` (reached the clinic); `finished` (that one visit is done, the board «Asistido»); noShows; cancelled (also who arrived and left without being seen); scheduled (still to come); unrecorded (pending from past days); distinct patients; `units` applied in finished therapies; and average minutes of wait (arrival to start of care) and care (start to end), null with no samples. `attended` and `attendedPatients` are the old names of `arrived` and `arrivedPatients`. A future range answers «who will come».
          */
         get: operations["AnalyticsController_attendance[0]_v1"];
         put?: never;
@@ -2382,11 +2382,11 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Visitas (citas y terapias) cortadas por 1 a 3 dimensiones
+         * Visits (appointments and therapies) cut by 1 to 3 dimensions
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/estadisticas/attendance`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Por fila: eventos, atendidos, no-shows, cancelados, agendados (por venir), sin registrar (pendientes de días pasados), pacientes distintos y pacientes atendidos. Un rango futuro responde «quién vendrá».
+         *     Per row: events; `arrived` (reached the clinic); `finished` (that one visit is done, the board «Asistido»); noShows; cancelled (also who arrived and left without being seen); scheduled (still to come); unrecorded (pending from past days); distinct patients; `units` applied in finished therapies; and average minutes of wait (arrival to start of care) and care (start to end), null with no samples. `attended` and `attendedPatients` are the old names of `arrived` and `arrivedPatients`. A future range answers «who will come».
          */
         get: operations["AnalyticsController_attendance[1]_v1"];
         put?: never;
@@ -2405,11 +2405,11 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Visitas (citas y terapias) cortadas por 1 a 3 dimensiones
+         * Visits (appointments and therapies) cut by 1 to 3 dimensions
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/statistics/asistencia`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Por fila: eventos, atendidos, no-shows, cancelados, agendados (por venir), sin registrar (pendientes de días pasados), pacientes distintos y pacientes atendidos. Un rango futuro responde «quién vendrá».
+         *     Per row: events; `arrived` (reached the clinic); `finished` (that one visit is done, the board «Asistido»); noShows; cancelled (also who arrived and left without being seen); scheduled (still to come); unrecorded (pending from past days); distinct patients; `units` applied in finished therapies; and average minutes of wait (arrival to start of care) and care (start to end), null with no samples. `attended` and `attendedPatients` are the old names of `arrived` and `arrivedPatients`. A future range answers «who will come».
          */
         get: operations["AnalyticsController_attendance[2]_v1"];
         put?: never;
@@ -2428,11 +2428,11 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Visitas (citas y terapias) cortadas por 1 a 3 dimensiones
+         * Visits (appointments and therapies) cut by 1 to 3 dimensions
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/statistics/attendance`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Por fila: eventos, atendidos, no-shows, cancelados, agendados (por venir), sin registrar (pendientes de días pasados), pacientes distintos y pacientes atendidos. Un rango futuro responde «quién vendrá».
+         *     Per row: events; `arrived` (reached the clinic); `finished` (that one visit is done, the board «Asistido»); noShows; cancelled (also who arrived and left without being seen); scheduled (still to come); unrecorded (pending from past days); distinct patients; `units` applied in finished therapies; and average minutes of wait (arrival to start of care) and care (start to end), null with no samples. `attended` and `attendedPatients` are the old names of `arrived` and `arrivedPatients`. A future range answers «who will come».
          */
         get: operations["AnalyticsController_attendance[3]_v1"];
         put?: never;
@@ -2451,8 +2451,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Visitas (citas y terapias) cortadas por 1 a 3 dimensiones
-         * @description Por fila: eventos, atendidos, no-shows, cancelados, agendados (por venir), sin registrar (pendientes de días pasados), pacientes distintos y pacientes atendidos. Un rango futuro responde «quién vendrá».
+         * Visits (appointments and therapies) cut by 1 to 3 dimensions
+         * @description Per row: events; `arrived` (reached the clinic); `finished` (that one visit is done, the board «Asistido»); noShows; cancelled (also who arrived and left without being seen); scheduled (still to come); unrecorded (pending from past days); distinct patients; `units` applied in finished therapies; and average minutes of wait (arrival to start of care) and care (start to end), null with no samples. `attended` and `attendedPatients` are the old names of `arrived` and `arrivedPatients`. A future range answers «who will come».
          */
         get: operations["AnalyticsController_attendance[4]_v2"];
         put?: never;
@@ -2471,8 +2471,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Visitas (citas y terapias) cortadas por 1 a 3 dimensiones
-         * @description Por fila: eventos, atendidos, no-shows, cancelados, agendados (por venir), sin registrar (pendientes de días pasados), pacientes distintos y pacientes atendidos. Un rango futuro responde «quién vendrá».
+         * Visits (appointments and therapies) cut by 1 to 3 dimensions
+         * @description Per row: events; `arrived` (reached the clinic); `finished` (that one visit is done, the board «Asistido»); noShows; cancelled (also who arrived and left without being seen); scheduled (still to come); unrecorded (pending from past days); distinct patients; `units` applied in finished therapies; and average minutes of wait (arrival to start of care) and care (start to end), null with no samples. `attended` and `attendedPatients` are the old names of `arrived` and `arrivedPatients`. A future range answers «who will come».
          */
         get: operations["AnalyticsController_attendance[5]_v2"];
         put?: never;
@@ -2491,8 +2491,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Visitas (citas y terapias) cortadas por 1 a 3 dimensiones
-         * @description Por fila: eventos, atendidos, no-shows, cancelados, agendados (por venir), sin registrar (pendientes de días pasados), pacientes distintos y pacientes atendidos. Un rango futuro responde «quién vendrá».
+         * Visits (appointments and therapies) cut by 1 to 3 dimensions
+         * @description Per row: events; `arrived` (reached the clinic); `finished` (that one visit is done, the board «Asistido»); noShows; cancelled (also who arrived and left without being seen); scheduled (still to come); unrecorded (pending from past days); distinct patients; `units` applied in finished therapies; and average minutes of wait (arrival to start of care) and care (start to end), null with no samples. `attended` and `attendedPatients` are the old names of `arrived` and `arrivedPatients`. A future range answers «who will come».
          */
         get: operations["AnalyticsController_attendance[6]_v2"];
         put?: never;
@@ -2511,8 +2511,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Visitas (citas y terapias) cortadas por 1 a 3 dimensiones
-         * @description Por fila: eventos, atendidos, no-shows, cancelados, agendados (por venir), sin registrar (pendientes de días pasados), pacientes distintos y pacientes atendidos. Un rango futuro responde «quién vendrá».
+         * Visits (appointments and therapies) cut by 1 to 3 dimensions
+         * @description Per row: events; `arrived` (reached the clinic); `finished` (that one visit is done, the board «Asistido»); noShows; cancelled (also who arrived and left without being seen); scheduled (still to come); unrecorded (pending from past days); distinct patients; `units` applied in finished therapies; and average minutes of wait (arrival to start of care) and care (start to end), null with no samples. `attended` and `attendedPatients` are the old names of `arrived` and `arrivedPatients`. A future range answers «who will come».
          */
         get: operations["AnalyticsController_attendance[7]_v2"];
         put?: never;
@@ -22353,6 +22353,178 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/pacientes/filas-de-centro/revision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Checks that every patient and their clinic row (patient_centers) are equal.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/filas-de-centro/revision`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Totals over every clinic, never who. All 0 but patients = equal. Also runs every night at 04:10 and logs an error when not. Admins only.
+         */
+        get: operations["PatientCentersController_check[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/center-rows/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Checks that every patient and their clinic row (patient_centers) are equal.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/center-rows/check`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Totals over every clinic, never who. All 0 but patients = equal. Also runs every night at 04:10 and logs an error when not. Admins only.
+         */
+        get: operations["PatientCentersController_check[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/filas-de-centro/revision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Checks that every patient and their clinic row (patient_centers) are equal.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/filas-de-centro/revision`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Totals over every clinic, never who. All 0 but patients = equal. Also runs every night at 04:10 and logs an error when not. Admins only.
+         */
+        get: operations["PatientCentersController_check[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/center-rows/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Checks that every patient and their clinic row (patient_centers) are equal.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/center-rows/check`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Totals over every clinic, never who. All 0 but patients = equal. Also runs every night at 04:10 and logs an error when not. Admins only.
+         */
+        get: operations["PatientCentersController_check[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/filas-de-centro/revision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Checks that every patient and their clinic row (patient_centers) are equal.
+         * @description Totals over every clinic, never who. All 0 but patients = equal. Also runs every night at 04:10 and logs an error when not. Admins only.
+         */
+        get: operations["PatientCentersController_check[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/center-rows/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Checks that every patient and their clinic row (patient_centers) are equal.
+         * @description Totals over every clinic, never who. All 0 but patients = equal. Also runs every night at 04:10 and logs an error when not. Admins only.
+         */
+        get: operations["PatientCentersController_check[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/filas-de-centro/revision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Checks that every patient and their clinic row (patient_centers) are equal.
+         * @description Totals over every clinic, never who. All 0 but patients = equal. Also runs every night at 04:10 and logs an error when not. Admins only.
+         */
+        get: operations["PatientCentersController_check[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/center-rows/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Checks that every patient and their clinic row (patient_centers) are equal.
+         * @description Totals over every clinic, never who. All 0 but patients = equal. Also runs every night at 04:10 and logs an error when not. Admins only.
+         */
+        get: operations["PatientCentersController_check[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/pacientes": {
         parameters: {
             query?: never;
@@ -24897,7 +25069,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/posibles-duplicados`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Only ACTIVE patients other than :id, only in the centers where the caller holds patients.merge (optional centerIds narrows them; a patient outside them is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
+         *     Only ACTIVE patients other than :id, only of the SAME center as :id (charts of two centers cannot be merged yet), without the ones someone said are another person. The caller needs patients.merge there (optional centerIds narrows the scope; a patient outside it is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
          */
         get: operations["PatientMergeController_possibleDuplicates[0]_v1"];
         put?: never;
@@ -24920,7 +25092,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/possible-duplicates`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Only ACTIVE patients other than :id, only in the centers where the caller holds patients.merge (optional centerIds narrows them; a patient outside them is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
+         *     Only ACTIVE patients other than :id, only of the SAME center as :id (charts of two centers cannot be merged yet), without the ones someone said are another person. The caller needs patients.merge there (optional centerIds narrows the scope; a patient outside it is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
          */
         get: operations["PatientMergeController_possibleDuplicates[1]_v1"];
         put?: never;
@@ -24943,7 +25115,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/posibles-duplicados`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Only ACTIVE patients other than :id, only in the centers where the caller holds patients.merge (optional centerIds narrows them; a patient outside them is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
+         *     Only ACTIVE patients other than :id, only of the SAME center as :id (charts of two centers cannot be merged yet), without the ones someone said are another person. The caller needs patients.merge there (optional centerIds narrows the scope; a patient outside it is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
          */
         get: operations["PatientMergeController_possibleDuplicates[2]_v1"];
         put?: never;
@@ -24966,7 +25138,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/possible-duplicates`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Only ACTIVE patients other than :id, only in the centers where the caller holds patients.merge (optional centerIds narrows them; a patient outside them is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
+         *     Only ACTIVE patients other than :id, only of the SAME center as :id (charts of two centers cannot be merged yet), without the ones someone said are another person. The caller needs patients.merge there (optional centerIds narrows the scope; a patient outside it is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
          */
         get: operations["PatientMergeController_possibleDuplicates[3]_v1"];
         put?: never;
@@ -24986,7 +25158,7 @@ export interface paths {
         };
         /**
          * Posibles duplicados de UNA ficha, para la herramienta de fusión (búsqueda suelta). / Possible duplicates of one patient, for the merge tool.
-         * @description Only ACTIVE patients other than :id, only in the centers where the caller holds patients.merge (optional centerIds narrows them; a patient outside them is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
+         * @description Only ACTIVE patients other than :id, only of the SAME center as :id (charts of two centers cannot be merged yet), without the ones someone said are another person. The caller needs patients.merge there (optional centerIds narrows the scope; a patient outside it is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
          */
         get: operations["PatientMergeController_possibleDuplicates[4]_v2"];
         put?: never;
@@ -25006,7 +25178,7 @@ export interface paths {
         };
         /**
          * Posibles duplicados de UNA ficha, para la herramienta de fusión (búsqueda suelta). / Possible duplicates of one patient, for the merge tool.
-         * @description Only ACTIVE patients other than :id, only in the centers where the caller holds patients.merge (optional centerIds narrows them; a patient outside them is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
+         * @description Only ACTIVE patients other than :id, only of the SAME center as :id (charts of two centers cannot be merged yet), without the ones someone said are another person. The caller needs patients.merge there (optional centerIds narrows the scope; a patient outside it is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
          */
         get: operations["PatientMergeController_possibleDuplicates[5]_v2"];
         put?: never;
@@ -25026,7 +25198,7 @@ export interface paths {
         };
         /**
          * Posibles duplicados de UNA ficha, para la herramienta de fusión (búsqueda suelta). / Possible duplicates of one patient, for the merge tool.
-         * @description Only ACTIVE patients other than :id, only in the centers where the caller holds patients.merge (optional centerIds narrows them; a patient outside them is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
+         * @description Only ACTIVE patients other than :id, only of the SAME center as :id (charts of two centers cannot be merged yet), without the ones someone said are another person. The caller needs patients.merge there (optional centerIds narrows the scope; a patient outside it is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
          */
         get: operations["PatientMergeController_possibleDuplicates[6]_v2"];
         put?: never;
@@ -25046,7 +25218,7 @@ export interface paths {
         };
         /**
          * Posibles duplicados de UNA ficha, para la herramienta de fusión (búsqueda suelta). / Possible duplicates of one patient, for the merge tool.
-         * @description Only ACTIVE patients other than :id, only in the centers where the caller holds patients.merge (optional centerIds narrows them; a patient outside them is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
+         * @description Only ACTIVE patients other than :id, only of the SAME center as :id (charts of two centers cannot be merged yet), without the ones someone said are another person. The caller needs patients.merge there (optional centerIds narrows the scope; a patient outside it is a 404). Returns { patient, candidates }. patient: { id, firstName, lastName, medicalRecordNumber, dateOfBirth, phoneLast4, centerId, centerName, appointments, invoices, portfolioOwner: {id,name}|null }. candidates (at most 10, best first): the same fields plus reasons (similar-name | same-phone | same-birth-date), score (full-name trigram similarity + 0.5 per shared real phone or birth date) and suggestedKeep (the id of the record that should survive: the one with a medical record number; both or neither, more history; a tie, the older). similar-name: full name >= 0.6, first given name >= 0.5, first surname >= 0.5 or <= 2 edits, second surnames not contradicting. Filler phones (000…) and placeholder birth dates never count. See docs/specs/fusionar-pacientes-sugerencias.md.
          */
         get: operations["PatientMergeController_possibleDuplicates[7]_v2"];
         put?: never;
@@ -25070,6 +25242,8 @@ export interface paths {
          * Simula la fusión: cuántas filas se moverían por tabla, choques y si cambiarían conteos de personas de periodos pasados. No escribe nada. / Dry run of a patient merge.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/fusionar-en/{targetId}/simular`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
          */
         post: operations["PatientMergeController_simulate[0]_v1"];
         delete?: never;
@@ -25091,6 +25265,8 @@ export interface paths {
          * Simula la fusión: cuántas filas se moverían por tabla, choques y si cambiarían conteos de personas de periodos pasados. No escribe nada. / Dry run of a patient merge.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/merge-into/{targetId}/simulate`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
          */
         post: operations["PatientMergeController_simulate[1]_v1"];
         delete?: never;
@@ -25112,6 +25288,8 @@ export interface paths {
          * Simula la fusión: cuántas filas se moverían por tabla, choques y si cambiarían conteos de personas de periodos pasados. No escribe nada. / Dry run of a patient merge.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/fusionar-en/{targetId}/simular`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
          */
         post: operations["PatientMergeController_simulate[2]_v1"];
         delete?: never;
@@ -25133,6 +25311,8 @@ export interface paths {
          * Simula la fusión: cuántas filas se moverían por tabla, choques y si cambiarían conteos de personas de periodos pasados. No escribe nada. / Dry run of a patient merge.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/merge-into/{targetId}/simulate`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
          */
         post: operations["PatientMergeController_simulate[3]_v1"];
         delete?: never;
@@ -25150,7 +25330,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Simula la fusión: cuántas filas se moverían por tabla, choques y si cambiarían conteos de personas de periodos pasados. No escribe nada. / Dry run of a patient merge. */
+        /**
+         * Simula la fusión: cuántas filas se moverían por tabla, choques y si cambiarían conteos de personas de periodos pasados. No escribe nada. / Dry run of a patient merge.
+         * @description 409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
+         */
         post: operations["PatientMergeController_simulate[4]_v2"];
         delete?: never;
         options?: never;
@@ -25167,7 +25350,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Simula la fusión: cuántas filas se moverían por tabla, choques y si cambiarían conteos de personas de periodos pasados. No escribe nada. / Dry run of a patient merge. */
+        /**
+         * Simula la fusión: cuántas filas se moverían por tabla, choques y si cambiarían conteos de personas de periodos pasados. No escribe nada. / Dry run of a patient merge.
+         * @description 409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
+         */
         post: operations["PatientMergeController_simulate[5]_v2"];
         delete?: never;
         options?: never;
@@ -25184,7 +25370,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Simula la fusión: cuántas filas se moverían por tabla, choques y si cambiarían conteos de personas de periodos pasados. No escribe nada. / Dry run of a patient merge. */
+        /**
+         * Simula la fusión: cuántas filas se moverían por tabla, choques y si cambiarían conteos de personas de periodos pasados. No escribe nada. / Dry run of a patient merge.
+         * @description 409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
+         */
         post: operations["PatientMergeController_simulate[6]_v2"];
         delete?: never;
         options?: never;
@@ -25201,7 +25390,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Simula la fusión: cuántas filas se moverían por tabla, choques y si cambiarían conteos de personas de periodos pasados. No escribe nada. / Dry run of a patient merge. */
+        /**
+         * Simula la fusión: cuántas filas se moverían por tabla, choques y si cambiarían conteos de personas de periodos pasados. No escribe nada. / Dry run of a patient merge.
+         * @description 409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
+         */
         post: operations["PatientMergeController_simulate[7]_v2"];
         delete?: never;
         options?: never;
@@ -25222,6 +25414,8 @@ export interface paths {
          * Fusiona la ficha duplicada en la real, en UNA transacción: solo cambia a qué paciente apunta cada fila (sin tocar montos, fechas, estados ni números) y desactiva la duplicada. Pide confirmación (patient.merge). / Merge a duplicate patient into the real one.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/fusionar-en/{targetId}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
          */
         post: operations["PatientMergeController_merge[0]_v1"];
         delete?: never;
@@ -25243,6 +25437,8 @@ export interface paths {
          * Fusiona la ficha duplicada en la real, en UNA transacción: solo cambia a qué paciente apunta cada fila (sin tocar montos, fechas, estados ni números) y desactiva la duplicada. Pide confirmación (patient.merge). / Merge a duplicate patient into the real one.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/merge-into/{targetId}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
          */
         post: operations["PatientMergeController_merge[1]_v1"];
         delete?: never;
@@ -25264,6 +25460,8 @@ export interface paths {
          * Fusiona la ficha duplicada en la real, en UNA transacción: solo cambia a qué paciente apunta cada fila (sin tocar montos, fechas, estados ni números) y desactiva la duplicada. Pide confirmación (patient.merge). / Merge a duplicate patient into the real one.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/fusionar-en/{targetId}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
          */
         post: operations["PatientMergeController_merge[2]_v1"];
         delete?: never;
@@ -25285,6 +25483,8 @@ export interface paths {
          * Fusiona la ficha duplicada en la real, en UNA transacción: solo cambia a qué paciente apunta cada fila (sin tocar montos, fechas, estados ni números) y desactiva la duplicada. Pide confirmación (patient.merge). / Merge a duplicate patient into the real one.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/merge-into/{targetId}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
          */
         post: operations["PatientMergeController_merge[3]_v1"];
         delete?: never;
@@ -25302,7 +25502,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Fusiona la ficha duplicada en la real, en UNA transacción: solo cambia a qué paciente apunta cada fila (sin tocar montos, fechas, estados ni números) y desactiva la duplicada. Pide confirmación (patient.merge). / Merge a duplicate patient into the real one. */
+        /**
+         * Fusiona la ficha duplicada en la real, en UNA transacción: solo cambia a qué paciente apunta cada fila (sin tocar montos, fechas, estados ni números) y desactiva la duplicada. Pide confirmación (patient.merge). / Merge a duplicate patient into the real one.
+         * @description 409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
+         */
         post: operations["PatientMergeController_merge[4]_v2"];
         delete?: never;
         options?: never;
@@ -25319,7 +25522,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Fusiona la ficha duplicada en la real, en UNA transacción: solo cambia a qué paciente apunta cada fila (sin tocar montos, fechas, estados ni números) y desactiva la duplicada. Pide confirmación (patient.merge). / Merge a duplicate patient into the real one. */
+        /**
+         * Fusiona la ficha duplicada en la real, en UNA transacción: solo cambia a qué paciente apunta cada fila (sin tocar montos, fechas, estados ni números) y desactiva la duplicada. Pide confirmación (patient.merge). / Merge a duplicate patient into the real one.
+         * @description 409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
+         */
         post: operations["PatientMergeController_merge[5]_v2"];
         delete?: never;
         options?: never;
@@ -25336,7 +25542,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Fusiona la ficha duplicada en la real, en UNA transacción: solo cambia a qué paciente apunta cada fila (sin tocar montos, fechas, estados ni números) y desactiva la duplicada. Pide confirmación (patient.merge). / Merge a duplicate patient into the real one. */
+        /**
+         * Fusiona la ficha duplicada en la real, en UNA transacción: solo cambia a qué paciente apunta cada fila (sin tocar montos, fechas, estados ni números) y desactiva la duplicada. Pide confirmación (patient.merge). / Merge a duplicate patient into the real one.
+         * @description 409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
+         */
         post: operations["PatientMergeController_merge[6]_v2"];
         delete?: never;
         options?: never;
@@ -25353,8 +25562,355 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Fusiona la ficha duplicada en la real, en UNA transacción: solo cambia a qué paciente apunta cada fila (sin tocar montos, fechas, estados ni números) y desactiva la duplicada. Pide confirmación (patient.merge). / Merge a duplicate patient into the real one. */
+        /**
+         * Fusiona la ficha duplicada en la real, en UNA transacción: solo cambia a qué paciente apunta cada fila (sin tocar montos, fechas, estados ni números) y desactiva la duplicada. Pide confirmación (patient.merge). / Merge a duplicate patient into the real one.
+         * @description 409 PATIENT_MERGE_ACROSS_CENTERS_NOT_YET when the two charts are of different centers. See docs/specs/one-patient-per-person.md.
+         */
         post: operations["PatientMergeController_merge[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/identity-answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What was answered about this patient and other charts being the same person, newest first.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/identity-answers`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Each: { otherPatientId, answer (same | different), source (transfer | chart | check_in | merge_list), note, clinicId, answeredByStaffId, answeredAt }. Only the id of the other chart, never who it is. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientIdentityController_list[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/respuestas-de-identidad": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What was answered about this patient and other charts being the same person, newest first.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/respuestas-de-identidad`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Each: { otherPatientId, answer (same | different), source (transfer | chart | check_in | merge_list), note, clinicId, answeredByStaffId, answeredAt }. Only the id of the other chart, never who it is. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientIdentityController_list[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/identity-answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What was answered about this patient and other charts being the same person, newest first.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/identity-answers`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Each: { otherPatientId, answer (same | different), source (transfer | chart | check_in | merge_list), note, clinicId, answeredByStaffId, answeredAt }. Only the id of the other chart, never who it is. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientIdentityController_list[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/respuestas-de-identidad": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What was answered about this patient and other charts being the same person, newest first.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/respuestas-de-identidad`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Each: { otherPatientId, answer (same | different), source (transfer | chart | check_in | merge_list), note, clinicId, answeredByStaffId, answeredAt }. Only the id of the other chart, never who it is. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientIdentityController_list[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/identity-answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What was answered about this patient and other charts being the same person, newest first.
+         * @description Each: { otherPatientId, answer (same | different), source (transfer | chart | check_in | merge_list), note, clinicId, answeredByStaffId, answeredAt }. Only the id of the other chart, never who it is. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientIdentityController_list[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/respuestas-de-identidad": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What was answered about this patient and other charts being the same person, newest first.
+         * @description Each: { otherPatientId, answer (same | different), source (transfer | chart | check_in | merge_list), note, clinicId, answeredByStaffId, answeredAt }. Only the id of the other chart, never who it is. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientIdentityController_list[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/identity-answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What was answered about this patient and other charts being the same person, newest first.
+         * @description Each: { otherPatientId, answer (same | different), source (transfer | chart | check_in | merge_list), note, clinicId, answeredByStaffId, answeredAt }. Only the id of the other chart, never who it is. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientIdentityController_list[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/respuestas-de-identidad": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What was answered about this patient and other charts being the same person, newest first.
+         * @description Each: { otherPatientId, answer (same | different), source (transfer | chart | check_in | merge_list), note, clinicId, answeredByStaffId, answeredAt }. Only the id of the other chart, never who it is. A patient outside the read scope is a 404.
+         */
+        get: operations["PatientIdentityController_list[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/identity-answers/{otherId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Says whether two charts are the same person, or corrects it.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/identity-answers/{otherId}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     A first answer needs patients.update in one of the two clinics; changing one already given needs patients.merge in one of them (403). The same answer again changes nothing. It combines no charts and does not open the duplicate guard: transfers and the merge tool stop asking about the pair. 404 when neither chart is readable or one is inactive; 400 for a patient about itself.
+         */
+        put: operations["PatientIdentityController_answer[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/respuestas-de-identidad/{otherId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Says whether two charts are the same person, or corrects it.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/pacientes/{id}/respuestas-de-identidad/{otherId}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     A first answer needs patients.update in one of the two clinics; changing one already given needs patients.merge in one of them (403). The same answer again changes nothing. It combines no charts and does not open the duplicate guard: transfers and the merge tool stop asking about the pair. 404 when neither chart is readable or one is inactive; 400 for a patient about itself.
+         */
+        put: operations["PatientIdentityController_answer[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/identity-answers/{otherId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Says whether two charts are the same person, or corrects it.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/identity-answers/{otherId}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     A first answer needs patients.update in one of the two clinics; changing one already given needs patients.merge in one of them (403). The same answer again changes nothing. It combines no charts and does not open the duplicate guard: transfers and the merge tool stop asking about the pair. 404 when neither chart is readable or one is inactive; 400 for a patient about itself.
+         */
+        put: operations["PatientIdentityController_answer[2]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{id}/respuestas-de-identidad/{otherId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Says whether two charts are the same person, or corrects it.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/patients/{id}/respuestas-de-identidad/{otherId}`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     A first answer needs patients.update in one of the two clinics; changing one already given needs patients.merge in one of them (403). The same answer again changes nothing. It combines no charts and does not open the duplicate guard: transfers and the merge tool stop asking about the pair. 404 when neither chart is readable or one is inactive; 400 for a patient about itself.
+         */
+        put: operations["PatientIdentityController_answer[3]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/identity-answers/{otherId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Says whether two charts are the same person, or corrects it.
+         * @description A first answer needs patients.update in one of the two clinics; changing one already given needs patients.merge in one of them (403). The same answer again changes nothing. It combines no charts and does not open the duplicate guard: transfers and the merge tool stop asking about the pair. 404 when neither chart is readable or one is inactive; 400 for a patient about itself.
+         */
+        put: operations["PatientIdentityController_answer[4]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/pacientes/{id}/respuestas-de-identidad/{otherId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Says whether two charts are the same person, or corrects it.
+         * @description A first answer needs patients.update in one of the two clinics; changing one already given needs patients.merge in one of them (403). The same answer again changes nothing. It combines no charts and does not open the duplicate guard: transfers and the merge tool stop asking about the pair. 404 when neither chart is readable or one is inactive; 400 for a patient about itself.
+         */
+        put: operations["PatientIdentityController_answer[5]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/identity-answers/{otherId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Says whether two charts are the same person, or corrects it.
+         * @description A first answer needs patients.update in one of the two clinics; changing one already given needs patients.merge in one of them (403). The same answer again changes nothing. It combines no charts and does not open the duplicate guard: transfers and the merge tool stop asking about the pair. 404 when neither chart is readable or one is inactive; 400 for a patient about itself.
+         */
+        put: operations["PatientIdentityController_answer[6]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/patients/{id}/respuestas-de-identidad/{otherId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Says whether two charts are the same person, or corrects it.
+         * @description A first answer needs patients.update in one of the two clinics; changing one already given needs patients.merge in one of them (403). The same answer again changes nothing. It combines no charts and does not open the duplicate guard: transfers and the merge tool stop asking about the pair. 404 when neither chart is readable or one is inactive; 400 for a patient about itself.
+         */
+        put: operations["PatientIdentityController_answer[7]_v2"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -29149,150 +29705,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/tablero/personalizar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/tablero/personalizar`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["TableroController_personalizar[0]_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/tablero/customize": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/tablero/customize`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["TableroController_personalizar[1]_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/board/personalizar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/board/personalizar`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["TableroController_personalizar[2]_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/board/customize": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/board/customize`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["TableroController_personalizar[3]_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/tablero/personalizar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["TableroController_personalizar[4]_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/tablero/customize": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["TableroController_personalizar[5]_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/board/personalizar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["TableroController_personalizar[6]_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/board/customize": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["TableroController_personalizar[7]_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/profiles": {
         parameters: {
             query?: never;
@@ -30236,82 +30648,6 @@ export interface paths {
         put: operations["PreferencesController_setCentro[3]_v2"];
         post?: never;
         delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/preferences/override": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/preferences/override`, que devuelve lo mismo con los nombres en inglés.
-         */
-        get: operations["PreferencesController_listOverrides_v1"];
-        put?: never;
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/preferences/override`, que devuelve lo mismo con los nombres en inglés.
-         */
-        post: operations["PreferencesController_createOverride_v1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/preferences/override": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["PreferencesController_listOverrides_v2"];
-        put?: never;
-        post: operations["PreferencesController_createOverride_v2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/preferences/override/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * @deprecated
-         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/preferences/override/{id}`, que devuelve lo mismo con los nombres en inglés.
-         */
-        delete: operations["PreferencesController_deactivateOverride_v1"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v2/preferences/override/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["PreferencesController_deactivateOverride_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -57623,7 +57959,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/por-recuperar`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     No dates = YESTERDAY (one date = that day). Per customer call (journey): a call Marypili answered is not missed; internal and outbound calls are out. status=pending (default) lists what nobody reached yet; all also lists got_through (the customer called again and was answered) and called_back (an answered call of ours, or a callback asked from the row), with who and when. `callbackCallId` is the call to use with POST calls/:id/callback.
+         *     No dates = YESTERDAY (one date = that day). Per customer call (journey): a call Marypili answered is not missed; internal and outbound calls are out. status=pending (default) lists what nobody reached yet; all also lists got_through (the customer called again and was answered) and called_back (an answered call of ours, or a callback asked from the row), with who and when. `callbackCallId` is the call to use with POST calls/:id/callback. Each row has quickHangups (attempts the caller hung up at once: a switchboard leg of at most quickHangupSeconds, or the assistant left before the report quick seconds with nothing done) and hangupPattern: quick_hangup (every attempt) | repeat_quick_hangup (at least repeatHangupMin, the caller who keeps calling and hanging up) | null; the list counts quickHangupNumbers and repeatHangupNumbers (docs/specs/callcenter-colgaron-enseguida.md). Read-only.
          */
         get: operations["CallcenterController_missedRecovery[0]_v1"];
         put?: never;
@@ -57646,7 +57982,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/missed-recovery`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     No dates = YESTERDAY (one date = that day). Per customer call (journey): a call Marypili answered is not missed; internal and outbound calls are out. status=pending (default) lists what nobody reached yet; all also lists got_through (the customer called again and was answered) and called_back (an answered call of ours, or a callback asked from the row), with who and when. `callbackCallId` is the call to use with POST calls/:id/callback.
+         *     No dates = YESTERDAY (one date = that day). Per customer call (journey): a call Marypili answered is not missed; internal and outbound calls are out. status=pending (default) lists what nobody reached yet; all also lists got_through (the customer called again and was answered) and called_back (an answered call of ours, or a callback asked from the row), with who and when. `callbackCallId` is the call to use with POST calls/:id/callback. Each row has quickHangups (attempts the caller hung up at once: a switchboard leg of at most quickHangupSeconds, or the assistant left before the report quick seconds with nothing done) and hangupPattern: quick_hangup (every attempt) | repeat_quick_hangup (at least repeatHangupMin, the caller who keeps calling and hanging up) | null; the list counts quickHangupNumbers and repeatHangupNumbers (docs/specs/callcenter-colgaron-enseguida.md). Read-only.
          */
         get: operations["CallcenterController_missedRecovery[1]_v1"];
         put?: never;
@@ -57666,7 +58002,7 @@ export interface paths {
         };
         /**
          * Missed customer calls to win back: one row per number, with attempts, line, patient and whether it was recovered.
-         * @description No dates = YESTERDAY (one date = that day). Per customer call (journey): a call Marypili answered is not missed; internal and outbound calls are out. status=pending (default) lists what nobody reached yet; all also lists got_through (the customer called again and was answered) and called_back (an answered call of ours, or a callback asked from the row), with who and when. `callbackCallId` is the call to use with POST calls/:id/callback.
+         * @description No dates = YESTERDAY (one date = that day). Per customer call (journey): a call Marypili answered is not missed; internal and outbound calls are out. status=pending (default) lists what nobody reached yet; all also lists got_through (the customer called again and was answered) and called_back (an answered call of ours, or a callback asked from the row), with who and when. `callbackCallId` is the call to use with POST calls/:id/callback. Each row has quickHangups (attempts the caller hung up at once: a switchboard leg of at most quickHangupSeconds, or the assistant left before the report quick seconds with nothing done) and hangupPattern: quick_hangup (every attempt) | repeat_quick_hangup (at least repeatHangupMin, the caller who keeps calling and hanging up) | null; the list counts quickHangupNumbers and repeatHangupNumbers (docs/specs/callcenter-colgaron-enseguida.md). Read-only.
          */
         get: operations["CallcenterController_missedRecovery[2]_v2"];
         put?: never;
@@ -57686,7 +58022,7 @@ export interface paths {
         };
         /**
          * Missed customer calls to win back: one row per number, with attempts, line, patient and whether it was recovered.
-         * @description No dates = YESTERDAY (one date = that day). Per customer call (journey): a call Marypili answered is not missed; internal and outbound calls are out. status=pending (default) lists what nobody reached yet; all also lists got_through (the customer called again and was answered) and called_back (an answered call of ours, or a callback asked from the row), with who and when. `callbackCallId` is the call to use with POST calls/:id/callback.
+         * @description No dates = YESTERDAY (one date = that day). Per customer call (journey): a call Marypili answered is not missed; internal and outbound calls are out. status=pending (default) lists what nobody reached yet; all also lists got_through (the customer called again and was answered) and called_back (an answered call of ours, or a callback asked from the row), with who and when. `callbackCallId` is the call to use with POST calls/:id/callback. Each row has quickHangups (attempts the caller hung up at once: a switchboard leg of at most quickHangupSeconds, or the assistant left before the report quick seconds with nothing done) and hangupPattern: quick_hangup (every attempt) | repeat_quick_hangup (at least repeatHangupMin, the caller who keeps calling and hanging up) | null; the list counts quickHangupNumbers and repeatHangupNumbers (docs/specs/callcenter-colgaron-enseguida.md). Read-only.
          */
         get: operations["CallcenterController_missedRecovery[3]_v2"];
         put?: never;
@@ -58181,7 +58517,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/perdidas-asignadas`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     No dates = the look-back window (callcenter.missedLookbackDays, default 30) up to today. Sources: `missed` (nobody took it) and `assistant_not_booked` (Marypili took it, no appointment, no person took part; a caller with a live appointment is left out). Closed by: a later answered call of a person (got_through / called_back), a booking by any path since (booked), by hand (done) or contacted (the operator claim). Assigned on read, once: reloading never moves a number. An operator sees hers; a manager everyone.
+         *     No dates = the look-back window (callcenter.missedLookbackDays, default 30) up to today. Sources: `missed` (nobody took it) and `assistant_not_booked` (Marypili took it, no appointment, no person took part; a caller with a live appointment is left out). Closed by: a later answered call of a person (got_through / called_back), a booking by any path since (booked), by hand (done) or contacted (the operator claim). Assigned on read, once: reloading never moves a number. An operator sees hers; a manager everyone. Each row has quickHangups and hangupPattern (quick_hangup | repeat_quick_hangup = calls and hangs up again and again | null; docs/specs/callcenter-colgaron-enseguida.md).
          */
         get: operations["MissedAssignmentsController_list[0]_v1"];
         put?: never;
@@ -58204,7 +58540,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/missed-assigned`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     No dates = the look-back window (callcenter.missedLookbackDays, default 30) up to today. Sources: `missed` (nobody took it) and `assistant_not_booked` (Marypili took it, no appointment, no person took part; a caller with a live appointment is left out). Closed by: a later answered call of a person (got_through / called_back), a booking by any path since (booked), by hand (done) or contacted (the operator claim). Assigned on read, once: reloading never moves a number. An operator sees hers; a manager everyone.
+         *     No dates = the look-back window (callcenter.missedLookbackDays, default 30) up to today. Sources: `missed` (nobody took it) and `assistant_not_booked` (Marypili took it, no appointment, no person took part; a caller with a live appointment is left out). Closed by: a later answered call of a person (got_through / called_back), a booking by any path since (booked), by hand (done) or contacted (the operator claim). Assigned on read, once: reloading never moves a number. An operator sees hers; a manager everyone. Each row has quickHangups and hangupPattern (quick_hangup | repeat_quick_hangup = calls and hangs up again and again | null; docs/specs/callcenter-colgaron-enseguida.md).
          */
         get: operations["MissedAssignmentsController_list[1]_v1"];
         put?: never;
@@ -58224,7 +58560,7 @@ export interface paths {
         };
         /**
          * Potential clients to win back, ASSIGNED: one operator per number (portfolio owner, else an equal split among the operators on duty).
-         * @description No dates = the look-back window (callcenter.missedLookbackDays, default 30) up to today. Sources: `missed` (nobody took it) and `assistant_not_booked` (Marypili took it, no appointment, no person took part; a caller with a live appointment is left out). Closed by: a later answered call of a person (got_through / called_back), a booking by any path since (booked), by hand (done) or contacted (the operator claim). Assigned on read, once: reloading never moves a number. An operator sees hers; a manager everyone.
+         * @description No dates = the look-back window (callcenter.missedLookbackDays, default 30) up to today. Sources: `missed` (nobody took it) and `assistant_not_booked` (Marypili took it, no appointment, no person took part; a caller with a live appointment is left out). Closed by: a later answered call of a person (got_through / called_back), a booking by any path since (booked), by hand (done) or contacted (the operator claim). Assigned on read, once: reloading never moves a number. An operator sees hers; a manager everyone. Each row has quickHangups and hangupPattern (quick_hangup | repeat_quick_hangup = calls and hangs up again and again | null; docs/specs/callcenter-colgaron-enseguida.md).
          */
         get: operations["MissedAssignmentsController_list[2]_v2"];
         put?: never;
@@ -58244,7 +58580,7 @@ export interface paths {
         };
         /**
          * Potential clients to win back, ASSIGNED: one operator per number (portfolio owner, else an equal split among the operators on duty).
-         * @description No dates = the look-back window (callcenter.missedLookbackDays, default 30) up to today. Sources: `missed` (nobody took it) and `assistant_not_booked` (Marypili took it, no appointment, no person took part; a caller with a live appointment is left out). Closed by: a later answered call of a person (got_through / called_back), a booking by any path since (booked), by hand (done) or contacted (the operator claim). Assigned on read, once: reloading never moves a number. An operator sees hers; a manager everyone.
+         * @description No dates = the look-back window (callcenter.missedLookbackDays, default 30) up to today. Sources: `missed` (nobody took it) and `assistant_not_booked` (Marypili took it, no appointment, no person took part; a caller with a live appointment is left out). Closed by: a later answered call of a person (got_through / called_back), a booking by any path since (booked), by hand (done) or contacted (the operator claim). Assigned on read, once: reloading never moves a number. An operator sees hers; a manager everyone. Each row has quickHangups and hangupPattern (quick_hangup | repeat_quick_hangup = calls and hangs up again and again | null; docs/specs/callcenter-colgaron-enseguida.md).
          */
         get: operations["MissedAssignmentsController_list[3]_v2"];
         put?: never;
@@ -58353,7 +58689,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/asignaciones-de-perdidas/reparto`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     ONE call center (the organization row missed_call_distribution). operators = every active operator with a login (eligible) plus anyone with a stored weight: { staffId, staffName, weight (absent = defaultWeight 1; 0 = excluded: no split numbers, not even her own portfolio patients), eligible, onDuty (today) }. staleDays (open days; default 0 = off), staleMaxPerPass (default 20), rescueDailyPerOperator (old missed numbers released to each operator on duty per day, default 10, 0 = off; docs/specs/callcenter-perdidas-rescate.md). Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-pesos-y-reasignacion.md.
+         *     ONE call center (the organization row missed_call_distribution). operators = every active operator with a login (eligible) plus anyone with a stored weight: { staffId, staffName, weight (absent = defaultWeight 1; 0 = excluded: no split numbers, not even her own portfolio patients), eligible, onDuty (today) }. staleDays (open days; default 0 = off), staleMaxPerPass (default 20), rescueDailyPerOperator (old missed numbers released to each operator on duty per day, default 10, 0 = off; docs/specs/callcenter-perdidas-rescate.md), doNotCallDays (days a «no interesado» number stays out of the split, default 0 = forever; docs/specs/callcenter-perdidas-no-interesado.md). Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-pesos-y-reasignacion.md.
          */
         get: operations["MissedAssignmentsController_distribution[0]_v1"];
         /**
@@ -58361,7 +58697,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/asignaciones-de-perdidas/reparto`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Only what is sent changes: weights [{ staffId, weight 0..100 }] (2 = twice the share of a 1; 0 = excluded; 1 removes the entry), staleDays 0..30 (open days; 0 = off), staleMaxPerPass 1..500, rescueDailyPerOperator 0..100 (0 = rescue off). Saved in the organization row (one call center), in the change log with the value before (undo with POST change-log/:id/undo). Returns the same as the GET. The next split and the next stale pass use them; numbers already assigned keep their operator (use move).
+         *     Only what is sent changes: weights [{ staffId, weight 0..100 }] (2 = twice the share of a 1; 0 = excluded; 1 removes the entry), staleDays 0..30 (open days; 0 = off), staleMaxPerPass 1..500, rescueDailyPerOperator 0..100 (0 = rescue off), doNotCallDays 0..3650 (how long a «no interesado» number stays out of the split; 0 = forever). Saved in the organization row (one call center), in the change log with the value before (undo with POST change-log/:id/undo). Returns the same as the GET. The next split and the next stale pass use them; numbers already assigned keep their operator (use move).
          */
         put: operations["MissedAssignmentsController_setDistribution[0]_v1"];
         post?: never;
@@ -58383,7 +58719,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/missed-assignments/distribution`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     ONE call center (the organization row missed_call_distribution). operators = every active operator with a login (eligible) plus anyone with a stored weight: { staffId, staffName, weight (absent = defaultWeight 1; 0 = excluded: no split numbers, not even her own portfolio patients), eligible, onDuty (today) }. staleDays (open days; default 0 = off), staleMaxPerPass (default 20), rescueDailyPerOperator (old missed numbers released to each operator on duty per day, default 10, 0 = off; docs/specs/callcenter-perdidas-rescate.md). Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-pesos-y-reasignacion.md.
+         *     ONE call center (the organization row missed_call_distribution). operators = every active operator with a login (eligible) plus anyone with a stored weight: { staffId, staffName, weight (absent = defaultWeight 1; 0 = excluded: no split numbers, not even her own portfolio patients), eligible, onDuty (today) }. staleDays (open days; default 0 = off), staleMaxPerPass (default 20), rescueDailyPerOperator (old missed numbers released to each operator on duty per day, default 10, 0 = off; docs/specs/callcenter-perdidas-rescate.md), doNotCallDays (days a «no interesado» number stays out of the split, default 0 = forever; docs/specs/callcenter-perdidas-no-interesado.md). Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-pesos-y-reasignacion.md.
          */
         get: operations["MissedAssignmentsController_distribution[1]_v1"];
         /**
@@ -58391,7 +58727,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/missed-assignments/distribution`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Only what is sent changes: weights [{ staffId, weight 0..100 }] (2 = twice the share of a 1; 0 = excluded; 1 removes the entry), staleDays 0..30 (open days; 0 = off), staleMaxPerPass 1..500, rescueDailyPerOperator 0..100 (0 = rescue off). Saved in the organization row (one call center), in the change log with the value before (undo with POST change-log/:id/undo). Returns the same as the GET. The next split and the next stale pass use them; numbers already assigned keep their operator (use move).
+         *     Only what is sent changes: weights [{ staffId, weight 0..100 }] (2 = twice the share of a 1; 0 = excluded; 1 removes the entry), staleDays 0..30 (open days; 0 = off), staleMaxPerPass 1..500, rescueDailyPerOperator 0..100 (0 = rescue off), doNotCallDays 0..3650 (how long a «no interesado» number stays out of the split; 0 = forever). Saved in the organization row (one call center), in the change log with the value before (undo with POST change-log/:id/undo). Returns the same as the GET. The next split and the next stale pass use them; numbers already assigned keep their operator (use move).
          */
         put: operations["MissedAssignmentsController_setDistribution[1]_v1"];
         post?: never;
@@ -58410,12 +58746,12 @@ export interface paths {
         };
         /**
          * How the missed calls are split: each operator with her weight, and the days untouched before a number moves.
-         * @description ONE call center (the organization row missed_call_distribution). operators = every active operator with a login (eligible) plus anyone with a stored weight: { staffId, staffName, weight (absent = defaultWeight 1; 0 = excluded: no split numbers, not even her own portfolio patients), eligible, onDuty (today) }. staleDays (open days; default 0 = off), staleMaxPerPass (default 20), rescueDailyPerOperator (old missed numbers released to each operator on duty per day, default 10, 0 = off; docs/specs/callcenter-perdidas-rescate.md). Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-pesos-y-reasignacion.md.
+         * @description ONE call center (the organization row missed_call_distribution). operators = every active operator with a login (eligible) plus anyone with a stored weight: { staffId, staffName, weight (absent = defaultWeight 1; 0 = excluded: no split numbers, not even her own portfolio patients), eligible, onDuty (today) }. staleDays (open days; default 0 = off), staleMaxPerPass (default 20), rescueDailyPerOperator (old missed numbers released to each operator on duty per day, default 10, 0 = off; docs/specs/callcenter-perdidas-rescate.md), doNotCallDays (days a «no interesado» number stays out of the split, default 0 = forever; docs/specs/callcenter-perdidas-no-interesado.md). Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-pesos-y-reasignacion.md.
          */
         get: operations["MissedAssignmentsController_distribution[2]_v2"];
         /**
          * Set operator weights in the split of the missed calls and/or the days untouched before a number moves.
-         * @description Only what is sent changes: weights [{ staffId, weight 0..100 }] (2 = twice the share of a 1; 0 = excluded; 1 removes the entry), staleDays 0..30 (open days; 0 = off), staleMaxPerPass 1..500, rescueDailyPerOperator 0..100 (0 = rescue off). Saved in the organization row (one call center), in the change log with the value before (undo with POST change-log/:id/undo). Returns the same as the GET. The next split and the next stale pass use them; numbers already assigned keep their operator (use move).
+         * @description Only what is sent changes: weights [{ staffId, weight 0..100 }] (2 = twice the share of a 1; 0 = excluded; 1 removes the entry), staleDays 0..30 (open days; 0 = off), staleMaxPerPass 1..500, rescueDailyPerOperator 0..100 (0 = rescue off), doNotCallDays 0..3650 (how long a «no interesado» number stays out of the split; 0 = forever). Saved in the organization row (one call center), in the change log with the value before (undo with POST change-log/:id/undo). Returns the same as the GET. The next split and the next stale pass use them; numbers already assigned keep their operator (use move).
          */
         put: operations["MissedAssignmentsController_setDistribution[2]_v2"];
         post?: never;
@@ -58434,12 +58770,12 @@ export interface paths {
         };
         /**
          * How the missed calls are split: each operator with her weight, and the days untouched before a number moves.
-         * @description ONE call center (the organization row missed_call_distribution). operators = every active operator with a login (eligible) plus anyone with a stored weight: { staffId, staffName, weight (absent = defaultWeight 1; 0 = excluded: no split numbers, not even her own portfolio patients), eligible, onDuty (today) }. staleDays (open days; default 0 = off), staleMaxPerPass (default 20), rescueDailyPerOperator (old missed numbers released to each operator on duty per day, default 10, 0 = off; docs/specs/callcenter-perdidas-rescate.md). Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-pesos-y-reasignacion.md.
+         * @description ONE call center (the organization row missed_call_distribution). operators = every active operator with a login (eligible) plus anyone with a stored weight: { staffId, staffName, weight (absent = defaultWeight 1; 0 = excluded: no split numbers, not even her own portfolio patients), eligible, onDuty (today) }. staleDays (open days; default 0 = off), staleMaxPerPass (default 20), rescueDailyPerOperator (old missed numbers released to each operator on duty per day, default 10, 0 = off; docs/specs/callcenter-perdidas-rescate.md), doNotCallDays (days a «no interesado» number stays out of the split, default 0 = forever; docs/specs/callcenter-perdidas-no-interesado.md). Managers only (callcenter.missed.assign). See docs/specs/callcenter-perdidas-pesos-y-reasignacion.md.
          */
         get: operations["MissedAssignmentsController_distribution[3]_v2"];
         /**
          * Set operator weights in the split of the missed calls and/or the days untouched before a number moves.
-         * @description Only what is sent changes: weights [{ staffId, weight 0..100 }] (2 = twice the share of a 1; 0 = excluded; 1 removes the entry), staleDays 0..30 (open days; 0 = off), staleMaxPerPass 1..500, rescueDailyPerOperator 0..100 (0 = rescue off). Saved in the organization row (one call center), in the change log with the value before (undo with POST change-log/:id/undo). Returns the same as the GET. The next split and the next stale pass use them; numbers already assigned keep their operator (use move).
+         * @description Only what is sent changes: weights [{ staffId, weight 0..100 }] (2 = twice the share of a 1; 0 = excluded; 1 removes the entry), staleDays 0..30 (open days; 0 = off), staleMaxPerPass 1..500, rescueDailyPerOperator 0..100 (0 = rescue off), doNotCallDays 0..3650 (how long a «no interesado» number stays out of the split; 0 = forever). Saved in the organization row (one call center), in the change log with the value before (undo with POST change-log/:id/undo). Returns the same as the GET. The next split and the next stale pass use them; numbers already assigned keep their operator (use move).
          */
         put: operations["MissedAssignmentsController_setDistribution[3]_v2"];
         post?: never;
@@ -58879,6 +59215,92 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/callcenter/asignaciones-de-perdidas/{id}/no-interesado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * «No interesado, no volver a llamar»: closes the number and puts it on the do-not-call list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/asignaciones-de-perdidas/{id}/no-interesado`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Its operator or a manager (others 403). Closes the row like done (doneAt, doneBy, doneNote = note) and puts the number on the do-not-call list (GET callcenter/do-not-call): while the mark lasts (missed_call_distribution.do_not_call_days; 0 = forever) the split, the stale moves and the rescue never assign it, and if it calls again it shows as not_interested, never pending. Marked again while on the list: the same entry is refreshed (note, who, when). Returns { assignment, doNotCall }. In the change log (both rows) and the log (done, outcome not_interested). See docs/specs/callcenter-perdidas-no-interesado.md.
+         */
+        post: operations["MissedAssignmentsController_notInterested[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/missed-assignments/{id}/not-interested": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * «No interesado, no volver a llamar»: closes the number and puts it on the do-not-call list.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/missed-assignments/{id}/not-interested`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Its operator or a manager (others 403). Closes the row like done (doneAt, doneBy, doneNote = note) and puts the number on the do-not-call list (GET callcenter/do-not-call): while the mark lasts (missed_call_distribution.do_not_call_days; 0 = forever) the split, the stale moves and the rescue never assign it, and if it calls again it shows as not_interested, never pending. Marked again while on the list: the same entry is refreshed (note, who, when). Returns { assignment, doNotCall }. In the change log (both rows) and the log (done, outcome not_interested). See docs/specs/callcenter-perdidas-no-interesado.md.
+         */
+        post: operations["MissedAssignmentsController_notInterested[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/asignaciones-de-perdidas/{id}/no-interesado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * «No interesado, no volver a llamar»: closes the number and puts it on the do-not-call list.
+         * @description Its operator or a manager (others 403). Closes the row like done (doneAt, doneBy, doneNote = note) and puts the number on the do-not-call list (GET callcenter/do-not-call): while the mark lasts (missed_call_distribution.do_not_call_days; 0 = forever) the split, the stale moves and the rescue never assign it, and if it calls again it shows as not_interested, never pending. Marked again while on the list: the same entry is refreshed (note, who, when). Returns { assignment, doNotCall }. In the change log (both rows) and the log (done, outcome not_interested). See docs/specs/callcenter-perdidas-no-interesado.md.
+         */
+        post: operations["MissedAssignmentsController_notInterested[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/missed-assignments/{id}/not-interested": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * «No interesado, no volver a llamar»: closes the number and puts it on the do-not-call list.
+         * @description Its operator or a manager (others 403). Closes the row like done (doneAt, doneBy, doneNote = note) and puts the number on the do-not-call list (GET callcenter/do-not-call): while the mark lasts (missed_call_distribution.do_not_call_days; 0 = forever) the split, the stale moves and the rescue never assign it, and if it calls again it shows as not_interested, never pending. Marked again while on the list: the same entry is refreshed (note, who, when). Returns { assignment, doNotCall }. In the change log (both rows) and the log (done, outcome not_interested). See docs/specs/callcenter-perdidas-no-interesado.md.
+         */
+        post: operations["MissedAssignmentsController_notInterested[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/callcenter/asignaciones-de-perdidas/{id}/contactado": {
         parameters: {
             query?: never;
@@ -58965,6 +59387,178 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/callcenter/no-llamar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The do-not-call list: numbers marked «no interesado» that the missed-call split never assigns while active.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/no-llamar`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Returns { doNotCallDays (missed_call_distribution.do_not_call_days; 0 = forever), total, items [{ id, number (last 10 digits), note, markedAt, markedBy, markedByName, assignmentId, expiresAt (null = never), active, removedAt, removedBy, removedByName }] }, newest first. Default: the entries still on the list (active or expired); includeRemoved=true adds the ones taken off. Managers only (callcenter.missed.assign), in any center (one call center).
+         */
+        get: operations["DoNotCallController_list[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/do-not-call": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The do-not-call list: numbers marked «no interesado» that the missed-call split never assigns while active.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/do-not-call`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Returns { doNotCallDays (missed_call_distribution.do_not_call_days; 0 = forever), total, items [{ id, number (last 10 digits), note, markedAt, markedBy, markedByName, assignmentId, expiresAt (null = never), active, removedAt, removedBy, removedByName }] }, newest first. Default: the entries still on the list (active or expired); includeRemoved=true adds the ones taken off. Managers only (callcenter.missed.assign), in any center (one call center).
+         */
+        get: operations["DoNotCallController_list[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/no-llamar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The do-not-call list: numbers marked «no interesado» that the missed-call split never assigns while active.
+         * @description Returns { doNotCallDays (missed_call_distribution.do_not_call_days; 0 = forever), total, items [{ id, number (last 10 digits), note, markedAt, markedBy, markedByName, assignmentId, expiresAt (null = never), active, removedAt, removedBy, removedByName }] }, newest first. Default: the entries still on the list (active or expired); includeRemoved=true adds the ones taken off. Managers only (callcenter.missed.assign), in any center (one call center).
+         */
+        get: operations["DoNotCallController_list[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/do-not-call": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The do-not-call list: numbers marked «no interesado» that the missed-call split never assigns while active.
+         * @description Returns { doNotCallDays (missed_call_distribution.do_not_call_days; 0 = forever), total, items [{ id, number (last 10 digits), note, markedAt, markedBy, markedByName, assignmentId, expiresAt (null = never), active, removedAt, removedBy, removedByName }] }, newest first. Default: the entries still on the list (active or expired); includeRemoved=true adds the ones taken off. Managers only (callcenter.missed.assign), in any center (one call center).
+         */
+        get: operations["DoNotCallController_list[3]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/no-llamar/{id}/quitar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take a number off the do-not-call list (the split may assign it again).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/no-llamar/{id}/quitar`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Sets removedAt and removedBy; the entry stays as history. 404 if the id does not exist, 409 DO_NOT_CALL_ALREADY_REMOVED if it was already taken off. In the change log with the row before (undo with POST change-log/:id/undo puts it back on the list). Managers only (callcenter.missed.assign).
+         */
+        post: operations["DoNotCallController_remove[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/do-not-call/{id}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take a number off the do-not-call list (the split may assign it again).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/do-not-call/{id}/remove`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Sets removedAt and removedBy; the entry stays as history. 404 if the id does not exist, 409 DO_NOT_CALL_ALREADY_REMOVED if it was already taken off. In the change log with the row before (undo with POST change-log/:id/undo puts it back on the list). Managers only (callcenter.missed.assign).
+         */
+        post: operations["DoNotCallController_remove[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/no-llamar/{id}/quitar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take a number off the do-not-call list (the split may assign it again).
+         * @description Sets removedAt and removedBy; the entry stays as history. 404 if the id does not exist, 409 DO_NOT_CALL_ALREADY_REMOVED if it was already taken off. In the change log with the row before (undo with POST change-log/:id/undo puts it back on the list). Managers only (callcenter.missed.assign).
+         */
+        post: operations["DoNotCallController_remove[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/do-not-call/{id}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take a number off the do-not-call list (the split may assign it again).
+         * @description Sets removedAt and removedBy; the entry stays as history. 404 if the id does not exist, 409 DO_NOT_CALL_ALREADY_REMOVED if it was already taken off. In the change log with the row before (undo with POST change-log/:id/undo puts it back on the list). Managers only (callcenter.missed.assign).
+         */
+        post: operations["DoNotCallController_remove[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/callcenter/mis-llamadas/hoy": {
         parameters: {
             query?: never;
@@ -58977,7 +59571,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/mis-llamadas/hoy`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked); when false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest. A call reaches these lists only once it ends.
+         *     ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked); when false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. numberPending = an outbound call the switchboard reported without the number dialed: saliente, number null until its record arrives. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest. A call reaches these lists only once it ends.
          */
         get: operations["BookingSourcesController_myCallsToday[0]_v1"];
         put?: never;
@@ -59000,7 +59594,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/my-calls/today`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked); when false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest. A call reaches these lists only once it ends.
+         *     ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked); when false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. numberPending = an outbound call the switchboard reported without the number dialed: saliente, number null until its record arrives. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest. A call reaches these lists only once it ends.
          */
         get: operations["BookingSourcesController_myCallsToday[1]_v1"];
         put?: never;
@@ -59020,7 +59614,7 @@ export interface paths {
         };
         /**
          * Whether to ask which call a booking came from, the caller's call in progress, and their answered calls of today.
-         * @description ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked); when false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest. A call reaches these lists only once it ends.
+         * @description ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked); when false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. numberPending = an outbound call the switchboard reported without the number dialed: saliente, number null until its record arrives. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest. A call reaches these lists only once it ends.
          */
         get: operations["BookingSourcesController_myCallsToday[2]_v2"];
         put?: never;
@@ -59040,7 +59634,7 @@ export interface paths {
         };
         /**
          * Whether to ask which call a booking came from, the caller's call in progress, and their answered calls of today.
-         * @description ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked); when false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest. A call reaches these lists only once it ends.
+         * @description ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked); when false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. numberPending = an outbound call the switchboard reported without the number dialed: saliente, number null until its record arrives. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest. A call reaches these lists only once it ends.
          */
         get: operations["BookingSourcesController_myCallsToday[3]_v2"];
         put?: never;
@@ -59153,6 +59747,1090 @@ export interface paths {
          */
         put: operations["BookingSourcesController_setSource[3]_v2"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/centrales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The switchboards controlled from the app, with their lines and the real state their agent last reported.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/centrales`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     state is what the switchboard has (not what was asked); stateReportedAt old = the agent is down.
+         */
+        get: operations["SwitchboardController_list[0]_v1"];
+        put?: never;
+        /**
+         * Configure a switchboard to control from the app (once per pbx).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/centrales`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["SwitchboardController_create[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/switchboards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The switchboards controlled from the app, with their lines and the real state their agent last reported.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/switchboards`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     state is what the switchboard has (not what was asked); stateReportedAt old = the agent is down.
+         */
+        get: operations["SwitchboardController_list[1]_v1"];
+        put?: never;
+        /**
+         * Configure a switchboard to control from the app (once per pbx).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/switchboards`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["SwitchboardController_create[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/centrales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The switchboards controlled from the app, with their lines and the real state their agent last reported.
+         * @description state is what the switchboard has (not what was asked); stateReportedAt old = the agent is down.
+         */
+        get: operations["SwitchboardController_list[2]_v2"];
+        put?: never;
+        /** Configure a switchboard to control from the app (once per pbx). */
+        post: operations["SwitchboardController_create[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/switchboards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The switchboards controlled from the app, with their lines and the real state their agent last reported.
+         * @description state is what the switchboard has (not what was asked); stateReportedAt old = the agent is down.
+         */
+        get: operations["SwitchboardController_list[3]_v2"];
+        put?: never;
+        /** Configure a switchboard to control from the app (once per pbx). */
+        post: operations["SwitchboardController_create[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/centrales/{pbx}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change the forward destination or the ring groups the screen may use.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/centrales/{pbx}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["SwitchboardController_update[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/switchboards/{pbx}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change the forward destination or the ring groups the screen may use.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/switchboards/{pbx}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["SwitchboardController_update[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/centrales/{pbx}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change the forward destination or the ring groups the screen may use. */
+        put: operations["SwitchboardController_update[2]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/switchboards/{pbx}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change the forward destination or the ring groups the screen may use. */
+        put: operations["SwitchboardController_update[3]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/centrales/{pbx}/lineas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Say which inbound route of the switchboard receives one of our lines.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/centrales/{pbx}/lineas`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["SwitchboardController_addLine[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/switchboards/{pbx}/lines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Say which inbound route of the switchboard receives one of our lines.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/switchboards/{pbx}/lines`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["SwitchboardController_addLine[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/centrales/{pbx}/lineas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Say which inbound route of the switchboard receives one of our lines. */
+        post: operations["SwitchboardController_addLine[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/switchboards/{pbx}/lines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Say which inbound route of the switchboard receives one of our lines. */
+        post: operations["SwitchboardController_addLine[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/centrales/{pbx}/lineas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change a line: number, inbound route, or whether the screen offers it.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/centrales/{pbx}/lineas/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["SwitchboardController_updateLine[0]_v1"];
+        post?: never;
+        /**
+         * Remove a line from the screen (the switchboard is not touched).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/centrales/{pbx}/lineas/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["SwitchboardController_removeLine[0]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/switchboards/{pbx}/lines/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change a line: number, inbound route, or whether the screen offers it.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/switchboards/{pbx}/lines/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["SwitchboardController_updateLine[1]_v1"];
+        post?: never;
+        /**
+         * Remove a line from the screen (the switchboard is not touched).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/switchboards/{pbx}/lines/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        delete: operations["SwitchboardController_removeLine[1]_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/centrales/{pbx}/lineas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change a line: number, inbound route, or whether the screen offers it. */
+        put: operations["SwitchboardController_updateLine[2]_v2"];
+        post?: never;
+        /** Remove a line from the screen (the switchboard is not touched). */
+        delete: operations["SwitchboardController_removeLine[2]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/switchboards/{pbx}/lines/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change a line: number, inbound route, or whether the screen offers it. */
+        put: operations["SwitchboardController_updateLine[3]_v2"];
+        post?: never;
+        /** Remove a line from the screen (the switchboard is not touched). */
+        delete: operations["SwitchboardController_removeLine[3]_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/centrales/{pbx}/cambios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The history of changes of a switchboard, newest first: who asked, status, what was there before and after.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/centrales/{pbx}/cambios`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["SwitchboardController_changes[0]_v1"];
+        put?: never;
+        /**
+         * Ask the switchboard for a change: forward on/off, ring group, ring seconds, office hours, holidays.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/centrales/{pbx}/cambios`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Queued for the local agent, which applies it and reports before/after (follow it in the history). Turning a forward off asks first (428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: callcenter.switchboard.forward_off).
+         */
+        post: operations["SwitchboardController_request[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/switchboards/{pbx}/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The history of changes of a switchboard, newest first: who asked, status, what was there before and after.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/switchboards/{pbx}/changes`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["SwitchboardController_changes[1]_v1"];
+        put?: never;
+        /**
+         * Ask the switchboard for a change: forward on/off, ring group, ring seconds, office hours, holidays.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/switchboards/{pbx}/changes`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Queued for the local agent, which applies it and reports before/after (follow it in the history). Turning a forward off asks first (428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: callcenter.switchboard.forward_off).
+         */
+        post: operations["SwitchboardController_request[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/centrales/{pbx}/cambios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The history of changes of a switchboard, newest first: who asked, status, what was there before and after. */
+        get: operations["SwitchboardController_changes[2]_v2"];
+        put?: never;
+        /**
+         * Ask the switchboard for a change: forward on/off, ring group, ring seconds, office hours, holidays.
+         * @description Queued for the local agent, which applies it and reports before/after (follow it in the history). Turning a forward off asks first (428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: callcenter.switchboard.forward_off).
+         */
+        post: operations["SwitchboardController_request[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/switchboards/{pbx}/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The history of changes of a switchboard, newest first: who asked, status, what was there before and after. */
+        get: operations["SwitchboardController_changes[3]_v2"];
+        put?: never;
+        /**
+         * Ask the switchboard for a change: forward on/off, ring group, ring seconds, office hours, holidays.
+         * @description Queued for the local agent, which applies it and reports before/after (follow it in the history). Turning a forward off asks first (428 ACTION_REQUIRES_CONFIRMATION until repeated with X-Confirm-Action: callcenter.switchboard.forward_off).
+         */
+        post: operations["SwitchboardController_request[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/centrales/{pbx}/estado/refrescar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read a 3CX switchboard now and keep its real state (forward, ring seconds per queue).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/centrales/{pbx}/estado/refrescar`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Only a switchboard the API applies itself (driver threecx); an office switchboard is reported by its agent (409). 503 when the 3CX credentials are not set on the server. See docs/specs/control-del-desvio-3cx.md.
+         */
+        post: operations["SwitchboardController_refreshState[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/switchboards/{pbx}/state/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read a 3CX switchboard now and keep its real state (forward, ring seconds per queue).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/switchboards/{pbx}/state/refresh`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Only a switchboard the API applies itself (driver threecx); an office switchboard is reported by its agent (409). 503 when the 3CX credentials are not set on the server. See docs/specs/control-del-desvio-3cx.md.
+         */
+        post: operations["SwitchboardController_refreshState[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/centrales/{pbx}/estado/refrescar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read a 3CX switchboard now and keep its real state (forward, ring seconds per queue).
+         * @description Only a switchboard the API applies itself (driver threecx); an office switchboard is reported by its agent (409). 503 when the 3CX credentials are not set on the server. See docs/specs/control-del-desvio-3cx.md.
+         */
+        post: operations["SwitchboardController_refreshState[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/switchboards/{pbx}/state/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read a 3CX switchboard now and keep its real state (forward, ring seconds per queue).
+         * @description Only a switchboard the API applies itself (driver threecx); an office switchboard is reported by its agent (409). 503 when the 3CX credentials are not set on the server. See docs/specs/control-del-desvio-3cx.md.
+         */
+        post: operations["SwitchboardController_refreshState[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/centrales/{pbx}/feriados/sincronizar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bring the switchboard's holidays in step with the agenda's (movable ones computed for this year and next).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/centrales/{pbx}/feriados/sincronizar`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Reads the holidays of the switchboard holiday center plus the global ones, adds what the switchboard lacks (fixed dates every year, movable ones dated) and removes dated entries of past years. Queued like any change; it runs on its own every day at 04:00. dryRun only shows the plan.
+         */
+        post: operations["SwitchboardController_syncHolidays[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/switchboards/{pbx}/holidays/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bring the switchboard's holidays in step with the agenda's (movable ones computed for this year and next).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/switchboards/{pbx}/holidays/sync`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Reads the holidays of the switchboard holiday center plus the global ones, adds what the switchboard lacks (fixed dates every year, movable ones dated) and removes dated entries of past years. Queued like any change; it runs on its own every day at 04:00. dryRun only shows the plan.
+         */
+        post: operations["SwitchboardController_syncHolidays[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/centrales/{pbx}/feriados/sincronizar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bring the switchboard's holidays in step with the agenda's (movable ones computed for this year and next).
+         * @description Reads the holidays of the switchboard holiday center plus the global ones, adds what the switchboard lacks (fixed dates every year, movable ones dated) and removes dated entries of past years. Queued like any change; it runs on its own every day at 04:00. dryRun only shows the plan.
+         */
+        post: operations["SwitchboardController_syncHolidays[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/switchboards/{pbx}/holidays/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bring the switchboard's holidays in step with the agenda's (movable ones computed for this year and next).
+         * @description Reads the holidays of the switchboard holiday center plus the global ones, adds what the switchboard lacks (fixed dates every year, movable ones dated) and removes dated entries of past years. Queued like any change; it runs on its own every day at 04:00. dryRun only shows the plan.
+         */
+        post: operations["SwitchboardController_syncHolidays[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/centrales/cambios/{id}/deshacer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Undo a change the switchboard applied: queues the change that puts back what was there before. Once per change.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/centrales/cambios/{id}/deshacer`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["SwitchboardController_undo[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/switchboards/changes/{id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Undo a change the switchboard applied: queues the change that puts back what was there before. Once per change.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/switchboards/changes/{id}/undo`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["SwitchboardController_undo[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/centrales/cambios/{id}/deshacer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Undo a change the switchboard applied: queues the change that puts back what was there before. Once per change. */
+        post: operations["SwitchboardController_undo[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/switchboards/changes/{id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Undo a change the switchboard applied: queues the change that puts back what was there before. Once per change. */
+        post: operations["SwitchboardController_undo[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/centrales/{pbx}/agente/tomar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Local agent: the configuration it needs and, with take=true, the pending changes (they become taken).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/centrales/{pbx}/agente/tomar`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["SwitchboardController_claim[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/switchboards/{pbx}/agent/claim": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Local agent: the configuration it needs and, with take=true, the pending changes (they become taken).
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/switchboards/{pbx}/agent/claim`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["SwitchboardController_claim[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/centrales/{pbx}/agente/tomar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Local agent: the configuration it needs and, with take=true, the pending changes (they become taken). */
+        post: operations["SwitchboardController_claim[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/switchboards/{pbx}/agent/claim": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Local agent: the configuration it needs and, with take=true, the pending changes (they become taken). */
+        post: operations["SwitchboardController_claim[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/centrales/cambios/{id}/resultado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Local agent: report a taken change done (with before/after) or failed.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/centrales/cambios/{id}/resultado`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["SwitchboardController_result[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/switchboards/changes/{id}/result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Local agent: report a taken change done (with before/after) or failed.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/switchboards/changes/{id}/result`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["SwitchboardController_result[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/centrales/cambios/{id}/resultado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Local agent: report a taken change done (with before/after) or failed. */
+        post: operations["SwitchboardController_result[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/switchboards/changes/{id}/result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Local agent: report a taken change done (with before/after) or failed. */
+        post: operations["SwitchboardController_result[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/centrales/{pbx}/estado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Local agent: the real state it read from the switchboard.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/centrales/{pbx}/estado`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["SwitchboardController_reportState[0]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/switchboards/{pbx}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Local agent: the real state it read from the switchboard.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/switchboards/{pbx}/status`, que devuelve lo mismo con los nombres en inglés.
+         */
+        put: operations["SwitchboardController_reportState[1]_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/centrales/{pbx}/estado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Local agent: the real state it read from the switchboard. */
+        put: operations["SwitchboardController_reportState[2]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/switchboards/{pbx}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Local agent: the real state it read from the switchboard. */
+        put: operations["SwitchboardController_reportState[3]_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/asistente/informe-diario": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every call that reached the voice assistant (Marypili) on one day: why, what the call center was doing, what came of it
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/asistente/informe-diario`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Per call: time, real caller, patient and record (only when the patient center is in your scope), the line dialed, reason (no_answer = office hours and nobody answered; off_hours; holiday; direct = no switchboard leg; schedule_unknown = the switchboard has not reported its schedule), secondsBeforeAssistant (how long it rang before being passed on), operatorsOnCall and operatorsFree at that moment (free = working that day, by their first and last call, and not on a call), talkSeconds, result (booked | rescheduled | confirmed | cancelled | transferred | quick_hangup | info), the provider summary, what the caller said, and whether a person called back. Day totals first, with noAnswerShare = the share that came from «no answer in office hours». `hangups`: the day callers who call and hang up at once (switchboard and assistant: attempts, numbers, repeatNumbers, callers with hangupPattern, the repeat ones first) and each call says repeatCaller (docs/specs/callcenter-colgaron-enseguida.md). Managers (callcenter.missed.assign).
+         */
+        get: operations["AssistantDayReportController_get[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/assistant/daily-report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every call that reached the voice assistant (Marypili) on one day: why, what the call center was doing, what came of it
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/assistant/daily-report`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     Per call: time, real caller, patient and record (only when the patient center is in your scope), the line dialed, reason (no_answer = office hours and nobody answered; off_hours; holiday; direct = no switchboard leg; schedule_unknown = the switchboard has not reported its schedule), secondsBeforeAssistant (how long it rang before being passed on), operatorsOnCall and operatorsFree at that moment (free = working that day, by their first and last call, and not on a call), talkSeconds, result (booked | rescheduled | confirmed | cancelled | transferred | quick_hangup | info), the provider summary, what the caller said, and whether a person called back. Day totals first, with noAnswerShare = the share that came from «no answer in office hours». `hangups`: the day callers who call and hang up at once (switchboard and assistant: attempts, numbers, repeatNumbers, callers with hangupPattern, the repeat ones first) and each call says repeatCaller (docs/specs/callcenter-colgaron-enseguida.md). Managers (callcenter.missed.assign).
+         */
+        get: operations["AssistantDayReportController_get[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/asistente/informe-diario": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every call that reached the voice assistant (Marypili) on one day: why, what the call center was doing, what came of it
+         * @description Per call: time, real caller, patient and record (only when the patient center is in your scope), the line dialed, reason (no_answer = office hours and nobody answered; off_hours; holiday; direct = no switchboard leg; schedule_unknown = the switchboard has not reported its schedule), secondsBeforeAssistant (how long it rang before being passed on), operatorsOnCall and operatorsFree at that moment (free = working that day, by their first and last call, and not on a call), talkSeconds, result (booked | rescheduled | confirmed | cancelled | transferred | quick_hangup | info), the provider summary, what the caller said, and whether a person called back. Day totals first, with noAnswerShare = the share that came from «no answer in office hours». `hangups`: the day callers who call and hang up at once (switchboard and assistant: attempts, numbers, repeatNumbers, callers with hangupPattern, the repeat ones first) and each call says repeatCaller (docs/specs/callcenter-colgaron-enseguida.md). Managers (callcenter.missed.assign).
+         */
+        get: operations["AssistantDayReportController_get[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/assistant/daily-report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every call that reached the voice assistant (Marypili) on one day: why, what the call center was doing, what came of it
+         * @description Per call: time, real caller, patient and record (only when the patient center is in your scope), the line dialed, reason (no_answer = office hours and nobody answered; off_hours; holiday; direct = no switchboard leg; schedule_unknown = the switchboard has not reported its schedule), secondsBeforeAssistant (how long it rang before being passed on), operatorsOnCall and operatorsFree at that moment (free = working that day, by their first and last call, and not on a call), talkSeconds, result (booked | rescheduled | confirmed | cancelled | transferred | quick_hangup | info), the provider summary, what the caller said, and whether a person called back. Day totals first, with noAnswerShare = the share that came from «no answer in office hours». `hangups`: the day callers who call and hang up at once (switchboard and assistant: attempts, numbers, repeatNumbers, callers with hangupPattern, the repeat ones first) and each call says repeatCaller (docs/specs/callcenter-colgaron-enseguida.md). Managers (callcenter.missed.assign).
+         */
+        get: operations["AssistantDayReportController_get[3]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/asistente/resumenes-en-espanol": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Write the Spanish summary and the evaluation of the voice assistant's calls of one day that lack them
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/asistente/resumenes-en-espanol`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     One call at a time: its transcript is read from the provider (never stored), the summary written with CALL_SUMMARY_MODEL and the evaluation (docs/specs/callcenter-evaluacion-de-llamadas-marypili.md) with CALL_EVALUATION_MODEL; the provider (Vapi) summary is kept. Returns { day, examined, written, failed, evaluated, evaluationFailed, remaining, model, evaluationModel }: repeat while remaining > 0. A cron does the same every 5 minutes for the last 48 hours. 503 when the server has no ANTHROPIC_API_KEY. Managers (callcenter.missed.assign).
+         */
+        post: operations["CallSummaryController_fill[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/callcenter/assistant/spanish-summaries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Write the Spanish summary and the evaluation of the voice assistant's calls of one day that lack them
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/assistant/spanish-summaries`, que devuelve lo mismo con los nombres en inglés.
+         *
+         *     One call at a time: its transcript is read from the provider (never stored), the summary written with CALL_SUMMARY_MODEL and the evaluation (docs/specs/callcenter-evaluacion-de-llamadas-marypili.md) with CALL_EVALUATION_MODEL; the provider (Vapi) summary is kept. Returns { day, examined, written, failed, evaluated, evaluationFailed, remaining, model, evaluationModel }: repeat while remaining > 0. A cron does the same every 5 minutes for the last 48 hours. 503 when the server has no ANTHROPIC_API_KEY. Managers (callcenter.missed.assign).
+         */
+        post: operations["CallSummaryController_fill[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/asistente/resumenes-en-espanol": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Write the Spanish summary and the evaluation of the voice assistant's calls of one day that lack them
+         * @description One call at a time: its transcript is read from the provider (never stored), the summary written with CALL_SUMMARY_MODEL and the evaluation (docs/specs/callcenter-evaluacion-de-llamadas-marypili.md) with CALL_EVALUATION_MODEL; the provider (Vapi) summary is kept. Returns { day, examined, written, failed, evaluated, evaluationFailed, remaining, model, evaluationModel }: repeat while remaining > 0. A cron does the same every 5 minutes for the last 48 hours. 503 when the server has no ANTHROPIC_API_KEY. Managers (callcenter.missed.assign).
+         */
+        post: operations["CallSummaryController_fill[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/callcenter/assistant/spanish-summaries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Write the Spanish summary and the evaluation of the voice assistant's calls of one day that lack them
+         * @description One call at a time: its transcript is read from the provider (never stored), the summary written with CALL_SUMMARY_MODEL and the evaluation (docs/specs/callcenter-evaluacion-de-llamadas-marypili.md) with CALL_EVALUATION_MODEL; the provider (Vapi) summary is kept. Returns { day, examined, written, failed, evaluated, evaluationFailed, remaining, model, evaluationModel }: repeat while remaining > 0. A cron does the same every 5 minutes for the last 48 hours. 503 when the server has no ANTHROPIC_API_KEY. Managers (callcenter.missed.assign).
+         */
+        post: operations["CallSummaryController_fill[3]_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -60803,7 +62481,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Services of the booking center (X-Tenant-ID) the patient can still book: bought (packages of EVERY center, whatever the caller read scope: owner decision 2026-11-23) minus booked (upcoming pendiente/presente/en_terapia sessions of every center; past unmarked ones do not count). Needs frontdesk.read in the booking center. `centerIds` is accepted for compatibility but does NOT narrow the count. A session counts against every service whose products (billing group, else product) overlap its own, so rows that share packages share one pool: never add rows up. A `simultaneo` service (laser MLS + HILT) counts visits by its leading product, not the sum. Unlinked services never appear. `sources` splits what is bookable by the center of the package.
+         * Services of the booking center (X-Tenant-ID) the patient has sessions pending of: purchased (sessions of the packages that still have some), used (of those, attended, refunded or transferred), pending = purchased - used (what is left; packages of EVERY center, whatever the caller read scope: owner decision 2026-11-23) minus booked (upcoming pendiente/presente/en_terapia sessions of every center; past unmarked ones do not count). Needs frontdesk.read in the booking center. `centerIds` is accepted for compatibility but does NOT narrow the count. A session counts against every service whose products (billing group, else product) overlap its own, so rows that share packages share one pool: never add rows up. A `simultaneo` service (laser MLS + HILT) counts visits by its leading product, not the sum. Unlinked services never appear. `bought` is a deprecated copy of pending. A service whose pending sessions are all booked is listed with bookable 0. `sources` splits what is bookable by the center of the package.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/pacientes/{pacienteId}/servicios-agendables`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -60824,7 +62502,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Services of the booking center (X-Tenant-ID) the patient can still book: bought (packages of EVERY center, whatever the caller read scope: owner decision 2026-11-23) minus booked (upcoming pendiente/presente/en_terapia sessions of every center; past unmarked ones do not count). Needs frontdesk.read in the booking center. `centerIds` is accepted for compatibility but does NOT narrow the count. A session counts against every service whose products (billing group, else product) overlap its own, so rows that share packages share one pool: never add rows up. A `simultaneo` service (laser MLS + HILT) counts visits by its leading product, not the sum. Unlinked services never appear. `sources` splits what is bookable by the center of the package.
+         * Services of the booking center (X-Tenant-ID) the patient has sessions pending of: purchased (sessions of the packages that still have some), used (of those, attended, refunded or transferred), pending = purchased - used (what is left; packages of EVERY center, whatever the caller read scope: owner decision 2026-11-23) minus booked (upcoming pendiente/presente/en_terapia sessions of every center; past unmarked ones do not count). Needs frontdesk.read in the booking center. `centerIds` is accepted for compatibility but does NOT narrow the count. A session counts against every service whose products (billing group, else product) overlap its own, so rows that share packages share one pool: never add rows up. A `simultaneo` service (laser MLS + HILT) counts visits by its leading product, not the sum. Unlinked services never appear. `bought` is a deprecated copy of pending. A service whose pending sessions are all booked is listed with bookable 0. `sources` splits what is bookable by the center of the package.
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/patients/{pacienteId}/bookable-services`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -60844,7 +62522,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Services of the booking center (X-Tenant-ID) the patient can still book: bought (packages of EVERY center, whatever the caller read scope: owner decision 2026-11-23) minus booked (upcoming pendiente/presente/en_terapia sessions of every center; past unmarked ones do not count). Needs frontdesk.read in the booking center. `centerIds` is accepted for compatibility but does NOT narrow the count. A session counts against every service whose products (billing group, else product) overlap its own, so rows that share packages share one pool: never add rows up. A `simultaneo` service (laser MLS + HILT) counts visits by its leading product, not the sum. Unlinked services never appear. `sources` splits what is bookable by the center of the package. */
+        /** Services of the booking center (X-Tenant-ID) the patient has sessions pending of: purchased (sessions of the packages that still have some), used (of those, attended, refunded or transferred), pending = purchased - used (what is left; packages of EVERY center, whatever the caller read scope: owner decision 2026-11-23) minus booked (upcoming pendiente/presente/en_terapia sessions of every center; past unmarked ones do not count). Needs frontdesk.read in the booking center. `centerIds` is accepted for compatibility but does NOT narrow the count. A session counts against every service whose products (billing group, else product) overlap its own, so rows that share packages share one pool: never add rows up. A `simultaneo` service (laser MLS + HILT) counts visits by its leading product, not the sum. Unlinked services never appear. `bought` is a deprecated copy of pending. A service whose pending sessions are all booked is listed with bookable 0. `sources` splits what is bookable by the center of the package. */
         get: operations["BookableServicesController_forPatient[2]_v2"];
         put?: never;
         post?: never;
@@ -60861,7 +62539,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Services of the booking center (X-Tenant-ID) the patient can still book: bought (packages of EVERY center, whatever the caller read scope: owner decision 2026-11-23) minus booked (upcoming pendiente/presente/en_terapia sessions of every center; past unmarked ones do not count). Needs frontdesk.read in the booking center. `centerIds` is accepted for compatibility but does NOT narrow the count. A session counts against every service whose products (billing group, else product) overlap its own, so rows that share packages share one pool: never add rows up. A `simultaneo` service (laser MLS + HILT) counts visits by its leading product, not the sum. Unlinked services never appear. `sources` splits what is bookable by the center of the package. */
+        /** Services of the booking center (X-Tenant-ID) the patient has sessions pending of: purchased (sessions of the packages that still have some), used (of those, attended, refunded or transferred), pending = purchased - used (what is left; packages of EVERY center, whatever the caller read scope: owner decision 2026-11-23) minus booked (upcoming pendiente/presente/en_terapia sessions of every center; past unmarked ones do not count). Needs frontdesk.read in the booking center. `centerIds` is accepted for compatibility but does NOT narrow the count. A session counts against every service whose products (billing group, else product) overlap its own, so rows that share packages share one pool: never add rows up. A `simultaneo` service (laser MLS + HILT) counts visits by its leading product, not the sum. Unlinked services never appear. `bought` is a deprecated copy of pending. A service whose pending sessions are all booked is listed with bookable 0. `sources` splits what is bookable by the center of the package. */
         get: operations["BookableServicesController_forPatient[3]_v2"];
         put?: never;
         post?: never;
@@ -62544,7 +64222,8 @@ export interface paths {
         };
         /**
          * Board for a service on a day: effective columns + projected sessions. ONE center's board:
-         *     `centerIds[0]` (checked against `frontdesk.read`) or the session's — never a mix.
+         *     `centerIds[0]` (checked against `frontdesk.read`) or the session's — never a mix. `patientIds`
+         *     narrows the rows, never the day's totals (docs/specs/patient-desk-board-load.md).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/tablero`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -62566,7 +64245,8 @@ export interface paths {
         };
         /**
          * Board for a service on a day: effective columns + projected sessions. ONE center's board:
-         *     `centerIds[0]` (checked against `frontdesk.read`) or the session's — never a mix.
+         *     `centerIds[0]` (checked against `frontdesk.read`) or the session's — never a mix. `patientIds`
+         *     narrows the rows, never the day's totals (docs/specs/patient-desk-board-load.md).
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/frontdesk/board`, que devuelve lo mismo con los nombres en inglés.
          */
@@ -62588,7 +64268,8 @@ export interface paths {
         };
         /**
          * Board for a service on a day: effective columns + projected sessions. ONE center's board:
-         *     `centerIds[0]` (checked against `frontdesk.read`) or the session's — never a mix.
+         *     `centerIds[0]` (checked against `frontdesk.read`) or the session's — never a mix. `patientIds`
+         *     narrows the rows, never the day's totals (docs/specs/patient-desk-board-load.md).
          */
         get: operations["FrontdeskController_tablero[2]_v2"];
         put?: never;
@@ -62608,7 +64289,8 @@ export interface paths {
         };
         /**
          * Board for a service on a day: effective columns + projected sessions. ONE center's board:
-         *     `centerIds[0]` (checked against `frontdesk.read`) or the session's — never a mix.
+         *     `centerIds[0]` (checked against `frontdesk.read`) or the session's — never a mix. `patientIds`
+         *     narrows the rows, never the day's totals (docs/specs/patient-desk-board-load.md).
          */
         get: operations["FrontdeskController_tablero[3]_v2"];
         put?: never;
@@ -77311,6 +78993,486 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/reportes-de-problemas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Los reportes de todos los centros, del más nuevo al más viejo, con quién lo reportó. / Reports of every center, newest first.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/reportes-de-problemas`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["IssueReportsController_list[0]_v1"];
+        put?: never;
+        /**
+         * Reporta un problema del sistema o pide un cambio. / Reports a problem with the system or asks for a change.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/reportes-de-problemas`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["IssueReportsController_create[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/issue-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Los reportes de todos los centros, del más nuevo al más viejo, con quién lo reportó. / Reports of every center, newest first.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/issue-reports`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["IssueReportsController_list[1]_v1"];
+        put?: never;
+        /**
+         * Reporta un problema del sistema o pide un cambio. / Reports a problem with the system or asks for a change.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/issue-reports`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["IssueReportsController_create[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/reportes-de-problemas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Los reportes de todos los centros, del más nuevo al más viejo, con quién lo reportó. / Reports of every center, newest first. */
+        get: operations["IssueReportsController_list[2]_v2"];
+        put?: never;
+        /** Reporta un problema del sistema o pide un cambio. / Reports a problem with the system or asks for a change. */
+        post: operations["IssueReportsController_create[2]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/issue-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Los reportes de todos los centros, del más nuevo al más viejo, con quién lo reportó. / Reports of every center, newest first. */
+        get: operations["IssueReportsController_list[3]_v2"];
+        put?: never;
+        /** Reporta un problema del sistema o pide un cambio. / Reports a problem with the system or asks for a change. */
+        post: operations["IssueReportsController_create[3]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reportes-de-problemas/asignables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las personas a quienes se puede asignar un reporte (administradores). / Who a report can be assigned to.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/reportes-de-problemas/asignables`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["IssueReportsController_assignees[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reportes-de-problemas/assignees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las personas a quienes se puede asignar un reporte (administradores). / Who a report can be assigned to.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/reportes-de-problemas/assignees`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["IssueReportsController_assignees[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/issue-reports/asignables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las personas a quienes se puede asignar un reporte (administradores). / Who a report can be assigned to.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/issue-reports/asignables`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["IssueReportsController_assignees[2]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/issue-reports/assignees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Las personas a quienes se puede asignar un reporte (administradores). / Who a report can be assigned to.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/issue-reports/assignees`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["IssueReportsController_assignees[3]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/reportes-de-problemas/asignables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las personas a quienes se puede asignar un reporte (administradores). / Who a report can be assigned to. */
+        get: operations["IssueReportsController_assignees[4]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/reportes-de-problemas/assignees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las personas a quienes se puede asignar un reporte (administradores). / Who a report can be assigned to. */
+        get: operations["IssueReportsController_assignees[5]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/issue-reports/asignables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las personas a quienes se puede asignar un reporte (administradores). / Who a report can be assigned to. */
+        get: operations["IssueReportsController_assignees[6]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/issue-reports/assignees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las personas a quienes se puede asignar un reporte (administradores). / Who a report can be assigned to. */
+        get: operations["IssueReportsController_assignees[7]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reportes-de-problemas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Un reporte con sus comentarios. / A report with its comments.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/reportes-de-problemas/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["IssueReportsController_detail[0]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Cambia estado, responsable, tipo, gravedad o urgencia. / Changes status, assignee, type, severity or urgency.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/reportes-de-problemas/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        patch: operations["IssueReportsController_update[0]_v1"];
+        trace?: never;
+    };
+    "/api/v1/issue-reports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Un reporte con sus comentarios. / A report with its comments.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/issue-reports/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        get: operations["IssueReportsController_detail[1]_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Cambia estado, responsable, tipo, gravedad o urgencia. / Changes status, assignee, type, severity or urgency.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/issue-reports/{id}`, que devuelve lo mismo con los nombres en inglés.
+         */
+        patch: operations["IssueReportsController_update[1]_v1"];
+        trace?: never;
+    };
+    "/api/v2/reportes-de-problemas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Un reporte con sus comentarios. / A report with its comments. */
+        get: operations["IssueReportsController_detail[2]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Cambia estado, responsable, tipo, gravedad o urgencia. / Changes status, assignee, type, severity or urgency. */
+        patch: operations["IssueReportsController_update[2]_v2"];
+        trace?: never;
+    };
+    "/api/v2/issue-reports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Un reporte con sus comentarios. / A report with its comments. */
+        get: operations["IssueReportsController_detail[3]_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Cambia estado, responsable, tipo, gravedad o urgencia. / Changes status, assignee, type, severity or urgency. */
+        patch: operations["IssueReportsController_update[3]_v2"];
+        trace?: never;
+    };
+    "/api/v1/reportes-de-problemas/{id}/comentarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Comenta un reporte. / Comments on a report.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/reportes-de-problemas/{id}/comentarios`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["IssueReportsController_comment[0]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reportes-de-problemas/{id}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Comenta un reporte. / Comments on a report.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/reportes-de-problemas/{id}/comments`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["IssueReportsController_comment[1]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/issue-reports/{id}/comentarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Comenta un reporte. / Comments on a report.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/issue-reports/{id}/comentarios`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["IssueReportsController_comment[2]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/issue-reports/{id}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Comenta un reporte. / Comments on a report.
+         * @deprecated
+         * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/issue-reports/{id}/comments`, que devuelve lo mismo con los nombres en inglés.
+         */
+        post: operations["IssueReportsController_comment[3]_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/reportes-de-problemas/{id}/comentarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Comenta un reporte. / Comments on a report. */
+        post: operations["IssueReportsController_comment[4]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/reportes-de-problemas/{id}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Comenta un reporte. / Comments on a report. */
+        post: operations["IssueReportsController_comment[5]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/issue-reports/{id}/comentarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Comenta un reporte. / Comments on a report. */
+        post: operations["IssueReportsController_comment[6]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/issue-reports/{id}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Comenta un reporte. / Comments on a report. */
+        post: operations["IssueReportsController_comment[7]_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tickets-de-despacho": {
         parameters: {
             query?: never;
@@ -87515,10 +89677,10 @@ export interface components {
         SamePersonDecisionDto: {
             /**
              * Format: uuid
-             * @description Es esta persona: se usa esa ficha del destino. / That destination chart IS this person: use it.
+             * @description Es esta persona: se usa esa ficha del destino. / That destination chart IS this person: use it. Saved once the move is asked or accepted with it (never in the dry run or when it ends in a 409), so the pair is not asked about again. If someone already said it is another person: 409 with saidDifferentId.
              */
             samePersonId?: string;
-            /** @description Son otras personas: se crea ficha nueva cuando no queda ninguna posible sin responder. / Those charts are other people. */
+            /** @description Son otras personas: se crea ficha nueva cuando no queda ninguna posible sin responder. / Those charts are other people. Saved once the move is asked or accepted with it (never in the dry run or when it ends in a 409), so those pairs are not asked about again. */
             otherPersonIds?: string[];
         };
         ResolveTransferReasonDto: {
@@ -87537,10 +89699,10 @@ export interface components {
         PatientCenterTransferPreviewDto: {
             /**
              * Format: uuid
-             * @description Es esta persona: se usa esa ficha del destino. / That destination chart IS this person: use it.
+             * @description Es esta persona: se usa esa ficha del destino. / That destination chart IS this person: use it. Saved once the move is asked or accepted with it (never in the dry run or when it ends in a 409), so the pair is not asked about again. If someone already said it is another person: 409 with saidDifferentId.
              */
             samePersonId?: string;
-            /** @description Son otras personas: se crea ficha nueva cuando no queda ninguna posible sin responder. / Those charts are other people. */
+            /** @description Son otras personas: se crea ficha nueva cuando no queda ninguna posible sin responder. / Those charts are other people. Saved once the move is asked or accepted with it (never in the dry run or when it ends in a 409), so those pairs are not asked about again. */
             otherPersonIds?: string[];
             /**
              * Format: uuid
@@ -87553,10 +89715,10 @@ export interface components {
         PatientCenterTransferDto: {
             /**
              * Format: uuid
-             * @description Es esta persona: se usa esa ficha del destino. / That destination chart IS this person: use it.
+             * @description Es esta persona: se usa esa ficha del destino. / That destination chart IS this person: use it. Saved once the move is asked or accepted with it (never in the dry run or when it ends in a 409), so the pair is not asked about again. If someone already said it is another person: 409 with saidDifferentId.
              */
             samePersonId?: string;
-            /** @description Son otras personas: se crea ficha nueva cuando no queda ninguna posible sin responder. / Those charts are other people. */
+            /** @description Son otras personas: se crea ficha nueva cuando no queda ninguna posible sin responder. / Those charts are other people. Saved once the move is asked or accepted with it (never in the dry run or when it ends in a 409), so those pairs are not asked about again. */
             otherPersonIds?: string[];
             /**
              * Format: uuid
@@ -89211,6 +91373,16 @@ export interface components {
              */
             phones?: components["schemas"]["PatientPhoneInputDto"][];
         };
+        PatientCentersCheck: {
+            /** @description Patients compared, inactive ones included. */
+            patients: number;
+            /** @description Patients with no row for their own clinic. */
+            missing: number;
+            /** @description Patients whose own row is not equal in number, legacy code, import date or doctor. */
+            different: number;
+            /** @description Rows of another clinic holding any of those four. Must be 0 until step 3 of docs/specs/one-patient-per-person.md. */
+            filledElsewhere: number;
+        };
         UpdateAltaConfigDto: {
             /**
              * @description 'centro' (por defecto) aplica sólo al centro activo; 'todos' aplica a todos los centros y exige un principal admin. La respuesta dice siempre a cuántos centros se aplicó.
@@ -89527,6 +91699,20 @@ export interface components {
             reason: string;
             /** @description true = se acepta que cambien los conteos de PERSONAS de periodos pasados (pacientes distintos, nuevo vs seguimiento) que la simulación avisa. El dinero no cambia nunca. / Accept the past patient-count changes the simulation reports; money never changes. */
             aceptarCambioEnReportesPasados?: boolean;
+        };
+        AnswerPatientIdentityDto: {
+            /**
+             * @description same = the two charts are one person; different = they are two people.
+             * @enum {string}
+             */
+            answer: "same" | "different";
+            /**
+             * @description Where the person was asked.
+             * @default chart
+             * @enum {string}
+             */
+            source?: "transfer" | "chart" | "check_in" | "merge_list";
+            note?: string;
         };
         SetPatientOwnerDto: {
             /**
@@ -89995,34 +92181,6 @@ export interface components {
             boardSlug: string;
             columns: components["schemas"]["SetComposicionItemDto"][];
         };
-        PersonalizarColumnaDto: {
-            /** @description Pistas de render declarativas; claves de primera clase documentadas en ColumnaRenderDto (group, optionsSource, writeBinding, metaBinding, transition, estampa, color, background, ancho). Acepta claves extra. */
-            render?: components["schemas"]["ColumnaRenderDto"];
-            boardSlug: string;
-            /** Format: uuid */
-            columnId: string;
-            visible?: boolean;
-            sortOrder?: number;
-            pinned?: boolean;
-        };
-        UsuarioColumnaEntity: {
-            clinicRef?: Record<string, never>;
-            userId: string;
-            usuarioIdRef?: Record<string, never>;
-            boardSlug: string;
-            columnId: string;
-            columnaIdRef?: Record<string, never>;
-            visible: boolean | null;
-            sortOrder: number | null;
-            pinned: boolean | null;
-            render: Record<string, never> | null;
-            id: string;
-            clinicId: string | null;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-        };
         CreatePerfilDto: {
             authUserId: string;
             /** Format: email */
@@ -90123,20 +92281,6 @@ export interface components {
         };
         UpsertPreferenceDto: {
             config: Record<string, never>;
-            /**
-             * @description Only takes effect on the `centro` layer (`PUT /preferences/centro/:id`): true forces the
-             *     center's config to win over the user's personal layer. Omit to leave the existing flag
-             *     untouched — a plain config update never silently unlocks or locks a center.
-             */
-            bloqueado?: boolean;
-        };
-        CreateOverrideDto: {
-            config: Record<string, never>;
-            /** Format: uuid */
-            centerId?: string;
-            validFrom?: string;
-            validUntil?: string;
-            name?: string;
         };
         SetBookingRulesDto: {
             /**
@@ -92734,7 +94878,24 @@ export interface components {
             active?: boolean;
         };
         CreateFestivoDto: {
-            date: string;
+            /**
+             * @description How the holiday falls each year (docs/specs/feriados-calculados.md): `date` (default) = `fecha`,
+             *     every year with `recurrenteAnual`; `easter` = Easter Sunday + `easterOffsetDays`; `nth_weekday`
+             *     = the `ruleNth` `ruleWeekday` (1 = Monday … 7 = Sunday) of `ruleMonth` (-1 = the last one).
+             * @default date
+             * @enum {string}
+             */
+            rule?: "date" | "easter" | "nth_weekday";
+            /** @description Days from Easter Sunday when rule = easter (Good Friday = -2). */
+            easterOffsetDays?: number;
+            /** @description Month 1-12 when rule = nth_weekday. */
+            ruleMonth?: number;
+            /** @description ISO weekday when rule = nth_weekday: 1 = Monday … 7 = Sunday. */
+            ruleWeekday?: number;
+            /** @description Occurrence 1-5 when rule = nth_weekday, or -1 = the last one. */
+            ruleNth?: number;
+            /** @description Required for rule = date; for a computed rule the service stores this year's date as the example. */
+            date?: string;
             /**
              * Format: uuid
              * @description The ONE center this lands in (a doctor's availability is per center). Absent = the session's.
@@ -92760,6 +94921,19 @@ export interface components {
             name: string;
             recursAnnually: boolean;
             blocksSchedule: boolean;
+            /**
+             * @default date
+             * @enum {string}
+             */
+            rule: "date" | "easter" | "nth_weekday";
+            /** @default null */
+            easterOffsetDays: number | null;
+            /** @default null */
+            ruleMonth: number | null;
+            /** @default null */
+            ruleWeekday: number | null;
+            /** @default null */
+            ruleNth: number | null;
             active: boolean;
             id: string;
             /** Format: date-time */
@@ -92768,6 +94942,22 @@ export interface components {
             updatedAt: string;
         };
         UpdateFestivoDto: {
+            /**
+             * @description How the holiday falls each year (docs/specs/feriados-calculados.md): `date` (default) = `fecha`,
+             *     every year with `recurrenteAnual`; `easter` = Easter Sunday + `easterOffsetDays`; `nth_weekday`
+             *     = the `ruleNth` `ruleWeekday` (1 = Monday … 7 = Sunday) of `ruleMonth` (-1 = the last one).
+             * @default date
+             * @enum {string}
+             */
+            rule?: "date" | "easter" | "nth_weekday";
+            /** @description Days from Easter Sunday when rule = easter (Good Friday = -2). */
+            easterOffsetDays?: number;
+            /** @description Month 1-12 when rule = nth_weekday. */
+            ruleMonth?: number;
+            /** @description ISO weekday when rule = nth_weekday: 1 = Monday … 7 = Sunday. */
+            ruleWeekday?: number;
+            /** @description Occurrence 1-5 when rule = nth_weekday, or -1 = the last one. */
+            ruleNth?: number;
             date?: string;
             name?: string;
             recursAnnually?: boolean;
@@ -92937,8 +95127,33 @@ export interface components {
             alertCenterId?: string | null;
             /** @description Minutes after a call within which an appointment of the caller counts as booked by it (1..120, default 10). */
             bookingWindowMinutes?: number;
+            /** @description Seconds a missed switchboard call may last and still count as the caller hanging up at once (0..60, default 5). See docs/specs/callcenter-colgaron-enseguida.md. */
+            quickHangupSeconds?: number;
+            /** @description Quick hang-ups of one number that make it a repeat caller, highlighted in the missed lists and the daily report (2..20, default 2). */
+            repeatHangupMin?: number;
+            /**
+             * @description Queue extensions per switchboard ({ pbx: [extension digits] }, default { "3cx": ["815"] }): a call only that extension picked up, with no operator, was NOT attended and counts as missed everywhere. {} = none. Validated by the service. See docs/specs/callcenter-cola-3cx-no-es-atendida.md.
+             * @example {
+             *       "3cx": [
+             *         "815"
+             *       ]
+             *     }
+             */
+            queueExtensions?: Record<string, never>;
             /** @description How the supervisor view of the assigned missed calls ranks the operators: 1..5 different metrics, each breaking the tie of the one before (default booked, bookedRate, calledBackRate). Validated by the service. */
             missedRankingOrder?: ("booked" | "bookedRate" | "calledBackRate" | "answeredRate" | "minutesToFirstCall" | "registered" | "attended" | "contacted" | "calledBack" | "assigned" | "untouchedRate")[];
+            /**
+             * @description Daily email of the calls that reached the voice assistant: { enabled, recipients: emails (up to 20), sendAt: "HH:MM" (call center zone; it reports the day before), quickHangupSeconds: 1..120, evaluationEnabled (default true), evaluationGuidelines: the owner criteria for the per-call evaluation (≤4000 chars), catalogProductTypes: product types that count as offered besides services (default servicio, compuesto) }. Merged over what is stored; the email is OFF by default.
+             * @example {
+             *       "enabled": true,
+             *       "recipients": [
+             *         "jefe@example.com"
+             *       ],
+             *       "sendAt": "07:00",
+             *       "quickHangupSeconds": 20
+             *     }
+             */
+            assistantDailyReport?: Record<string, never>;
         };
         CallbackDto: {
             /**
@@ -93075,12 +95290,6 @@ export interface components {
             handledBy: string;
             outcome: string | null;
             patientId: string | null;
-            /**
-             * @description RETIRED: never read nor written (a journey's bookings are `bookings`). The column is dropped by the
-             *     next migration, one deploy later, so this release can be rolled back.
-             *     See docs/plans/call-analytics-3-retire-old-reports.md.
-             */
-            appointmentId?: string | null;
             ruleVersion: number;
             /** Format: date-time */
             builtAt: string;
@@ -93129,6 +95338,8 @@ export interface components {
             recordingPath: string | null;
             endedReason: string | null;
             summary: string | null;
+            summaryEs: string | null;
+            assistantEvaluation: Record<string, never> | null;
             /** @description Its place in a journey: a GUESS rebuilt by the derivation (call_journey_legs), never a column here. */
             leg?: components["schemas"]["CallJourneyLegEntity"];
             id: string;
@@ -93155,6 +95366,8 @@ export interface components {
             staleMaxPerPass?: number;
             /** @description Rescue campaign: old missed numbers released to each operator on duty per day, scaled by her weight (0..100; default 10; 0 = off). docs/specs/callcenter-perdidas-rescate.md. */
             rescueDailyPerOperator?: number;
+            /** @description Days a number marked «no interesado» stays on the do-not-call list (out of the split, stale moves and rescue), counted from when it was marked (0..3650; default 0 = forever). docs/specs/callcenter-perdidas-no-interesado.md. */
+            doNotCallDays?: number;
         };
         ReassignStaleMissedDto: {
             /** @description true = return the plan without moving anything. */
@@ -93216,6 +95429,25 @@ export interface components {
             /** @description What the customer said (optional). */
             note?: string;
         };
+        DoNotCallNumberEntity: {
+            number: string;
+            note: string | null;
+            /** Format: date-time */
+            markedAt: string;
+            markedByRef?: Record<string, never>;
+            markedBy: string | null;
+            assignmentRef?: Record<string, never>;
+            assignmentId: string | null;
+            /** Format: date-time */
+            removedAt: string | null;
+            removedByRef?: Record<string, never>;
+            removedBy: string | null;
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
         BookingSourceDto: {
             /**
              * Format: uuid
@@ -93227,6 +95459,156 @@ export interface components {
              * @enum {string}
              */
             choice: "last_received" | "last_made" | "other_today" | "current" | "none";
+        };
+        CreateSwitchboardDto: {
+            /** @description Switchboard key, the same as calls.pbx (e.g. ucm-bayamon). */
+            pbx: string;
+            /**
+             * @description Who applies the changes: agent (default) = a switchboard in the office served by its local agent (the UCM); threecx = a 3CX in the cloud the API applies at once. Fixed at creation.
+             * @enum {string}
+             */
+            driver?: "agent" | "threecx";
+            /** @description External number the switchboard dials to reach the voice assistant (digits as the switchboard dials them). */
+            forwardDestination?: string | null;
+            /** @description Only a 3CX: external number the queue sends unanswered calls to with the forward off (e.g. 7873336220); null = the forward cannot be turned off. */
+            forwardOffDestination?: string | null;
+            /** @description Ring groups the screen may assign and tune (e.g. ["6400","6404"]). */
+            ringGroups?: string[];
+            /**
+             * Format: uuid
+             * @description Center whose agenda holidays (plus the global ones) the switchboard keeps in step, movable ones computed each year; null = holidays are not synced.
+             */
+            holidayCenterId?: string | null;
+        };
+        SwitchboardEntity: {
+            pbx: string;
+            /** @enum {string} */
+            driver: "agent" | "threecx";
+            forwardOffDestination: string | null;
+            forwardDestination: string | null;
+            ringGroups: string[];
+            holidayCenterId: string | null;
+            state: Record<string, never> | null;
+            /** Format: date-time */
+            stateReportedAt: string | null;
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        UpdateSwitchboardDto: {
+            /** @description External number to forward to; null = forwarding cannot be turned on. */
+            forwardDestination?: string | null;
+            /** @description Only a 3CX: external number the queue sends unanswered calls to with the forward off (e.g. 7873336220); null = the forward cannot be turned off. */
+            forwardOffDestination?: string | null;
+            ringGroups?: string[];
+            /**
+             * Format: uuid
+             * @description Center whose agenda holidays (plus the global ones) the switchboard keeps in step, movable ones computed each year; null = holidays are not synced.
+             */
+            holidayCenterId?: string | null;
+        };
+        CreateSwitchboardLineDto: {
+            /** @description Our line, any format (stored as its last 10 digits). */
+            number: string;
+            /** @description Index of the inbound route of the switchboard (UCM inbound_route). */
+            inboundRoute: number;
+            active?: boolean;
+        };
+        SwitchboardLineEntity: {
+            pbx: string;
+            number: string;
+            inboundRoute: number;
+            active: boolean;
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        UpdateSwitchboardLineDto: {
+            number?: string;
+            inboundRoute?: number;
+            /** @description False = the screen no longer offers this line. */
+            active?: boolean;
+        };
+        RequestSwitchboardChangeDto: {
+            /**
+             * @description line_forward {lineId, enabled} · line_ring_group {lineId, ringGroup} · ring_group_seconds {ringGroup, seconds 5..120} · office_hours {index, weekDays[mon..sun], start HH:MM, end HH:MM} · holiday_add {name, month, day, year? (* = every year)} · holiday_remove {index} · line_ring_seconds {lineId, seconds} (3CX only).
+             * @enum {string}
+             */
+            kind: "line_forward" | "line_ring_group" | "ring_group_seconds" | "office_hours" | "holiday_add" | "holiday_remove" | "line_ring_seconds";
+            /** @description The parameters of the kind (see kind). */
+            params: Record<string, never>;
+        };
+        SwitchboardChangeEntity: {
+            pbx: string;
+            /** @enum {string} */
+            kind: "line_forward" | "line_ring_group" | "ring_group_seconds" | "office_hours" | "holiday_add" | "holiday_remove" | "restore_line" | "line_ring_seconds";
+            params: Record<string, never>;
+            /** @enum {string} */
+            status: "done" | "pending" | "failed" | "taken";
+            before: Record<string, never> | null;
+            after: Record<string, never> | null;
+            error: string | null;
+            requestedBy: string | null;
+            undoOf: string | null;
+            /** Format: date-time */
+            takenAt: string | null;
+            /** Format: date-time */
+            finishedAt: string | null;
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        SyncSwitchboardHolidaysDto: {
+            /**
+             * @description Year to sync (it and the next get their movable dates). Default: this year in Puerto Rico.
+             * @example 2027
+             */
+            year?: number;
+            /** @description true = only show the changes it would queue. */
+            dryRun?: boolean;
+        };
+        ClaimSwitchboardChangesDto: {
+            /** @description True = the agent applies writes and takes the pending changes; false = configuration only. */
+            take: boolean;
+        };
+        SwitchboardChangeResultDto: {
+            ok: boolean;
+            /** @description What it read before applying. */
+            before?: Record<string, never> | null;
+            /** @description What it read after applying. */
+            after?: Record<string, never> | null;
+            error?: string | null;
+        };
+        SwitchboardStateDto: {
+            state: Record<string, never>;
+        };
+        FillSpanishSummariesDto: {
+            /**
+             * @description The day, YYYY-MM-DD, in the call center time zone. / El día (v2: `day`).
+             * @example 2026-12-28
+             */
+            day: string;
+            /**
+             * @description How many calls to write in this request, 1..200 (default 10; each call can take several seconds, so keep it small; v2: `limit`). Repeat while remaining > 0.
+             * @example 10
+             */
+            limit?: number;
+            /**
+             * @description v2 name of `limite` (the input translator leaves the English word `limit` as is). Same rules.
+             * @example 10
+             */
+            limit?: number;
+            /**
+             * @description Re-evaluate: the evaluations written before this instant (ISO) are written again, e.g. after the catalog or the guidelines changed. Repeat with the SAME value while remaining > 0. Same name in v1 and v2.
+             * @example 2026-12-29T03:00:00.000Z
+             */
+            reevaluateBefore?: string;
         };
         RequestUploadUrlDto: {
             /** @enum {string} */
@@ -93360,7 +95742,7 @@ export interface components {
             packageConsumption?: "fila" | "simultaneo";
         };
         UpdateServicioPorClaveDto: {
-            /** @description Minutes between the start times this service offers and accepts (60 = on the hour only, like the call-center sheet for Laser and the IV line). Null = every slot of the day. Does not change how long the session takes. */
+            /** @description Minutes between the start times this service offers and accepts (60 = on the hour only, like the call-center sheet for Laser and the IV line). Null = every 5 minutes. Does not change how long the session takes. */
             startStepMinutes?: number | null;
             /**
              * @description Key of the session data that holds the units this service applies, for the statistics (`therapies` of /estadisticas/diarias and /estadisticas/servicios). 'cantidad' = the vials/doses captured by the board (Vit C, Intravenoso). Null = default rule: applied areas, else quantity, else 1 per visit.
@@ -93431,7 +95813,7 @@ export interface components {
              * @enum {string}
              */
             scope?: "centro" | "todos";
-            /** @description Minutes between the start times this service offers and accepts (60 = on the hour only, like the call-center sheet for Laser and the IV line). Null = every slot of the day. Does not change how long the session takes. */
+            /** @description Minutes between the start times this service offers and accepts (60 = on the hour only, like the call-center sheet for Laser and the IV line). Null = every 5 minutes. Does not change how long the session takes. */
             startStepMinutes?: number | null;
             /**
              * @description Key of the session data that holds the units this service applies, for the statistics (`therapies` of /estadisticas/diarias and /estadisticas/servicios). 'cantidad' = the vials/doses captured by the board (Vit C, Intravenoso). Null = default rule: applied areas, else quantity, else 1 per visit.
@@ -93976,6 +96358,7 @@ export interface components {
         ResourceTimeWindowEntity: {
             clinicRef?: Record<string, never>;
             resourceId: string;
+            resourceIdRef?: Record<string, never>;
             name: string | null;
             weekdays: number[] | null;
             startsAt: string;
@@ -94897,6 +97280,39 @@ export interface components {
             aliases?: {
                 [key: string]: string | null;
             };
+        };
+        CreateIssueReportDto: {
+            /** @enum {string} */
+            type: "issue" | "feature" | "other";
+            /**
+             * @description How bad it is. Required for an issue, ignored for the rest.
+             * @enum {string}
+             */
+            severity?: "blocking" | "slows" | "minor";
+            urgent?: boolean;
+            description: string;
+            /**
+             * Format: uri
+             * @description http(s) address of the page. Required for an issue.
+             */
+            pageUrl?: string;
+        };
+        UpdateIssueReportDto: {
+            /** @enum {string} */
+            status?: "new" | "in_progress" | "done" | "wont_do";
+            /**
+             * Format: uuid
+             * @description Staff id of an admin; null = nobody.
+             */
+            assignedToId?: string | null;
+            /** @enum {string} */
+            type?: "issue" | "feature" | "other";
+            /** @enum {string} */
+            severity?: "blocking" | "slows" | "minor";
+            urgent?: boolean;
+        };
+        CreateIssueReportCommentDto: {
+            body: string;
         };
         PickTicketLineDto: {
             /**
@@ -99678,7 +102094,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division. hour and paymentMethod read the payments and cannot be combined with product. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division, billingGroup. hour and paymentMethod read the payments and cannot be combined with product. billingGroup splits each invoice into its billing groups (null = none) and cannot be combined with product, hour or paymentMethod. */
                 by: components["schemas"]["Object"][];
                 /** @description consulta | general. Omitted = both. */
                 context?: "general" | "consulta";
@@ -99715,7 +102131,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division. hour and paymentMethod read the payments and cannot be combined with product. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division, billingGroup. hour and paymentMethod read the payments and cannot be combined with product. billingGroup splits each invoice into its billing groups (null = none) and cannot be combined with product, hour or paymentMethod. */
                 by: components["schemas"]["Object"][];
                 /** @description consulta | general. Omitted = both. */
                 context?: "general" | "consulta";
@@ -99752,7 +102168,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division. hour and paymentMethod read the payments and cannot be combined with product. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division, billingGroup. hour and paymentMethod read the payments and cannot be combined with product. billingGroup splits each invoice into its billing groups (null = none) and cannot be combined with product, hour or paymentMethod. */
                 by: components["schemas"]["Object"][];
                 /** @description consulta | general. Omitted = both. */
                 context?: "general" | "consulta";
@@ -99789,7 +102205,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division. hour and paymentMethod read the payments and cannot be combined with product. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division, billingGroup. hour and paymentMethod read the payments and cannot be combined with product. billingGroup splits each invoice into its billing groups (null = none) and cannot be combined with product, hour or paymentMethod. */
                 by: components["schemas"]["Object"][];
                 /** @description consulta | general. Omitted = both. */
                 context?: "general" | "consulta";
@@ -99826,7 +102242,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division. hour and paymentMethod read the payments and cannot be combined with product. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division, billingGroup. hour and paymentMethod read the payments and cannot be combined with product. billingGroup splits each invoice into its billing groups (null = none) and cannot be combined with product, hour or paymentMethod. */
                 by: components["schemas"]["Object"][];
                 /** @description consulta | general. Omitted = both. */
                 context?: "general" | "consulta";
@@ -99863,7 +102279,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division. hour and paymentMethod read the payments and cannot be combined with product. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division, billingGroup. hour and paymentMethod read the payments and cannot be combined with product. billingGroup splits each invoice into its billing groups (null = none) and cannot be combined with product, hour or paymentMethod. */
                 by: components["schemas"]["Object"][];
                 /** @description consulta | general. Omitted = both. */
                 context?: "general" | "consulta";
@@ -99900,7 +102316,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division. hour and paymentMethod read the payments and cannot be combined with product. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division, billingGroup. hour and paymentMethod read the payments and cannot be combined with product. billingGroup splits each invoice into its billing groups (null = none) and cannot be combined with product, hour or paymentMethod. */
                 by: components["schemas"]["Object"][];
                 /** @description consulta | general. Omitted = both. */
                 context?: "general" | "consulta";
@@ -99937,7 +102353,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division. hour and paymentMethod read the payments and cannot be combined with product. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour (when it was PAID), doctor, seller (who charged it), product, patient, source, paymentMethod, division, billingGroup. hour and paymentMethod read the payments and cannot be combined with product. billingGroup splits each invoice into its billing groups (null = none) and cannot be combined with product, hour or paymentMethod. */
                 by: components["schemas"]["Object"][];
                 /** @description consulta | general. Omitted = both. */
                 context?: "general" | "consulta";
@@ -100190,7 +102606,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service, doctor, technician, visitType (new|follow_up), channel, status, patient. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service (one id per center), serviceKey (the same therapy in every center, one row), doctor, technician, nurse (therapies only), visitType (new|follow_up), channel, status, patient. */
                 by: components["schemas"]["Object"][];
                 limit?: number;
             };
@@ -100217,7 +102633,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service, doctor, technician, visitType (new|follow_up), channel, status, patient. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service (one id per center), serviceKey (the same therapy in every center, one row), doctor, technician, nurse (therapies only), visitType (new|follow_up), channel, status, patient. */
                 by: components["schemas"]["Object"][];
                 limit?: number;
             };
@@ -100244,7 +102660,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service, doctor, technician, visitType (new|follow_up), channel, status, patient. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service (one id per center), serviceKey (the same therapy in every center, one row), doctor, technician, nurse (therapies only), visitType (new|follow_up), channel, status, patient. */
                 by: components["schemas"]["Object"][];
                 limit?: number;
             };
@@ -100271,7 +102687,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service, doctor, technician, visitType (new|follow_up), channel, status, patient. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service (one id per center), serviceKey (the same therapy in every center, one row), doctor, technician, nurse (therapies only), visitType (new|follow_up), channel, status, patient. */
                 by: components["schemas"]["Object"][];
                 limit?: number;
             };
@@ -100298,7 +102714,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service, doctor, technician, visitType (new|follow_up), channel, status, patient. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service (one id per center), serviceKey (the same therapy in every center, one row), doctor, technician, nurse (therapies only), visitType (new|follow_up), channel, status, patient. */
                 by: components["schemas"]["Object"][];
                 limit?: number;
             };
@@ -100325,7 +102741,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service, doctor, technician, visitType (new|follow_up), channel, status, patient. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service (one id per center), serviceKey (the same therapy in every center, one row), doctor, technician, nurse (therapies only), visitType (new|follow_up), channel, status, patient. */
                 by: components["schemas"]["Object"][];
                 limit?: number;
             };
@@ -100352,7 +102768,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service, doctor, technician, visitType (new|follow_up), channel, status, patient. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service (one id per center), serviceKey (the same therapy in every center, one row), doctor, technician, nurse (therapies only), visitType (new|follow_up), channel, status, patient. */
                 by: components["schemas"]["Object"][];
                 limit?: number;
             };
@@ -100379,7 +102795,7 @@ export interface operations {
                 from: string;
                 /** @description Fin del periodo (YYYY-MM-DD), inclusive. */
                 to: string;
-                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service, doctor, technician, visitType (new|follow_up), channel, status, patient. */
+                /** @description 1 to 3 cuts, comma separated: clinic, day, month, weekday, hour, kind (appointment|therapy), service (one id per center), serviceKey (the same therapy in every center, one row), doctor, technician, nurse (therapies only), visitType (new|follow_up), channel, status, patient. */
                 by: components["schemas"]["Object"][];
                 limit?: number;
             };
@@ -101084,8 +103500,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, byAssistant, avgTalkSeconds, answerRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -101135,8 +103551,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, byAssistant, avgTalkSeconds, answerRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -101186,8 +103602,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, byAssistant, avgTalkSeconds, answerRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -101237,8 +103653,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, byAssistant, avgTalkSeconds, answerRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -101288,8 +103704,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, byAssistant, avgTalkSeconds, answerRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -101339,8 +103755,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, byAssistant, avgTalkSeconds, answerRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -101390,8 +103806,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, byAssistant, avgTalkSeconds, answerRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -101441,8 +103857,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, byAssistant, avgTalkSeconds, answerRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -128641,6 +131057,158 @@ export interface operations {
             };
         };
     };
+    "PatientCentersController_check[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientCentersCheck"];
+                };
+            };
+        };
+    };
+    "PatientCentersController_check[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientCentersCheck"];
+                };
+            };
+        };
+    };
+    "PatientCentersController_check[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientCentersCheck"];
+                };
+            };
+        };
+    };
+    "PatientCentersController_check[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientCentersCheck"];
+                };
+            };
+        };
+    };
+    "PatientCentersController_check[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientCentersCheck"];
+                };
+            };
+        };
+    };
+    "PatientCentersController_check[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientCentersCheck"];
+                };
+            };
+        };
+    };
+    "PatientCentersController_check[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientCentersCheck"];
+                };
+            };
+        };
+    };
+    "PatientCentersController_check[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientCentersCheck"];
+                };
+            };
+        };
+    };
     "PacientesController_list[0]_v1": {
         parameters: {
             query: {
@@ -132365,7 +134933,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, identityAnswers { moved, dropped }, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -132386,7 +134954,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, identityAnswers { moved, dropped }, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -132407,7 +134975,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, identityAnswers { moved, dropped }, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -132428,7 +134996,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, identityAnswers { moved, dropped }, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -132449,7 +135017,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, identityAnswers { moved, dropped }, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -132470,7 +135038,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, identityAnswers { moved, dropped }, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -132491,7 +135059,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, identityAnswers { moved, dropped }, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -132512,7 +135080,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
+            /** @description El plan: moves, collisions, blocking, fills, familyLinksDropped, identityAnswers { moved, dropped }, pastReports, portfolioOwner { duplicate, target, result } (cada uno {id,name}|null: el dueño ACTIVO de cada ficha y con quién queda la cartera tras la fusión). */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -132720,6 +135288,382 @@ export interface operations {
         };
         responses: {
             201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientIdentityController_list[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientIdentityController_list[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientIdentityController_list[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientIdentityController_list[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientIdentityController_list[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientIdentityController_list[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientIdentityController_list[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientIdentityController_list[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "PatientIdentityController_answer[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                otherId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerPatientIdentityDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientIdentityController_answer[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                otherId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerPatientIdentityDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientIdentityController_answer[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                otherId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerPatientIdentityDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientIdentityController_answer[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                otherId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerPatientIdentityDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientIdentityController_answer[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                otherId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerPatientIdentityDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientIdentityController_answer[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                otherId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerPatientIdentityDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientIdentityController_answer[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                otherId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerPatientIdentityDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "PatientIdentityController_answer[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                otherId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerPatientIdentityDto"];
+            };
+        };
+        responses: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -138967,190 +141911,6 @@ export interface operations {
             };
         };
     };
-    "TableroController_personalizar[0]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PersonalizarColumnaDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UsuarioColumnaEntity"];
-                };
-            };
-        };
-    };
-    "TableroController_personalizar[1]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PersonalizarColumnaDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UsuarioColumnaEntity"];
-                };
-            };
-        };
-    };
-    "TableroController_personalizar[2]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PersonalizarColumnaDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UsuarioColumnaEntity"];
-                };
-            };
-        };
-    };
-    "TableroController_personalizar[3]_v1": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PersonalizarColumnaDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UsuarioColumnaEntity"];
-                };
-            };
-        };
-    };
-    "TableroController_personalizar[4]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PersonalizarColumnaDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UsuarioColumnaEntity"];
-                };
-            };
-        };
-    };
-    "TableroController_personalizar[5]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PersonalizarColumnaDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UsuarioColumnaEntity"];
-                };
-            };
-        };
-    };
-    "TableroController_personalizar[6]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PersonalizarColumnaDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UsuarioColumnaEntity"];
-                };
-            };
-        };
-    };
-    "TableroController_personalizar[7]_v2": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PersonalizarColumnaDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UsuarioColumnaEntity"];
-                };
-            };
-        };
-    };
     ProfilesController_findAll_v1: {
         parameters: {
             query?: never;
@@ -140392,132 +143152,6 @@ export interface operations {
                 "application/json": components["schemas"]["UpsertPreferenceDto"];
             };
         };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    PreferencesController_listOverrides_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>[];
-                };
-            };
-        };
-    };
-    PreferencesController_createOverride_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateOverrideDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    PreferencesController_listOverrides_v2: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>[];
-                };
-            };
-        };
-    };
-    PreferencesController_createOverride_v2: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateOverrideDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    PreferencesController_deactivateOverride_v1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    PreferencesController_deactivateOverride_v2: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
         responses: {
             200: {
                 headers: {
@@ -180915,6 +183549,98 @@ export interface operations {
             };
         };
     };
+    "MissedAssignmentsController_notInterested[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CloseMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_notInterested[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CloseMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_notInterested[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CloseMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "MissedAssignmentsController_notInterested[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CloseMissedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     "MissedAssignmentsController_contacted[0]_v1": {
         parameters: {
             query?: never;
@@ -181011,6 +183737,170 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MissedCallAssignmentEntity"];
+                };
+            };
+        };
+    };
+    "DoNotCallController_list[0]_v1": {
+        parameters: {
+            query?: {
+                /** @description true = also the numbers already taken off the list (history). */
+                includeRemoved?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DoNotCallController_list[1]_v1": {
+        parameters: {
+            query?: {
+                /** @description true = also the numbers already taken off the list (history). */
+                includeRemoved?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DoNotCallController_list[2]_v2": {
+        parameters: {
+            query?: {
+                /** @description true = also the numbers already taken off the list (history). */
+                includeRemoved?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DoNotCallController_list[3]_v2": {
+        parameters: {
+            query?: {
+                /** @description true = also the numbers already taken off the list (history). */
+                includeRemoved?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "DoNotCallController_remove[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoNotCallNumberEntity"];
+                };
+            };
+        };
+    };
+    "DoNotCallController_remove[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoNotCallNumberEntity"];
+                };
+            };
+        };
+    };
+    "DoNotCallController_remove[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoNotCallNumberEntity"];
+                };
+            };
+        };
+    };
+    "DoNotCallController_remove[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoNotCallNumberEntity"];
                 };
             };
         };
@@ -181274,6 +184164,1466 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["BookingSourceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "SwitchboardController_list[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_create[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSwitchboardDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_list[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_create[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSwitchboardDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_list[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_create[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSwitchboardDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_list[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_create[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSwitchboardDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_update[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSwitchboardDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_update[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSwitchboardDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_update[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSwitchboardDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_update[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSwitchboardDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_addLine[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSwitchboardLineDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardLineEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_addLine[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSwitchboardLineDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardLineEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_addLine[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSwitchboardLineDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardLineEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_addLine[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSwitchboardLineDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardLineEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_updateLine[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSwitchboardLineDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardLineEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_removeLine[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_updateLine[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSwitchboardLineDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardLineEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_removeLine[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_updateLine[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSwitchboardLineDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardLineEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_removeLine[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_updateLine[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSwitchboardLineDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardLineEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_removeLine[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_changes[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_request[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestSwitchboardChangeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardChangeEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_changes[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_request[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestSwitchboardChangeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardChangeEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_changes[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_request[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestSwitchboardChangeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardChangeEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_changes[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_request[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestSwitchboardChangeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardChangeEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_refreshState[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_refreshState[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_refreshState[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_refreshState[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_syncHolidays[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncSwitchboardHolidaysDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "SwitchboardController_syncHolidays[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncSwitchboardHolidaysDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "SwitchboardController_syncHolidays[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncSwitchboardHolidaysDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "SwitchboardController_syncHolidays[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncSwitchboardHolidaysDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "SwitchboardController_undo[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardChangeEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_undo[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardChangeEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_undo[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardChangeEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_undo[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardChangeEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_claim[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClaimSwitchboardChangesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_claim[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClaimSwitchboardChangesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_claim[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClaimSwitchboardChangesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_claim[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClaimSwitchboardChangesDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_result[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SwitchboardChangeResultDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardChangeEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_result[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SwitchboardChangeResultDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardChangeEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_result[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SwitchboardChangeResultDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardChangeEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_result[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SwitchboardChangeResultDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SwitchboardChangeEntity"];
+                };
+            };
+        };
+    };
+    "SwitchboardController_reportState[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SwitchboardStateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_reportState[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SwitchboardStateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_reportState[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SwitchboardStateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "SwitchboardController_reportState[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pbx: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SwitchboardStateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "AssistantDayReportController_get[0]_v1": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description The day, YYYY-MM-DD, in the call center time zone. / El día (v2: `day`). */
+                day: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AssistantDayReportController_get[1]_v1": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description The day, YYYY-MM-DD, in the call center time zone. / El día (v2: `day`). */
+                day: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AssistantDayReportController_get[2]_v2": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description The day, YYYY-MM-DD, in the call center time zone. / El día (v2: `day`). */
+                day: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "AssistantDayReportController_get[3]_v2": {
+        parameters: {
+            query: {
+                /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
+                centerIds?: string[];
+                /** @description The day, YYYY-MM-DD, in the call center time zone. / El día (v2: `day`). */
+                day: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CallSummaryController_fill[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FillSpanishSummariesDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CallSummaryController_fill[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FillSpanishSummariesDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CallSummaryController_fill[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FillSpanishSummariesDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "CallSummaryController_fill[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FillSpanishSummariesDto"];
             };
         };
         responses: {
@@ -185764,6 +190114,8 @@ export interface operations {
                 from?: string;
                 /** @description Fin del rango (vista gerente). */
                 to?: string;
+                /** @description Solo las filas de estos pacientes, separados por coma (máximo 200); los totales siguen siendo los del día completo. / Only the rows of these patients, comma-separated (at most 200); the totals are still those of the whole day. */
+                patientIds?: string[];
             };
             header?: never;
             path?: never;
@@ -185792,6 +190144,8 @@ export interface operations {
                 from?: string;
                 /** @description Fin del rango (vista gerente). */
                 to?: string;
+                /** @description Solo las filas de estos pacientes, separados por coma (máximo 200); los totales siguen siendo los del día completo. / Only the rows of these patients, comma-separated (at most 200); the totals are still those of the whole day. */
+                patientIds?: string[];
             };
             header?: never;
             path?: never;
@@ -185820,6 +190174,8 @@ export interface operations {
                 from?: string;
                 /** @description Fin del rango (vista gerente). */
                 to?: string;
+                /** @description Solo las filas de estos pacientes, separados por coma (máximo 200); los totales siguen siendo los del día completo. / Only the rows of these patients, comma-separated (at most 200); the totals are still those of the whole day. */
+                patientIds?: string[];
             };
             header?: never;
             path?: never;
@@ -185848,6 +190204,8 @@ export interface operations {
                 from?: string;
                 /** @description Fin del rango (vista gerente). */
                 to?: string;
+                /** @description Solo las filas de estos pacientes, separados por coma (máximo 200); los totales siguen siendo los del día completo. / Only the rows of these patients, comma-separated (at most 200); the totals are still those of the whole day. */
+                patientIds?: string[];
             };
             header?: never;
             path?: never;
@@ -208023,6 +212381,726 @@ export interface operations {
         requestBody?: never;
         responses: {
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_list[0]_v1": {
+        parameters: {
+            query: {
+                /** @description open = new + in progress. Without it, every status. */
+                status?: "open" | "new" | "in_progress" | "done" | "wont_do";
+                type?: "issue" | "feature" | "other";
+                /** @description A staff id, or `none` (nobody). */
+                assignedTo?: string;
+                page: number;
+                limit: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "IssueReportsController_create[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateIssueReportDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "IssueReportsController_list[1]_v1": {
+        parameters: {
+            query: {
+                /** @description open = new + in progress. Without it, every status. */
+                status?: "open" | "new" | "in_progress" | "done" | "wont_do";
+                type?: "issue" | "feature" | "other";
+                /** @description A staff id, or `none` (nobody). */
+                assignedTo?: string;
+                page: number;
+                limit: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "IssueReportsController_create[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateIssueReportDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "IssueReportsController_list[2]_v2": {
+        parameters: {
+            query: {
+                /** @description open = new + in progress. Without it, every status. */
+                status?: "open" | "new" | "in_progress" | "done" | "wont_do";
+                type?: "issue" | "feature" | "other";
+                /** @description A staff id, or `none` (nobody). */
+                assignedTo?: string;
+                page: number;
+                limit: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "IssueReportsController_create[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateIssueReportDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "IssueReportsController_list[3]_v2": {
+        parameters: {
+            query: {
+                /** @description open = new + in progress. Without it, every status. */
+                status?: "open" | "new" | "in_progress" | "done" | "wont_do";
+                type?: "issue" | "feature" | "other";
+                /** @description A staff id, or `none` (nobody). */
+                assignedTo?: string;
+                page: number;
+                limit: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "IssueReportsController_create[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateIssueReportDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "IssueReportsController_assignees[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "IssueReportsController_assignees[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "IssueReportsController_assignees[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "IssueReportsController_assignees[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "IssueReportsController_assignees[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "IssueReportsController_assignees[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "IssueReportsController_assignees[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "IssueReportsController_assignees[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    "IssueReportsController_detail[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_update[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateIssueReportDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_detail[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_update[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateIssueReportDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_detail[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_update[2]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateIssueReportDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_detail[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_update[3]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateIssueReportDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_comment[0]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateIssueReportCommentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_comment[1]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateIssueReportCommentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_comment[2]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateIssueReportCommentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_comment[3]_v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateIssueReportCommentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_comment[4]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateIssueReportCommentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_comment[5]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateIssueReportCommentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_comment[6]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateIssueReportCommentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    "IssueReportsController_comment[7]_v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateIssueReportCommentDto"];
+            };
+        };
+        responses: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };

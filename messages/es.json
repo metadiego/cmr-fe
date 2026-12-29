@@ -30,7 +30,9 @@
         "technician": "Técnico",
         "visitType": "Tipo de visita",
         "channel": "Canal",
-        "status": "Estado"
+        "status": "Estado",
+        "serviceKey": "Servicio",
+        "billingGroup": "Grupo de facturación"
       },
       "weekday": {
         "monday": "Lunes",
@@ -44,11 +46,18 @@
       "kind": {
         "appointment": "Cita médica",
         "therapy": "Terapia"
+      },
+      "status": {
+        "attended": "Llegó",
+        "no_show": "No asistió",
+        "cancelled": "Cancelada",
+        "scheduled": "Programada",
+        "unrecorded": "Sin marcar"
       }
     },
     "salesBreakdown": {
       "title": "Ventas",
-      "help": "Factura por 1 a 3 cortes a la vez. Bruto/Devoluciones/Neto es lo FACTURADO; Hora y Forma de pago es lo COBRADO (pagos) y no se combinan con Producto.",
+      "help": "Factura por 1 a 3 cortes a la vez. Bruto/Devoluciones/Neto es lo FACTURADO; Hora y Forma de pago es lo COBRADO (pagos) y no se combinan con Producto. Grupo de facturación no se combina con Producto, Hora ni Forma de pago.",
       "cutBy": "Cortar por",
       "from": "Desde",
       "to": "Hasta",
@@ -66,7 +75,8 @@
       "empty": "Sin ventas en ese rango.",
       "truncated": "Se omitieron {n} filas adicionales — acota el rango o agrega otro corte.",
       "pickAtLeastOne": "Elige al menos un corte.",
-      "productWithPaymentCut": "Producto no se puede combinar con Hora ni Forma de pago (son lo cobrado, no lo facturado)."
+      "productWithPaymentCut": "Producto no se puede combinar con Hora ni Forma de pago (son lo cobrado, no lo facturado).",
+      "cutConflict": "No se combina con los cortes elegidos"
     },
     "attendance": {
       "title": "Asistencia",
@@ -77,18 +87,20 @@
       "search": "Buscar",
       "col": {
         "events": "Eventos",
-        "attended": "Asistió",
+        "arrived": "Llegaron",
+        "finished": "Asistidos",
         "noShows": "No asistió",
         "cancelled": "Canceladas",
         "scheduled": "Programadas",
         "unrecorded": "Sin marcar",
         "patients": "Pacientes",
-        "attendedPatients": "Pacientes que asistieron"
+        "arrivedPatients": "Pacientes que llegaron"
       },
       "totals": "Totales",
       "empty": "Sin eventos en ese rango.",
       "truncated": "Se omitieron {n} filas adicionales — acota el rango o agrega otro corte.",
-      "pickAtLeastOne": "Elige al menos un corte."
+      "pickAtLeastOne": "Elige al menos un corte.",
+      "finishedHint": "Visitas marcadas como Asistido"
     },
     "patientsStats": {
       "title": "Pacientes",
@@ -1303,7 +1315,7 @@
         "presente": "Presente",
         "triage": "Triage",
         "en_consulta": "En consulta",
-        "atendida": "Atendida",
+        "atendida": "Asistida",
         "no_show": "No asistió",
         "cancelada": "Cancelada",
         "reprogramada": "Reagendada",
@@ -1342,7 +1354,7 @@
       "presente": "Presente",
       "triage": "Triage",
       "en_consulta": "En consulta",
-      "atendida": "Atendida",
+      "atendida": "Asistida",
       "no_show": "No asistió",
       "cancelada": "Cancelada",
       "reprogramada": "Reprogramada"
@@ -2765,7 +2777,7 @@
     "recentVisits": "Últimas visitas",
     "stepPresent": "Presente",
     "stepConsult": "En consulta",
-    "stepAttended": "Atendido",
+    "stepAttended": "Asistido",
     "now": "ahora",
     "noPatient": "Esta fila no tiene paciente; no se puede agendar la cita.",
     "book": "Agendar próxima cita"
@@ -6576,7 +6588,7 @@
     "showingFirst": "Mostrando {n} de {total}",
     "productionYear": "Producción del {year}",
     "apptsYear": "Citas del año",
-    "attended": "Atendidas",
+    "attended": "Asistidas",
     "scheduleTitle": "Horarios (días que trabaja)",
     "dow": {
       "0": "Domingo",
@@ -6845,7 +6857,7 @@
         },
         "noDoctor": "Sin médico asignado",
         "inConsultationShort": "{n} en consulta",
-        "inConsultationBadge": "{n} en consulta: pendientes de marcar atendido"
+        "inConsultationBadge": "{n} en consulta: pendientes de marcar asistido"
       }
     },
     "bookService": "Citar servicio",
@@ -6870,7 +6882,7 @@
       "seeAll": "ver todas ({n} más)",
       "onlyFiltered": "solo {service}"
     },
-    "serviceDone": "Atendido",
+    "serviceDone": "Asistido",
     "subtypeShort": {
       "nueva": "Nuevo",
       "seguimiento": "Seguimiento"
@@ -6925,8 +6937,8 @@
       "loadError": "No se pudo cargar el resumen.",
       "empty": "No hay consultas hoy.",
       "noDoctor": "Aún sin médico",
-      "attendedN": "{n} atendidos",
-      "attended": "Atendidos",
+      "attendedN": "{n} asistidos",
+      "attended": "Asistidos",
       "count": "Cantidad",
       "byDoctor": "Por médico",
       "byType": "Por tipo",
@@ -7076,7 +7088,7 @@
       "invoices": "Facturas",
       "refunds": "Devoluciones",
       "present": "Pacientes presentes",
-      "attended": "Atendidos",
+      "attended": "Asistidos",
       "pending": "Pendientes",
       "calls": "Llamadas",
       "alerts": "Alertas"
@@ -7094,14 +7106,14 @@
       "present": "Presentes",
       "firstVisit": "Primera vez",
       "followUp": "Seguimiento",
-      "attended": "Atendidos",
+      "attended": "Asistidos",
       "pending": "Pendientes"
     },
     "doctors": {
       "title": "Médicos",
       "colDoctor": "Médico",
       "colTotal": "Citas",
-      "colAttended": "Atendidos",
+      "colAttended": "Asistidos",
       "colFirst": "1ª vez",
       "colFollow": "Seg.",
       "colNet": "Facturado",
@@ -7111,7 +7123,7 @@
       "pendingDoctorEmpty": "Ninguna factura sin médico ahora mismo.",
       "pendingDoctorLoading": "Buscando…",
       "byAmount": "Por monto",
-      "byAttended": "Por atendidos"
+      "byAttended": "Por asistidos"
     },
     "prescriptions": {
       "title": "Recetas",
@@ -7122,11 +7134,11 @@
       "colService": "Servicio",
       "colWaiting": "En espera",
       "colInCare": "En atención",
-      "colCompleted": "Completados",
+      "colCompleted": "Asistidos",
       "colStaff": "Atiende",
       "empty": "Sin servicios hoy.",
       "waitingList": "En espera · {service}",
-      "completedList": "Completados · {service}",
+      "completedList": "Asistidos · {service}",
       "minutes": "{n} min",
       "attendedBy": "Atendió {name}",
       "none": "Nadie."
@@ -7444,7 +7456,7 @@
       "confirmada": "Confirmada",
       "triage": "Triage",
       "en_consulta": "En consulta",
-      "atendida": "Atendida",
+      "atendida": "Asistida",
       "no_show": "No se presentó",
       "reprogramada": "Reprogramada"
     },
@@ -9194,7 +9206,7 @@
       "title": "Supervisión de perdidas asignadas",
       "summaryRangeSameDay": "El {from}",
       "summaryRangeBetween": "Entre el {from} y el {to}",
-      "summary": "{rangeLabel} se asignaron {assigned} números. Se devolvieron {calledBack} llamadas ({calledBackRate}) — {calledBackByAssignee} por la operadora asignada, {calledBackByOther} por otra y {calledBackByUnknown} sin identificar. Se contestaron {answered} ({answeredRate}). Se registraron {registered} pacientes nuevos y salieron {booked} citas ({bookedRate} de conversión); {attended} ya asistieron. Quedan {untouchedExpired} números sin tocar o vencidos.",
+      "summary": "{rangeLabel} se asignaron {assigned} números. Se devolvieron {calledBack} llamadas ({calledBackRate}) — {calledBackByAssignee} por la operadora asignada, {calledBackByOther} por otra y {calledBackByUnknown} sin identificar. Se contestaron {answered} ({answeredRate}). Se registraron {registered} pacientes nuevos y salieron {booked} citas ({bookedRate} de conversión); {attended} ya llegaron. Quedan {untouchedExpired} números sin tocar o vencidos.",
       "tabSupervision": "Supervisión",
       "tabList": "Lista",
       "tabDoNotCall": "No llamar",
@@ -9221,7 +9233,7 @@
         "newPatients": "Fichas nuevas / llamantes nuevos",
         "newPatientsHint": "Pacientes nuevos sobre llamantes nuevos",
         "booked": "Citas",
-        "attended": "Asistieron",
+        "attended": "Llegaron",
         "untouchedExpired": "Sin tocar + vencidas",
         "untouchedExpiredHint": "Sin tocar {untouched} · Vencidas {expired}",
         "done": "Hechos",
@@ -9240,7 +9252,7 @@
         "answeredRate": "Contestadas %",
         "minutesToFirstCall": "Minutos a la 1.ª devolución",
         "registered": "Fichas nuevas",
-        "attended": "Asistieron",
+        "attended": "Llegaron",
         "contacted": "Contactadas",
         "calledBack": "Devueltas",
         "assigned": "Asignadas",
@@ -9261,14 +9273,14 @@
         "newPatients": "Fichas nuevas",
         "booked": "Citas",
         "conversionRate": "Conversión %",
-        "attended": "Asistieron",
+        "attended": "Llegaron",
         "untouched": "Sin tocar",
         "expired": "Vencidas",
         "center": "Centro",
         "numbers": "Números",
         "appointments": "Citas",
         "upcoming": "Próximas",
-        "notAttended": "No asistieron",
+        "notAttended": "No llegaron",
         "newCallers": "Llamantes nuevos",
         "shareOfAssigned": "% de asignadas",
         "number": "Número",
@@ -9319,9 +9331,9 @@
         "new_caller": "Llamante nuevo"
       },
       "appointmentOutcome": {
-        "attended": "Asistió",
+        "attended": "Llegó",
         "upcoming": "Próxima",
-        "not_attended": "No asistió"
+        "not_attended": "No llegó"
       },
       "redistribution": {
         "reassignStale": "Reasignar sin tocar",
@@ -9374,13 +9386,13 @@
       "step": {
         "booked": "Agendadas",
         "arrived": "Llegaron",
-        "attended": "Atendidas"
+        "attended": "Asistidos"
       },
       "col": {
         "rank": "#",
         "operator": "Operadora",
-        "newAttended": "Nuevos atendidos",
-        "followUpsAttended": "Seguimientos atendidos",
+        "newAttended": "Nuevos asistidos",
+        "followUpsAttended": "Seguimientos asistidos",
         "arrivalRate": "% de llegada"
       }
     },

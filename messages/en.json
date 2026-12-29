@@ -30,7 +30,9 @@
         "technician": "Technician",
         "visitType": "Visit type",
         "channel": "Channel",
-        "status": "Status"
+        "status": "Status",
+        "serviceKey": "Service",
+        "billingGroup": "Billing group"
       },
       "weekday": {
         "monday": "Monday",
@@ -44,11 +46,18 @@
       "kind": {
         "appointment": "Appointment",
         "therapy": "Therapy"
+      },
+      "status": {
+        "attended": "Arrived",
+        "no_show": "No-show",
+        "cancelled": "Cancelled",
+        "scheduled": "Scheduled",
+        "unrecorded": "Unmarked"
       }
     },
     "salesBreakdown": {
       "title": "Sales",
-      "help": "Invoiced by 1 to 3 cuts at once. Gross/Refunds/Net is what was INVOICED; Hour and Payment method is what was COLLECTED (payments) and does not combine with Product.",
+      "help": "Invoiced by 1 to 3 cuts at once. Gross/Refunds/Net is what was INVOICED; Hour and Payment method is what was COLLECTED (payments) and does not combine with Product. Billing group does not combine with Product, Hour or Payment method.",
       "cutBy": "Cut by",
       "from": "From",
       "to": "To",
@@ -66,7 +75,8 @@
       "empty": "No sales in that range.",
       "truncated": "{n} additional rows were left out — narrow the range or add another cut.",
       "pickAtLeastOne": "Pick at least one cut.",
-      "productWithPaymentCut": "Product cannot combine with Hour or Payment method (those are what was collected, not invoiced)."
+      "productWithPaymentCut": "Product cannot combine with Hour or Payment method (those are what was collected, not invoiced).",
+      "cutConflict": "Cannot be combined with the chosen cuts"
     },
     "attendance": {
       "title": "Attendance",
@@ -77,18 +87,20 @@
       "search": "Search",
       "col": {
         "events": "Events",
-        "attended": "Attended",
+        "arrived": "Arrived",
+        "finished": "Attended",
         "noShows": "No-shows",
         "cancelled": "Cancelled",
         "scheduled": "Scheduled",
         "unrecorded": "Unmarked",
         "patients": "Patients",
-        "attendedPatients": "Patients who attended"
+        "arrivedPatients": "Patients who arrived"
       },
       "totals": "Totals",
       "empty": "No events in that range.",
       "truncated": "{n} additional rows were left out — narrow the range or add another cut.",
-      "pickAtLeastOne": "Pick at least one cut."
+      "pickAtLeastOne": "Pick at least one cut.",
+      "finishedHint": "Visits marked Attended"
     },
     "patientsStats": {
       "title": "Patients",
@@ -638,7 +650,7 @@
       "presente": "Checked in",
       "triage": "Triage",
       "en_consulta": "In consultation",
-      "atendida": "Seen",
+      "atendida": "Attended",
       "no_show": "No-show",
       "cancelada": "Cancelled",
       "reprogramada": "Rescheduled"
@@ -648,7 +660,7 @@
       "presente": "Check in",
       "triage": "Triage",
       "consulta": "To consultation",
-      "atender": "Mark seen",
+      "atender": "Mark attended",
       "no_show": "No-show",
       "cancelar": "Cancel",
       "reagendar": "Reschedule",
@@ -1303,7 +1315,7 @@
         "presente": "Checked in",
         "triage": "Triage",
         "en_consulta": "In consultation",
-        "atendida": "Seen",
+        "atendida": "Attended",
         "no_show": "No-show",
         "cancelada": "Cancelled",
         "reprogramada": "Rescheduled",
@@ -1342,7 +1354,7 @@
       "presente": "Checked in",
       "triage": "Triage",
       "en_consulta": "In consult",
-      "atendida": "Seen",
+      "atendida": "Attended",
       "no_show": "No-show",
       "cancelada": "Cancelled",
       "reprogramada": "Rescheduled"
@@ -6870,7 +6882,7 @@
       "seeAll": "see all ({n} more)",
       "onlyFiltered": "only {service}"
     },
-    "serviceDone": "Done",
+    "serviceDone": "Attended",
     "subtypeShort": {
       "nueva": "New",
       "seguimiento": "Follow-up"
@@ -7122,11 +7134,11 @@
       "colService": "Service",
       "colWaiting": "Waiting",
       "colInCare": "In care",
-      "colCompleted": "Completed",
+      "colCompleted": "Attended",
       "colStaff": "Staff",
       "empty": "No services today.",
       "waitingList": "Waiting · {service}",
-      "completedList": "Completed · {service}",
+      "completedList": "Attended · {service}",
       "minutes": "{n} min",
       "attendedBy": "Seen by {name}",
       "none": "Nobody."
@@ -8431,7 +8443,7 @@
         "waiting": "Checked in",
         "triage": "Triage",
         "in_consultation": "In consultation",
-        "done": "Seen",
+        "done": "Attended",
         "no_show": "No-show",
         "cancelled": "Cancelled",
         "not_served": "Left without being served",
@@ -9194,7 +9206,7 @@
       "title": "Missed-assignment supervision",
       "summaryRangeSameDay": "On {from}",
       "summaryRangeBetween": "Between {from} and {to}",
-      "summary": "{rangeLabel}, {assigned} numbers were assigned. {calledBack} calls were returned ({calledBackRate}) — {calledBackByAssignee} by the assigned operator, {calledBackByOther} by someone else, and {calledBackByUnknown} unidentified. {answered} were answered ({answeredRate}). {registered} new patients were registered and {booked} appointments resulted ({bookedRate} conversion); {attended} already attended. {untouchedExpired} numbers remain untouched or expired.",
+      "summary": "{rangeLabel}, {assigned} numbers were assigned. {calledBack} calls were returned ({calledBackRate}) — {calledBackByAssignee} by the assigned operator, {calledBackByOther} by someone else, and {calledBackByUnknown} unidentified. {answered} were answered ({answeredRate}). {registered} new patients were registered and {booked} appointments resulted ({bookedRate} conversion); {attended} already arrived. {untouchedExpired} numbers remain untouched or expired.",
       "tabSupervision": "Supervision",
       "tabList": "List",
       "tabDoNotCall": "Do not call",
@@ -9221,7 +9233,7 @@
         "newPatients": "New charts / new callers",
         "newPatientsHint": "New patients over new callers",
         "booked": "Booked",
-        "attended": "Attended",
+        "attended": "Arrived",
         "untouchedExpired": "Untouched + expired",
         "untouchedExpiredHint": "Untouched {untouched} · Expired {expired}",
         "done": "Done",
@@ -9240,7 +9252,7 @@
         "answeredRate": "Answered %",
         "minutesToFirstCall": "Minutes to 1st callback",
         "registered": "New charts",
-        "attended": "Attended",
+        "attended": "Arrived",
         "contacted": "Contacted",
         "calledBack": "Called back",
         "assigned": "Assigned",
@@ -9261,14 +9273,14 @@
         "newPatients": "New charts",
         "booked": "Booked",
         "conversionRate": "Conversion %",
-        "attended": "Attended",
+        "attended": "Arrived",
         "untouched": "Untouched",
         "expired": "Expired",
         "center": "Center",
         "numbers": "Numbers",
         "appointments": "Appointments",
         "upcoming": "Upcoming",
-        "notAttended": "Not attended",
+        "notAttended": "Did not arrive",
         "newCallers": "New callers",
         "shareOfAssigned": "% of assigned",
         "number": "Number",
@@ -9319,9 +9331,9 @@
         "new_caller": "New caller"
       },
       "appointmentOutcome": {
-        "attended": "Attended",
+        "attended": "Arrived",
         "upcoming": "Upcoming",
-        "not_attended": "Not attended"
+        "not_attended": "Did not arrive"
       },
       "redistribution": {
         "reassignStale": "Reassign untouched",
