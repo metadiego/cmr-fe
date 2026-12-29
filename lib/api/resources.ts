@@ -44,6 +44,10 @@ export interface Availability {
   // The recipe's spot pool; null = no pool. Absent from a BE before Plan 4 Part 2 (it sent `resource`).
   pool?: JudgePool | null;
   slots: AvailabilitySlot[];
+  // The center's closing that day and the service's minutes between starts (null = every 5). Absent from a
+  // BE before be#997.
+  closesAt?: string | null;
+  startStepMinutes?: number | null;
   // Only when there is one: what the engine cannot check for this service. A soft notice.
   engineWarnings?: EngineWarning[];
 }
@@ -131,6 +135,10 @@ export interface PatientTrain {
   unconfiguredServiceIds: string[];
   patientMinutes: number;
   slots: TrainSlot[];
+  // The center's closing that day and the minutes between entry times (null = every 5). Absent from a BE
+  // before be#997.
+  closesAt?: string | null;
+  startStepMinutes?: number | null;
 }
 export function planPatientTrain(
   body: {

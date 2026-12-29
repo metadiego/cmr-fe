@@ -24,6 +24,8 @@ const day: DaySlots = {
 test("closingOf is the end of the day's last half hour, as the BE derives it", () => {
   assert.equal(closingOf(train([slot({ time: "07:00" }), slot({ time: "07:30" }), slot({ time: "17:00:00" })])), "17:30");
   assert.equal(closingOf(train([])), null);
+  // The BE says it (be#997): an hour-step day does not close an hour late.
+  assert.equal(closingOf({ ...train([slot({ time: "15:00" }), slot({ time: "16:00" })]), closesAt: "17:00:00" }), "17:00");
 });
 
 test("slotWhy says a free hour fits and when the patient leaves", () => {

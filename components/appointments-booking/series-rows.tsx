@@ -6,7 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { StartTimeSelect } from "@/components/appointments-booking/start-time-select";
 import { DatePicker } from "@/components/ui/date-picker";
 import { formatTime12 } from "@/lib/format/time12";
 import type { SeriesDay } from "@/hooks/use-series-availability";
@@ -131,38 +131,19 @@ export function SeriesRows({
                 title={t("changeDate", { date: dayLabel(r.date) })}
                 className="h-8 w-36 px-2 font-medium"
               />
-              <Select value={r.time} onValueChange={(v) => onTime(r.index, v)} disabled={disabled || loading}>
-                <SelectTrigger
-                  size="sm"
-                  aria-label={t("time")}
-                  className={cn(
-                    "w-40 tabular-nums",
-                    // A given hint can be long (the train's reasons): the menu says it, the closed select only the hour.
-                    optionHint && "[&_[data-hint]]:hidden",
-                  )}
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {options.map((o) => (
-                    <SelectItem key={o.time} value={o.time} disabled={o.disabled}>
-                      {/* Each hour with its free places, like the day panel, so another hour is chosen
-                          knowing what is open that day. */}
-                      <span className="tabular-nums">{formatTime12(format, o.time)}</span>
-                      {/* A given hint is also said for an hour that cannot be booked: it is why. */}
-                      {(optionHint || !o.disabled) && (
-                        <span data-hint className={cn("text-xs", o.full ? "text-warning-foreground" : "text-muted-foreground")}>
-                          {optionHint
-                            ? optionHint(r.date, o.time)
-                            : o.full
-                              ? t("fullShort")
-                              : tDay("left", { n: o.free })}
-                        </span>
-                      )}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              {/* Each hour with its free places, like the day panel, so another hour is chosen knowing what is
+                  open that day. A given hint is also said for an hour that cannot be booked: it is why. */}
+              <StartTimeSelect
+                options={options}
+                value={r.time}
+                onChange={(v) => onTime(r.index, v)}
+                disabled={disabled || loading}
+                hintOnlyInMenu={!!optionHint}
+                hint={(o) =>
+                  optionHint ? optionHint(r.date, o.time) : o.disabled ? null : o.full ? t("fullShort") : tDay("left", { n: o.free })
+                }
+                className="w-40"
+              />
               <span
                 className={cn(
                   "ml-auto inline-flex items-center gap-1.5 text-xs font-medium",
