@@ -151,3 +151,9 @@ test("NAV_GROUPS is the 8-group taxonomy in order", () => {
     ["scheduling", "services", "billing", "reports", "inventory", "communications", "admin", "configuration"],
   );
 });
+
+test("operator-performance sits in Analítica, after the return rate", () => {
+  assert.equal(routeForClave("operator-performance", "/SENTINEL_BE_PATH"), "/reports/operator-performance");
+  assert.equal(groupForClave("operator-performance"), "reports");
+  assert.ok(orderForClave("operator-performance") > orderForClave("analitica-retorno"));
+});

@@ -38,6 +38,16 @@ export type CallMeasures = {
   recovered: number;
 };
 
+/** The measures the operator performance report reads. The `operator*` ones credit a booking only to the
+ *  person who created it: after a transfer, two people answered the call and one booked. */
+export type OperatorCallMeasures = {
+  calls: number;
+  answered: number;
+  operatorWithBooking: number;
+  operatorBookings: number;
+  operatorArrived: number;
+};
+
 /** The measures of `unit=bookings` this app reads. `arrived` = the patient came; `attended` = was seen. */
 export type BookingMeasures = {
   bookings: number;
@@ -101,4 +111,21 @@ export function getConsultationsByOperator(q: {
   if (q.centerIds?.length) sp.set("centerIds", q.centerIds.join(","));
   if (q.staffIds?.length) sp.set("staffIds", q.staffIds.join(","));
   return apiFetch<CallsReport<BookingMeasures>>(`/statistics/calls?${sp.toString()}`, {}, null);
+}
+
+/**
+ * Customer calls by operator, and the same calls without that cut for the total. `callerType` = `new` when
+ * nobody with that number had been seen at the clinic before the day of the call, else `follow_up`. The calls
+ * the voice assistant took alone are nobody's performance: left out.
+ */
+export async function getOperatorPerformanceReports(range: { from: string; to: string }): Promise<{
+  byOperator: CallsReport<OperatorCallMeasures>;
+  whole: CallsReport<OperatorCallMeasures>;
+}> {
+  const read = (by: string) => {
+    const sp = new URLSearchParams({ ...range, by, handledBy: "human,assistant_then_human,nobody", limit: ALL_ROWS });
+    return apiFetch<CallsReport<OperatorCallMeasures>>(`/statistics/calls?${sp.toString()}`, {}, null);
+  };
+  const [byOperator, whole] = await Promise.all([read("operator,direction,callerType"), read("direction,callerType")]);
+  return { byOperator, whole };
 }

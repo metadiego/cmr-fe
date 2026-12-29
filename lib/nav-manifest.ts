@@ -57,6 +57,7 @@ export const NAV_MANIFEST: NavRoute[] = [
   { path: "/reports/attendance", labelKey: "nav.estadisticasAsistencia" },
   { path: "/reports/patients-stats", labelKey: "nav.estadisticasPacientes" },
   { path: "/reports/return-rate", labelKey: "nav.tasaRetorno" },
+  { path: "/reports/operator-performance", labelKey: "nav.operatorPerformance" },
   // Devoluciones, Cuadre de caja (general/consulta) y Estadísticas diarias NO se registran aquí: ya
   // no son páginas standalone, son pestañas dentro de Facturación/Consultas (ver lib/nav/nav-groups.ts
   // NOT_SURFACED_ROUTES) — ofrecerlas como sugerencia del editor de menú llevaría a una página
