@@ -17,8 +17,8 @@ export function formatDimensionValue(
 ): string {
   if (raw == null) return t("reports.analytics.none");
   if (dim === "weekday") {
-    const key = `reports.analytics.weekday.${raw.toLowerCase()}`;
-    return t.has(key) ? t(key) : raw;
+    const key = `reports.analytics.weekday.${(label ?? raw).toLowerCase()}`;
+    return t.has(key) ? t(key) : (label ?? raw);
   }
   if (dim === "kind") {
     const key = `reports.analytics.kind.${raw}`;

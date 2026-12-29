@@ -67,3 +67,6 @@ test("formatDimensionValue: a billing group shows its translation, or its key ma
   assert.equal(formatDimensionValue("billingGroup", "id-1", "laser", fakeFormat, t), "Láser");
   assert.equal(formatDimensionValue("billingGroup", "id-2", "suero-vitaminas", fakeFormat, t), "Suero Vitaminas");
 });
+test("formatDimensionValue: weekday arrives as its ISO number with the name in the label", () => {
+  assert.equal(formatDimensionValue("weekday", "1", "Monday", fakeFormat, fakeT), "Lunes");
+});

@@ -53,6 +53,7 @@ const WORDS: Record<string, [es: string, en: string]> = {
   "rightNow.doctors.byAttended": ["Por asistidos", "By attended"],
   "rightNow.services.colCompleted": ["Asistidos", "Attended"],
   "rightNow.services.completedList": ["Asistidos · {service}", "Attended · {service}"],
+  "citas.accion.atender": ["Marcar asistida", "Mark attended"],
   // Calls answered: not visits, these keep their word
   "callcenter.kpiAnswered": ["Atendidas", "Answered"],
   "callcenter.colAnswered": ["Atendidas", "Answered"],
