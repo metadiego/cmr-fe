@@ -7,6 +7,7 @@ import type { CenterTransferChartRef } from "@/lib/api/patient-center-transfer"
 import { parseDayUTC } from "@/lib/format/fecha"
 import type { AskSamePerson } from "@/lib/patients/same-person-question"
 import { FormDialog } from "@/components/kit/form-dialog"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 
 /** The «none of these» option, next to the chart ids. */
@@ -14,6 +15,7 @@ const NONE = "none"
 
 type Question = {
   charts: CenterTransferChartRef[]
+  saidDifferentId: string | null
   answer: (v: string | null | undefined) => void
 }
 
@@ -32,10 +34,10 @@ export function useSamePersonQuestion(): {
   const [choice, setChoice] = React.useState<string | null>(null)
 
   const ask = React.useCallback<AskSamePerson>(
-    (charts) =>
+    (charts, saidDifferentId) =>
       new Promise((resolve) => {
         setChoice(null)
-        setQuestion({ charts, answer: resolve })
+        setQuestion({ charts, saidDifferentId, answer: resolve })
       }),
     []
   )
@@ -70,6 +72,10 @@ export function useSamePersonQuestion(): {
     </Button>
   )
 
+  const contested = question?.charts.find(
+    (c) => c.id === question.saidDifferentId
+  )
+
   const dialog = (
     <FormDialog
       open={!!question}
@@ -83,6 +89,13 @@ export function useSamePersonQuestion(): {
         if (choice) close(choice === NONE ? null : choice)
       }}
     >
+      {contested && (
+        <Alert variant="warning">
+          <AlertDescription>
+            {t("saidDifferent", { name: contested.name ?? "—" })}
+          </AlertDescription>
+        </Alert>
+      )}
       <div role="radiogroup" aria-label={t("title")} className="space-y-2">
         {question?.charts.map((c) => option(c.id, c.name ?? "—", details(c)))}
         {option(NONE, t("none"), t("noneHelp"))}

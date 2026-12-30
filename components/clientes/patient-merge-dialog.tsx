@@ -16,7 +16,7 @@ import {
   type PatientMergeCandidate,
 } from "@/lib/api/patient-merge";
 import { patientMergeBlock, patientMergeMissing, type PatientMergeState } from "@/lib/pacientes/patient-merge-missing";
-import { joinWithAnd, recordLabel } from "@/lib/pacientes/patient-merge-words";
+import { identityAnswersMoving, joinWithAnd, recordLabel } from "@/lib/pacientes/patient-merge-words";
 import { parseDayUTC } from "@/lib/format/fecha";
 import { phoneTail } from "@/lib/patients/duplicate-guard";
 import { useResource } from "@/hooks/use-resource";
@@ -194,6 +194,7 @@ function PatientMergeDialog({
       ? t("movesSentence", { items: joinWithAnd(movesParts, t("and")), target: targetRecordLabel })
       : t("noRows", { target: targetRecordLabel })
     : null;
+  const answers = identityAnswersMoving(plan?.identityAnswers);
   const portfolioResult = plan?.portfolioOwner?.result ?? null;
   const portfolioSentence = plan?.portfolioOwner
     ? portfolioResult
@@ -288,6 +289,7 @@ function PatientMergeDialog({
             <>
               <p className="text-sm">{movesSentence}</p>
               {portfolioSentence && <p className="text-sm">{portfolioSentence}</p>}
+              {answers && <p className="text-sm">{t("identityAnswers", answers)}</p>}
 
               {plan.collisions.length > 0 && (
                 <ul className="list-disc space-y-1 pl-4 text-xs text-muted-foreground">

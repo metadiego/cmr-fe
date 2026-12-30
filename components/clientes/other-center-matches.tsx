@@ -45,7 +45,7 @@ export function OtherCenterMatches({
       let sim = await simulateCenterTransfer(m.id, { centerId });
       // A chart here may already be this person: ask first, so the record in the confirmation is the right one.
       const charts = possibleCharts(sim.conflict);
-      const chosen = charts ? await ask(charts) : null;
+      const chosen = charts ? await ask(charts, null) : null;
       if (chosen === undefined) return;
       const decision = charts ? decisionFor(charts, chosen) : undefined;
       if (decision) sim = await simulateCenterTransfer(m.id, { centerId, ...decision });

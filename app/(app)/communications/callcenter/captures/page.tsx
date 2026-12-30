@@ -4,6 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations, useFormatter } from "next-intl";
 
+import { getMyCentros } from "@/lib/api/centers";
 import { getAgentCaptures } from "@/lib/api/patient-portfolio";
 import { listStaffByFunction, type PersonalEnAlcance } from "@/lib/api/personal";
 import { quickRange } from "@/lib/comunicaciones/callcenter-dashboard";
@@ -39,6 +40,11 @@ export default function CallcenterCapturesPage() {
   const defaultStaffId = staff.length > 0 ? (marypili ?? staff[0]).id : null;
   const [staffIdOverride, setStaffIdOverride] = React.useState<string | null>(null);
   const staffId = staffIdOverride ?? defaultStaffId;
+
+  // The rows carry the center id only; the user's own centers give it a name.
+  const { state: centersState } = useResource(() => getMyCentros(), []);
+  const centerName = (id: string) =>
+    (centersState.kind === "ok" ? centersState.data.find((c) => c.id === id)?.name : null) ?? "—";
 
   const today = React.useMemo(() => quickRange("today", new Date()), []);
   const [rangeKind, setRangeKind] = React.useState<CallcenterRangeKind>("today");
@@ -126,10 +132,10 @@ export default function CallcenterCapturesPage() {
                     <Td>
                       <button type="button" className="text-left text-primary hover:underline" onClick={() => router.push(`/patients/${a.patientId}`)}>
                         {a.patientName}
-                        {a.patientRecord ? ` #${a.patientRecord}` : ""}
+                        {a.medicalRecordNumber ? ` #${a.medicalRecordNumber}` : ""}
                       </button>
                     </Td>
-                    <Td>{a.centerName}</Td>
+                    <Td>{centerName(a.centerId)}</Td>
                     <Td>{format.dateTime(new Date(a.date), "dayMonthYear")}</Td>
                   </tr>
                 ))}
@@ -151,11 +157,11 @@ export default function CallcenterCapturesPage() {
                 }
               >
                 {state.data.capturedPatients.map((p) => (
-                  <tr key={p.patientId}>
+                  <tr key={`${p.patientId}|${p.capturedAt}`}>
                     <Td>
                       <button type="button" className="text-left text-primary hover:underline" onClick={() => router.push(`/patients/${p.patientId}`)}>
                         {p.patientName}
-                        {p.patientRecord ? ` #${p.patientRecord}` : ""}
+                        {p.medicalRecordNumber ? ` #${p.medicalRecordNumber}` : ""}
                       </button>
                       {p.reassigned && (
                         <span className="block text-xs text-muted-foreground">{t("currentOwner", { owner: p.currentOwnerName ?? "—" })}</span>

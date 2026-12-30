@@ -70,7 +70,7 @@ export function KardexDeliveryControlView({ data }: { data: KardexDeliveryContro
               {groups.map((g) => (
                 <React.Fragment key={g.month ?? "legacy"}>
                   {g.lines.map((l) => (
-                    <TableRow key={l.patientId + (l.invoiceNumber ?? l.recordNumber ?? "")} className={l.refunded > 0 ? "bg-destructive/5" : undefined}>
+                    <TableRow key={[l.clinicId, l.patientId, l.invoiceNumber ?? l.recordNumber].join("|")} className={l.refunded > 0 ? "bg-destructive/5" : undefined}>
                       <TableCell className="tabular-nums">
                         <Link href={`/boards/patient-desk?p=${l.patientId}`} className="hover:underline">
                           {l.recordNumber ?? "—"}

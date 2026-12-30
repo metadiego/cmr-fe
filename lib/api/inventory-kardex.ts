@@ -125,6 +125,8 @@ export function getKardexSummary(p: { productId: string; from: string; to: strin
 export type KardexDeliveryProduct = { id: string; sku: string; name: string; deductionMode: string };
 export type KardexDeliverySoldAs = { productId: string; sku: string | null; name: string; channel: "direct" | "kit" | "protocol" };
 export type KardexDeliveryLine = {
+  /** The center of the line: one patient can have a line in each. Absent on an older BE. */
+  clinicId?: string;
   patientId: string;
   recordNumber: string | null;
   patientName: string | null;

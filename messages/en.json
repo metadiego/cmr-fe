@@ -1502,6 +1502,7 @@
       "noRows": "No history to move to record {target}.",
       "portfolioWith": "The portfolio stays with {owner}.",
       "portfolioNone": "The portfolio has no owner.",
+      "identityAnswers": "\"Same person?\" answers of the duplicate record: {moved, plural, one {# moves} other {# move}} to the good record and {dropped, plural, one {# is dropped} other {# are dropped}}.",
       "policy": {
         "drop-duplicate-row": "The good record's row stays",
         "retire-duplicate-appointment": "The duplicate's live appointment is marked rescheduled",
@@ -1824,6 +1825,7 @@
         "noBirthDate": "No birth date",
         "none": "None: it is another person",
         "noneHelp": "Their chart is created in the destination center.",
+        "saidDifferent": "Someone already answered that {name}'s chart belongs to another person, so the move was not made.",
         "continue": "Continue"
       }
     },

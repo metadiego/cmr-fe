@@ -8,6 +8,13 @@ export function joinWithAnd(parts: string[], and: string): string {
 }
 
 /** The surviving record, as shown in a sentence: its record number when it has one, else its name. */
-export function recordLabel(ref: { name: string; record: string | null }): string {
-  return ref.record ? `#${ref.record}` : ref.name;
+export function recordLabel(ref: { name: string; medicalRecordNumber: string | null }): string {
+  return ref.medicalRecordNumber ? `#${ref.medicalRecordNumber}` : ref.name;
+}
+
+/** The «same person?» answers the merge would move or drop, or null when there is nothing to say. */
+export function identityAnswersMoving(
+  answers: { moved: number; dropped: number } | undefined,
+): { moved: number; dropped: number } | null {
+  return answers && (answers.moved > 0 || answers.dropped > 0) ? answers : null;
 }
