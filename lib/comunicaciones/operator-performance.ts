@@ -11,9 +11,11 @@ export type PerformanceCounts = {
   newCallers: Conversion;
   followUps: Conversion;
   outbound: Conversion & { calls: number };
-  /** Appointments created that came from no call of this person. */
+  /** Appointments created that came from no call of this person, and it is known why. */
   withoutCall: number;
-  /** Appointments created: the three blocks and the ones without a call. */
+  /** Appointments created that are tied to no call and nobody said how they were made. */
+  unknownSource: number;
+  /** Appointments created: the three blocks, the ones without a call and the unknown ones. */
   appointments: number;
   arrived: number;
 };
@@ -36,8 +38,11 @@ function conversion(rows: readonly Row[], minCallsForRate: number): Conversion {
 }
 
 /** Rows of ONE person (or of the whole call center): they share no call, so they add up. */
-function countsOf(rows: readonly Row[], withoutCall: readonly Origin[], minCallsForRate: number): PerformanceCounts {
-  const loose = withoutCall.reduce((s, r) => s + r.bookings, 0);
+function countsOf(rows: readonly Row[], loose: readonly Origin[], minCallsForRate: number): PerformanceCounts {
+  const booked = (unknown: boolean) =>
+    loose.filter((r) => (r.group.callOf === "unknown") === unknown).reduce((s, r) => s + r.bookings, 0);
+  const withoutCall = booked(false);
+  const unknownSource = booked(true);
   const inbound = rows.filter((r) => r.group.direction === "in");
   const outbound = rows.filter((r) => r.group.direction === "out");
   return {
@@ -45,9 +50,10 @@ function countsOf(rows: readonly Row[], withoutCall: readonly Origin[], minCalls
     newCallers: conversion(inbound.filter((r) => r.group.callerType === "new"), minCallsForRate),
     followUps: conversion(inbound.filter((r) => r.group.callerType === "follow_up"), minCallsForRate),
     outbound: { calls: outbound.reduce((s, r) => s + r.calls, 0), ...conversion(outbound, minCallsForRate) },
-    withoutCall: loose,
-    appointments: loose + rows.reduce((s, r) => s + r.operatorBookings, 0),
-    arrived: [...withoutCall.map((r) => r.arrived), ...rows.map((r) => r.operatorArrived)].reduce((s, n) => s + n, 0),
+    withoutCall,
+    unknownSource,
+    appointments: withoutCall + unknownSource + rows.reduce((s, r) => s + r.operatorBookings, 0),
+    arrived: [...loose.map((r) => r.arrived), ...rows.map((r) => r.operatorArrived)].reduce((s, n) => s + n, 0),
   };
 }
 
@@ -79,7 +85,7 @@ export function operatorPerformance(
       return { staffId, name: rows[0]?.labels.operator ?? loose[0]?.labels.bookedBy ?? null, ...countsOf(rows, loose, min) };
     })
     // Someone whose only calls were missed has nothing to show here.
-    .filter((p) => p.inboundAnswered > 0 || p.outbound.calls > 0 || p.withoutCall > 0)
+    .filter((p) => p.inboundAnswered > 0 || p.outbound.calls > 0 || p.withoutCall + p.unknownSource > 0)
     .sort(
       (a, b) =>
         Number(a.staffId === null) - Number(b.staffId === null) ||
@@ -87,7 +93,7 @@ export function operatorPerformance(
         (a.name ?? "\uffff").localeCompare(b.name ?? "\uffff"),
     );
   // The calls of `whole` already hold the appointments made from a colleague's call: only the rest is added.
-  const outside = bookings.rows.filter((r) => r.group.callOf === "none" || r.group.callOf === "assistant");
+  const outside = bookings.rows.filter((r) => ["none", "assistant", "unknown"].includes(r.group.callOf ?? ""));
   return { people, total: people.length > 1 ? countsOf(whole.rows, outside, min) : null };
 }
 
@@ -102,6 +108,7 @@ const cells = (c: PerformanceCounts): (string | number)[] => [
   c.outbound.arrived,
   c.appointments,
   c.withoutCall,
+  c.unknownSource,
   c.arrived,
 ];
 
@@ -115,7 +122,7 @@ export function performanceCsv({ people, total }: OperatorPerformance, t: (key: 
       ...group("newCallers", ["calls", "appointments", "rate", "arrived"]),
       ...group("followUps", ["calls", "appointments", "rate", "arrived"]),
       ...group("outbound", ["made", "answered", "appointments", "rate", "arrived"]),
-      ...group("appointments", ["created", "withoutCall", "arrived"]),
+      ...group("appointments", ["created", "withoutCall", "unknownSource", "arrived"]),
     ],
     ...people.map((p) => [p.name ?? t("unknownPerson"), ...cells(p)]),
     ...(total ? [[t("total"), ...cells(total)]] : []),

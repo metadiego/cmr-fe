@@ -120,7 +120,7 @@ export function getConsultationsByOperator(q: {
  * Customer calls by operator, and the same calls without that cut for the total. `callerType` = `new` when
  * nobody with that number had been seen at the clinic before the day of the call, else `follow_up`. The calls
  * the voice assistant took alone are nobody's performance: left out. `bookings` = the appointments each person
- * created in the range, by whose call they came from (`callOf`: `own` / `colleague` / `assistant` / `none`).
+ * created in the range, by whose call they came from (`callOf`: `own` / `colleague` / `assistant` / `none`, they said how / `unknown`).
  */
 export async function getOperatorPerformanceReports(range: { from: string; to: string }): Promise<{
   byOperator: CallsReport<OperatorCallMeasures>;

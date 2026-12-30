@@ -64,6 +64,7 @@ test("one row per operator: new, follow-up, outbound, and the appointments of al
       followUps: { answered: 150, appointments: 72, rate: 48, arrived: 50 },
       outbound: { calls: 95, answered: 70, appointments: 24, rate: 34.3, arrived: 8 },
       withoutCall: 0,
+      unknownSource: 0,
       appointments: 129,
       arrived: 78,
     },
@@ -112,6 +113,19 @@ test("the CSV has the same columns for people and total", () => {
   assert.equal(csv.length, 4);
   assert.ok(csv.every((r) => r.length === csv[0].length));
   assert.deepEqual(csv.map((r) => r[0]), ["col.operator", "Ana", "unknownPerson", "total"]);
+});
+
+test("an unknown source is counted apart, in the row, created, arrived and the total", () => {
+  const { people, total } = operatorPerformance(
+    report([["a", "in", "new", 20, 20, 5, 5, 1]]),
+    report([[null, "in", "new", 20, 20, 5, 5, 1]], false),
+    origins([["a", "none", 2, 1], ["a", "unknown", 4, 3], ["b", "unknown", 1]]),
+    true,
+  );
+  const [ana, bea] = people;
+  assert.deepEqual([ana.withoutCall, ana.unknownSource, ana.appointments, ana.arrived], [2, 4, 11, 5]);
+  assert.deepEqual([bea.name, bea.withoutCall, bea.unknownSource, bea.appointments], ["Bea", 0, 1, 1]);
+  assert.deepEqual([total?.withoutCall, total?.unknownSource, total?.appointments], [2, 5, 12]);
 });
 
 // «Sin llamada» (cmr-be docs/specs/booking-call-picker.md §7).

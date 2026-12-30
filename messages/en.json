@@ -151,7 +151,8 @@
         "taken": "Answered",
         "created": "Created",
         "arrived": "Arrived",
-        "withoutCall": "No call"
+        "withoutCall": "No call",
+        "unknownSource": "Unknown source"
       },
       "hint": {
         "newCallers": "Number not seen at the clinic",
@@ -174,7 +175,7 @@
         },
         "withoutCall": {
           "term": "No call",
-          "text": "appointments they created that came from no call of theirs. Counted on the day they were created."
+          "text": "appointments they created that came from no call of theirs: they said how it was made, or someone else took the call. Counted on the day they were created."
         },
         "transferred": {
           "term": "Transferred",
@@ -183,6 +184,10 @@
         "assistant": {
           "term": "Marypili",
           "text": "calls she handled alone are not included."
+        },
+        "unknownSource": {
+          "term": "Unknown source",
+          "text": "appointments they created and nobody knows where they came from: no clear call, and nobody said how they were made."
         }
       }
     },
