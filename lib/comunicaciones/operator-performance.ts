@@ -1,4 +1,4 @@
-import type { CallsReport, CallsReportRow, OperatorCallMeasures } from "../api/calls-report.ts";
+import type { BookingOriginMeasures, CallsReport, CallsReportRow, OperatorCallMeasures } from "../api/calls-report.ts";
 
 // The operator performance report (cmr-be docs/specs/operator-performance-report.md): one row per phone
 // operator, folded from `statistics/calls` cut by operator × direction × callerType. Pure.
@@ -11,7 +11,9 @@ export type PerformanceCounts = {
   newCallers: Conversion;
   followUps: Conversion;
   outbound: Conversion & { calls: number };
-  /** Appointments created: the sum of the three blocks. */
+  /** Appointments created that came from no call of this person. */
+  withoutCall: number;
+  /** Appointments created: the three blocks and the ones without a call. */
   appointments: number;
   arrived: number;
 };
@@ -20,6 +22,7 @@ export type PerformanceRow = PerformanceCounts & { staffId: string | null; name:
 export type OperatorPerformance = { people: PerformanceRow[]; total: PerformanceCounts | null };
 
 type Row = CallsReportRow<OperatorCallMeasures>;
+type Origin = CallsReportRow<BookingOriginMeasures>;
 
 function conversion(rows: readonly Row[], minCallsForRate: number): Conversion {
   const answered = rows.reduce((s, r) => s + r.answered, 0);
@@ -33,7 +36,8 @@ function conversion(rows: readonly Row[], minCallsForRate: number): Conversion {
 }
 
 /** Rows of ONE person (or of the whole call center): they share no call, so they add up. */
-function countsOf(rows: readonly Row[], minCallsForRate: number): PerformanceCounts {
+function countsOf(rows: readonly Row[], withoutCall: readonly Origin[], minCallsForRate: number): PerformanceCounts {
+  const loose = withoutCall.reduce((s, r) => s + r.bookings, 0);
   const inbound = rows.filter((r) => r.group.direction === "in");
   const outbound = rows.filter((r) => r.group.direction === "out");
   return {
@@ -41,8 +45,9 @@ function countsOf(rows: readonly Row[], minCallsForRate: number): PerformanceCou
     newCallers: conversion(inbound.filter((r) => r.group.callerType === "new"), minCallsForRate),
     followUps: conversion(inbound.filter((r) => r.group.callerType === "follow_up"), minCallsForRate),
     outbound: { calls: outbound.reduce((s, r) => s + r.calls, 0), ...conversion(outbound, minCallsForRate) },
-    appointments: rows.reduce((s, r) => s + r.operatorBookings, 0),
-    arrived: rows.reduce((s, r) => s + r.operatorArrived, 0),
+    withoutCall: loose,
+    appointments: loose + rows.reduce((s, r) => s + r.operatorBookings, 0),
+    arrived: [...withoutCall.map((r) => r.arrived), ...rows.map((r) => r.operatorArrived)].reduce((s, n) => s + n, 0),
   };
 }
 
@@ -50,6 +55,8 @@ export function operatorPerformance(
   byOperator: CallsReport<OperatorCallMeasures>,
   /** The same calls without the operator cut: a transferred call is in two people's rows. */
   whole: CallsReport<OperatorCallMeasures>,
+  /** Every appointment created, by who created it and whose call it came from. */
+  bookings: CallsReport<BookingOriginMeasures>,
   canRankPeople: boolean,
 ): OperatorPerformance {
   const min = byOperator.minCallsForRate;
@@ -58,17 +65,30 @@ export function operatorPerformance(
     const id = r.group.operator ?? null;
     ofPerson.set(id, [...(ofPerson.get(id) ?? []), r]);
   }
-  const people = [...ofPerson]
-    .map(([staffId, rows]) => ({ staffId, name: rows[0].labels.operator ?? null, ...countsOf(rows, min) }))
+  // For a person, a colleague's call is not a call of theirs; the assistant's own appointments are nobody's.
+  const looseOf = new Map<string | null, Origin[]>();
+  for (const r of bookings.rows) {
+    if (r.group.callOf === "own") continue;
+    const id = r.group.bookedBy ?? null;
+    looseOf.set(id, [...(looseOf.get(id) ?? []), r]);
+  }
+  const people = [...new Set([...ofPerson.keys(), ...looseOf.keys()])]
+    .map((staffId) => {
+      const rows = ofPerson.get(staffId) ?? [];
+      const loose = looseOf.get(staffId) ?? [];
+      return { staffId, name: rows[0]?.labels.operator ?? loose[0]?.labels.bookedBy ?? null, ...countsOf(rows, loose, min) };
+    })
     // Someone whose only calls were missed has nothing to show here.
-    .filter((p) => p.inboundAnswered > 0 || p.outbound.calls > 0)
+    .filter((p) => p.inboundAnswered > 0 || p.outbound.calls > 0 || p.withoutCall > 0)
     .sort(
       (a, b) =>
         Number(a.staffId === null) - Number(b.staffId === null) ||
         (canRankPeople ? b.appointments - a.appointments : 0) ||
         (a.name ?? "\uffff").localeCompare(b.name ?? "\uffff"),
     );
-  return { people, total: people.length > 1 ? countsOf(whole.rows, min) : null };
+  // The calls of `whole` already hold the appointments made from a colleague's call: only the rest is added.
+  const outside = bookings.rows.filter((r) => r.group.callOf === "none" || r.group.callOf === "assistant");
+  return { people, total: people.length > 1 ? countsOf(whole.rows, outside, min) : null };
 }
 
 /** The counts in on-screen order, a rate as its number or empty. */
@@ -81,6 +101,7 @@ const cells = (c: PerformanceCounts): (string | number)[] => [
   c.outbound.rate ?? "",
   c.outbound.arrived,
   c.appointments,
+  c.withoutCall,
   c.arrived,
 ];
 
@@ -94,7 +115,7 @@ export function performanceCsv({ people, total }: OperatorPerformance, t: (key: 
       ...group("newCallers", ["calls", "appointments", "rate", "arrived"]),
       ...group("followUps", ["calls", "appointments", "rate", "arrived"]),
       ...group("outbound", ["made", "answered", "appointments", "rate", "arrived"]),
-      ...group("appointments", ["created", "arrived"]),
+      ...group("appointments", ["created", "withoutCall", "arrived"]),
     ],
     ...people.map((p) => [p.name ?? t("unknownPerson"), ...cells(p)]),
     ...(total ? [[t("total"), ...cells(total)]] : []),

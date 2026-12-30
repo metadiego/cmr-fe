@@ -1,8 +1,10 @@
 // «Which call did this appointment come from?» (call analytics step 1, handoff
-// docs/specs/call-analytics-handoff-fe.md; BE spec cmr-be/docs/specs/call-analytics.md §4.1 and §6).
+// docs/specs/call-analytics-handoff-fe.md; BE specs cmr-be/docs/specs/booking-call-picker.md and
+// call-analytics.md §4.1, §6).
 // Pure logic only: who gets asked is the BE's call (`ask`), never decided here by role.
 
 import type { BookingResult } from "../agenda/booking/booking-result.ts";
+import type { PhonePayload } from "../patients/phone-list.ts";
 
 /** One of the caller's own answered calls of today (`GET callcenter/my-calls/today`). */
 export type MyCall = {
@@ -35,29 +37,43 @@ export type CurrentCall = {
   numberPending?: boolean;
 };
 
+/** A call of today with a number of the patient that someone else answered. */
+export type ColleagueCall = MyCall & { answeredBy: string | null };
+
 export type MyCallsToday = {
-  /** False → show nothing (no write key, or not staff). */
+  /** False → show nothing: no write key, not staff, or the BE already knows which call it was. */
   ask: boolean;
   /** Their call in progress («La llamada en curso»), or null. */
   current: CurrentCall | null;
   lastReceived: MyCall | null;
   lastMade: MyCall | null;
-  /** Patient's numbers first, then newest; rendered in this order. */
+  /** Newest first. */
   today: MyCall[];
+  /** Newest first. */
+  colleagues?: ColleagueCall[];
 };
 
-export type BookingSourceChoice = "last_received" | "last_made" | "other_today" | "current" | "none";
+export type BookingSourceChoice =
+  | "last_received"
+  | "last_made"
+  | "other_today"
+  | "current"
+  | "colleague"
+  | "not_listed"
+  | "none";
+
+/** How an appointment that came from no call was made, in on-screen order. */
+export const NONE_REASONS = ["whatsapp", "in_person", "other_day", "colleague", "other"] as const;
+export type NoneReason = (typeof NONE_REASONS)[number];
 
 /** The `PUT callcenter/booking-sources/:appointmentId` body. */
-export type BookingSourceBody = { callId: string | null; choice: BookingSourceChoice };
-
-/** What the operator picked in the modal; `other_today` carries the chosen row. */
-export type SourcePick =
-  | { choice: "last_received" }
-  | { choice: "last_made" }
-  | { choice: "other_today"; callId: string }
-  | { choice: "current" }
-  | { choice: "none" };
+export type BookingSourceBody = {
+  callId: string | null;
+  choice: BookingSourceChoice;
+  reason?: NoneReason;
+  /** Only and always with reason `other`. */
+  reasonNote?: string;
+};
 
 /**
  * The appointments a booking result asks about: only a NEW booking (`booked`; a reschedule keeps the
@@ -70,58 +86,138 @@ export function bookingSourceTargets(result: BookingResult): string[] {
   return [...new Set(ids)];
 }
 
-/** Whether the current call has already ended (BE §4.1.1): the modal then reads «the call I just
- *  ended» instead of «in progress», everything else about the pick stays the same. */
-export function isJustEndedCall(call: CurrentCall): boolean {
-  return call.endedAt !== null;
-}
-
 /** Whether to read the missing number as «número pendiente» (BE PR #999) rather than «número oculto»:
  *  only for an outbound call still waiting on its call record, never for a withheld inbound number. */
 export function numberPendingShown(call: Pick<CurrentCall, "number" | "numberPending">): boolean {
   return call.number === null && !!call.numberPending;
 }
 
-/**
- * Which options the modal lists: «La llamada en curso» only during a call, each «last» only when there is
- * one, «other» only with calls today.
- */
-export function sourceOptions(calls: MyCallsToday): {
-  current: boolean;
-  lastReceived: boolean;
-  lastMade: boolean;
-  otherToday: boolean;
-} {
-  return {
-    current: !!calls.current,
-    lastReceived: !!calls.lastReceived,
-    lastMade: !!calls.lastMade,
-    otherToday: calls.today.length > 0,
-  };
+/** One line of the list: the call in progress (or just ended), one of theirs, or a colleague's. */
+export type SourceRow = {
+  /** The radio value. */
+  value: string;
+  kind: "current" | "mine" | "colleague";
+  /** Null on the current call: it has no id yet. */
+  callId: string | null;
+  number: string | null;
+  numberPending: boolean;
+  direction: MyCall["direction"];
+  /** Still going on: «en curso» instead of a time. */
+  live: boolean;
+  /** When it was answered, or when the call just finished ended. */
+  at: string | null;
+  isPatientNumber: boolean;
+  /** Who took a colleague's call. */
+  answeredBy: string | null;
+};
+
+/** The value of «La llamada no aparece en la lista». */
+export const NOT_LISTED = "not_listed";
+/** How many calls show before «Ver más llamadas de hoy». */
+export const FIRST_ROWS = 5;
+
+/** Every call that can be picked: the current one on top, then all of today's, newest first. */
+export function sourceRows(calls: MyCallsToday): SourceRow[] {
+  const row = (c: MyCall, kind: SourceRow["kind"], answeredBy: string | null = null): SourceRow => ({
+    value: `call:${c.callId}`,
+    kind,
+    callId: c.callId,
+    number: c.number,
+    numberPending: false,
+    direction: c.direction,
+    live: false,
+    at: c.answeredAt,
+    isPatientNumber: c.isPatientNumber,
+    answeredBy,
+  });
+  const ended = [
+    ...calls.today.map((c) => row(c, "mine")),
+    ...(calls.colleagues ?? []).map((c) => row(c, "colleague", c.answeredBy)),
+  ].sort((a, b) => Date.parse(b.at!) - Date.parse(a.at!));
+  const { current } = calls;
+  if (!current) return ended;
+  return [
+    {
+      value: "current",
+      kind: "current",
+      callId: null,
+      number: current.number,
+      numberPending: numberPendingShown(current),
+      direction: current.direction,
+      live: current.endedAt === null,
+      at: current.endedAt ?? current.startedAt,
+      isPatientNumber: current.isPatientNumber,
+      answeredBy: null,
+    },
+    ...ended,
+  ];
 }
 
 /**
- * No call to point at (none in progress, none received, none made, none today): the question is not shown
+ * The rows shown before «Ver más llamadas de hoy»: the newest ones, and always the current call and the ones
+ * with a number of the patient, however old. The order never changes.
+ */
+export function firstRows(rows: readonly SourceRow[]): SourceRow[] {
+  const always = (r: SourceRow) => r.kind === "current" || r.isPatientNumber;
+  let room = Math.max(0, FIRST_ROWS - rows.filter(always).length);
+  return rows.filter((r) => always(r) || room-- > 0);
+}
+
+/** Whole minutes since `at`, under one hour; null = show the time of day instead. */
+export function minutesAgo(at: string, now: number): number | null {
+  const minutes = Math.max(0, Math.floor((now - Date.parse(at)) / 60_000));
+  return minutes < 60 ? minutes : null;
+}
+
+/**
+ * The number to offer for the patient's record: the picked call was with one that is not there. Null when it
+ * is hidden, pending or already theirs.
+ */
+export function numberToAdd(row: SourceRow | null): string | null {
+  return row && !row.isPatientNumber ? row.number : null;
+}
+
+/** The phone list a patient edit sends to add a number at the end; null when they already have it. */
+export function phonesWith(
+  phones: readonly { number: string; label: PhonePayload["label"]; whatsapp: boolean; primary: boolean }[],
+  number: string,
+): PhonePayload[] | null {
+  if (phones.some((p) => p.number === number)) return null;
+  return [
+    ...phones.map(({ number: n, label, whatsapp, primary }) => ({ number: n, label, whatsapp, primary })),
+    { number, label: null, whatsapp: false, primary: phones.length === 0 },
+  ];
+}
+
+/**
+ * No call to point at (none in progress, none of mine today, none of a colleague with the patient): the question is not shown
  * (owner, 23-dec), and nothing is saved, so the BE's own guess decides.
  */
 export function noCallsToday(calls: MyCallsToday): boolean {
-  return !calls.current && !calls.lastReceived && !calls.lastMade && calls.today.length === 0;
+  return !calls.current && calls.today.length === 0 && !calls.colleagues?.length;
 }
 
-/** The request body for a pick, or null when the pick points at a call the list no longer has. */
-export function pickBody(pick: SourcePick, calls: MyCallsToday): BookingSourceBody | null {
-  switch (pick.choice) {
-    case "last_received":
-      return calls.lastReceived ? { callId: calls.lastReceived.callId, choice: "last_received" } : null;
-    case "last_made":
-      return calls.lastMade ? { callId: calls.lastMade.callId, choice: "last_made" } : null;
-    case "other_today":
-      return calls.today.some((c) => c.callId === pick.callId) ? { callId: pick.callId, choice: "other_today" } : null;
-    case "current":
-      return calls.current ? { callId: null, choice: "current" } : null;
-    case "none":
-      return { callId: null, choice: "none" };
-  }
+/** The request body for a chosen line, or null while nothing (that is still listed) is chosen. */
+export function pickBody(value: string | null, calls: MyCallsToday): BookingSourceBody | null {
+  if (value === NOT_LISTED) return { callId: null, choice: "not_listed" };
+  const row = sourceRows(calls).find((r) => r.value === value);
+  if (!row) return null;
+  if (row.kind === "current") return { callId: null, choice: "current" };
+  if (row.kind === "colleague") return { callId: row.callId, choice: "colleague" };
+  const choice =
+    row.callId === calls.lastReceived?.callId
+      ? "last_received"
+      : row.callId === calls.lastMade?.callId
+        ? "last_made"
+        : "other_today";
+  return { callId: row.callId, choice };
+}
+
+/** The request body of «No salió de una llamada», or null until the reason is complete. */
+export function noneBody(reason: NoneReason | null, note: string): BookingSourceBody | null {
+  if (!reason) return null;
+  if (reason !== "other") return { callId: null, choice: "none", reason };
+  return note.trim() ? { callId: null, choice: "none", reason, reasonNote: note.trim() } : null;
 }
 
 /** An ApiError-like value; 409 = two saves of the same pick at once. */
@@ -145,31 +241,4 @@ export async function saveBookingSource(
       await put(id, body);
     }
   }
-}
-
-/** The modal is ONE radio group: the options plus, under «Otra llamada de hoy», one row per call. */
-const CALL_ROW = "call:";
-
-/** The radio value of a row of «Otra llamada de hoy». */
-export function callRowValue(callId: string): string {
-  return CALL_ROW + callId;
-}
-
-/** True while the list of today's calls is open: «Otra llamada de hoy» or one of its rows is chosen. */
-export function otherTodayOpen(value: string | null): boolean {
-  return value === "other_today" || !!value?.startsWith(CALL_ROW);
-}
-
-/**
- * The pick behind a radio value; null while nothing is chosen or «Otra llamada de hoy» is open with
- * no call chosen yet (then «Guardar» stays off).
- */
-export function pickFromValue(value: string | null): SourcePick | null {
-  if (value === "current" || value === "last_received" || value === "last_made" || value === "none") {
-    return { choice: value };
-  }
-  if (value?.startsWith(CALL_ROW) && value.length > CALL_ROW.length) {
-    return { choice: "other_today", callId: value.slice(CALL_ROW.length) };
-  }
-  return null;
 }

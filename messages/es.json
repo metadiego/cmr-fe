@@ -131,7 +131,7 @@
       "title": "Rendimiento de operadoras",
       "help": "Llamadas que tomó y que hizo cada operadora, y las citas que salieron de ellas.",
       "noPermission": "No tienes permiso para ver este reporte.",
-      "empty": "Sin llamadas en estas fechas.",
+      "empty": "Sin llamadas ni citas en estas fechas.",
       "unknownPerson": "Sin persona conocida",
       "total": "Total",
       "group": {
@@ -150,13 +150,14 @@
         "rate": "% con cita",
         "taken": "Atendidas",
         "created": "Creadas",
-        "arrived": "Llegaron"
+        "arrived": "Llegaron",
+        "withoutCall": "Sin llamada"
       },
       "hint": {
         "newCallers": "Su número no estaba en la clínica",
         "followUps": "Ya atendidos en la clínica",
         "outbound": "Llamadas que hizo la operadora",
-        "appointments": "Los tres grupos"
+        "appointments": "Las creadas en estas fechas"
       },
       "notes": {
         "new": {
@@ -170,6 +171,10 @@
         "rate": {
           "term": "% con cita",
           "text": "de las llamadas contestadas, cuántas terminaron con al menos una cita. «—» si son muy pocas llamadas."
+        },
+        "withoutCall": {
+          "term": "Sin llamada",
+          "text": "citas que creó y que no salieron de una llamada suya. Se cuentan el día en que se crearon."
         },
         "transferred": {
           "term": "Transferidas",
@@ -9454,20 +9459,33 @@
     "bookingSource": {
       "title": "¿De qué llamada salió esta cita?",
       "patient": "Paciente: {name}",
-      "current": "La llamada en curso",
-      "justEnded": "La llamada que acabo de terminar",
-      "lastReceived": "La última llamada que recibí",
-      "lastMade": "La última llamada que hice",
-      "otherToday": "Otra llamada de hoy",
-      "none": "No salió de una llamada",
       "inbound": "Entrante",
       "outbound": "Saliente",
+      "live": "en curso",
+      "minutesAgo": "hace {minutes} min",
       "hiddenNumber": "Número oculto",
       "numberPending": "Número pendiente",
       "numberPendingHint": "El número aparece al terminar de registrarse la llamada; puedes elegirla igual.",
       "patientNumber": "del paciente",
+      "answeredBy": "la atendió {name}",
+      "answeredByOther": "la atendió otra persona",
+      "showMore": "Ver más llamadas de hoy ({count})",
+      "notListed": "La llamada no aparece en la lista",
+      "addNumber": "Agregar {number} al expediente de {name}",
+      "numberNotAdded": "El número no se agregó al expediente",
+      "numberNotAddedText": "La llamada de la cita quedó guardada. El {number} no se agregó al expediente de {name}.",
+      "none": "No salió de una llamada",
+      "howTitle": "¿Cómo se hizo la cita?",
+      "reason": {
+        "whatsapp": "WhatsApp",
+        "in_person": "En persona",
+        "other_day": "Llamó otro día",
+        "colleague": "La atendió otra persona",
+        "other": "Otro"
+      },
+      "otherNote": "Explica cómo",
+      "back": "Volver a las llamadas",
       "missingChoice": "la llamada",
-      "missingCall": "cuál llamada de hoy",
       "chooseToContinue": "Para continuar, selecciona una opción"
     },
     "booking_source": {

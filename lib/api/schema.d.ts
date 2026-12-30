@@ -3051,7 +3051,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/estadisticas/llamadas`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
+         *     unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total; operatorWithBooking, operatorBookings and operatorArrived credit a booking only to the operator who created it. dates=created (unit=bookings) counts an appointment on the day it was made instead. by=callOf (unit=bookings): own = a call its creator answered, colleague = only other people did, assistant = only the voice assistant did, none = no call. by=callerType: new = nobody with that number had been attended before the day of the call, else follow_up. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
          */
         get: operations["CallsAnalyticsController_calls[0]_v1"];
         put?: never;
@@ -3074,7 +3074,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/estadisticas/calls`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
+         *     unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total; operatorWithBooking, operatorBookings and operatorArrived credit a booking only to the operator who created it. dates=created (unit=bookings) counts an appointment on the day it was made instead. by=callOf (unit=bookings): own = a call its creator answered, colleague = only other people did, assistant = only the voice assistant did, none = no call. by=callerType: new = nobody with that number had been attended before the day of the call, else follow_up. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
          */
         get: operations["CallsAnalyticsController_calls[1]_v1"];
         put?: never;
@@ -3097,7 +3097,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/statistics/llamadas`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
+         *     unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total; operatorWithBooking, operatorBookings and operatorArrived credit a booking only to the operator who created it. dates=created (unit=bookings) counts an appointment on the day it was made instead. by=callOf (unit=bookings): own = a call its creator answered, colleague = only other people did, assistant = only the voice assistant did, none = no call. by=callerType: new = nobody with that number had been attended before the day of the call, else follow_up. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
          */
         get: operations["CallsAnalyticsController_calls[2]_v1"];
         put?: never;
@@ -3120,7 +3120,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/statistics/calls`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
+         *     unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total; operatorWithBooking, operatorBookings and operatorArrived credit a booking only to the operator who created it. dates=created (unit=bookings) counts an appointment on the day it was made instead. by=callOf (unit=bookings): own = a call its creator answered, colleague = only other people did, assistant = only the voice assistant did, none = no call. by=callerType: new = nobody with that number had been attended before the day of the call, else follow_up. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
          */
         get: operations["CallsAnalyticsController_calls[3]_v1"];
         put?: never;
@@ -3140,7 +3140,7 @@ export interface paths {
         };
         /**
          * Calls, the appointments they booked and who came, cut by 1 to 3 dimensions
-         * @description unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
+         * @description unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total; operatorWithBooking, operatorBookings and operatorArrived credit a booking only to the operator who created it. dates=created (unit=bookings) counts an appointment on the day it was made instead. by=callOf (unit=bookings): own = a call its creator answered, colleague = only other people did, assistant = only the voice assistant did, none = no call. by=callerType: new = nobody with that number had been attended before the day of the call, else follow_up. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
          */
         get: operations["CallsAnalyticsController_calls[4]_v2"];
         put?: never;
@@ -3160,7 +3160,7 @@ export interface paths {
         };
         /**
          * Calls, the appointments they booked and who came, cut by 1 to 3 dimensions
-         * @description unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
+         * @description unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total; operatorWithBooking, operatorBookings and operatorArrived credit a booking only to the operator who created it. dates=created (unit=bookings) counts an appointment on the day it was made instead. by=callOf (unit=bookings): own = a call its creator answered, colleague = only other people did, assistant = only the voice assistant did, none = no call. by=callerType: new = nobody with that number had been attended before the day of the call, else follow_up. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
          */
         get: operations["CallsAnalyticsController_calls[5]_v2"];
         put?: never;
@@ -3180,7 +3180,7 @@ export interface paths {
         };
         /**
          * Calls, the appointments they booked and who came, cut by 1 to 3 dimensions
-         * @description unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
+         * @description unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total; operatorWithBooking, operatorBookings and operatorArrived credit a booking only to the operator who created it. dates=created (unit=bookings) counts an appointment on the day it was made instead. by=callOf (unit=bookings): own = a call its creator answered, colleague = only other people did, assistant = only the voice assistant did, none = no call. by=callerType: new = nobody with that number had been attended before the day of the call, else follow_up. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
          */
         get: operations["CallsAnalyticsController_calls[6]_v2"];
         put?: never;
@@ -3200,7 +3200,7 @@ export interface paths {
         };
         /**
          * Calls, the appointments they booked and who came, cut by 1 to 3 dimensions
-         * @description unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
+         * @description unit=calls: one count = one customer call, by the day of the call (calls, answered, missed, byAssistant, avgTalkSeconds, withBooking, bookings, arrived, attended and the three rates). unit=bookings: one count = one appointment tied to a call or booked by a call-center operator, by the day of the visit where it ended after its reschedules (bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, first visits). arrived = the patient came; attended = care was done; unrecorded = a past appointment nobody marked. By operator, a transferred call counts for each person who answered, so the rows may add up to more than the total; operatorWithBooking, operatorBookings and operatorArrived credit a booking only to the operator who created it. dates=created (unit=bookings) counts an appointment on the day it was made instead. by=callOf (unit=bookings): own = a call its creator answered, colleague = only other people did, assistant = only the voice assistant did, none = no call. by=callerType: new = nobody with that number had been attended before the day of the call, else follow_up. callcenter.missed.assign reads every call and the bookings of every center, and may order people (sort, rank); callcenter.read reads every call and the bookings of its centers; callcenter.missed.work alone reads only its own.
          */
         get: operations["CallsAnalyticsController_calls[7]_v2"];
         put?: never;
@@ -50803,7 +50803,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/citas/voz/agendar`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS. The patient is registered only after the time is checked.
+         *     Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME | VOICE_BOOKING_INVALID_CONFIRMATION, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS | VOICE_BOOKING_PATIENT_CONFIRM (candidates). The patient is registered only after the time is checked. A dictated name the transcriber misheard is matched like a person would (spelling or Spanish sound): ONE near record on the caller's phone is that patient; TWO or more near ones answer 409 VOICE_BOOKING_PATIENT_CONFIRM with candidates [{patientId, name}] and NOTHING written: ask the caller which, then book again with confirmedPatientId (400 VOICE_BOOKING_INVALID_CONFIRMATION if it is not a record of that phone) or anotherPerson=true.
          */
         post: operations["VoiceBookingController_book[0]_v1"];
         delete?: never;
@@ -50826,7 +50826,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/citas/voz/book`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS. The patient is registered only after the time is checked.
+         *     Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME | VOICE_BOOKING_INVALID_CONFIRMATION, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS | VOICE_BOOKING_PATIENT_CONFIRM (candidates). The patient is registered only after the time is checked. A dictated name the transcriber misheard is matched like a person would (spelling or Spanish sound): ONE near record on the caller's phone is that patient; TWO or more near ones answer 409 VOICE_BOOKING_PATIENT_CONFIRM with candidates [{patientId, name}] and NOTHING written: ask the caller which, then book again with confirmedPatientId (400 VOICE_BOOKING_INVALID_CONFIRMATION if it is not a record of that phone) or anotherPerson=true.
          */
         post: operations["VoiceBookingController_book[1]_v1"];
         delete?: never;
@@ -50849,7 +50849,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/appointments/voice/agendar`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS. The patient is registered only after the time is checked.
+         *     Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME | VOICE_BOOKING_INVALID_CONFIRMATION, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS | VOICE_BOOKING_PATIENT_CONFIRM (candidates). The patient is registered only after the time is checked. A dictated name the transcriber misheard is matched like a person would (spelling or Spanish sound): ONE near record on the caller's phone is that patient; TWO or more near ones answer 409 VOICE_BOOKING_PATIENT_CONFIRM with candidates [{patientId, name}] and NOTHING written: ask the caller which, then book again with confirmedPatientId (400 VOICE_BOOKING_INVALID_CONFIRMATION if it is not a record of that phone) or anotherPerson=true.
          */
         post: operations["VoiceBookingController_book[2]_v1"];
         delete?: never;
@@ -50872,7 +50872,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/appointments/voice/book`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS. The patient is registered only after the time is checked.
+         *     Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME | VOICE_BOOKING_INVALID_CONFIRMATION, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS | VOICE_BOOKING_PATIENT_CONFIRM (candidates). The patient is registered only after the time is checked. A dictated name the transcriber misheard is matched like a person would (spelling or Spanish sound): ONE near record on the caller's phone is that patient; TWO or more near ones answer 409 VOICE_BOOKING_PATIENT_CONFIRM with candidates [{patientId, name}] and NOTHING written: ask the caller which, then book again with confirmedPatientId (400 VOICE_BOOKING_INVALID_CONFIRMATION if it is not a record of that phone) or anotherPerson=true.
          */
         post: operations["VoiceBookingController_book[3]_v1"];
         delete?: never;
@@ -50892,7 +50892,7 @@ export interface paths {
         put?: never;
         /**
          * For the voice assistant: books a medical appointment. Finds the patient by phone + name (duplicate guard, every center) or registers a minimal one (zip 00000, sex unknown), decides new vs follow-up from the history, and books through the same path as the agenda (one live appointment per patient: an existing one is rescheduled, outcome "rescheduled").
-         * @description Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS. The patient is registered only after the time is checked.
+         * @description Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME | VOICE_BOOKING_INVALID_CONFIRMATION, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS | VOICE_BOOKING_PATIENT_CONFIRM (candidates). The patient is registered only after the time is checked. A dictated name the transcriber misheard is matched like a person would (spelling or Spanish sound): ONE near record on the caller's phone is that patient; TWO or more near ones answer 409 VOICE_BOOKING_PATIENT_CONFIRM with candidates [{patientId, name}] and NOTHING written: ask the caller which, then book again with confirmedPatientId (400 VOICE_BOOKING_INVALID_CONFIRMATION if it is not a record of that phone) or anotherPerson=true.
          */
         post: operations["VoiceBookingController_book[4]_v2"];
         delete?: never;
@@ -50912,7 +50912,7 @@ export interface paths {
         put?: never;
         /**
          * For the voice assistant: books a medical appointment. Finds the patient by phone + name (duplicate guard, every center) or registers a minimal one (zip 00000, sex unknown), decides new vs follow-up from the history, and books through the same path as the agenda (one live appointment per patient: an existing one is rescheduled, outcome "rescheduled").
-         * @description Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS. The patient is registered only after the time is checked.
+         * @description Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME | VOICE_BOOKING_INVALID_CONFIRMATION, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS | VOICE_BOOKING_PATIENT_CONFIRM (candidates). The patient is registered only after the time is checked. A dictated name the transcriber misheard is matched like a person would (spelling or Spanish sound): ONE near record on the caller's phone is that patient; TWO or more near ones answer 409 VOICE_BOOKING_PATIENT_CONFIRM with candidates [{patientId, name}] and NOTHING written: ask the caller which, then book again with confirmedPatientId (400 VOICE_BOOKING_INVALID_CONFIRMATION if it is not a record of that phone) or anotherPerson=true.
          */
         post: operations["VoiceBookingController_book[5]_v2"];
         delete?: never;
@@ -50932,7 +50932,7 @@ export interface paths {
         put?: never;
         /**
          * For the voice assistant: books a medical appointment. Finds the patient by phone + name (duplicate guard, every center) or registers a minimal one (zip 00000, sex unknown), decides new vs follow-up from the history, and books through the same path as the agenda (one live appointment per patient: an existing one is rescheduled, outcome "rescheduled").
-         * @description Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS. The patient is registered only after the time is checked.
+         * @description Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME | VOICE_BOOKING_INVALID_CONFIRMATION, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS | VOICE_BOOKING_PATIENT_CONFIRM (candidates). The patient is registered only after the time is checked. A dictated name the transcriber misheard is matched like a person would (spelling or Spanish sound): ONE near record on the caller's phone is that patient; TWO or more near ones answer 409 VOICE_BOOKING_PATIENT_CONFIRM with candidates [{patientId, name}] and NOTHING written: ask the caller which, then book again with confirmedPatientId (400 VOICE_BOOKING_INVALID_CONFIRMATION if it is not a record of that phone) or anotherPerson=true.
          */
         post: operations["VoiceBookingController_book[6]_v2"];
         delete?: never;
@@ -50952,7 +50952,7 @@ export interface paths {
         put?: never;
         /**
          * For the voice assistant: books a medical appointment. Finds the patient by phone + name (duplicate guard, every center) or registers a minimal one (zip 00000, sex unknown), decides new vs follow-up from the history, and books through the same path as the agenda (one live appointment per patient: an existing one is rescheduled, outcome "rescheduled").
-         * @description Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS. The patient is registered only after the time is checked.
+         * @description Answers 201 with outcome, the appointment (its REAL date and time), the patient id and whether it was created, and the previous appointment when rescheduled. Refusals: 400 VOICE_BOOKING_INVALID_PHONE | VOICE_BOOKING_INVALID_TIME | VOICE_BOOKING_INVALID_CONFIRMATION, 409 VOICE_BOOKING_SLOT_UNAVAILABLE (status + freeTimes) | VOICE_BOOKING_PATIENT_AMBIGUOUS | VOICE_BOOKING_PATIENT_CONFIRM (candidates). The patient is registered only after the time is checked. A dictated name the transcriber misheard is matched like a person would (spelling or Spanish sound): ONE near record on the caller's phone is that patient; TWO or more near ones answer 409 VOICE_BOOKING_PATIENT_CONFIRM with candidates [{patientId, name}] and NOTHING written: ask the caller which, then book again with confirmedPatientId (400 VOICE_BOOKING_INVALID_CONFIRMATION if it is not a record of that phone) or anotherPerson=true.
          */
         post: operations["VoiceBookingController_book[7]_v2"];
         delete?: never;
@@ -59571,7 +59571,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/mis-llamadas/hoy`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked); when false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. numberPending = an outbound call the switchboard reported without the number dialed: saliente, number null until its record arrives. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest. A call reaches these lists only once it ends.
+         *     ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked) and, with patientId, no call of theirs today, in progress or just ended has a number of the patient: that call is linked without asking. When false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. numberPending = an outbound call the switchboard reported without the number dialed: saliente, number null until its record arrives. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, newest first. A call reaches these lists only once it ends. colleagues = the calls of today with a number of the patient that someone else answered (answeredBy), newest first.
          */
         get: operations["BookingSourcesController_myCallsToday[0]_v1"];
         put?: never;
@@ -59594,7 +59594,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/my-calls/today`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked); when false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. numberPending = an outbound call the switchboard reported without the number dialed: saliente, number null until its record arrives. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest. A call reaches these lists only once it ends.
+         *     ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked) and, with patientId, no call of theirs today, in progress or just ended has a number of the patient: that call is linked without asking. When false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. numberPending = an outbound call the switchboard reported without the number dialed: saliente, number null until its record arrives. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, newest first. A call reaches these lists only once it ends. colleagues = the calls of today with a number of the patient that someone else answered (answeredBy), newest first.
          */
         get: operations["BookingSourcesController_myCallsToday[1]_v1"];
         put?: never;
@@ -59614,7 +59614,7 @@ export interface paths {
         };
         /**
          * Whether to ask which call a booking came from, the caller's call in progress, and their answered calls of today.
-         * @description ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked); when false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. numberPending = an outbound call the switchboard reported without the number dialed: saliente, number null until its record arrives. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest. A call reaches these lists only once it ends.
+         * @description ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked) and, with patientId, no call of theirs today, in progress or just ended has a number of the patient: that call is linked without asking. When false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. numberPending = an outbound call the switchboard reported without the number dialed: saliente, number null until its record arrives. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, newest first. A call reaches these lists only once it ends. colleagues = the calls of today with a number of the patient that someone else answered (answeredBy), newest first.
          */
         get: operations["BookingSourcesController_myCallsToday[2]_v2"];
         put?: never;
@@ -59634,7 +59634,7 @@ export interface paths {
         };
         /**
          * Whether to ask which call a booking came from, the caller's call in progress, and their answered calls of today.
-         * @description ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked); when false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. numberPending = an outbound call the switchboard reported without the number dialed: saliente, number null until its record arrives. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, the patient's numbers first (patientId), then newest. A call reaches these lists only once it ends.
+         * @description ask = the caller is a staff member holding callcenter.booking_source.write in some center (anyone who books, owner 22-dec; no staff function is checked) and, with patientId, no call of theirs today, in progress or just ended has a number of the patient: that call is linked without asking. When false the lists are empty and the FE shows nothing. current = the call they are on right now (live_calls, reported in the last 2 minutes; endedAt null), else the one they finished within bookingWindowMinutes whose record has not arrived yet (live_call_endings; endedAt set); no callId yet; null when neither. numberPending = an outbound call the switchboard reported without the number dialed: saliente, number null until its record arrives. lastReceived / lastMade = their latest answered inbound / outbound call that started today (call-center clock); today = all of them, newest first. A call reaches these lists only once it ends. colleagues = the calls of today with a number of the patient that someone else answered (answeredBy), newest first.
          */
         get: operations["BookingSourcesController_myCallsToday[3]_v2"];
         put?: never;
@@ -59665,7 +59665,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/origen-de-citas/{appointmentId}`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     One pick per appointment; a second one replaces the first. Then the links of the appointment's day are rebuilt. last_received names an inbound call, last_made an outbound one, other_today either; current goes with callId null and is tied to the call the caller was on once its record arrives. Responses: 404 the appointment does not exist or is in a center where the caller lacks the write key. 403 not the appointment's creator. 422 a reschedule, current or none with a call (or a call choice without one), current with no call in progress nor one of theirs ended within the booking window (no_current_call), a call that is not hers, not answered or not of the day the appointment was booked, or a call whose direction contradicts the choice (labelKey callcenter.booking_source.choice_direction). Returns the booking source.
+         *     One pick per appointment; a second one replaces the first. Then the links of the appointment's day are rebuilt. last_received names an inbound call, last_made an outbound one, other_today either; current goes with callId null and is tied to the call the caller was on once its record arrives; not_listed, also without a call, to their latest call answered before the booking and recorded after the answer; colleague names a call of `colleagues`. none takes a reason (whatsapp, in_person, other_day, colleague, other + reasonNote) and does not undo a link by the phone number: a call of theirs that day with a number of the patient is linked anyway. Responses: 404 the appointment does not exist or is in a center where the caller lacks the write key. 403 not the appointment's creator. 422 a reschedule, current, not_listed or none with a call (or a call choice without one), current with no call in progress nor one of theirs ended within the booking window (no_current_call), a reason without none (reason_mismatch), other without a note or a note without other (reason_note), a call that is not hers (colleague: not a colleague call with a number of the patient, colleague_call), not answered or not of the day the appointment was booked, or a call whose direction contradicts the choice (labelKey callcenter.booking_source.choice_direction). Returns the booking source.
          */
         put: operations["BookingSourcesController_setSource[0]_v1"];
         post?: never;
@@ -59695,7 +59695,7 @@ export interface paths {
          * @deprecated
          * @description **Deprecado.** Sigue funcionando y no se va a apagar sin avisar, pero lo nuevo va en `/api/v2/callcenter/booking-sources/{appointmentId}`, que devuelve lo mismo con los nombres en inglés.
          *
-         *     One pick per appointment; a second one replaces the first. Then the links of the appointment's day are rebuilt. last_received names an inbound call, last_made an outbound one, other_today either; current goes with callId null and is tied to the call the caller was on once its record arrives. Responses: 404 the appointment does not exist or is in a center where the caller lacks the write key. 403 not the appointment's creator. 422 a reschedule, current or none with a call (or a call choice without one), current with no call in progress nor one of theirs ended within the booking window (no_current_call), a call that is not hers, not answered or not of the day the appointment was booked, or a call whose direction contradicts the choice (labelKey callcenter.booking_source.choice_direction). Returns the booking source.
+         *     One pick per appointment; a second one replaces the first. Then the links of the appointment's day are rebuilt. last_received names an inbound call, last_made an outbound one, other_today either; current goes with callId null and is tied to the call the caller was on once its record arrives; not_listed, also without a call, to their latest call answered before the booking and recorded after the answer; colleague names a call of `colleagues`. none takes a reason (whatsapp, in_person, other_day, colleague, other + reasonNote) and does not undo a link by the phone number: a call of theirs that day with a number of the patient is linked anyway. Responses: 404 the appointment does not exist or is in a center where the caller lacks the write key. 403 not the appointment's creator. 422 a reschedule, current, not_listed or none with a call (or a call choice without one), current with no call in progress nor one of theirs ended within the booking window (no_current_call), a reason without none (reason_mismatch), other without a note or a note without other (reason_note), a call that is not hers (colleague: not a colleague call with a number of the patient, colleague_call), not answered or not of the day the appointment was booked, or a call whose direction contradicts the choice (labelKey callcenter.booking_source.choice_direction). Returns the booking source.
          */
         put: operations["BookingSourcesController_setSource[1]_v1"];
         post?: never;
@@ -59719,7 +59719,7 @@ export interface paths {
         get: operations["BookingSourcesController_getSource[2]_v2"];
         /**
          * The operator says which call an appointment she booked came from.
-         * @description One pick per appointment; a second one replaces the first. Then the links of the appointment's day are rebuilt. last_received names an inbound call, last_made an outbound one, other_today either; current goes with callId null and is tied to the call the caller was on once its record arrives. Responses: 404 the appointment does not exist or is in a center where the caller lacks the write key. 403 not the appointment's creator. 422 a reschedule, current or none with a call (or a call choice without one), current with no call in progress nor one of theirs ended within the booking window (no_current_call), a call that is not hers, not answered or not of the day the appointment was booked, or a call whose direction contradicts the choice (labelKey callcenter.booking_source.choice_direction). Returns the booking source.
+         * @description One pick per appointment; a second one replaces the first. Then the links of the appointment's day are rebuilt. last_received names an inbound call, last_made an outbound one, other_today either; current goes with callId null and is tied to the call the caller was on once its record arrives; not_listed, also without a call, to their latest call answered before the booking and recorded after the answer; colleague names a call of `colleagues`. none takes a reason (whatsapp, in_person, other_day, colleague, other + reasonNote) and does not undo a link by the phone number: a call of theirs that day with a number of the patient is linked anyway. Responses: 404 the appointment does not exist or is in a center where the caller lacks the write key. 403 not the appointment's creator. 422 a reschedule, current, not_listed or none with a call (or a call choice without one), current with no call in progress nor one of theirs ended within the booking window (no_current_call), a reason without none (reason_mismatch), other without a note or a note without other (reason_note), a call that is not hers (colleague: not a colleague call with a number of the patient, colleague_call), not answered or not of the day the appointment was booked, or a call whose direction contradicts the choice (labelKey callcenter.booking_source.choice_direction). Returns the booking source.
          */
         put: operations["BookingSourcesController_setSource[2]_v2"];
         post?: never;
@@ -59743,7 +59743,7 @@ export interface paths {
         get: operations["BookingSourcesController_getSource[3]_v2"];
         /**
          * The operator says which call an appointment she booked came from.
-         * @description One pick per appointment; a second one replaces the first. Then the links of the appointment's day are rebuilt. last_received names an inbound call, last_made an outbound one, other_today either; current goes with callId null and is tied to the call the caller was on once its record arrives. Responses: 404 the appointment does not exist or is in a center where the caller lacks the write key. 403 not the appointment's creator. 422 a reschedule, current or none with a call (or a call choice without one), current with no call in progress nor one of theirs ended within the booking window (no_current_call), a call that is not hers, not answered or not of the day the appointment was booked, or a call whose direction contradicts the choice (labelKey callcenter.booking_source.choice_direction). Returns the booking source.
+         * @description One pick per appointment; a second one replaces the first. Then the links of the appointment's day are rebuilt. last_received names an inbound call, last_made an outbound one, other_today either; current goes with callId null and is tied to the call the caller was on once its record arrives; not_listed, also without a call, to their latest call answered before the booking and recorded after the answer; colleague names a call of `colleagues`. none takes a reason (whatsapp, in_person, other_day, colleague, other + reasonNote) and does not undo a link by the phone number: a call of theirs that day with a number of the patient is linked anyway. Responses: 404 the appointment does not exist or is in a center where the caller lacks the write key. 403 not the appointment's creator. 422 a reschedule, current, not_listed or none with a call (or a call choice without one), current with no call in progress nor one of theirs ended within the booking window (no_current_call), a reason without none (reason_mismatch), other without a note or a note without other (reason_note), a call that is not hers (colleague: not a colleague call with a number of the patient, colleague_call), not answered or not of the day the appointment was booked, or a call whose direction contradicts the choice (labelKey callcenter.booking_source.choice_direction). Returns the booking source.
          */
         put: operations["BookingSourcesController_setSource[3]_v2"];
         post?: never;
@@ -89606,7 +89606,7 @@ export interface components {
              *     vecina de otra como un RENAME (casi tiró `staff.active`), y esta convive con la que sustituye.
              * @enum {string}
              */
-            context: "general" | "consulta";
+            context: "consulta" | "general";
             /** @description See docs/specs/factura-adicional-de-consulta.md and visit-invoice.ts. */
             isAdditional: boolean;
             id: string;
@@ -89765,7 +89765,7 @@ export interface components {
             actorId: string | null;
             actorIdRef?: Record<string, never>;
             /** @enum {string} */
-            status: "cancelada" | "pendiente" | "rechazada" | "anulada" | "aplicada";
+            status: "pendiente" | "cancelada" | "rechazada" | "anulada" | "aplicada";
             resolvedByStaffId: string | null;
             /** Format: date-time */
             resolvedAt: string | null;
@@ -89920,7 +89920,7 @@ export interface components {
              *     vecina de otra como un RENAME (casi tiró `staff.active`), y esta convive con la que sustituye.
              * @enum {string}
              */
-            context: "general" | "consulta";
+            context: "consulta" | "general";
             /** @description See docs/specs/factura-adicional-de-consulta.md and visit-invoice.ts. */
             isAdditional: boolean;
             /**
@@ -90636,9 +90636,9 @@ export interface components {
             slug: string;
             labelKey: string;
             /** @enum {string} */
-            type: "readonly" | "numero" | "texto" | "select" | "calculado";
+            type: "texto" | "select" | "readonly" | "numero" | "calculado";
             /** @enum {string} */
-            role: "cantidad" | "accion" | "producto" | "subtotal" | "descuento" | "impuesto" | "precio" | "tarifa" | "multiplicador" | "informativo";
+            role: "accion" | "cantidad" | "producto" | "subtotal" | "descuento" | "impuesto" | "precio" | "tarifa" | "multiplicador" | "informativo";
             /**
              * @description Solo para `rol = multiplicador`: ¿este multiplicador cuenta VISITAS?
              *
@@ -90847,7 +90847,7 @@ export interface components {
             entityId: string;
             action: string;
             /** @enum {string} */
-            actorKind: "system" | "user" | "api-key";
+            actorKind: "user" | "api-key" | "system";
             actorStaffId: string | null;
             actorStaffRef?: Record<string, never>;
             actorProfileId: string | null;
@@ -92049,7 +92049,7 @@ export interface components {
             slug: string;
             labelKey: string;
             /** @enum {string} */
-            type: "fecha" | "hora" | "badge" | "accion" | "texto" | "select" | "toggle" | "derivado" | "medicion";
+            type: "texto" | "select" | "toggle" | "hora" | "fecha" | "badge" | "accion" | "derivado" | "medicion";
             binding: string;
             editable: boolean;
             permissionSlug: string | null;
@@ -93037,7 +93037,7 @@ export interface components {
             technicalName: string | null;
             referenceCost: number | null;
             /** @enum {string} */
-            type: "base" | "unico" | "compuesto" | "servicio";
+            type: "servicio" | "compuesto" | "base" | "unico";
             isInventoryItem: boolean;
             /** @enum {string} */
             deductionMode: "a_la_venta" | "a_la_entrega" | "no_descarga";
@@ -93455,7 +93455,7 @@ export interface components {
             supplierPresentationId: string | null;
             presentacionProveedorIdRef?: Record<string, never>;
             /** @enum {string} */
-            status: "activo" | "vencido" | "recall" | "bloqueado";
+            status: "activo" | "bloqueado" | "vencido" | "recall";
             id: string;
             clinicId: string | null;
             /** Format: date-time */
@@ -94000,7 +94000,7 @@ export interface components {
             destinationWarehouseId: string;
             almacenDestinoIdRef?: Record<string, never>;
             /** @enum {string} */
-            status: "cancelada" | "pendiente" | "recibida" | "recibida_parcial" | "rechazada" | "en_observacion";
+            status: "pendiente" | "cancelada" | "recibida" | "recibida_parcial" | "rechazada" | "en_observacion";
             requiresReceipt: boolean;
             reason: string | null;
             createdBy: string | null;
@@ -94383,9 +94383,9 @@ export interface components {
             legacyOrigin: string | null;
             sheetSlotId: string | null;
             /** @enum {string} */
-            bookingStatus: "booked" | "confirmed" | "arrived" | "cancelled" | "no_show" | "rescheduled";
+            bookingStatus: "booked" | "rescheduled" | "cancelled" | "confirmed" | "arrived" | "no_show";
             /** @enum {string|null} */
-            careStatus: "waiting" | "triage" | "in_consultation" | "done" | "not_served" | "called" | "in_therapy" | null;
+            careStatus: "done" | "called" | "waiting" | "triage" | "in_consultation" | "not_served" | "in_therapy" | null;
             visitId: string | null;
             visitIdRef?: Record<string, never>;
             confirmedByStaffId: string | null;
@@ -94532,6 +94532,13 @@ export interface components {
             name: string;
             /** @description What the caller said the visit is for (saved as the appointment notes). */
             notes?: string;
+            /**
+             * Format: uuid
+             * @description After a 409 VOICE_BOOKING_PATIENT_CONFIRM: the patientId of the candidate the caller said they are. Must be a record of the caller's phone (else 400 VOICE_BOOKING_INVALID_CONFIRMATION).
+             */
+            confirmedPatientId?: string;
+            /** @description After a 409 VOICE_BOOKING_PATIENT_CONFIRM: true when the caller is none of the candidates, so a new patient is registered (with who shares the phone). */
+            anotherPerson?: boolean;
         };
         VoiceRescheduleDto: {
             /** @description The center to work in: at most ONE (two or more are a 400). Without it, the session center (a center API key is pinned to its own). */
@@ -95170,7 +95177,7 @@ export interface components {
             number: string | null;
             extension: string | null;
             /** @enum {string} */
-            status: "done" | "pending" | "failed" | "taken";
+            status: "pending" | "failed" | "done" | "taken";
             error: string | null;
             result: Record<string, never> | null;
             requestedBy: string | null;
@@ -95271,7 +95278,7 @@ export interface components {
             appointmentId: string;
             appointment?: Record<string, never>;
             /** @enum {string} */
-            link: "phone" | "assistant" | "operator" | "picked";
+            link: "phone" | "operator" | "assistant" | "picked";
             id: string;
             /** Format: date-time */
             createdAt: string;
@@ -95451,14 +95458,21 @@ export interface components {
         BookingSourceDto: {
             /**
              * Format: uuid
-             * @description The call the appointment came from (one of yours, answered, of the day it was booked); null with choice current (the call you are on: it has no id yet) or none.
+             * @description The call the appointment came from (answered, of the day it was booked; one of yours, or with choice colleague one a colleague took); null with choice current (the call you are on: it has no id yet), not_listed or none.
              */
             callId: string | null;
             /**
-             * @description last_received | last_made | other_today | current (the call you are on now; tied to it once it ends) | none (the appointment came from no call).
+             * @description last_received | last_made | other_today | current (the call you are on now; tied to it once it ends) | colleague (one of `colleagues`) | not_listed (a call whose record has not arrived yet; tied when it does) | none (the appointment came from no call).
              * @enum {string}
              */
-            choice: "last_received" | "last_made" | "other_today" | "current" | "none";
+            choice: "last_received" | "last_made" | "other_today" | "current" | "colleague" | "not_listed" | "none";
+            /**
+             * @description Only with choice none: how the appointment was made. other_day = they called on another day; colleague = another person took the call; other needs reasonNote.
+             * @enum {string|null}
+             */
+            reason?: "whatsapp" | "in_person" | "other_day" | "colleague" | "other" | null;
+            /** @description The reason in words, only and always with reason other. */
+            reasonNote?: string | null;
         };
         CreateSwitchboardDto: {
             /** @description Switchboard key, the same as calls.pbx (e.g. ucm-bayamon). */
@@ -95548,7 +95562,7 @@ export interface components {
             kind: "line_forward" | "line_ring_group" | "ring_group_seconds" | "office_hours" | "holiday_add" | "holiday_remove" | "restore_line" | "line_ring_seconds";
             params: Record<string, never>;
             /** @enum {string} */
-            status: "done" | "pending" | "failed" | "taken";
+            status: "pending" | "failed" | "done" | "taken";
             before: Record<string, never> | null;
             after: Record<string, never> | null;
             error: string | null;
@@ -96015,7 +96029,7 @@ export interface components {
             sessionId: string;
             sesionIdRef?: Record<string, never>;
             /** @enum {string} */
-            type: "no_show" | "called" | "presente" | "cancelada" | "en_terapia" | "asistido" | "datos" | "autopresente" | "creada" | "reparada" | "auto_revertida" | "corregida" | "campo_editado" | "reagendada" | "entrega_sin_saldo" | "entrega_sin_paquete" | "dosis_no_comprada" | "dosis_de_resto" | "resto_vencido" | "call_undone" | "reopened";
+            type: "called" | "no_show" | "presente" | "cancelada" | "en_terapia" | "asistido" | "datos" | "creada" | "autopresente" | "reparada" | "auto_revertida" | "corregida" | "campo_editado" | "reagendada" | "entrega_sin_saldo" | "entrega_sin_paquete" | "dosis_no_comprada" | "dosis_de_resto" | "resto_vencido" | "call_undone" | "reopened";
             actorId: string | null;
             actorIdRef?: Record<string, never>;
             reason: string | null;
@@ -96089,9 +96103,9 @@ export interface components {
             callcenterIdRef?: Record<string, never>;
             sheetSlotId: string | null;
             /** @enum {string} */
-            bookingStatus: "booked" | "confirmed" | "arrived" | "cancelled" | "no_show" | "rescheduled";
+            bookingStatus: "booked" | "rescheduled" | "cancelled" | "confirmed" | "arrived" | "no_show";
             /** @enum {string|null} */
-            careStatus: "waiting" | "triage" | "in_consultation" | "done" | "not_served" | "called" | "in_therapy" | null;
+            careStatus: "done" | "called" | "waiting" | "triage" | "in_consultation" | "not_served" | "in_therapy" | null;
             visitId: string | null;
             visitIdRef?: Record<string, never>;
             confirmedByStaffId: string | null;
@@ -98001,7 +98015,7 @@ export interface components {
             userId: string | null;
             usuarioIdRef?: Record<string, never>;
             /** @enum {string|null} */
-            division: "general" | "consulta" | "todas" | null;
+            division: "consulta" | "general" | "todas" | null;
             date: string;
             currencyId: string | null;
             monedaIdRef?: Record<string, never>;
@@ -98159,7 +98173,7 @@ export interface components {
             kind: "preview" | "final";
             region: Record<string, never> | null;
             /** @enum {string} */
-            status: "done" | "pending" | "failed" | "scanning";
+            status: "pending" | "failed" | "done" | "scanning";
             attempts: number;
             lastError: string | null;
             /** Format: date-time */
@@ -103474,14 +103488,16 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
-                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings. */
+                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings (see dates). */
                 from: string;
                 /** @description Last day (YYYY-MM-DD), included. At most 93 days for calls, 366 for bookings. */
                 to: string;
                 /** @description What one count is: a customer call, or an appointment booked. */
                 unit?: "calls" | "bookings";
-                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, clinic, doctor, appointmentType, visitType, status, patient. */
-                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "bookedBy" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
+                /** @description Only for unit=bookings: the day an appointment counts on: visit (where it ended after its reschedules) or created (when it was booked). */
+                dates?: "visit" | "created";
+                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient, callerType. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, callOf, clinic, doctor, appointmentType, visitType, status, patient. */
+                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "callerType" | "bookedBy" | "callOf" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
                 /** @description Only these directions: in, out, internal. Without it, in and out (an internal call is not a customer call; line=internal asks for them too). */
                 direction?: components["schemas"]["Object"][];
                 /** @description Only our lines: 10 digits, `unknown` or `internal`. */
@@ -103500,8 +103516,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate, operatorWithBooking, operatorBookings, operatorArrived. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "operatorWithBooking" | "operatorBookings" | "operatorArrived" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -103525,14 +103541,16 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
-                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings. */
+                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings (see dates). */
                 from: string;
                 /** @description Last day (YYYY-MM-DD), included. At most 93 days for calls, 366 for bookings. */
                 to: string;
                 /** @description What one count is: a customer call, or an appointment booked. */
                 unit?: "calls" | "bookings";
-                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, clinic, doctor, appointmentType, visitType, status, patient. */
-                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "bookedBy" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
+                /** @description Only for unit=bookings: the day an appointment counts on: visit (where it ended after its reschedules) or created (when it was booked). */
+                dates?: "visit" | "created";
+                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient, callerType. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, callOf, clinic, doctor, appointmentType, visitType, status, patient. */
+                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "callerType" | "bookedBy" | "callOf" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
                 /** @description Only these directions: in, out, internal. Without it, in and out (an internal call is not a customer call; line=internal asks for them too). */
                 direction?: components["schemas"]["Object"][];
                 /** @description Only our lines: 10 digits, `unknown` or `internal`. */
@@ -103551,8 +103569,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate, operatorWithBooking, operatorBookings, operatorArrived. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "operatorWithBooking" | "operatorBookings" | "operatorArrived" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -103576,14 +103594,16 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
-                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings. */
+                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings (see dates). */
                 from: string;
                 /** @description Last day (YYYY-MM-DD), included. At most 93 days for calls, 366 for bookings. */
                 to: string;
                 /** @description What one count is: a customer call, or an appointment booked. */
                 unit?: "calls" | "bookings";
-                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, clinic, doctor, appointmentType, visitType, status, patient. */
-                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "bookedBy" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
+                /** @description Only for unit=bookings: the day an appointment counts on: visit (where it ended after its reschedules) or created (when it was booked). */
+                dates?: "visit" | "created";
+                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient, callerType. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, callOf, clinic, doctor, appointmentType, visitType, status, patient. */
+                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "callerType" | "bookedBy" | "callOf" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
                 /** @description Only these directions: in, out, internal. Without it, in and out (an internal call is not a customer call; line=internal asks for them too). */
                 direction?: components["schemas"]["Object"][];
                 /** @description Only our lines: 10 digits, `unknown` or `internal`. */
@@ -103602,8 +103622,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate, operatorWithBooking, operatorBookings, operatorArrived. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "operatorWithBooking" | "operatorBookings" | "operatorArrived" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -103627,14 +103647,16 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
-                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings. */
+                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings (see dates). */
                 from: string;
                 /** @description Last day (YYYY-MM-DD), included. At most 93 days for calls, 366 for bookings. */
                 to: string;
                 /** @description What one count is: a customer call, or an appointment booked. */
                 unit?: "calls" | "bookings";
-                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, clinic, doctor, appointmentType, visitType, status, patient. */
-                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "bookedBy" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
+                /** @description Only for unit=bookings: the day an appointment counts on: visit (where it ended after its reschedules) or created (when it was booked). */
+                dates?: "visit" | "created";
+                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient, callerType. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, callOf, clinic, doctor, appointmentType, visitType, status, patient. */
+                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "callerType" | "bookedBy" | "callOf" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
                 /** @description Only these directions: in, out, internal. Without it, in and out (an internal call is not a customer call; line=internal asks for them too). */
                 direction?: components["schemas"]["Object"][];
                 /** @description Only our lines: 10 digits, `unknown` or `internal`. */
@@ -103653,8 +103675,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate, operatorWithBooking, operatorBookings, operatorArrived. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "operatorWithBooking" | "operatorBookings" | "operatorArrived" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -103678,14 +103700,16 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
-                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings. */
+                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings (see dates). */
                 from: string;
                 /** @description Last day (YYYY-MM-DD), included. At most 93 days for calls, 366 for bookings. */
                 to: string;
                 /** @description What one count is: a customer call, or an appointment booked. */
                 unit?: "calls" | "bookings";
-                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, clinic, doctor, appointmentType, visitType, status, patient. */
-                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "bookedBy" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
+                /** @description Only for unit=bookings: the day an appointment counts on: visit (where it ended after its reschedules) or created (when it was booked). */
+                dates?: "visit" | "created";
+                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient, callerType. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, callOf, clinic, doctor, appointmentType, visitType, status, patient. */
+                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "callerType" | "bookedBy" | "callOf" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
                 /** @description Only these directions: in, out, internal. Without it, in and out (an internal call is not a customer call; line=internal asks for them too). */
                 direction?: components["schemas"]["Object"][];
                 /** @description Only our lines: 10 digits, `unknown` or `internal`. */
@@ -103704,8 +103728,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate, operatorWithBooking, operatorBookings, operatorArrived. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "operatorWithBooking" | "operatorBookings" | "operatorArrived" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -103729,14 +103753,16 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
-                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings. */
+                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings (see dates). */
                 from: string;
                 /** @description Last day (YYYY-MM-DD), included. At most 93 days for calls, 366 for bookings. */
                 to: string;
                 /** @description What one count is: a customer call, or an appointment booked. */
                 unit?: "calls" | "bookings";
-                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, clinic, doctor, appointmentType, visitType, status, patient. */
-                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "bookedBy" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
+                /** @description Only for unit=bookings: the day an appointment counts on: visit (where it ended after its reschedules) or created (when it was booked). */
+                dates?: "visit" | "created";
+                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient, callerType. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, callOf, clinic, doctor, appointmentType, visitType, status, patient. */
+                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "callerType" | "bookedBy" | "callOf" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
                 /** @description Only these directions: in, out, internal. Without it, in and out (an internal call is not a customer call; line=internal asks for them too). */
                 direction?: components["schemas"]["Object"][];
                 /** @description Only our lines: 10 digits, `unknown` or `internal`. */
@@ -103755,8 +103781,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate, operatorWithBooking, operatorBookings, operatorArrived. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "operatorWithBooking" | "operatorBookings" | "operatorArrived" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -103780,14 +103806,16 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
-                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings. */
+                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings (see dates). */
                 from: string;
                 /** @description Last day (YYYY-MM-DD), included. At most 93 days for calls, 366 for bookings. */
                 to: string;
                 /** @description What one count is: a customer call, or an appointment booked. */
                 unit?: "calls" | "bookings";
-                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, clinic, doctor, appointmentType, visitType, status, patient. */
-                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "bookedBy" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
+                /** @description Only for unit=bookings: the day an appointment counts on: visit (where it ended after its reschedules) or created (when it was booked). */
+                dates?: "visit" | "created";
+                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient, callerType. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, callOf, clinic, doctor, appointmentType, visitType, status, patient. */
+                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "callerType" | "bookedBy" | "callOf" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
                 /** @description Only these directions: in, out, internal. Without it, in and out (an internal call is not a customer call; line=internal asks for them too). */
                 direction?: components["schemas"]["Object"][];
                 /** @description Only our lines: 10 digits, `unknown` or `internal`. */
@@ -103806,8 +103834,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate, operatorWithBooking, operatorBookings, operatorArrived. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "operatorWithBooking" | "operatorBookings" | "operatorArrived" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -103831,14 +103859,16 @@ export interface operations {
             query: {
                 /** @description Centros a los que acotar la lectura, separados por coma; sin él, todos donde se tiene el permiso. / Centers to narrow the read to; without it, every center where the caller holds the permission. */
                 centerIds?: string[];
-                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings. */
+                /** @description First day (YYYY-MM-DD), included: the day of the CALL for unit=calls, the day of the VISIT for unit=bookings (see dates). */
                 from: string;
                 /** @description Last day (YYYY-MM-DD), included. At most 93 days for calls, 366 for bookings. */
                 to: string;
                 /** @description What one count is: a customer call, or an appointment booked. */
                 unit?: "calls" | "bookings";
-                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, clinic, doctor, appointmentType, visitType, status, patient. */
-                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "bookedBy" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
+                /** @description Only for unit=bookings: the day an appointment counts on: visit (where it ended after its reschedules) or created (when it was booked). */
+                dates?: "visit" | "created";
+                /** @description 1 to 3 cuts, comma separated. calls: day, month, weekday, hour, direction, line, channel, handledBy, outcome, operator, link, patient, callerType. bookings: day, month, weekday, hour, direction, line, channel, handledBy, outcome, bookedBy, link, callOf, clinic, doctor, appointmentType, visitType, status, patient. */
+                by: ("day" | "month" | "weekday" | "hour" | "direction" | "line" | "channel" | "handledBy" | "outcome" | "operator" | "link" | "patient" | "callerType" | "bookedBy" | "callOf" | "clinic" | "doctor" | "appointmentType" | "visitType" | "status")[];
                 /** @description Only these directions: in, out, internal. Without it, in and out (an internal call is not a customer call; line=internal asks for them too). */
                 direction?: components["schemas"]["Object"][];
                 /** @description Only our lines: 10 digits, `unknown` or `internal`. */
@@ -103857,8 +103887,8 @@ export interface operations {
                 consultationOnly?: boolean;
                 /** @description Count only what a call-center operator booked on the call-center channel. */
                 operatorsOnly?: boolean;
-                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
-                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
+                /** @description Most first by this measure. calls: calls, answered, missed, recovered, unresolved, byAssistant, avgTalkSeconds, answerRate, resolvedRate, withBooking, bookings, arrived, attended, bookingRate, arrivalRate, operatorWithBooking, operatorBookings, operatorArrived. bookings: bookings, arrived, attended, noShows, cancelled, scheduled, unrecorded, patients, newPatients, newBookings, newArrived, newAttended. On a cut by person it needs callcenter.missed.assign. */
+                sort?: "calls" | "answered" | "missed" | "recovered" | "unresolved" | "byAssistant" | "avgTalkSeconds" | "answerRate" | "resolvedRate" | "withBooking" | "bookings" | "arrived" | "attended" | "bookingRate" | "arrivalRate" | "operatorWithBooking" | "operatorBookings" | "operatorArrived" | "noShows" | "cancelled" | "scheduled" | "unrecorded" | "patients" | "newPatients" | "newBookings" | "newArrived" | "newAttended";
                 /** @description Give each person a position (ties share it; null on the row of no known person). Only with by=operator or by=bookedBy alone, and callcenter.missed.assign. Bookings rank by attended first visits, attended, arrived, booked, unless sort says otherwise. */
                 rank?: boolean;
                 limit?: number;
@@ -183908,7 +183938,7 @@ export interface operations {
     "BookingSourcesController_myCallsToday[0]_v1": {
         parameters: {
             query?: {
-                /** @description The patient just booked: calls whose number is one of their phones come first (isPatientNumber). */
+                /** @description The patient just booked: a call of yours today with one of their numbers means nothing to ask; the calls colleagues took from them are listed. */
                 patientId?: string;
             };
             header?: never;
@@ -183930,7 +183960,7 @@ export interface operations {
     "BookingSourcesController_myCallsToday[1]_v1": {
         parameters: {
             query?: {
-                /** @description The patient just booked: calls whose number is one of their phones come first (isPatientNumber). */
+                /** @description The patient just booked: a call of yours today with one of their numbers means nothing to ask; the calls colleagues took from them are listed. */
                 patientId?: string;
             };
             header?: never;
@@ -183952,7 +183982,7 @@ export interface operations {
     "BookingSourcesController_myCallsToday[2]_v2": {
         parameters: {
             query?: {
-                /** @description The patient just booked: calls whose number is one of their phones come first (isPatientNumber). */
+                /** @description The patient just booked: a call of yours today with one of their numbers means nothing to ask; the calls colleagues took from them are listed. */
                 patientId?: string;
             };
             header?: never;
@@ -183974,7 +184004,7 @@ export interface operations {
     "BookingSourcesController_myCallsToday[3]_v2": {
         parameters: {
             query?: {
-                /** @description The patient just booked: calls whose number is one of their phones come first (isPatientNumber). */
+                /** @description The patient just booked: a call of yours today with one of their numbers means nothing to ask; the calls colleagues took from them are listed. */
                 patientId?: string;
             };
             header?: never;

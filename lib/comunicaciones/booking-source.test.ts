@@ -3,16 +3,18 @@ import assert from "node:assert/strict";
 
 import type { BookingResult } from "../agenda/booking/booking-result.ts";
 import {
+  NOT_LISTED,
   bookingSourceTargets,
-  callRowValue,
-  isJustEndedCall,
-  numberPendingShown,
-  otherTodayOpen,
-  pickBody,
-  pickFromValue,
-  saveBookingSource,
+  firstRows,
+  minutesAgo,
   noCallsToday,
-  sourceOptions,
+  noneBody,
+  numberPendingShown,
+  numberToAdd,
+  phonesWith,
+  pickBody,
+  saveBookingSource,
+  sourceRows,
   type BookingSourceBody,
   type CurrentCall,
   type MyCall,
@@ -84,14 +86,6 @@ test("bookingSourceTargets: a medical item without id is skipped; several medica
   assert.deepEqual(bookingSourceTargets(r), ["a1", "a2"]);
 });
 
-test("isJustEndedCall: a live call (endedAt null) is not just-ended", () => {
-  assert.equal(isJustEndedCall(live), false);
-});
-
-test("isJustEndedCall: a call with an endedAt timestamp is just-ended", () => {
-  assert.equal(isJustEndedCall({ ...live, endedAt: "2026-12-28T15:05:00Z" }), true);
-});
-
 test("numberPendingShown: an outbound call with no number yet and numberPending reads as pending (cmr-be #999)", () => {
   const outbound: CurrentCall = { ...live, number: null, direction: "saliente", numberPending: true };
   assert.equal(numberPendingShown(outbound), true);
@@ -108,37 +102,6 @@ test("numberPendingShown: a known number is never read as pending, flag or not",
 
 test("bookingSourceTargets: without a patient id there is nothing to ask", () => {
   assert.deepEqual(bookingSourceTargets(result({ patient: { name: "X" } })), []);
-});
-
-test("sourceOptions: without lastMade that option is hidden", () => {
-  assert.deepEqual(sourceOptions(calls({ lastMade: null })), {
-    current: false,
-    lastReceived: true,
-    lastMade: false,
-    otherToday: true,
-  });
-});
-
-test("sourceOptions: no calls today hides «Otra llamada de hoy»", () => {
-  assert.deepEqual(sourceOptions(calls({ lastReceived: null, lastMade: null, today: [] })), {
-    current: false,
-    lastReceived: false,
-    lastMade: false,
-    otherToday: false,
-  });
-});
-
-test("pickBody: each option maps to its choice and call", () => {
-  const c = calls();
-  assert.deepEqual(pickBody({ choice: "last_received" }, c), { callId: "in1", choice: "last_received" });
-  assert.deepEqual(pickBody({ choice: "last_made" }, c), { callId: "out1", choice: "last_made" });
-  assert.deepEqual(pickBody({ choice: "other_today", callId: "in0" }, c), { callId: "in0", choice: "other_today" });
-  assert.deepEqual(pickBody({ choice: "none" }, c), { callId: null, choice: "none" });
-});
-
-test("pickBody: a pick pointing at a call that is not listed gives null", () => {
-  assert.equal(pickBody({ choice: "last_made" }, calls({ lastMade: null })), null);
-  assert.equal(pickBody({ choice: "other_today", callId: "nope" }, calls()), null);
 });
 
 test("saveBookingSource: «No salió» sends {callId: null, choice: none} once per medical appointment", async () => {
@@ -183,49 +146,109 @@ test("saveBookingSource: a second 409 is thrown, not retried forever", async () 
   assert.equal(n, 2);
 });
 
-test("pickFromValue: nothing chosen, or «Otra» open with no call yet, is no pick (Guardar stays off)", () => {
-  assert.equal(pickFromValue(null), null);
-  assert.equal(pickFromValue(""), null);
-  assert.equal(pickFromValue("other_today"), null);
-  assert.equal(pickFromValue("call:"), null);
-});
-
-test("pickFromValue: options and call rows", () => {
-  assert.deepEqual(pickFromValue("last_received"), { choice: "last_received" });
-  assert.deepEqual(pickFromValue("last_made"), { choice: "last_made" });
-  assert.deepEqual(pickFromValue("none"), { choice: "none" });
-  assert.deepEqual(pickFromValue(callRowValue("in0")), { choice: "other_today", callId: "in0" });
-});
-
-test("otherTodayOpen: open on «Otra» and on any of its rows, closed otherwise", () => {
-  assert.equal(otherTodayOpen("other_today"), true);
-  assert.equal(otherTodayOpen(callRowValue("in0")), true);
-  assert.equal(otherTodayOpen("none"), false);
-  assert.equal(otherTodayOpen(null), false);
-});
-
-test("noCallsToday: true only when there is no last received, no last made and no call today", () => {
-  assert.equal(noCallsToday(calls({ lastReceived: null, lastMade: null, today: [] })), true);
-  assert.equal(noCallsToday(calls({ lastMade: null, today: [] })), false);
-  assert.equal(noCallsToday(calls({ lastReceived: null, today: [] })), false);
-  assert.equal(noCallsToday(calls({ lastReceived: null, lastMade: null })), false);
-});
-
-test("sourceOptions: «La llamada en curso» only while a call is in progress", () => {
-  assert.equal(sourceOptions(calls()).current, false);
-  assert.equal(sourceOptions(calls({ current: live })).current, true);
-});
-
-test("pickBody: current goes without a call id; it needs a call in progress", () => {
-  assert.deepEqual(pickBody({ choice: "current" }, calls({ current: live })), { callId: null, choice: "current" });
-  assert.equal(pickBody({ choice: "current" }, calls()), null);
-});
-
-test("pickFromValue: current", () => {
-  assert.deepEqual(pickFromValue("current"), { choice: "current" });
+test("noCallsToday: true only with no call of mine today and none of a colleague with the patient", () => {
+  const none = { lastReceived: null, lastMade: null, today: [] };
+  assert.equal(noCallsToday(calls(none)), true);
+  assert.equal(noCallsToday(calls()), false);
+  assert.equal(noCallsToday(calls({ ...none, colleagues: [ofAna] })), false);
 });
 
 test("noCallsToday: a call in progress counts, so the question is asked", () => {
   assert.equal(noCallsToday(calls({ current: live, lastReceived: null, lastMade: null, today: [] })), false);
 });
 
+// The window: one list (cmr-be docs/specs/booking-call-picker.md §5).
+const at = (hhmm: string) => `2026-12-30T${hhmm}:00.000Z`;
+const mine = (callId: string, hhmm: string, over: Partial<MyCall> = {}): MyCall => ({
+  callId,
+  number: `+1787555${callId.padStart(4, "0")}`,
+  direction: "entrante",
+  answeredAt: at(hhmm),
+  isPatientNumber: false,
+  ...over,
+});
+const many = ["9", "8", "7", "6", "5", "4", "3"].map((id) => mine(id, `1${id}:00`));
+const ofAna = { ...mine("2", "12:00", { isPatientNumber: true }), answeredBy: "Ana" };
+
+test("sourceRows: the call in progress on top, then mine and my colleagues' by time, newest first", () => {
+  const rows = sourceRows(calls({ current: live, today: [mine("3", "13:00"), mine("1", "11:00")], colleagues: [ofAna] }));
+  assert.deepEqual(rows.map((r) => [r.value, r.kind, r.live, r.answeredBy]), [
+    ["current", "current", true, null],
+    ["call:3", "mine", false, null],
+    ["call:2", "colleague", false, "Ana"],
+    ["call:1", "mine", false, null],
+  ]);
+});
+
+test("sourceRows: a call just ended shows when it ended, not «en curso»", () => {
+  const [row] = sourceRows(calls({ current: { ...live, endedAt: at("15:05") }, today: [] }));
+  assert.equal(row.live, false);
+  assert.equal(row.at, at("15:05"));
+});
+
+test("sourceRows: an answer without `colleagues` (older API) still lists my calls", () => {
+  assert.equal(sourceRows(calls({ today: [mine("1", "11:00")] })).length, 1);
+});
+
+test("firstRows: the five newest", () => {
+  assert.deepEqual(firstRows(sourceRows(calls({ today: many }))).map((r) => r.callId), ["9", "8", "7", "6", "5"]);
+});
+
+test("firstRows: the patient's call is always among them, in its place", () => {
+  const rows = firstRows(sourceRows(calls({ today: many, colleagues: [ofAna] })));
+  assert.deepEqual(rows.map((r) => r.callId), ["9", "8", "7", "6", "2"]);
+});
+
+test("firstRows: more than five of the patient all show", () => {
+  const theirs = many.map((c) => ({ ...c, isPatientNumber: true }));
+  assert.equal(firstRows(sourceRows(calls({ today: theirs }))).length, 7);
+});
+
+test("minutesAgo: under an hour in minutes, then the time of day; never negative", () => {
+  const now = Date.parse(at("15:00"));
+  assert.equal(minutesAgo(at("14:57"), now), 3);
+  assert.equal(minutesAgo(at("14:01"), now), 59);
+  assert.equal(minutesAgo(at("14:00"), now), null);
+  assert.equal(minutesAgo(at("15:01"), now), 0);
+});
+
+test("pickBody: each line maps to its choice and call", () => {
+  const c = calls({ current: live, colleagues: [ofAna] });
+  assert.deepEqual(pickBody("current", c), { callId: null, choice: "current" });
+  assert.deepEqual(pickBody("call:in1", c), { callId: "in1", choice: "last_received" });
+  assert.deepEqual(pickBody("call:out1", c), { callId: "out1", choice: "last_made" });
+  assert.deepEqual(pickBody("call:in0", c), { callId: "in0", choice: "other_today" });
+  assert.deepEqual(pickBody("call:2", c), { callId: "2", choice: "colleague" });
+  assert.deepEqual(pickBody(NOT_LISTED, c), { callId: null, choice: "not_listed" });
+});
+
+test("pickBody: nothing chosen, or a line that is not listed, saves nothing", () => {
+  assert.equal(pickBody(null, calls()), null);
+  assert.equal(pickBody("current", calls()), null);
+  assert.equal(pickBody("call:nope", calls()), null);
+});
+
+test("noneBody: a reason is needed, and «Otro» needs its text", () => {
+  assert.equal(noneBody(null, ""), null);
+  assert.deepEqual(noneBody("whatsapp", "left over"), { callId: null, choice: "none", reason: "whatsapp" });
+  assert.equal(noneBody("other", "  "), null);
+  assert.deepEqual(noneBody("other", " e-mail "), { callId: null, choice: "none", reason: "other", reasonNote: "e-mail" });
+});
+
+test("numberToAdd: only a known number that is not the patient's", () => {
+  const [unknown] = sourceRows(calls({ today: [mine("1", "11:00")] }));
+  assert.equal(numberToAdd(unknown), "+17875550001");
+  assert.equal(numberToAdd({ ...unknown, isPatientNumber: true }), null);
+  assert.equal(numberToAdd({ ...unknown, number: null }), null);
+  assert.equal(numberToAdd(null), null);
+});
+
+test("phonesWith: adds the number last and leaves the others and the primary as they are", () => {
+  const home = { id: "x", number: "+17875551111", label: "home" as const, whatsapp: true, primary: true };
+  assert.deepEqual(phonesWith([home], "+17875552222"), [
+    { number: "+17875551111", label: "home", whatsapp: true, primary: true },
+    { number: "+17875552222", label: null, whatsapp: false, primary: false },
+  ]);
+  assert.equal(phonesWith([home], "+17875551111"), null);
+  assert.equal(phonesWith([], "+17875552222")?.[0].primary, true);
+});

@@ -12,8 +12,8 @@ import { BookingSourceDialog } from "./booking-source-dialog";
 // The app-wide booking success dialog (spec §1): mounted once in the shell, so it outlives the form
 // that booked (CitaModal and the service form unmount on save) and no screen wires it by hand.
 //
-// Chained BEFORE it (owner, 23-dec): «¿De qué llamada salió esta cita?» (docs/specs/call-analytics-handoff-fe.md).
-// On a new booking the BE is asked first whether to ask (`ask`); if so the question opens and the result
+// Chained BEFORE it (owner, 23-dec): «¿De qué llamada salió esta cita?» (cmr-be docs/specs/booking-call-picker.md).
+// On a new booking the BE is asked first whether to ask (`ask`; false when it already knows the call); if so the question opens and the result
 // dialog follows when it closes (saved or dismissed). Otherwise, on a failed read, or when the read takes
 // longer than ASK_WAIT_MS, the result shows straight away with no question: the BE then guesses the
 // source, so nothing is lost and the result is never held up for long.
@@ -29,7 +29,7 @@ type BookingResultValue = { show: (result: BookingResult) => void };
 type SourceQuestion = {
   calls: MyCallsToday;
   appointmentIds: string[];
-  patientName: string;
+  patient: { id: string; name: string };
   centerId?: string;
 };
 
@@ -38,13 +38,14 @@ const BookingResultContext = React.createContext<BookingResultValue | null>(null
 /** The question for a booking, or null (nothing to ask, not asked, failed, or too slow). Never rejects. */
 function sourceQuestion(r: BookingResult): Promise<SourceQuestion | null> {
   const ids = bookingSourceTargets(r);
-  if (ids.length === 0 || !r.patient.id) return Promise.resolve(null);
+  const { id: patientId, name } = r.patient;
+  if (ids.length === 0 || !patientId) return Promise.resolve(null);
   const centerId = r.center.id;
-  const read = getMyCallsToday(r.patient.id).then(
+  const read = getMyCallsToday(patientId).then(
     (calls) => {
       if (!calls.ask) return null;
       if (noCallsToday(calls)) return null;
-      return { calls, appointmentIds: ids, patientName: r.patient.name, centerId };
+      return { calls, appointmentIds: ids, patient: { id: patientId, name }, centerId };
     },
     () => null,
   );
@@ -90,7 +91,7 @@ export function BookingResultProvider({ children }: { children: React.ReactNode 
         <BookingSourceDialog
           calls={question.calls}
           appointmentIds={question.appointmentIds}
-          patientName={question.patientName}
+          patient={question.patient}
           centerId={question.centerId}
           onClose={closeQuestion}
         />
