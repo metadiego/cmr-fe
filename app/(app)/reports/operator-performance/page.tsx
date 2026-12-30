@@ -85,18 +85,19 @@ export default function OperatorPerformancePage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead className="border-b text-[13px] font-semibold text-foreground">
+                      {/* Every block has its title on the first line and its column names on the second. */}
                       <tr>
-                        <Head rowSpan={2} className="sticky left-0 bg-card pl-5 text-left">{t("col.operator")}</Head>
-                        <Head rowSpan={2} group className="whitespace-normal">{t("group.inbound")}</Head>
+                        <Head className="sticky left-0 bg-card" />
+                        <Head group>{t("group.inbound")}</Head>
                         <Head colSpan={3} group className="text-center">{t("group.newCallers")}</Head>
                         <Head colSpan={3} group className="text-center">{t("group.followUps")}</Head>
                         <Head colSpan={4} group className="text-center">{t("group.outbound")}</Head>
-                        <Head rowSpan={2} group className="whitespace-normal">{t("col.appointments")}</Head>
-                        <Head rowSpan={2} className="pr-5">{t("col.arrived")}</Head>
+                        <Head colSpan={2} group className="text-center">{t("group.appointments")}</Head>
                       </tr>
-                      <tr className="text-xs text-muted-foreground">
-                        {["calls", "booked", "rate", "calls", "booked", "rate", "made", "answered", "booked", "rate"].map((c, i) => (
-                          <Head key={i} group={c === "calls" || c === "made"} className="pt-0 font-medium">{t(`col.${c}`)}</Head>
+                      <tr className="text-xs font-medium text-muted-foreground">
+                        <Head className="sticky left-0 bg-card pt-0 pl-5 text-left">{t("col.operator")}</Head>
+                        {COLUMNS.map(([col, first], i) => (
+                          <Head key={i} group={first} className="pt-0 last:pr-5">{t(`col.${col}`)}</Head>
                         ))}
                       </tr>
                     </thead>
@@ -129,6 +130,15 @@ export default function OperatorPerformancePage() {
     </PageContainer>
   );
 }
+
+/** The second header line, in the order of `Counts`; `true` = the first column of a block. */
+const COLUMNS: [col: string, first?: true][] = [
+  ["taken", true],
+  ["calls", true], ["booked"], ["rate"],
+  ["calls", true], ["booked"], ["rate"],
+  ["made", true], ["answered"], ["booked"], ["rate"],
+  ["created", true], ["arrived"],
+];
 
 /** `group` = the first column of a block, set apart by a hairline. */
 function Head({ group, className, ...props }: React.ComponentProps<"th"> & { group?: boolean }) {

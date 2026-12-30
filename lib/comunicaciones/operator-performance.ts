@@ -87,12 +87,11 @@ export function performanceCsv({ people, total }: OperatorPerformance, t: (key: 
   return [
     [
       t("col.operator"),
-      ...group("inbound", ["answered"]),
+      ...group("inbound", ["taken"]),
       ...group("newCallers", ["calls", "booked", "rate"]),
       ...group("followUps", ["calls", "booked", "rate"]),
       ...group("outbound", ["made", "answered", "booked", "rate"]),
-      t("col.appointments"),
-      t("col.arrived"),
+      ...group("appointments", ["created", "arrived"]),
     ],
     ...people.map((p) => [p.name ?? t("unknownPerson"), ...cells(p)]),
     ...(total ? [[t("total"), ...cells(total)]] : []),

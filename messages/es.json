@@ -135,10 +135,11 @@
       "unknownPerson": "Sin persona conocida",
       "total": "Total",
       "group": {
-        "inbound": "Entrantes atendidas",
+        "inbound": "Entrantes",
         "newCallers": "Entrantes nuevas",
         "followUps": "Entrantes de seguimiento",
-        "outbound": "Salientes"
+        "outbound": "Salientes",
+        "appointments": "Citas"
       },
       "col": {
         "operator": "Operadora",
@@ -147,7 +148,8 @@
         "made": "Hechas",
         "booked": "Con cita",
         "rate": "%",
-        "appointments": "Citas creadas",
+        "taken": "Atendidas",
+        "created": "Creadas",
         "arrived": "Llegaron"
       },
       "note": "Nueva: el número no es de nadie atendido antes en la clínica. Las citas cuentan en el día de la llamada. Una llamada transferida cuenta para cada persona que la contestó, y su cita solo para quien la creó. No incluye las llamadas que Marypili atendió sola."
