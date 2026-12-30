@@ -28,6 +28,11 @@ export default function OperatorPerformancePage() {
   const [kind, setKind] = React.useState<CallcenterRangeKind>("thisMonth");
   const [custom, setCustom] = React.useState(() => quickRange("thisMonth", new Date()));
   const { from, to } = resolveRange(kind, custom.from, custom.to, new Date());
+  const pickDates = (nextFrom: string, nextTo: string) => {
+    if (!nextFrom || !nextTo) return; // an emptied field asks for nothing
+    setCustom({ from: nextFrom, to: nextTo });
+    setKind("custom");
+  };
   const reportRef = React.useRef<HTMLDivElement>(null);
 
   const { state } = useResource(
@@ -62,15 +67,12 @@ export default function OperatorPerformancePage() {
       />
       <CallcenterRangePicker
         kind={kind}
-        customFrom={custom.from}
-        customTo={custom.to}
-        onPick={(next) => {
-          // The calendar opens on the range already on screen.
-          if (next === "custom" && kind !== "custom") setCustom({ from, to });
-          setKind(next);
-        }}
-        onCustomFrom={(v) => setCustom((c) => ({ ...c, from: v }))}
-        onCustomTo={(v) => setCustom((c) => ({ ...c, to: v }))}
+        customFrom={from}
+        customTo={to}
+        datesAlwaysVisible
+        onPick={setKind}
+        onCustomFrom={(v) => pickDates(v, to < v ? v : to)}
+        onCustomTo={(v) => pickDates(from > v ? v : from, v)}
       />
 
       {state.kind === "loading" && <LoadingPanel rows={6} />}
@@ -89,15 +91,15 @@ export default function OperatorPerformancePage() {
                       <tr>
                         <Head className="sticky left-0 bg-card" />
                         <Head group>{t("group.inbound")}</Head>
-                        <Head colSpan={3} group className="text-center">{t("group.newCallers")}</Head>
-                        <Head colSpan={3} group className="text-center">{t("group.followUps")}</Head>
-                        <Head colSpan={4} group className="text-center">{t("group.outbound")}</Head>
+                        <Head colSpan={4} group className="text-center">{t("group.newCallers")}</Head>
+                        <Head colSpan={4} group className="text-center">{t("group.followUps")}</Head>
+                        <Head colSpan={5} group className="text-center">{t("group.outbound")}</Head>
                         <Head colSpan={2} group className="text-center">{t("group.appointments")}</Head>
                       </tr>
                       <tr className="text-xs font-medium text-muted-foreground">
                         <Head className="sticky left-0 bg-card pt-0 pl-5 text-left">{t("col.operator")}</Head>
                         {COLUMNS.map(([col, first], i) => (
-                          <Head key={i} group={first} className="pt-0 last:pr-5">{t(`col.${col}`)}</Head>
+                          <Head key={i} group={first} className="pt-0 last:pr-4">{t(`col.${col}`)}</Head>
                         ))}
                       </tr>
                     </thead>
@@ -134,22 +136,22 @@ export default function OperatorPerformancePage() {
 /** The second header line, in the order of `Counts`; `true` = the first column of a block. */
 const COLUMNS: [col: string, first?: true][] = [
   ["taken", true],
-  ["calls", true], ["booked"], ["rate"],
-  ["calls", true], ["booked"], ["rate"],
-  ["made", true], ["answered"], ["booked"], ["rate"],
+  ["calls", true], ["booked"], ["rate"], ["arrived"],
+  ["calls", true], ["booked"], ["rate"], ["arrived"],
+  ["made", true], ["answered"], ["booked"], ["rate"], ["arrived"],
   ["created", true], ["arrived"],
 ];
 
 /** `group` = the first column of a block, set apart by a hairline. */
 function Head({ group, className, ...props }: React.ComponentProps<"th"> & { group?: boolean }) {
   return (
-    <th className={cn("px-2 py-2.5 text-right align-bottom font-[inherit] whitespace-nowrap", group && "border-l", className)} {...props} />
+    <th className={cn("px-1.5 py-2.5 text-right align-bottom font-[inherit] whitespace-nowrap", group && "border-l", className)} {...props} />
   );
 }
 
 function Num({ group, muted, children }: { group?: boolean; muted?: boolean; children: React.ReactNode }) {
   return (
-    <td className={cn("px-2 py-3 text-right tabular-nums last:pr-5", group && "border-l", muted && "text-muted-foreground")}>{children}</td>
+    <td className={cn("px-1.5 py-3 text-right tabular-nums last:pr-4", group && "border-l", muted && "text-muted-foreground")}>{children}</td>
   );
 }
 
@@ -158,6 +160,7 @@ function Counts({ counts: c }: { counts: PerformanceCounts }) {
     <>
       <Num>{g.booked}</Num>
       <Num muted>{formatRatePercent(g.rate)}</Num>
+      <Num>{g.arrived}</Num>
     </>
   );
   return (

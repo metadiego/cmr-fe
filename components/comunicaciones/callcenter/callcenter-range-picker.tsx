@@ -19,6 +19,7 @@ export function CallcenterRangePicker({
   onPick,
   onCustomFrom,
   onCustomTo,
+  datesAlwaysVisible = false,
   className,
 }: {
   kind: CallcenterRangeKind;
@@ -27,6 +28,8 @@ export function CallcenterRangePicker({
   onPick: (kind: CallcenterRangeKind) => void;
   onCustomFrom: (v: string) => void;
   onCustomTo: (v: string) => void;
+  /** Both dates stay on screen and take the place of the "custom" button: changing one is picking a range. */
+  datesAlwaysVisible?: boolean;
   /** Default is `w-full` (its own standalone row, as every existing caller uses it) — the supervision
    *  dashboard's compact filter bar (handoff-perdidas-supervision-pantalla-completa.md) passes
    *  `w-auto` so it shrinks to its own content instead of claiming the whole row and pushing every
@@ -42,12 +45,14 @@ export function CallcenterRangePicker({
             {t(`range.${k}`)}
           </Button>
         ))}
-        <Button type="button" size="sm" variant={kind === "custom" ? "default" : "outline"} onClick={() => onPick("custom")}>
-          {t("range.custom")}
-        </Button>
+        {!datesAlwaysVisible && (
+          <Button type="button" size="sm" variant={kind === "custom" ? "default" : "outline"} onClick={() => onPick("custom")}>
+            {t("range.custom")}
+          </Button>
+        )}
       </div>
-      {kind === "custom" && (
-        <div className="flex items-center gap-2">
+      {(datesAlwaysVisible || kind === "custom") && (
+        <div className="flex flex-wrap items-center gap-2">
           <DatePicker value={customFrom} onChange={onCustomFrom} className="h-9 w-[150px]" />
           <span className="text-sm text-muted-foreground">{t("rangeTo")}</span>
           <DatePicker value={customTo} min={customFrom} onChange={onCustomTo} className="h-9 w-[150px]" />
