@@ -1,13 +1,18 @@
 "use client";
 
+import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import type { CallsPageStats } from "@/lib/comunicaciones/calls-page-stats";
+import type { CallsPageFilters, MissedVerdict } from "@/lib/api/calls-report";
 import { formatMinSec } from "@/lib/comunicaciones/callcenter-dashboard";
+import { missedVerdictBadgeVariant } from "@/lib/comunicaciones/missed-verdict";
 import { Panel, StatGrid, Stat, RecordTable, Th, Td } from "@/components/kit/panel";
 import { Tooltip } from "@/components/ui/tooltip";
+import { Badge } from "@/components/ui/badge";
 import { CallcenterOutcomeCard } from "./callcenter-outcome-card";
 import { CallcenterLineCard } from "./callcenter-line-card";
+import { CallcenterMissedCallsSheet } from "./callcenter-missed-calls-sheet";
 
 // A rate is `null` below `minCallsForRate` calls (cmr-be #891 §2): "—" with a tooltip explaining why,
 // never a misleading 0%/100% off a handful of calls.
@@ -27,10 +32,11 @@ function AnswerRate({ rate, minCallsForRate }: { rate: number | null; minCallsFo
 // visual block and never summed into the customer KPIs — a customer call counts once across its whole
 // journey (line → Marypili → person). No charting library exists in this app (confirmed before
 // building) — the hourly chart is plain divs scaled against the busiest hour, not a canvas/SVG lib.
-export function CallcenterStatsSection({ stats }: { stats: CallsPageStats }) {
+export function CallcenterStatsSection({ stats, filters }: { stats: CallsPageStats; filters: CallsPageFilters }) {
   const t = useTranslations("callcenter");
   const { inbound, outbound, internal, assistantHandled, lines, internalLine, byHour, byOutcome, people, minCallsForRate } = stats;
   const maxHour = Math.max(1, ...byHour.map((h) => h.total));
+  const [missedSheet, setMissedSheet] = React.useState<{ open: boolean; verdict: MissedVerdict | null }>({ open: false, verdict: null });
 
   return (
     <div className="space-y-4">
@@ -56,11 +62,27 @@ export function CallcenterStatsSection({ stats }: { stats: CallsPageStats }) {
         <Stat
           label={t("kpiMissed")}
           value={
-            <Tooltip content={t("kpiMissedTooltip")}>
-              <span>{inbound.unresolved}</span>
-            </Tooltip>
+            <button type="button" className="hover:underline" onClick={() => setMissedSheet({ open: true, verdict: null })}>
+              <Tooltip content={t("kpiMissedTooltip")}>
+                <span>{inbound.unresolved}</span>
+              </Tooltip>
+            </button>
           }
-          hint={inbound.recovered > 0 ? t("kpiMissedHint", { count: inbound.recovered }) : undefined}
+          hint={
+            inbound.verdicts.some((v) => v.calls > 0) ? (
+              <div className="flex flex-wrap gap-1">
+                {inbound.verdicts
+                  .filter((v) => v.calls > 0)
+                  .map((v) => (
+                    <button key={v.verdict} type="button" onClick={() => setMissedSheet({ open: true, verdict: v.verdict as MissedVerdict })}>
+                      <Badge variant={missedVerdictBadgeVariant(v.verdict)}>
+                        {t(`missedVerdict.${v.verdict}`)} {v.calls}
+                      </Badge>
+                    </button>
+                  ))}
+              </div>
+            ) : undefined
+          }
           tone={inbound.unresolved > 0 ? "danger" : undefined}
         />
         <Stat label={t("kpiAvgTalk")} value={formatMinSec(inbound.avgTalkSeconds)} />
@@ -134,6 +156,13 @@ export function CallcenterStatsSection({ stats }: { stats: CallsPageStats }) {
         )}
         {people.length > 0 && <p className="border-t px-5 py-3 text-xs text-muted-foreground">{t("operatorNote")}</p>}
       </Panel>
+
+      <CallcenterMissedCallsSheet
+        open={missedSheet.open}
+        onOpenChange={(v) => setMissedSheet((s) => ({ ...s, open: v }))}
+        filters={filters}
+        initialVerdict={missedSheet.verdict}
+      />
     </div>
   );
 }
