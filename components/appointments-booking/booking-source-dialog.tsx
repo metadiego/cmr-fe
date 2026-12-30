@@ -64,15 +64,13 @@ function CallRow({ row, now }: { row: SourceRow; now: number }) {
   ];
   return (
     <Choice value={row.value}>
-      <span className="font-medium tabular-nums">
+      <span className="min-w-28 font-medium tabular-nums">
         {formatPhone(row.number) ?? t(row.numberPending ? "numberPending" : "hiddenNumber")}
       </span>
-      <span className="text-muted-foreground">{t(row.direction === "entrante" ? "inbound" : "outbound")}</span>
+      <span className="min-w-14 text-muted-foreground">{t(row.direction === "entrante" ? "inbound" : "outbound")}</span>
       {when && <span className="text-muted-foreground tabular-nums">{when}</span>}
       {tags.length > 0 && (
-        <Badge variant="outline" className="ml-auto">
-          {tags.join(" · ")}
-        </Badge>
+        <Badge variant="outline">{tags.join(" · ")}</Badge>
       )}
     </Choice>
   );

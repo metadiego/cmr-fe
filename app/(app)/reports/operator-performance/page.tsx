@@ -106,7 +106,7 @@ export default function OperatorPerformancePage() {
                       <tr className="text-xs font-medium text-muted-foreground">
                         <Head className="sticky left-0 bg-card pt-0 pl-5 text-left">{t("col.operator")}</Head>
                         {COLUMNS.map(([col, first], i) => (
-                          <Head key={i} group={first} className="pt-0 last:pr-4">{t(`col.${col}`)}</Head>
+                          <Head key={i} group={first} className={cn("pt-0 last:pr-4", col === "withoutCall" && "w-px whitespace-normal")}>{t(`col.${col}`)}</Head>
                         ))}
                       </tr>
                     </thead>
