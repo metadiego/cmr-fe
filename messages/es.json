@@ -4206,6 +4206,9 @@
     "refund": "Reembolso"
   },
   "facturacion": {
+    "grupo": {
+      "sin_clasificar": "Sin asignar"
+    },
     "title": "Facturar consulta",
     "back": "Volver",
     "patient": "Paciente",

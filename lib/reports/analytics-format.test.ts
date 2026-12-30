@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import { formatDimensionValue, dimensionLabel } from "./analytics-format.ts";
 
@@ -70,3 +71,12 @@ test("formatDimensionValue: a billing group shows its translation, or its key ma
 test("formatDimensionValue: weekday arrives as its ISO number with the name in the label", () => {
   assert.equal(formatDimensionValue("weekday", "1", "Monday", fakeFormat, fakeT), "Lunes");
 });
+
+// The BE names the row of sales without a billing group `facturacion.grupo.sin_clasificar`. Without a
+// text for it, sales by group printed the raw slug («Sin Clasificar») while this report says «Sin asignar».
+for (const locale of ["es", "en"]) {
+  test(`${locale}: sales without a billing group read the same in both sales reports`, () => {
+    const messages = JSON.parse(readFileSync(new URL(`../../messages/${locale}.json`, import.meta.url), "utf8"));
+    assert.equal(messages.facturacion.grupo?.sin_clasificar, messages.reports.analytics.none);
+  });
+}
