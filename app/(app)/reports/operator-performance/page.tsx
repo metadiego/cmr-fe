@@ -40,7 +40,7 @@ export default function OperatorPerformancePage() {
     [from, to, ready, canSee],
   );
   const report = React.useMemo(
-    () => (state.kind === "ok" && state.data ? operatorPerformance(state.data.byOperator, state.data.whole, canRank) : null),
+    () => (state.kind === "ok" && state.data ? operatorPerformance(state.data.byOperator, state.data.whole, state.data.bookings, canRank) : null),
     [state, canRank],
   );
 
@@ -92,7 +92,7 @@ export default function OperatorPerformancePage() {
                     <colgroup span={4} className="bg-muted" />
                     <colgroup span={4} />
                     <colgroup span={5} className="bg-muted" />
-                    <colgroup span={2} className="bg-primary/8" />
+                    <colgroup span={3} className="bg-primary/8" />
                     <thead className="border-b text-[13px] font-semibold text-foreground">
                       {/* Every block has its title on the first line and its column names on the second. */}
                       <tr>
@@ -101,12 +101,12 @@ export default function OperatorPerformancePage() {
                         <Block span={4} title={t("group.newCallers")} hint={t("hint.newCallers")} />
                         <Block span={4} title={t("group.followUps")} hint={t("hint.followUps")} />
                         <Block span={5} title={t("group.outbound")} hint={t("hint.outbound")} />
-                        <Block span={2} title={t("group.appointments")} hint={t("hint.appointments")} />
+                        <Block span={3} title={t("group.appointments")} hint={t("hint.appointments")} />
                       </tr>
                       <tr className="text-xs font-medium text-muted-foreground">
                         <Head className="sticky left-0 bg-card pt-0 pl-5 text-left">{t("col.operator")}</Head>
                         {COLUMNS.map(([col, first], i) => (
-                          <Head key={i} group={first} className="pt-0 last:pr-4">{t(`col.${col}`)}</Head>
+                          <Head key={i} group={first} className={cn("pt-0 last:pr-4", col === "withoutCall" && "w-px whitespace-normal")}>{t(`col.${col}`)}</Head>
                         ))}
                       </tr>
                     </thead>
@@ -131,7 +131,7 @@ export default function OperatorPerformancePage() {
                   </table>
                 </div>
                 <dl className="grid gap-x-8 gap-y-2 border-t px-5 py-4 text-xs text-muted-foreground md:grid-cols-2">
-                  {["new", "appointments", "rate", "transferred", "assistant"].map((k) => (
+                  {["new", "appointments", "rate", "withoutCall", "transferred", "assistant"].map((k) => (
                     <div key={k}>
                       <dt className="inline font-medium text-foreground">{t(`notes.${k}.term`)}: </dt>
                       <dd className="inline">{t(`notes.${k}.text`)}</dd>
@@ -153,7 +153,7 @@ const COLUMNS: [col: string, first?: true][] = [
   ["calls", true], ["appointments"], ["rate"], ["arrived"],
   ["calls", true], ["appointments"], ["rate"], ["arrived"],
   ["made", true], ["answered"], ["appointments"], ["rate"], ["arrived"],
-  ["created", true], ["arrived"],
+  ["created", true], ["withoutCall"], ["arrived"],
 ];
 
 /** `group` = the first column of a block, set apart by a hairline. */
@@ -205,6 +205,7 @@ function Counts({ counts: c }: { counts: PerformanceCounts }) {
       <Num value={c.outbound.answered} />
       {results(c.outbound)}
       <Num group strong value={c.appointments} />
+      <Num value={c.withoutCall} />
       <Num strong value={c.arrived} />
     </>
   );

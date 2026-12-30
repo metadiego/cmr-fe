@@ -58,6 +58,9 @@ export type BookingMeasures = {
   newAttended: number;
 };
 
+/** The measures the operator performance report reads of the appointments themselves. */
+export type BookingOriginMeasures = Pick<BookingMeasures, "bookings" | "arrived">;
+
 export type CallsPageFilters = { from: string; to: string; pbx?: string; line?: string; handledBy?: string };
 
 export type CallsPageReports = {
@@ -116,16 +119,29 @@ export function getConsultationsByOperator(q: {
 /**
  * Customer calls by operator, and the same calls without that cut for the total. `callerType` = `new` when
  * nobody with that number had been seen at the clinic before the day of the call, else `follow_up`. The calls
- * the voice assistant took alone are nobody's performance: left out.
+ * the voice assistant took alone are nobody's performance: left out. `bookings` = the appointments each person
+ * created in the range, by whose call they came from (`callOf`: `own` / `colleague` / `assistant` / `none`).
  */
 export async function getOperatorPerformanceReports(range: { from: string; to: string }): Promise<{
   byOperator: CallsReport<OperatorCallMeasures>;
   whole: CallsReport<OperatorCallMeasures>;
+  bookings: CallsReport<BookingOriginMeasures>;
 }> {
   const read = (by: string) => {
     const sp = new URLSearchParams({ ...range, by, handledBy: "human,assistant_then_human,nobody", limit: ALL_ROWS });
     return apiFetch<CallsReport<OperatorCallMeasures>>(`/statistics/calls?${sp.toString()}`, {}, null);
   };
-  const [byOperator, whole] = await Promise.all([read("operator,direction,callerType"), read("direction,callerType")]);
-  return { byOperator, whole };
+  const created = new URLSearchParams({
+    ...range,
+    unit: "bookings",
+    dates: "created",
+    by: "bookedBy,callOf",
+    limit: ALL_ROWS,
+  });
+  const [byOperator, whole, bookings] = await Promise.all([
+    read("operator,direction,callerType"),
+    read("direction,callerType"),
+    apiFetch<CallsReport<BookingOriginMeasures>>(`/statistics/calls?${created.toString()}`, {}, null),
+  ]);
+  return { byOperator, whole, bookings };
 }
