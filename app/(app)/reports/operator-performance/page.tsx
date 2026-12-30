@@ -86,15 +86,22 @@ export default function OperatorPerformancePage() {
               <>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
+                    {/* A soft band behind every other block; the appointments, the result, in the brand tint. */}
+                    <colgroup />
+                    <colgroup />
+                    <colgroup span={4} className="bg-muted" />
+                    <colgroup span={4} />
+                    <colgroup span={5} className="bg-muted" />
+                    <colgroup span={2} className="bg-primary/8" />
                     <thead className="border-b text-[13px] font-semibold text-foreground">
                       {/* Every block has its title on the first line and its column names on the second. */}
                       <tr>
                         <Head className="sticky left-0 bg-card" />
-                        <Head group>{t("group.inbound")}</Head>
-                        <Head colSpan={4} group className="text-center">{t("group.newCallers")}</Head>
-                        <Head colSpan={4} group className="text-center">{t("group.followUps")}</Head>
-                        <Head colSpan={5} group className="text-center">{t("group.outbound")}</Head>
-                        <Head colSpan={2} group className="text-center">{t("group.appointments")}</Head>
+                        <Block span={1} title={t("group.inbound")} />
+                        <Block span={4} title={t("group.newCallers")} hint={t("hint.newCallers")} />
+                        <Block span={4} title={t("group.followUps")} hint={t("hint.followUps")} />
+                        <Block span={5} title={t("group.outbound")} hint={t("hint.outbound")} />
+                        <Block span={2} title={t("group.appointments")} hint={t("hint.appointments")} />
                       </tr>
                       <tr className="text-xs font-medium text-muted-foreground">
                         <Head className="sticky left-0 bg-card pt-0 pl-5 text-left">{t("col.operator")}</Head>
@@ -105,9 +112,9 @@ export default function OperatorPerformancePage() {
                     </thead>
                     <tbody className="divide-y divide-border/70">
                       {report.people.map((p) => (
-                        <tr key={p.staffId ?? "unknown"}>
-                          <td className="sticky left-0 bg-card py-3 pr-1.5 pl-5 whitespace-nowrap">
-                            {p.name ?? <span className="text-muted-foreground">{t("unknownPerson")}</span>}
+                        <tr key={p.staffId ?? "unknown"} className="group/row hover:bg-accent/60">
+                          <td className="sticky left-0 bg-card py-3 pr-1.5 pl-5 font-medium whitespace-nowrap group-hover/row:bg-accent">
+                            {p.name ?? <span className="font-normal text-muted-foreground">{t("unknownPerson")}</span>}
                           </td>
                           <Counts counts={p} />
                         </tr>
@@ -123,7 +130,14 @@ export default function OperatorPerformancePage() {
                     )}
                   </table>
                 </div>
-                <p className="border-t px-5 py-3 text-xs text-muted-foreground">{t("note")}</p>
+                <dl className="grid gap-x-8 gap-y-2 border-t px-5 py-4 text-xs text-muted-foreground md:grid-cols-2">
+                  {["new", "appointments", "rate", "transferred", "assistant"].map((k) => (
+                    <div key={k}>
+                      <dt className="inline font-medium text-foreground">{t(`notes.${k}.term`)}: </dt>
+                      <dd className="inline">{t(`notes.${k}.text`)}</dd>
+                    </div>
+                  ))}
+                </dl>
               </>
             )}
           </Panel>
@@ -149,32 +163,49 @@ function Head({ group, className, ...props }: React.ComponentProps<"th"> & { gro
   );
 }
 
-function Num({ group, muted, children }: { group?: boolean; muted?: boolean; children: React.ReactNode }) {
+/** A block's title and, under it, what it counts in a few words. */
+function Block({ span, title, hint }: { span: number; title: string; hint?: string }) {
   return (
-    <td className={cn("px-1.5 py-3 text-right tabular-nums last:pr-4", group && "border-l", muted && "text-muted-foreground")}>{children}</td>
+    <Head colSpan={span} group className={cn("align-top", span > 1 && "text-center")}>
+      {title}
+      {hint && <span className="block text-[11px] font-normal text-muted-foreground">{hint}</span>}
+    </Head>
   );
 }
 
+/** A zero is there but steps back, so the numbers that say something stand out. */
+function Num({ group, strong, value }: { group?: boolean; strong?: boolean; value: number }) {
+  return (
+    <td className={cn("px-1.5 py-3 text-right tabular-nums last:pr-4", group && "border-l", strong && "font-semibold", value === 0 && "text-muted-foreground")}>
+      {value}
+    </td>
+  );
+}
+
+function Rate({ rate }: { rate: number | null }) {
+  return <td className={cn("px-1.5 py-3 text-right tabular-nums", !rate && "text-muted-foreground")}>{formatRatePercent(rate)}</td>;
+}
+
 function Counts({ counts: c }: { counts: PerformanceCounts }) {
-  const booked = (g: Conversion) => (
+  const results = (g: Conversion) => (
     <>
-      <Num>{g.appointments}</Num>
-      <Num muted>{formatRatePercent(g.rate)}</Num>
-      <Num>{g.arrived}</Num>
+      <Num value={g.appointments} />
+      <Rate rate={g.rate} />
+      <Num value={g.arrived} />
     </>
   );
   return (
     <>
-      <Num group>{c.inboundAnswered}</Num>
-      <Num group>{c.newCallers.answered}</Num>
-      {booked(c.newCallers)}
-      <Num group>{c.followUps.answered}</Num>
-      {booked(c.followUps)}
-      <Num group>{c.outbound.calls}</Num>
-      <Num>{c.outbound.answered}</Num>
-      {booked(c.outbound)}
-      <Num group>{c.appointments}</Num>
-      <Num>{c.arrived}</Num>
+      <Num group value={c.inboundAnswered} />
+      <Num group value={c.newCallers.answered} />
+      {results(c.newCallers)}
+      <Num group value={c.followUps.answered} />
+      {results(c.followUps)}
+      <Num group value={c.outbound.calls} />
+      <Num value={c.outbound.answered} />
+      {results(c.outbound)}
+      <Num group strong value={c.appointments} />
+      <Num strong value={c.arrived} />
     </>
   );
 }

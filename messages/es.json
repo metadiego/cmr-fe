@@ -152,7 +152,34 @@
         "created": "Creadas",
         "arrived": "Llegaron"
       },
-      "note": "Nueva: el número no es de nadie atendido antes en la clínica. Las citas cuentan en el día de la llamada. Una llamada puede crear más de una cita; el % es de llamadas con al menos una. Una llamada transferida cuenta para cada persona que la contestó, y su cita solo para quien la creó. No incluye las llamadas que Marypili atendió sola."
+      "hint": {
+        "newCallers": "Su número no estaba en la clínica",
+        "followUps": "Ya atendidos en la clínica",
+        "outbound": "Llamadas que hizo la operadora",
+        "appointments": "Los tres grupos"
+      },
+      "notes": {
+        "new": {
+          "term": "Nueva",
+          "text": "el número no es de nadie atendido antes en la clínica."
+        },
+        "appointments": {
+          "term": "Citas",
+          "text": "se cuentan en el día de la llamada, y una llamada puede crear más de una."
+        },
+        "rate": {
+          "term": "% con cita",
+          "text": "de las llamadas contestadas, cuántas terminaron con al menos una cita. «—» si son muy pocas llamadas."
+        },
+        "transferred": {
+          "term": "Transferidas",
+          "text": "la llamada cuenta para cada persona que la contestó; la cita, solo para quien la creó."
+        },
+        "assistant": {
+          "term": "Marypili",
+          "text": "no se incluyen las llamadas que atendió sola."
+        }
+      }
     },
     "returnRate": {
       "title": "Tasa de retorno",

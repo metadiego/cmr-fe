@@ -152,7 +152,34 @@
         "created": "Created",
         "arrived": "Arrived"
       },
-      "note": "New: the number belongs to nobody seen at the clinic before. Appointments count on the day of the call. One call can create more than one; the % is of calls with at least one. A transferred call counts for each person who answered it, and its appointment only for who created it. Calls Marypili handled alone are not included."
+      "hint": {
+        "newCallers": "Number not seen at the clinic",
+        "followUps": "Already seen at the clinic",
+        "outbound": "Calls the operator made",
+        "appointments": "All three groups"
+      },
+      "notes": {
+        "new": {
+          "term": "New",
+          "text": "the number belongs to nobody seen at the clinic before."
+        },
+        "appointments": {
+          "term": "Appointments",
+          "text": "counted on the day of the call, and one call can create more than one."
+        },
+        "rate": {
+          "term": "% booked",
+          "text": "of the answered calls, how many ended with at least one appointment. “—” when there are too few calls."
+        },
+        "transferred": {
+          "term": "Transferred",
+          "text": "the call counts for each person who answered it; the appointment, only for who created it."
+        },
+        "assistant": {
+          "term": "Marypili",
+          "text": "calls she handled alone are not included."
+        }
+      }
     },
     "returnRate": {
       "title": "Return rate",
