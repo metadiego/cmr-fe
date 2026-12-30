@@ -190,11 +190,11 @@ export function phonesWith(
 }
 
 /**
- * No call to point at (none in progress, none of mine today, none of a colleague with the patient): the question is not shown
+ * No call of theirs today (none in progress, none answered), whatever calls a colleague took: the question is not shown
  * (owner, 23-dec), and nothing is saved, so the BE's own guess decides.
  */
 export function noCallsToday(calls: MyCallsToday): boolean {
-  return !calls.current && calls.today.length === 0 && !calls.colleagues?.length;
+  return !calls.current && calls.today.length === 0;
 }
 
 /** The request body for a chosen line, or null while nothing (that is still listed) is chosen. */

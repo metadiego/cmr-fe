@@ -158,6 +158,7 @@ export function BookingSourceDialog({
   // Radix radios are buttons and swallow Enter (WAI-ARIA), so the shell's Enter-to-submit never sees
   // it: arrows choose, Enter saves once the choice is complete.
   const enterSaves = (e: React.KeyboardEvent) => {
+    if ((e.target as HTMLElement).getAttribute("role") !== "radio") return; // «Ver más» keeps its own Enter
     if (e.key !== "Enter" || e.repeat || !body || submitting) return;
     e.preventDefault();
     void submit();

@@ -146,11 +146,11 @@ test("saveBookingSource: a second 409 is thrown, not retried forever", async () 
   assert.equal(n, 2);
 });
 
-test("noCallsToday: true only with no call of mine today and none of a colleague with the patient", () => {
+test("noCallsToday: true with no call of mine today, even if a colleague spoke with the patient", () => {
   const none = { lastReceived: null, lastMade: null, today: [] };
   assert.equal(noCallsToday(calls(none)), true);
   assert.equal(noCallsToday(calls()), false);
-  assert.equal(noCallsToday(calls({ ...none, colleagues: [ofAna] })), false);
+  assert.equal(noCallsToday(calls({ ...none, colleagues: [ofAna] })), true);
 });
 
 test("noCallsToday: a call in progress counts, so the question is asked", () => {
