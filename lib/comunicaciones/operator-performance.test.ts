@@ -42,13 +42,21 @@ test("one row per operator: new, follow-up, outbound, and the appointments of al
       staffId: "a",
       name: "Ana",
       inboundAnswered: 210,
-      newCallers: { answered: 60, booked: 31, rate: 51.7, arrived: 20 },
-      followUps: { answered: 150, booked: 72, rate: 48, arrived: 50 },
-      outbound: { calls: 95, answered: 70, booked: 24, rate: 34.3, arrived: 8 },
+      newCallers: { answered: 60, appointments: 33, rate: 51.7, arrived: 20 },
+      followUps: { answered: 150, appointments: 72, rate: 48, arrived: 50 },
+      outbound: { calls: 95, answered: 70, appointments: 24, rate: 34.3, arrived: 8 },
       appointments: 129,
       arrived: 78,
     },
   ]);
+});
+
+test("the appointments of the three blocks add up to the appointments created", () => {
+  // Two people booked in one call: 1 call with an appointment, 2 appointments. The rate stays one of calls.
+  const { people } = operatorPerformance(report([["a", "in", "new", 20, 20, 1, 2], ["a", "out", "new", 20, 20, 3, 4]]), TOTAL, true);
+  const [p] = people;
+  assert.equal(p.newCallers.appointments + p.followUps.appointments + p.outbound.appointments, p.appointments);
+  assert.equal(p.newCallers.rate, 5);
 });
 
 test("no percentage out of too few calls", () => {

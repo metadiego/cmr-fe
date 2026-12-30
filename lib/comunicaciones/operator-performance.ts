@@ -3,15 +3,15 @@ import type { CallsReport, CallsReportRow, OperatorCallMeasures } from "../api/c
 // The operator performance report (cmr-be docs/specs/operator-performance-report.md): one row per phone
 // operator, folded from `statistics/calls` cut by operator × direction × callerType. Pure.
 
-/** Calls answered, how many of them this person turned into an appointment, that share in %, and how many
- *  of the appointments they created arrived. */
-export type Conversion = { answered: number; booked: number; rate: number | null; arrived: number };
+/** Calls answered, the appointments this person created in them (one call can book two people), the % of the
+ *  calls that got at least one, and how many of the appointments arrived. */
+export type Conversion = { answered: number; appointments: number; rate: number | null; arrived: number };
 export type PerformanceCounts = {
   inboundAnswered: number;
   newCallers: Conversion;
   followUps: Conversion;
   outbound: Conversion & { calls: number };
-  /** Appointments created from all of those calls: one call can book two people. */
+  /** Appointments created: the sum of the three blocks. */
   appointments: number;
   arrived: number;
 };
@@ -26,7 +26,7 @@ function conversion(rows: readonly Row[], minCallsForRate: number): Conversion {
   const booked = rows.reduce((s, r) => s + r.operatorWithBooking, 0);
   return {
     answered,
-    booked,
+    appointments: rows.reduce((s, r) => s + r.operatorBookings, 0),
     rate: answered > 0 && answered >= minCallsForRate ? Math.round((booked / answered) * 1000) / 10 : null,
     arrived: rows.reduce((s, r) => s + r.operatorArrived, 0),
   };
@@ -74,10 +74,10 @@ export function operatorPerformance(
 /** The counts in on-screen order, a rate as its number or empty. */
 const cells = (c: PerformanceCounts): (string | number)[] => [
   c.inboundAnswered,
-  ...[c.newCallers, c.followUps].flatMap((g) => [g.answered, g.booked, g.rate ?? "", g.arrived]),
+  ...[c.newCallers, c.followUps].flatMap((g) => [g.answered, g.appointments, g.rate ?? "", g.arrived]),
   c.outbound.calls,
   c.outbound.answered,
-  c.outbound.booked,
+  c.outbound.appointments,
   c.outbound.rate ?? "",
   c.outbound.arrived,
   c.appointments,
@@ -91,9 +91,9 @@ export function performanceCsv({ people, total }: OperatorPerformance, t: (key: 
     [
       t("col.operator"),
       ...group("inbound", ["taken"]),
-      ...group("newCallers", ["calls", "booked", "rate", "arrived"]),
-      ...group("followUps", ["calls", "booked", "rate", "arrived"]),
-      ...group("outbound", ["made", "answered", "booked", "rate", "arrived"]),
+      ...group("newCallers", ["calls", "appointments", "rate", "arrived"]),
+      ...group("followUps", ["calls", "appointments", "rate", "arrived"]),
+      ...group("outbound", ["made", "answered", "appointments", "rate", "arrived"]),
       ...group("appointments", ["created", "arrived"]),
     ],
     ...people.map((p) => [p.name ?? t("unknownPerson"), ...cells(p)]),

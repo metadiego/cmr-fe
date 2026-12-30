@@ -146,13 +146,13 @@
         "calls": "Llamadas",
         "answered": "Contestadas",
         "made": "Hechas",
-        "booked": "Con cita",
-        "rate": "%",
+        "appointments": "Citas",
+        "rate": "% con cita",
         "taken": "Atendidas",
         "created": "Creadas",
         "arrived": "Llegaron"
       },
-      "note": "Nueva: el número no es de nadie atendido antes en la clínica. Las citas cuentan en el día de la llamada. Una llamada transferida cuenta para cada persona que la contestó, y su cita solo para quien la creó. No incluye las llamadas que Marypili atendió sola."
+      "note": "Nueva: el número no es de nadie atendido antes en la clínica. Las citas cuentan en el día de la llamada. Una llamada puede crear más de una cita; el % es de llamadas con al menos una. Una llamada transferida cuenta para cada persona que la contestó, y su cita solo para quien la creó. No incluye las llamadas que Marypili atendió sola."
     },
     "returnRate": {
       "title": "Tasa de retorno",

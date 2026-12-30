@@ -106,7 +106,7 @@ export default function OperatorPerformancePage() {
                     <tbody className="divide-y divide-border/70">
                       {report.people.map((p) => (
                         <tr key={p.staffId ?? "unknown"}>
-                          <td className="sticky left-0 bg-card py-3 pr-2.5 pl-5 whitespace-nowrap">
+                          <td className="sticky left-0 bg-card py-3 pr-1.5 pl-5 whitespace-nowrap">
                             {p.name ?? <span className="text-muted-foreground">{t("unknownPerson")}</span>}
                           </td>
                           <Counts counts={p} />
@@ -116,7 +116,7 @@ export default function OperatorPerformancePage() {
                     {report.total && (
                       <tfoot className="border-t-2 font-semibold">
                         <tr>
-                          <td className="sticky left-0 bg-card py-3 pr-2.5 pl-5">{t("total")}</td>
+                          <td className="sticky left-0 bg-card py-3 pr-1.5 pl-5">{t("total")}</td>
                           <Counts counts={report.total} />
                         </tr>
                       </tfoot>
@@ -136,9 +136,9 @@ export default function OperatorPerformancePage() {
 /** The second header line, in the order of `Counts`; `true` = the first column of a block. */
 const COLUMNS: [col: string, first?: true][] = [
   ["taken", true],
-  ["calls", true], ["booked"], ["rate"], ["arrived"],
-  ["calls", true], ["booked"], ["rate"], ["arrived"],
-  ["made", true], ["answered"], ["booked"], ["rate"], ["arrived"],
+  ["calls", true], ["appointments"], ["rate"], ["arrived"],
+  ["calls", true], ["appointments"], ["rate"], ["arrived"],
+  ["made", true], ["answered"], ["appointments"], ["rate"], ["arrived"],
   ["created", true], ["arrived"],
 ];
 
@@ -158,7 +158,7 @@ function Num({ group, muted, children }: { group?: boolean; muted?: boolean; chi
 function Counts({ counts: c }: { counts: PerformanceCounts }) {
   const booked = (g: Conversion) => (
     <>
-      <Num>{g.booked}</Num>
+      <Num>{g.appointments}</Num>
       <Num muted>{formatRatePercent(g.rate)}</Num>
       <Num>{g.arrived}</Num>
     </>

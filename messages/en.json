@@ -146,13 +146,13 @@
         "calls": "Calls",
         "answered": "Answered",
         "made": "Made",
-        "booked": "Booked",
-        "rate": "%",
+        "appointments": "Appts.",
+        "rate": "% booked",
         "taken": "Answered",
         "created": "Created",
         "arrived": "Arrived"
       },
-      "note": "New: the number belongs to nobody seen at the clinic before. Appointments count on the day of the call. A transferred call counts for each person who answered it, and its appointment only for who created it. Calls Marypili handled alone are not included."
+      "note": "New: the number belongs to nobody seen at the clinic before. Appointments count on the day of the call. One call can create more than one; the % is of calls with at least one. A transferred call counts for each person who answered it, and its appointment only for who created it. Calls Marypili handled alone are not included."
     },
     "returnRate": {
       "title": "Return rate",
