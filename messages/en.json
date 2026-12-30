@@ -4208,6 +4208,9 @@
     "refund": "Refund"
   },
   "facturacion": {
+    "grupo": {
+      "sin_clasificar": "Unassigned"
+    },
     "title": "Bill consultation",
     "back": "Back",
     "patient": "Patient",
