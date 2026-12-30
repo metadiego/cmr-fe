@@ -102,6 +102,8 @@ export const NAV_MANIFEST: NavEntry[] = [
   { clave: "analitica-asistencia", route: "/reports/attendance", group: "reports", order: 8 },
   { clave: "analitica-pacientes", route: "/reports/patients-stats", group: "reports", order: 9 },
   { clave: "analitica-retorno", route: "/reports/return-rate", group: "reports", order: 10 },
+  // Each phone operator's calls and appointments (cmr-be docs/specs/operator-performance-report.md).
+  { clave: "operator-performance", route: "/reports/operator-performance", group: "reports", order: 12 },
   // «Saldo de servicios» (cmr-be #860): the BE seeds a menu item, but it lives as a tab of Facturación general
   // (owner, 9-dec-2026). This row resolves the route so NOT_SURFACED_ROUTES (nav-groups.ts) hides the item.
   { clave: "service-balance", route: "/reports/service-balance", group: "reports", order: 11 },

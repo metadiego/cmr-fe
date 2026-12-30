@@ -127,6 +127,60 @@
       "truncated": "Mostrando los primeros {shown} de {total} pacientes — acota el rango o sube los filtros.",
       "viewPatient": "Ver ficha"
     },
+    "operatorPerformance": {
+      "title": "Rendimiento de operadoras",
+      "help": "Llamadas que tomó y que hizo cada operadora, y las citas que salieron de ellas.",
+      "noPermission": "No tienes permiso para ver este reporte.",
+      "empty": "Sin llamadas en estas fechas.",
+      "unknownPerson": "Sin persona conocida",
+      "total": "Total",
+      "group": {
+        "inbound": "Entrantes",
+        "newCallers": "Entrantes nuevas",
+        "followUps": "Entrantes de seguimiento",
+        "outbound": "Salientes",
+        "appointments": "Citas"
+      },
+      "col": {
+        "operator": "Operadora",
+        "calls": "Llamadas",
+        "answered": "Contestadas",
+        "made": "Hechas",
+        "appointments": "Citas",
+        "rate": "% con cita",
+        "taken": "Atendidas",
+        "created": "Creadas",
+        "arrived": "Llegaron"
+      },
+      "hint": {
+        "newCallers": "Su número no estaba en la clínica",
+        "followUps": "Ya atendidos en la clínica",
+        "outbound": "Llamadas que hizo la operadora",
+        "appointments": "Los tres grupos"
+      },
+      "notes": {
+        "new": {
+          "term": "Nueva",
+          "text": "el número no es de nadie atendido antes en la clínica."
+        },
+        "appointments": {
+          "term": "Citas",
+          "text": "se cuentan en el día de la llamada, y una llamada puede crear más de una."
+        },
+        "rate": {
+          "term": "% con cita",
+          "text": "de las llamadas contestadas, cuántas terminaron con al menos una cita. «—» si son muy pocas llamadas."
+        },
+        "transferred": {
+          "term": "Transferidas",
+          "text": "la llamada cuenta para cada persona que la contestó; la cita, solo para quien la creó."
+        },
+        "assistant": {
+          "term": "Marypili",
+          "text": "no se incluyen las llamadas que atendió sola."
+        }
+      }
+    },
     "returnRate": {
       "title": "Tasa de retorno",
       "help": "De quienes terminaron su ventana de retorno, cuántos volvieron dentro de los días elegidos. \"Pendiente\" todavía no decide: la ventana sigue abierta.",
@@ -2107,6 +2161,7 @@
     "estadisticasAsistencia": "Asistencia (analítica)",
     "estadisticasPacientes": "Pacientes (analítica)",
     "tasaRetorno": "Tasa de retorno",
+    "operatorPerformance": "Rendimiento de operadoras",
     "home": "Inicio",
     "appointments": "Citas",
     "signIn": "Iniciar sesión",
