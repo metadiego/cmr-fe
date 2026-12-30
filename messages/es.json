@@ -151,7 +151,8 @@
         "taken": "Atendidas",
         "created": "Creadas",
         "arrived": "Llegaron",
-        "withoutCall": "Sin llamada"
+        "withoutCall": "Sin llamada",
+        "unknownSource": "Origen desconocido"
       },
       "hint": {
         "newCallers": "Su número no estaba en la clínica",
@@ -174,7 +175,7 @@
         },
         "withoutCall": {
           "term": "Sin llamada",
-          "text": "citas que creó y que no salieron de una llamada suya. Se cuentan el día en que se crearon."
+          "text": "citas que creó y que no salieron de una llamada suya: dijo cómo se hizo la cita, o la llamada la atendió otra persona. Se cuentan el día en que se crearon."
         },
         "transferred": {
           "term": "Transferidas",
@@ -183,6 +184,10 @@
         "assistant": {
           "term": "Marypili",
           "text": "no se incluyen las llamadas que atendió sola."
+        },
+        "unknownSource": {
+          "term": "Origen desconocido",
+          "text": "citas que creó sin que se sepa de dónde salieron: no hay una llamada clara y nadie dijo cómo se hicieron."
         }
       }
     },
