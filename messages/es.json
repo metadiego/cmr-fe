@@ -1502,6 +1502,7 @@
       "noRows": "No hay historial que mover a la ficha {target}.",
       "portfolioWith": "La cartera queda con {owner}.",
       "portfolioNone": "La cartera queda sin dueño.",
+      "identityAnswers": "Respuestas de «¿es la misma persona?» de la ficha duplicada: {moved, plural, one {# pasa} other {# pasan}} a la ficha buena y {dropped, plural, one {# se descarta} other {# se descartan}}.",
       "policy": {
         "drop-duplicate-row": "Se queda la fila de la ficha buena",
         "retire-duplicate-appointment": "La cita viva de la duplicada queda como reprogramada",
@@ -1824,6 +1825,7 @@
         "noBirthDate": "Sin fecha de nacimiento",
         "none": "Ninguna: es otra persona",
         "noneHelp": "Se crea su ficha en el centro de destino.",
+        "saidDifferent": "Ya se respondió que la ficha de {name} es de otra persona, así que el pase no se hizo.",
         "continue": "Continuar"
       }
     },

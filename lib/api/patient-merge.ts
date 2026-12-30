@@ -3,7 +3,8 @@ import { apiFetch } from "./client";
 // Fusionar dos fichas de la misma persona (BE PR #581, handoff .personal/handoff-fusionar-pacientes.md):
 // todo el historial pasa a la ficha BUENA (`target`); la duplicada (`duplicate`) desaparece.
 // `simulate` NO escribe nada — se llama primero siempre, para mostrar el plan antes de pedir el motivo.
-export type PatientMergeRef = { id: string; name: string; record: string | null };
+// v2 sends the record as `medicalRecordNumber`.
+export type PatientMergeRef = { id: string; name: string; medicalRecordNumber: string | null };
 export type PatientMergeMove = { table: string; column: string; rows: number };
 export type PatientMergeCollision = {
   table: string;
@@ -35,6 +36,8 @@ export type PatientMergePlan = {
   moves: PatientMergeMove[];
   collisions: PatientMergeCollision[];
   blocking: PatientMergeBlocking[];
+  /** «Same person?» answers of the duplicate that move to the good record, and the ones it cannot take. */
+  identityAnswers?: { moved: number; dropped: number };
   pastReports: PatientPastReports;
   /** cmr-be #883: who owns the portfolio before and after, in words on screen (never "sin dueño" guessed). */
   portfolioOwner?: PatientMergePortfolioOwner;

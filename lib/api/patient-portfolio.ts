@@ -60,16 +60,18 @@ export interface AgentCaptureAppointment {
   id: string;
   patientId: string;
   patientName: string;
-  patientRecord: string | null;
+  /** Their number in the row's center (v2 sends the BE's `record` under this name). */
+  medicalRecordNumber: string | null;
   centerId: string;
-  centerName: string;
   date: string;
 }
 
 export interface AgentCapturedPatient {
   patientId: string;
   patientName: string;
-  patientRecord: string | null;
+  /** Their number in the row's center (v2 sends the BE's `record` under this name). */
+  medicalRecordNumber: string | null;
+  centerId: string | null;
   capturedAt: string;
   /** Created by this operator during that same call, not just a first booking for an existing record. */
   newPatient: boolean;

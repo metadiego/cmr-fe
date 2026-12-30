@@ -88,3 +88,24 @@ test("chartAlreadyThere: the chart of «nothing to move», else null", () => {
   assert.equal(chartAlreadyThere(refusal(["a"])), null)
   assert.equal(chartAlreadyThere(new Error("x")), null)
 })
+
+test("a chart someone already said is another person: the question says which one", async () => {
+  const seen: (string | null)[] = []
+  const contested = Object.assign(refusal(["a"]), {
+    data: { charts: [{ id: "a" }], saidDifferentId: "a" },
+  })
+  const errors = [refusal(["a"]), contested]
+  const out = await withSamePersonQuestion(
+    async () => {
+      const err = errors.shift()
+      if (err) throw err
+      return "moved"
+    },
+    async (_charts, saidDifferentId) => {
+      seen.push(saidDifferentId)
+      return saidDifferentId ? null : "a"
+    }
+  )
+  assert.equal(out, "moved")
+  assert.deepEqual(seen, [null, "a"])
+})

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { joinWithAnd, recordLabel } from "./patient-merge-words.ts";
+import { identityAnswersMoving, joinWithAnd, recordLabel } from "./patient-merge-words.ts";
 
 test("joinWithAnd: one part → itself, no joiner", () => {
   assert.equal(joinWithAnd(["2 citas"], "y"), "2 citas");
@@ -17,8 +17,17 @@ test("joinWithAnd: empty list → empty string", () => {
 });
 
 test("recordLabel: a record number wins over the name", () => {
-  assert.equal(recordLabel({ name: "Evaristo Schettini", record: "16292" }), "#16292");
+  assert.equal(recordLabel({ name: "Evaristo Schettini", medicalRecordNumber: "16292" }), "#16292");
 });
 test("recordLabel: no record → falls back to the name", () => {
-  assert.equal(recordLabel({ name: "Evaristo Schettini", record: null }), "Evaristo Schettini");
+  assert.equal(recordLabel({ name: "Evaristo Schettini", medicalRecordNumber: null }), "Evaristo Schettini");
+});
+
+test("identityAnswersMoving: nothing to say when no answer moves or drops, or an older BE leaves it out", () => {
+  assert.equal(identityAnswersMoving(undefined), null);
+  assert.equal(identityAnswersMoving({ moved: 0, dropped: 0 }), null);
+});
+test("identityAnswersMoving: the counts when there are any", () => {
+  assert.deepEqual(identityAnswersMoving({ moved: 2, dropped: 0 }), { moved: 2, dropped: 0 });
+  assert.deepEqual(identityAnswersMoving({ moved: 0, dropped: 1 }), { moved: 0, dropped: 1 });
 });

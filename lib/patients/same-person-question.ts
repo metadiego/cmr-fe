@@ -40,9 +40,13 @@ export function decisionFor(
   }
 }
 
-/** Asks the user; undefined = they closed the question without answering. */
+/**
+ * Asks the user; undefined = they closed the question without answering. `saidDifferentId` is the chart just
+ * picked as this person when a saved answer already says it is another one (cmr-be, same 409).
+ */
 export type AskSamePerson = (
-  charts: CenterTransferChartRef[]
+  charts: CenterTransferChartRef[],
+  saidDifferentId: string | null
 ) => Promise<string | null | undefined>
 
 /**
@@ -65,7 +69,8 @@ export async function withSamePersonQuestion<T>(
           ? possibleCharts({ code: err.code, charts: err.data?.charts })
           : null
       if (!charts) throw err
-      const chosen = await ask(charts)
+      const said = err instanceof ApiError ? err.data?.saidDifferentId : null
+      const chosen = await ask(charts, typeof said === "string" ? said : null)
       if (chosen === undefined) return null
       decision = decisionFor(charts, chosen, decision)
     }
