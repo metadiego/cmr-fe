@@ -8994,7 +8994,9 @@
         "backlog_hint": "On 14-Dec the 30-day backlog was assigned at once."
       },
       "quickHangups": "Hung up right away",
-      "repeatHangups": "Calls and hangs up"
+      "repeatHangups": "Calls and hangs up",
+      "interested_lead": "Interested: call back",
+      "interested_lead_topics": "Asked about: {topics}. Did not book."
     },
     "doNotCall": {
       "title": "Do not call",
@@ -9630,6 +9632,14 @@
       "save": "Save",
       "saved": "Split saved.",
       "changeLog": "Change log"
+    },
+    "interestedLead": {
+      "title": "Interested but did not book",
+      "help": "Assistant calls where the caller showed real interest and did not book are marked and go first.",
+      "enabled": "Show the mark",
+      "enabledHint": "An icon on the missed-assigned list.",
+      "prioritize": "Put them first",
+      "prioritizeHint": "In the list and in automatic assignment. Without this, the mark shows but does not change the order."
     }
   },
   "positions": {

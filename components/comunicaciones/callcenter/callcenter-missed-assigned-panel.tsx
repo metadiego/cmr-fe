@@ -26,6 +26,7 @@ import { Tooltip } from "@/components/ui/tooltip";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MissedAssignedRowActions } from "./callcenter-missed-assigned-actions";
 import { HangupBadge } from "./hangup-badge";
+import { CallcenterInterestedLeadMark } from "./callcenter-interested-lead-mark";
 import { CallcenterMissedAssignedFunnel } from "./callcenter-missed-assigned-funnel";
 import { CallcenterConsultationBookings } from "./callcenter-consultation-bookings";
 import { CallcenterRangePicker, type CallcenterRangeKind } from "./callcenter-range-picker";
@@ -138,7 +139,10 @@ export function CallcenterMissedAssignedPanel({
       header: t("recovery.colNumber"),
       cell: (i) => (
         <>
-          <span className="block">{formatLineNumber(i.number)}</span>
+          <span className="block">
+            {i.interestedLead && <CallcenterInterestedLeadMark lead={i.interestedLead} />}
+            {formatLineNumber(i.number)}
+          </span>
           {i.hangupPattern && <HangupBadge pattern={i.hangupPattern} count={i.quickHangups} />}
         </>
       ),

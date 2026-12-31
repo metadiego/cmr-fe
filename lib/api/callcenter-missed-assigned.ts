@@ -69,6 +69,16 @@ export type MissedAssignedItem = {
   /** "Colgó enseguida" (cmr-be PR #995) — how many of this number's attempts were quick hang-ups. */
   quickHangups: number;
   hangupPattern: HangupPattern | null;
+  /** cmr-be PR #1022: the assistant took the call, nobody booked, and the caller showed real interest. */
+  interestedLead: MissedAssignedInterestedLead | null;
+};
+
+export type MissedAssignedInterestedLead = {
+  labelKey: "callcenter.missed.interested_lead";
+  explanation: string | null;
+  topics: string[];
+  outcome: string;
+  callId: string;
 };
 
 export type MissedAssignedByOperator = {
