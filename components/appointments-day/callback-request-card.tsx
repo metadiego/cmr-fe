@@ -1,0 +1,76 @@
+"use client";
+
+import Link from "next/link";
+import { useFormatter, useTranslations } from "next-intl";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Calendar03Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+
+import type { CallbackRequest } from "@/lib/api/callback-requests";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+
+export function CallbackRequestCard({
+  item,
+  overdue,
+  centerName,
+  canWrite,
+  onDone,
+}: {
+  item: CallbackRequest;
+  overdue: boolean;
+  centerName: string | null;
+  canWrite: boolean;
+  onDone: () => void;
+}) {
+  const t = useTranslations("callbackRequests");
+  const format = useFormatter();
+  const pending = item.status === "pending";
+  const details = [item.service, centerName ?? t("noCenter")].filter(Boolean).join(" · ");
+
+  return (
+    <li className="space-y-2 rounded-xl border bg-card p-4 shadow-xs">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-foreground">{item.name || t("noName")}</p>
+          <a href={`tel:${item.number}`} className="font-mono text-sm tabular-nums text-muted-foreground hover:underline">
+            {item.number}
+          </a>
+        </div>
+        <div className="flex items-center gap-2">
+          {overdue && <span className="text-xs font-medium text-destructive">{t("group.overdue")}</span>}
+          <Badge variant="outline">{t(`channel.${item.channel}`)}</Badge>
+        </div>
+      </div>
+
+      <p className="text-sm text-foreground">{item.reason || t("noReason")}</p>
+      <p className="text-xs text-muted-foreground">
+        {details} · {format.relativeTime(new Date(item.createdAt), new Date())}
+      </p>
+
+      {!pending && (
+        <p className="text-xs text-muted-foreground">
+          {t("closedBy", {
+            name: item.doneByName ?? "—",
+            time: item.doneAt ? format.dateTime(new Date(item.doneAt), "dateAndTime") : "—",
+          })}
+          {item.doneNote && <span className="block text-foreground">{item.doneNote}</span>}
+        </p>
+      )}
+
+      {pending && canWrite && (
+        <div className="flex flex-wrap justify-end gap-2 pt-1">
+          <Button asChild variant="outline" size="sm">
+            <Link href="/scheduling/appointments">
+              <HugeiconsIcon icon={Calendar03Icon} className="size-3.5" />
+              {t("action.book")}
+            </Link>
+          </Button>
+          <Button variant="outline" size="sm" onClick={onDone}>
+            <HugeiconsIcon icon={Tick02Icon} className="size-3.5" />
+            {t("action.done")}
+          </Button>
+        </div>
+      )}
+    </li>
+  );
+}

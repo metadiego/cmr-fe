@@ -13,6 +13,7 @@ import { DayTable } from "@/components/appointments-day/day-table"
 import { DayKpis } from "@/components/appointments-day/day-kpis"
 import { ReportActions } from "@/components/reports/report-actions"
 import { CallcenterMissedAssignedButton } from "@/components/comunicaciones/callcenter/callcenter-missed-assigned-button"
+import { CallbackRequestsButton } from "@/components/appointments-day/callback-requests-button"
 import { dayListCsv } from "@/lib/appointments-day/day-list-csv"
 import { parseDayUTC } from "@/lib/format/fecha"
 import { useCentroPantalla } from "@/hooks/use-centro-pantalla"
@@ -272,6 +273,7 @@ export function AppointmentsDayScreen() {
           // "Perdidas asignadas" (cmr-be #900) + Print/CSV under one Exportar menu, at the right end
           // of the date bar: the shared report bar. The table is the print target.
           <div className="flex items-center gap-2">
+            <CallbackRequestsButton today={zoneNow.day} centers={clinics} />
             <CallcenterMissedAssignedButton />
             <ReportActions
               target={printRef}

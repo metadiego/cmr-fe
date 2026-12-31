@@ -10395,5 +10395,56 @@
     "reportedAt": "Reportado el",
     "lastUpdate": "Última actualización",
     "newComment": "Nuevo comentario"
+  },
+  "callbackRequests": {
+    "button": "Pendientes de Marypili",
+    "title": "Llamadas que prometió Marypili",
+    "group": {
+      "today": "Hoy",
+      "tomorrow": "Mañana",
+      "noDay": "Sin día",
+      "overdue": "Atrasada"
+    },
+    "channel": {
+      "call": "Llamada",
+      "sms": "SMS",
+      "manual": "A mano"
+    },
+    "action": {
+      "done": "Hecha",
+      "book": "Agendar",
+      "add": "Anotar"
+    },
+    "done": {
+      "title": "Cerrar solicitud",
+      "notePlaceholder": "Qué pasó (cita dada, no contestó…)",
+      "note": "Nota",
+      "submit": "Marcar hecha"
+    },
+    "add": {
+      "title": "Anotar llamada prometida",
+      "number": "Número",
+      "name": "Nombre",
+      "reason": "Motivo",
+      "service": "Servicio",
+      "promisedDate": "Día prometido",
+      "center": "Centro preferido",
+      "submit": "Anotar"
+    },
+    "filter": {
+      "pending": "Pendientes",
+      "done": "Hechas",
+      "all": "Todas"
+    },
+    "empty": "No hay llamadas pendientes",
+    "closedBy": "Cerrada por {name} · {time}",
+    "toast": {
+      "closed": "Solicitud cerrada",
+      "added": "Solicitud anotada",
+      "alreadyClosed": "Esa solicitud ya estaba cerrada"
+    },
+    "noCenter": "Sin centro preferido",
+    "noName": "Sin nombre",
+    "noReason": "Sin motivo"
   }
 }
