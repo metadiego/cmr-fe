@@ -18,6 +18,7 @@ import { CallcenterCallbackButton } from "./callcenter-callback-button";
 import { CallcenterRecordingButton } from "./callcenter-recording-button";
 import { CallcenterTranscriptButton } from "./callcenter-transcript-button";
 import { CallcenterJourneyButton } from "./callcenter-journey-button";
+import { CallcenterNumberHistoryButton } from "./callcenter-number-history-button";
 import { extensionDisplay } from "@/lib/comunicaciones/call-row";
 
 // A call's own line label, from fields the row already carries: `unknown`/`internal` map to their
@@ -173,6 +174,7 @@ export function CallcenterCallsTable({
           {(c.recordingFile || c.fromAssistant) && <CallcenterRecordingButton callId={c.id} />}
           {(c.transcript || c.fromAssistant) && <CallcenterTranscriptButton call={c} />}
           {c.journeyId && <CallcenterJourneyButton journeyId={c.journeyId} currentCallId={c.id} from={from} to={to} />}
+          <CallcenterNumberHistoryButton callId={c.id} />
           {canCallback && canCallBack(c) && <CallcenterCallbackButton call={c} />}
         </div>
       ),

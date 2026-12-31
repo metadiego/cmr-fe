@@ -219,7 +219,10 @@ export default function CallcenterPage() {
           {reportsState.kind === "fail" ? (
             <ErrorState message={apiErrorLabel(reportsState.error, tRoot)} />
           ) : stats ? (
-            <CallcenterStatsSection stats={stats} />
+            <CallcenterStatsSection
+              stats={stats}
+              filters={{ from, to, pbx: pbxParam(pbx), line: line.trim() || undefined, handledBy: handledBy === "all" ? undefined : handledBy }}
+            />
           ) : (
             <LoadingPanel rows={3} />
           )}

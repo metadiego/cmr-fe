@@ -10,6 +10,7 @@ import { useCallcenterChannelLabels } from "@/hooks/use-callcenter-channel-label
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { EmptyState, ErrorState, LoadingPanel } from "@/components/kit/panel";
 import { StatusBadge } from "@/components/kit/status-badge";
+import { CallcenterNumberHistoryButton } from "./callcenter-number-history-button";
 
 type FetchState = { kind: "loading" } | { kind: "ok"; data: Call[] } | { kind: "fail"; error: unknown };
 
@@ -103,7 +104,10 @@ export function CallcenterJourneySheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="flex w-full flex-col overflow-y-auto sm:max-w-md">
         <SheetHeader>
-          <SheetTitle>{t("journeyTitle")}</SheetTitle>
+          <div className="flex items-center justify-between gap-2">
+            <SheetTitle>{t("journeyTitle")}</SheetTitle>
+            <CallcenterNumberHistoryButton callId={currentCallId} />
+          </div>
         </SheetHeader>
         <div className="px-4 pb-4">{open && <JourneyBody journeyId={journeyId} currentCallId={currentCallId} from={from} to={to} />}</div>
       </SheetContent>

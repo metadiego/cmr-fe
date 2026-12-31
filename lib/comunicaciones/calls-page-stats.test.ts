@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import type { CallMeasures, CallsPageReports, CallsReport } from "../api/calls-report.ts";
+import type { CallMeasures, CallsPageReports, CallsReport, MissedVerdictCatalogEntry } from "../api/calls-report.ts";
 import { callsPageStats } from "./calls-page-stats.ts";
 
 type Row = [
@@ -11,14 +11,26 @@ type Row = [
   avgTalkSeconds?: number,
   name?: string,
   recovered?: number,
+  /** The four verdict measures (cmr-be PR #1014), unattended/quick_hangup/called_back/answered_later;
+   *  defaults to all 0. */
+  verdicts?: Partial<Pick<CallMeasures, "missedUnattended" | "missedQuickHangup" | "missedCalledBack" | "missedAnsweredLater">>,
 ];
+
+/** The catalog's own order (unattended, quick_hangup, called_back, answered_later) — the BE's shape. */
+export const VERDICT_CATALOG: MissedVerdictCatalogEntry[] = [
+  { verdict: "unattended", measure: "missedUnattended", labelKey: "callcenter.missedVerdict.unattended" },
+  { verdict: "quick_hangup", measure: "missedQuickHangup", labelKey: "callcenter.missedVerdict.quick_hangup" },
+  { verdict: "called_back", measure: "missedCalledBack", labelKey: "callcenter.missedVerdict.called_back" },
+  { verdict: "answered_later", measure: "missedAnsweredLater", labelKey: "callcenter.missedVerdict.answered_later" },
+];
+const ZERO_VERDICTS = VERDICT_CATALOG.map((c) => ({ verdict: c.verdict, calls: 0 }));
 
 const report = (rows: Row[], extra: Partial<CallsReport<CallMeasures>> = {}): CallsReport<CallMeasures> => ({
   from: "2026-12-14",
   to: "2026-12-20",
   by: [],
   minCallsForRate: 10,
-  rows: rows.map(([group, calls, answered, avgTalkSeconds = 0, name, recovered = 0]) => ({
+  rows: rows.map(([group, calls, answered, avgTalkSeconds = 0, name, recovered = 0, verdicts = {}]) => ({
     group,
     labels: { operator: name ?? null },
     calls,
@@ -26,10 +38,27 @@ const report = (rows: Row[], extra: Partial<CallsReport<CallMeasures>> = {}): Ca
     missed: calls - answered,
     avgTalkSeconds,
     recovered,
+    missedUnattended: verdicts.missedUnattended ?? 0,
+    missedQuickHangup: verdicts.missedQuickHangup ?? 0,
+    missedCalledBack: verdicts.missedCalledBack ?? 0,
+    missedAnsweredLater: verdicts.missedAnsweredLater ?? 0,
+    missedNotInbound: 0,
   })),
   // Deliberately wrong: the page never reads it, it mixes the three directions.
-  total: { calls: 999, answered: 999, missed: 999, avgTalkSeconds: 999, recovered: 999 },
+  total: {
+    calls: 999,
+    answered: 999,
+    missed: 999,
+    avgTalkSeconds: 999,
+    recovered: 999,
+    missedUnattended: 999,
+    missedQuickHangup: 999,
+    missedCalledBack: 999,
+    missedAnsweredLater: 999,
+    missedNotInbound: 999,
+  },
   truncated: 0,
+  missedVerdicts: VERDICT_CATALOG,
   ...extra,
 });
 
@@ -71,6 +100,7 @@ test("callsPageStats: customer calls are the inbound ones; outbound and internal
     recovered: 0,
     unresolved: 5,
     resolvedRate: 68.8,
+    verdicts: ZERO_VERDICTS,
   });
   assert.equal(s.outbound.total, 4);
   assert.equal(s.internal.total, 7);
@@ -120,6 +150,7 @@ test("callsPageStats: a person's directions add up, the talk time weighed by ans
     recovered: 0,
     unresolved: 2,
     resolvedRate: 80,
+    verdicts: ZERO_VERDICTS,
   });
 });
 
@@ -167,6 +198,32 @@ test("callsPageStats: recovered missed calls are summed, never averaged (cmr-be 
 test("callsPageStats: resolvedRate needs the minimum of calls too, same rule as answerRate", () => {
   const few = reports({ lines: report([[{ direction: "in", line: LINE, handledBy: "nobody" }, 2, 0, 0, undefined, 1]]) });
   assert.equal(callsPageStats(few, lines, true).inbound.resolvedRate, null);
+});
+
+test("callsPageStats: the missed counter's segments are summed per the BE's own catalog, never hardcoded (cmr-be PR #1014)", () => {
+  const withVerdicts = reports({
+    lines: report([
+      [{ direction: "in", line: LINE, handledBy: "nobody" }, 5, 0, 0, undefined, 0, { missedUnattended: 2, missedQuickHangup: 1 }],
+      [{ direction: "in", line: LINE, handledBy: "human" }, 3, 3],
+      [{ direction: "in", line: LINE, handledBy: "nobody" }, 4, 0, 0, undefined, 0, { missedUnattended: 1, missedCalledBack: 1, missedAnsweredLater: 2 }],
+    ]),
+  });
+  const s = callsPageStats(withVerdicts, lines, true);
+  assert.deepEqual(s.inbound.verdicts, [
+    { verdict: "unattended", calls: 3 },
+    { verdict: "quick_hangup", calls: 1 },
+    { verdict: "called_back", calls: 1 },
+    { verdict: "answered_later", calls: 2 },
+  ]);
+  // missed = 12 calls - 3 answered = 9: 2 of them (human-answered elsewhere) carry no verdict at all —
+  // the verdict segments (3+1+1+2=7) need not add up to `missed` in this fixture, only the BE's own
+  // guarantee (unattended+quick_hangup+called_back+answered_later = missed) applies to real rows.
+  assert.equal(s.inbound.missed, 9);
+});
+
+test("callsPageStats: without a catalog from the BE, verdicts is an empty list, not a crash", () => {
+  const noCatalog = reports({ lines: report([[{ direction: "in", line: LINE, handledBy: "nobody" }, 2, 0]], { missedVerdicts: undefined }) });
+  assert.deepEqual(callsPageStats(noCatalog, lines, true).inbound.verdicts, []);
 });
 
 test("callsPageStats: rows the backend left out are said", () => {

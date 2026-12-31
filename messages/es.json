@@ -8717,8 +8717,7 @@
     "kpiTotal": "Total",
     "kpiAnswered": "Atendidas",
     "kpiMissed": "Perdidas",
-    "kpiMissedHint": "{count} recuperadas",
-    "kpiMissedTooltip": "Llamadas que nadie tomó y que siguen sin resolver. No cuentan las que después volvieron a llamar y las atendieron, ni a las que les devolvimos la llamada.",
+    "kpiMissedTooltip": "Llamadas que nadie tomó y que siguen sin resolver, desglosadas por lo que pasó realmente: sin atender, colgó rápido, devuelta o atendida después. No cuentan las que después volvieron a llamar y las atendieron, ni a las que les devolvimos la llamada.",
     "kpiResolvedRate": "Resuelta",
     "kpiResolvedRateTooltip": "Contestadas más las perdidas ya recuperadas, sobre el total.",
     "kpiAvgTalk": "Duración media",
@@ -9515,6 +9514,66 @@
       "not_configured": "La evaluación de llamadas no está configurada.",
       "invalid_limit": "Límite inválido.",
       "invalid_reevaluate_before": "Fecha de re-evaluación inválida."
+    },
+    "missedVerdict": {
+      "unattended": "Sin atender",
+      "quick_hangup": "Colgó rápido",
+      "called_back": "Devuelta",
+      "answered_later": "Atendida después"
+    },
+    "call_not_found": "Esa llamada no existe",
+    "numberStory": {
+      "open": "Historia del número",
+      "title": "Historia del número",
+      "notAPatient": "No es paciente",
+      "otherCenters": "+{count} en otros centros",
+      "whoIsIt": "Quién es",
+      "whatHappened": "Qué pasó con esta llamada",
+      "verdictTitle": "El veredicto",
+      "windowTitle": "El número en los últimos {days} días",
+      "windowDays": "{days} días",
+      "wentToAssistant": "Pasó por Maripili",
+      "rang": "Sonó en {extensions}",
+      "hungUpAfter": "Colgó a los {seconds} s",
+      "quickHangupBadge": "Cuelgue rápido",
+      "answeredByLabel": "Contestó",
+      "notAnswered": "Nadie contestó",
+      "wonBackByText": "Recuperada por {staff} a las {time}",
+      "outboundRow": "Llamada saliente · {extension}",
+      "outboundAnswered": "Contestó el cliente",
+      "outboundNotAnswered": "No contestó",
+      "callbackRow": "Devolución pedida por {staff}",
+      "currentCall": "Esta llamada",
+      "headline": {
+        "answered": "La atendió {staffName}",
+        "answered_unknown": "Alguien la atendió",
+        "answered_by_assistant": "La atendió Maripili",
+        "unattended": "Sonó y nadie la atendió; nadie la ha recuperado",
+        "quick_hangup": "Colgó a los {seconds} s, antes de que pudieran contestar",
+        "repeat_quick_hangup": "Llama y cuelga: {quickHangups} veces en {days} días",
+        "called_back": "{staffName} le devolvió la llamada ({at})",
+        "called_back_unknown": "Le devolvieron la llamada ({at})",
+        "answered_later": "Volvió a llamar y lo atendieron ({at})",
+        "outbound": "Llamada saliente",
+        "no_number": "Número oculto o interno: no hay historia"
+      },
+      "summary": {
+        "inbound": "Entrantes",
+        "answered": "Atendidas",
+        "missed": "Perdidas",
+        "quickHangups": "Colgó rápido",
+        "outbound": "Salientes",
+        "outboundAnswered": "Salientes atendidas",
+        "callbacks": "Devoluciones pedidas"
+      },
+      "historyEmpty": "Sin historial para este número."
+    },
+    "missedCallsSheet": {
+      "title": "Llamadas perdidas",
+      "allVerdicts": "Todas",
+      "colNumber": "Número",
+      "colVerdict": "Veredicto",
+      "empty": "Ninguna llamada perdida con este filtro."
     }
   },
   "callcenterConfig": {

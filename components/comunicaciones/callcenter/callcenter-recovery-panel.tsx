@@ -12,6 +12,7 @@ import { DayStepper } from "@/components/kit/day-stepper";
 import { Switch } from "@/components/ui/switch";
 import { Tooltip } from "@/components/ui/tooltip";
 import { CallcenterRecoveryCallbackButton } from "./callcenter-recovery-callback-button";
+import { CallcenterNumberHistoryButton } from "./callcenter-number-history-button";
 import { HangupBadge } from "./hangup-badge";
 
 function fmtTime(iso: string): string {
@@ -113,7 +114,12 @@ export function CallcenterRecoveryPanel({ refreshKey }: { refreshKey: number }) 
     {
       key: "actions",
       header: "",
-      cell: (i) => <CallcenterRecoveryCallbackButton item={i} onDone={refresh} />,
+      cell: (i) => (
+        <div className="flex items-center justify-end gap-1.5">
+          <CallcenterNumberHistoryButton callId={i.callId} />
+          <CallcenterRecoveryCallbackButton item={i} onDone={refresh} />
+        </div>
+      ),
       align: "right",
     },
   ];

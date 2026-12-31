@@ -1,5 +1,5 @@
 import type { CallHandledBy, CallOutcome } from "../api/callcenter.ts";
-import type { CallMeasures, CallsPageReports, CallsReportRow } from "../api/calls-report.ts";
+import type { CallMeasures, CallsPageReports, CallsReportRow, MissedVerdictCatalogEntry } from "../api/calls-report.ts";
 
 // What the call-center page shows, added up from its three reads of the calls report
 // (docs/specs/call-analytics-handoff-fe.md «Tres peticiones»). Pure.
@@ -18,7 +18,12 @@ export type CallCount = {
   unresolved: number;
   /** `(answered + recovered) / total` in %, null under `minCallsForRate`, same rule as `answerRate`. */
   resolvedRate: number | null;
+  /** The missed counter's own segments (cmr-be PR #1014), in the catalog's order — never hardcoded
+   *  here, see `missedVerdictSegments`. Empty when the BE hasn't sent the catalog yet. */
+  verdicts: MissedVerdictSegment[];
 };
+
+export type MissedVerdictSegment = { verdict: string; calls: number };
 export type CallLineCount = CallCount & { line: string; labelKey: string | null; handledBy: Record<CallHandledBy, number> };
 /** `staffId` null = the calls of no known person, all in one row. */
 export type CallPersonCount = CallCount & { staffId: string | null; staffName: string | null };
@@ -64,8 +69,17 @@ function groupBy(rows: readonly Row[], cut: string): Map<string | null, Row[]> {
   return out;
 }
 
+/** Sums each catalog segment's own `CallMeasures` field across rows — never a hardcoded field list, so
+ *  a verdict the BE adds later is summed here without a FE change. */
+function missedVerdictSegments(rows: readonly Row[], catalog: readonly MissedVerdictCatalogEntry[]): MissedVerdictSegment[] {
+  return catalog.map((entry) => ({
+    verdict: entry.verdict,
+    calls: rows.reduce((sum, r) => sum + (r[entry.measure] ?? 0), 0),
+  }));
+}
+
 /** Rows that share no call, added up: rates are worked out again, never averaged. */
-function addUp(rows: readonly Row[], minCallsForRate: number): CallCount {
+function addUp(rows: readonly Row[], minCallsForRate: number, verdictCatalog: readonly MissedVerdictCatalogEntry[]): CallCount {
   let total = 0;
   let answered = 0;
   let recovered = 0;
@@ -87,6 +101,7 @@ function addUp(rows: readonly Row[], minCallsForRate: number): CallCount {
     recovered,
     unresolved: missed - recovered,
     resolvedRate: enoughCalls ? Math.round(((answered + recovered) / total) * 1000) / 10 : null,
+    verdicts: missedVerdictSegments(rows, verdictCatalog),
   };
 }
 
@@ -111,6 +126,7 @@ export function callsPageStats(
   canRankPeople: boolean,
 ): CallsPageStats {
   const min = lines.minCallsForRate;
+  const verdictCatalog = lines.missedVerdicts ?? [];
   const byDirection = groupBy(lines.rows, "direction");
   const inbound = byDirection.get("in") ?? [];
   const labelKeys = new Map(ourLines.map((l) => [l.number, l.labelKey]));
@@ -120,12 +136,12 @@ export function callsPageStats(
       .map(([line, ofLine]) => {
         const handledBy: Record<CallHandledBy, number> = { assistant: 0, assistant_then_human: 0, human: 0, nobody: 0 };
         for (const r of ofLine) handledBy[r.group.handledBy as CallHandledBy] += r.calls;
-        return { line: line ?? "unknown", labelKey: labelKeys.get(line ?? "") ?? null, handledBy, ...addUp(ofLine, min) };
+        return { line: line ?? "unknown", labelKey: labelKeys.get(line ?? "") ?? null, handledBy, ...addUp(ofLine, min, verdictCatalog) };
       })
       .sort((a, b) => b.total - a.total);
 
   const customerLines = lineCounts(inbound);
-  const inboundCount = addUp(inbound, min);
+  const inboundCount = addUp(inbound, min, verdictCatalog);
 
   const byHour = Array.from({ length: 24 }, (_, hour) => ({ hour, total: 0, missed: 0 }));
   const outcomes = new Map<CallOutcome, number>();
@@ -160,15 +176,15 @@ export function callsPageStats(
   return {
     minCallsForRate: min,
     inbound: inboundCount,
-    outbound: addUp(byDirection.get("out") ?? [], min),
-    internal: addUp(byDirection.get("internal") ?? [], min),
+    outbound: addUp(byDirection.get("out") ?? [], min, verdictCatalog),
+    internal: addUp(byDirection.get("internal") ?? [], min, verdictCatalog),
     assistantHandled: customerLines.reduce((sum, l) => sum + l.handledBy.assistant + l.handledBy.assistant_then_human, 0),
     lines: customerLines,
     internalLine: lineCounts(byDirection.get("internal") ?? [])[0] ?? null,
     byHour,
     byOutcome: [...outcomes].map(([outcome, total]) => ({ outcome, total })),
     people: orderPeople(
-      ofPerson.map(({ staffId, staffName, rows }) => ({ staffId, staffName, ...addUp(rows, min) })),
+      ofPerson.map(({ staffId, staffName, rows }) => ({ staffId, staffName, ...addUp(rows, min, verdictCatalog) })),
       canRankPeople,
       (p) => p.total,
     ),

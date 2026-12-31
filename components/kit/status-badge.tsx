@@ -121,6 +121,12 @@ const TONE: Record<string, Tone> = {
   info_only: "secondary",
   hung_up: "secondary",
   unresolved: "warning",
+  // The missed counter's own segments (cmr-be PR #1014, docs/specs/callcenter-historia-del-numero.md):
+  // `unattended` is the only truly actionable one (danger); `quick_hangup` already shares its tone with
+  // the hangup-pattern badge above; the two recovered ones read as settled, same as `done`.
+  unattended: "destructive",
+  called_back: "success",
+  answered_later: "success",
 };
 const LABEL_NS = {
   medicalStatus: "lifecycle.label.medical",
@@ -149,6 +155,7 @@ const LABEL_NS = {
   assistantReportOutcome: "callcenter.assistantReport.evaluation.outcome",
   assistantReportHandling: "callcenter.assistantReport.evaluation.handling",
   assistantReportOffered: "callcenter.assistantReport.evaluation.offered",
+  missedVerdict: "callcenter.missedVerdict",
 } as const;
 
 export function StatusBadge({ kind, value }: { kind: keyof typeof LABEL_NS; value?: string | null }) {

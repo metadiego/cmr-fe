@@ -8717,8 +8717,7 @@
     "kpiTotal": "Total",
     "kpiAnswered": "Answered",
     "kpiMissed": "Missed",
-    "kpiMissedHint": "{count} recovered",
-    "kpiMissedTooltip": "Calls nobody took that are still unresolved. Does not count calls the customer later made again and were answered, nor ones we called back.",
+    "kpiMissedTooltip": "Calls nobody took that are still unresolved, broken down by what really happened: unattended, quick hang-up, called back or answered later. It excludes the ones that called back and were answered, or that we called back.",
     "kpiResolvedRate": "Resolved",
     "kpiResolvedRateTooltip": "Answered plus missed calls already recovered, over the total.",
     "kpiAvgTalk": "Avg. duration",
@@ -9515,6 +9514,66 @@
       "not_configured": "Call evaluation isn't configured.",
       "invalid_limit": "Invalid limit.",
       "invalid_reevaluate_before": "Invalid re-evaluation date."
+    },
+    "missedVerdict": {
+      "unattended": "Unattended",
+      "quick_hangup": "Quick hang-up",
+      "called_back": "Called back",
+      "answered_later": "Answered later"
+    },
+    "call_not_found": "That call doesn't exist",
+    "numberStory": {
+      "open": "Number history",
+      "title": "Number history",
+      "notAPatient": "Not a patient",
+      "otherCenters": "+{count} in other centers",
+      "whoIsIt": "Who it is",
+      "whatHappened": "What happened with this call",
+      "verdictTitle": "The verdict",
+      "windowTitle": "The number over the last {days} days",
+      "windowDays": "{days} days",
+      "wentToAssistant": "Went through Maripili",
+      "rang": "Rang at {extensions}",
+      "hungUpAfter": "Hung up after {seconds}s",
+      "quickHangupBadge": "Quick hang-up",
+      "answeredByLabel": "Answered by",
+      "notAnswered": "Nobody answered",
+      "wonBackByText": "Won back by {staff} at {time}",
+      "outboundRow": "Outbound call · {extension}",
+      "outboundAnswered": "The customer answered",
+      "outboundNotAnswered": "Not answered",
+      "callbackRow": "Callback requested by {staff}",
+      "currentCall": "This call",
+      "headline": {
+        "answered": "{staffName} took it",
+        "answered_unknown": "Someone took it",
+        "answered_by_assistant": "Maripili took it",
+        "unattended": "It rang and nobody took it; nobody has won it back",
+        "quick_hangup": "Hung up after {seconds}s, before anyone could answer",
+        "repeat_quick_hangup": "Calls and hangs up: {quickHangups} times in {days} days",
+        "called_back": "{staffName} called them back ({at})",
+        "called_back_unknown": "They were called back ({at})",
+        "answered_later": "They called back and were answered ({at})",
+        "outbound": "Outbound call",
+        "no_number": "Hidden or internal number: no history"
+      },
+      "summary": {
+        "inbound": "Inbound",
+        "answered": "Answered",
+        "missed": "Missed",
+        "quickHangups": "Quick hang-ups",
+        "outbound": "Outbound",
+        "outboundAnswered": "Outbound answered",
+        "callbacks": "Callbacks requested"
+      },
+      "historyEmpty": "No history for this number."
+    },
+    "missedCallsSheet": {
+      "title": "Missed calls",
+      "allVerdicts": "All",
+      "colNumber": "Number",
+      "colVerdict": "Verdict",
+      "empty": "No missed calls with this filter."
     }
   },
   "callcenterConfig": {
