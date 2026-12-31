@@ -208,6 +208,13 @@ export function deleteCallcenterChannel(id: string): Promise<void> {
 }
 
 /** One set for the whole call center (cmr-be be#910): no center to ask for or send. */
+export type InterestedLeadSettings = {
+  enabled: boolean;
+  prioritize: boolean;
+  outcomes: string[];
+  topicKinds: string[];
+};
+
 export type CallcenterSettings = {
   timeZone: string;
   hours: { days: number[]; start: string; end: string };
@@ -228,6 +235,8 @@ export type CallcenterSettings = {
    *  counts as missed. Keyed by pbx, e.g. `{ "3cx": ["815"] }`; PATCH replaces the whole map. */
   queueExtensions: Record<string, string[]>;
   /** Marypili's daily call-report email (cmr-be #986) — off by default. */
+  /** "Interesado que no agendó" (cmr-be PR #1022): the mark and the priority in missed-assigned. */
+  interestedLead: InterestedLeadSettings;
   assistantDailyReport: {
     enabled: boolean;
     recipients: string[];
@@ -259,6 +268,7 @@ export type CallcenterSettingsPayload = Partial<
     | "repeatHangupMin"
     | "queueExtensions"
     | "assistantDailyReport"
+    | "interestedLead"
   >
 >;
 

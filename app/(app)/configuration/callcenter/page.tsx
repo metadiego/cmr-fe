@@ -36,6 +36,7 @@ import { useResource } from "@/hooks/use-resource"
 import { ConfigGuard } from "@/components/configuracion/config-guard"
 import { CallcenterMissedDistributionPanel } from "@/components/comunicaciones/callcenter/callcenter-missed-distribution-panel"
 import { AssistantReportSettingsPanel } from "@/components/comunicaciones/callcenter/assistant-report-settings"
+import { InterestedLeadSettingsPanel } from "@/components/comunicaciones/callcenter/callcenter-interested-lead-settings-panel"
 import { CallcenterHangupSettingsFields } from "@/components/comunicaciones/callcenter/callcenter-hangup-settings-fields"
 import { CallcenterQueueExtensionsFields } from "@/components/comunicaciones/callcenter/callcenter-queue-extensions-fields"
 import { AppointmentTypesPanel } from "@/components/configuracion/appointment-types-panel"
@@ -76,6 +77,7 @@ export default function CallcenterConfigPage() {
         <ChannelsPanel />
         <SettingsPanel />
         <AssistantReportSettingsPanel />
+        <InterestedLeadSettingsPanel />
         <CallcenterMissedDistributionPanel />
         <AppointmentTypesPanel />
       </PageContainer>

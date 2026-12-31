@@ -8994,7 +8994,9 @@
         "backlog_hint": "El 14-dic se asignó de golpe el atraso de 30 días."
       },
       "quickHangups": "Colgaron enseguida",
-      "repeatHangups": "Llaman y cuelgan"
+      "repeatHangups": "Llaman y cuelgan",
+      "interested_lead": "Interesado: devolver llamada",
+      "interested_lead_topics": "Preguntó por: {topics}. No agendó."
     },
     "doNotCall": {
       "title": "No llamar",
@@ -9630,6 +9632,14 @@
       "save": "Guardar",
       "saved": "Reparto guardado.",
       "changeLog": "Historial de cambios"
+    },
+    "interestedLead": {
+      "title": "Interesado que no agendó",
+      "help": "Las llamadas de la asistente donde el paciente mostró interés real y no agendó se marcan y se reparten primero.",
+      "enabled": "Mostrar la marca",
+      "enabledHint": "Un icono en la lista de pérdidas asignadas.",
+      "prioritize": "Ponerlos primero",
+      "prioritizeHint": "En la lista y en el reparto automático. Sin esto, la marca se muestra pero no cambia el orden."
     }
   },
   "positions": {
