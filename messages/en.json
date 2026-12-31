@@ -10454,5 +10454,65 @@
     "reportedAt": "Reported on",
     "lastUpdate": "Last update",
     "newComment": "New comment"
+  },
+  "callbackRequests": {
+    "button": "Marypili callbacks",
+    "title": "Calls Marypili promised",
+    "group": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "noDay": "No day",
+      "overdue": "Overdue"
+    },
+    "channel": {
+      "call": "Call",
+      "sms": "SMS",
+      "manual": "Manual"
+    },
+    "action": {
+      "done": "Done",
+      "book": "Book",
+      "add": "Add"
+    },
+    "done": {
+      "title": "Close request",
+      "notePlaceholder": "What happened (appointment given, no answer…)",
+      "note": "Note",
+      "submit": "Mark done"
+    },
+    "add": {
+      "title": "Note a promised call",
+      "number": "Number",
+      "name": "Name",
+      "reason": "Reason",
+      "service": "Service",
+      "promisedDate": "Promised day",
+      "center": "Preferred center",
+      "submit": "Add"
+    },
+    "filter": {
+      "pending": "Pending",
+      "done": "Done",
+      "all": "All"
+    },
+    "empty": "No pending callbacks",
+    "closedBy": "Closed by {name} · {time}",
+    "toast": {
+      "closed": "Request closed",
+      "added": "Request added",
+      "alreadyClosed": "That request was already closed"
+    },
+    "noCenter": "No preferred center",
+    "noName": "No name",
+    "noReason": "No reason",
+    "copy": "Copy number",
+    "copied": "Number copied",
+    "copyFailed": "Could not copy; select it and copy it by hand.",
+    "book": {
+      "title": "Book the caller",
+      "hint": "Looks the patient up by the number. Picking one opens the booking for them.",
+      "patient": "Patient",
+      "submit": "Open booking"
+    }
   }
 }
