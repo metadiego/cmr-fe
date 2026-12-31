@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
+import { toast } from "sonner";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Calendar03Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { Calendar03Icon, Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 
 import type { CallbackRequest } from "@/lib/api/callback-requests";
 import { Badge } from "@/components/ui/badge";
@@ -25,6 +26,12 @@ export function CallbackRequestCard({
   const t = useTranslations("callbackRequests");
   const format = useFormatter();
   const pending = item.status === "pending";
+  function copyNumber(number: string) {
+    navigator.clipboard
+      .writeText(number)
+      .then(() => toast.success(t("copied")))
+      .catch(() => toast.error(t("copyFailed")));
+  }
   const details = [item.service, centerName ?? t("noCenter")].filter(Boolean).join(" · ");
 
   return (
@@ -32,9 +39,20 @@ export function CallbackRequestCard({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-foreground">{item.name || t("noName")}</p>
-          <a href={`tel:${item.number}`} className="font-mono text-sm tabular-nums text-muted-foreground hover:underline">
-            {item.number}
-          </a>
+          <div className="flex items-center gap-2">
+            <a href={`tel:${item.number}`} className="font-mono text-sm tabular-nums text-muted-foreground hover:underline">
+              {item.number}
+            </a>
+            <button
+              type="button"
+              title={t("copy")}
+              aria-label={t("copy")}
+              onClick={() => copyNumber(item.number)}
+              className="text-muted-foreground hover:text-foreground"
+            >
+              <HugeiconsIcon icon={Copy01Icon} className="size-3.5" />
+            </button>
+          </div>
         </div>
         <div className="flex items-center gap-2">
           {overdue && <span className="text-xs font-medium text-destructive">{t("group.overdue")}</span>}

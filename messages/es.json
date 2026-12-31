@@ -10445,6 +10445,9 @@
     },
     "noCenter": "Sin centro preferido",
     "noName": "Sin nombre",
-    "noReason": "Sin motivo"
+    "noReason": "Sin motivo",
+    "copy": "Copiar número",
+    "copied": "Número copiado",
+    "copyFailed": "No se pudo copiar; selecciónalo y cópialo a mano."
   }
 }

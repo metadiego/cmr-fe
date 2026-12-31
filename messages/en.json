@@ -10445,6 +10445,9 @@
     },
     "noCenter": "No preferred center",
     "noName": "No name",
-    "noReason": "No reason"
+    "noReason": "No reason",
+    "copy": "Copy number",
+    "copied": "Number copied",
+    "copyFailed": "Could not copy; select it and copy it by hand."
   }
 }
