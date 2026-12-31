@@ -10448,6 +10448,12 @@
     "noReason": "Sin motivo",
     "copy": "Copiar número",
     "copied": "Número copiado",
-    "copyFailed": "No se pudo copiar; selecciónalo y cópialo a mano."
+    "copyFailed": "No se pudo copiar; selecciónalo y cópialo a mano.",
+    "book": {
+      "title": "Agendar a quien llamó",
+      "hint": "Busca al paciente por el número. Al elegirlo se abre la cita con esa persona.",
+      "patient": "Paciente",
+      "submit": "Abrir cita"
+    }
   }
 }

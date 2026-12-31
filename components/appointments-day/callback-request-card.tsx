@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import * as React from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -9,6 +9,7 @@ import { Calendar03Icon, Copy01Icon, Tick02Icon } from "@hugeicons/core-free-ico
 import type { CallbackRequest } from "@/lib/api/callback-requests";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { CallbackRequestBookDialog } from "./callback-request-book-dialog";
 
 export function CallbackRequestCard({
   item,
@@ -26,6 +27,7 @@ export function CallbackRequestCard({
   const t = useTranslations("callbackRequests");
   const format = useFormatter();
   const pending = item.status === "pending";
+  const [booking, setBooking] = React.useState(false);
   function copyNumber(number: string) {
     navigator.clipboard
       .writeText(number)
@@ -77,11 +79,9 @@ export function CallbackRequestCard({
 
       {pending && canWrite && (
         <div className="flex flex-wrap justify-end gap-2 pt-1">
-          <Button asChild variant="outline" size="sm">
-            <Link href="/scheduling/appointments">
-              <HugeiconsIcon icon={Calendar03Icon} className="size-3.5" />
-              {t("action.book")}
-            </Link>
+          <Button variant="outline" size="sm" onClick={() => setBooking(true)}>
+            <HugeiconsIcon icon={Calendar03Icon} className="size-3.5" />
+            {t("action.book")}
           </Button>
           <Button variant="outline" size="sm" onClick={onDone}>
             <HugeiconsIcon icon={Tick02Icon} className="size-3.5" />
@@ -89,6 +89,7 @@ export function CallbackRequestCard({
           </Button>
         </div>
       )}
+      {booking && <CallbackRequestBookDialog item={item} onClose={() => setBooking(false)} />}
     </li>
   );
 }

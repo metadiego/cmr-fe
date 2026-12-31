@@ -35,17 +35,19 @@ export function PacienteSelect({
   onChange,
   centerIds,
   excludeId,
+  initialQuery = "",
 }: {
   id?: string;
   value: Paciente | null;
   onChange: (p: Paciente | null) => void;
   centerIds?: string[];
   excludeId?: string;
+  initialQuery?: string;
 }) {
   const t = useTranslations("appointments");
   const tp = useTranslations("patients");
-  const [query, setQuery] = React.useState("");
-  const [debounced, setDebounced] = React.useState("");
+  const [query, setQuery] = React.useState(initialQuery);
+  const [debounced, setDebounced] = React.useState(initialQuery.trim());
   const [open, setOpen] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
 

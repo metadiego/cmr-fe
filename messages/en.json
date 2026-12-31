@@ -10448,6 +10448,12 @@
     "noReason": "No reason",
     "copy": "Copy number",
     "copied": "Number copied",
-    "copyFailed": "Could not copy; select it and copy it by hand."
+    "copyFailed": "Could not copy; select it and copy it by hand.",
+    "book": {
+      "title": "Book the caller",
+      "hint": "Looks the patient up by the number. Picking one opens the booking for them.",
+      "patient": "Patient",
+      "submit": "Open booking"
+    }
   }
 }
