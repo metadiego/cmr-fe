@@ -16,7 +16,7 @@ export function CallbackRequestDoneDialog({
   onClose,
   onChanged,
 }: {
-  item: CallbackRequest;
+  item: Pick<CallbackRequest, "id">;
   onClose: () => void;
   onChanged: () => void;
 }) {

@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { getAssistantDailyReport } from "@/lib/api/callcenter-assistant-report";
@@ -22,12 +24,24 @@ import { cn } from "@/lib/utils";
 import { AssistantReportTable } from "@/components/comunicaciones/callcenter/assistant-report-table";
 import { AssistantReportEvaluation } from "@/components/comunicaciones/callcenter/assistant-report-evaluation";
 import { AssistantReportHangupsBlock } from "@/components/comunicaciones/callcenter/assistant-report-hangups";
+import { CallsToReviewPanel } from "@/components/comunicaciones/callcenter/assistant-report-quality";
+import { AssistantReportSpecialists } from "@/components/comunicaciones/callcenter/assistant-report-specialists";
 
 // "Marypili — informe diario" (cmr-be PR #986, handoff-informe-diario-maripili.md): the day's calls
 // Marypili answered, with a highlighted headline stat (`noAnswerShare`) the handoff itself calls out
 // as the number this screen exists to surface. NEVER tested live in production (the standing rule);
 // verified only via the toolchain.
 export default function AssistantDailyReportPage() {
+  return (
+    <Suspense>
+      <AssistantDailyReportScreen />
+    </Suspense>
+  );
+}
+
+// `?call=<callId>` (the «Llamadas a revisar» links and the callLinkTemplate of the report's mail) opens
+// that call's row in the table, expanded.
+function AssistantDailyReportScreen() {
   const t = useTranslations("callcenter.assistantReport");
   const tCc = useTranslations("callcenter");
   const tRoot = useTranslations();
@@ -44,7 +58,8 @@ export default function AssistantDailyReportPage() {
   const { state, refresh } = useResource(() => getAssistantDailyReport(dayOverride ?? todayPR()), [dayOverride]);
   const data = state.kind === "ok" ? state.data : null;
   const effectiveDay = dayOverride ?? data?.day ?? todayPR();
-  const [highlightCallId, setHighlightCallId] = React.useState<string | null>(null);
+  const searchParams = useSearchParams();
+  const [highlightCallId, setHighlightCallId] = React.useState<string | null>(searchParams.get("call"));
 
   const reportRef = React.useRef<HTMLDivElement>(null);
   const noAnswerPercent = data ? assistantReportFractionPercent(data.totals.noAnswerShare) : null;
@@ -114,6 +129,14 @@ export default function AssistantDailyReportPage() {
               <Stat label={t("kpiCalledBack")} value={data.totals.calledBack} />
             </StatGrid>
           </div>
+
+          <CallsToReviewPanel
+            calls={data.callsToReview ?? []}
+            total={data.totals.callsToReview ?? 0}
+            onOpen={setHighlightCallId}
+          />
+
+          <AssistantReportSpecialists report={data} onChanged={refresh} />
 
           <AssistantReportHangupsBlock hangups={data.hangups} />
 

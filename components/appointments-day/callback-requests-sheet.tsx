@@ -13,6 +13,8 @@ import {
 import type { Centro } from "@/lib/api/centers";
 import { apiErrorLabel } from "@/lib/api/errors";
 import { groupCallbackRequests } from "@/lib/comunicaciones/callback-requests";
+import { listSmsMessages } from "@/lib/api/callcenter-sms";
+import { inDaysPR } from "@/lib/format/fecha";
 import { useCan } from "@/hooks/use-can";
 import { useResource } from "@/hooks/use-resource";
 import { Button } from "@/components/ui/button";
@@ -22,6 +24,10 @@ import { EmptyState, ErrorState, LoadingPanel } from "@/components/kit/panel";
 import { CallbackRequestCard } from "./callback-request-card";
 import { CallbackRequestDoneDialog } from "./callback-request-done-dialog";
 import { CallbackRequestAddDialog } from "./callback-request-add-dialog";
+import { SmsThreadList } from "@/components/comunicaciones/callcenter/sms-thread-list";
+
+type PanelView = "calls" | "sms";
+const SMS_WINDOW_DAYS = 7;
 
 const REFRESH_MS = 60_000;
 
@@ -54,10 +60,20 @@ function CallbackRequestsBody({ today, centers }: { today: string; centers: read
   const tRoot = useTranslations();
   const { can } = useCan();
   const canWrite = can("callcenter.missed.work") || can("callcenter.missed.assign");
+  const [view, setView] = React.useState<PanelView>("calls");
   const [filter, setFilter] = React.useState<CallbackRequestFilter>("pending");
   const [doneFor, setDoneFor] = React.useState<CallbackRequest | null>(null);
   const [adding, setAdding] = React.useState(false);
   const { state, refresh } = useResource(() => listCallbackRequests(filter, { limit: 200 }), [filter]);
+  const centerIdsKey = centers.map((c) => c.id).join(",");
+  const smsRes = useResource(
+    () =>
+      listSmsMessages(
+        { desde: inDaysPR(-SMS_WINDOW_DAYS), hasta: today, limit: 200 },
+        centers.map((c) => c.id),
+      ).then((page) => page.items),
+    [view === "sms", today, centerIdsKey],
+  );
 
   React.useEffect(() => {
     const id = window.setInterval(refresh, REFRESH_MS);
@@ -70,16 +86,29 @@ function CallbackRequestsBody({ today, centers }: { today: string; centers: read
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b px-6 py-3">
-        <SegmentedControl
-          ariaLabel={t("title")}
-          value={filter}
-          onChange={setFilter}
-          options={[
-            { value: "pending", label: t("filter.pending") },
-            { value: "done", label: t("filter.done") },
-            { value: "all", label: t("filter.all") },
-          ]}
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <SegmentedControl
+            ariaLabel={t("view.label")}
+            value={view}
+            onChange={setView}
+            options={[
+              { value: "calls", label: t("view.calls") },
+              { value: "sms", label: t("view.sms") },
+            ]}
+          />
+          {view === "calls" && (
+            <SegmentedControl
+              ariaLabel={t("title")}
+              value={filter}
+              onChange={setFilter}
+              options={[
+                { value: "pending", label: t("filter.pending") },
+                { value: "done", label: t("filter.done") },
+                { value: "all", label: t("filter.all") },
+              ]}
+            />
+          )}
+        </div>
         {canWrite && (
           <Button variant="outline" size="sm" onClick={() => setAdding(true)}>
             <HugeiconsIcon icon={Add01Icon} className="size-3.5" />
@@ -88,6 +117,13 @@ function CallbackRequestsBody({ today, centers }: { today: string; centers: read
         )}
       </div>
 
+      {view === "sms" ? (
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">
+          {smsRes.state.kind === "loading" && <LoadingPanel rows={3} />}
+          {smsRes.state.kind === "fail" && <ErrorState message={apiErrorLabel(smsRes.state.error, tRoot)} />}
+          {smsRes.state.kind === "ok" && <SmsThreadList messages={smsRes.state.data} />}
+        </div>
+      ) : (
       <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-6 py-4">
         {state.kind === "loading" && <LoadingPanel rows={3} />}
         {state.kind === "fail" && <ErrorState message={apiErrorLabel(state.error, tRoot)} />}
@@ -115,6 +151,7 @@ function CallbackRequestsBody({ today, centers }: { today: string; centers: read
           </section>
         ))}
       </div>
+      )}
 
       {doneFor && (
         <CallbackRequestDoneDialog

@@ -87,6 +87,7 @@ function AssistantReportSettingsForm({
     async () => {
       await updateCallcenterSettings({
         assistantDailyReport: {
+          ...settings.assistantDailyReport,
           enabled,
           recipients,
           sendAt,
