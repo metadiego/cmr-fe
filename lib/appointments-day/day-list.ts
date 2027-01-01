@@ -525,3 +525,10 @@ export function toStaffOptions(
   }
   return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name))
 }
+
+/** The person the voice assistant books as («Agendada por» opens the callback panel for her); null when the field is absent. */
+export function voiceAssistantId(
+  lists: readonly (readonly { id: string; voiceAssistant?: boolean }[])[]
+): string | null {
+  return lists.flat().find((p) => p.voiceAssistant === true)?.id ?? null
+}

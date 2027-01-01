@@ -16,9 +16,18 @@ import { CallbackRequestsSheet } from "./callback-requests-sheet";
 
 // Shown for anyone allowed to read the list, whatever day the screen is on; the count is the number
 // still pending. A 403 hides it entirely (handoff: no permission, no button).
-export function CallbackRequestsButton({ today, centers }: { today: string; centers: readonly Centro[] }) {
+export function CallbackRequestsButton({
+  today,
+  centers,
+  open,
+  onOpenChange,
+}: {
+  today: string;
+  centers: readonly Centro[];
+  open: boolean;
+  onOpenChange: (v: boolean) => void;
+}) {
   const t = useTranslations("callbackRequests");
-  const [open, setOpen] = React.useState(false);
   const { state, refresh } = useResource(() => listCallbackRequests("pending", { limit: 1 }), []);
 
   if (state.kind === "fail" && state.error instanceof ApiError && state.error.status === 403) return null;
@@ -28,7 +37,7 @@ export function CallbackRequestsButton({ today, centers }: { today: string; cent
 
   return (
     <>
-      <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
+      <Button variant="outline" size="sm" onClick={() => onOpenChange(true)}>
         <HugeiconsIcon icon={UserCheckIcon} className="size-3.5" />
         {t("button")}
         {badge && <Badge variant="secondary" className="tabular-nums">{badge}</Badge>}
@@ -36,7 +45,7 @@ export function CallbackRequestsButton({ today, centers }: { today: string; cent
       <CallbackRequestsSheet
         open={open}
         onOpenChange={(v) => {
-          setOpen(v);
+          onOpenChange(v);
           if (!v) refresh();
         }}
         today={today}
