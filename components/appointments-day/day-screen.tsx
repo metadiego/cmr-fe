@@ -23,7 +23,7 @@ import { useCitaStream } from "@/hooks/use-cita-stream"
 import { useBookedBy, usePortfolioOwner } from "@/hooks/use-booked-by"
 import { getAppointmentsDay, type DayListRow } from "@/lib/api/appointments-day"
 import { listStaffByFunction } from "@/lib/api/personal"
-import { toStaffOptions } from "@/lib/appointments-day/day-list"
+import { toStaffOptions, voiceAssistantId } from "@/lib/appointments-day/day-list"
 import {
   BOOKER_FUNCTIONS,
   OPERATOR_FUNCTION,
@@ -110,15 +110,16 @@ export function AppointmentsDayScreen() {
 
   // "Agendada por" offers the people who book: front desk and operators (owner, 28-nov-2026), one
   // option per person even when they hold both functions.
-  const staffRes = useResource<StaffOption[]>(
+  const staffRes = useResource<{ options: StaffOption[]; voiceId: string | null }>(
     () =>
       centerIds.length
         ? Promise.all(
             centerIds.map((id) => listStaffByFunction(BOOKER_FUNCTIONS, id))
-          ).then(toStaffOptions)
-        : Promise.resolve([]),
+          ).then((lists) => ({ options: toStaffOptions(lists), voiceId: voiceAssistantId(lists) }))
+        : Promise.resolve({ options: [], voiceId: null }),
     [centersKey]
   )
+  const [callbacksOpen, setCallbacksOpen] = React.useState(false)
   // The "Operadora" filter offers only the people holding the operator function (owner, 28-nov-2026):
   // the staff list's `capacity` filter reads Functions (cmr-be #764).
   const operatorsRes = useResource<StaffOption[]>(
@@ -130,7 +131,8 @@ export function AppointmentsDayScreen() {
         : Promise.resolve([]),
     [centersKey]
   )
-  const staff = staffRes.state.kind === "ok" ? staffRes.state.data : null
+  const staff = staffRes.state.kind === "ok" ? staffRes.state.data.options : null
+  const voiceBookerId = staffRes.state.kind === "ok" ? staffRes.state.data.voiceId : null
   const operators =
     operatorsRes.state.kind === "ok" ? operatorsRes.state.data : null
   // A failed staff list counts as no options (never null): a remembered person falls back to Me / All
@@ -273,7 +275,7 @@ export function AppointmentsDayScreen() {
           // "Perdidas asignadas" (cmr-be #900) + Print/CSV under one Exportar menu, at the right end
           // of the date bar: the shared report bar. The table is the print target.
           <div className="flex items-center gap-2">
-            <CallbackRequestsButton today={zoneNow.day} centers={clinics} />
+            <CallbackRequestsButton today={zoneNow.day} centers={clinics} open={callbacksOpen} onOpenChange={setCallbacksOpen} />
             <CallcenterMissedAssignedButton />
             <ReportActions
               target={printRef}
@@ -308,7 +310,10 @@ export function AppointmentsDayScreen() {
         types={params.types}
         onTypes={(types) => setParams({ types })}
         bookedBy={bookedBy}
-        onBookedBy={setBookedBy}
+        onBookedBy={(id) => {
+          setBookedBy(id)
+          if (voiceBookerId && id === voiceBookerId) setCallbacksOpen(true)
+        }}
         owner={owner}
         onOwner={setOwner}
         staff={staff ?? []}

@@ -20,6 +20,8 @@ export type PersonalEnAlcance = Personal & {
   /** Only with `capacity=`: true = works in the centers asked (agenda or home center), listed first; false =
    * «others with this function» (cmr-be PR 3). Absent on other reads. Not in schema.d.ts (untyped response). */
   worksHere?: boolean;
+  /** cmr-be: true only for the person the voice assistant books as (voiceBooking.staffId). Absent until the BE ships it. */
+  voiceAssistant?: boolean;
 };
 
 // `frontdeskStartsOnConsultation` (BE PR #386, EN REVISIÓN — sin desplegar a esta fecha): dato de la
