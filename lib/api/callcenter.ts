@@ -215,6 +215,17 @@ export type InterestedLeadSettings = {
   topicKinds: string[];
 };
 
+export type ReportSectionKey = "headline" | "appointments" | "priorityCallbacks" | "callsToReview" | "sms" | "footer";
+export type ReportScreenKey = "booked" | "sms" | "patientDesk" | "sentEmails";
+
+/** Quality check switches (cmr-be PR #1043). The patterns are advanced: regex / word lists as text. */
+export type CallQualitySettings = {
+  toolError: { enabled: boolean; errorPattern: string; alert: boolean; callbackRequest: boolean; callbackReason: string };
+  noCallbackOffered: { enabled: boolean; minCallerTurns: number; callbackTools: string[]; suppressWhenOutcomes: string[] };
+  cutOff: { enabled: boolean; assistantEndedReasons: string[]; goodbyePattern: string; unfinishedWords: string[] };
+  promiseNotKept: { enabled: boolean; acceptPattern: string; promises: { key: string; tools: string[] }[] };
+};
+
 export type CallcenterSettings = {
   timeZone: string;
   hours: { days: number[]; start: string; end: string };
@@ -237,6 +248,8 @@ export type CallcenterSettings = {
   /** Marypili's daily call-report email (cmr-be #986) — off by default. */
   /** "Interesado que no agendó" (cmr-be PR #1022): the mark and the priority in missed-assigned. */
   interestedLead: InterestedLeadSettings;
+  /** cmr-be PR #1043: the automatic quality check of the assistant's calls. */
+  callQuality: CallQualitySettings;
   assistantDailyReport: {
     enabled: boolean;
     recipients: string[];
@@ -248,6 +261,15 @@ export type CallcenterSettings = {
     evaluationGuidelines: string;
     /** Which product types count as "what we offer" besides services — fixed BE enum, default servicio+compuesto. */
     catalogProductTypes: CatalogProductType[];
+    /** cmr-be PR #1043: what the report's mail carries, and where each thing is found in the program. */
+    sections: Record<ReportSectionKey, boolean>;
+    locationSmsTools: string[];
+    priorityListMax: number;
+    transcriptExcerptLines: number;
+    smsConversationsMax: number;
+    appBaseUrl: string;
+    callLinkTemplate: string;
+    screenPaths: Record<ReportScreenKey, string>;
   };
 };
 
@@ -269,6 +291,7 @@ export type CallcenterSettingsPayload = Partial<
     | "queueExtensions"
     | "assistantDailyReport"
     | "interestedLead"
+    | "callQuality"
   >
 >;
 

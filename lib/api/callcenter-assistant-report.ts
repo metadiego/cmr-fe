@@ -54,6 +54,22 @@ export type AssistantCallEvaluation = {
   evaluatedAt: string;
 };
 
+/** The automatic quality check (cmr-be PR #1043): the switched-on flags of a call, labelKey-named. */
+export type AssistantQualityFlagCode = "tool_error" | "no_callback_offered" | "cut_off" | "promise_not_kept";
+
+export type AssistantQualityFlag = {
+  code: AssistantQualityFlagCode;
+  labelKey: string;
+  reasonLabelKey?: string;
+  tool?: string;
+  excerpt?: string;
+  callerTurns?: number;
+  reason?: string;
+  lastCallerText?: string | null;
+  promise?: string;
+  tools?: string[];
+};
+
 export type AssistantReportCall = {
   callId: string;
   startedAt: string;
@@ -79,6 +95,82 @@ export type AssistantReportCall = {
   evaluation: AssistantCallEvaluation | null;
   /** "Llama y cuelga" (cmr-be PR #995) — this caller's number has the repeat quick-hangup pattern. */
   repeatCaller: boolean;
+  /** null = never checked; [] = checked and clean. */
+  qualityFlags: AssistantQualityFlag[] | null;
+};
+
+export type AssistantCallToReview = {
+  callId: string;
+  startedAt: string;
+  callerNumber: string | null;
+  patientName: string | null;
+  flags: AssistantQualityFlag[];
+};
+
+export type AssistantReportHeadline = {
+  answered: number;
+  booked: number;
+  rescheduled: number;
+  confirmed: number;
+  callbacksCaptured: number;
+  locationSmsSent: number;
+};
+
+export type AssistantReportAppointment = {
+  appointmentId: string;
+  kind: "booked" | "rescheduled";
+  kindLabelKey: string;
+  centerId: string;
+  centerName: string | null;
+  patientId: string | null;
+  patientName: string | null;
+  phone: string | null;
+  date: string;
+  time: string | null;
+  typeName: string | null;
+  firstVisit: boolean;
+  visitLabelKey: string;
+  fromSms: boolean;
+  createdAt: string;
+};
+
+export type AssistantReportPriorityCallback = {
+  rank: number;
+  id: string;
+  priority: "lost_booking" | "asked_callback" | "quick_hangup" | "other";
+  priorityLabelKey: string;
+  number: string;
+  name: string | null;
+  reason: string | null;
+  channel: string;
+  promisedDate: string | null;
+  createdAt: string;
+  callId: string | null;
+  summary: string | null;
+  outcome: string | null;
+  outcomeLabelKey: string | null;
+  transcriptExcerpt: string[];
+  link: string | null;
+};
+
+export type AssistantReportSmsConversation = {
+  number: string;
+  patientName: string | null;
+  lastMessage: string | null;
+  lastDirection: "inbound" | "outbound";
+  lastAt: string;
+  needsAction: boolean;
+};
+
+export type AssistantReportSms = {
+  followupSent: number;
+  followupFailed: number;
+  locationSent: number;
+  inbound: number;
+  assistantReplies: number;
+  repliedNumbers: number;
+  bookedFromSms: number;
+  conversations: AssistantReportSmsConversation[];
 };
 
 export type AssistantReportTotals = {
@@ -99,6 +191,7 @@ export type AssistantReportTotals = {
   };
   /** 0..1, null when there isn't enough data to show a rate. */
   noAnswerShare: number | null;
+  callsToReview?: number;
   /** "Llama y cuelga" (cmr-be PR #995) — how many distinct callers hit the repeat pattern that day. */
   repeatHangupCallers: number;
 };
@@ -185,6 +278,13 @@ export type AssistantDailyReport = {
   evaluation: AssistantReportDayEvaluation | null;
   /** "Llamaron y colgaron enseguida" (cmr-be PR #995) — always present, even with zero callers. */
   hangups: AssistantReportHangups;
+  /** cmr-be PR #1043: the specialists' part of the report, and the calls the quality check flagged. */
+  headline?: AssistantReportHeadline;
+  appointments?: AssistantReportAppointment[];
+  pendingCallbacksTotal?: number;
+  priorityCallbacks?: AssistantReportPriorityCallback[];
+  sms?: AssistantReportSms;
+  callsToReview?: AssistantCallToReview[];
 };
 
 export function getAssistantDailyReport(day?: string, centerIds?: readonly string[]): Promise<AssistantDailyReport> {

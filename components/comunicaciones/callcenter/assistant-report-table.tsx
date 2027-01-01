@@ -21,6 +21,7 @@ import {
 import { useCallcenterChannelLabels } from "@/hooks/use-callcenter-channel-labels";
 import { Panel, EmptyState, RecordTable, Th, Td } from "@/components/kit/panel";
 import { StatusBadge } from "@/components/kit/status-badge";
+import { QualityChips } from "@/components/comunicaciones/callcenter/assistant-report-quality";
 import { Badge } from "@/components/ui/badge";
 import {
   Select,
@@ -151,6 +152,7 @@ export function AssistantReportTable({
               <Th>{t("colSummary")}</Th>
               <Th>{t("colCalledBack")}</Th>
               <Th>{t("evaluation.colEvaluation")}</Th>
+              <Th>{t("quality.colQuality")}</Th>
             </>
           }
         >
@@ -242,10 +244,13 @@ export function AssistantReportTable({
                       <span className="text-muted-foreground">{t("evaluation.pending")}</span>
                     )}
                   </Td>
+                  <Td>
+                    <QualityChips flags={c.qualityFlags} />
+                  </Td>
                 </tr>
                 {isExpanded && c.evaluation && (
                   <tr>
-                    <Td colSpan={11} className="bg-muted/30">
+                    <Td colSpan={12} className="bg-muted/30">
                       <div className="grid gap-4 py-2 sm:grid-cols-3">
                         <EvaluationDetailList label={t("evaluation.didWell")} items={c.evaluation.didWell} />
                         <EvaluationDetailList label={t("evaluation.missed")} items={c.evaluation.missed} />

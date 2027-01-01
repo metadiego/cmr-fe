@@ -9271,6 +9271,64 @@
           "invented_information": "Inventó información",
           "other": "Otra falta"
         }
+      },
+      "quality": {
+        "colQuality": "Calidad",
+        "notChecked": "Sin revisar",
+        "clean": "Limpia",
+        "tool_error": "Falló una herramienta: la cita pudo perderse",
+        "no_callback_offered": "Habló, no agendó y no le ofreció llamada",
+        "cut_off": "Colgó a la persona",
+        "promise_not_kept": "Prometió y no lo hizo",
+        "cut_off_reason": {
+          "ended_after_caller_turn": "Terminó después de que habló la persona",
+          "no_goodbye": "Sin despedida",
+          "caller_mid_sentence": "La persona quedó a medias"
+        },
+        "detail": {
+          "tool_error": "Herramienta {tool}: {excerpt}",
+          "no_callback_offered": "La persona habló {callerTurns} veces y no se le ofreció llamada",
+          "cut_off": "Última frase de la persona: {lastCallerText}",
+          "promise_not_kept": "Prometió «{promise}» y no se cumplió ({tools})"
+        },
+        "toReviewTitle": "Llamadas a revisar",
+        "toReviewHelp": "Marcadas por el control automático. Abre la llamada para escucharla.",
+        "toReviewEmpty": "Ninguna llamada marcada este día",
+        "unknownCaller": "Número sin identificar"
+      },
+      "specialists": {
+        "title": "Para las especialistas",
+        "headlineTitle": "Lo que resolvió Maripili sola",
+        "headlineHelp": "Lo que pasó con las llamadas que contestó.",
+        "headline": {
+          "booked": "Citas agendadas",
+          "rescheduled": "Reprogramadas",
+          "confirmed": "Confirmadas",
+          "callbacksCaptured": "Llamadas que dejó pedidas",
+          "locationSmsSent": "Ubicaciones enviadas por SMS"
+        },
+        "appointmentsTitle": "Citas concretadas",
+        "appointmentsHelp": "Cada cita que agendó o reprogramó este día.",
+        "appointmentsEmpty": "Ninguna cita este día",
+        "colDate": "Fecha",
+        "colPatient": "Paciente",
+        "colCenter": "Centro",
+        "colType": "Tipo",
+        "colResult": "Resultado",
+        "fromSms": "Por SMS",
+        "priorityTitle": "Lista de prioridad de llamadas",
+        "priorityHelp": "{total} solicitudes pendientes en total. Primero las que se perdieron una cita.",
+        "priorityEmpty": "No hay llamadas pendientes",
+        "book": "Agendar",
+        "done": "Hecha",
+        "smsTitle": "Línea de SMS",
+        "smsHelp": "Seguimientos y ubicaciones enviados, y las conversaciones con respuesta.",
+        "sms": {
+          "followupSent": "Seguimientos enviados",
+          "followupFailed": "Seguimientos fallidos",
+          "inbound": "Respuestas recibidas",
+          "bookedFromSms": "Citas por SMS"
+        }
       }
     },
     "supervision": {
@@ -9574,6 +9632,20 @@
       "colNumber": "Número",
       "colVerdict": "Veredicto",
       "empty": "Ninguna llamada perdida con este filtro."
+    },
+    "sms": {
+      "button": "SMS",
+      "patientTitle": "Mensajes con el paciente",
+      "empty": "Sin mensajes",
+      "reply": "Responder",
+      "location": "📍 Se envió la ubicación",
+      "unknownPatient": "Sin nombre",
+      "author": {
+        "caller": "Paciente",
+        "assistant": "Maripili",
+        "followup": "Seguimiento"
+      },
+      "failed": "No se entregó"
     }
   },
   "callcenterConfig": {
@@ -9699,6 +9771,56 @@
       "enabledHint": "Un icono en la lista de pérdidas asignadas.",
       "prioritize": "Ponerlos primero",
       "prioritizeHint": "En la lista y en el reparto automático. Sin esto, la marca se muestra pero no cambia el orden."
+    },
+    "callQuality": {
+      "title": "Control de calidad de Maripili",
+      "help": "Marca cada llamada de la asistente que tuvo un fallo. Se aplica al leer: apagar una marca la quita del informe.",
+      "toolError": "Marcar cuando falla una herramienta",
+      "toolErrorHint": "La cita pudo perderse.",
+      "toolErrorAlert": "Avisar al momento",
+      "toolErrorCallbackRequest": "Crear solicitud de llamada",
+      "noCallbackOffered": "Marcar cuando no ofreció llamada",
+      "cutOff": "Marcar cuando colgó a la persona",
+      "promiseNotKept": "Marcar cuando prometió y no lo hizo",
+      "advanced": "Avanzado",
+      "errorPattern": "Patrón de error",
+      "patternHint": "Expresión regular. Si no compila, no se guarda.",
+      "goodbyePattern": "Patrón de despedida",
+      "unfinishedWords": "Palabras de frase a medias",
+      "assistantEndedReasons": "Motivos de cierre de la asistente",
+      "acceptPattern": "Patrón de aceptación",
+      "listHint": "Separadas por comas."
+    },
+    "reportLayout": {
+      "title": "Qué lleva el correo",
+      "help": "Las secciones del correo diario de Maripili y los enlaces a cada pantalla.",
+      "sections": {
+        "headline": "Lo que resolvió sola",
+        "appointments": "Citas concretadas",
+        "priorityCallbacks": "Lista de prioridad",
+        "callsToReview": "Llamadas a revisar",
+        "sms": "Línea de SMS",
+        "footer": "Pie con «Dónde verlo»"
+      },
+      "priorityListMax": "Máximo de la lista de prioridad",
+      "transcriptExcerptLines": "Líneas del extracto",
+      "smsConversationsMax": "Máximo de conversaciones SMS",
+      "priorityInvalid": "Entre 1 y 200",
+      "linesInvalid": "Entre 1 y 20",
+      "smsInvalid": "Entre 1 y 100",
+      "advanced": "Avanzado",
+      "locationSmsTools": "Herramientas de la ubicación",
+      "listHint": "Separadas por comas.",
+      "appBaseUrl": "Dirección del programa",
+      "appBaseUrlHint": "https. Vacía = el correo no lleva enlaces.",
+      "callLinkTemplate": "Enlace de cada llamada",
+      "callLinkTemplateHint": "Ruta con {callId}. Vacía = sin enlace por llamada.",
+      "screenPaths": {
+        "booked": "Citas del día",
+        "sms": "SMS",
+        "patientDesk": "Tablero del paciente",
+        "sentEmails": "Correos enviados"
+      }
     }
   },
   "positions": {
@@ -10513,6 +10635,11 @@
       "hint": "Busca al paciente por el número. Al elegirlo se abre la cita con esa persona.",
       "patient": "Paciente",
       "submit": "Abrir cita"
+    },
+    "view": {
+      "label": "Vista",
+      "calls": "Llamadas",
+      "sms": "SMS"
     }
   }
 }

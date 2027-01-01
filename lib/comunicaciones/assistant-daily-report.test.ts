@@ -99,6 +99,7 @@ function call(partial: Partial<AssistantReportCall>): AssistantReportCall {
     calledBack: null,
     evaluation: null,
     repeatCaller: false,
+    qualityFlags: null,
     ...partial,
   };
 }

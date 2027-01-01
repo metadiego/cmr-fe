@@ -44,6 +44,7 @@ import { PacienteFormSheet as PatientFormSheet } from "@/components/clientes/pac
 import { Button } from "@/components/ui/button"
 import { useConfirm } from "@/components/kit/confirm-host"
 import { PriorityFlagsBadges } from "@/components/clientes/priority-flags-badges"
+import { PatientSmsButton } from "@/components/patient-desk/patient-sms-button"
 import { PatientVisitorNoticeById } from "@/components/clientes/patient-visitor-notice"
 import {
   DropdownMenu,
@@ -383,6 +384,7 @@ export function PatientDetail({
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2">
+          <PatientSmsButton patientId={patient.patientId} centerId={centerId} />
           <PatientDayChangesButton patientId={patient.patientId} date={date} centerId={centerId} patientName={patient.name} onUndone={data.refresh} />
           {/* «Citar» aquí sigue al mismo paciente, no al toggle de arriba (10-13-oct-2026): si SOLO
               tiene servicio va directo al cupo del servicio, si SOLO tiene consulta a agregar

@@ -12,7 +12,13 @@ import { Field } from "@/components/kit/field";
 import { PacienteSelect } from "@/components/citas/paciente-select";
 
 /** Looks the caller up by the number they promised a callback to; picking the patient opens the booking with them. */
-export function CallbackRequestBookDialog({ item, onClose }: { item: CallbackRequest; onClose: () => void }) {
+export function CallbackRequestBookDialog({
+  item,
+  onClose,
+}: {
+  item: Pick<CallbackRequest, "number">;
+  onClose: () => void;
+}) {
   const t = useTranslations("callbackRequests.book");
   const router = useRouter();
   const [patient, setPatient] = React.useState<Paciente | null>(null);

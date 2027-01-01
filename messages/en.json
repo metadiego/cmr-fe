@@ -9271,6 +9271,64 @@
           "invented_information": "Invented information",
           "other": "Other shortcoming"
         }
+      },
+      "quality": {
+        "colQuality": "Quality",
+        "notChecked": "Not checked",
+        "clean": "Clean",
+        "tool_error": "A tool failed: the appointment may have been lost",
+        "no_callback_offered": "Talked, did not book and no callback was offered",
+        "cut_off": "Hung up on the person",
+        "promise_not_kept": "Promised and did not do it",
+        "cut_off_reason": {
+          "ended_after_caller_turn": "Ended right after the person spoke",
+          "no_goodbye": "No goodbye",
+          "caller_mid_sentence": "The person was cut mid-sentence"
+        },
+        "detail": {
+          "tool_error": "Tool {tool}: {excerpt}",
+          "no_callback_offered": "The person spoke {callerTurns} times and no callback was offered",
+          "cut_off": "Last thing the person said: {lastCallerText}",
+          "promise_not_kept": "Promised «{promise}» and did not do it ({tools})"
+        },
+        "toReviewTitle": "Calls to review",
+        "toReviewHelp": "Flagged by the automatic check. Open the call to listen to it.",
+        "toReviewEmpty": "No call flagged this day",
+        "unknownCaller": "Unidentified number"
+      },
+      "specialists": {
+        "title": "For the specialists",
+        "headlineTitle": "What Maripili resolved alone",
+        "headlineHelp": "What came of the calls she answered.",
+        "headline": {
+          "booked": "Appointments booked",
+          "rescheduled": "Rescheduled",
+          "confirmed": "Confirmed",
+          "callbacksCaptured": "Callbacks left",
+          "locationSmsSent": "Location SMS sent"
+        },
+        "appointmentsTitle": "Appointments made",
+        "appointmentsHelp": "Every appointment she booked or rescheduled this day.",
+        "appointmentsEmpty": "No appointments this day",
+        "colDate": "Date",
+        "colPatient": "Patient",
+        "colCenter": "Center",
+        "colType": "Type",
+        "colResult": "Result",
+        "fromSms": "By SMS",
+        "priorityTitle": "Priority callback list",
+        "priorityHelp": "{total} pending requests in total. Lost bookings first.",
+        "priorityEmpty": "No pending callbacks",
+        "book": "Book",
+        "done": "Done",
+        "smsTitle": "SMS line",
+        "smsHelp": "Follow-ups and location texts sent, and the conversations with a reply.",
+        "sms": {
+          "followupSent": "Follow-ups sent",
+          "followupFailed": "Follow-ups failed",
+          "inbound": "Replies received",
+          "bookedFromSms": "Booked by SMS"
+        }
       }
     },
     "supervision": {
@@ -9574,6 +9632,20 @@
       "colNumber": "Number",
       "colVerdict": "Verdict",
       "empty": "No missed calls with this filter."
+    },
+    "sms": {
+      "button": "SMS",
+      "patientTitle": "Messages with the patient",
+      "empty": "No messages",
+      "reply": "Reply",
+      "location": "📍 Location sent",
+      "unknownPatient": "No name",
+      "author": {
+        "caller": "Patient",
+        "assistant": "Maripili",
+        "followup": "Follow-up"
+      },
+      "failed": "Not delivered"
     }
   },
   "callcenterConfig": {
@@ -9699,6 +9771,56 @@
       "enabledHint": "An icon on the missed-assigned list.",
       "prioritize": "Put them first",
       "prioritizeHint": "In the list and in automatic assignment. Without this, the mark shows but does not change the order."
+    },
+    "callQuality": {
+      "title": "Maripili quality check",
+      "help": "Marks each assistant call that had a failure. Applied at read time: turning a mark off removes it from the report.",
+      "toolError": "Flag when a tool fails",
+      "toolErrorHint": "The appointment may be lost.",
+      "toolErrorAlert": "Alert right away",
+      "toolErrorCallbackRequest": "Create a callback request",
+      "noCallbackOffered": "Flag when no callback was offered",
+      "cutOff": "Flag when the person was hung up on",
+      "promiseNotKept": "Flag when a promise was not kept",
+      "advanced": "Advanced",
+      "errorPattern": "Error pattern",
+      "patternHint": "Regular expression. Not saved if it does not compile.",
+      "goodbyePattern": "Goodbye pattern",
+      "unfinishedWords": "Unfinished-sentence words",
+      "assistantEndedReasons": "Assistant end reasons",
+      "acceptPattern": "Accept pattern",
+      "listHint": "Comma-separated."
+    },
+    "reportLayout": {
+      "title": "What the email carries",
+      "help": "The sections of Maripili's daily email and the links to each screen.",
+      "sections": {
+        "headline": "What she resolved alone",
+        "appointments": "Appointments made",
+        "priorityCallbacks": "Priority list",
+        "callsToReview": "Calls to review",
+        "sms": "SMS line",
+        "footer": "Footer with «Where to see it»"
+      },
+      "priorityListMax": "Priority list maximum",
+      "transcriptExcerptLines": "Excerpt lines",
+      "smsConversationsMax": "SMS conversations maximum",
+      "priorityInvalid": "Between 1 and 200",
+      "linesInvalid": "Between 1 and 20",
+      "smsInvalid": "Between 1 and 100",
+      "advanced": "Advanced",
+      "locationSmsTools": "Location tools",
+      "listHint": "Comma-separated.",
+      "appBaseUrl": "Program address",
+      "appBaseUrlHint": "https. Empty = the email carries no links.",
+      "callLinkTemplate": "Link to each call",
+      "callLinkTemplateHint": "Path with {callId}. Empty = no link per call.",
+      "screenPaths": {
+        "booked": "Booked appointments",
+        "sms": "SMS",
+        "patientDesk": "Patient desk",
+        "sentEmails": "Sent emails"
+      }
     }
   },
   "positions": {
@@ -10513,6 +10635,11 @@
       "hint": "Looks the patient up by the number. Picking one opens the booking for them.",
       "patient": "Patient",
       "submit": "Open booking"
+    },
+    "view": {
+      "label": "View",
+      "calls": "Calls",
+      "sms": "SMS"
     }
   }
 }
