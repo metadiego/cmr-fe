@@ -8,6 +8,7 @@ import { Add01Icon } from "@hugeicons/core-free-icons";
 import {
   listCallbackRequests,
   type CallbackRequest,
+  type CallbackRequestCategory,
   type CallbackRequestFilter,
 } from "@/lib/api/callback-requests";
 import type { Centro } from "@/lib/api/centers";
@@ -62,9 +63,12 @@ function CallbackRequestsBody({ today, centers }: { today: string; centers: read
   const canWrite = can("callcenter.missed.work") || can("callcenter.missed.assign");
   const [view, setView] = React.useState<PanelView>("calls");
   const [filter, setFilter] = React.useState<CallbackRequestFilter>("pending");
+  const [category, setCategory] = React.useState<CallbackRequestCategory>("callback");
+  const managementRes = useResource(() => listCallbackRequests("pending", { limit: 1, category: "management" }), []);
+  const managementCount = managementRes.state.kind === "ok" ? managementRes.state.data.pagination.total : 0;
   const [doneFor, setDoneFor] = React.useState<CallbackRequest | null>(null);
   const [adding, setAdding] = React.useState(false);
-  const { state, refresh } = useResource(() => listCallbackRequests(filter, { limit: 200 }), [filter]);
+  const { state, refresh } = useResource(() => listCallbackRequests(filter, { limit: 200, category }), [filter, category]);
   const centerIdsKey = centers.map((c) => c.id).join(",");
   const smsRes = useResource(
     () =>
@@ -96,6 +100,17 @@ function CallbackRequestsBody({ today, centers }: { today: string; centers: read
               { value: "sms", label: t("view.sms") },
             ]}
           />
+          {view === "calls" && (
+            <SegmentedControl
+              ariaLabel={t("category.label")}
+              value={category}
+              onChange={setCategory}
+              options={[
+                { value: "callback", label: t("category.callback") },
+                { value: "management", label: t("category.managementCount", { count: managementCount }) },
+              ]}
+            />
+          )}
           {view === "calls" && (
             <SegmentedControl
               ariaLabel={t("title")}

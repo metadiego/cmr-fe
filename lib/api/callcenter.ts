@@ -253,6 +253,8 @@ export type CallcenterSettings = {
   assistantDailyReport: {
     enabled: boolean;
     recipients: string[];
+    /** cmr-be #1047: who gets the mail for a «Pide gerencia» request (max 20). */
+    managementRecipients: string[];
     sendAt: string; // 'HH:MM'
     quickHangupSeconds: number;
     /** Call evaluation (cmr-be "evaluate each Marypili call", extends #986/#989) — on by default. */

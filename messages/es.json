@@ -9738,7 +9738,9 @@
         "compuesto": "Compuesto",
         "unico": "Único",
         "base": "Base"
-      }
+      },
+      "managementRecipients": "Destinatarios de gerencia",
+      "managementRecipientsHint": "Reciben un correo cuando se anota una solicitud «Pide gerencia». Hasta 20."
     },
     "distribution": {
       "title": "Reparto de perdidas",
@@ -10611,7 +10613,8 @@
       "service": "Servicio",
       "promisedDate": "Día prometido",
       "center": "Centro preferido",
-      "submit": "Anotar"
+      "submit": "Anotar",
+      "category": "Tipo"
     },
     "filter": {
       "pending": "Pendientes",
@@ -10641,6 +10644,12 @@
       "label": "Vista",
       "calls": "Llamadas",
       "sms": "SMS"
+    },
+    "category": {
+      "label": "Tipo",
+      "callback": "Especialistas",
+      "management": "Gerencia",
+      "managementCount": "Gerencia ({count})"
     }
   }
 }

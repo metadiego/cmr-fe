@@ -58,6 +58,7 @@ function AssistantReportSettingsForm({
   const initial = settings.assistantDailyReport;
   const [enabled, setEnabled] = React.useState(initial.enabled);
   const [recipients, setRecipients] = React.useState<string[]>(initial.recipients);
+  const [managementRecipients, setManagementRecipients] = React.useState<string[]>(initial.managementRecipients);
   const [sendAt, setSendAt] = React.useState(initial.sendAt);
   const [quickHangupSeconds, setQuickHangupSeconds] = React.useState(String(initial.quickHangupSeconds));
   const [evaluationEnabled, setEvaluationEnabled] = React.useState(initial.evaluationEnabled);
@@ -66,10 +67,11 @@ function AssistantReportSettingsForm({
 
   const quickHangupN = Number(quickHangupSeconds);
   const invalidRecipients = !isValidAssistantReportRecipients(recipients);
+  const invalidManagement = !isValidAssistantReportRecipients(managementRecipients);
   const invalidQuickHangup = !isValidQuickHangupSeconds(quickHangupN);
   const invalidGuidelines = !isValidEvaluationGuidelines(evaluationGuidelines);
   const invalidProductTypes = !isValidCatalogProductTypes(catalogProductTypes);
-  const reason = invalidRecipients
+  const reason = invalidRecipients || invalidManagement
     ? t("recipientsInvalid")
     : invalidQuickHangup
       ? t("quickHangupSecondsInvalid")
@@ -90,6 +92,7 @@ function AssistantReportSettingsForm({
           ...settings.assistantDailyReport,
           enabled,
           recipients,
+          managementRecipients,
           sendAt,
           quickHangupSeconds: quickHangupN,
           evaluationEnabled,
@@ -109,6 +112,15 @@ function AssistantReportSettingsForm({
 
       <Field label={t("recipients")} htmlFor="ar-recipients" hint={t("recipientsHint")} error={invalidRecipients ? t("recipientsInvalid") : null}>
         <ChipsInput id="ar-recipients" values={recipients} onChange={setRecipients} placeholder="correo@ejemplo.com" />
+      </Field>
+
+      <Field
+        label={t("managementRecipients")}
+        htmlFor="ar-management-recipients"
+        hint={t("managementRecipientsHint")}
+        error={invalidManagement ? t("recipientsInvalid") : null}
+      >
+        <ChipsInput id="ar-management-recipients" values={managementRecipients} onChange={setManagementRecipients} placeholder="correo@ejemplo.com" />
       </Field>
 
       <div className="grid grid-cols-2 gap-3">

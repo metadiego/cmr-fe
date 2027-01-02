@@ -9738,7 +9738,9 @@
         "compuesto": "Compound",
         "unico": "One-off",
         "base": "Base"
-      }
+      },
+      "managementRecipients": "Management recipients",
+      "managementRecipientsHint": "They get an email when a «Management request» is logged. Up to 20."
     },
     "distribution": {
       "title": "Missed-call split",
@@ -10611,7 +10613,8 @@
       "service": "Service",
       "promisedDate": "Promised day",
       "center": "Preferred center",
-      "submit": "Add"
+      "submit": "Add",
+      "category": "Type"
     },
     "filter": {
       "pending": "Pending",
@@ -10641,6 +10644,12 @@
       "label": "View",
       "calls": "Calls",
       "sms": "SMS"
+    },
+    "category": {
+      "label": "Type",
+      "callback": "Specialists",
+      "management": "Management",
+      "managementCount": "Management ({count})"
     }
   }
 }

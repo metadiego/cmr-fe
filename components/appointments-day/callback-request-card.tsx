@@ -58,6 +58,7 @@ export function CallbackRequestCard({
         </div>
         <div className="flex items-center gap-2">
           {overdue && <span className="text-xs font-medium text-destructive">{t("group.overdue")}</span>}
+          {item.category === "management" && <Badge variant="secondary">{t("category.management")}</Badge>}
           <Badge variant="outline">{t(`channel.${item.channel}`)}</Badge>
         </div>
       </div>

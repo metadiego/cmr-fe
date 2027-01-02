@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { createCallbackRequest } from "@/lib/api/callback-requests";
+import { createCallbackRequest, type CallbackRequestCategory } from "@/lib/api/callback-requests";
 import type { Centro } from "@/lib/api/centers";
 import { missingFields } from "@/lib/forms/missing";
 import { useSubmit } from "@/components/kit/use-submit";
@@ -31,6 +31,7 @@ export function CallbackRequestAddDialog({
   const [service, setService] = React.useState("");
   const [promisedDate, setPromisedDate] = React.useState("");
   const [centerId, setCenterId] = React.useState(NO_CENTER);
+  const [category, setCategory] = React.useState<CallbackRequestCategory>("callback");
 
   const missing = missingFields([[t("add.number"), !!number.trim()]]);
 
@@ -43,6 +44,7 @@ export function CallbackRequestAddDialog({
         service: service.trim() || undefined,
         promisedDate: promisedDate || undefined,
         centerId: centerId === NO_CENTER ? undefined : centerId,
+        category,
       }),
     {
       successMessage: t("toast.added"),
@@ -74,6 +76,17 @@ export function CallbackRequestAddDialog({
       </Field>
       <Field label={t("add.service")} htmlFor="cb-add-service">
         <Input id="cb-add-service" value={service} onChange={(e) => setService(e.target.value)} />
+      </Field>
+      <Field label={t("add.category")} htmlFor="cb-add-category">
+        <Select value={category} onValueChange={(v) => setCategory(v as CallbackRequestCategory)}>
+          <SelectTrigger id="cb-add-category" className="w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="callback">{t("category.callback")}</SelectItem>
+            <SelectItem value="management">{t("category.management")}</SelectItem>
+          </SelectContent>
+        </Select>
       </Field>
       <div className="grid grid-cols-2 gap-3">
         <Field label={t("add.promisedDate")} htmlFor="cb-add-date">
