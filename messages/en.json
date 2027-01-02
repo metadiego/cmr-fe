@@ -10600,6 +10600,7 @@
       "title": "Close request",
       "notePlaceholder": "What happened (appointment given, no answer…)",
       "note": "Note",
+      "bookedNote": "Appointment booked",
       "submit": "Mark done"
     },
     "add": {

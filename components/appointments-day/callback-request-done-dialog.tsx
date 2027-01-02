@@ -15,13 +15,16 @@ export function CallbackRequestDoneDialog({
   item,
   onClose,
   onChanged,
+  initialNote = "",
 }: {
   item: Pick<CallbackRequest, "id">;
   onClose: () => void;
   onChanged: () => void;
+  /** Prefilled note, e.g. «Cita dada» right after booking the caller. */
+  initialNote?: string;
 }) {
   const t = useTranslations("callbackRequests");
-  const [note, setNote] = React.useState("");
+  const [note, setNote] = React.useState(initialNote);
 
   const { submitting, submit } = useSubmit(() => closeCallbackRequest(item.id, note.trim() || null), {
     successMessage: t("toast.closed"),

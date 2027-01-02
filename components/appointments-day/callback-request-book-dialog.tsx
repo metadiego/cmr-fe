@@ -16,7 +16,8 @@ export function CallbackRequestBookDialog({
   item,
   onClose,
 }: {
-  item: Pick<CallbackRequest, "number">;
+  /** `id` is set when it comes from a callback request (then it can be closed after booking). */
+  item: Pick<CallbackRequest, "number"> & { id?: string };
   onClose: () => void;
 }) {
   const t = useTranslations("callbackRequests.book");
@@ -35,7 +36,9 @@ export function CallbackRequestBookDialog({
       submitting={false}
       submitLabel={t("submit")}
       onSubmit={() => {
-        if (patient) router.push(`/scheduling/appointments?patient=${encodeURIComponent(patient.id)}`);
+        if (!patient) return;
+        const qs = new URLSearchParams({ patient: patient.id, ...(item.id ? { callback: item.id } : {}) });
+        router.push(`/scheduling/appointments?${qs.toString()}`);
       }}
     >
       <Field label={t("patient")} required htmlFor="cb-book-patient">

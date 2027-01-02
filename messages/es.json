@@ -10600,6 +10600,7 @@
       "title": "Cerrar solicitud",
       "notePlaceholder": "Qué pasó (cita dada, no contestó…)",
       "note": "Nota",
+      "bookedNote": "Cita dada",
       "submit": "Marcar hecha"
     },
     "add": {

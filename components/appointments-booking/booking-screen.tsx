@@ -13,6 +13,7 @@ import { Can } from "@/components/kit/can";
 import { CentroPantallaSelector } from "@/components/centro-pantalla-selector";
 import { CallcenterMissedAssignedButton } from "@/components/comunicaciones/callcenter/callcenter-missed-assigned-button";
 import { WhosCallingPanel } from "@/components/appointments-booking/whos-calling-panel";
+import { CallbackCloseOffer } from "@/components/appointments-booking/callback-close-offer";
 import { TypeListPanel } from "@/components/appointments-booking/type-list-panel";
 import { PatientCard } from "@/components/appointments-booking/patient-card";
 import { BookingCalendar } from "@/components/appointments-booking/booking-calendar";
@@ -110,6 +111,9 @@ export function BookingScreen() {
   const [state, setState] = React.useState<BookingScreenState>(() =>
     initialState(new URLSearchParams(searchParams.toString())),
   );
+  // ?callback=<id> (from «Agendar» on a callback request): offered for closing after a clean booking.
+  const [callbackId] = React.useState(() => searchParams.get("callback"));
+  const [callbackToClose, setCallbackToClose] = React.useState<string | null>(null);
   const search = toBookingSearch(state);
   const urlSearch = toBookingSearch(parseBookingParams(new URLSearchParams(searchParams.toString())));
 
@@ -439,6 +443,7 @@ export function BookingScreen() {
                 }
                 onAppointmentsChanged(r.dates);
                 showResult(r.result);
+                if (r.done && callbackId) setCallbackToClose(callbackId);
                 if (r.done) clear();
               }}
               onBack={clear}
@@ -567,6 +572,7 @@ export function BookingScreen() {
         )}
       </div>
 
+      {callbackToClose && <CallbackCloseOffer id={callbackToClose} onClose={() => setCallbackToClose(null)} />}
       {editing && (
         <EditAppointmentModal
           key={editing.id}
